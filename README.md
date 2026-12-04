@@ -4,14 +4,14 @@ This is the index of one theory, built from three objects: the Geometry, Granula
 
 ---
 
-## Part −1: Housekeeping, and how to read these documents
+## Part 0: Housekeeping, and how to read these documents
 
 1. **How this project is set up.** The software development metaphor, and how it is used. *To be written.* (An earlier page for the relativity documents: [How This Project Is Organised](https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/How_This_Project_Is_Organised.html).)
 2. **How to test.** Why it is hard to use AI to test this work, and how we used AI. *To be written.*
 3. **Gaps.** The list of the gaps, and the path to closing each one where we have one. *Written after the other documents; its data are in Part X.*
 4. **Verification.** How to verify the results, where we differ, and how to test. *Written after the other documents; its data are in Part X.*
 
-## Part 0: General relativity derived by conservation
+## Part I: General relativity derived by conservation
 
 1. **The definition of conservation used by Einstein, why it fails, and what we use instead.**
    - [The main page: the conservation laws are right; the test Einstein used cannot catch a failure](https://chrisbergstrombeamish.github.io/general-relativity/GR-conservation-law-definition/)
@@ -24,13 +24,10 @@ This is the index of one theory, built from three objects: the Geometry, Granula
 4. **Einstein's field equations beside ours, with the conservation laws' definition of conservation and its test on both sides:** Einstein's time–time equation, with the complete amount of energy as its source, is ours, and Schwarzschild's solution is ours. *Documents 7 and 8, published with the next release of the [relativity site](https://chrisbergstrombeamish.github.io/general-relativity/).*
 5. **Benchmarking.** The field equations of item 2, used in a sample calculation for NICER: [how we made the NICER calculation faster](https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/How_We_Made_the_NICER_Calculation_Faster.html), and [the repository](https://github.com/ChrisBergstromBeamish/fast-nicer-pulse-profile-modeling). This project is not endorsed by NASA.
 
-## Part I: The link between the wave function, curvature and general relativity
+## Part II: The link between the wave function, curvature, general relativity and the forces (overlaps)
 
 1. **The curvature**, derived from the mathematical definition of curvature on M3,1. *To be written.*
 2. **The probability as the square of the wave function**, from the Collapse and M3,1. *To be written.*
-
-## Part II: Overlaps: the link between the wave function and forces
-
 3. **How gravity flows naturally from the overlap.** *To be written.*
 4. **How the electrostatic force flows naturally from the overlap.** *To be written.*
 5. **The where, when, what Geometry**, only as far as the two documents below need it. *To be written.*
@@ -117,7 +114,7 @@ The elementary particles of the Standard Model other than the quarks of Part VI:
 
 ## Part X: Gaps and verification
 
-Several pages, which hold the data for Part −1, items 3 and 4. *The exact pages are to be decided.*
+Several pages, which hold the data for Part 0, items 3 and 4. *The exact pages are to be decided.*
 
 ## Part XI: Library functions and reference
 
