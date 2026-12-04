@@ -45,54 +45,88 @@ The internal spaces:
 9. **How a particle can be described completely by standing waves.** *To be written.*
 10. **The fundamental attributes of quarks.** *To be written.*
 
-The internal spaces used to describe the fundamental attributes of quarks, one document each. Each refines the internal spaces and says how it sharpens the account of gravity above.
+The internal spaces used to describe the fundamental attributes of quarks, one document each. Each refines its space and says how it sharpens the account of gravity above. The Geometry has seven internal spaces, with nine internal dimensions between them (the spin space has three):
 
-11. **The internal space for charge.** *To be written.*
-12. **The internal space for spin.** *To be written.*
-13–19. **The other internal spaces**, one document each (nine internal spaces in all). *To be written.*
+11. **The electric charge space (K_Q).** *To be written.*
+12. **The spin space (K_S).** *To be written.*
+13. **The colour space (K_C).** *To be written.*
+14. **The flavour space (K_F).** *To be written.*
+15. **The inertia space (K_I).** *To be written.*
+16. **The gravitational-coupling space (K_G).** *To be written.*
+17. **The charge-coupling space (K_E).** *To be written.*
 
 ## Part IV: The three objects: Geometry, Granularity and Collapse
 
-20. **The framework:** which object owns what, and how they work together. *To be written.*
-21. **The complete Geometry.** *To be written.*
-22. **The complete Granularity.** *To be written.*
-23. **The complete Collapse.** *To be written.*
+18. **The framework:** which object owns what, and how they work together. *To be written.*
+19. **The complete Geometry.** *To be written.*
+20. **The complete Granularity.** *To be written.*
+21. **The complete Collapse.** *To be written.*
 
 ## Part V: Full unification of general relativity and the quantum forces
 
-24. **The complete quantum theory of gravity.** *To be written.*
-25. **The complete quantum theory of electrostatics.** *To be written.*
-26. **The complete quantum theory of the strong nuclear force.** *To be written.*
-27. **The complete quantum theory of the weak nuclear force.** *To be written.*
+22. **The complete quantum theory of gravity.** *To be written.*
+23. **The complete quantum theory of electrostatics.** *To be written.*
+24. **The complete quantum theory of the strong nuclear force.** *To be written.*
+25. **The complete quantum theory of the weak nuclear force.** *To be written.*
 
 ## Part VI: Particle reconstruction: quarks
 
-28. **An overview of how we build a particle.** *To be written.*
-29. **The up quark.** *To be written.*
-30. **The down quark.** *To be written.*
-31. **The strange quark.** *To be written.*
-32. **The charm quark.** *To be written.*
-33. **The bottom quark.** *To be written.*
-34. **The top quark.** *To be written.*
+26. **An overview of how we build a particle.** *To be written.*
+27. **The up quark.** *To be written.*
+28. **The down quark.** *To be written.*
+29. **The strange quark.** *To be written.*
+30. **The charm quark.** *To be written.*
+31. **The bottom quark.** *To be written.*
+32. **The top quark.** *To be written.*
 
 ## Part VII: Particle reconstruction: the Standard Model
 
-35. **The pattern we observed in each space.** *To be written.*
-36. **The pattern in the charge space.** *To be written.*
-37–44. **The pattern in each of the other spaces**, one document each. *To be written.*
-45. **The reconstruction of the electron.** *To be written.*
-46. **The reconstruction of the photon.** *To be written.*
-47 onward. **The reconstruction of the remaining particles of the Standard Model.** *To be written.*
+The patterns:
+
+33. **The pattern we observed in each space.** *To be written.*
+34. **The pattern in the electric charge space (K_Q).** *To be written.*
+35. **The pattern in the spin space (K_S).** *To be written.*
+36. **The pattern in the colour space (K_C).** *To be written.*
+37. **The pattern in the flavour space (K_F).** *To be written.*
+38. **The pattern in the inertia space (K_I).** *To be written.*
+39. **The pattern in the gravitational-coupling space (K_G).** *To be written.*
+40. **The pattern in the charge-coupling space (K_E).** *To be written.*
+
+The elementary particles of the Standard Model other than the quarks of Part VI:
+
+41. **The electron.** *To be written.*
+42. **The photon.** *To be written.*
+43. **The muon.** *To be written.*
+44. **The tau.** *To be written.*
+45. **The electron neutrino.** *To be written.*
+46. **The muon neutrino.** *To be written.*
+47. **The tau neutrino.** *To be written.*
+48. **The gluon.** *To be written.*
+49. **The W boson.** *To be written.*
+50. **The Z boson.** *To be written.*
+51. **The Higgs boson.** *To be written.*
 
 ## Part VIII: Particle reconstruction: beyond the Standard Model
 
-60. **The pattern, and how it explains the particles we have observed.** *To be written.*
-61. **New particles:** the constraints we can apply to possible new particles. *To be written.*
+52. **The pattern, and how it explains the particles we have observed.** *To be written.*
+53. **New particles:** the constraints we can apply to possible new particles. *To be written.*
 
 ## Part IX: Cosmology
 
-62 onward. *The list of documents is to be decided.*
+54 onward. *The list of documents is to be decided.*
 
 ## Part X: Gaps and verification
 
 Several pages, which hold the data for Part −1, items 3 and 4. *The exact pages are to be decided.*
+
+## Part XI: Library functions and reference
+
+As in a web project, the documents above are the pages, and this part is the library they call: the definitions, functions and references every document uses, kept in one place so that every page calls the same thing.
+
+- **The axioms.** The premises every document starts from, each with its mathematics: [the axioms of the relativity documents, version 0.4](https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/AXIOMS_GR_v0.4.html). *The axioms of the whole theory: to be written.*
+- **The functions.** Each quantity the documents compute, defined once, with the general proof that carries it: [the functions of the relativity documents](https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/FUNCTIONS_v0.1.html).
+- **The anchors.** The observations that fix each constant of the Geometry, Granularity and the Collapse, each with its full value, its uncertainty, its unit and its source. *One file, to be written.*
+- **The requirements of the proofs.** What every proof must meet before it is cited: [the requirements](https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/The_Requirements_of_the_Proofs.html).
+- **The Lean proofs.** The machine-checked proofs the documents cite: [the lean-proofs repository](https://github.com/ChrisBergstromBeamish/lean-proofs).
+- **The physics proofs.** A short proof in physics beside each Lean proof: [the physics-proofs repository](https://github.com/ChrisBergstromBeamish/physics-proofs).
+- **The prompts.** The instructions given to the AI assistants that wrote, checked and reviewed the documents. *To be written.*
