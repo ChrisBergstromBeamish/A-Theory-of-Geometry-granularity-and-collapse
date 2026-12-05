@@ -77,61 +77,62 @@ The internal spaces used to describe the fundamental attributes of quarks, one d
 31. **Fusion.** Fusion can happen during a collision, when the internal dimensions of two particles overlap. It is a result of the Collapse and Granularity. *To be written.*
 32. **Velocity.** Velocity is encoded when the Collapse happens over every space and time inside the causal boundary. *To be written.*
 33. **The minimum collapse step in an accessible region.** *To be rebuilt in the new form.* (An earlier page: [on the relativity site](https://chrisbergstrombeamish.github.io/general-relativity/Bridge/Minimum-Collapse-Step/).)
-34. **How the Geometry obeys the constraints from baryon numbers.** *To be rebuilt in the new form.* (An earlier page: [on the relativity site](https://chrisbergstrombeamish.github.io/general-relativity/Bridge/Baryon-Number-Constraints/).)
-35. **The fundamental units of distance and velocity.** *To be rebuilt in the new form.* (An earlier page: [on the relativity site](https://chrisbergstrombeamish.github.io/general-relativity/Relativity/The-Fundamental-Units-of-Distance-and-Velocity/).)
+34. **The grain.** The universe is granular, and the mathematics breaks if it is done over a continuous universe: every quantity is resolved only to the grain, the least separation in space and time. *To be written.*
+35. **How the Geometry obeys the constraints from baryon numbers.** *To be rebuilt in the new form.* (An earlier page: [on the relativity site](https://chrisbergstrombeamish.github.io/general-relativity/Bridge/Baryon-Number-Constraints/).)
+36. **The fundamental units of distance and velocity.** *To be rebuilt in the new form.* (An earlier page: [on the relativity site](https://chrisbergstrombeamish.github.io/general-relativity/Relativity/The-Fundamental-Units-of-Distance-and-Velocity/).)
 
 ## Part V: Full unification of general relativity and the quantum forces
 
-36. **The complete quantum theory of gravity.** *To be written.*
-37. **The complete quantum theory of electrostatics.** *To be written.*
-38. **The complete quantum theory of the strong nuclear force.** *To be written.*
-39. **The complete quantum theory of the weak nuclear force.** *To be written.*
+37. **The complete quantum theory of gravity.** *To be written.*
+38. **The complete quantum theory of electrostatics.** *To be written.*
+39. **The complete quantum theory of the strong nuclear force.** *To be written.*
+40. **The complete quantum theory of the weak nuclear force.** *To be written.*
 
 ## Part VI: Particle reconstruction: quarks
 
-40. **An overview of how we build a particle.** *To be written.*
-41. **The up quark.** *To be written.*
-42. **The down quark.** *To be written.*
-43. **The strange quark.** *To be written.*
-44. **The charm quark.** *To be written.*
-45. **The bottom quark.** *To be written.*
-46. **The top quark.** *To be written.*
+41. **An overview of how we build a particle.** *To be written.*
+42. **The up quark.** *To be written.*
+43. **The down quark.** *To be written.*
+44. **The strange quark.** *To be written.*
+45. **The charm quark.** *To be written.*
+46. **The bottom quark.** *To be written.*
+47. **The top quark.** *To be written.*
 
 ## Part VII: Particle reconstruction: the Standard Model
 
 The patterns:
 
-47. **The pattern we observed in each space.** *To be written.*
-48. **The pattern in the electric charge space (K_Q).** *To be written.*
-49. **The pattern in the spin space (K_S).** *To be written.*
-50. **The pattern in the colour space (K_C).** *To be written.*
-51. **The pattern in the flavour space (K_F).** *To be written.*
-52. **The pattern in the inertia space (K_I).** *To be written.*
-53. **The pattern in the gravitational-coupling space (K_G).** *To be written.*
-54. **The pattern in the charge-coupling space (K_E).** *To be written.*
+48. **The pattern we observed in each space.** *To be written.*
+49. **The pattern in the electric charge space (K_Q).** *To be written.*
+50. **The pattern in the spin space (K_S).** *To be written.*
+51. **The pattern in the colour space (K_C).** *To be written.*
+52. **The pattern in the flavour space (K_F).** *To be written.*
+53. **The pattern in the inertia space (K_I).** *To be written.*
+54. **The pattern in the gravitational-coupling space (K_G).** *To be written.*
+55. **The pattern in the charge-coupling space (K_E).** *To be written.*
 
 The elementary particles of the Standard Model other than the quarks of Part VI:
 
-55. **The electron.** *To be written.*
-56. **The photon.** *To be written.*
-57. **The muon.** *To be written.*
-58. **The tau.** *To be written.*
-59. **The electron neutrino.** *To be written.*
-60. **The muon neutrino.** *To be written.*
-61. **The tau neutrino.** *To be written.*
-62. **The gluon.** *To be written.*
-63. **The W boson.** *To be written.*
-64. **The Z boson.** *To be written.*
-65. **The Higgs boson.** *To be written.*
+56. **The electron.** *To be written.*
+57. **The photon.** *To be written.*
+58. **The muon.** *To be written.*
+59. **The tau.** *To be written.*
+60. **The electron neutrino.** *To be written.*
+61. **The muon neutrino.** *To be written.*
+62. **The tau neutrino.** *To be written.*
+63. **The gluon.** *To be written.*
+64. **The W boson.** *To be written.*
+65. **The Z boson.** *To be written.*
+66. **The Higgs boson.** *To be written.*
 
 ## Part VIII: Particle reconstruction: beyond the Standard Model
 
-66. **The pattern, and how it explains the particles we have observed.** *To be written.*
-67. **New particles:** the constraints we can apply to possible new particles. *To be written.*
+67. **The pattern, and how it explains the particles we have observed.** *To be written.*
+68. **New particles:** the constraints we can apply to possible new particles. *To be written.*
 
 ## Part IX: Cosmology
 
-68 onward. *The list of documents is to be decided.*
+69 onward. *The list of documents is to be decided.*
 
 ## Part X: Gaps and verification
 
