@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>unify-strong · The complete quantum theory of the strong nuclear force (working document, first pass)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e; --minus-bg:#f7e5e1;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --s1:#2f5d8a; --s2:#8a3f6b; --s3:#2e6b3f; --s4:#8a5a12; --s5:#5b4a8a; --s6:#1f6a70; --s7:#b0412e;
+  --cross:#c08a1e;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481; --minus-bg:#3a221d;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+    --cross:#e6b86a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481; --minus-bg:#3a221d;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+  --cross:#e6b86a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:24px}
+li{margin:0 0 6px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--cross);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.we{background:var(--fz-bg);border:1px solid var(--fz);border-left:5px solid var(--fz);border-radius:6px;padding:12px 18px;margin:14px 0}
+.toy{background:var(--open-bg);border:1px dashed var(--open);border-radius:6px;padding:12px 18px;margin:14px 0}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.tw{overflow-x:auto}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.pl{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.fz{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.sc{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.ow{background:var(--minus-bg);color:var(--minus);border:1px dashed var(--minus)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card.stub{border-left-color:var(--minus);border-left-style:dashed}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-red{fill:var(--minus)}
+.sv-txt.sv-ok{fill:var(--fixed)}
+.sv-txt.sv-sm{font-size:11.5px}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.4}
+.sv-boxA{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-boxF{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.4}
+.sv-boxO{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-boxX{fill:var(--minus-bg);stroke:var(--minus);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-axis{stroke:var(--ink2);stroke-width:1.3;fill:none}
+.sv-grid{stroke:var(--line);stroke-width:1}
+.sv-whole{fill:none;stroke:var(--ink);stroke-width:2.4}
+.sv-w1{fill:none;stroke:var(--s1);stroke-width:1.8}
+.sv-w2{fill:none;stroke:var(--s2);stroke-width:1.8}
+.sv-w3{fill:none;stroke:var(--s3);stroke-width:1.8}
+.sv-cross{fill:var(--cross);opacity:.35}
+.sv-bar{fill:var(--accent)}
+.sv-barX{fill:var(--minus)}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-dash{stroke:var(--open);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.sv-head{fill:var(--ink2)}
+.sv-pass{fill:var(--fixed)}
+.sv-fail{fill:var(--minus)}
+.sv-blob1{fill:var(--s1);opacity:.28;stroke:var(--s1);stroke-width:1.4}
+.sv-blob2{fill:var(--s2);opacity:.28;stroke:var(--s2);stroke-width:1.4}
+.sv-ov{fill:var(--cross);opacity:.55}
+.anim .moveA{animation:meetA 9s ease-in-out infinite}
+.anim .moveB{animation:meetB 9s ease-in-out infinite}
+.anim .fuse{animation:fuseShow 9s ease-in-out infinite}
+.anim .bounce{animation:bounceShow 9s ease-in-out infinite}
+@keyframes meetA{0%{transform:translateX(0)}40%{transform:translateX(120px)}55%{transform:translateX(120px)}100%{transform:translateX(0)}}
+@keyframes meetB{0%{transform:translateX(0)}40%{transform:translateX(-120px)}55%{transform:translateX(-120px)}100%{transform:translateX(0)}}
+@keyframes fuseShow{0%,38%{opacity:.15}45%,70%{opacity:1}100%{opacity:.15}}
+@keyframes bounceShow{0%,38%{opacity:.15}45%,70%{opacity:1}100%{opacity:.15}}
+@media (prefers-reduced-motion: reduce){.anim .moveA,.anim .moveB,.anim .fuse,.anim .bounce{animation:none}}
+.small{font-size:14.5px;color:var(--ink2)}
+.obj{font-style:italic}
+#s5-table,#audit-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:20%}
+#s5-table th:nth-child(3){width:28%}
+#s5-table th:nth-child(4){width:14%}
+#s5-table th:nth-child(5){width:12%}
+#s5-table td,#audit-table td{overflow-wrap:anywhere}
+#s5-table .pill,#audit-table .pill{white-space:normal}
+#s5-table code,#audit-table code{font-size:11.5px}
+#audit-table th:nth-child(1){width:7%}
+#audit-table th:nth-child(2){width:25%}
+#audit-table th:nth-child(3){width:15%}
+@media (max-width:640px){h1{font-size:26px}}
+</style>
+</head>
+<body>
+<main>
+<div class="blk" id="p3-3"><h3>3.3 Which combinations stand alone</h3>
+<p>(i) <b>Granularity's whole values.</b> For every s ≠ 0 and Q: WholeTurn s Q ⟺ ∃ n ∈ ℤ, Q = n·s (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53"><code>wholeTurn_iff</code></a> <span class="pill fixed">PROVED, PUBLIC</span>), with the unit s = ħ, OBSERVED and used as the anchor (registry 3.1).</p>
+<p>(ii) <b>The electric reading of a whole.</b> For all n, u, d ∈ ℤ:</p>
+<span class="eq">WholeTurn 1 (n/3) ⟺ 3 ∣ n;   WholeTurn 1 ((2u − d)/3) ⟺ 3 ∣ u + d   (<code class="np">electric_thirds</code> <span class="pill np">PROVED, NOT PUBLIC</span>; <a href="#c-electricThirds">the statement <code>electricThirds</code></a>)</span>
+<p>an INSTANCE of <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53"><code>wholeTurn_iff</code></a> at s = 1, with <code class="np">net_count_integrality</code> <span class="pill np">PROVED, NOT PUBLIC</span> ((∃ m, 2u − d = 3m) ⟺ (∃ n, u + d = 3n); the one holder of the triality statement is <code>quark-attributes</code>); and WholeTurn 1 (2m/3) ⟺ 3 ∣ m (<code class="np">lone_share_iff</code> <span class="pill np">PROVED, NOT PUBLIC</span>, one line from the first part). With the shares' charges 2/3 and −1/3 (SA-8, OBSERVED inputs), u and d are the net signed numbers of the two kinds of share, and u + d is the net number of shares: a whole's electric reading is whole exactly when its net number of shares is a multiple of three.</p>
+<p>(iii) <b>The two domains, for every finite set of spaces.</b> For every finite index of spaces, every unit s &gt; 0, every J : ι → ℝ and every whole := Π<sub>a</sub> turnFactor(J<sub>a</sub>/s) (PRODUCT-RETURN):</p>
+<span class="eq">D-SPACE ⟺ ∀a, J<sub>a</sub> ∈ sℤ;   D-JOINT ⟺ Σ<sub>a</sub> J<sub>a</sub> ∈ sℤ;   D-SPACE ⟹ D-JOINT;   (D-JOINT ∧ ¬D-SPACE) ⟺ Σ<sub>a</sub> J<sub>a</sub> ∈ sℤ ∧ ∃a, J<sub>a</sub> ∉ sℤ   (<a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>domain_tests_general</code></a> <span class="pill sc">PROVED IN SCRATCH</span>)</span>
+<p>held by <code>attr-standing-waves</code> C3 (register R264; it is the specification's S-2, at s = 1). On file at the seven spaces, its instances: <code class="np">seven_returns</code> <span class="pill np">PROVED, NOT PUBLIC</span>, <code class="np">joint_support</code> <span class="pill np">PROVED, NOT PUBLIC</span> (for ¬(3 ∣ n) the pair (n/3, −n/3, 0, …) is D-JOINT and not D-SPACE), <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean#L190"><code>electric_colour_joint_only</code></a> <span class="pill fixed">PROVED, PUBLIC</span> (with a negative electric return, precisely the half-integer colour lines restore joint closure), with <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean#L176"><code>colour_line_sign</code></a> <span class="pill fixed">PROVED, PUBLIC</span> (turnFactor m = −1 ⟺ m ∈ ℤ + ½, for every real m). Which domain is physical is not yet understood (TRIP-DOMAIN, register R053; central insight 9).</p>
+<p>(iv) <b>A share's own test on each space.</b> For a share r of a whole's wave (the scaled wave r·b), each test is general in r, the modes and the unit (<a href="#c-spinAction">the statement <code>spinAction</code></a>, <a href="#c-scalarBranch">the statement <code>scalarBranch</code></a>, <a href="#c-flavourCandidate">the statement <code>flavourCandidate</code></a>, <a href="#c-circleCandidates">the statement <code>circleCandidates</code></a>, <a href="#c-scaledCycle">the statement <code>scaledCycle</code></a>):</p>
+<ul>
+<li>spin: for every s &gt; 0, every n and every doublet b with action b = n·s: action(scale r b) = r²·action b, and the positive packet test passes exactly when r²n is a positive whole number (<code class="np">spin_action</code> <span class="pill np">PROVED, NOT PUBLIC</span>); the bounded invariant scalar has zero action and zero energy and fails the packet test for every s &gt; 0 (<code class="np">scalar_branch</code> <span class="pill np">PROVED, NOT PUBLIC</span>);</li>
+<li>flavour: the flavour time test passes exactly when r² Σ<sub>n∈S</sub> n·modeAction(I, ω<sub>n</sub>, A<sub>n</sub>) ∈ sℤ (<code class="np">flavour_candidate</code> <span class="pill np">PROVED, NOT PUBLIC</span>);</li>
+<li>the three periodic circles (inertia, gravitational coupling, charge coupling): the common-phase, clock and translation candidates pass exactly when r²ΣI<sub>j</sub>, r²Σ deg<sub>j</sub>I<sub>j</sub> and r²Σ k<sub>j</sub>I<sub>j</sub> lie in sℤ (<code class="np">circle_candidates</code> <span class="pill np">PROVED, NOT PUBLIC</span>);</li>
+<li>along a local canonical cycle of length T after amplitude scaling, the wave exists exactly when σ·exp(i T r² reading/s) = 1 (<code class="np">scaled_cycle</code> <span class="pill np">PROVED, NOT PUBLIC</span>).</li>
+</ul>
+<p>Which cycle each space's test reads is not yet understood (READ-TURN; register R055).</p>
+<p>(v) <b>Colour.</b> On the marked colour loop, on TRIP-PHASE with each cycle's own return (−1 for the circuit through 2π, 1 for the other three): the circuit closes exactly when J<sub>C</sub> = (n + ½)s; the translation through 4π exactly when 2J<sub>C</sub> = n·s; the common phase exactly when I<sub>C</sub> = n·s; the full temporal return exactly when 2E<sub>C</sub>/ν = n·s (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean#L218"><code>colour_closings</code></a> <span class="pill fixed">PROVED, PUBLIC</span>; the same four comparisons, with a neutral control, in <code class="np">colour_candidates</code> <span class="pill np">PROVED, NOT PUBLIC</span>). An occupied neutral pair has J<sub>C</sub> = 0, I<sub>C</sub> = 1 and 2E<sub>C</sub>/ν = 1, passes the other three and fails the circuit with its sign (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean#L294"><code>neutral_pair_closings</code></a> <span class="pill fixed">PROVED, PUBLIC</span>). Where no drive acts the colour reading is kept between collapses (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1050"><code>colour_J_power</code></a> <span class="pill fixed">PROVED, PUBLIC</span>; <code>space-colour</code> 3.4, on ROLLS-OCCUR).</p>
+<p>(vi) <b>The colour Form (card B-2, held by <code>space-colour</code> c6).</b> For every half-shift ε with 2ε ∈ ℤ the colour targets hold; for every ε and s ≠ 0, a zero reading lies on the shifted lattice exactly when ε ∈ ℤ; and the harmonics of ε and ε′ are the same set exactly when ε′ − ε ∈ ℤ (<code class="np">select_form_colour</code> <span class="pill pl">PLACED, NOT PUBLIC</span>). With DERIVE-COLOUR-C6 Step 1 (checked): no observation on file reads a colour value through any equation of this theory, so the twisted loop is sufficient and not unique. The test of card B-2, as worded, cannot select a colour Form: the electric thirds come out for every colour Form, and the "common colour response" has no definition in mathematics on file (<a href="../space-colour/space-colour.html#p3-13"><code>space-colour</code> 3.13</a>, Step 8). So which colour combinations survive as a separate whole (NYC-2) is not yet understood.</p>
+<p>(vii) <b>The constraints.</b> The author (30 November 2026): “For 3, we need to write down EXACTLY what is observed. Then, we can use the geometry, granularity, collapse and observations as constraints to determine what has to be true.” As the observations file has them, each OBSERVED with its classifications IMPORT and none a premise of a proof: OC-6 (no drop with residual charge between 0.15 e and 0.85 e among 1.7 × 10⁷ drops; an empty bin may still hold background, <code class="np">search_yield</code> <span class="pill np">PROVED, NOT PUBLIC</span>); OC-10 ((−1)<sup>2J</sup> = (−1)<sup>B</sup> on hadrons with measured spin); OC-11 (the census J parities by net quark number, 282 and 288 rows); OC-38 (1164 census rows of mesons, baryons and exotics). Whether OC-10 or OC-11 excludes, on D-JOINT, a colour Form whose colour factor takes one value only is a computation not yet made (register R488); what ties the number of shares to the parity of the degree is R-BN (register R457).</p>
+<div class="tw"><table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>the whole-turn test; s = ħ</td><td>DERIVED on G1 and the standing-wave axiom; the unit OBSERVED, the anchor (registry 3.1)</td><td>(i), (ii)</td><td>no test to pass</td></tr>
+<tr><td>the shares' charges in thirds (SA-8)</td><td>OBSERVED inputs</td><td>(ii) reads u + d as the net number of shares</td><td>(ii) holds for every u, d; only its reading as quarks needs it</td></tr>
+<tr><td>PRODUCT-RETURN</td><td>UNTRACED as physics</td><td>(iii)'s D-JOINT is the spaces' joint return</td><td>D-JOINT is not tied to the spaces' returns</td></tr>
+<tr><td>D-SPACE or D-JOINT</td><td>not yet understood; an observation decides (EP-12)</td><td>on D-SPACE a separated third is excluded</td><td>on D-JOINT a third whose opposite phase another space carries passes</td></tr>
+<tr><td>TRIP-PHASE, ROUTE-TURN, EXIST-READING; TRIP-SIGN for the circuit</td><td>UNTRACED</td><td>(iv), (v) as tests of existence</td><td>(iv), (v) stay arithmetic on readings</td></tr>
+<tr><td>READ-TURN (which cycle each space's test reads)</td><td>UNTRACED</td><td>one test per space</td><td>every candidate cycle stands</td></tr>
+<tr><td>the colour Form C0 (CC-P01, CC-P02)</td><td>UNTRACED, selected; sufficient, not unique</td><td>(v)'s readings on the marked loop</td><td>the periodic loop meets the same targets</td></tr>
+</table></div></div>
+</main></body></html>

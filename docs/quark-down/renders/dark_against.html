@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The down quark</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --s1:#2f5d8a; --s2:#8a3f6b; --s3:#2e6b3f; --s4:#8a5a12; --s5:#5b4a8a; --s6:#1f6a70; --s7:#b0412e;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+blockquote.approved{margin:10px 0 14px;padding:8px 14px;border-left:4px solid var(--fixed);background:var(--fixed-bg);border-radius:4px}
+blockquote.approved .who{display:block;font:600 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fixed);margin-bottom:4px}
+.we{background:var(--fz-bg);border:1px solid var(--fz);border-left:5px solid var(--fz);border-radius:6px;padding:12px 18px;margin:14px 0}
+.we .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fz);margin:0 0 6px}
+.we .lab code,.we .lab a{text-transform:none;letter-spacing:0}
+.toy{background:var(--open-bg);border:1px dashed var(--open);border-radius:6px;padding:12px 18px;margin:14px 0}
+.toy .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-big{font-size:22px;font-weight:700;fill:var(--ink2)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.4}
+.sv-boxA{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-boxF{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.4}
+.sv-boxO{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-grid{stroke:var(--line);stroke-width:1}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-pt{fill:var(--plane-line)}
+.sv-pt3{fill:var(--accent)}
+.sv-named{fill:var(--minus)}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-head{fill:var(--ink2)}
+.sv-dash{stroke:var(--open);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.sv-cell{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.sv-hdr{fill:var(--plane);stroke:var(--line);stroke-width:1}
+.sv-s1{fill:var(--s1)} .sv-s2{fill:var(--s2)} .sv-s3{fill:var(--s3)} .sv-s4{fill:var(--s4)} .sv-s5{fill:var(--s5)} .sv-s6{fill:var(--s6)} .sv-s7{fill:var(--s7)}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:22%}
+#s5-table th:nth-child(3){width:26%}
+#s5-table th:nth-child(4){width:15%}
+#s5-table th:nth-child(5){width:12%}
+#s5-table td{overflow-wrap:anywhere}
+#s5-table .pill{white-space:normal}
+#s5-table code{font-size:11.5px}
+.sv-ring{fill:none;stroke:var(--plane-line);stroke-width:1.4}
+.sv-ringA{fill:none;stroke:var(--minus);stroke-width:2.2}
+.sv-bar{fill:var(--accent)}
+.sv-barN{fill:var(--minus)}
+.sv-barM{fill:none;stroke:var(--open);stroke-width:2;stroke-dasharray:5 3}
+.sv-open{fill:var(--surface);stroke:var(--ink2);stroke-width:1.6}
+.sv-fill{fill:var(--accent);stroke:var(--accent);stroke-width:1.6}
+.spin1{transform-box:view-box;transform-origin:110px 120px;animation:qd-ccw 6s linear infinite}
+.spin2{transform-box:view-box;transform-origin:330px 120px;animation:qd-cw 3s linear infinite}
+.spin3{transform-box:view-box;transform-origin:550px 120px;animation:qd-cw 2s linear infinite}
+@keyframes qd-ccw{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@keyframes qd-cw{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.spin1,.spin2,.spin3{animation:none}}
+.gate td:first-child{white-space:nowrap}
+pre.src code{background:none;padding:0;border-radius:0;font:inherit;overflow-wrap:normal}
+</style>
+</head>
+<body>
+<main>
+<h2 id="against">Exactly where this goes against established physics</h2>
+<p>Each entry states the premise of established physics as that physics holds it, in its own domain; then what this document says; the mathematics that carries it; why the burden is on the premise; and the observation that could decide. Agreement is never a result here: where the two give the same thing, one sentence says so. The up's seven entries hold for the down as the same statements (<a class="wc" href="../quark-up/SPEC.md"><code>quark-up</code></a>, its block on established physics); the entries below give the down's values and what the down adds. None of them touches the step that merges the frames' values into one causal boundary.</p>
+
+<div class="e" id="E1"><h3>E1 · A fixed fractional charge of −1/3 carried by each down quark</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> Each down quark is a constituent of the hadron and carries its own fixed charge −1/3 e, a property of the constituent itself; the neutron holds two of them and an up quark.</dd>
+<dt>2. This document says</dt><dd>The same value comes out, and the same whole charges. Beyond it: −1/3 is the reading at mode two of one of three spectra with the same whole charge (the neutron's thirds); the halves read +1/2 there and a single line reads 0. The value is fixed on whole charges by two routes, not derived; the Δ family alone does not fix it (<a href="#s7-3">7.3</a>).</dd>
+<dt>3. Our mathematics</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L264"><code>sine_coeff</code></a> and <code class="np">circle</code>, with their instance <code class="np">neutron_discriminator</code> (<a href="#p3-2">3.2</a>); <code class="np">two_and_one</code>, <code class="np">family_law</code>, <code class="np">five_member_keeps_rows</code> (<a href="#p3-3">3.3</a>).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The premise puts the value in the constituent. On file, no registration reads a share inside a tagged whole, the value is fixed only through whole charges, and the same whole charge admits spectra that read +1/2 or 0 at the same mode. A value that belongs to the constituent is a further premise that no observation on file carries.</dd>
+<dt>5. What would decide</dt><dd>An observation on whole systems whose value depends on which spectrum a whole holds: none named yet. A tagged modal reading (DN-T12) is not an anchor (correction 11): how an outside probe registers an internal mode is not yet understood. The derivation that would fix the size is the joint closing with m from the electric Form (<a class="tcl" href="#card-c8">THIRDS (c8)</a> <span class="pill tc">TO COME</span>).</dd></dl></div>
+
+<div class="e" id="E2"><h3>E2 · Up and down as an isospin doublet, told apart by I₃ and their rest amounts</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> The up and down quarks form a doublet of isospin, told apart by the third component I₃ = +1/2 and −1/2 and by their own rest amounts, quoted in a scheme.</dd>
+<dt>2. This document says</dt><dd>Up and down differ by one whole electric unit; the whole turn, the colour reflection, the flavour energy, spin, inertia and the tidal receiver do not tell them apart on file: the down's statements on those spaces are the up's propositions, word for word.</dd>
+<dt>3. Our mathematics</dt><dd><code class="np">unit_step</code> with <code class="np">family_law</code> (<a href="#p3-7">3.7</a>); <code class="np">signed_turns</code> (the same multiplier, <a href="#p3-4">3.4</a>); the seven propositions proved again (<a href="#s7-8">7.8</a>).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The premise adds a quantum number and a rest amount for each type. On file, the one reading that separates the two shares is the one electric unit; a second separating reading would be a further premise, and no observation on file reads a share's own rest amount (<a href="#E3">E3</a>).</dd>
+<dt>5. What would decide</dt><dd>DN-T2: the unit spacing of the whole charges in every classified multiplet.</dd></dl></div>
+
+<div class="e" id="E3"><h3>E3 · The down's rest amount as a constant of a Lagrangian, quoted in a scheme</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> The down quark has its own rest amount, a constant of the Lagrangian, quoted at a scale in a renormalization scheme.</dd>
+<dt>2. This document says</dt><dd>No eligible anchor is on file. The share's energy is an allocation inside the whole, and a reading of the whole's centre leaves that allocation free at a fixed total (DN-G10).</dd>
+<dt>3. Our mathematics</dt><dd><code class="np">allocation</code> and the up's inertia proposition (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Inertia.lean#L967"><code>standing_wave_closed</code></a>; <a href="#p3-6">3.6</a>).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>A scheme-quoted constant is a number of a model, not a reading of a whole on file; the readings on file fix only the whole's total.</dd>
+<dt>5. What would decide</dt><dd>The electric store of a tagged whole read apart from its other stores.</dd></dl></div>
+
+<div class="e" id="E4"><h3>E4 · Annihilation as the cancellation of the pair</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> A quark and its antiquark annihilate: the pair cancels, and its energy leaves as other particles.</dd>
+<dt>2. This document says</dt><dd>A down share and an antidown share in one mode, with equal radii and opposite senses, cancel their charges and add their energies, at every relative phase (DN-8). The complete negative of a share, which cancels its wave and so its energy, reads the same charge: the decoder J = μ(X₁V₂ − X₂V₁) is unchanged when X and V both change sign (from the decoder's definition, <a href="#s6">Section 6</a>; no Lean statement of it is on file).</dd>
+<dt>3. Our mathematics</dt><dd><code class="np">paired_circles</code> (<a href="#p3-10">3.10</a>).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The premise joins two things that the mathematics separates: on one mode, cancelling the charge keeps the sum of the energies, and cancelling the energy keeps the charge. What carries the energy off after a collapse is the Collapse's, and its workings are out of scope; the totals are kept on every branch (<a href="#p3-8">3.8</a>).</dd>
+<dt>5. What would decide</dt><dd>The energy carried off from a neutral whole with down and antidown content.</dd></dl></div>
+
+<div class="e" id="E5"><h3>E5 · K⁰–K̄⁰ and B⁰–B̄⁰: a change of tag at fixed charge</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> A neutral meson with down content turns into its antimeson in flight and back, at a rate fixed by the weak interaction.</dd>
+<dt>2. This document says</dt><dd>As built, the rate is zero: between collapses each mode keeps its reading and its energy, and a pure flavour mode keeps its energy. What changes the pairing of electric shares with flavour sectors is not yet understood (DN-G12).</dd>
+<dt>3. Our mathematics</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L630"><code>modal_persistence_closed</code></a> (the down's copy <code class="np">persistence</code>); the flavour proposition <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Flavour.lean#L1292"><code>pure_mode_closed</code></a> (the down's copy <code class="np">pure_energy</code>; <a href="#p3-5">3.5</a>).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The premise needs a change of pairing between collapses. Nothing on file carries one: every change on file is a collapse, and the readings are kept between collapses.</dd>
+<dt>5. What would decide</dt><dd>CPLEAR's and BABAR's time-dependent tag data.</dd></dl></div>
+
+<div class="e" id="E6"><h3>E6 · General relativity: universality of free fall; a change carried at the speed of light</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> General relativity holds that every body at the same place, let go with the same velocity, follows the same path whatever its composition (universality of free fall), and that a change of the sources is carried outward at the speed of light.</dd>
+<dt>2. This document says</dt><dd>The share's fall and its changes are the up's rows, the same statements: equal fall for every carrier of energy from the conservation laws; every change at once. The down adds one test, DN-T10: free fall of bodies with different down content per nucleon.</dd>
+<dt>3. Our mathematics</dt><dd><a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-ii">Document 6, 3.5 (ii)</a> and <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-iv">(iv)</a>: in every arrangement that does not change in time, every carrier of energy in free motion at zero velocity relative to a platform has the acceleration −a = −C²∇ln f there, "the rest amount does not enter"; the tidal term of the up's 3.6, <code class="np">tide</code> (the up's <code class="np">tidal_reading_closed</code>); A3 item 4, every change at once (Document 5).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>Equal fall is derived here from the conservation laws; the premise of universality corresponds to λ<sub>G</sub> = 0 in the up's tidal term, which no conservation argument supplies. For a change carried outward at a finite speed: Document 5 shows, on its hypothesis that only the bodies and light hold energy with the potential energy a function of the places at that moment, that a delayed law does not keep the amount of energy the same at every moment after such a change (its Theorem B, with the condition its Lean statement carries); the burden is on the premise of a delay. For the single-parent split of 3.8 the two give the same timing, so that split has no bearing on the premise.</dd>
+<dt>5. What would decide</dt><dd>DN-T10: the fall of bodies of different neutron fraction, so of different down content per nucleon on the comparison dictionary (IMPORT). One observation of that kind is on file, MICROSCOPE 2022: η(Ti, Pt) = [−1.5 ± 2.3 (stat) ± 1.5 (syst)] × 10⁻¹⁵ (OC-25, through its reduction); what it bounds on λ<sub>G</sub> is not yet computed (held by <a class="wc" href="../space-gravitational-coupling/SPEC.md"><code>space-gravitational-coupling</code></a>). And the up's: bodies with different s<sub>G</sub> let go at matched orientation in an independently measured varying tide (AN-9); onsets on registered clocks at separated participants.</dd></dl></div>
+
+</main></body></html>

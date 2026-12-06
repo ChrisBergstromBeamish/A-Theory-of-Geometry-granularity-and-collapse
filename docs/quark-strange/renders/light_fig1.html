@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The strange quark</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --s1:#2f5d8a; --s2:#8a3f6b; --s3:#2e6b3f; --s4:#8a5a12; --s5:#5b4a8a; --s6:#1f6a70; --s7:#b0412e;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+blockquote.approved{margin:10px 0 14px;padding:8px 14px;border-left:4px solid var(--fixed);background:var(--fixed-bg);border-radius:4px}
+blockquote.approved .who{display:block;font:600 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fixed);margin-bottom:4px}
+.we{background:var(--fz-bg);border:1px solid var(--fz);border-left:5px solid var(--fz);border-radius:6px;padding:12px 18px;margin:14px 0}
+.we .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fz);margin:0 0 6px}
+.we .lab code,.we .lab a{text-transform:none;letter-spacing:0}
+.toy{background:var(--open-bg);border:1px dashed var(--open);border-radius:6px;padding:12px 18px;margin:14px 0}
+.toy .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+pre.src code{background:none;padding:0;border-radius:0;font:inherit;overflow-wrap:normal}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-big{font-size:22px;font-weight:700;fill:var(--ink2)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.4}
+.sv-boxA{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-boxF{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.4}
+.sv-boxO{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-grid{stroke:var(--line);stroke-width:1}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-pt{fill:var(--plane-line)}
+.sv-pt3{fill:var(--accent)}
+.sv-named{fill:var(--minus)}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-head{fill:var(--ink2)}
+.sv-dash{stroke:var(--open);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.sv-cell{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.sv-hdr{fill:var(--plane);stroke:var(--line);stroke-width:1}
+.sv-s1{fill:var(--s1)} .sv-s2{fill:var(--s2)} .sv-s3{fill:var(--s3)} .sv-s4{fill:var(--s4)} .sv-s5{fill:var(--s5)} .sv-s6{fill:var(--s6)} .sv-s7{fill:var(--s7)}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:19%}
+#s5-table th:nth-child(3){width:21%}
+#s5-table th:nth-child(4){width:12%}
+#s5-table th:nth-child(5){width:11%}
+#s5-table th:nth-child(6){width:16%}
+.sv-mode1{stroke:var(--s1);stroke-width:2.2;fill:none}
+.sv-mode2{stroke:var(--s2);stroke-width:2.2;fill:none}
+.sv-mode2n{stroke:var(--s2);stroke-width:2.2;fill:none;stroke-dasharray:6 4}
+.sv-flav{stroke:var(--s4);stroke-width:2.4;fill:none}
+.sv-prod{stroke:var(--minus);stroke-width:2.6;fill:none}
+.sv-arr1{fill:var(--s1)} .sv-arr2{fill:var(--s2)} .sv-arrp{fill:var(--minus)}
+.sv-faint{stroke:var(--plane-line);stroke-width:1;fill:none;stroke-dasharray:3 3}
+.grid4 td,.grid4 th{text-align:center}
+.grid4 td:first-child,.grid4 th:first-child{text-align:left}
+@media (prefers-reduced-motion: reduce){ .anim{display:none} }
+#s5-table td{overflow-wrap:anywhere}
+#s5-table .pill{white-space:normal}
+#s5-table code{font-size:11.5px}
+</style>
+</head>
+<body>
+<main>
+<figure class="fig" id="fig1"><svg viewBox="0 0 880 360" role="img" aria-labelledby="fig1t fig1d">
+<title id="fig1t">The charged and the neutral two-mode whole on the electric interval</title>
+<desc id="fig1d">Two panels. Each shows the electric interval with its first two sine modes and their circulations, and bars of the circulation and the energy of each mode. The first mode carries sigma over three in both wholes; the second carries two sigma over three in the charged whole and minus sigma over three in the neutral one.</desc>
+<text x="30" y="26" class="sv-txt sv-b">Charged whole: total σ</text>
+<line x1="30" y1="110" x2="330" y2="110" class="sv-axis"/>
+<circle cx="30" cy="110" r="4" class="sv-pt3"/><circle cx="330" cy="110" r="4" class="sv-pt3"/>
+<path d="M30.00,110.00 L32.50,108.74 L35.00,107.49 L37.50,106.23 L40.00,104.98 L42.50,103.73 L45.00,102.49 L47.50,101.25 L50.00,100.02 L52.50,98.79 L55.00,97.58 L57.50,96.37 L60.00,95.17 L62.50,93.98 L65.00,92.80 L67.50,91.63 L70.00,90.48 L72.50,89.34 L75.00,88.21 L77.50,87.10 L80.00,86.00 L82.50,84.92 L85.00,83.86 L87.50,82.81 L90.00,81.79 L92.50,80.78 L95.00,79.79 L97.50,78.83 L100.00,77.88 L102.50,76.96 L105.00,76.06 L107.50,75.18 L110.00,74.33 L112.50,73.50 L115.00,72.70 L117.50,71.92 L120.00,71.17 L122.50,70.44 L125.00,69.74 L127.50,69.07 L130.00,68.43 L132.50,67.82 L135.00,67.23 L137.50,66.68 L140.00,66.15 L142.50,65.65 L145.00,65.19 L147.50,64.75 L150.00,64.35 L152.50,63.98 L155.00,63.64 L157.50,63.33 L160.00,63.05 L162.50,62.80 L165.00,62.59 L167.50,62.41 L170.00,62.26 L172.50,62.15 L175.00,62.07 L177.50,62.02 L180.00,62.00 L182.50,62.02 L185.00,62.07 L187.50,62.15 L190.00,62.26 L192.50,62.41 L195.00,62.59 L197.50,62.80 L200.00,63.05 L202.50,63.33 L205.00,63.64 L207.50,63.98 L210.00,64.35 L212.50,64.75 L215.00,65.19 L217.50,65.65 L220.00,66.15 L222.50,66.68 L225.00,67.23 L227.50,67.82 L230.00,68.43 L232.50,69.07 L235.00,69.74 L237.50,70.44 L240.00,71.17 L242.50,71.92 L245.00,72.70 L247.50,73.50 L250.00,74.33 L252.50,75.18 L255.00,76.06 L257.50,76.96 L260.00,77.88 L262.50,78.83 L265.00,79.79 L267.50,80.78 L270.00,81.79 L272.50,82.81 L275.00,83.86 L277.50,84.92 L280.00,86.00 L282.50,87.10 L285.00,88.21 L287.50,89.34 L290.00,90.48 L292.50,91.63 L295.00,92.80 L297.50,93.98 L300.00,95.17 L302.50,96.37 L305.00,97.58 L307.50,98.79 L310.00,100.02 L312.50,101.25 L315.00,102.49 L317.50,103.73 L320.00,104.98 L322.50,106.23 L325.00,107.49 L327.50,108.74 L330.00,110.00" class="sv-mode1"/>
+<path d="M30.00,110.00 L32.50,108.12 L35.00,106.24 L37.50,104.37 L40.00,102.52 L42.50,100.68 L45.00,98.88 L47.50,97.10 L50.00,95.36 L52.50,93.66 L55.00,92.00 L57.50,90.39 L60.00,88.84 L62.50,87.34 L65.00,85.91 L67.50,84.54 L70.00,83.25 L72.50,82.02 L75.00,80.88 L77.50,79.81 L80.00,78.82 L82.50,77.92 L85.00,77.11 L87.50,76.39 L90.00,75.76 L92.50,75.23 L95.00,74.79 L97.50,74.44 L100.00,74.20 L102.50,74.05 L105.00,74.00 L107.50,74.05 L110.00,74.20 L112.50,74.44 L115.00,74.79 L117.50,75.23 L120.00,75.76 L122.50,76.39 L125.00,77.11 L127.50,77.92 L130.00,78.82 L132.50,79.81 L135.00,80.88 L137.50,82.02 L140.00,83.25 L142.50,84.54 L145.00,85.91 L147.50,87.34 L150.00,88.84 L152.50,90.39 L155.00,92.00 L157.50,93.66 L160.00,95.36 L162.50,97.10 L165.00,98.88 L167.50,100.68 L170.00,102.52 L172.50,104.37 L175.00,106.24 L177.50,108.12 L180.00,110.00 L182.50,111.88 L185.00,113.76 L187.50,115.63 L190.00,117.48 L192.50,119.32 L195.00,121.12 L197.50,122.90 L200.00,124.64 L202.50,126.34 L205.00,128.00 L207.50,129.61 L210.00,131.16 L212.50,132.66 L215.00,134.09 L217.50,135.46 L220.00,136.75 L222.50,137.98 L225.00,139.12 L227.50,140.19 L230.00,141.18 L232.50,142.08 L235.00,142.89 L237.50,143.61 L240.00,144.24 L242.50,144.77 L245.00,145.21 L247.50,145.56 L250.00,145.80 L252.50,145.95 L255.00,146.00 L257.50,145.95 L260.00,145.80 L262.50,145.56 L265.00,145.21 L267.50,144.77 L270.00,144.24 L272.50,143.61 L275.00,142.89 L277.50,142.08 L280.00,141.18 L282.50,140.19 L285.00,139.12 L287.50,137.98 L290.00,136.75 L292.50,135.46 L295.00,134.09 L297.50,132.66 L300.00,131.16 L302.50,129.61 L305.00,128.00 L307.50,126.34 L310.00,124.64 L312.50,122.90 L315.00,121.12 L317.50,119.32 L320.00,117.48 L322.50,115.63 L325.00,113.76 L327.50,111.88 L330.00,110.00" class="sv-mode2"/>
+<text x="26" y="132" class="sv-txt sv-mut">0</text>
+<text x="326" y="132" class="sv-txt sv-mut">L</text>
+<text x="180" y="52" class="sv-txt" style="fill:var(--s1)">mode 1, sense σ</text>
+<text x="180" y="168" class="sv-txt" style="fill:var(--s2)">mode 2, sense σ</text>
+<line x1="30" y1="290" x2="410" y2="290" class="sv-grid"/>
+<text x="30" y="200" class="sv-txt sv-mut">circulation J<tspan dy="4" font-size="10">n</tspan></text>
+<text x="230" y="200" class="sv-txt sv-mut">energy n|J<tspan dy="4" font-size="10">n</tspan>|</text>
+<rect x="50.0" y="270.0" width="34.0" height="20.0" class="sv-s1"/>
+<text x="50" y="308" class="sv-txt">σ/3</text>
+<rect x="250.0" y="275.0" width="34.0" height="15.0" class="sv-s1"/>
+<text x="248" y="308" class="sv-txt">|σ|/3</text>
+<rect x="120.0" y="250.0" width="34.0" height="40.0" class="sv-s2"/>
+<text x="120" y="308" class="sv-txt">2σ/3</text>
+<rect x="320.0" y="230.0" width="34.0" height="60.0" class="sv-s2"/>
+<text x="318" y="308" class="sv-txt">4|σ|/3</text>
+<text x="30" y="345" class="sv-txt sv-b">first mode reads σ/3 · total energy 5|σ|/3</text>
+<text x="470" y="26" class="sv-txt sv-b">Neutral whole: total 0</text>
+<line x1="470" y1="110" x2="770" y2="110" class="sv-axis"/>
+<circle cx="470" cy="110" r="4" class="sv-pt3"/><circle cx="770" cy="110" r="4" class="sv-pt3"/>
+<path d="M470.00,110.00 L472.50,108.74 L475.00,107.49 L477.50,106.23 L480.00,104.98 L482.50,103.73 L485.00,102.49 L487.50,101.25 L490.00,100.02 L492.50,98.79 L495.00,97.58 L497.50,96.37 L500.00,95.17 L502.50,93.98 L505.00,92.80 L507.50,91.63 L510.00,90.48 L512.50,89.34 L515.00,88.21 L517.50,87.10 L520.00,86.00 L522.50,84.92 L525.00,83.86 L527.50,82.81 L530.00,81.79 L532.50,80.78 L535.00,79.79 L537.50,78.83 L540.00,77.88 L542.50,76.96 L545.00,76.06 L547.50,75.18 L550.00,74.33 L552.50,73.50 L555.00,72.70 L557.50,71.92 L560.00,71.17 L562.50,70.44 L565.00,69.74 L567.50,69.07 L570.00,68.43 L572.50,67.82 L575.00,67.23 L577.50,66.68 L580.00,66.15 L582.50,65.65 L585.00,65.19 L587.50,64.75 L590.00,64.35 L592.50,63.98 L595.00,63.64 L597.50,63.33 L600.00,63.05 L602.50,62.80 L605.00,62.59 L607.50,62.41 L610.00,62.26 L612.50,62.15 L615.00,62.07 L617.50,62.02 L620.00,62.00 L622.50,62.02 L625.00,62.07 L627.50,62.15 L630.00,62.26 L632.50,62.41 L635.00,62.59 L637.50,62.80 L640.00,63.05 L642.50,63.33 L645.00,63.64 L647.50,63.98 L650.00,64.35 L652.50,64.75 L655.00,65.19 L657.50,65.65 L660.00,66.15 L662.50,66.68 L665.00,67.23 L667.50,67.82 L670.00,68.43 L672.50,69.07 L675.00,69.74 L677.50,70.44 L680.00,71.17 L682.50,71.92 L685.00,72.70 L687.50,73.50 L690.00,74.33 L692.50,75.18 L695.00,76.06 L697.50,76.96 L700.00,77.88 L702.50,78.83 L705.00,79.79 L707.50,80.78 L710.00,81.79 L712.50,82.81 L715.00,83.86 L717.50,84.92 L720.00,86.00 L722.50,87.10 L725.00,88.21 L727.50,89.34 L730.00,90.48 L732.50,91.63 L735.00,92.80 L737.50,93.98 L740.00,95.17 L742.50,96.37 L745.00,97.58 L747.50,98.79 L750.00,100.02 L752.50,101.25 L755.00,102.49 L757.50,103.73 L760.00,104.98 L762.50,106.23 L765.00,107.49 L767.50,108.74 L770.00,110.00" class="sv-mode1"/>
+<path d="M470.00,110.00 L472.50,111.88 L475.00,113.76 L477.50,115.63 L480.00,117.48 L482.50,119.32 L485.00,121.12 L487.50,122.90 L490.00,124.64 L492.50,126.34 L495.00,128.00 L497.50,129.61 L500.00,131.16 L502.50,132.66 L505.00,134.09 L507.50,135.46 L510.00,136.75 L512.50,137.98 L515.00,139.12 L517.50,140.19 L520.00,141.18 L522.50,142.08 L525.00,142.89 L527.50,143.61 L530.00,144.24 L532.50,144.77 L535.00,145.21 L537.50,145.56 L540.00,145.80 L542.50,145.95 L545.00,146.00 L547.50,145.95 L550.00,145.80 L552.50,145.56 L555.00,145.21 L557.50,144.77 L560.00,144.24 L562.50,143.61 L565.00,142.89 L567.50,142.08 L570.00,141.18 L572.50,140.19 L575.00,139.12 L577.50,137.98 L580.00,136.75 L582.50,135.46 L585.00,134.09 L587.50,132.66 L590.00,131.16 L592.50,129.61 L595.00,128.00 L597.50,126.34 L600.00,124.64 L602.50,122.90 L605.00,121.12 L607.50,119.32 L610.00,117.48 L612.50,115.63 L615.00,113.76 L617.50,111.88 L620.00,110.00 L622.50,108.12 L625.00,106.24 L627.50,104.37 L630.00,102.52 L632.50,100.68 L635.00,98.88 L637.50,97.10 L640.00,95.36 L642.50,93.66 L645.00,92.00 L647.50,90.39 L650.00,88.84 L652.50,87.34 L655.00,85.91 L657.50,84.54 L660.00,83.25 L662.50,82.02 L665.00,80.88 L667.50,79.81 L670.00,78.82 L672.50,77.92 L675.00,77.11 L677.50,76.39 L680.00,75.76 L682.50,75.23 L685.00,74.79 L687.50,74.44 L690.00,74.20 L692.50,74.05 L695.00,74.00 L697.50,74.05 L700.00,74.20 L702.50,74.44 L705.00,74.79 L707.50,75.23 L710.00,75.76 L712.50,76.39 L715.00,77.11 L717.50,77.92 L720.00,78.82 L722.50,79.81 L725.00,80.88 L727.50,82.02 L730.00,83.25 L732.50,84.54 L735.00,85.91 L737.50,87.34 L740.00,88.84 L742.50,90.39 L745.00,92.00 L747.50,93.66 L750.00,95.36 L752.50,97.10 L755.00,98.88 L757.50,100.68 L760.00,102.52 L762.50,104.37 L765.00,106.24 L767.50,108.12 L770.00,110.00" class="sv-mode2n"/>
+<text x="466" y="132" class="sv-txt sv-mut">0</text>
+<text x="766" y="132" class="sv-txt sv-mut">L</text>
+<text x="620" y="52" class="sv-txt" style="fill:var(--s1)">mode 1, sense σ</text>
+<text x="620" y="168" class="sv-txt" style="fill:var(--s2)">mode 2, sense −σ</text>
+<line x1="470" y1="290" x2="850" y2="290" class="sv-grid"/>
+<text x="470" y="200" class="sv-txt sv-mut">circulation J<tspan dy="4" font-size="10">n</tspan></text>
+<text x="670" y="200" class="sv-txt sv-mut">energy n|J<tspan dy="4" font-size="10">n</tspan>|</text>
+<rect x="490.0" y="270.0" width="34.0" height="20.0" class="sv-s1"/>
+<text x="490" y="308" class="sv-txt">σ/3</text>
+<rect x="690.0" y="275.0" width="34.0" height="15.0" class="sv-s1"/>
+<text x="688" y="308" class="sv-txt">|σ|/3</text>
+<rect x="560.0" y="290.0" width="34.0" height="20.0" class="sv-s2"/>
+<text x="560" y="326" class="sv-txt">−σ/3</text>
+<rect x="760.0" y="260.0" width="34.0" height="30.0" class="sv-s2"/>
+<text x="758" y="308" class="sv-txt">2|σ|/3</text>
+<text x="470" y="345" class="sv-txt sv-b">first mode reads σ/3 · total energy |σ|</text>
+</svg><figcaption>Picture 1 (adds no claim). The two wholes of <a href="#p3-2">3.2</a>, for every sign σ: the first mode of each reads σ/3 (<code class="np">Wholes.Lemma.first_mode</code>); the charged whole totals σ at energy 5|σ|/3, the neutral one 0 at energy |σ| (<code class="np">Wholes.Lemma.whole_accounts</code>); each mode on a circle has energy n|J<sub>n</sub>| (<code class="np">Down.Electric.Lemma.circle</code>). With σ = −1 these are the strange trial's values (worked example <a href="#we1">W1</a>). The bars are drawn to scale in units of |σ|.</figcaption></figure>
+</main></body></html>

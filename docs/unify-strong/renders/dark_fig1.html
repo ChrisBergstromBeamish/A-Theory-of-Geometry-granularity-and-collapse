@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>unify-strong · The complete quantum theory of the strong nuclear force (working document, first pass)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e; --minus-bg:#f7e5e1;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --s1:#2f5d8a; --s2:#8a3f6b; --s3:#2e6b3f; --s4:#8a5a12; --s5:#5b4a8a; --s6:#1f6a70; --s7:#b0412e;
+  --cross:#c08a1e;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481; --minus-bg:#3a221d;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+    --cross:#e6b86a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481; --minus-bg:#3a221d;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+  --cross:#e6b86a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:24px}
+li{margin:0 0 6px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--cross);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.we{background:var(--fz-bg);border:1px solid var(--fz);border-left:5px solid var(--fz);border-radius:6px;padding:12px 18px;margin:14px 0}
+.toy{background:var(--open-bg);border:1px dashed var(--open);border-radius:6px;padding:12px 18px;margin:14px 0}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.tw{overflow-x:auto}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.pl{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.fz{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.sc{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.ow{background:var(--minus-bg);color:var(--minus);border:1px dashed var(--minus)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card.stub{border-left-color:var(--minus);border-left-style:dashed}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-red{fill:var(--minus)}
+.sv-txt.sv-ok{fill:var(--fixed)}
+.sv-txt.sv-sm{font-size:11.5px}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.4}
+.sv-boxA{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-boxF{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.4}
+.sv-boxO{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-boxX{fill:var(--minus-bg);stroke:var(--minus);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-axis{stroke:var(--ink2);stroke-width:1.3;fill:none}
+.sv-grid{stroke:var(--line);stroke-width:1}
+.sv-whole{fill:none;stroke:var(--ink);stroke-width:2.4}
+.sv-w1{fill:none;stroke:var(--s1);stroke-width:1.8}
+.sv-w2{fill:none;stroke:var(--s2);stroke-width:1.8}
+.sv-w3{fill:none;stroke:var(--s3);stroke-width:1.8}
+.sv-cross{fill:var(--cross);opacity:.35}
+.sv-bar{fill:var(--accent)}
+.sv-barX{fill:var(--minus)}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-dash{stroke:var(--open);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.sv-head{fill:var(--ink2)}
+.sv-pass{fill:var(--fixed)}
+.sv-fail{fill:var(--minus)}
+.sv-blob1{fill:var(--s1);opacity:.28;stroke:var(--s1);stroke-width:1.4}
+.sv-blob2{fill:var(--s2);opacity:.28;stroke:var(--s2);stroke-width:1.4}
+.sv-ov{fill:var(--cross);opacity:.55}
+.anim .moveA{animation:meetA 9s ease-in-out infinite}
+.anim .moveB{animation:meetB 9s ease-in-out infinite}
+.anim .fuse{animation:fuseShow 9s ease-in-out infinite}
+.anim .bounce{animation:bounceShow 9s ease-in-out infinite}
+@keyframes meetA{0%{transform:translateX(0)}40%{transform:translateX(120px)}55%{transform:translateX(120px)}100%{transform:translateX(0)}}
+@keyframes meetB{0%{transform:translateX(0)}40%{transform:translateX(-120px)}55%{transform:translateX(-120px)}100%{transform:translateX(0)}}
+@keyframes fuseShow{0%,38%{opacity:.15}45%,70%{opacity:1}100%{opacity:.15}}
+@keyframes bounceShow{0%,38%{opacity:.15}45%,70%{opacity:1}100%{opacity:.15}}
+@media (prefers-reduced-motion: reduce){.anim .moveA,.anim .moveB,.anim .fuse,.anim .bounce{animation:none}}
+.small{font-size:14.5px;color:var(--ink2)}
+.obj{font-style:italic}
+#s5-table,#audit-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:20%}
+#s5-table th:nth-child(3){width:28%}
+#s5-table th:nth-child(4){width:14%}
+#s5-table th:nth-child(5){width:12%}
+#s5-table td,#audit-table td{overflow-wrap:anywhere}
+#s5-table .pill,#audit-table .pill{white-space:normal}
+#s5-table code,#audit-table code{font-size:11.5px}
+#audit-table th:nth-child(1){width:7%}
+#audit-table th:nth-child(2){width:25%}
+#audit-table th:nth-child(3){width:15%}
+@media (max-width:640px){h1{font-size:26px}}
+</style>
+</head>
+<body>
+<main>
+<figure class="fig" id="fig1">
+<svg viewBox="0 0 760 300" role="img" aria-labelledby="fig1t fig1d">
+<title id="fig1t">One whole, its shares, and the cross terms of its reading</title>
+<desc id="fig1d">Left: on one internal space, the whole's wave (dark) is the sum of three share waves (blue, purple, green). Right: the whole's quadratic reading as a bar equals the three shares' readings plus the cross terms, shaded. A note says the shares are seen, if at all, in a Fourier reading of the whole.</desc>
+<text x="20" y="22" class="sv-txt sv-b">On one internal space</text>
+<line x1="20" y1="150" x2="370" y2="150" class="sv-axis"/>
+<polyline class="sv-w1" points="20.0,150.0 25.0,145.4 30.0,141.0 35.0,136.6 40.0,132.6 45.0,128.8 50.0,125.4 55.0,122.5 60.0,120.1 65.0,118.2 70.0,116.9 75.0,116.1 80.0,116.0 85.0,116.5 90.0,117.7 95.0,119.4 100.0,121.6 105.0,124.4 110.0,127.6 115.0,131.3 120.0,135.2 125.0,139.5 130.0,143.9 135.0,148.5 140.0,153.0 145.0,157.6 150.0,161.9 155.0,166.1 160.0,170.0 165.0,173.5 170.0,176.6 175.0,179.2 180.0,181.3 185.0,182.8 190.0,183.7 195.0,184.0 200.0,183.7 205.0,182.8 210.0,181.3 215.0,179.2 220.0,176.6 225.0,173.5 230.0,170.0 235.0,166.1 240.0,161.9 245.0,157.6 250.0,153.0 255.0,148.5 260.0,143.9 265.0,139.5 270.0,135.2 275.0,131.3 280.0,127.6 285.0,124.4 290.0,121.6 295.0,119.4 300.0,117.7 305.0,116.5 310.0,116.0 315.0,116.1 320.0,116.9 325.0,118.2 330.0,120.1 335.0,122.5 340.0,125.4 345.0,128.8 350.0,132.6 355.0,136.6 360.0,141.0 365.0,145.4 370.0,150.0"/>
+<polyline class="sv-w2" points="20.0,150.0 25.0,145.5 30.0,141.3 35.0,137.5 40.0,134.4 45.0,132.0 50.0,130.5 55.0,130.0 60.0,130.5 65.0,132.0 70.0,134.4 75.0,137.5 80.0,141.3 85.0,145.5 90.0,150.0 95.0,154.5 100.0,158.7 105.0,162.5 110.0,165.6 115.0,168.0 120.0,169.5 125.0,170.0 130.0,169.5 135.0,168.0 140.0,165.6 145.0,162.5 150.0,158.7 155.0,154.5 160.0,150.0 165.0,145.5 170.0,141.3 175.0,137.5 180.0,134.4 185.0,132.0 190.0,130.5 195.0,130.0 200.0,130.5 205.0,132.0 210.0,134.4 215.0,137.5 220.0,141.3 225.0,145.5 230.0,150.0 235.0,154.5 240.0,158.7 245.0,162.5 250.0,165.6 255.0,168.0 260.0,169.5 265.0,170.0 270.0,169.5 275.0,168.0 280.0,165.6 285.0,162.5 290.0,158.7 295.0,154.5 300.0,150.0 305.0,145.5 310.0,141.3 315.0,137.5 320.0,134.4 325.0,132.0 330.0,130.5 335.0,130.0 340.0,130.5 345.0,132.0 350.0,134.4 355.0,137.5 360.0,141.3 365.0,145.5 370.0,150.0"/>
+<polyline class="sv-w3" points="20.0,150.0 25.0,148.9 30.0,147.8 35.0,146.8 40.0,145.7 45.0,144.7 50.0,143.6 55.0,142.6 60.0,141.6 65.0,140.6 70.0,139.6 75.0,138.6 80.0,137.7 85.0,136.8 90.0,135.9 95.0,135.0 100.0,134.2 105.0,133.4 110.0,132.7 115.0,131.9 120.0,131.2 125.0,130.6 130.0,130.0 135.0,129.4 140.0,128.9 145.0,128.4 150.0,127.9 155.0,127.5 160.0,127.2 165.0,126.9 170.0,126.6 175.0,126.4 180.0,126.2 185.0,126.1 190.0,126.0 195.0,126.0 200.0,126.0 205.0,126.1 210.0,126.2 215.0,126.4 220.0,126.6 225.0,126.9 230.0,127.2 235.0,127.5 240.0,127.9 245.0,128.4 250.0,128.9 255.0,129.4 260.0,130.0 265.0,130.6 270.0,131.2 275.0,131.9 280.0,132.7 285.0,133.4 290.0,134.2 295.0,135.0 300.0,135.9 305.0,136.8 310.0,137.7 315.0,138.6 320.0,139.6 325.0,140.6 330.0,141.6 335.0,142.6 340.0,143.6 345.0,144.7 350.0,145.7 355.0,146.8 360.0,147.8 365.0,148.9 370.0,150.0"/>
+<polyline class="sv-whole" points="20.0,150.0 25.0,139.9 30.0,130.1 35.0,120.9 40.0,112.6 45.0,105.4 50.0,99.5 55.0,95.1 60.0,92.1 65.0,90.7 70.0,90.8 75.0,92.3 80.0,95.0 85.0,98.9 90.0,103.6 95.0,108.9 100.0,114.5 105.0,120.3 110.0,125.9 115.0,131.2 120.0,136.0 125.0,140.1 130.0,143.4 135.0,145.9 140.0,147.6 145.0,148.4 150.0,148.6 155.0,148.1 160.0,147.2 165.0,145.9 170.0,144.5 175.0,143.1 180.0,141.8 185.0,140.9 190.0,140.2 195.0,140.0 200.0,140.2 205.0,140.9 210.0,141.8 215.0,143.1 220.0,144.5 225.0,145.9 230.0,147.2 235.0,148.1 240.0,148.6 245.0,148.4 250.0,147.6 255.0,145.9 260.0,143.4 265.0,140.1 270.0,136.0 275.0,131.2 280.0,125.9 285.0,120.3 290.0,114.5 295.0,108.9 300.0,103.6 305.0,98.9 310.0,95.0 315.0,92.3 320.0,90.8 325.0,90.7 330.0,92.1 335.0,95.1 340.0,99.5 345.0,105.4 350.0,112.6 355.0,120.9 360.0,130.1 365.0,139.9 370.0,150.0"/>
+<text x="24" y="270" class="sv-txt sv-sm sv-mut">the whole's wave (dark) = share 1 + share 2 + share 3</text>
+<text x="24" y="288" class="sv-txt sv-sm sv-mut">its shares seen, if at all, in a Fourier reading of the whole</text>
+<text x="410" y="22" class="sv-txt sv-b">The whole's reading Q</text>
+<line x1="410" y1="240" x2="740" y2="240" class="sv-axis"/>
+<rect x="430" y="60" width="54" height="180" class="sv-bar"/>
+<text x="457" y="258" text-anchor="middle" class="sv-txt sv-sm">Q(whole)</text>
+<text x="510" y="155" text-anchor="middle" class="sv-txt sv-b">=</text>
+<rect x="530" y="220" width="36" height="20" style="fill:var(--s1)"/>
+<rect x="572" y="220" width="36" height="20" style="fill:var(--s2)"/>
+<rect x="614" y="220" width="36" height="20" style="fill:var(--s3)"/>
+<text x="590" y="258" text-anchor="middle" class="sv-txt sv-sm">Σ Q(share)</text>
+<text x="667" y="155" text-anchor="middle" class="sv-txt sv-b">+</text>
+<rect x="684" y="80" width="44" height="160" class="sv-cross" style="stroke:var(--cross);stroke-width:1.4"/>
+<text x="706" y="258" text-anchor="middle" class="sv-txt sv-sm">cross terms</text>
+<text x="410" y="288" class="sv-txt sv-sm sv-mut">for N equal shares: each carries 1/N², the cross terms (N² − N)/N²</text>
+</svg>
+<figcaption><b>Picture 1.</b> A hadron read as one standing wave on every internal space, its quarks as shares of it. On a space whose reading is quadratic in the wave, the whole's reading is its shares' readings plus their cross terms (S-3, every finite family of shares; <a href="#p3-2">3.2</a>). Three shares are drawn; the statement holds for every number of shares. That the cross terms are "the overlap" is the author's hint, its definition to write at <code>geometry-where-when-what</code>. The picture carries no claim.</figcaption>
+</figure>
+</main></body></html>

@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The down quark</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --s1:#2f5d8a; --s2:#8a3f6b; --s3:#2e6b3f; --s4:#8a5a12; --s5:#5b4a8a; --s6:#1f6a70; --s7:#b0412e;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+blockquote.approved{margin:10px 0 14px;padding:8px 14px;border-left:4px solid var(--fixed);background:var(--fixed-bg);border-radius:4px}
+blockquote.approved .who{display:block;font:600 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fixed);margin-bottom:4px}
+.we{background:var(--fz-bg);border:1px solid var(--fz);border-left:5px solid var(--fz);border-radius:6px;padding:12px 18px;margin:14px 0}
+.we .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fz);margin:0 0 6px}
+.we .lab code,.we .lab a{text-transform:none;letter-spacing:0}
+.toy{background:var(--open-bg);border:1px dashed var(--open);border-radius:6px;padding:12px 18px;margin:14px 0}
+.toy .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-big{font-size:22px;font-weight:700;fill:var(--ink2)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.4}
+.sv-boxA{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-boxF{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.4}
+.sv-boxO{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-grid{stroke:var(--line);stroke-width:1}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-pt{fill:var(--plane-line)}
+.sv-pt3{fill:var(--accent)}
+.sv-named{fill:var(--minus)}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-head{fill:var(--ink2)}
+.sv-dash{stroke:var(--open);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.sv-cell{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.sv-hdr{fill:var(--plane);stroke:var(--line);stroke-width:1}
+.sv-s1{fill:var(--s1)} .sv-s2{fill:var(--s2)} .sv-s3{fill:var(--s3)} .sv-s4{fill:var(--s4)} .sv-s5{fill:var(--s5)} .sv-s6{fill:var(--s6)} .sv-s7{fill:var(--s7)}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:22%}
+#s5-table th:nth-child(3){width:26%}
+#s5-table th:nth-child(4){width:15%}
+#s5-table th:nth-child(5){width:12%}
+#s5-table td{overflow-wrap:anywhere}
+#s5-table .pill{white-space:normal}
+#s5-table code{font-size:11.5px}
+.sv-ring{fill:none;stroke:var(--plane-line);stroke-width:1.4}
+.sv-ringA{fill:none;stroke:var(--minus);stroke-width:2.2}
+.sv-bar{fill:var(--accent)}
+.sv-barN{fill:var(--minus)}
+.sv-barM{fill:none;stroke:var(--open);stroke-width:2;stroke-dasharray:5 3}
+.sv-open{fill:var(--surface);stroke:var(--ink2);stroke-width:1.6}
+.sv-fill{fill:var(--accent);stroke:var(--accent);stroke-width:1.6}
+.spin1{transform-box:view-box;transform-origin:110px 120px;animation:qd-ccw 6s linear infinite}
+.spin2{transform-box:view-box;transform-origin:330px 120px;animation:qd-cw 3s linear infinite}
+.spin3{transform-box:view-box;transform-origin:550px 120px;animation:qd-cw 2s linear infinite}
+@keyframes qd-ccw{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@keyframes qd-cw{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.spin1,.spin2,.spin3{animation:none}}
+.gate td:first-child{white-space:nowrap}
+pre.src code{background:none;padding:0;border-radius:0;font:inherit;overflow-wrap:normal}
+</style>
+</head>
+<body>
+<main>
+<section id="appxC">
+<h2>Appendix C. The Lean statements</h2>
+<p>Each cited declaration, copied character for character from its file (the statement, from its keyword to the ":=" that opens its proof; a definition whole), with its status, its class in the gate and its place. Docstrings are not printed.</p>
+<h3 id="cg-3-1">Point 3.1 · The observed wholes and the neutron&#x27;s three prepared spectra</h3>
+<div class="card" id="c-neutronModes"><h4><code>neutronModes</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · the neutron&#x27;s thirds preparation (DN-P18) · <code>quarks/Quarks/Down/Export.lean</code>, line 44 (patterns root, local only, not public)</p><pre class="src"><code>def neutronModes (t : ℝ) : ℕ → Mode
+  | 1 =&gt; circular 1 (2/3) 0 t
+  | 2 =&gt; circular 2 (-1/3) (π/2) t
+  | 3 =&gt; circular 3 (-1/3) π t
+  | _ =&gt; 0</code></pre></div>
+<div class="card" id="c-halfModes"><h4><code>halfModes</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · the halves preparation, the same whole charge · <code>quarks/Quarks/Down/Export.lean</code>, line 50 (patterns root, local only, not public)</p><pre class="src"><code>def halfModes (t : ℝ) : ℕ → Mode
+  | 1 =&gt; circular 1 (-1/2) 0 t
+  | 2 =&gt; circular 2 (1/2) 0 t
+  | _ =&gt; 0</code></pre></div>
+<div class="card" id="c-lineModes"><h4><code>lineModes</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · the one-line preparation, the same whole charge · <code>quarks/Quarks/Down/Export.lean</code>, line 55 (patterns root, local only, not public)</p><pre class="src"><code>def lineModes (A t : ℝ) : ℕ → Mode
+  | 1 =&gt; ![A * cos t, 0, -A * sin t, 0]
+  | _ =&gt; 0</code></pre></div>
+<div class="card" id="c-synthesize"><h4><code>synthesize</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · the whole wave as a finite sine series · <code>quarks/Quarks/Down/Export.lean</code>, line 35 (patterns root, local only, not public)</p><pre class="src"><code>def synthesize (m : ℕ → Mode) : WholeWave := fun j x =&gt;
+  ∑ n ∈ occupied, sin (n * π / π * x) * m n j</code></pre></div>
+<div class="card" id="c-projectAt"><h4><code>projectAt</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · the four sine integrals at mode k · <code>quarks/Quarks/Down/Export.lean</code>, line 39 (patterns root, local only, not public)</p><pre class="src"><code>def projectAt (k : ℕ) (w : WholeWave) : Mode := fun j =&gt;
+  2 / π * ∫ x in (0 : ℝ)..π, w j x * sin (k * π / π * x)</code></pre></div>
+<div class="card" id="c-preparedWave"><h4><code>preparedWave</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · <code>quarks/Quarks/Down/Export.lean</code>, line 59 (patterns root, local only, not public)</p><pre class="src"><code>def preparedWave : WholeWave := synthesize (neutronModes 0)
+def conjugate : WholeWave := synthesize (fun n =&gt; reflected (neutronModes 0 n))
+def downMode : Mode := circular 2 (-1/3) (π/2) 0
+def antidownMode : Mode := reflected (circular 2 (-1/3) (π/2) 0)</code></pre></div>
+<h3 id="cg-3-2">Point 3.2 · The reading at mode two</h3>
+<div class="card" id="c-sine_coeff"><h4><code>sine_coeff</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s; every finite set of positive modes · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L264"><code>quarks/Quarks/Up/Electric.lean</code>, line 264</a></p><pre class="src"><code>theorem sine_coeff {L : ℝ} (hL : 0 &lt; L) (S : Finset ℕ) (hS : ∀ n ∈ S, 0 &lt; n) (X : ℕ → ℝ) (m : ℕ)
+    (hm : 0 &lt; m) :
+    2 / L * ∫ x in (0:ℝ)..L, (∑ n ∈ S, sin (n * π / L * x) * X n) * sin (m * π / L * x) =
+      if m ∈ S then X m else 0</code></pre></div>
+<div class="card" id="c-signed_cosine_readout"><h4><code>signed_cosine_readout</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s 3.2, every finite superposition · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Spectra.lean#L907"><code>Patterns/Analysis/Spectra.lean</code>, line 907</a></p><pre class="src"><code>theorem signed_cosine_readout {α v L : ℝ} (hL : 0 &lt; L) (hv : 0 &lt; v) (S : Finset ℕ)
+    (hS : ∀ n ∈ S, 0 &lt; n) (a₁ a₂ d₁ d₂ : ℕ → ℝ) {k : ℕ} (hk : 0 &lt; k) :
+    periodAverage v L (weightedCirculation S a₁ a₂ d₁ d₂ α v L k) =
+      -(if k ∈ S then modalJ a₁ a₂ d₁ d₂ α v L k else 0) / 2</code></pre></div>
+<div class="card" id="c-modal_persistence_closed"><h4><code>modal_persistence_closed</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s frozen proposition · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L630"><code>quarks/Quarks/Up/Electric.lean</code>, line 630</a></p><pre class="src"><code>theorem modal_persistence_closed : Quarks.Up.Targets.Electric.modal_persistence_goal</code></pre></div>
+<div class="card" id="c-persistence"><h4><code>persistence</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, proved again here (becomes a call) · the up&#x27;s frozen proposition proved again (c1: a call) · <code>quarks/Quarks/Down/Electric.lean</code>, line 219 (patterns root, local only, not public)</p><pre class="src"><code>theorem persistence : Targets.Electric.modal_persistence_goal</code></pre></div>
+<div class="card" id="c-project_component"><h4><code>project_component</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · sine_coeff at the occupied modes {1, 2, 3}, every mode data · <code>quarks/Quarks/Down/Export.lean</code>, line 77 (patterns root, local only, not public)</p><pre class="src"><code>theorem project_component (m : ℕ → Mode) (k : ℕ) (mem : k ∈ occupied) :
+    projectAt k (synthesize m) = m k</code></pre></div>
+<div class="card" id="c-circle"><h4><code>circle</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every n &gt; 0, J, φ, t · <code>quarks/Quarks/Down/Electric.lean</code>, line 83 (patterns root, local only, not public)</p><pre class="src"><code>theorem circle (n : ℕ) (hn : 0 &lt; n) (J φ t : ℝ) :
+    modeJ 1 (circX n J φ t) (circV n J φ t) = J ∧
+    modeE 1 n (circX n J φ t) (circV n J φ t) = n * |J|</code></pre></div>
+<div class="card" id="c-circle_reading"><h4><code>circle_reading</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · circle in the four-entry encoding · <code>quarks/Quarks/Down/Export.lean</code>, line 86 (patterns root, local only, not public)</p><pre class="src"><code>theorem circle_reading (n : ℕ) (hn : 0 &lt; n) (j φ t : ℝ) : reading (circular n j φ t) = j</code></pre></div>
+<div class="card" id="c-decoder_reading"><h4><code>decoder_reading</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every mode: the registered decoder is the reading · <code>quarks/Quarks/Down/Export.lean</code>, line 122 (patterns root, local only, not public)</p><pre class="src"><code>theorem decoder_reading (m : Mode) :
+    Quarks.Core.Types.Electric.modeJ decoderUnit (m 0, m 1) (m 2, m 3) = reading m</code></pre></div>
+<div class="card" id="c-neutron_discriminator"><h4><code>neutron_discriminator</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · three chosen spectra at mode two · <code>quarks/Quarks/Down/Export.lean</code>, line 96 (patterns root, local only, not public)</p><pre class="src"><code>theorem neutron_discriminator (A t : ℝ) :
+    reading (projection (synthesize (neutronModes t))) = -1/3 ∧
+    reading (projection (synthesize (halfModes t))) = 1/2 ∧
+    reading (projection (synthesize (lineModes A t))) = 0</code></pre></div>
+<div class="card" id="c-same_whole_charge"><h4><code>same_whole_charge</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · three chosen spectra, the same whole charge · <code>quarks/Quarks/Down/Export.lean</code>, line 104 (patterns root, local only, not public)</p><pre class="src"><code>theorem same_whole_charge (A t : ℝ) :
+    (∑ n ∈ occupied, reading (neutronModes t n)) = 0 ∧
+    (∑ n ∈ occupied, reading (halfModes t n)) = 0 ∧
+    (∑ n ∈ occupied, reading (lineModes A t n)) = 0</code></pre></div>
+<div class="card" id="c-share_projection"><h4><code>share_projection</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · at the neutron&#x27;s prepared wave · <code>quarks/Quarks/Down/Export.lean</code>, line 114 (patterns root, local only, not public)</p><pre class="src"><code>theorem share_projection : projection preparedWave = downMode</code></pre></div>
+<div class="card" id="c-share_reading"><h4><code>share_reading</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · at the neutron&#x27;s prepared wave · <code>quarks/Quarks/Down/Export.lean</code>, line 142 (patterns root, local only, not public)</p><pre class="src"><code>theorem share_reading :
+    Quarks.Core.Types.Electric.modeJ decoderUnit shareX shareV = -third</code></pre></div>
+<div class="card" id="c-down"><h4><code>down</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: VERDICT (worked example) · DN-V1, the verdict (a worked example) · <code>quarks/Quarks/Down/Export.lean</code>, line 198 (patterns root, local only, not public)</p><pre class="src"><code>theorem down : Targets.Export.down_share_goal decoderUnit third shareX shareV</code></pre></div>
+<div class="card" id="c-down_share_goal"><h4><code>down_share_goal</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · DN-V1&#x27;s frozen statement · <code>quarks/Quarks/Down/Targets/Export.lean</code>, line 12 (patterns root, local only, not public)</p><pre class="src"><code>def down_share_goal (μ magnitude : ℝ) (X V : ℝ × ℝ) : Prop :=
+  0 &lt; magnitude ∧ Quarks.Core.Types.Electric.modeJ μ X V = -magnitude</code></pre></div>
+<div class="card" id="c-modeJ"><h4><code>modeJ</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · the registered electric decoder J = μ(X₁V₂ − X₂V₁) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Core/Types.lean#L96"><code>quarks/Quarks/Core/Types.lean</code>, line 96</a></p><pre class="src"><code>def modeJ (μ : ℝ) (X V : ℝ × ℝ) : ℝ := μ * eps X V</code></pre></div>
+<div class="card" id="c-modeE"><h4><code>modeE</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · the modal energy · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Core/Types.lean#L99"><code>quarks/Quarks/Core/Types.lean</code>, line 99</a></p><pre class="src"><code>def modeE (μ ω : ℝ) (X V : ℝ × ℝ) : ℝ := μ / 2 * (nsq V + ω ^ 2 * nsq X)</code></pre></div>
+<div class="card" id="c-circX"><h4><code>circX</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · a circular component of mode n carrying J · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Core/Types.lean#L108"><code>quarks/Quarks/Core/Types.lean</code>, line 108</a></p><pre class="src"><code>noncomputable def circX (n : ℕ) (J φ τ : ℝ) : ℝ × ℝ :=
+  (√(|J| / n) * cos (n * τ + φ), sense J * √(|J| / n) * sin (n * τ + φ))</code></pre></div>
+<h3 id="cg-3-3">Point 3.3 · The value of the share: two routes, and the least energy</h3>
+<div class="card" id="c-H_ADD"><h4><code>H_ADD</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · UNTRACED (DN-P17) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Core/Premises.lean#L466"><code>quarks/Quarks/Core/Premises.lean</code>, line 466</a></p><pre class="src"><code>def H_ADD (N : ℕ) (qu qd : ℝ) (Q : ℕ → ℝ) : Prop :=
+  qu = qd + 1 ∧ ∀ k : ℕ, k ≤ N → Q k = ((N : ℝ) - k) * qu + k * qd</code></pre></div>
+<div class="card" id="c-DN_exhaust"><h4><code>DN_exhaust</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · UNTRACED (the same premise as DELTA-EXHAUST) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Core/Premises.lean#L471"><code>quarks/Quarks/Core/Premises.lean</code>, line 471</a></p><pre class="src"><code>def DN_exhaust (N members : ℕ) : Prop := members = N + 1</code></pre></div>
+<div class="card" id="c-two_and_one"><h4><code>two_and_one</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · route A, every p, n, u, d · <code>quarks/Quarks/Down/Wholes.lean</code>, line 36 (patterns root, local only, not public)</p><pre class="src"><code>theorem two_and_one (p n u d : ℝ) (hp : p = 2 * u + d) (hn : n = u + 2 * d) :
+    u = (2 * p - n) / 3 ∧ d = (2 * n - p) / 3</code></pre></div>
+<div class="card" id="c-dn-nucleon_inverse"><h4><code>nucleon_inverse</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · two_and_one at the nucleons&#x27; charges · <code>quarks/Quarks/Down/Wholes.lean</code>, line 40 (patterns root, local only, not public)</p><pre class="src"><code>theorem nucleon_inverse (u d : ℝ) (hp : protonCharge = 2 * u + d) (hn : neutronCharge = u + 2 * d) :
+    u = 2/3 ∧ d = -1/3</code></pre></div>
+<div class="card" id="c-family_law"><h4><code>family_law</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · route B at every position: every N, k, u, d with u = d + 1 · <code>quarks/Quarks/Down/Electric.lean</code>, line 39 (patterns root, local only, not public)</p><pre class="src"><code>theorem family_law (N k : ℕ) (u d : ℝ) (spacing : u = d + 1) :
+    ((N : ℝ) - k) * u + k * d = N * u - k</code></pre></div>
+<div class="card" id="c-charge_at_position"><h4><code>charge_at_position</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · route B&#x27;s holder for the series (quark-attributes) · <code>particle-patterns/ParticlePatterns/Composition.lean</code>, line 57 (patterns root, local only, not public)</p><pre class="src"><code>theorem charge_at_position (N k : ℕ) (u d : ℚ) (step : u-d = 1) (hk : k ≤ N) :
+    ((N-k : ℕ) : ℚ) * u + k*d = N*u-k</code></pre></div>
+<div class="card" id="c-delta_share_identity"><h4><code>delta_share_identity</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L247"><code>Patterns/Finite/Algebra.lean</code>, line 247</a></p><pre class="src"><code>theorem delta_share_identity (N k Qu : ℚ) : (N - k) * Qu + k * (Qu - 1) = N * Qu - k</code></pre></div>
+<div class="card" id="c-family_inverse_goal"><h4><code>family_inverse_goal</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · DN-4&#x27;s frozen statement; c2&#x27;s output · <code>quarks/Quarks/Down/Targets/Electric.lean</code>, line 25 (patterns root, local only, not public)</p><pre class="src"><code>def family_inverse_goal (members shares : ℕ) (maximum minimum upper lower : ℝ) : Prop :=
+  members = shares + 1 ∧ 0 &lt; shares ∧ upper = maximum / shares ∧
+    lower = minimum / shares ∧ upper = lower + 1</code></pre></div>
+<div class="card" id="c-delta_inverse"><h4><code>delta_inverse</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: SPECIFIC · DN-4: fixed to four members; general form owed (c2) · <code>quarks/Quarks/Down/Electric.lean</code>, line 231 (patterns root, local only, not public)</p><pre class="src"><code>theorem delta_inverse (N : ℕ) (u d : ℝ) (other : ℕ → ℝ)
+    (add : H_ADD N u d (familyReadings other)) (exhaust : DN_exhaust N members) :
+    Targets.Electric.family_inverse_goal members N highest lowest u d</code></pre></div>
+<div class="card" id="c-real_delta_inverse"><h4><code>real_delta_inverse</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: SPECIFIC · the same instance, on file beside DN-4 · <code>particle-patterns/ParticlePatterns/Composition.lean</code>, line 29 (patterns root, local only, not public)</p><pre class="src"><code>theorem real_delta_inverse (N : ℕ) (u d : ℝ) (step : u-d = 1)
+    (family : (Finset.range (N+1)).image (fun k : ℕ =&gt; (N:ℝ)*u-k) = {2,1,0,-1}) :
+    (∀ k ≤ N, ((N-k : ℕ) : ℝ)*u+k*d = (N:ℝ)*u-k) ∧
+    N = 3 ∧ u = 2/3 ∧ d = -1/3 ∧ 2*u+d = 1 ∧ u+2*d = 0 ∧ u-d = 1</code></pre></div>
+<div class="card" id="c-four_positions"><h4><code>four_positions</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · the four Δ rows against (2/3, −1/3) · <code>quarks/Quarks/Down/Electric.lean</code>, line 43 (patterns root, local only, not public)</p><pre class="src"><code>theorem four_positions (other : ℕ → ℝ) (k : ℕ) (hk : k ≤ 3) :
+    familyReadings other k = (3 - (k : ℝ)) * (2 / 3) + k * (-1 / 3)</code></pre></div>
+<div class="card" id="c-family_realized"><h4><code>family_realized</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · both premises hold jointly on the four Δ rows · <code>quarks/Quarks/Down/Electric.lean</code>, line 48 (patterns root, local only, not public)</p><pre class="src"><code>theorem family_realized (other : ℕ → ℝ) :
+    H_ADD 3 (2/3) (-1/3) (familyReadings other) ∧ DN_exhaust 3 members</code></pre></div>
+<div class="card" id="c-third_is_family_share"><h4><code>third_is_family_share</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · DN-V1&#x27;s magnitude is the Δ inverse&#x27;s lower share · <code>quarks/Quarks/Down/Export.lean</code>, line 190 (patterns root, local only, not public)</p><pre class="src"><code>theorem third_is_family_share : -third = Wholes.lower</code></pre></div>
+<div class="card" id="c-incomplete_family"><h4><code>incomplete_family</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: SPECIFIC · four consecutive readings inside longer families · <code>quarks/Quarks/Down/Electric.lean</code>, line 53 (patterns root, local only, not public)</p><pre class="src"><code>theorem incomplete_family (k : ℕ) :
+    4 * (1 / 2 : ℝ) - k = 2 - k ∧
+    4 * (3 / 4 : ℝ) - (k + 1) = 2 - k</code></pre></div>
+<div class="card" id="c-five_member_upper"><h4><code>five_member_upper</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: SPECIFIC · a witness of DN-COVER (c2&#x27;s counterexample owed) · <code>quarks/Quarks/Down/Electric.lean</code>, line 59 (patterns root, local only, not public)</p><pre class="src"><code>theorem five_member_upper : Targets.Electric.family_inverse_goal 5 4 3 (-1) (3 / 4) (-1 / 4)</code></pre></div>
+<div class="card" id="c-five_member_lower"><h4><code>five_member_lower</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: SPECIFIC · a witness of DN-COVER (c2&#x27;s counterexample owed) · <code>quarks/Quarks/Down/Electric.lean</code>, line 63 (patterns root, local only, not public)</p><pre class="src"><code>theorem five_member_lower : Targets.Electric.family_inverse_goal 5 4 2 (-2) (1 / 2) (-1 / 2)</code></pre></div>
+<div class="card" id="c-five_member_keeps_rows"><h4><code>five_member_keeps_rows</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: SPECIFIC · both witnesses keep the four Δ readings · <code>quarks/Quarks/Down/Electric.lean</code>, line 69 (patterns root, local only, not public)</p><pre class="src"><code>theorem five_member_keeps_rows :
+    H_ADD 4 (3 / 4) (-1 / 4) (fun k =&gt; 3 - k) ∧ H_ADD 4 (1 / 2) (-1 / 2) (fun k =&gt; 2 - k)</code></pre></div>
+<div class="card" id="c-extensions_against_nucleon"><h4><code>extensions_against_nucleon</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: SPECIFIC · the proton&#x27;s reading excludes both witnesses · <code>quarks/Quarks/Down/Wholes.lean</code>, line 64 (patterns root, local only, not public)</p><pre class="src"><code>theorem extensions_against_nucleon :
+    2 * (3 / 4 : ℝ) + (-1 / 4) ≠ protonCharge ∧ 2 * (1 / 2 : ℝ) + (-1 / 2) ≠ protonCharge ∧
+      2 * upper + lower = protonCharge</code></pre></div>
+<div class="card" id="c-least_energy_whole_closed"><h4><code>least_energy_whole_closed</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s least-energy statement · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L774"><code>quarks/Quarks/Up/Electric.lean</code>, line 774</a></p><pre class="src"><code>theorem least_energy_whole_closed : Quarks.Up.Targets.Electric.least_energy_whole_goal</code></pre></div>
+<div class="card" id="c-modal_bound"><h4><code>modal_bound</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, proved again here (becomes a call) · the up&#x27;s bound proved again (c1) · <code>quarks/Quarks/Down/Electric.lean</code>, line 112 (patterns root, local only, not public)</p><pre class="src"><code>theorem modal_bound (ω : ℝ) (X V : ℝ × ℝ) :
+    ω * |modeJ 1 X V| ≤ modeE 1 ω X V</code></pre></div>
+<div class="card" id="c-sector_bound"><h4><code>sector_bound</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, proved again here (becomes a call) · the up&#x27;s bound proved again (c1) · <code>quarks/Quarks/Down/Electric.lean</code>, line 123 (patterns root, local only, not public)</p><pre class="src"><code>theorem sector_bound (S : Finset ℕ) (ω J E : ℕ → ℝ) (floor : ∀ n ∈ S, 1 ≤ ω n)
+    (modal : ∀ n ∈ S, ω n * |J n| ≤ E n) :
+    |∑ n ∈ S, J n| ≤ ∑ n ∈ S, E n</code></pre></div>
+<div class="card" id="c-finite_energy_bound"><h4><code>finite_energy_bound</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, proved again here (becomes a call) · the up&#x27;s bound proved again (c1) · <code>quarks/Quarks/Down/Electric.lean</code>, line 132 (patterns root, local only, not public)</p><pre class="src"><code>theorem finite_energy_bound (ω J E : ℕ → ℝ) (total : ℝ) (energy : HasSum E total)
+    (floor : ∀ n, 1 ≤ ω n) (modal : ∀ n, ω n * |J n| ≤ E n) :
+    Summable J ∧ |∑&#x27; n, J n| ≤ total</code></pre></div>
+<div class="card" id="c-all_down_energy"><h4><code>all_down_energy</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · the all-down whole: three thirds against one circle · <code>quarks/Quarks/Down/Electric.lean</code>, line 146 (patterns root, local only, not public)</p><pre class="src"><code>theorem all_down_energy (t : ℝ) :
+    (modeE 1 1 (circX 1 (-1/3) 0 t) (circV 1 (-1/3) 0 t) +
+     modeE 1 2 (circX 2 (-1/3) (π/2) t) (circV 2 (-1/3) (π/2) t) +
+     modeE 1 3 (circX 3 (-1/3) π t) (circV 3 (-1/3) π t) = 2) ∧
+    modeE 1 1 (circX 1 (-1) 0 t) (circV 1 (-1) 0 t) = 1</code></pre></div>
+<h3 id="cg-3-4">Point 3.4 · The whole turn</h3>
+<div class="card" id="c-WholeTurn"><h4><code>WholeTurn</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · the whole-turn test of the standing-wave axiom · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L49"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 49</a></p><pre class="src"><code>def WholeTurn (s Q : ℝ) : Prop := Complex.exp (((Q / s) * (2 * π) : ℝ) * Complex.I) = 1</code></pre></div>
+<div class="card" id="c-wholeTurn_iff"><h4><code>wholeTurn_iff</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · every s ≠ 0 · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 53</a></p><pre class="src"><code>theorem wholeTurn_iff {s Q : ℝ} (hs : s ≠ 0) : WholeTurn s Q ↔ ∃ n : ℤ, Q = n * s</code></pre></div>
+<div class="card" id="c-wave_exists_iff_wholeTurn"><h4><code>wave_exists_iff_wholeTurn</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s 3.4 · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 219</a></p><pre class="src"><code>theorem wave_exists_iff_wholeTurn {s J : ℝ} {R : TripRoutes}
+    (hR : TripPhase s (2 * π * J) R) : R.WaveExists ↔ WholeTurn s J</code></pre></div>
+<div class="card" id="c-returnMultiplier"><h4><code>returnMultiplier</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · e^{2πiJ/s} · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Core/Types.lean#L129"><code>quarks/Quarks/Core/Types.lean</code>, line 129</a></p><pre class="src"><code>noncomputable def returnMultiplier (J s : ℝ) : ℂ := Complex.exp (2 * π * Complex.I * ((J / s : ℝ) : ℂ))</code></pre></div>
+<div class="card" id="c-turn_form"><h4><code>turn_form</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every j · <code>quarks/Quarks/Down/Electric.lean</code>, line 160 (patterns root, local only, not public)</p><pre class="src"><code>theorem turn_form (j : ℝ) :
+    returnMultiplier j 1 = Complex.exp ((2 * π * j : ℝ) * Complex.I)</code></pre></div>
+<div class="card" id="c-integral_turn"><h4><code>integral_turn</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, proved again here (becomes a call) · wholeTurn_iff&#x27;s content at s = 1, on returnMultiplier · <code>quarks/Quarks/Down/Electric.lean</code>, line 167 (patterns root, local only, not public)</p><pre class="src"><code>theorem integral_turn (j : ℝ) :
+    returnMultiplier j 1 = 1 ↔ ∃ m : ℤ, j = (m : ℝ)</code></pre></div>
+<div class="card" id="c-net_turn"><h4><code>net_turn</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every U, D ∈ ℤ; to call net_count_integrality · <code>quarks/Quarks/Down/Electric.lean</code>, line 181 (patterns root, local only, not public)</p><pre class="src"><code>theorem net_turn (U D : ℤ) :
+    returnMultiplier ((2 * U - D : ℝ) / 3) 1 = 1 ↔ (3 : ℤ) ∣ U + D</code></pre></div>
+<div class="card" id="c-net_count_integrality"><h4><code>net_count_integrality</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · the series&#x27; one holder (quark-attributes c2) · <code>particle-patterns/ParticlePatterns/Composition.lean</code>, line 82 (patterns root, local only, not public)</p><pre class="src"><code>theorem net_count_integrality (u d : ℤ) :
+    (∃ m : ℤ, 2*u - d = 3*m) ↔ (∃ n : ℤ, u + d = 3*n)</code></pre></div>
+<div class="card" id="c-unit_ratio_turns"><h4><code>unit_ratio_turns</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · CONFINE-1; every m · <code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 76 (patterns root, local only, not public)</p><pre class="src"><code>theorem unit_ratio_turns (m : ℤ) :
+    (∀ u d : ℤ, (WholeTurn 1 (((m * (2 * u - d) : ℤ) : ℝ) / 3) ↔ 3 ∣ u + d)) ↔ ¬ 3 ∣ m</code></pre></div>
+<div class="card" id="c-signed_turns"><h4><code>signed_turns</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · integral_turn at 2/3, −1/3 and 1/3 · <code>quarks/Quarks/Down/Electric.lean</code>, line 195 (patterns root, local only, not public)</p><pre class="src"><code>theorem signed_turns :
+    returnMultiplier (2/3) 1 = returnMultiplier (-1/3) 1 ∧
+    returnMultiplier (-1/3) 1 ≠ 1 ∧ returnMultiplier (1/3) 1 ≠ 1 ∧
+    returnMultiplier (-1/3) 1 ≠ returnMultiplier (1/3) 1</code></pre></div>
+<div class="card" id="c-conjugate_multiplier"><h4><code>conjugate_multiplier</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · j = 1/3 of a statement true for every j (c1 widens) · <code>quarks/Quarks/Down/Electric.lean</code>, line 74 (patterns root, local only, not public)</p><pre class="src"><code>theorem conjugate_multiplier :
+    returnMultiplier (1 / 3) 1 = starRingEnd ℂ (returnMultiplier (-1 / 3) 1)</code></pre></div>
+<h3 id="cg-3-5">Point 3.5 · Colour, flavour and spin</h3>
+<div class="card" id="c-col-reflection_closed"><h4><code>reflection_closed</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s colour reflection · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1392"><code>quarks/Quarks/Up/Colour.lean</code>, line 1392</a></p><pre class="src"><code>theorem reflection_closed : Quarks.Up.Targets.Colour.reflection_goal</code></pre></div>
+<div class="card" id="c-reflection"><h4><code>reflection</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, proved again here (becomes a call) · the up&#x27;s colour proposition proved again (c1) · <code>quarks/Quarks/Down/Colour.lean</code>, line 27 (patterns root, local only, not public)</p><pre class="src"><code>theorem reflection : Targets.Colour.reflection_goal</code></pre></div>
+<div class="card" id="c-reflected_index"><h4><code>reflected_index</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every band · <code>quarks/Quarks/Down/Colour.lean</code>, line 12 (patterns root, local only, not public)</p><pre class="src"><code>theorem reflected_index (b : ℤ) : reflectBand (reflectBand b) = b</code></pre></div>
+<div class="card" id="c-reflected_band"><h4><code>reflected_band</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every band · <code>quarks/Quarks/Down/Colour.lean</code>, line 15 (patterns root, local only, not public)</p><pre class="src"><code>theorem reflected_band (b : ℤ) : band (reflectBand b) = -band b</code></pre></div>
+<div class="card" id="c-marked_line"><h4><code>marked_line</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · the down&#x27;s marked line, m = 3/2 · <code>quarks/Quarks/Down/Colour.lean</code>, line 20 (patterns root, local only, not public)</p><pre class="src"><code>theorem marked_line (a : ℂ) (amplitude : ‖a‖ ^ 2 = 1 / 54) :
+    lineE 1 2 1 a = 1/6 ∧ lineJ 1 2 1 a = 1/12</code></pre></div>
+<div class="card" id="c-pure_mode_closed"><h4><code>pure_mode_closed</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s flavour proposition · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Flavour.lean#L1292"><code>quarks/Quarks/Up/Flavour.lean</code>, line 1292</a></p><pre class="src"><code>theorem pure_mode_closed : Quarks.Up.Targets.Flavour.pure_mode_goal</code></pre></div>
+<div class="card" id="c-pure_energy"><h4><code>pure_energy</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, proved again here (becomes a call) · the up&#x27;s flavour proposition proved again (c1) · <code>quarks/Quarks/Down/Flavour.lean</code>, line 12 (patterns root, local only, not public)</p><pre class="src"><code>theorem pure_energy : Targets.Flavour.pure_mode_goal</code></pre></div>
+<div class="card" id="c-neutron_fractions"><h4><code>neutron_fractions</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every d, u, unit &gt; 0 · <code>quarks/Quarks/Down/Flavour.lean</code>, line 22 (patterns root, local only, not public)</p><pre class="src"><code>theorem neutron_fractions (d u unit : ℝ) (hd : 0 &lt; d) (hu : 0 &lt; u) (ha : 0 &lt; unit) :
+    (2 * d * unit) / (2 * d * unit + u * unit) = 2 * d / (2 * d + u) ∧
+    (u * unit) / (2 * d * unit + u * unit) = u / (2 * d + u)</code></pre></div>
+<div class="card" id="c-turn_closed"><h4><code>turn_closed</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s spin proposition · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Spin.lean#L506"><code>quarks/Quarks/Up/Spin.lean</code>, line 506</a></p><pre class="src"><code>theorem turn_closed : Quarks.Up.Targets.Spin.turn_goal</code></pre></div>
+<div class="card" id="c-whole_turn"><h4><code>whole_turn</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, proved again here (becomes a call) · the up&#x27;s spin proposition proved again (c1) · <code>quarks/Quarks/Down/Spin.lean</code>, line 12 (patterns root, local only, not public)</p><pre class="src"><code>theorem whole_turn : Targets.Spin.turn_goal</code></pre></div>
+<div class="card" id="c-coherent_thirds"><h4><code>coherent_thirds</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s (QS-06) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Spin.lean#L150"><code>quarks/Quarks/Up/Spin.lean</code>, line 150</a></p><pre class="src"><code>theorem coherent_thirds (b : Doublet) :
+    let u := scale (1 / 3) b
+    u + u + u = b ∧ 3 * action u = action b / 3 ∧ 3 * Sx u = Sx b / 3 ∧
+      3 * Sy u = Sy b / 3 ∧ 3 * Sz u = Sz b / 3</code></pre></div>
+<div class="card" id="c-dn-coherent_thirds"><h4><code>coherent_thirds</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, proved again here (becomes a call) · the up&#x27;s lemma proved again · <code>quarks/Quarks/Down/Spin.lean</code>, line 28 (patterns root, local only, not public)</p><pre class="src"><code>theorem coherent_thirds (b : Doublet) :
+    scale (1/3) b + scale (1/3) b + scale (1/3) b = b</code></pre></div>
+<div class="card" id="c-whole_wave_no_separate_up_spin"><h4><code>whole_wave_no_separate_up_spin</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s (QS-06) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Spin.lean#L214"><code>quarks/Quarks/Up/Spin.lean</code>, line 214</a></p><pre class="src"><code>theorem whole_wave_no_separate_up_spin (a b : Doublet)
+    (h : ∀ z : Doublet, action z = 1 →
+      linearPart a (scale Complex.I z) + lowestProfile b (scale Complex.I z) =
+        -Complex.I * (linearPart a z + lowestProfile b z)) :
+    (∀ c : Doublet, (∀ z : Doublet, action z = 1 →
+        linearPart a z + lowestProfile b z = lowestProfile c z) ↔ c = b) ∧
+    (¬ ∃ G : ({z : Doublet // action z = 1} → ℂ) → ℝ, ∀ u v w : Doublet, u + v + w = b →
+        G (fun z =&gt; linearPart a z.val + lowestProfile b z.val) = Sz u) ∧
+    (Sz b ≠ 0 → ¬ ∃ G : ({z : Doublet // action z = 1} → ℂ) → ℝ, ∀ x y w : ℝ,
+        0 &lt; x → 0 &lt; y → 0 &lt; w → x + y + w = 1 →
+        G (fun z =&gt; linearPart a z.val + lowestProfile b z.val) = Sz (scale x b))</code></pre></div>
+<div class="card" id="c-degree_three"><h4><code>degree_three</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · degree three of the spin sector · <code>quarks/Quarks/Down/Spin.lean</code>, line 34 (patterns root, local only, not public)</p><pre class="src"><code>theorem degree_three (Ω : ℝ) : freq Ω 3 = Ω * √15</code></pre></div>
+<h3 id="cg-3-6">Point 3.6 · Inertia and gravitational coupling</h3>
+<div class="card" id="c-standing_wave_closed"><h4><code>standing_wave_closed</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s inertia proposition · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Inertia.lean#L967"><code>quarks/Quarks/Up/Inertia.lean</code>, line 967</a></p><pre class="src"><code>theorem standing_wave_closed : Quarks.Up.Targets.Inertia.standing_wave_goal</code></pre></div>
+<div class="card" id="c-energy_range"><h4><code>energy_range</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, proved again here (becomes a call) · the up&#x27;s inertia proposition proved again (c1) · <code>quarks/Quarks/Down/Inertia.lean</code>, line 12 (patterns root, local only, not public)</p><pre class="src"><code>theorem energy_range : Targets.Inertia.standing_wave_goal</code></pre></div>
+<div class="card" id="c-allocation"><h4><code>allocation</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every left, right, shift · <code>quarks/Quarks/Down/Inertia.lean</code>, line 23 (patterns root, local only, not public)</p><pre class="src"><code>theorem allocation (left right shift : ℝ) :
+    (left + shift) + (right - shift) = left + right</code></pre></div>
+<div class="card" id="c-tidal_reading_closed"><h4><code>tidal_reading_closed</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s tidal proposition · <code>quarks/Quarks/Up/GravCoupling.lean</code>, line 215 (patterns root, local only, not public)</p><pre class="src"><code>theorem tidal_reading_closed : Targets.GravCoupling.tidal_reading_goal</code></pre></div>
+<div class="card" id="c-tide"><h4><code>tide</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, proved again here (becomes a call) · the up&#x27;s tidal proposition proved again (c1) · <code>quarks/Quarks/Down/GravCoupling.lean</code>, line 12 (patterns root, local only, not public)</p><pre class="src"><code>theorem tide : Targets.GravCoupling.tidal_reading_goal</code></pre></div>
+<h3 id="cg-3-7">Point 3.7 · Charge coupling: one whole unit</h3>
+<div class="card" id="c-signs"><h4><code>signs</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s receiver proposition · <code>quarks/Quarks/Up/ChargeCoupling.lean</code>, line 119 (patterns root, local only, not public)</p><pre class="src"><code>theorem signs : Targets.ChargeCoupling.signs_goal</code></pre></div>
+<div class="card" id="c-receiver_signs"><h4><code>receiver_signs</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, proved again here (becomes a call) · the up&#x27;s receiver proposition proved again (c1) · <code>quarks/Quarks/Down/ChargeCoupling.lean</code>, line 12 (patterns root, local only, not public)</p><pre class="src"><code>theorem receiver_signs : Targets.ChargeCoupling.signs_goal</code></pre></div>
+<div class="card" id="c-unit_step"><h4><code>unit_step</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every K, η, J, e (DN-7) · <code>quarks/Quarks/Down/ChargeCoupling.lean</code>, line 21 (patterns root, local only, not public)</p><pre class="src"><code>theorem unit_step (K η J e : ℝ) :
+    force K (J + e) η 0 - force K J η 0 = -(K * e * η)</code></pre></div>
+<div class="card" id="c-three_wholes"><h4><code>three_wholes</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · K = √3/8 at the whole charges 1, 0, −1 · <code>quarks/Quarks/Down/ChargeCoupling.lean</code>, line 26 (patterns root, local only, not public)</p><pre class="src"><code>theorem three_wholes :
+    force (√3/8) 1 1 0 = -(√3/8) ∧ force (√3/8) 0 1 0 = 0 ∧
+      force (√3/8) (-1) 1 0 = √3/8</code></pre></div>
+<h3 id="cg-3-8">Point 3.8 · The tests on every observed whole that holds a down</h3>
+<div class="card" id="c-family_controls_goal"><h4><code>family_controls_goal</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · DN-T3&#x27;s frozen statement · <code>quarks/Quarks/Down/Targets/Wholes.lean</code>, line 13 (patterns root, local only, not public)</p><pre class="src"><code>def family_controls_goal (upper lower proton neutron pionPlus pionMinus antiproton : ℝ) : Prop :=
+  proton = 2 * upper + lower ∧ neutron = upper + 2 * lower ∧
+    pionPlus = upper - lower ∧ pionMinus = lower - upper ∧ antiproton = -proton</code></pre></div>
+<div class="card" id="c-whole_charges"><h4><code>whole_charges</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: CONSTRAINT CHECK · DN-T3 on the Δ-inverse shares · <code>quarks/Quarks/Down/Wholes.lean</code>, line 26 (patterns root, local only, not public)</p><pre class="src"><code>theorem whole_charges : Targets.Wholes.family_controls_goal upper lower
+    protonCharge neutronCharge pionPlus pionMinus antiprotonCharge</code></pre></div>
+<div class="card" id="c-whole_charges_nucleon"><h4><code>whole_charges_nucleon</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: CONSTRAINT CHECK · DN-T3 on the nucleon route · <code>quarks/Quarks/Down/Wholes.lean</code>, line 54 (patterns root, local only, not public)</p><pre class="src"><code>theorem whole_charges_nucleon (u d : ℝ) (hp : protonCharge = 2 * u + d) (hn : neutronCharge = u + 2 * d) :
+    Targets.Wholes.family_controls_goal u d protonCharge neutronCharge pionPlus pionMinus antiprotonCharge</code></pre></div>
+<div class="card" id="c-controls_from_spacing"><h4><code>controls_from_spacing</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every u, d with u = d + 1 · <code>quarks/Quarks/Down/Wholes.lean</code>, line 44 (patterns root, local only, not public)</p><pre class="src"><code>theorem controls_from_spacing (u d : ℝ) (spacing : u = d + 1) :
+    u - d = 1 ∧ d - u = -1 ∧ -(2 * u + d) = 2 * (-u) + (-d)</code></pre></div>
+<div class="card" id="c-classified"><h4><code>classified</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: CONSTRAINT CHECK · the residual on the 41 classified rows (the up&#x27;s check again) · <code>quarks/Quarks/Down/Wholes.lean</code>, line 70 (patterns root, local only, not public)</p><pre class="src"><code>theorem classified (w : Whole) :
+    2 * Row.rosterQ w - Row.roster2I3 w - Row.rosterB w -
+      (Row.rosterS w + Row.rosterC w + Row.rosterBp w) = 0</code></pre></div>
+<div class="card" id="c-classified_residual"><h4><code>classified_residual</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the library&#x27;s; the one holder of the residual&#x27;s check · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L222"><code>Patterns/Finite/Roster.lean</code>, line 222</a></p><pre class="src"><code>theorem classified_residual : roster.all (fun e =&gt; 2 * e.q == e.r.sum) = true</code></pre></div>
+<div class="card" id="c-all_down_channel"><h4><code>all_down_channel</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: CONSTRAINT CHECK · the Δ⁻ → nπ⁻ endpoint rows · <code>quarks/Quarks/Down/Wholes.lean</code>, line 200 (patterns root, local only, not public)</p><pre class="src"><code>theorem all_down_channel :
+    (Row.rosterQ .H06d = Row.rosterQ .H01b + Row.rosterQ .H15c) ∧
+    (2 * Row.rosterB .H06d - Row.rosterQ .H06d + Row.rosterS .H06d + Row.rosterBp .H06d =
+      (2 * Row.rosterB .H01b - Row.rosterQ .H01b + Row.rosterS .H01b + Row.rosterBp .H01b) +
+      (2 * Row.rosterB .H15c - Row.rosterQ .H15c + Row.rosterS .H15c + Row.rosterBp .H15c)) ∧
+    (Row.rosterQ .H06d + Row.rosterB .H06d - Row.rosterC .H06d =
+      (Row.rosterQ .H01b + Row.rosterB .H01b - Row.rosterC .H01b) +
+      (Row.rosterQ .H15c + Row.rosterB .H15c - Row.rosterC .H15c)) ∧
+    2 * Row.rosterB .H06d - Row.rosterQ .H06d + Row.rosterS .H06d + Row.rosterBp .H06d = 3 ∧
+    Row.rosterB .H06d = Row.rosterB .H01b + Row.rosterB .H15c</code></pre></div>
+<div class="card" id="c-exclusive_slot"><h4><code>exclusive_slot</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every finite set of branches · <code>quarks/Quarks/Down/Wholes.lean</code>, line 163 (patterns root, local only, not public)</p><pre class="src"><code>theorem exclusive_slot {Ω : Type*} [Fintype Ω] (w : Ω → ℝ) (c : Ω → ℕ)
+    (hw : ∀ o, 0 ≤ w o) (total : ∑ o, w o = 1) (unit : ∑ o, w o * (c o : ℝ) = 1)
+    (excl : ∀ o, 0 &lt; w o → c o ≤ 1) (o : Ω) (live : 0 &lt; w o) : c o = 1</code></pre></div>
+<div class="card" id="c-carried_balance"><h4><code>carried_balance</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every finite set of branches and pieces · <code>quarks/Quarks/Down/Wholes.lean</code>, line 181 (patterns root, local only, not public)</p><pre class="src"><code>theorem carried_balance {Ω ι : Type*} [Fintype Ω] [Fintype ι]
+    (w : Ω → ℝ) (count : Ω → ι → ℕ) (value : ι → ℝ)
+    (hw : ∀ o, 0 ≤ w o) (total : ∑ o, w o = 1)
+    (perPiece : ∀ i, ∑ o, w o * (count o i : ℝ) = 1)
+    (oneSide : (∀ o i, 0 &lt; w o → count o i ≤ 1) ∨ (∀ o i, 0 &lt; w o → 1 ≤ count o i))
+    (o : Ω) (live : 0 &lt; w o) (read pair : ℝ)
+    (attached : read = (∑ i, (count o i : ℝ) * value i) + (pair - pair)) :
+    read = ∑ i, value i</code></pre></div>
+<div class="card" id="c-one_slot"><h4><code>one_slot</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s (NOLOSS) · <code>quarks/Quarks/Up/Anti.lean</code>, line 304 (patterns root, local only, not public)</p><pre class="src"><code>theorem one_slot {Ω : Type*} [Fintype Ω] (w : Ω → ℝ) (count : Ω → ℕ)
+    (hw : ∀ o, 0 ≤ w o) (norm : ∑ o, w o = 1)
+    (perPiece : ∑ o, w o * (count o : ℝ) = 1)
+    (persist : ∀ o, 0 &lt; w o → 1 ≤ count o) (o : Ω) (ho : 0 &lt; w o) : count o = 1</code></pre></div>
+<div class="card" id="c-collapse_keeps_of_conservation"><h4><code>collapse_keeps_of_conservation</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · the conservation axiom&#x27;s form for a collapse · <code>collapse/collapse-from-observation/CollapseFromObservation/ConservationAxiom.lean</code>, line 90 (patterns root, local only, not public)</p><pre class="src"><code>theorem collapse_keeps_of_conservation (passes : Fin n → Prop)
+    (Occurs : (Fin n → ℂ) → (Fin n → ℂ) → Prop) (Conserved : (Fin n → ℝ) → Prop)
+    (hax : Conservation Occurs Conserved) (b : Fin n → ℂ) (hocc : RollsOccurAt passes Occurs b)
+    {q : Fin n → ℝ} (hq : Conserved q) (c : Fin n → ℂ) (hc : Roll passes b c) :
+    wtotal q c = wtotal q b</code></pre></div>
+<div class="card" id="c-common_history"><h4><code>common_history</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: definitional identity · a definitional identity · <code>quarks/Quarks/Down/Wholes.lean</code>, line 147 (patterns root, local only, not public)</p><pre class="src"><code>theorem common_history {Λ : Type} {X : Fin 7 → Type} (maps : ∀ s, Λ → ℤ → X s → X s)
+    (label : Λ) (initial : ∀ s, ℤ → X s) :
+    ∃ h : ∀ s, ℤ → X s, ∀ s t, h s t = maps s label t (initial s t)</code></pre></div>
+<div class="card" id="c-regroup"><h4><code>regroup</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: definitional identity · a definitional identity · <code>quarks/Quarks/Down/Wholes.lean</code>, line 154 (patterns root, local only, not public)</p><pre class="src"><code>theorem regroup {D S X : Type} (assemble : D → S) (wave : X → D) (returns : S → Prop) :
+    {x | returns (assemble (wave x))} = wave ⁻¹&#x27; (assemble ⁻¹&#x27; {s | returns s})</code></pre></div>
+<h3 id="cg-3-9">Point 3.9 · The constants</h3>
+<div class="card" id="c-edition_one"><h4><code>edition_one</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, proved again here (becomes a call) · a call of the up&#x27;s baseline · <code>quarks/Quarks/Down/Constants.lean</code>, line 15 (patterns root, local only, not public)</p><pre class="src"><code>theorem edition_one : Targets.Constants.nonempty_goal Row.edition1</code></pre></div>
+<div class="card" id="c-identified"><h4><code>identified</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, proved again here (becomes a call) · a call of the up&#x27;s baseline · <code>quarks/Quarks/Down/Constants.lean</code>, line 21 (patterns root, local only, not public)</p><pre class="src"><code>theorem identified (d : Data) (x : Const) (hx : x ∈ ({.κQ, .sQ, .G} : Set Const)) :
+    Targets.Constants.fixed_by_goal d Quarks.Up.Constants.historicalRows x</code></pre></div>
+<div class="card" id="c-freedom"><h4><code>freedom</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, proved again here (becomes a call) · a call of the up&#x27;s baseline · <code>quarks/Quarks/Down/Constants.lean</code>, line 26 (patterns root, local only, not public)</p><pre class="src"><code>theorem freedom (d : Data) (x : Const) (hx : x ∉ ({.κQ, .sQ, .G} : Set Const)) :
+    Targets.Constants.unfixed_goal d x</code></pre></div>
+<div class="card" id="c-necessary_row"><h4><code>necessary_row</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, proved again here (becomes a call) · a call of the up&#x27;s omission · <code>quarks/Quarks/Down/Constants.lean</code>, line 30 (patterns root, local only, not public)</p><pre class="src"><code>theorem necessary_row (a : Anchor) (x : Const)
+    (hx : Quarks.Up.Constants.inverseRow x (Quarks.Up.Constants.anchorIndex a) ≠ 0) :
+    Targets.Constants.needed_goal Row.edition1 Set.univ (.anchor a) x</code></pre></div>
+<div class="card" id="c-baseline"><h4><code>baseline</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s (its one holder: lib-anchors c1) · <code>quarks/Quarks/Up/Constants.lean</code>, line 400 (patterns root, local only, not public)</p><pre class="src"><code>theorem baseline : baseline_goal</code></pre></div>
+<div class="card" id="c-full_rank"><h4><code>full_rank</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s (its one holder: lib-anchors c1) · <code>quarks/Quarks/Up/Constants.lean</code>, line 452 (patterns root, local only, not public)</p><pre class="src"><code>theorem full_rank (d : Data) : full_rank_goal d</code></pre></div>
+<h3 id="cg-3-10">Point 3.10 · The antidown, reading by reading</h3>
+<div class="card" id="c-reflect"><h4><code>reflect</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · the documents&#x27; reversal S4 on one quadrature · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Core/Types.lean#L55"><code>quarks/Quarks/Core/Types.lean</code>, line 55</a></p><pre class="src"><code>def reflect (x : ℝ × ℝ) : ℝ × ℝ := (x.1, -x.2)</code></pre></div>
+<div class="card" id="c-mirror"><h4><code>mirror</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · the reversal at angle θ · <code>quarks/Quarks/Down/Anti.lean</code>, line 23 (patterns root, local only, not public)</p><pre class="src"><code>def mirror (θ : ℝ) (x : ℝ × ℝ) : ℝ × ℝ :=
+  (cos θ * x.1 + sin θ * x.2, sin θ * x.1 - cos θ * x.2)</code></pre></div>
+<div class="card" id="c-reverse"><h4><code>reverse</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · the reversal on all seven columns · <code>quarks/Quarks/Down/Anti.lean</code>, line 26 (patterns root, local only, not public)</p><pre class="src"><code>def reverse (θ : ℝ) (reflectColour : Bool) (x : Column) : Column :=
+  { x with electric := fun n =&gt; mirror θ (x.electric n)
+           colour := if reflectColour then Colour.reflectCoeff x.colour else x.colour
+           receiver := fun s =&gt; -x.receiver s }</code></pre></div>
+<div class="card" id="c-el-reflection_closed"><h4><code>reflection_closed</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s electric reversal (θ = 0) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L1001"><code>quarks/Quarks/Up/Electric.lean</code>, line 1001</a></p><pre class="src"><code>theorem reflection_closed : Quarks.Up.Targets.Electric.reflection_goal</code></pre></div>
+<div class="card" id="c-signed_pair"><h4><code>signed_pair</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every θ, μ, ω, x, v · <code>quarks/Quarks/Down/Anti.lean</code>, line 68 (patterns root, local only, not public)</p><pre class="src"><code>theorem signed_pair (θ μ ω : ℝ) (x v : ℝ × ℝ) :
+    Targets.Anti.electric_pair_goal (Electric.modeJ μ x v)
+      (Electric.modeJ μ (mirror θ x) (mirror θ v)) (Electric.modeE μ ω x v)
+      (Electric.modeE μ ω (mirror θ x) (mirror θ v))</code></pre></div>
+<div class="card" id="c-reflected_decoder"><h4><code>reflected_decoder</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, proved again here (becomes a call) · signed_pair&#x27;s first part at θ = 0 · <code>quarks/Quarks/Down/Export.lean</code>, line 127 (patterns root, local only, not public)</p><pre class="src"><code>theorem reflected_decoder (μ : ℝ) (X V : ℝ × ℝ) :
+    Quarks.Core.Types.Electric.modeJ μ (Quarks.Core.Types.Electric.reflect X)
+      (Quarks.Core.Types.Electric.reflect V) = -Quarks.Core.Types.Electric.modeJ μ X V</code></pre></div>
+<div class="card" id="c-mirror_twice"><h4><code>mirror_twice</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every θ · <code>quarks/Quarks/Down/Anti.lean</code>, line 33 (patterns root, local only, not public)</p><pre class="src"><code>theorem mirror_twice (θ : ℝ) (x : ℝ × ℝ) : mirror θ (mirror θ x) = x</code></pre></div>
+<div class="card" id="c-column_twice"><h4><code>column_twice</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every θ, colour flag, column · <code>quarks/Quarks/Down/Anti.lean</code>, line 38 (patterns root, local only, not public)</p><pre class="src"><code>theorem column_twice (θ : ℝ) (flag : Bool) (x : Column) :
+    reverse θ flag (reverse θ flag x) = x</code></pre></div>
+<div class="card" id="c-both_columns"><h4><code>both_columns</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · DN-REV, every θ and colour flag · <code>quarks/Quarks/Down/Anti.lean</code>, line 46 (patterns root, local only, not public)</p><pre class="src"><code>theorem both_columns (θ : ℝ) (flag : Bool) (x p : Column) :
+    Targets.Anti.quadrature_return_goal (reverse θ flag) (reverse θ flag) x (reverse θ flag x)
+      p (reverse θ flag p)</code></pre></div>
+<div class="card" id="c-commutes"><h4><code>commutes</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every θ, a, b · <code>quarks/Quarks/Down/Anti.lean</code>, line 78 (patterns root, local only, not public)</p><pre class="src"><code>theorem commutes (θ a b : ℝ) (x v : ℝ × ℝ) :
+    mirror θ (a * x.1 + b * v.1, a * x.2 + b * v.2) =
+      (a * (mirror θ x).1 + b * (mirror θ v).1, a * (mirror θ x).2 + b * (mirror θ v).2)</code></pre></div>
+<div class="card" id="c-paired_circles"><h4><code>paired_circles</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · DN-8, every ω and equal radii · <code>quarks/Quarks/Down/Anti.lean</code>, line 58 (patterns root, local only, not public)</p><pre class="src"><code>theorem paired_circles (ω a b c d : ℝ) (radii : a^2 + b^2 = c^2 + d^2) :
+    Electric.modeJ 1 (a + c, b + d) (ω*b - ω*d, -ω*a + ω*c) = 0 ∧
+    Electric.modeE 1 ω (a + c, b + d) (ω*b - ω*d, -ω*a + ω*c) =
+      ω^2 * (a^2+b^2) + ω^2 * (c^2+d^2)</code></pre></div>
+<div class="card" id="c-real_clock"><h4><code>real_clock</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · reading (2), complex data · <code>quarks/Quarks/Down/Anti.lean</code>, line 132 (patterns root, local only, not public)</p><pre class="src"><code>theorem real_clock : Targets.Anti.electric_pair_real_clock_goal</code></pre></div>
+<div class="card" id="c-joint_clock"><h4><code>joint_clock</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · reading (3), complex data · <code>quarks/Quarks/Down/Anti.lean</code>, line 138 (patterns root, local only, not public)</p><pre class="src"><code>theorem joint_clock : Targets.Anti.electric_pair_joint_clock_goal</code></pre></div>
+<div class="card" id="c-hermitian_clock"><h4><code>hermitian_clock</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · reading (4), complex data · <code>quarks/Quarks/Down/Anti.lean</code>, line 144 (patterns root, local only, not public)</p><pre class="src"><code>theorem hermitian_clock : Targets.Anti.electric_pair_hermitian_goal</code></pre></div>
+<div class="card" id="c-continuations"><h4><code>continuations</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, proved again here (becomes a call) · the content of real_clock and joint_clock on the bilinear forms · <code>quarks/Quarks/Down/Anti.lean</code>, line 96 (patterns root, local only, not public)</p><pre class="src"><code>theorem continuations (ω : ℂ) (x y : ℂ × ℂ) :
+    (bilinearCharge (imaginary x) (imaginary y) = -bilinearCharge x y ∧
+      bilinearEnergy ω (imaginary x) (imaginary y) = -bilinearEnergy ω x y) ∧
+    (bilinearCharge (imaginary x) y = Complex.I * bilinearCharge x y ∧
+      bilinearEnergy (-Complex.I * ω) (imaginary x) y = bilinearEnergy ω x y)</code></pre></div>
+<div class="card" id="c-hermitian"><h4><code>hermitian</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, proved again here (becomes a call) · hermitian_clock&#x27;s energy part · <code>quarks/Quarks/Down/Anti.lean</code>, line 105 (patterns root, local only, not public)</p><pre class="src"><code>theorem hermitian (ω : ℝ) (x y : ℂ × ℂ) :
+    hermitianEnergy ω (imaginary x) (imaginary y) = hermitianEnergy ω x y</code></pre></div>
+<div class="card" id="c-extra_direction"><h4><code>extra_direction</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · reading (5), every Q, y · <code>quarks/Quarks/Down/Anti.lean</code>, line 110 (patterns root, local only, not public)</p><pre class="src"><code>theorem extra_direction (Q y : ℝ) :
+    Q - (0 : ℝ)^2 = Q ∧ (Q - y^2 = 0 ↔ y^2 = Q)</code></pre></div>
+<div class="card" id="c-imaginary_twice"><h4><code>imaginary_twice</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · x ↦ ix twice · <code>quarks/Quarks/Down/Anti.lean</code>, line 199 (patterns root, local only, not public)</p><pre class="src"><code>theorem imaginary_twice (x : ℂ × ℂ) : imaginary (imaginary x) = (-x.1, -x.2)</code></pre></div>
+<div class="card" id="c-inverse_return"><h4><code>inverse_return</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · DN-REV-INV · <code>quarks/Quarks/Down/Anti.lean</code>, line 203 (patterns root, local only, not public)</p><pre class="src"><code>theorem inverse_return (x p : ℂ × ℂ) :
+    Targets.Anti.quadrature_inverse_return_goal imaginary
+      (fun y =&gt; (-Complex.I * y.1, -Complex.I * y.2)) imaginary
+      (fun y =&gt; (-Complex.I * y.1, -Complex.I * y.2)) x (imaginary x) p (imaginary p)</code></pre></div>
+<div class="card" id="c-electric_pair_reading_goal"><h4><code>electric_pair_reading_goal</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · the per-reading slot (κ, η) · <code>quarks/Quarks/Down/Targets/Anti.lean</code>, line 34 (patterns root, local only, not public)</p><pre class="src"><code>def electric_pair_reading_goal (κ η q qBar electricEnergy conjugateEnergy : ℂ) : Prop :=
+  qBar = κ * q ∧ conjugateEnergy = η * electricEnergy</code></pre></div>
+<div class="card" id="c-reading_S4"><h4><code>reading_S4</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · (κ, η) = (−1, 1), every θ · <code>quarks/Quarks/Down/Anti.lean</code>, line 156 (patterns root, local only, not public)</p><pre class="src"><code>theorem reading_S4 (θ μ ω : ℝ) (x v : ℝ × ℝ) :
+    Targets.Anti.electric_pair_reading_goal (-1) 1
+      (Electric.modeJ μ x v : ℂ) (Electric.modeJ μ (mirror θ x) (mirror θ v) : ℂ)
+      (Electric.modeE μ ω x v : ℂ) (Electric.modeE μ ω (mirror θ x) (mirror θ v) : ℂ)</code></pre></div>
+<div class="card" id="c-reading_real_clock"><h4><code>reading_real_clock</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · (κ, η) = (−1, −1) · <code>quarks/Quarks/Down/Anti.lean</code>, line 164 (patterns root, local only, not public)</p><pre class="src"><code>theorem reading_real_clock (μ ω : ℂ) (X V : ℂ × ℂ) :
+    Targets.Anti.electric_pair_reading_goal (-1) (-1)
+      (μ * (X.1 * V.2 - X.2 * V.1))
+      (μ * ((Complex.I * X.1) * (Complex.I * V.2) - (Complex.I * X.2) * (Complex.I * V.1)))
+      (μ / 2 * (V.1 ^ 2 + V.2 ^ 2 + ω ^ 2 * (X.1 ^ 2 + X.2 ^ 2)))
+      (μ / 2 * ((Complex.I * V.1) ^ 2 + (Complex.I * V.2) ^ 2 +
+          ω ^ 2 * ((Complex.I * X.1) ^ 2 + (Complex.I * X.2) ^ 2)))</code></pre></div>
+<div class="card" id="c-reading_joint_clock"><h4><code>reading_joint_clock</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · (κ, η) = (i, 1) · <code>quarks/Quarks/Down/Anti.lean</code>, line 175 (patterns root, local only, not public)</p><pre class="src"><code>theorem reading_joint_clock (μ ω : ℂ) (X V : ℂ × ℂ) :
+    Targets.Anti.electric_pair_reading_goal Complex.I 1
+      (μ * (X.1 * V.2 - X.2 * V.1))
+      (μ * ((Complex.I * X.1) * V.2 - (Complex.I * X.2) * V.1))
+      (μ / 2 * (V.1 ^ 2 + V.2 ^ 2 + ω ^ 2 * (X.1 ^ 2 + X.2 ^ 2)))
+      (μ / 2 * (V.1 ^ 2 + V.2 ^ 2 + (-Complex.I * ω) ^ 2 *
+          ((Complex.I * X.1) ^ 2 + (Complex.I * X.2) ^ 2)))</code></pre></div>
+<div class="card" id="c-reading_hermitian"><h4><code>reading_hermitian</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · (κ, η) = (−1, 1) · <code>quarks/Quarks/Down/Anti.lean</code>, line 187 (patterns root, local only, not public)</p><pre class="src"><code>theorem reading_hermitian (μ ω : ℝ) (X V : ℂ × ℂ) :
+    Targets.Anti.electric_pair_reading_goal (-1) 1
+      ((μ : ℂ) * (X.1 * V.2 - X.2 * V.1))
+      ((μ : ℂ) * ((Complex.I * X.1) * (Complex.I * V.2) - (Complex.I * X.2) * (Complex.I * V.1)))
+      ((μ / 2 * (‖V.1‖ ^ 2 + ‖V.2‖ ^ 2 + ω ^ 2 * (‖X.1‖ ^ 2 + ‖X.2‖ ^ 2)) : ℝ) : ℂ)
+      ((μ / 2 * (‖Complex.I * V.1‖ ^ 2 + ‖Complex.I * V.2‖ ^ 2 +
+          ω ^ 2 * (‖Complex.I * X.1‖ ^ 2 + ‖Complex.I * X.2‖ ^ 2)) : ℝ) : ℂ)</code></pre></div>
+<div class="card" id="c-conjugate_projection"><h4><code>conjugate_projection</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · at the conjugate of the neutron&#x27;s prepared wave · <code>quarks/Quarks/Down/Export.lean</code>, line 118 (patterns root, local only, not public)</p><pre class="src"><code>theorem conjugate_projection : projection conjugate = antidownMode</code></pre></div>
+<div class="card" id="c-conjugate_share"><h4><code>conjugate_share</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · at the share&#x27;s data · <code>quarks/Quarks/Down/Export.lean</code>, line 135 (patterns root, local only, not public)</p><pre class="src"><code>theorem conjugate_share :
+    (projection conjugate 0, projection conjugate 1) = Quarks.Core.Types.Electric.reflect shareX ∧
+      (projection conjugate 2, projection conjugate 3) = Quarks.Core.Types.Electric.reflect shareV</code></pre></div>
+<div class="card" id="c-antidown_share_goal"><h4><code>antidown_share_goal</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · DN-V2&#x27;s frozen statement · <code>quarks/Quarks/Down/Targets/Export.lean</code>, line 19 (patterns root, local only, not public)</p><pre class="src"><code>def antidown_share_goal (μ magnitude : ℝ) (X V : ℝ × ℝ) : Prop :=
+  0 &lt; magnitude ∧
+    Quarks.Core.Types.Electric.modeJ μ (Quarks.Core.Types.Electric.reflect X)
+      (Quarks.Core.Types.Electric.reflect V) = magnitude</code></pre></div>
+<div class="card" id="c-antidown_share_reading_goal"><h4><code>antidown_share_reading_goal</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · DN-V2&#x27;s per-reading statement · <code>quarks/Quarks/Down/Targets/Export.lean</code>, line 27 (patterns root, local only, not public)</p><pre class="src"><code>def antidown_share_reading_goal (μ κ : ℂ) (X V XBar VBar : ℂ × ℂ) : Prop :=
+  μ * (XBar.1 * VBar.2 - XBar.2 * VBar.1) = κ * (μ * (X.1 * V.2 - X.2 * V.1))</code></pre></div>
+<div class="card" id="c-antidown_reading_S4"><h4><code>antidown_reading_S4</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · reading_S4 at the share&#x27;s data · <code>quarks/Quarks/Down/Export.lean</code>, line 154 (patterns root, local only, not public)</p><pre class="src"><code>theorem antidown_reading_S4 :
+    Targets.Export.antidown_share_reading_goal (decoderUnit : ℂ) (-1)
+      ((shareX.1 : ℂ), (shareX.2 : ℂ)) ((shareV.1 : ℂ), (shareV.2 : ℂ))
+      (((projection conjugate 0 : ℝ) : ℂ), ((projection conjugate 1 : ℝ) : ℂ))
+      (((projection conjugate 2 : ℝ) : ℂ), ((projection conjugate 3 : ℝ) : ℂ))</code></pre></div>
+<div class="card" id="c-antidown_reading_real_clock"><h4><code>antidown_reading_real_clock</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · the real clock at the share&#x27;s data · <code>quarks/Quarks/Down/Export.lean</code>, line 170 (patterns root, local only, not public)</p><pre class="src"><code>theorem antidown_reading_real_clock :
+    Targets.Export.antidown_share_reading_goal (decoderUnit : ℂ) (-1)
+      ((shareX.1 : ℂ), (shareX.2 : ℂ)) ((shareV.1 : ℂ), (shareV.2 : ℂ))
+      (Complex.I * (shareX.1 : ℂ), Complex.I * (shareX.2 : ℂ))
+      (Complex.I * (shareV.1 : ℂ), Complex.I * (shareV.2 : ℂ))</code></pre></div>
+<div class="card" id="c-antidown_reading_joint"><h4><code>antidown_reading_joint</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · the joint clock at the share&#x27;s data · <code>quarks/Quarks/Down/Export.lean</code>, line 180 (patterns root, local only, not public)</p><pre class="src"><code>theorem antidown_reading_joint :
+    Targets.Export.antidown_share_reading_goal (decoderUnit : ℂ) Complex.I
+      ((shareX.1 : ℂ), (shareX.2 : ℂ)) ((shareV.1 : ℂ), (shareV.2 : ℂ))
+      (Complex.I * (shareX.1 : ℂ), Complex.I * (shareX.2 : ℂ))
+      ((shareV.1 : ℂ), (shareV.2 : ℂ))</code></pre></div>
+<div class="card" id="c-antidown"><h4><code>antidown</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: VERDICT (worked example) · DN-V2, the verdict under S4 (a worked example) · <code>quarks/Quarks/Down/Export.lean</code>, line 204 (patterns root, local only, not public)</p><pre class="src"><code>theorem antidown : Targets.Export.antidown_share_goal decoderUnit third shareX shareV</code></pre></div>
+</section>
+</main></body></html>

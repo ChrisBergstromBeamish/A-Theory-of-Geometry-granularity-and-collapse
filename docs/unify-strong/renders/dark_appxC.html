@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>unify-strong · The complete quantum theory of the strong nuclear force (working document, first pass)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e; --minus-bg:#f7e5e1;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --s1:#2f5d8a; --s2:#8a3f6b; --s3:#2e6b3f; --s4:#8a5a12; --s5:#5b4a8a; --s6:#1f6a70; --s7:#b0412e;
+  --cross:#c08a1e;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481; --minus-bg:#3a221d;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+    --cross:#e6b86a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481; --minus-bg:#3a221d;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+  --cross:#e6b86a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:24px}
+li{margin:0 0 6px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--cross);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.we{background:var(--fz-bg);border:1px solid var(--fz);border-left:5px solid var(--fz);border-radius:6px;padding:12px 18px;margin:14px 0}
+.toy{background:var(--open-bg);border:1px dashed var(--open);border-radius:6px;padding:12px 18px;margin:14px 0}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.tw{overflow-x:auto}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.pl{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.fz{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.sc{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.ow{background:var(--minus-bg);color:var(--minus);border:1px dashed var(--minus)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card.stub{border-left-color:var(--minus);border-left-style:dashed}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-red{fill:var(--minus)}
+.sv-txt.sv-ok{fill:var(--fixed)}
+.sv-txt.sv-sm{font-size:11.5px}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.4}
+.sv-boxA{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-boxF{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.4}
+.sv-boxO{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-boxX{fill:var(--minus-bg);stroke:var(--minus);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-axis{stroke:var(--ink2);stroke-width:1.3;fill:none}
+.sv-grid{stroke:var(--line);stroke-width:1}
+.sv-whole{fill:none;stroke:var(--ink);stroke-width:2.4}
+.sv-w1{fill:none;stroke:var(--s1);stroke-width:1.8}
+.sv-w2{fill:none;stroke:var(--s2);stroke-width:1.8}
+.sv-w3{fill:none;stroke:var(--s3);stroke-width:1.8}
+.sv-cross{fill:var(--cross);opacity:.35}
+.sv-bar{fill:var(--accent)}
+.sv-barX{fill:var(--minus)}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-dash{stroke:var(--open);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.sv-head{fill:var(--ink2)}
+.sv-pass{fill:var(--fixed)}
+.sv-fail{fill:var(--minus)}
+.sv-blob1{fill:var(--s1);opacity:.28;stroke:var(--s1);stroke-width:1.4}
+.sv-blob2{fill:var(--s2);opacity:.28;stroke:var(--s2);stroke-width:1.4}
+.sv-ov{fill:var(--cross);opacity:.55}
+.anim .moveA{animation:meetA 9s ease-in-out infinite}
+.anim .moveB{animation:meetB 9s ease-in-out infinite}
+.anim .fuse{animation:fuseShow 9s ease-in-out infinite}
+.anim .bounce{animation:bounceShow 9s ease-in-out infinite}
+@keyframes meetA{0%{transform:translateX(0)}40%{transform:translateX(120px)}55%{transform:translateX(120px)}100%{transform:translateX(0)}}
+@keyframes meetB{0%{transform:translateX(0)}40%{transform:translateX(-120px)}55%{transform:translateX(-120px)}100%{transform:translateX(0)}}
+@keyframes fuseShow{0%,38%{opacity:.15}45%,70%{opacity:1}100%{opacity:.15}}
+@keyframes bounceShow{0%,38%{opacity:.15}45%,70%{opacity:1}100%{opacity:.15}}
+@media (prefers-reduced-motion: reduce){.anim .moveA,.anim .moveB,.anim .fuse,.anim .bounce{animation:none}}
+.small{font-size:14.5px;color:var(--ink2)}
+.obj{font-style:italic}
+#s5-table,#audit-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:20%}
+#s5-table th:nth-child(3){width:28%}
+#s5-table th:nth-child(4){width:14%}
+#s5-table th:nth-child(5){width:12%}
+#s5-table td,#audit-table td{overflow-wrap:anywhere}
+#s5-table .pill,#audit-table .pill{white-space:normal}
+#s5-table code,#audit-table code{font-size:11.5px}
+#audit-table th:nth-child(1){width:7%}
+#audit-table th:nth-child(2){width:25%}
+#audit-table th:nth-child(3){width:15%}
+@media (max-width:640px){h1{font-size:26px}}
+</style>
+</head>
+<body>
+<main>
+<section id="appxC">
+<h2>Appendix C · The Lean statements, each copied from its file by the build</h2>
+<p class="small">Each statement is copied character for character from its file, from the keyword to the ":=" that opens its proof; docstrings are not printed. The CONFINE-1 theorems state named targets, so the targets' definitions are printed with them.</p>
+<h3 id="cg-31">Point 3.1 · The force inside one particle (cited from force-strong-overlap)</h3>
+<div class="card" id="c-positive_odds_iff"><h4><code>positive_odds_iff</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · the one odds (settled); force-strong-overlap 3.4 (iii) · <code>collapse/collapse-from-observation/CollapseFromObservation/DefinedOptions.lean</code>, line 216 (patterns root, local only, not public)</p><pre class="src">theorem positive_odds_iff (o : Fin k) :
+    0 &lt; odds passes b h o ↔ passes o ∧ b o ≠ 0</pre></div>
+<div class="card" id="c-surviving_odds_sum_one"><h4><code>surviving_odds_sum_one</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · the passing options&#x27; odds add to one · <code>collapse/collapse-from-observation/CollapseFromObservation/DefinedOptions.lean</code>, line 221 (patterns root, local only, not public)</p><pre class="src">theorem surviving_odds_sum_one :
+    ∑ o ∈ passingLabels passes, odds passes b h o = 1</pre></div>
+<div class="card" id="c-separated_electric"><h4><code>separated_electric</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE · force-strong-overlap 3.4 (i); general form: domain_tests_general&#x27;s first equivalence · <code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 94 (patterns root, local only, not public)</p><pre class="src">theorem separated_electric : UnifiedTargets.Confinement.separatedElectric</pre></div>
+<div class="card" id="c-centre_smul"><h4><code>centre_smul</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · class: called (held elsewhere) · geometry-where-when-what&#x27;s DERIVE-APART 3.3 (b), checked AGREE; force-strong-overlap 3.5 · <a class="wc" href="../../docs/geometry-where-when-what/derive/scripts/DeriveApart.lean"><code>docs/geometry-where-when-what/derive/scripts/DeriveApart.lean</code></a>, line 128 (index repository, working copy)</p><pre class="src">theorem centre_smul (u : E → ℝ) (ψ : E → E&#x27;) (ρ : E → ℝ) {c : ℝ} (hc : c ≠ 0) :
+    centre ν u ψ (fun e =&gt; c * ρ e) = centre ν u ψ ρ</pre></div>
+<div class="card" id="c-distinct_own"><h4><code>distinct_own</code></h4><p class="gl">theorem · <span class="pill fz">FROZEN, PROOF TO PLACE</span> · class: called (held elsewhere) · AP-1 (b), frozen in round 3; centre_smul&#x27;s contrapositive · <a class="wc" href="../../freeze_cores/Round3_ApartCore.lean"><code>freeze_cores/Round3_ApartCore.lean</code></a>, line 91 (index repository, working copy)</p><pre class="src">theorem distinct_own (u : E → ℝ) (ψ : E → E&#x27;) {y y&#x27; : Y}
+    (h : DistinctCentres ν dens u ψ y y&#x27;) : OwnHistories dens y y&#x27;</pre></div>
+<div class="card" id="c-free_colour"><h4><code>free_colour</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · its proof is hasDerivAt_const: it states only what the C-loop premise gives · <code>forces/Forces/ElectricDistance.lean</code>, line 470 (patterns root, local only, not public)</p><pre class="src">theorem free_colour (M ν : ℝ) (S T : Finset ℤ) (u v : ℤ → ℂ) (r : ℝ) :
+    HasDerivAt (fun _ : ℝ =&gt; Colour.waveE M ν S u + Colour.waveE M ν T v) 0 r</pre></div>
+<div class="card" id="c-free_separation_work"><h4><code>free_separation_work</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · on the C-loop premise (UNTRACED); force-strong-overlap 3.4 (iv) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L438"><code>quarks/Quarks/Up/Colour.lean</code>, line 438</a></p><pre class="src">theorem free_separation_work (M ν : ℝ) (S₁ S₂ : Finset ℤ) (a₁ a₂ : ℤ → ℂ) (R₀ R₁ : ℝ) :
+    ∫ R in R₀..R₁, -deriv (fun _ : ℝ =&gt; waveE M ν S₁ a₁ + waveE M ν S₂ a₂) R = 0</pre></div>
+<div class="card" id="c-free_separation_closed"><h4><code>free_separation_closed</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the target closed by free_separation_work · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1435"><code>quarks/Quarks/Up/Colour.lean</code>, line 1435</a></p><pre class="src">theorem free_separation_closed : Quarks.Up.Targets.Colour.free_separation_goal</pre></div>
+<div class="card" id="c-separatedElectric"><h4><code>separatedElectric</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: called (held elsewhere) · the statement of the CONFINE-1 theorem of that name · <code>particle-patterns/ParticlePatterns/UnifiedTargets/Confinement.lean</code>, line 45 (patterns root, local only, not public)</p><pre class="src">def separatedElectric : Prop :=
+  ∀ (u d : ℤ) (x : Fin 7 → ℝ), x 0 = ((2*u-d : ℤ) : ℝ)/3 →
+    (∀ R : TripRoutes, TripPhase 1 (2*Real.pi*x 0) R → (R.WaveExists ↔ 3 ∣ u+d)) ∧
+    (DSpace (fun i =&gt; turnFactor (x i)) ↔
+      3 ∣ u+d ∧ ∀ i : Fin 6, turnFactor (x i.succ) = 1)</pre></div>
+<h3 id="cg-32">Point 3.2 · The hadron as one standing wave</h3>
+<div class="card" id="c-wave_exists_iff_wholeTurn"><h4><code>wave_exists_iff_wholeTurn</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the standing-wave axiom&#x27;s theorem (K1) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 219</a></p><pre class="src">theorem wave_exists_iff_wholeTurn {s J : ℝ} {R : TripRoutes}
+    (hR : TripPhase s (2 * π * J) R) : R.WaveExists ↔ WholeTurn s J</pre></div>
+<div class="card" id="c-eps_add"><h4><code>eps_add</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: INSTANCE · the electric instance of S-3; reviewed · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L240"><code>Patterns/Finite/Algebra.lean</code>, line 240</a></p><pre class="src">theorem eps_add (x y p q : ℝ × ℝ) :
+    eps (x + y) (p + q) = eps x p + eps y q + (eps x q + eps y p)</pre></div>
+<div class="card" id="c-complete_cancellation"><h4><code>complete_cancellation</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: INSTANCE · the colour instance of S-3 · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1139"><code>quarks/Quarks/Up/Colour.lean</code>, line 1139</a></p><pre class="src">theorem complete_cancellation (M ν : ℝ) (S : Finset ℤ) (a c : ℤ → ℂ) :
+    waveE M ν S (fun b =&gt; a b + c b) = waveE M ν S a + waveE M ν S c +
+        2 * ∑ b ∈ S, M * (ν * band b) ^ 2 * (a b * (starRingEnd ℂ) (c b)).re ∧
+      waveE M ν S (fun b =&gt; a b + -a b) = 0 ∧ waveJ M ν S (fun b =&gt; a b + -a b) = 0 ∧
+      (∀ τ θ : ℝ, wave ν S (fun b =&gt; a b + -a b) τ θ = 0) ∧
+      waveE M ν S a + waveE M ν S (fun b =&gt; -a b) = 2 * waveE M ν S a</pre></div>
+<div class="card" id="c-spin_sectors"><h4><code>spin_sectors</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · CONFINE-1&#x27;s spin row: a share keeps its whole&#x27;s sectors · <code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 139 (patterns root, local only, not public)</p><pre class="src">theorem spin_sectors : UnifiedTargets.Confinement.spinSectors</pre></div>
+<div class="card" id="c-spin_third"><h4><code>spin_third</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE · the thirds of one spin wave · <code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 150 (patterns root, local only, not public)</p><pre class="src">theorem spin_third : UnifiedTargets.Confinement.spinThird</pre></div>
+<div class="card" id="c-classified_residual"><h4><code>classified_residual</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: CONSTRAINT CHECK · a kernel check on the 41 classified names; held by geometry-baryon-constraints · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L222"><code>Patterns/Finite/Roster.lean</code>, line 222</a></p><pre class="src">theorem classified_residual : roster.all (fun e =&gt; 2 * e.q == e.r.sum) = true</pre></div>
+<div class="card" id="c-spinSectors"><h4><code>spinSectors</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: called (held elsewhere) · the statement of the CONFINE-1 theorem of that name · <code>particle-patterns/ParticlePatterns/UnifiedTargets/Confinement.lean</code>, line 66 (patterns root, local only, not public)</p><pre class="src">def spinSectors : Prop :=
+  (∀ (c : ℂ), c ≠ 0 → ∀ (a : Spectrum) s, Carries (shareOf c a) s ↔ Carries a s) ∧
+  (∀ (j : ℚ) (n : ℕ), n ≠ 0 →
+    ((∃ (l : ℕ) (k : ℤ) (a : Spectrum) (b : Fin n → Spectrum),
+      (l : ℚ) = 2*j ∧ Pure a (l,k) ∧ (∀ i, Pure (b i) (l,k)) ∧ coherent b = a) ↔ SpinAt j))</pre></div>
+<div class="card" id="c-spinThird"><h4><code>spinThird</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: called (held elsewhere) · the statement of the CONFINE-1 theorem of that name · <code>particle-patterns/ParticlePatterns/UnifiedTargets/Confinement.lean</code>, line 81 (patterns root, local only, not public)</p><pre class="src">def spinThird : Prop :=
+  (∀ (s : ℝ) (n : ℕ) (b : Doublet), 0 &lt; s → 0 &lt; n → action b = n * s →
+    (packetTest s (action (scale (1/3) b)) ↔ 9 ∣ n)) ∧
+  (∀ b : Doublet, let u := scale (1/3) b
+    action u = action b / 9 ∧ u+u+u = b ∧
+    ∀ F ∈ [action, Sx, Sy, Sz], 3*F u = F b/3 ∧ F (u+u+u) - 3*F u = 2*F b/3)</pre></div>
+<h3 id="cg-33">Point 3.3 · Which combinations stand alone</h3>
+<div class="card" id="c-wholeTurn_iff"><h4><code>wholeTurn_iff</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · Granularity&#x27;s whole values Q = n s · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 53</a></p><pre class="src">theorem wholeTurn_iff {s Q : ℝ} (hs : s ≠ 0) : WholeTurn s Q ↔ ∃ n : ℤ, Q = n * s</pre></div>
+<div class="card" id="c-electric_thirds"><h4><code>electric_thirds</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE · an instance of wholeTurn_iff at s = 1 with net_count_integrality · <code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 59 (patterns root, local only, not public)</p><pre class="src">theorem electric_thirds : UnifiedTargets.Confinement.electricThirds</pre></div>
+<div class="card" id="c-net_count_integrality"><h4><code>net_count_integrality</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · quark-attributes&#x27;: the one holder of the triality statement · <code>particle-patterns/ParticlePatterns/Composition.lean</code>, line 82 (patterns root, local only, not public)</p><pre class="src">theorem net_count_integrality (u d : ℤ) :
+    (∃ m : ℤ, 2*u - d = 3*m) ↔ (∃ n : ℤ, u + d = 3*n)</pre></div>
+<div class="card" id="c-lone_share_iff"><h4><code>lone_share_iff</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE · quark-attributes C3 · <code>particle-patterns/ParticlePatterns/QuarkReading.lean</code>, line 79 (patterns root, local only, not public)</p><pre class="src">theorem lone_share_iff (m : ℤ) : WholeTurn 1 (((2 * m : ℤ) : ℝ) / 3) ↔ 3 ∣ m</pre></div>
+<div class="card" id="c-domain_tests_general"><h4><code>domain_tests_general</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · class: called (held elsewhere) · attr-standing-waves C3, held there (register R264) · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 198 (index repository, working copy)</p><pre class="src">theorem domain_tests_general {ι : Type*} [Fintype ι] {s : ℝ} (hs : 0 &lt; s)
+    (J : ι → ℝ) (whole : ℂ) (hProduct : whole = ∏ a, turnFactor (J a / s)) :
+    let per := ∀ a, turnFactor (J a / s) = 1
+    (per ↔ ∀ a, InLattice s (J a)) ∧ (DJoint whole ↔ InLattice s (∑ a, J a)) ∧
+    (per → DJoint whole) ∧
+    ((DJoint whole ∧ ¬ per) ↔ InLattice s (∑ a, J a) ∧ ∃ a, ¬ InLattice s (J a))</pre></div>
+<div class="card" id="c-seven_returns"><h4><code>seven_returns</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE · CONFINE-1 · <code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 235 (patterns root, local only, not public)</p><pre class="src">theorem seven_returns : UnifiedTargets.Confinement.sevenReturns</pre></div>
+<div class="card" id="c-joint_support"><h4><code>joint_support</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE · CONFINE-1 · <code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 250 (patterns root, local only, not public)</p><pre class="src">theorem joint_support : UnifiedTargets.Confinement.jointSupport</pre></div>
+<div class="card" id="c-colour_line_sign"><h4><code>colour_line_sign</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · every real line m · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean#L176"><code>collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean</code>, line 176</a></p><pre class="src">theorem colour_line_sign (m : ℝ) : turnFactor m = -1 ↔ ∃ b : ℤ, m = b + 1/2</pre></div>
+<div class="card" id="c-electric_colour_joint_only"><h4><code>electric_colour_joint_only</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: INSTANCE · an instance of domain_tests_general · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean#L190"><code>collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean</code>, line 190</a></p><pre class="src">theorem electric_colour_joint_only (m : ℝ) {whole : ℂ}
+    (hp : ProductReturn (electricColour m) whole) :
+    (DJoint whole ∧ ¬ DSpace (electricColour m)) ↔ ∃ b : ℤ, m = b + 1/2</pre></div>
+<div class="card" id="c-spin_action"><h4><code>spin_action</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · CONFINE-1&#x27;s spin row · <code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 142 (patterns root, local only, not public)</p><pre class="src">theorem spin_action : UnifiedTargets.Confinement.spinAction</pre></div>
+<div class="card" id="c-scalar_branch"><h4><code>scalar_branch</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · CONFINE-1&#x27;s spin row: the bounded scalar · <code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 169 (patterns root, local only, not public)</p><pre class="src">theorem scalar_branch : UnifiedTargets.Confinement.scalarBranch</pre></div>
+<div class="card" id="c-scaled_cycle"><h4><code>scaled_cycle</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · CONFINE-1: a local cycle after amplitude scaling · <code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 190 (patterns root, local only, not public)</p><pre class="src">theorem scaled_cycle : UnifiedTargets.Confinement.scaledCycle</pre></div>
+<div class="card" id="c-circle_candidates"><h4><code>circle_candidates</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · CONFINE-1: inertia, gravitational coupling, charge coupling rows · <code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 195 (patterns root, local only, not public)</p><pre class="src">theorem circle_candidates : UnifiedTargets.Confinement.circleCandidates</pre></div>
+<div class="card" id="c-flavour_candidate"><h4><code>flavour_candidate</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · CONFINE-1&#x27;s flavour row; quark-attributes C5 · <code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 223 (patterns root, local only, not public)</p><pre class="src">theorem flavour_candidate : UnifiedTargets.Confinement.flavourCandidate</pre></div>
+<div class="card" id="c-colour_candidates"><h4><code>colour_candidates</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · CONFINE-1&#x27;s colour row · <code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 209 (patterns root, local only, not public)</p><pre class="src">theorem colour_candidates : UnifiedTargets.Confinement.colourCandidates</pre></div>
+<div class="card" id="c-colour_closings"><h4><code>colour_closings</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · space-colour 3.8 · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean#L218"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean</code>, line 218</a></p><pre class="src">theorem colour_closings {s ν : ℝ} (hs : s ≠ 0) (hν : ν ≠ 0) (S : Finset ℤ) (c : ℤ → ℂ)
+    {R₁ R₂ R₃ R₄ : TripRoutes}
+    (h₁ : TripPhaseReturn s
+      (∫ t in (0 : ℝ)..(2 * π), orbitOneForm (translationRates S) (onBands S c) t) (-1) R₁)
+    (h₂ : TripPhase s
+      (∫ t in (0 : ℝ)..(4 * π), orbitOneForm (translationRates S) (onBands S c) t) R₂)
+    (h₃ : TripPhase s (∫ t in (0 : ℝ)..(2 * π), orbitOneForm commonRates (onBands S c) t) R₃)
+    (h₄ : TripPhase s
+      (∫ t in (0 : ℝ)..(4 * π / ν), orbitOneForm (timeRates ν S) (onBands S c) t) R₄) :
+    (R₁.WaveExists ↔ ∃ n : ℤ, colourJ S c = (n + 1 / 2) * s) ∧
+    (R₂.WaveExists ↔ ∃ n : ℤ, 2 * colourJ S c = n * s) ∧
+    (R₃.WaveExists ↔ ∃ n : ℤ, colourI S c = n * s) ∧
+    (R₄.WaveExists ↔ ∃ n : ℤ, 2 * colourE ν S c / ν = n * s)</pre></div>
+<div class="card" id="c-neutral_pair_closings"><h4><code>neutral_pair_closings</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: INSTANCE · one occupied neutral pair: a control · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean#L294"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean</code>, line 294</a></p><pre class="src">theorem neutral_pair_closings {ν : ℝ} (hν : ν ≠ 0) :
+    colourJ neutralBands neutralPair = 0 ∧ colourI neutralBands neutralPair = 1 ∧
+      2 * colourE ν neutralBands neutralPair / ν = 1 ∧
+      (∃ n : ℤ, 2 * colourJ neutralBands neutralPair = n * 1) ∧
+      (∃ n : ℤ, colourI neutralBands neutralPair = n * 1) ∧
+      (∃ n : ℤ, 2 * colourE ν neutralBands neutralPair / ν = n * 1) ∧
+      ¬ (∃ n : ℤ, colourJ neutralBands neutralPair = (n + 1 / 2) * 1)</pre></div>
+<div class="card" id="c-select_form_colour"><h4><code>select_form_colour</code></h4><p class="gl">theorem · <span class="pill pl">PLACED, NOT PUBLIC</span> · class: called (held elsewhere) · space-colour c6 (i), (ii): card B-2&#x27;s holder · <code>Patterns/Round2/SpaceColour.lean</code>, line 160 (patterns root, local only, not public)</p><pre class="src">theorem select_form_colour :
+    (∀ ε : ℝ, (∃ k : ℤ, 2 * ε = k) → ColourTargets ε) ∧
+    (∀ ε s : ℝ, s ≠ 0 → ((∃ k : ℤ, (0 : ℝ) = ((k : ℝ) - ε) * s) ↔ ∃ k : ℤ, ε = k)) ∧
+    (∀ ε ε&#x27; : ℝ, Set.range (harm ε) = Set.range (harm ε&#x27;) ↔ ∃ k : ℤ, ε&#x27; - ε = k)</pre></div>
+<div class="card" id="c-colour_J_power"><h4><code>colour_J_power</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · space-colour 3.4: the colour reading with no drive · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1050"><code>Patterns/Analysis/Variation.lean</code>, line 1050</a></p><pre class="src">theorem colour_J_power (M ν : ℝ) (f : ℝ → ℝ → ℝ) (w : Field)
+    (hw : ∀ τ θ, w.val τ (θ + 2 * Real.pi) = -w.val τ θ)
+    (heq : ∀ τ θ, M * (w.dtt τ θ - ν ^ 2 * w.dxx τ θ) = f τ θ) (τ : ℝ) :
+    HasDerivAt (colourJ M w.toTrial)
+      (-(1 / (2 * Real.pi) * ∫ θ in (0:ℝ)..(2 * Real.pi), f τ θ * w.dx τ θ)) τ</pre></div>
+<div class="card" id="c-search_yield"><h4><code>search_yield</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · CONFINE-1: what an empty search channel shows · <code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 261 (patterns root, local only, not public)</p><pre class="src">theorem search_yield : UnifiedTargets.Confinement.searchYield</pre></div>
+<div class="card" id="c-electricThirds"><h4><code>electricThirds</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: called (held elsewhere) · the statement of the CONFINE-1 theorem of that name · <code>particle-patterns/ParticlePatterns/UnifiedTargets/Confinement.lean</code>, line 39 (patterns root, local only, not public)</p><pre class="src">def electricThirds : Prop :=
+  (∀ n : ℤ, WholeTurn 1 ((n : ℝ) / 3) ↔ 3 ∣ n) ∧
+  (∀ u d : ℤ, WholeTurn 1 (((2*u-d : ℤ) : ℝ) / 3) ↔ 3 ∣ u+d)</pre></div>
+<div class="card" id="c-sevenReturns"><h4><code>sevenReturns</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: called (held elsewhere) · the statement of the CONFINE-1 theorem of that name · <code>particle-patterns/ParticlePatterns/UnifiedTargets/Confinement.lean</code>, line 140 (patterns root, local only, not public)</p><pre class="src">def sevenReturns : Prop :=
+  ∀ (x : Fin 7 → ℝ) (U : ℂ), ProductReturn (fun i =&gt; turnFactor (x i)) U →
+    (DSpace (fun i =&gt; turnFactor (x i)) ↔ ∀ i, ∃ m : ℤ, x i = m) ∧
+    (DJoint U ↔ ∏ i : Fin 6, turnFactor (x i.succ) = (turnFactor (x 0))⁻¹) ∧
+    ((DJoint U ∧ ¬ DSpace (fun i =&gt; turnFactor (x i))) ↔
+      (∃ m : ℤ, ∑ i, x i = m) ∧ ∃ i, ¬ ∃ k : ℤ, x i = k)</pre></div>
+<div class="card" id="c-jointSupport"><h4><code>jointSupport</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: called (held elsewhere) · the statement of the CONFINE-1 theorem of that name · <code>particle-patterns/ParticlePatterns/UnifiedTargets/Confinement.lean</code>, line 149 (patterns root, local only, not public)</p><pre class="src">def jointSupport : Prop :=
+  (∀ (H : Set (Fin 7 → ℝ)) (q : ℝ),
+    (∃ x ∈ H, x 0 = q ∧ DJoint (∏ i, turnFactor (x i))) ↔
+    ∃ x ∈ H, x 0 = q ∧ ∏ i : Fin 6, turnFactor (x i.succ) = (turnFactor q)⁻¹) ∧
+  (∀ n : ℤ, ¬ 3 ∣ n → let x : Fin 7 → ℝ := ![(n:ℝ)/3, -((n:ℝ)/3), 0, 0, 0, 0, 0]
+    DJoint (∏ i, turnFactor (x i)) ∧ ¬ DSpace (fun i =&gt; turnFactor (x i)))</pre></div>
+<div class="card" id="c-packetTest"><h4><code>packetTest</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: called (held elsewhere) · the statement of the CONFINE-1 theorem of that name · <code>particle-patterns/ParticlePatterns/UnifiedTargets/Confinement.lean</code>, line 74 (patterns root, local only, not public)</p><pre class="src">def packetTest (s Q : ℝ) : Prop := 0 &lt; Q ∧ equatorPhase (Q / s) = 1</pre></div>
+<div class="card" id="c-spinAction"><h4><code>spinAction</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: called (held elsewhere) · the statement of the CONFINE-1 theorem of that name · <code>particle-patterns/ParticlePatterns/UnifiedTargets/Confinement.lean</code>, line 76 (patterns root, local only, not public)</p><pre class="src">def spinAction : Prop :=
+  ∀ (s r : ℝ) (n : ℕ) (b : Doublet), 0 &lt; s → action b = n * s →
+    action (scale r b) = r^2 * action b ∧
+    (packetTest s (action (scale r b)) ↔ ∃ k : ℕ, 0 &lt; k ∧ r^2 * n = k)</pre></div>
+<div class="card" id="c-scalarBranch"><h4><code>scalarBranch</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: called (held elsewhere) · the statement of the CONFINE-1 theorem of that name · <code>particle-patterns/ParticlePatterns/UnifiedTargets/Confinement.lean</code>, line 89 (patterns root, local only, not public)</p><pre class="src">def scalarBranch : Prop :=
+  ∀ {G : Type} [Group G] (chart : ℝ → ℝ → ℝ → G) (I Ω : ℝ),
+    (∀ (φ v acc : ℝ → G → ℂ), Pilot.R.SS.ScalarBranch chart φ v acc Ω →
+      ∀ t, Pilot.R.SS.Qsp chart φ v I t = 0 ∧ Pilot.R.SS.Esp chart φ v I Ω t = 0 ∧
+        (∀ g, Pilot.R.SS.Saxis chart φ I t g = 0) ∧
+        ∀ s &gt; 0, ¬ packetTest s (Pilot.R.SS.Qsp chart φ v I t)) ∧
+    ∃ φ : ℝ → G → ℂ, φ ≠ 0 ∧ Pilot.R.SS.ScalarBranch chart φ 0 0 Ω</pre></div>
+<div class="card" id="c-scaledCycle"><h4><code>scaledCycle</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: called (held elsewhere) · the statement of the CONFINE-1 theorem of that name · <code>particle-patterns/ParticlePatterns/UnifiedTargets/Confinement.lean</code>, line 98 (patterns root, local only, not public)</p><pre class="src">def scaledCycle : Prop :=
+  ∀ {n : ℕ} (w : Fin n → ℝ) (b : Fin n → ℂ) (r T s : ℝ) (σ : ℂ) (R : TripRoutes),
+    0 &lt; s → ‖σ‖ = 1 →
+    TripPhaseReturn s (∫ t in (0 : ℝ)..T, orbitOneForm w (fun i =&gt; (r : ℂ) * b i) t) σ R →
+    (R.WaveExists ↔ σ * Complex.exp ((((T * (r^2 * reading w b) / s) : ℝ) : ℂ) * Complex.I) = 1)</pre></div>
+<div class="card" id="c-circleCandidates"><h4><code>circleCandidates</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: called (held elsewhere) · the statement of the CONFINE-1 theorem of that name · <code>particle-patterns/ParticlePatterns/UnifiedTargets/Confinement.lean</code>, line 106 (patterns root, local only, not public)</p><pre class="src">def circleCandidates : Prop :=
+  ∀ {n : ℕ} (deg : Fin n → ℕ) (k : Fin n → ℤ) (b : Fin n → ℂ) (r s ν : ℝ)
+    (Rp Rt Rx : TripRoutes), 0 &lt; s → ν ≠ 0 →
+    let c := fun i =&gt; (r : ℂ) * b i
+    TripPhase s (∫ t in (0 : ℝ)..(2*Real.pi), orbitOneForm commonRates c t) Rp →
+    TripPhase s (∫ t in (0 : ℝ)..(2*Real.pi/ν), orbitOneForm (fun j =&gt; ν * deg j) c t) Rt →
+    TripPhase s (∫ t in (0 : ℝ)..(2*Real.pi), orbitOneForm (fun j =&gt; (k j : ℝ)) c t) Rx →
+    (Rp.WaveExists ↔ ∃ m : ℤ, r^2 * ∑ j, Complex.normSq (b j) = m*s) ∧
+    (Rt.WaveExists ↔ ∃ m : ℤ, r^2 * ∑ j, (deg j : ℝ) * Complex.normSq (b j) = m*s) ∧
+    (Rx.WaveExists ↔ ∃ m : ℤ, r^2 * ∑ j, (k j : ℝ) * Complex.normSq (b j) = m*s)</pre></div>
+<div class="card" id="c-flavourCandidate"><h4><code>flavourCandidate</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: called (held elsewhere) · the statement of the CONFINE-1 theorem of that name · <code>particle-patterns/ParticlePatterns/UnifiedTargets/Confinement.lean</code>, line 133 (patterns root, local only, not public)</p><pre class="src">def flavourCandidate : Prop :=
+  ∀ (S : Finset ℕ) (A δ : ℕ → ℝ) (I v L s r τ : ℝ),
+    0 &lt; I → 0 &lt; v → 0 &lt; L → 0 &lt; s → (∀ i ∈ S, 0 &lt; i) →
+    (FlavourTime s (waveEnergy I v L S (fun n =&gt; r * A n) δ τ) (modeFreq v L 1) ↔
+      ∃ m : ℤ, r^2 * ∑ n ∈ S, (n : ℝ) * modeAction I (modeFreq v L n) (A n) = m*s)</pre></div>
+<div class="card" id="c-colourCandidates"><h4><code>colourCandidates</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: called (held elsewhere) · the statement of the CONFINE-1 theorem of that name · <code>particle-patterns/ParticlePatterns/UnifiedTargets/Confinement.lean</code>, line 118 (patterns root, local only, not public)</p><pre class="src">def colourCandidates : Prop :=
+  (∀ (S : Finset ℤ) (b : ℤ → ℂ) (s ν : ℝ), 0 &lt; s → ν ≠ 0 →
+    (∀ R, TripPhaseReturn s (2*Real.pi*colourJ S b) (-1) R →
+      (R.WaveExists ↔ ∃ m : ℤ, colourJ S b = (m+1/2)*s)) ∧
+    (∀ R, TripPhase s (4*Real.pi*colourJ S b) R →
+      (R.WaveExists ↔ ∃ m : ℤ, 2*colourJ S b = m*s)) ∧
+    (∀ R, TripPhase s (2*Real.pi*colourI S b) R →
+      (R.WaveExists ↔ ∃ m : ℤ, colourI S b = m*s)) ∧
+    (∀ R, TripPhase s (2*Real.pi*(2*colourE ν S b/ν)) R →
+      (R.WaveExists ↔ ∃ m : ℤ, 2*colourE ν S b/ν = m*s))) ∧
+  (∀ ν : ℝ, ν ≠ 0 → colourJ neutralBands neutralPair = 0 ∧ colourI neutralBands neutralPair = 1 ∧
+    2 * colourE ν neutralBands neutralPair / ν = 1 ∧
+    ¬ ∃ m : ℤ, colourJ neutralBands neutralPair = (m+1/2)*1)</pre></div>
+<div class="card" id="c-searchYield"><h4><code>searchYield</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: called (held elsewhere) · the statement of the CONFINE-1 theorem of that name · <code>particle-patterns/ParticlePatterns/UnifiedTargets/Confinement.lean</code>, line 157 (patterns root, local only, not public)</p><pre class="src">def searchYield : Prop :=
+  ∀ {n : ℕ} (N f A ε : Fin n → ℝ) (background : ℝ),
+    (∀ i, 0 ≤ N i) → (∀ i, 0 ≤ f i) → (∀ i, 0 ≤ A i) → (∀ i, 0 ≤ ε i) →
+    (background + ∑ i, N i * f i * A i * ε i = background ↔
+      ∀ i, N i = 0 ∨ f i = 0 ∨ A i = 0 ∨ ε i = 0)</pre></div>
+<h3 id="cg-35">Point 3.5 · Formation, scattering and breakup</h3>
+<div class="card" id="c-one_or_several"><h4><code>one_or_several</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · central result 10&#x27;s types; geometry-where-when-what 3.4 · <code>collapse/collapse-from-observation/CollapseFromObservation/Decay.lean</code>, line 178 (patterns root, local only, not public)</p><pre class="src">theorem one_or_several {ev : Event W O F} {g test b T z y}
+    (h : CanProduce ev g test b T z y) :
+    y.count = 1 ∨ (2 ≤ y.count ∧ ∀ i j, i ≠ j → b.apart (y.daughter i) (y.daughter j))</pre></div>
+<div class="card" id="c-collapse_keeps_of_conservation"><h4><code>collapse_keeps_of_conservation</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · A3 item 5 in every collapse · <code>collapse/collapse-from-observation/CollapseFromObservation/ConservationAxiom.lean</code>, line 90 (patterns root, local only, not public)</p><pre class="src">theorem collapse_keeps_of_conservation (passes : Fin n → Prop)
+    (Occurs : (Fin n → ℂ) → (Fin n → ℂ) → Prop) (Conserved : (Fin n → ℝ) → Prop)
+    (hax : Conservation Occurs Conserved) (b : Fin n → ℂ) (hocc : RollsOccurAt passes Occurs b)
+    {q : Fin n → ℝ} (hq : Conserved q) (c : Fin n → ℂ) (hc : Roll passes b c) :
+    wtotal q c = wtotal q b</pre></div>
+<div class="card" id="c-decay_totals_of_conservation"><h4><code>decay_totals_of_conservation</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · class: called (held elsewhere) · collapse-decay D-6, held there · <a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>docs/collapse-decay/codex_draft/CollapseDecay.lean</code></a>, line 99 (index repository, working copy)</p><pre class="src">theorem decay_totals_of_conservation {m : ℕ} {D : Type*} [Fintype D] [DecidableEq D]
+    (owner : Fin m → D) {passes : Fin m → Prop} {Occurs Conserved}
+    (ax : Conservation Occurs Conserved) {b : Fin m → ℂ} (occurs : RollsOccurAt passes Occurs b)
+    {q : Fin m → ℝ} (hq : Conserved q) {c} (roll : Roll passes b c) :
+    ∑ d, daughterTotal owner q c d = wtotal q b</pre></div>
+<div class="card" id="c-stable_iff_no_separating_option"><h4><code>stable_iff_no_separating_option</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · class: called (held elsewhere) · collapse-decay D-2 (ii), held there · <a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>docs/collapse-decay/codex_draft/CollapseDecay.lean</code></a>, line 237 (index repository, working copy)</p><pre class="src">theorem stable_iff_no_separating_option {I F : Type} {W : I → Type} {k m : ℕ}
+    (ev : Event W (Fin k) F) (passes : Fin k → Prop) (b : Fin k → ℂ) (B : Fin k → Fin m → ℂ)
+    (h : ℝ → ℝ) {Occurs Conserved} (ax : Conservation Occurs Conserved)
+    (occurs : RollsOccurAt passes Occurs b) (merge : ChanceMerge h) (nn : ChanceNonneg h)
+    (certain : ChanceCertain h) (live : 0 &lt; Defined.survivingAction passes B)
+    (support : ∀ o, B o ≠ 0 ↔ b o ≠ 0)
+    (occupy : ∀ o, passes o → ¬ incompatible ev b Conserved o → b o ≠ 0) :
+    splitChance ev (Defined.odds passes B h) = 0 ↔
+      ∀ o, passes o → 2 ≤ ev.count o → incompatible ev b Conserved o</pre></div>
+<div class="card" id="c-survival_product"><h4><code>survival_product</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · class: called (held elsewhere) · collapse-decay D-1, held there · <a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>docs/collapse-decay/codex_draft/CollapseDecay.lean</code></a>, line 33 (index repository, working copy)</p><pre class="src">theorem survival_product (S p : ℕ → ℝ) (initial : S 0 = 1)
+    (loss : ∀ k, S k - S (k+1) = p k * S k) :
+    (∀ n, S n = ∏ k ∈ range n, (1 - p k)) ∧ ((∀ n, S n = 1) ↔ ∀ k, p k = 0)</pre></div>
+<h3 id="cg-37">Point 3.7 · Colour exchanges</h3>
+<div class="card" id="c-no_overlap_no_force"><h4><code>no_overlap_no_force</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · F-9&#x27;s carrier (a symmetric wave, a uniform factor) · <code>forces/Forces/Shared/CollapseOffset.lean</code>, line 86 (patterns root, local only, not public)</p><pre class="src">theorem no_overlap_no_force (p x : ι → ℝ) (c k : ℝ) (σ : Equiv.Perm ι)
+    (h : Symmetric p x c σ) (hpos : 0 &lt; ∑ i, p i * k) :
+    centre p (fun _ =&gt; k) x - c = 0</pre></div>
+</section>
+</main></body></html>

@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Complete Quantum Theory of Gravity</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e; --minus-bg:#f8e7e3;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481; --minus-bg:#3a221d;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481; --minus-bg:#3a221d;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.alarm{background:var(--minus-bg);border-left:4px solid var(--minus);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.oos{background:var(--plane);border:1px dashed var(--plane-line);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+table.hyp{font-size:14px}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.sp{background:var(--minus-bg);color:var(--minus);border:1px dashed var(--minus)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card.placed{border-left-color:var(--fz)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-sm{font-size:11.5px}
+.sv-mut{fill:var(--muted)}
+.sv-acc{fill:var(--accent)}
+.sv-b{font-weight:700}
+.sv-min{fill:var(--minus)}
+.sv-openf{fill:var(--open)}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-boxo{fill:var(--open-bg);stroke:var(--open);stroke-width:1.2;stroke-dasharray:6 4}
+.sv-panel{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.sv-plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-linkd{stroke:var(--open);stroke-width:1.6;stroke-dasharray:6 5;fill:none}
+.sv-head{fill:var(--ink2)}
+.sv-heado{fill:var(--open)}
+.sv-surf{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-dasharray:7 4}
+.sv-edge{fill:none;stroke:var(--minus);stroke-width:1.5;stroke-dasharray:2 3}
+.sv-level{fill:none;stroke:var(--plane-line);stroke-width:1}
+.sv-body{fill:var(--ink2)}
+.sv-obs{fill:var(--accent)}
+.sv-obs2{fill:var(--fixed)}
+.sv-q{fill:var(--minus)}
+.sv-route{fill:none;stroke:var(--accent);stroke-width:2.4}
+.sv-route2{fill:none;stroke:var(--fixed);stroke-width:2.4}
+.sv-zero{stroke:var(--minus);stroke-width:2.6}
+.sv-cont{fill:none;stroke:var(--open);stroke-width:2;stroke-dasharray:7 5}
+.sv-axis{stroke:var(--ink2);stroke-width:1.3;fill:none}
+.sv-light{fill:none;stroke:var(--open);stroke-width:1.8}
+.sv-tick{stroke:var(--ink2);stroke-width:1.2}
+.sv-shade{fill:var(--accent);opacity:.14}
+.anim-draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 5s linear infinite}
+.anim-draw2{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 5s linear 0.6s infinite}
+@keyframes draw{0%{stroke-dashoffset:1400}60%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+.anim-show{opacity:0;animation:show 5s linear infinite}
+@keyframes show{0%,58%{opacity:0}66%,100%{opacity:1}}
+.anim-climb{animation:climb 6s ease-in-out infinite}
+@keyframes climb{0%{transform:translate(0,0)}100%{transform:translate(520px,-150px)}}
+.anim-read{opacity:.25;animation:read 6s linear infinite}
+@keyframes read{0%,100%{opacity:.25}}
+@media (prefers-reduced-motion: reduce){.anim-draw,.anim-draw2,.anim-show,.anim-climb,.anim-read{animation:none!important;stroke-dashoffset:0;opacity:1;transform:none}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:30%}
+#s5-table th:nth-child(3){width:25%}
+#s5-table th:nth-child(4){width:17%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+.quote{font-style:italic}
+</style>
+<style>.anim-draw,.anim-draw2,.anim-show,.anim-climb{animation:none!important;stroke-dashoffset:0;opacity:1;transform:none}</style></head>
+<body>
+<main>
+<section id="appxC">
+<h2>Appendix C · The Lean statements cited</h2>
+<p class="small">Each statement is copied from its file, character for character, from its keyword to the “:=” that opens its proof (a definition whole). Docstrings are not printed: they are the library's narrative and carry nothing.</p>
+<h3 id="cg-31">Point 3.1 · Clocks and rulers from conservation</h3>
+<div class="card" id="c-clockStep_from_conservation"><h4><code>clockStep_from_conservation</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-10, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Clock.lean#L330"><code>Clock.lean</code>, line 330</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem clockStep_from_conservation (S : Setting) (f : ℝ × E3 → ℝ) (w : ℝ × E3 → E3 →L[ℝ] ℝ)
+    (μ : ℝ) (hμ : μ ≠ 0) (D : Set (ℝ × E3)) (hbal : BalanceOn S f w μ D) :
+    ClockStepOn S f (fun p =&gt; f p • w p) D ∧
+    ∀ (T : ℝ) (x x&#x27; : ℝ → E3) (a b : ℝ),
+      (∀ s ∈ Set.uIcc a b, ((T, x s) : ℝ × E3) ∈ D) →
+      (∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s) →
+      (∀ s ∈ Set.uIcc a b, 0 &lt; f (T, x s)) →
+      ContinuousOn (fun s =&gt; w (T, x s) (x&#x27; s) / S.c ^ 2) (Set.uIcc a b) →
+      ∫ s in a..b, w (T, x s) (x&#x27; s) / S.c ^ 2 = Real.log (f (T, x b) / f (T, x a))</pre></div>
+<div class="card" id="c-bridge_between_two_places"><h4><code>bridge_between_two_places</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-9, REV-10, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Scale.lean#L432"><code>Scale.lean</code>, line 432</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem bridge_between_two_places (S : Setting) (f m : E → ℝ) (g : E → E →L[ℝ] ℝ)
+    (x x&#x27; : ℝ → E) (a b : ℝ)
+    (hx : ∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s)
+    (hstep : ∀ s ∈ Set.uIcc a b, HasFDerivAt f ((1 / S.c ^ 2) • g (x s)) (x s))
+    (hpos : ∀ s ∈ Set.uIcc a b, 0 &lt; f (x s))
+    (hk : ContinuousOn (fun s =&gt; g (x s) (x&#x27; s) / (S.c ^ 2 * f (x s))) (Set.uIcc a b))
+    (hmP : f (x a) * m (x a) = S.M) (hmQ : f (x b) * m (x b) = S.M) :
+    bridgeFactor f (x a) (x b) = Real.exp (-fdrIntegral S.c f g x x&#x27; a b) ∧
+      f (x b) / f (x a) = (bridgeFactor f (x a) (x b))⁻¹ ∧
+      m (x b) / m (x a) = bridgeFactor f (x a) (x b) ∧
+      (∀ R : E, bridgeFactor f (x a) R = bridgeFactor f (x a) (x b) * bridgeFactor f (x b) R) ∧
+      (fdrIntegral S.c f g x x&#x27; a b = 0 ↔ f (x b) = f (x a)) ∧
+      (fdrIntegral S.c f g x x&#x27; a b = 0 ↔ m (x b) = m (x a)) ∧
+      ∀ (γ : ℝ → ℝ) (vQ : E),
+        (∀ s ∈ Set.uIcc a b,
+          HasDerivAt γ (-(γ s * (g (x s) (x&#x27; s) / (S.c ^ 2 * f (x s))))) s) →
+        γ b ^ 2 * (1 - ‖vQ‖ ^ 2 / S.c ^ 2) = 1 →
+        γ b = γ a * bridgeFactor f (x a) (x b) ∧
+          ‖vQ‖ ^ 2 = S.c ^ 2 * (1 - (γ a * bridgeFactor f (x a) (x b))⁻¹ ^ 2) ∧
+          fallerH S.c vQ vQ = (γ a * bridgeFactor f (x a) (x b)) ^ 2 • vQ ∧
+          (∀ w : E, inner ℝ vQ w = 0 → fallerH S.c vQ w = w) ∧
+          (vQ = 0 ↔ (γ a * bridgeFactor f (x a) (x b)) ^ 2 = 1) ∧
+          ((∀ ξ : E, fallerH S.c vQ ξ = ξ) ↔ vQ = 0)</pre></div>
+<div class="card" id="c-carrier_at_place"><h4><code>carrier_at_place</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-10, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Motion.lean#L747"><code>Motion.lean</code>, line 747</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem carrier_at_place (S : Setting) (f : ℝ × E → ℝ) (T : ℝ) (p q : E)
+    (hq : 0 &lt; f (T, q)) (hqp : f (T, q) ≤ f (T, p)) (v : E)
+    (hv : ‖v‖ ^ 2 = S.c ^ 2 * (1 - (f (T, q) / f (T, p)) ^ 2)) :
+    fallerF S.c v = (f (T, q) / f (T, p)) ^ 2 ∧
+      (Real.sqrt (fallerF S.c v))⁻¹ * f (T, q) = f (T, p) ∧
+      (∀ (τ : ℝ) (ξ : E), -(S.c ^ 2 * τ ^ 2) + ‖ξ - τ • v‖ ^ 2 =
+        -(S.c ^ 2 * fallerF S.c v * (τ + inner ℝ v ξ / (S.c ^ 2 * fallerF S.c v)) ^ 2) +
+          inner ℝ ξ (fallerH S.c v ξ)) ∧
+      fallerH S.c v v = (f (T, p) / f (T, q)) ^ 2 • v ∧
+      (∀ w : E, inner ℝ v w = 0 → fallerH S.c v w = w) ∧
+      Real.sqrt (fallerF S.c v) = f (T, q) / f (T, p) ∧
+      ∀ (g : ℝ × E → E →L[ℝ] ℝ) (x x&#x27; : ℝ → E) (a b : ℝ), x a = p → x b = q →
+        (∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s) →
+        (∀ s ∈ Set.uIcc a b,
+          HasFDerivAt (fun y =&gt; f (T, y)) ((1 / S.c ^ 2) • g (T, x s)) (x s)) →
+        (∀ s ∈ Set.uIcc a b, 0 &lt; f (T, x s)) →
+        ContinuousOn (fun s =&gt; g (T, x s) (x&#x27; s) / (S.c ^ 2 * f (T, x s))) (Set.uIcc a b) →
+        Real.sqrt (fallerF S.c v) =
+          Real.exp (∫ s in a..b, g (T, x s) (x&#x27; s) / (S.c ^ 2 * f (T, x s)))</pre></div>
+<div class="card" id="c-same_clock_iff_fdr_integral_zero"><h4><code>same_clock_iff_fdr_integral_zero</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · reviewed (GR_PROMPT.md, section 2) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/FieldEquations/SameClock.lean#L72"><code>SameClock.lean</code>, line 72</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem same_clock_iff_fdr_integral_zero (f g : ℝ → ℝ) (c a b : ℝ)
+    (hstep : ∀ s ∈ Set.uIcc a b, HasDerivAt f (g s / c ^ 2) s)
+    (hpos : ∀ s ∈ Set.uIcc a b, 0 &lt; f s)
+    (hk : ContinuousOn (fun s =&gt; g s / (c ^ 2 * f s)) (Set.uIcc a b)) :
+    f a = f b ↔ ∫ s in a..b, g s / (c ^ 2 * f s) = 0</pre></div>
+<div class="card" id="c-moving_observer_reads"><h4><code>moving_observer_reads</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · special relativity at a place inside it: IMPORT, reduced · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Motion.lean#L592"><code>Motion.lean</code>, line 592</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem moving_observer_reads (S : Setting) (fx mx : ℝ) (hfx : 0 &lt; fx) (hmx : fx * mx = S.M)
+    (u : E) (hu : ‖u‖ ^ 2 &lt; S.c ^ 2) :
+    1 ≤ energyFactor S.c u ∧ energyFactor S.c u ^ 2 * fallerF S.c u = 1 ∧
+      (∀ τ : ℝ, energyFactor S.c u * (τ - 1 / S.c ^ 2 * ‖u‖ * (‖u‖ * τ)) =
+        τ / energyFactor S.c u) ∧
+      0 &lt; fx / energyFactor S.c u ∧ fx / energyFactor S.c u ≤ fx ∧
+      (∀ mP : ℝ, fx / energyFactor S.c u * mP = S.M →
+        mP = energyFactor S.c u * mx ∧ lengthOf S mP = energyFactor S.c u * lengthOf S mx) ∧
+      (∀ (τ : ℝ) (ξ : E), -(S.c ^ 2 * τ ^ 2) + ‖ξ + τ • u‖ ^ 2 =
+        -(S.c ^ 2 * fallerF S.c u * (τ - inner ℝ u ξ / (S.c ^ 2 * fallerF S.c u)) ^ 2) +
+          inner ℝ ξ (fallerH S.c u ξ)) ∧
+      fallerF S.c (-u) = fallerF S.c u ∧ (∀ ξ : E, fallerH S.c (-u) ξ = fallerH S.c u ξ) ∧
+      fallerH S.c u u = energyFactor S.c u ^ 2 • u ∧
+      (∀ w : E, inner ℝ u w = 0 → fallerH S.c u w = w) ∧
+      (u = 0 ↔ fx / energyFactor S.c u = fx) ∧
+      ∀ (f₀ : E → ℝ) (g : E → E →L[ℝ] ℝ) (y y&#x27; : ℝ → E) (a b : ℝ) (I : Set ℝ)
+        (γ₀ : ℝ → ℝ) (M : ℝ → ℝ → ℝ),
+        (∀ s ∈ Set.uIcc a b, HasDerivAt y (y&#x27; s) s) →
+        (∀ s ∈ Set.uIcc a b, HasFDerivAt f₀ ((1 / S.c ^ 2) • g (y s)) (y s)) →
+        (∀ s ∈ Set.uIcc a b, 0 &lt; f₀ (y s)) →
+        ContinuousOn (fun s =&gt; g (y s) (y&#x27; s) / (S.c ^ 2 * f₀ (y s))) (Set.uIcc a b) →
+        (∀ s ∈ Set.uIcc a b, I ∈ 𝓝 s) →
+        f₀ (y b) = fx → γ₀ a = 1 →
+        (∀ t ∈ I, ∀ μ : ℝ, M t μ = M a μ) →
+        (∀ t ∈ I, HasDerivAt (M t) (γ₀ t * f₀ (y t)) 0) →
+        γ₀ b ^ 2 * (1 - ‖u‖ ^ 2 / S.c ^ 2) = 1 →
+        energyFactor S.c u = bridgeFactor f₀ (y a) (y b) ∧
+          energyFactor S.c u = Real.exp (-fdrIntegral S.c f₀ g y y&#x27; a b) ∧
+          fx / energyFactor S.c u = fx ^ 2 / f₀ (y a)</pre></div>
+<div class="card" id="c-conserved_iff_clock_curvature_totals"><h4><code>conserved_iff_clock_curvature_totals</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-10, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/FieldEquations.lean#L654"><code>FieldEquations.lean</code>, line 654</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem conserved_iff_clock_curvature_totals {C : ℝ} {f : E3 → ℝ}
+    {h : E3 → Matrix (Fin 3) (Fin 3) ℝ} {V : Set E3} (D : StillArrangement C f h V)
+    (M : MeasureTheory.SignedMeasure E3) {G : ℝ} (hG : G ≠ 0) :
+    (∀ a b : E3, a ≤ b → Set.Icc a b ⊆ V →
+      boxReadings C f h a b =
+          ∫ x in Set.Icc a b, C ^ 2 * (Real.sqrt (h x).det * lapRulers h f x) ∧
+      (∀ t : ℝ, boxReadings C f h a b = ∫ x in Set.Icc a b,
+          ricci (arrangementMetric C f h) (Matrix.vecCons t x) 0 0 / f x * Real.sqrt (h x).det) ∧
+      (∀ t fp : ℝ, 0 &lt; fp →
+          fp * amountReadBox C f h G a b fp - M (Set.Icc a b) =
+            (∫ x in Set.Icc a b, ricci (arrangementMetric C f h) (Matrix.vecCons t x) 0 0 / f x *
+              Real.sqrt (h x).det) / (4 * π * G) - M (Set.Icc a b))) ∧
+    ((∀ a b : E3, a ≤ b → Set.Icc a b ⊆ V → ConservedThroughBox C f h G M a b) ↔
+      ∀ a b : E3, a ≤ b → Set.Icc a b ⊆ V →
+        ∫ x in Set.Icc a b, C ^ 2 / (4 * π * G) * (Real.sqrt (h x).det * lapRulers h f x) =
+          M (Set.Icc a b)) ∧
+    ((∀ a b : E3, a ≤ b → Set.Icc a b ⊆ V → ConservedThroughBox C f h G M a b) ↔
+      ∀ S : Set E3, MeasurableSet S → Bornology.IsBounded S → closure S ⊆ V →
+        ∫ x in S, C ^ 2 / (4 * π * G) * (Real.sqrt (h x).det * lapRulers h f x) = M S)</pre></div>
+<div class="card" id="c-law_from_point_amount"><h4><code>law_from_point_amount</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-10, its corrections applied; on H-P (HINT) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Source.lean#L387"><code>Source.lean</code>, line 387</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem law_from_point_amount {R : Type*} (Div : R → R → R → Prop) (K M : R → ℝ) (φ : ℝ → ℝ)
+    (G ε σ : ℝ) (V₀ : R)
+    (hKadd : ∀ V V₁ V₂, Div V V₁ V₂ → K V = K V₁ + K V₂)
+    (hMadd : ∀ V V₁ V₂, Div V V₁ V₂ → M V = M V₁ + M V₂)
+    (hHP : ∀ V, K V = φ (M V))
+    (hε : 0 &lt; ε)
+    (hσ : σ = 1 ∨ σ = -1)
+    (hφ : ∃ B, ∀ y, 0 ≤ σ * y → |y| &lt; ε → |φ y| ≤ B)
+    (hreach : ∀ a b, 0 ≤ σ * a → |a| &lt; ε → 0 ≤ σ * b → |b| &lt; ε →
+      ∃ V V₁ V₂, Div V V₁ V₂ ∧ M V₁ = a ∧ M V₂ = b)
+    (hopp : ∀ b, 0 &lt; b → b &lt; ε → (∃ V, M V = -(σ * b)) →
+      ∃ W W₁ W₂, Div W W₁ W₂ ∧ M W₁ = σ * b ∧ M W₂ = -(σ * b))
+    (hV₀ : DividesSmall Div M ε V₀) (hM₀ : M V₀ ≠ 0) (hobs : K V₀ = G * M V₀) :
+    (∀ V, DividesSmall Div M ε V → K V = G * M V) ∧
+    (∀ V, DividesSmall Div M ε V → ∀ fp : ℝ, 0 &lt; fp → K V / fp = G * (M V / fp)) ∧
+    (∀ k c₁ c₂ : ℝ, 0 &lt; c₁ → 0 &lt; c₂ → c₁ ≠ c₂ → G ≠ 0 →
+      (c₁ ^ (k - 1) * G = c₂ ^ (k - 1) * G ↔ k - 1 = 0))</pre></div>
+<div class="card" id="c-free_path"><h4><code>free_path</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-10, its corrections applied (R&#x27;s label HINT, R10-21) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/FieldEquations.lean#L1007"><code>FieldEquations.lean</code>, line 1007</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem free_path {x v : ℝ → E3} {T : ℝ} {acc : E3} {E : ℝ} (hE : E ≠ 0) (hxV : x T ∈ V)
+    (hx : HasDerivAt x (v T) T) (hv : HasDerivAt v acc T) :
+    (HasDerivAt (carrierMomentum C f h E x v) (lawForce C f h E (x T) (v T)) T ↔
+      acc = straightestAcc C f h T (x T) (v T)) ∧
+    (acc = straightestAcc C f h T (x T) (v T) →
+      HasDerivAt (fun s =&gt; rulerForm h (x s) (v s) - C ^ 2 * f (x s) ^ 2)
+        (4 * (∑ l, v T l * pdS l f (x T)) / f (x T) *
+          (rulerForm h (x T) (v T) - C ^ 2 * f (x T) ^ 2)) T ∧
+      (rulerForm h (x T) (v T) &lt; C ^ 2 * f (x T) ^ 2 →
+        HasDerivAt
+          (fun s =&gt; f (x s) ^ 2 / Real.sqrt (f (x s) ^ 2 - rulerForm h (x s) (v s) / C ^ 2))
+          0 T))</pre></div>
+<div class="card" id="c-light_path"><h4><code>light_path</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-10, its corrections applied; an instance of free_path · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/FieldEquations.lean#L1111"><code>FieldEquations.lean</code>, line 1111</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem light_path {C : ℝ} {f : E3 → ℝ} {h : E3 → Matrix (Fin 3) (Fin 3) ℝ} {V : Set E3}
+    (D : StillArrangement C f h V) {x v : ℝ → E3} {T : ℝ} {acc : E3} {E : ℝ} (hE : E ≠ 0)
+    (hxV : x T ∈ V) (hx : HasDerivAt x (v T) T) (hv : HasDerivAt v acc T)
+    (hnull : rulerForm h (x T) (v T) = C ^ 2 * f (x T) ^ 2) :
+    (HasDerivAt (carrierMomentum C f h E x v) (lawForce C f h E (x T) (v T)) T ↔
+      acc = straightestAcc C f h T (x T) (v T)) ∧
+    (acc = straightestAcc C f h T (x T) (v T) →
+      HasDerivAt (fun s =&gt; rulerForm h (x s) (v s) - C ^ 2 * f (x s) ^ 2) 0 T)</pre></div>
+<div class="card" id="c-at_once_from_energy"><h4><code>at_once_from_energy</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-11, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L484"><code>AtOnce.lean</code>, line 484</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem at_once_from_energy {n : ℕ} (K : Finset (Fin n)) (F : Fin n → E)
+    (F&#x27; : (Fin n → E) → Fin n → E) (v : Fin n → E) (𝒰&#x27; : (Fin n → E) →L[ℝ] ℝ)
+    (Z : Set (Fin n → E))
+    (hvel : ∀ z ∈ Z, ∀ a ∉ K, z a = 0)
+    (hsame : ∀ z ∈ Z, F&#x27; z = F)
+    (hE : mismatchPower F 𝒰&#x27; v = 0 ∧ ∀ z ∈ Z, mismatchPower (F&#x27; z) 𝒰&#x27; (v + z) = 0) :
+    (∀ z ∈ Submodule.span ℝ Z,
+      ∑ a ∈ K, (inner ℝ (F a) (z a) + 𝒰&#x27; (Pi.single a (z a))) = 0) ∧
+    ((∀ z : Fin n → E, (∀ a ∉ K, z a = 0) → z ∈ Submodule.span ℝ Z) →
+      (∀ a ∈ K, ∀ u : E, inner ℝ (F a) u = -𝒰&#x27; (Pi.single a u)) ∧
+      (∀ g : Fin n → E, (∀ (a : Fin n) (w : E), inner ℝ (g a) w = 𝒰&#x27; (Pi.single a w)) →
+        ∀ a ∈ K, F a = -g a))</pre></div>
+<div class="card" id="c-fixed_amount_conserved_iff_fdr_zero"><h4><code>fixed_amount_conserved_iff_fdr_zero</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-11B · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Circumstances.lean#L419"><code>Circumstances.lean</code>, line 419</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem fixed_amount_conserved_iff_fdr_zero (S : Setting) (f : ℝ × E → ℝ)
+    (D : Set (ℝ × E × E)) (hpos : ∀ O ∈ D, 0 &lt; f (O.1, O.2.1))
+    (hu : ∀ O ∈ D, ‖O.2.2‖ ^ 2 &lt; S.c ^ 2) :
+    -- (i) its exponential is the ratio of the clock rates in A&#x27;s units; antisymmetric; the chain
+    ((∀ O ∈ D, ∀ O&#x27; ∈ D,
+        Real.exp (fdrBetween S f O O&#x27;) = obsClock S f O&#x27; / obsClock S f O) ∧
+      (∀ O O&#x27; : ℝ × E × E, fdrBetween S f O&#x27; O = -fdrBetween S f O O&#x27;) ∧
+      ∀ O O&#x27; O&#x27;&#x27; : ℝ × E × E,
+        fdrBetween S f O O&#x27;&#x27; = fdrBetween S f O O&#x27; + fdrBetween S f O&#x27; O&#x27;&#x27;) ∧
+    -- (ii) the integral form, for members at one moment: f · dr between the places, minus (I)
+    -- or plus (J) the net force&#x27;s f · dr per unit energy
+    (∀ O ∈ D, ∀ O&#x27; ∈ D, O&#x27;.1 = O.1 →
+      ∀ (g : ℝ × E → E →L[ℝ] ℝ) (x x&#x27; : ℝ → E) (a b : ℝ),
+      x a = O.2.1 → x b = O&#x27;.2.1 → (∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s) →
+      (∀ s ∈ Set.uIcc a b,
+        HasFDerivAt (fun y =&gt; f (O.1, y)) ((1 / S.c ^ 2) • g (O.1, x s)) (x s)) →
+      (∀ s ∈ Set.uIcc a b, 0 &lt; f (O.1, x s)) →
+      ContinuousOn (fun s =&gt; g (O.1, x s) (x&#x27; s) / (S.c ^ 2 * f (O.1, x s))) (Set.uIcc a b) →
+      ∀ (v : ℝ → E) (En P : ℝ → ℝ) (μ a&#x27; b&#x27; : ℝ), 0 &lt; μ → v a&#x27; = O.2.2 → v b&#x27; = O&#x27;.2.2 →
+      (∀ s ∈ Set.uIcc a&#x27; b&#x27;, ‖v s‖ ^ 2 &lt; S.c ^ 2) →
+      (∀ s ∈ Set.uIcc a&#x27; b&#x27;, En s = μ * S.c ^ 2 * energyFactor S.c (v s)) →
+      (∀ s ∈ Set.uIcc a&#x27; b&#x27;, HasDerivAt En (P s) s) →
+      ContinuousOn (fun s =&gt; P s / En s) (Set.uIcc a&#x27; b&#x27;) →
+      fdrBetween S f O O&#x27; =
+          (∫ s in a..b, g (O.1, x s) (x&#x27; s) / (S.c ^ 2 * f (O.1, x s))) -
+            (∫ s in a&#x27;..b&#x27;, P s / En s) ∧
+        fdrRequired S f O O&#x27; =
+          (∫ s in a..b, g (O.1, x s) (x&#x27; s) / (S.c ^ 2 * f (O.1, x s))) +
+            (∫ s in a&#x27;..b&#x27;, P s / En s)) ∧
+    -- (iii) the pair form, exact
+    (∀ O₀ ∈ D, ∀ O ∈ D,
+      obsClock S f O * (S.M / obsClock S f O₀) - S.M =
+          S.M * (Real.exp (fdrBetween S f O₀ O) - 1) ∧
+        (obsClock S f O * (S.M / obsClock S f O₀) = S.M ↔ fdrBetween S f O₀ O = 0)) ∧
+    -- (iv) the number fixed at infinite distance; its integral form at the member&#x27;s moment
+    (ConservedAmong S (obsClock S f) (fun _ =&gt; S.M) D ↔ ∀ O ∈ D, obsClock S f O = 1) ∧
+    (∀ O ∈ D, ∀ (g : E → E →L[ℝ] ℝ) (x x&#x27; : ℝ → E) (a : ℝ), x a = O.2.1 →
+      (∀ s, a ≤ s → HasDerivAt x (x&#x27; s) s) →
+      (∀ s, a ≤ s → HasFDerivAt (fun y =&gt; f (O.1, y)) ((1 / S.c ^ 2) • g (x s)) (x s)) →
+      (∀ s, a ≤ s → 0 &lt; f (O.1, x s)) →
+      ContinuousOn (fun s =&gt; g (x s) (x&#x27; s) / (S.c ^ 2 * f (O.1, x s))) (Set.Ici a) →
+      Tendsto (fun y =&gt; f (O.1, y)) (cocompact E) (𝓝 1) → Tendsto x atTop (cocompact E) →
+      (∃ I₀ : ℝ,
+        Tendsto (fun b =&gt; ∫ s in a..b, g (x s) (x&#x27; s) / (S.c ^ 2 * f (O.1, x s))) atTop (𝓝 I₀)) ∧
+      ∀ Iinf : ℝ,
+        Tendsto (fun b =&gt; ∫ s in a..b, g (x s) (x&#x27; s) / (S.c ^ 2 * f (O.1, x s))) atTop (𝓝 Iinf) →
+        (Iinf + Real.log (energyFactor S.c O.2.2) = -Real.log (obsClock S f O) ∧
+          (obsClock S f O = 1 ↔ Iinf + Real.log (energyFactor S.c O.2.2) = 0))) ∧
+    -- (v) the number fixed in the units of a member
+    (∀ O₀ ∈ D,
+      ConservedAmong S (obsClock S f) (fun _ =&gt; S.M / obsClock S f O₀) D ↔
+        ∀ O ∈ D, ∀ O&#x27; ∈ D, fdrBetween S f O O&#x27; = 0) ∧
+    -- (v′) any one number
+    ((∃ X : ℝ, ConservedAmong S (obsClock S f) (fun _ =&gt; X) D) ↔
+        ∀ O ∈ D, ∀ O&#x27; ∈ D, fdrBetween S f O O&#x27; = 0) ∧
+    -- (vi) with the frame&#x27;s own observers on platforms at the members&#x27; places among the members
+    -- (the author&#x27;s sentence, under our reading of it): the amount; I and J are zero
+    -- together; and exactly when no member moves relative to the frame
+    -- and the clock rates at all the members&#x27; places agree
+    ((∀ O ∈ D, (O.1, O.2.1, (0 : E)) ∈ D) →
+      (∀ O₀ ∈ D,
+        ConservedAmong S (obsClock S f) (fun _ =&gt; S.M / obsClock S f O₀) D ↔
+          (∀ O ∈ D, O.2.2 = 0) ∧ ∀ O ∈ D, ∀ O&#x27; ∈ D, f (O.1, O.2.1) = f (O&#x27;.1, O&#x27;.2.1)) ∧
+      ((∀ O ∈ D, ∀ O&#x27; ∈ D, fdrRequired S f O O&#x27; = 0) ↔
+        ∀ O ∈ D, ∀ O&#x27; ∈ D, fdrBetween S f O O&#x27; = 0) ∧
+      ((∀ O ∈ D, ∀ O&#x27; ∈ D, fdrBetween S f O O&#x27; = 0) ↔
+        (∀ O ∈ D, O.2.2 = 0) ∧ ∀ O ∈ D, ∀ O&#x27; ∈ D, f (O.1, O.2.1) = f (O&#x27;.1, O&#x27;.2.1))) ∧
+    -- (vi′) for members at one moment: the clock rates at their places agree exactly when the
+    -- integral of f · dr between the places is zero
+    (∀ O ∈ D, ∀ O&#x27; ∈ D, O&#x27;.1 = O.1 →
+      ∀ (g : ℝ × E → E →L[ℝ] ℝ) (x x&#x27; : ℝ → E) (a b : ℝ),
+      x a = O.2.1 → x b = O&#x27;.2.1 → (∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s) →
+      (∀ s ∈ Set.uIcc a b,
+        HasFDerivAt (fun y =&gt; f (O.1, y)) ((1 / S.c ^ 2) • g (O.1, x s)) (x s)) →
+      (∀ s ∈ Set.uIcc a b, 0 &lt; f (O.1, x s)) →
+      ContinuousOn (fun s =&gt; g (O.1, x s) (x&#x27; s) / (S.c ^ 2 * f (O.1, x s))) (Set.uIcc a b) →
+      (f (O.1, O.2.1) = f (O&#x27;.1, O&#x27;.2.1) ↔
+        (∫ s in a..b, g (O.1, x s) (x&#x27; s) / (S.c ^ 2 * f (O.1, x s))) = 0)) ∧
+    -- (vii) without the hypothesis of (vi): I and J are zero together exactly when the clock rates
+    -- at all the members&#x27; places agree and all the members&#x27; speeds agree
+    ((∀ O ∈ D, ∀ O&#x27; ∈ D, fdrBetween S f O O&#x27; = 0) ∧
+        (∀ O ∈ D, ∀ O&#x27; ∈ D, fdrRequired S f O O&#x27; = 0) ↔
+      ∀ O ∈ D, ∀ O&#x27; ∈ D, f (O.1, O.2.1) = f (O&#x27;.1, O&#x27;.2.1) ∧ ‖O.2.2‖ = ‖O&#x27;.2.2‖)</pre></div>
+<h3 id="cg-32">Point 3.2 · The clock deficit is the total overlap</h3>
+<div class="card" id="c-registration_edge_of_every_observer"><h4><code>registration_edge_of_every_observer</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-10, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CausalBoundary.lean#L386"><code>CausalBoundary.lean</code>, line 386</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem registration_edge_of_every_observer {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (S : Setting) (f : ℝ × E → ℝ) (T ε Ecap : ℝ) (hε : 0 &lt; ε) (hcap : ε ≤ Ecap) :
+    -- (R) the condition, as a finite value of the integral of f · dr between the observer and x
+    (∀ p x : E, 0 &lt; f (T, p) → 0 &lt; f (T, x) →
+      (onOrBeyond ε Ecap (f (T, p)) (f (T, x)) ↔
+        Real.log (Ecap / ε) ≤ Real.log (f (T, p) / f (T, x)))) ∧
+    -- (R) in the law each observer writes
+    (∀ (p x : E) (mp mx : ℝ), 0 &lt; f (T, p) → 0 &lt; f (T, x) → f (T, p) * mp = S.M →
+      f (T, x) * mx = S.M → (onOrBeyond ε Ecap (f (T, p)) (f (T, x)) ↔ Ecap / ε * mp ≤ mx)) ∧
+    -- (reg) registration, for every set of admissible own energies with its largest attained
+    (∀ A : Set ℝ, (∀ E₀ ∈ A, 0 &lt; E₀ ∧ E₀ ≤ Ecap) → Ecap ∈ A → ∀ p x : E, 0 &lt; f (T, p) →
+      ((∃ E₀ ∈ A, ε ≤ E₀ * f (T, x) / f (T, p)) ↔ ε * f (T, p) ≤ Ecap * f (T, x))) ∧
+    -- (E₀) the edge for a quantum of one own energy, and its shift between observers
+    (∀ (E₀ : ℝ) (p q x : E), 0 &lt; E₀ → 0 &lt; f (T, p) → 0 &lt; f (T, q) → 0 &lt; f (T, x) →
+      (ε ≤ E₀ * f (T, x) / f (T, p) ↔ Real.log (f (T, p) / f (T, x)) ≤ Real.log (E₀ / ε)) ∧
+      (ε ≤ E₀ * f (T, x) / f (T, q) ↔
+        Real.log (f (T, p) / f (T, x)) ≤ Real.log (E₀ / ε) + Real.log (f (T, p) / f (T, q)))) ∧
+    -- (I1)
+    (∀ p q : E, f (T, p) = f (T, q) → ∀ x : E,
+      (onOrBeyond ε Ecap (f (T, p)) (f (T, x)) ↔ onOrBeyond ε Ecap (f (T, q)) (f (T, x)))) ∧
+    -- (I2)
+    (∀ p q : E, f (T, p) ≠ f (T, q) →
+      ¬ ∃ x : E, Ecap * f (T, x) = ε * f (T, p) ∧ Ecap * f (T, x) = ε * f (T, q)) ∧
+    (∀ p q x : E, 0 &lt; f (T, p) → 0 &lt; f (T, q) → 0 &lt; f (T, x) →
+      (onOrBeyond ε Ecap (f (T, q)) (f (T, x)) ↔
+        Real.log (Ecap / ε) + Real.log (f (T, p) / f (T, q)) ≤ Real.log (f (T, p) / f (T, x)))) ∧
+    -- (I3)
+    (∀ a x : E, f (T, a) = 1 → (onOrBeyond ε Ecap (f (T, a)) (f (T, x)) ↔ Ecap * f (T, x) ≤ ε)) ∧
+    -- (own)
+    (ε &lt; Ecap → ∀ p : E, 0 &lt; f (T, p) → ¬ onOrBeyond ε Ecap (f (T, p)) (f (T, p))) ∧
+    -- (Z), CB-L2 as D6 states it
+    (∀ p q x : E, f (T, p) ≠ 0 → f (T, q) ≠ 0 →
+      (f (T, x) / f (T, p) = 0 ↔ f (T, x) / f (T, q) = 0)) ∧
+    -- (Z), its instance for this family
+    (∀ p x : E, 0 &lt; f (T, p) →
+      ((∀ Ec, ε ≤ Ec → onOrBeyond ε Ec (f (T, p)) (f (T, x))) ↔ f (T, x) ≤ 0)) ∧
+    (∀ p q x : E, 0 &lt; f (T, p) → 0 &lt; f (T, q) →
+      ((∀ Ec, ε ≤ Ec → onOrBeyond ε Ec (f (T, p)) (f (T, x))) ↔
+        (∀ Ec, ε ≤ Ec → onOrBeyond ε Ec (f (T, q)) (f (T, x))))) ∧
+    -- (X) the crossing
+    (∀ (γ : ℝ → E) (a b : ℝ) (p : E), a ≤ b → ContinuousOn (fun s =&gt; f (T, γ s)) (Set.Icc a b) →
+      f (T, γ a) ≤ ε / Ecap * f (T, p) → ε / Ecap * f (T, p) ≤ f (T, γ b) →
+      ∃ σ ∈ Set.Icc a b, Ecap * f (T, γ σ) = ε * f (T, p)) ∧
+    -- (path)
+    (∀ (g : ℝ × E → E →L[ℝ] ℝ) (x x&#x27; : ℝ → E) (a b : ℝ),
+      (∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s) →
+      (∀ s ∈ Set.uIcc a b,
+        HasFDerivAt (fun y =&gt; f (T, y)) ((1 / S.c ^ 2) • g (T, x s)) (x s)) →
+      (∀ s ∈ Set.uIcc a b, 0 &lt; f (T, x s)) →
+      ContinuousOn (fun s =&gt; g (T, x s) (x&#x27; s) / (S.c ^ 2 * f (T, x s))) (Set.uIcc a b) →
+      Real.log (f (T, x a) / f (T, x b)) =
+          -∫ s in a..b, g (T, x s) (x&#x27; s) / (S.c ^ 2 * f (T, x s)) ∧
+        (onOrBeyond ε Ecap (f (T, x a)) (f (T, x b)) ↔
+          Real.log (Ecap / ε) ≤ -∫ s in a..b, g (T, x s) (x&#x27; s) / (S.c ^ 2 * f (T, x s)))) ∧
+    -- (M) observers in any motion
+    (∀ fxP fxO γP γO cP cO : ℝ, 0 &lt; fxP → 0 &lt; fxO → 0 &lt; γP → 0 &lt; γO → 0 &lt; cP → 0 &lt; cO →
+      (fxO / γO) / (fxP / γP) * (cP / cO) = fxO / fxP * ((γP * cP) / (γO * cO)) ∧
+      (Ecap * ((fxO / γO) / (fxP / γP) * (cP / cO)) ≤ ε ↔
+        Real.log (Ecap / ε) ≤
+          Real.log (fxP / fxO) + Real.log (γO * cO) - Real.log (γP * cP)))</pre></div>
+<div class="card" id="c-boundary_from_total_overlap"><h4><code>boundary_from_total_overlap</code></h4><p class="gl">theorem · <span class="pill fz">PROVED IN SCRATCH</span> · OVERLAP-EDGE&#x27;s Lean, compiled, the three standard axioms; CHECK-OVERLAP-EDGE (5 December 2026): OE-3, AGREE AFTER CORRECTION (C7, C8, C16); (i), (ii) are conjunct (R) with D0-K substituted; corrections held; to be placed by this document&#x27;s card UG-1 · <a class="wc" href="../../docs/overlap-edge/derive/OverlapEdge.lean"><code>OverlapEdge.lean</code></a>, line 241 (index repository, working copy)</p><pre class="src">theorem boundary_from_total_overlap (UP Ux ε Ecap : ℝ) (hP : UP &lt; 1) (hx : Ux &lt; 1)
+    (hε : 0 &lt; ε) (hE : 0 &lt; Ecap) :
+    (W (1 - UP) (1 - Ux) = Real.log ((1 - UP) / (1 - Ux))) ∧
+    (Ecap * (1 - Ux) ≤ ε * (1 - UP) ↔ 1 - ε / Ecap ≤ 1 - share (1 - UP) (1 - Ux)) ∧
+    (∀ uP ux σ : ℝ, 0 ≤ uP → uP &lt; 1 → 0 ≤ ux → ux &lt; 1 → 0 &lt; σ →
+      ∃ rP rx : ℝ, 0 ≤ rP ∧ 0 ≤ rx ∧ uP + rP &lt; 1 ∧ ux + rx &lt; 1 ∧
+        (1 - (ux + rx)) / (1 - (uP + rP)) = σ)</pre></div>
+<h3 id="cg-33">Point 3.3 · The force is the offset of the Collapse&#x27;s odds</h3>
+<div class="card" id="c-odds_eq_share_of_physical_volume"><h4><code>odds_eq_share_of_physical_volume</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · on P-AA-SAMPLE as a hypothesis · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L119"><code>CurvedOdds.lean</code>, line 119</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem odds_eq_share_of_physical_volume (P vol p w : ι → ℝ) (V : ℝ) (hV : 0 &lt; V)
+    (hsample : UniformPhysVolSampling P vol) (hvol : PhysVolOfOption V p w vol) :
+    ∀ i, P i = odds p w i</pre></div>
+<div class="card" id="c-odds_gt_flat_iff"><h4><code>odds_gt_flat_iff</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L198"><code>CurvedOdds.lean</code>, line 198</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem odds_gt_flat_iff (p w : ι → ℝ) (i : ι) (hp : 0 &lt; p i) (hP : 0 &lt; ∑ j, p j)
+    (hPW : 0 &lt; ∑ j, p j * w j) :
+    p i / ∑ j, p j &lt; odds p w i ↔ (∑ j, p j * w j) / ∑ j, p j &lt; w i</pre></div>
+<div class="card" id="c-filtered_mean"><h4><code>filtered_mean</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, local only; no independent review of the module on file · <code>Momentum.lean</code>, line 161 (patterns root, local only, not public)</p><pre class="src">theorem filtered_mean {α : Type*} [Fintype α] {P₀ P₁ g : α → ℝ} (X : α → V)
+    (live : 0 &lt; ∑ a, P₀ a * g a)
+    (filt : ∀ a, P₁ a = P₀ a * g a / ∑ b, P₀ b * g b) :
+    mean P₁ X - mean P₀ X = (∑ a, P₀ a * g a)⁻¹ • cov P₀ X g</pre></div>
+<div class="card" id="c-held_volume_factor"><h4><code>held_volume_factor</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L139"><code>CurvedOdds.lean</code>, line 139</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem held_volume_factor (Fv : ℝ) (n : Proofs.FieldEquations.E3) (hF : 0 &lt; Fv)
+    (hn : ∑ j, n j ^ 2 = 1) :
+    Real.sqrt (Proofs.FieldEquations.heldMetric Fv n).det = 1 / Real.sqrt Fv</pre></div>
+<div class="card" id="c-force_on_every_carrier"><h4><code>force_on_every_carrier</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-13, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>FieldEquations.lean</code>, line 1655</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem force_on_every_carrier (C : ℝ) (hC : C ≠ 0) (a : E) (H : E → ℝ) (F : E → E)
+    (hHeven : ∀ v, H (-v) = H v) :
+    -- (i) the energy along a free path fixes the force along the motion
+    (∀ (v : E) (Hp : ℝ → ℝ) (τ₀ : ℝ), Hp τ₀ = H v →
+      HasDerivAt Hp (-(H v / C ^ 2) * inner ℝ a v) τ₀ →
+      HasDerivAt Hp (inner ℝ v (F v)) τ₀ →
+      inner ℝ (F v) v = -(H v / C ^ 2) * inner ℝ a v ∧
+      inner ℝ (F v + (H v / C ^ 2) • a) v = 0) ∧
+    -- (ii) the held box whose contents move fixes the even part
+    (∀ (μw : ℝ) (v : E),
+      (μw + H v / C ^ 2) • a + (-(μw • a)) + (1 / 2 : ℝ) • (F v + F (-v)) = 0 →
+      F v + F (-v) = -(2 * (H v / C ^ 2)) • a) ∧
+    -- (iii) a body at rest on a platform
+    ((μw : ℝ) → (μw + H 0 / C ^ 2) • a + (-(μw • a)) + (1 / 2 : ℝ) • (F 0 + F (-0)) = 0 →
+      F 0 = -(H 0 / C ^ 2) • a) ∧
+    -- (iv) the conservation laws as used leave the part odd in the velocity open
+    (∀ k : ℝ, ∀ v : E,
+      let G : E → E := fun w =&gt; (k * inner ℝ a w * (H w / C ^ 3)) •
+        (a - (inner ℝ a w / inner ℝ w w) • w)
+      inner ℝ (-(H v / C ^ 2) • a + G v) v = -(H v / C ^ 2) * inner ℝ a v ∧
+      (-(H v / C ^ 2) • a + G v) + (-(H (-v) / C ^ 2) • a + G (-v)) =
+        -(2 * (H v / C ^ 2)) • a ∧
+      G (-v) = -G v ∧
+      (k ≠ 0 → H v ≠ 0 → inner ℝ a v ≠ 0 → a - (inner ℝ a v / inner ℝ v v) • v ≠ 0 →
+        G v ≠ 0)) ∧
+    -- (v) with R, the force for every velocity
+    ((∀ v, F (-v) = F v) → (∀ v, F v + F (-v) = -(2 * (H v / C ^ 2)) • a) →
+      ∀ v, F v = -(H v / C ^ 2) • a)</pre></div>
+<div class="card" id="c-collapse_changes_overlapped_odds"><h4><code>collapse_changes_overlapped_odds</code></h4><p class="gl">theorem · <span class="pill vr">PLACED, NOT PUBLIC</span> · frozen (plan/FROZEN.json), proved, placed in Patterns/Round2/ObjectCollapse.lean of the patterns root (LEAN-WRITER-2), kernel-checked; its derivation DERIVE-C2 independently checked; held by object-collapse (OC-1) · <code>ObjectCollapse.lean</code>, line 80 (patterns root, local only, not public)</p><pre class="src">theorem collapse_changes_overlapped_odds {ι : Type*} [Fintype ι] (p w w&#x27; : ι → ℝ)
+    (hp : ∀ i, 0 ≤ p i) (hw : ∀ i, 0 &lt; w i) (hw&#x27; : ∀ i, 0 &lt; w&#x27; i) (hP : ∃ i, 0 &lt; p i) :
+    (∀ i, volumeOdds p w&#x27; i = volumeOdds p w i) ↔
+      ∀ i j, 0 &lt; p i → 0 &lt; p j → w&#x27; i * w j = w&#x27; j * w i</pre></div>
+<h3 id="cg-34">Point 3.4 · The quantum on every clock</h3>
+<div class="card" id="c-spin_whole"><h4><code>spin_whole</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · public, tag v1.2.0; held by object-granularity (3.6) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/WholeEnergy.lean#L147"><code>WholeEnergy.lean</code>, line 147</a> (particle-reconstruction-lean-proofs, tag v1.2.0)</p><pre class="src">theorem spin_whole {Q s Ω E : ℝ} (l : ℕ) (hs : 0 &lt; s) (hQ : 0 &lt; Q)
+    (hClosing : Complex.exp (((2 * π * Q / s : ℝ) : ℂ) * Complex.I) = 1)
+    (hE : E = (Ω * (Mode.spin l).factor) * Q) :
+    ∃ n : ℕ, 0 &lt; n ∧ Q = n * s ∧ E = n * s * (Mode.spin l).factor * Ω</pre></div>
+<h3 id="cg-35">Point 3.5 · The least step and the least tick</h3>
+<div class="card" id="c-least_step_bound"><h4><code>least_step_bound</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · built in the minimum-scale Lean of the patterns root, local only; not in the public version v1.2.0; held by object-granularity (3.5) · <code>LeastStep.lean</code>, line 356 (patterns root, local only, not public)</p><pre class="src">theorem least_step_bound (cfg : ℕ → Space × ℝ) (Pk : ℕ → Packet μ) {s c cap η ηmax : ℝ}
+    (hSucc : ∀ k, cfg (k + 1) - cfg k ∈ Pass (Pk k) η) (hIn : ∀ k, (Pk k).ReadInside c)
+    (hA1 : ∀ k, ∃ n : ℕ+, (Pk k).Q = (n : ℝ) * s) (hA6 : ∀ k, 0 &lt; (Pk k).E ∧ (Pk k).E ≤ cap)
+    (hA7 : η ≤ ηmax ∧ ηmax &lt; 1) (hs : 0 &lt; s) (hc : 0 &lt; c) :
+    ∀ k, (1 - ηmax) * s * c / cap &lt; d c (cfg (k + 1) - cfg k)</pre></div>
+<div class="card" id="c-pure_time"><h4><code>pure_time</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · public, tag v1.2.0 · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Pairing.lean#L232"><code>Pairing.lean</code>, line 232</a> (particle-reconstruction-lean-proofs, tag v1.2.0)</p><pre class="src">theorem pure_time (t : ℝ) {η : ℝ} (hQ : 0 &lt; P.Q) (hE : 0 &lt; P.E)
+    (hA4 : ‖P.pairing 0 t‖ ≤ η) : (1 - η) * P.Q / P.E ≤ |t|</pre></div>
+<div class="card" id="c-pure_time_band"><h4><code>pure_time_band</code></h4><p class="gl">theorem · <span class="pill fz">FROZEN</span> · the least tick, held by object-granularity; a frozen statement, its proof in the freeze file a placeholder · <a class="wc" href="../../freeze_cores/Round2_TickCore.lean"><code>Round2_TickCore.lean</code></a>, line 37 (index repository, working copy)</p><pre class="src">theorem pure_time_band (P : Packet μ) {t η ωlo ωhi : ℝ} (hQ : 0 &lt; P.Q)
+    (hband : ∀ᵐ j ∂μ, P.b j ≠ 0 → ωlo ≤ P.ω j ∧ P.ω j ≤ ωhi) (hW : 0 &lt; ωhi - ωlo)
+    (hA4 : ‖P.pairing 0 t‖ ≤ η) :
+    2 * Real.arccos η / (ωhi - ωlo) ≤ |t|</pre></div>
+<h3 id="cg-36">Point 3.6 · Each observer&#x27;s causal boundary, by both routes</h3>
+<div class="card" id="c-own_length_surface_of_every_observer"><h4><code>own_length_surface_of_every_observer</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-10, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CausalBoundary.lean#L678"><code>CausalBoundary.lean</code>, line 678</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem own_length_surface_of_every_observer {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (S : Setting) (f : ℝ × E → ℝ) (T Min R : ℝ) (hR : 0 &lt; R) :
+    -- (i) the lengths of the amount inside, read by `P` and by the observers on the surface
+    (∀ p x : E, 0 &lt; f (T, p) → 0 &lt; f (T, x) →
+      lengthOf S (Min / f (T, p)) =
+        lengthOf S (Min / f (T, x)) * Real.exp (-(Real.log (f (T, p)) - Real.log (f (T, x))))) ∧
+    -- (i) with the clock step on a path from the surface (`x a`) to the observer (`x b`)
+    (∀ (g : ℝ × E → E →L[ℝ] ℝ) (x x&#x27; : ℝ → E) (a b : ℝ),
+      (∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s) →
+      (∀ s ∈ Set.uIcc a b,
+        HasFDerivAt (fun y =&gt; f (T, y)) ((1 / S.c ^ 2) • g (T, x s)) (x s)) →
+      (∀ s ∈ Set.uIcc a b, 0 &lt; f (T, x s)) →
+      ContinuousOn (fun s =&gt; g (T, x s) (x&#x27; s) / (S.c ^ 2 * f (T, x s))) (Set.uIcc a b) →
+      Real.log (f (T, x b)) - Real.log (f (T, x a)) =
+          ∫ s in a..b, g (T, x s) (x&#x27; s) / (S.c ^ 2 * f (T, x s)) ∧
+        lengthOf S (Min / f (T, x b)) = lengthOf S (Min / f (T, x a)) *
+          Real.exp (-∫ s in a..b, g (T, x s) (x&#x27; s) / (S.c ^ 2 * f (T, x s)))) ∧
+    -- (ii) the law each observer writes, on the surface
+    (∀ (x : E) (abar : ℝ), 0 &lt; f (T, x) → abar * R ^ 2 = S.G * Min / f (T, x) →
+      lengthOf S (Min / f (T, x)) / R = 2 * abar * R / S.c ^ 2) ∧
+    -- (iii) one condition on a finite value of the integral between the observer and the surface
+    (0 &lt; Min → ∀ p x : E, 0 &lt; f (T, p) → 0 &lt; f (T, x) →
+      (R ≤ lengthOf S (Min / f (T, p)) ↔
+        Real.log (f (T, p)) - Real.log (f (T, x)) ≤ Real.log (lengthOf S (Min / f (T, x)) / R))) ∧
+    -- (iv) the same clock rate, the same condition; different clock rates, no shared surface
+    (∀ p q : E, f (T, p) = f (T, q) →
+      (R ≤ lengthOf S (Min / f (T, p)) ↔ R ≤ lengthOf S (Min / f (T, q)))) ∧
+    (Min ≠ 0 → ∀ p q : E, R = lengthOf S (Min / f (T, p)) → R = lengthOf S (Min / f (T, q)) →
+      f (T, p) = f (T, q)) ∧
+    -- (v) the deeper observer&#x27;s set holds the other&#x27;s
+    (0 ≤ Min → ∀ p q : E, 0 &lt; f (T, q) → f (T, q) ≤ f (T, p) →
+      R ≤ lengthOf S (Min / f (T, p)) → R ≤ lengthOf S (Min / f (T, q))) ∧
+    -- (vi) the observer at infinite distance; and one observer&#x27;s unit laid over the radius
+    (∀ a : E, f (T, a) = 1 → (R ≤ lengthOf S (Min / f (T, a)) ↔ R ≤ 2 * S.G * Min / S.c ^ 2)) ∧
+    (∀ p : E, 0 &lt; f (T, p) →
+      (R / f (T, p) ≤ lengthOf S (Min / f (T, p)) ↔ R ≤ 2 * S.G * Min / S.c ^ 2))</pre></div>
+<div class="card" id="c-own_length_surface_equality"><h4><code>own_length_surface_equality</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-10 (R10-24) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CausalBoundary.lean#L823"><code>CausalBoundary.lean</code>, line 823</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem own_length_surface_equality {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (S : Setting) (f : ℝ × E → ℝ) (T Min R : ℝ) (hR : 0 &lt; R)
+    (p : E) (hp : 0 &lt; f (T, p)) :
+    (R = lengthOf S (Min / f (T, p)) ↔ 2 * S.G * (Min / f (T, p)) / (S.c ^ 2 * R) = 1) ∧
+      (∀ aP : ℝ, aP * R ^ 2 = S.G * (Min / f (T, p)) →
+        (R = lengthOf S (Min / f (T, p)) ↔ 2 * aP * R / S.c ^ 2 = 1)) ∧
+      (0 &lt; Min → ∀ x : E, 0 &lt; f (T, x) →
+        (R = lengthOf S (Min / f (T, p)) ↔
+          Real.log (f (T, p)) - Real.log (f (T, x)) =
+            Real.log (lengthOf S (Min / f (T, x)) / R)))</pre></div>
+<div class="card" id="c-merge_of_own_surfaces"><h4><code>merge_of_own_surfaces</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-14: GENERAL, AGREE AFTER CORRECTION; public at tag gr-site-v2.26.0 (the published Document still reads &#x27;not yet public&#x27;) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Merge.lean#L149"><code>Merge.lean</code>, line 149</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem merge_of_own_surfaces {ι : Type*} (S : Setting) (fO : ι → ℝ) (hpos : ∀ i, 0 &lt; fO i) :
+    -- (M1)
+    (∀ (i : ι) (Min R : ℝ), 0 &lt; R →
+      (R / fO i ≤ lengthOf S (Min / fO i) ↔ R ≤ lengthOf S Min)) ∧
+    -- (M2)
+    (∀ (α φ : ι → ℝ), (∀ i, 0 &lt; α i) → (∀ i, 0 &lt; φ i) → ∀ i j : ι,
+      ((∀ Min R : ℝ, 0 &lt; Min → 0 &lt; R →
+        (φ i * R ≤ lengthOf S (α i * Min) ↔ φ j * R ≤ lengthOf S (α j * Min))) ↔
+        α i / φ i = α j / φ j)) ∧
+    (∀ (α φ : ι → ℝ), (∀ i, 0 &lt; α i) → (∀ i, 0 &lt; φ i) → ∀ i : ι,
+      ((∀ Min R : ℝ, 0 &lt; Min → 0 &lt; R →
+        (φ i * R ≤ lengthOf S (α i * Min) ↔ R ≤ lengthOf S Min)) ↔ α i = φ i)) ∧
+    -- (M3)
+    (∀ i j : ι, (∀ Min R : ℝ, 0 &lt; Min → 0 &lt; R →
+        (R ≤ lengthOf S (Min / fO i) ↔ R ≤ lengthOf S (Min / fO j))) ↔ fO i = fO j) ∧
+    (∀ i : ι, (∀ Min R : ℝ, 0 &lt; Min → 0 &lt; R →
+        (R ≤ lengthOf S (Min / fO i) ↔ R ≤ lengthOf S Min)) ↔ fO i = 1) ∧
+    -- (M4), for every exponent `j`
+    (∀ (i : ι) (fx abar R Min φi Gi j : ℝ), 0 &lt; fx → 0 &lt; Min → 0 &lt; φi →
+        abar * R ^ 2 = S.G * Min / fx →
+        (((abar * fx / (fO i * φi ^ j)) * (φi * R) ^ 2 = Gi * (Min / fO i) ↔
+            Gi = S.G * φi ^ (2 - j)) ∧
+          (j ≠ 2 → (S.G * φi ^ (2 - j) = S.G ↔ φi = 1)))) ∧
+    -- (M5)
+    (∀ (Min : ℝ) (hMin : 0 &lt; Min) (D : Set ι),
+      Proofs.General.Circumstances.ConservedAmong { S with M := Min, hM := hMin } fO
+        (fun _ =&gt; Min) D ↔ ∀ i ∈ D, fO i = 1)</pre></div>
+<div class="card" id="c-own_surfaces_one_iff_fdr_zero"><h4><code>own_surfaces_one_iff_fdr_zero</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-14: GENERAL, AGREE AFTER CORRECTION; public at tag gr-site-v2.26.0 (the published Document still reads &#x27;not yet public&#x27;) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Merge.lean#L332"><code>Merge.lean</code>, line 332</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem own_surfaces_one_iff_fdr_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (S : Setting) (f : ℝ × E → ℝ) (T : ℝ) (g : ℝ × E → E →L[ℝ] ℝ) (x x&#x27; : ℝ → E) (a b : ℝ)
+    (hx : ∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s)
+    (hstep : ∀ s ∈ Set.uIcc a b,
+      HasFDerivAt (fun y =&gt; f (T, y)) ((1 / S.c ^ 2) • g (T, x s)) (x s))
+    (hpos : ∀ s ∈ Set.uIcc a b, 0 &lt; f (T, x s))
+    (hk : ContinuousOn (fun s =&gt; g (T, x s) (x&#x27; s) / (S.c ^ 2 * f (T, x s))) (Set.uIcc a b)) :
+    (∀ Min R : ℝ, 0 &lt; Min → 0 &lt; R →
+      (R ≤ lengthOf S (Min / f (T, x a)) ↔ R ≤ lengthOf S (Min / f (T, x b)))) ↔
+      (∫ s in a..b, g (T, x s) (x&#x27; s) / (S.c ^ 2 * f (T, x s))) = 0</pre></div>
+<div class="card" id="c-own_surface_at_own_place"><h4><code>own_surface_at_own_place</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-14: GENERAL, AGREE AFTER CORRECTION; public at tag gr-site-v2.26.0 (the published Document still reads &#x27;not yet public&#x27;) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Merge.lean#L379"><code>Merge.lean</code>, line 379</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem own_surface_at_own_place (S : Setting) (fO fx abar R Min : ℝ) (hfO : 0 &lt; fO)
+    (hfx : 0 &lt; fx) (hR : 0 &lt; R) (hlaw : abar * R ^ 2 = S.G * Min / fx) :
+    (R ≤ lengthOf S (Min / fO) ↔ fO / fx ≤ 2 * abar * R / S.c ^ 2) ∧
+    (∀ γ : ℝ, 0 &lt; γ → fO = fx / γ →
+      (R ≤ lengthOf S (Min / fO) ↔ 1 / γ ≤ 2 * abar * R / S.c ^ 2))</pre></div>
+<div class="card" id="c-viewer_depth_along_light_path"><h4><code>viewer_depth_along_light_path</code></h4><p class="gl">theorem · <span class="pill fz">PROVED IN SCRATCH</span> · OVERLAP-EDGE&#x27;s Lean, compiled, the three standard axioms; CHECK-OVERLAP-EDGE (5 December 2026): OE-1, AGREE AFTER CORRECTION (C2, C4); corrections held; to be placed by this document&#x27;s card UG-1 · <a class="wc" href="../../docs/overlap-edge/derive/OverlapEdge.lean"><code>OverlapEdge.lean</code></a>, line 79 (index repository, working copy)</p><pre class="src">theorem viewer_depth_along_light_path {E : Type*} (C : ℝ) (hC : 0 &lt; C)
+    (f : ℝ → E → ℝ) (x : ℝ → E) (fP fQ ℓ&#x27; : ℝ → ℝ) (Ts Tr : ℝ)
+    (hf : ∀ T ∈ uIcc Ts Tr, 0 &lt; f T (x T))
+    (hfP : ∀ T ∈ uIcc Ts Tr, 0 &lt; fP T)
+    (hlight : ∀ T ∈ uIcc Ts Tr, ℓ&#x27; T = C * f T (x T)) :
+    ((∫ T in Ts..Tr, fP T) =
+        (1 / C) * ∫ T in Ts..Tr, Real.exp (W (fP T) (f T (x T))) * ℓ&#x27; T) ∧
+    (∀ c : ℝ, (∀ T ∈ uIcc Ts Tr, fP T = c * fQ T) →
+        (∫ T in Ts..Tr, fP T) = c * ∫ T in Ts..Tr, fQ T) ∧
+    (∀ m M : ℝ, 0 &lt; m → Ts ≤ Tr →
+        IntervalIntegrable fP volume Ts Tr → IntervalIntegrable ℓ&#x27; volume Ts Tr →
+        (∀ T ∈ Icc Ts Tr, m ≤ f T (x T)) → (∀ T ∈ Icc Ts Tr, fP T ≤ M) →
+        (∫ T in Ts..Tr, fP T) ≤ M / (C * m) * ∫ T in Ts..Tr, ℓ&#x27; T) ∧
+    (∀ fxs : ℝ, fP Tr ≠ 0 →
+        share (fP Tr) fxs * (∫ T in Ts..Tr, fP T) = fxs * ∫ T in Ts..Tr, fP T / fP Tr)</pre></div>
+<div class="card" id="c-moment_updated_share"><h4><code>moment_updated_share</code></h4><p class="gl">theorem · <span class="pill fz">PROVED IN SCRATCH</span> · OVERLAP-EDGE&#x27;s Lean, compiled, the three standard axioms; CHECK-OVERLAP-EDGE (5 December 2026): OE-2, AGREE AFTER CORRECTION (C13); corrections held; to be placed by this document&#x27;s card UG-1 · <a class="wc" href="../../docs/overlap-edge/derive/OverlapEdge.lean"><code>OverlapEdge.lean</code></a>, line 175 (index repository, working copy)</p><pre class="src">theorem moment_updated_share (φ ψ a b : ℝ → ℝ) (Ts Tr : ℝ)
+    (hφ : ∀ T ∈ uIcc Ts Tr, HasDerivAt φ (a T + b T) T)
+    (ha : IntervalIntegrable a volume Ts Tr) (hb : IntervalIntegrable b volume Ts Tr) :
+    ((ψ Tr - φ Tr) - (ψ Ts - φ Ts) = (ψ Tr - ψ Ts) - ∫ T in Ts..Tr, (a T + b T)) ∧
+    ((∀ T ∈ uIcc Ts Tr, HasDerivAt ψ (a T) T) →
+        (ψ Tr - φ Tr) - (ψ Ts - φ Ts) = -∫ T in Ts..Tr, b T) ∧
+    ((∀ T ∈ uIcc Ts Tr, HasDerivAt ψ 0 T) →
+        (ψ Tr - φ Tr) - (ψ Ts - φ Ts) = -(φ Tr - φ Ts)) ∧
+    (((ψ Tr - ψ Ts) - ∫ T in Ts..Tr, (a T + b T)) + ∫ T in Ts..Tr, b T
+        = (ψ Tr - ψ Ts) - ∫ T in Ts..Tr, a T) ∧
+    ((∀ T ∈ uIcc Ts Tr, a T = 0) → (∫ T in Ts..Tr, b T) = φ Tr - φ Ts)</pre></div>
+<div class="card" id="c-own_length_and_registration"><h4><code>own_length_and_registration</code></h4><p class="gl">theorem · <span class="pill fz">PROVED IN SCRATCH</span> · OVERLAP-EDGE&#x27;s Lean, compiled, the three standard axioms; CHECK-OVERLAP-EDGE (5 December 2026): OE-4, AGREE AFTER CORRECTION (C9); corrections held; to be placed by this document&#x27;s card UG-1 · <a class="wc" href="../../docs/overlap-edge/derive/OverlapEdge.lean"><code>OverlapEdge.lean</code></a>, line 304 (index repository, working copy)</p><pre class="src">theorem own_length_and_registration
+    {X : Type*} [TopologicalSpace X] (ε Ecap : ℝ) (hε : 0 &lt; ε) (hE : 0 &lt; Ecap) :
+    (∀ R Lin fx : ℝ, 0 &lt; R → 0 &lt; Lin → 0 &lt; fx →
+      ((∀ t : ℝ, 0 &lt; t → (t * R = Lin ↔ Ecap * fx = ε * t)) ↔ Lin * ε = Ecap * fx * R)) ∧
+    (∀ R Lin fx : ℝ, 0 &lt; R → Lin * ε = Ecap * fx * R →
+      ∀ t : ℝ, (t * R &lt; Lin ↔ ε * t &lt; Ecap * fx)) ∧
+    (∀ (R Lin f : X → ℝ) (t₁ t₂ : ℝ), t₁ &lt; t₂ → (∀ y, 0 ≤ R y) →
+      (∀ y, (t₁ * R y &lt; Lin y ↔ Ecap * f y ≤ ε * t₁)) →
+      (∀ y, (t₂ * R y &lt; Lin y ↔ Ecap * f y ≤ ε * t₂)) →
+      ∀ y, ¬ (ε * t₁ &lt; Ecap * f y ∧ Ecap * f y ≤ ε * t₂)) ∧
+    (∀ (S : Set X) (f : X → ℝ) (a b : X) (t₁ t₂ : ℝ), IsPreconnected S → ContinuousOn f S →
+      a ∈ S → b ∈ S → t₁ &lt; t₂ → Ecap * f a ≤ ε * t₁ → ε * t₂ ≤ Ecap * f b →
+      ∃ c ∈ S, ε * t₁ &lt; Ecap * f c ∧ Ecap * f c ≤ ε * t₂)</pre></div>
+<div class="card" id="c-response_overlap_threshold_and_registration"><h4><code>response_overlap_threshold_and_registration</code></h4><p class="gl">theorem · <span class="pill fz">PROVED IN SCRATCH</span> · OVERLAP-EDGE&#x27;s Lean, compiled, the three standard axioms; CHECK-OVERLAP-EDGE (5 December 2026): OE-5, AGREE; corrections held; to be placed by this document&#x27;s card UG-1 · <a class="wc" href="../../docs/overlap-edge/derive/OverlapEdge.lean"><code>OverlapEdge.lean</code></a>, line 382 (index repository, working copy)</p><pre class="src">theorem response_overlap_threshold_and_registration (k fx g θ ε fP : ℝ) (hk : 0 &lt; k)
+    (hfx : 0 &lt; fx) (hg : 0 &lt; g) (hθ : 0 &lt; θ) (hε : 0 &lt; ε) (hfP : 0 &lt; fP) :
+    (∀ E : ℝ, 0 &lt; E → (θ ≤ k * fx * E * g ↔ ε * fP ≤ E * fx)) ↔ θ = k * g * ε * fP</pre></div>
+<div class="card" id="c-beyond_iff"><h4><code>beyond_iff</code></h4><p class="gl">theorem · <span class="pill fz">PROVED IN SCRATCH</span> · EDGE-CLOCK&#x27;s Lean, compiled, the three standard axioms; CHECK-EDGE-CLOCK (5 December 2026): AGREE; corrections held; to be placed by this document&#x27;s card UG-2 · <a class="wc" href="../../docs/cosmo-closure/derive/EdgeClock.lean"><code>EdgeClock.lean</code></a>, line 88 (index repository, working copy)</p><pre class="src">theorem beyond_iff (hbar Ecap φ T σ c : ℝ) (hφ : 0 &lt; φ) (hT : 0 &lt; T) :
+    Beyond (epsOwn hbar φ T) Ecap (share σ c φ) ↔ Ecap * σ * c * T ≤ hbar</pre></div>
+<div class="card" id="c-sameEdge_iff"><h4><code>sameEdge_iff</code></h4><p class="gl">theorem · <span class="pill fz">PROVED IN SCRATCH</span> · EDGE-CLOCK&#x27;s Lean, compiled, the three standard axioms; CHECK-EDGE-CLOCK (5 December 2026): AGREE; corrections held; to be placed by this document&#x27;s card UG-2 · <a class="wc" href="../../docs/cosmo-closure/derive/EdgeClock.lean"><code>EdgeClock.lean</code></a>, line 96 (index repository, working copy)</p><pre class="src">theorem sameEdge_iff (hbar Ecap φi Ti φj Tj : ℝ) (hh : 0 &lt; hbar) (hE : 0 &lt; Ecap)
+    (hφi : 0 &lt; φi) (hTi : 0 &lt; Ti) (hφj : 0 &lt; φj) (hTj : 0 &lt; Tj) :
+    SameEdge hbar Ecap φi Ti φj Tj ↔ Ti = Tj</pre></div>
+<div class="card" id="c-epsOwn_eq_iff"><h4><code>epsOwn_eq_iff</code></h4><p class="gl">theorem · <span class="pill fz">PROVED IN SCRATCH</span> · EDGE-CLOCK&#x27;s Lean, compiled, the three standard axioms; CHECK-EDGE-CLOCK (5 December 2026): AGREE; corrections held; to be placed by this document&#x27;s card UG-2 · <a class="wc" href="../../docs/cosmo-closure/derive/EdgeClock.lean"><code>EdgeClock.lean</code></a>, line 123 (index repository, working copy)</p><pre class="src">theorem epsOwn_eq_iff (hbar φi Ti φj Tj : ℝ) (hh : 0 &lt; hbar)
+    (hi : 0 &lt; φi * Ti) (hj : 0 &lt; φj * Tj) :
+    epsOwn hbar φi Ti = epsOwn hbar φj Tj ↔ φi * Ti = φj * Tj</pre></div>
+<div class="card" id="c-depth_on_own_clock"><h4><code>depth_on_own_clock</code></h4><p class="gl">theorem · <span class="pill fz">PROVED IN SCRATCH</span> · EDGE-CLOCK&#x27;s Lean, compiled, the three standard axioms; CHECK-EDGE-CLOCK (5 December 2026): AGREE; corrections held; to be placed by this document&#x27;s card UG-2 · <a class="wc" href="../../docs/cosmo-closure/derive/EdgeClock.lean"><code>EdgeClock.lean</code></a>, line 241 (index repository, working copy)</p><pre class="src">theorem depth_on_own_clock (C φ : ℝ) (hC : C ≠ 0) (hφ : 0 &lt; φ) (F ℓ&#x27; : ℝ → ℝ) (a b : ℝ) :
+    ((∫ s in a..b, (φ / F s) * (ℓ&#x27; s / C)) = φ * ∫ s in a..b, ℓ&#x27; s / (C * F s)) ∧
+    (∀ σ c τA : ℝ, share σ c φ * (φ * τA) = σ * c * τA) ∧
+    (∀ (n : ℕ) (fk Δ : ℕ → ℝ),
+        (∑ k ∈ Finset.range n, (φ / fk k) * Δ k) = φ * ∑ k ∈ Finset.range n, Δ k / fk k) ∧
+    (∀ (n : ℕ) (fk : ℕ → ℝ), (∀ k, fk k ≠ 0) →
+        ∏ k ∈ Finset.range n, fk k / fk (k + 1) = fk 0 / fk n) ∧
+    (IntervalIntegrable (fun s =&gt; φ / F s * ℓ&#x27; s) MeasureTheory.volume a b →
+      IntervalIntegrable ℓ&#x27; MeasureTheory.volume a b →
+        C * (∫ s in a..b, (φ / F s) * (ℓ&#x27; s / C)) - ∫ s in a..b, ℓ&#x27; s =
+          ∫ s in a..b, (φ / F s - 1) * ℓ&#x27; s) ∧
+    (a ≤ b → IntervalIntegrable (fun s =&gt; φ / F s * ℓ&#x27; s) MeasureTheory.volume a b →
+      IntervalIntegrable ℓ&#x27; MeasureTheory.volume a b →
+      (∀ s ∈ Set.Icc a b, 0 &lt; F s ∧ F s ≤ φ ∧ 0 ≤ ℓ&#x27; s) →
+        (∫ s in a..b, ℓ&#x27; s) ≤ C * ∫ s in a..b, (φ / F s) * (ℓ&#x27; s / C)) ∧
+    (∀ M : ℝ, 0 &lt; C → 0 &lt; M → a ≤ b →
+      IntervalIntegrable (fun s =&gt; ℓ&#x27; s / (C * F s)) MeasureTheory.volume a b →
+      IntervalIntegrable ℓ&#x27; MeasureTheory.volume a b →
+      (∀ s ∈ Set.Icc a b, 0 &lt; F s ∧ F s ≤ M ∧ 0 ≤ ℓ&#x27; s) →
+        (∫ s in a..b, ℓ&#x27; s) / (C * M) ≤ ∫ s in a..b, ℓ&#x27; s / (C * F s))</pre></div>
+<div class="card" id="c-clock_map"><h4><code>clock_map</code></h4><p class="gl">theorem · <span class="pill fz">PROVED IN SCRATCH</span> · EDGE-CLOCK&#x27;s Lean, compiled, the three standard axioms; CHECK-EDGE-CLOCK (5 December 2026): AGREE AFTER CORRECTION (its docstring); corrections held; to be placed by this document&#x27;s card UG-2 · <a class="wc" href="../../docs/cosmo-closure/derive/EdgeClock.lean"><code>EdgeClock.lean</code></a>, line 160 (index repository, working copy)</p><pre class="src">theorem clock_map {ι : Type*} (hbar Ecap : ℝ) (hh : 0 &lt; hbar) (hE : 0 &lt; Ecap)
+    (φ TA : ι → ℝ) (hφ : ∀ i, 0 &lt; φ i) (hT : ∀ i, 0 &lt; TA i) :
+    (∀ i σ c, Beyond (epsOwn hbar (φ i) (TA i)) Ecap (share σ c (φ i)) ↔
+        Ecap * σ * c * TA i ≤ hbar) ∧
+    (∀ i j, SameEdge hbar Ecap (φ i) (TA i) (φ j) (TA j) ↔ TA i = TA j) ∧
+    (∀ i j, epsOwn hbar (φ i) (TA i) = epsOwn hbar (φ j) (TA j) ↔ φ i * TA i = φ j * TA j) ∧
+    (∀ i j, φ i ≠ φ j →
+        ¬ (SameEdge hbar Ecap (φ i) (TA i) (φ j) (TA j) ∧
+          epsOwn hbar (φ i) (TA i) = epsOwn hbar (φ j) (TA j))) ∧
+    (∀ i j, epsOwn hbar (φ i) (TA i) = epsOwn hbar (φ j) (TA j) →
+        (SameEdge hbar Ecap (φ i) (TA i) (φ j) (TA j) ↔ φ i = φ j)) ∧
+    (∀ (ρ : ι → ℝ) (TK : ℝ), (∀ i, 0 &lt; ρ i) → 0 &lt; TK → (∀ i, TA i = ρ i * TK / φ i) →
+        (∀ i j, SameEdge hbar Ecap (φ i) (TA i) (φ j) (TA j) ↔ ρ i / φ i = ρ j / φ j) ∧
+        (∀ i j, epsOwn hbar (φ i) (TA i) = epsOwn hbar (φ j) (TA j) ↔ ρ i = ρ j))</pre></div>
+<div class="card" id="c-own_depth_reading"><h4><code>own_depth_reading</code></h4><p class="gl">theorem · <span class="pill fz">PROVED IN SCRATCH</span> · EDGE-CLOCK&#x27;s Lean, compiled, the three standard axioms; CHECK-EDGE-CLOCK (5 December 2026): AGREE AFTER CORRECTION; corrections held; to be placed by this document&#x27;s card UG-2 · <a class="wc" href="../../docs/cosmo-closure/derive/EdgeClock.lean"><code>EdgeClock.lean</code></a>, line 490 (index repository, working copy)</p><pre class="src">theorem own_depth_reading {ι : Type*} (hbar Ecap : ℝ) (hh : 0 &lt; hbar) (hE : 0 &lt; Ecap)
+    (φ τ : ι → ℝ) (hφ : ∀ i, 0 &lt; φ i) (hτ : ∀ i, 0 &lt; τ i) :
+    (∀ i σ c, Beyond (epsOwn hbar (φ i) (τ i)) Ecap (share σ c (φ i)) ↔
+        Ecap * σ * c * τ i ≤ hbar) ∧
+    (∀ i, ∀ σ c τx : ℝ, Ecap * share σ c (φ i) * (φ i * τx) = Ecap * σ * c * τx) ∧
+    (∀ i j, SameEdge hbar Ecap (φ i) (τ i) (φ j) (τ j) ↔ τ i = τ j) ∧
+    (∀ i j, φ i ≠ φ j → τ i = τ j →
+        SameEdge hbar Ecap (φ i) (τ i) (φ j) (τ j) ∧
+          epsOwn hbar (φ i) (τ i) ≠ epsOwn hbar (φ j) (τ j)) ∧
+    (∀ i j, epsOwn hbar (φ i) (τ i) = epsOwn hbar (φ j) (τ j) ↔ φ i * τ i = φ j * τ j) ∧
+    (∀ i j, φ i = φ j → (epsOwn hbar (φ i) (τ i) = epsOwn hbar (φ j) (τ j) ↔ τ i = τ j)) ∧
+    (∀ i j, epsOwn hbar (φ i) (τ i) = epsOwn hbar (φ j) (τ j) ↔ τ j / τ i = φ i / φ j) ∧
+    (∀ (u : ℕ → ι) (m : ℝ), 0 &lt; m → (∀ n, m ≤ φ (u n)) →
+        Tendsto (fun n =&gt; τ (u n)) atTop atTop →
+        (∀ TH : ℝ, ∃ n, TH &lt; φ (u n) * τ (u n)) ∧
+        Tendsto (fun n =&gt; epsOwn hbar (φ (u n)) (τ (u n))) atTop (𝓝 0))</pre></div>
+<div class="card" id="c-free_family_edges"><h4><code>free_family_edges</code></h4><p class="gl">theorem · <span class="pill fz">PROVED IN SCRATCH</span> · EDGE-CLOCK&#x27;s Lean, compiled, the three standard axioms; CHECK-EDGE-CLOCK (5 December 2026): AGREE AFTER CORRECTION ((J), (Tm)); corrections held; to be placed by this document&#x27;s card UG-2 · <a class="wc" href="../../docs/cosmo-closure/derive/EdgeClock.lean"><code>EdgeClock.lean</code></a>, line 347 (index repository, working copy)</p><pre class="src">theorem free_family_edges {ι : Type*} (e hbar Ecap TK : ℝ) (he : 0 &lt; e) (hh : 0 &lt; hbar)
+    (hE : 0 &lt; Ecap) (hTK : 0 &lt; TK) (f γ : ι → ℝ) (hf : ∀ i, 0 &lt; f i) (hγ : ∀ i, 0 &lt; γ i)
+    (hfam : ∀ i, γ i * f i = e) :
+    (∀ i j, Real.log (γ j * f j) - Real.log (γ i * f i) = 0) ∧
+    (∀ i, f i / γ i = f i ^ 2 / e) ∧
+    (∀ i j, Real.log (f j / γ j) - Real.log (f i / γ i) =
+        2 * (Real.log (f j) - Real.log (f i))) ∧
+    (∀ i j, Real.log (γ j) - Real.log (γ i) = -(Real.log (f j) - Real.log (f i))) ∧
+    (∀ i j, (Real.log (f j / γ j) - Real.log (f i / γ i) = 0 ↔ f i = f j) ∧
+        (f i = f j ↔ γ i = γ j)) ∧
+    (∀ i (β2 : ℝ), γ i ^ 2 * (1 - β2) = 1 → β2 = 1 - f i ^ 2 / e ^ 2) ∧
+    (∀ i j (cs cr : ℝ), 0 &lt; cs →
+        share (f i / (γ i * cs)) cr (f j / γ j) = (f i / f j) ^ 2 * (cr / cs)) ∧
+    (∀ i j (cs cr cs&#x27; cr&#x27; : ℝ), 0 &lt; cs → 0 &lt; cs&#x27; →
+        share (f i / (γ i * cs)) cr (f j / γ j) * share (f j / (γ j * cs&#x27;)) cr&#x27; (f i / γ i) =
+          (cr * cr&#x27;) / (cs * cs&#x27;)) ∧
+    (∀ i j, epsOwn hbar (f i / γ i) (1 * TK / (f i / γ i)) = hbar / TK ∧
+        (SameEdge hbar Ecap (f i / γ i) (1 * TK / (f i / γ i)) (f j / γ j) (1 * TK / (f j / γ j))
+          ↔ f i = f j)) ∧
+    (∀ p q : ℝ, 0 &lt; p → 0 &lt; q →
+        SameEdge hbar Ecap p (p / e * TK / p) q (q / e * TK / q) ∧
+        (epsOwn hbar p (p / e * TK / p) = epsOwn hbar q (q / e * TK / q) ↔ p = q))</pre></div>
+<h3 id="cg-37">Point 3.7 · Past the zero of the clock rate</h3>
+<div class="card" id="c-platform_time_rate"><h4><code>platform_time_rate</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-14: GENERAL, AGREE AFTER CORRECTION; public at tag gr-site-v2.26.0 (the published Document still reads &#x27;not yet public&#x27;) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Beyond.lean#L121"><code>Beyond.lean</code>, line 121</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem platform_time_rate (C F Td s : ℝ) (hC : C ≠ 0) (hF : F ≠ 0) :
+    Td + s / (C ^ 2 * F) = (F * Td + s / C ^ 2) / F</pre></div>
+<div class="card" id="c-time_without_bound_before"><h4><code>time_without_bound_before</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-14: GENERAL, AGREE AFTER CORRECTION; public at tag gr-site-v2.26.0 (the published Document still reads &#x27;not yet public&#x27;) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Beyond.lean#L274"><code>Beyond.lean</code>, line 274</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem time_without_bound_before (e K τ₀ τs : ℝ) (he : 0 &lt; e) (hK : 0 &lt; K)
+    (h0 : τ₀ &lt; τs) (φ : ℝ → ℝ) (hφc : ContinuousOn φ (Set.Ico τ₀ τs))
+    (hφ : ∀ τ ∈ Set.Ico τ₀ τs, 0 &lt; φ τ ∧ φ τ ≤ K * (τs - τ)) :
+    Tendsto (fun τ =&gt; ∫ s in τ₀..τ, e / φ s) (𝓝[&lt;] τs) atTop</pre></div>
+<div class="card" id="c-family_description_det"><h4><code>family_description_det</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-14: GENERAL, AGREE AFTER CORRECTION; public at tag gr-site-v2.26.0 (the published Document still reads &#x27;not yet public&#x27;) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Beyond.lean#L397"><code>Beyond.lean</code>, line 397</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem family_description_det {ι : Type*} [Fintype ι] [DecidableEq ι] (C : ℝ)
+    (σ : Matrix ι ι ℝ) (hσ : σ.IsSymm) (V : ι → ℝ) :
+    (Matrix.fromBlocks (Matrix.of fun (_ : Unit) (_ : Unit) =&gt; -C ^ 2 + V ⬝ᵥ (σ *ᵥ V))
+        (Matrix.of fun (_ : Unit) j =&gt; -(σ *ᵥ V) j)
+        (Matrix.of fun i (_ : Unit) =&gt; -(σ *ᵥ V) i) σ).det = -C ^ 2 * σ.det</pre></div>
+<h3 id="cg-310">Point 3.10 · What instruments register</h3>
+<div class="card" id="c-instrument_registers_at_once"><h4><code>instrument_registers_at_once</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-14: GENERAL, AGREE AFTER CORRECTION; public at tag gr-site-v2.26.0 (the published Document still reads &#x27;not yet public&#x27;) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnceCycles.lean#L449"><code>AtOnceCycles.lean</code>, line 449</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem instrument_registers_at_once {n : ℕ} (𝒰 : (Fin n → E) → ℝ) (xα xβ : ℝ → Fin n → E)
+    (T₀ : ℝ) (v₀ u : Fin n → E)
+    (hU2 : DifferentiableAt ℝ (fderiv ℝ 𝒰) (xα T₀))
+    (hplace : xβ T₀ = xα T₀)
+    (hxα : HasDerivWithinAt xα v₀ (Set.Ici T₀) T₀)
+    (hxβ : HasDerivWithinAt xβ (v₀ + u) (Set.Ici T₀) T₀)
+    (a c : Fin n) (εa εc : ℝ) (e : E) :
+    -- what acts on part `a` along `e` (the at-once law, `−∇_a𝒰`), β minus α: its rate at `T₀`
+    HasDerivWithinAt
+      (fun T =&gt; -(fderiv ℝ 𝒰 (xβ T) (Pi.single a e)) - -(fderiv ℝ 𝒰 (xα T) (Pi.single a e)))
+      (-(fderiv ℝ (fderiv ℝ 𝒰) (xα T₀) u (Pi.single a e))) (Set.Ici T₀) T₀ ∧
+    -- the holder&#x27;s force on a part held on a platform, at the opposite rate
+    HasDerivWithinAt
+      (fun T =&gt; fderiv ℝ 𝒰 (xβ T) (Pi.single a e) - fderiv ℝ 𝒰 (xα T) (Pi.single a e))
+      (fderiv ℝ (fderiv ℝ 𝒰) (xα T₀) u (Pi.single a e)) (Set.Ici T₀) T₀ ∧
+    -- two parts acted on unequally per unit of each part&#x27;s energy: unequal at every moment just
+    -- after `T₀`
+    (fderiv ℝ (fderiv ℝ 𝒰) (xα T₀) u (Pi.single a e) / εa ≠
+        fderiv ℝ (fderiv ℝ 𝒰) (xα T₀) u (Pi.single c e) / εc →
+      ∀ᶠ T in 𝓝[&gt;] T₀,
+        (fderiv ℝ 𝒰 (xβ T) (Pi.single a e) - fderiv ℝ 𝒰 (xα T) (Pi.single a e)) / εa ≠
+          (fderiv ℝ 𝒰 (xβ T) (Pi.single c e) - fderiv ℝ 𝒰 (xα T) (Pi.single c e)) / εc)</pre></div>
+<div class="card" id="c-delayed_law_breaks_energy"><h4><code>delayed_law_breaks_energy</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-11, its corrections applied; on H1 (HYPOTHESIS) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L595"><code>AtOnce.lean</code>, line 595</a> (lean-proofs, tag gr-site-v2.26.0)</p><pre class="src">theorem delayed_law_breaks_energy {n : ℕ} (K : Finset (Fin n)) (Z : Set (Fin n → E))
+    (vα vβ Fα Fβ : Fin n → E) (Fαk Fβk : (Fin n → E) → Fin n → E)
+    (𝒰&#x27;α 𝒰&#x27;β : (Fin n → E) →L[ℝ] ℝ)
+    (hZ : ∀ z ∈ Z, ∀ a ∉ K, z a = 0)
+    (hdelay : ∀ a ∈ K, vα a = vβ a ∧ Fα a = Fβ a ∧ ∀ z ∈ Z, Fαk z a = Fβk z a)
+    (hothers : ∀ z ∈ Z, ∀ a ∉ K, Fαk z a = Fα a ∧ Fβk z a = Fβ a) :
+    (∀ z ∈ Z, (mismatchPower (Fβk z) 𝒰&#x27;β (vβ + z) - mismatchPower Fβ 𝒰&#x27;β vβ) -
+        (mismatchPower (Fαk z) 𝒰&#x27;α (vα + z) - mismatchPower Fα 𝒰&#x27;α vα) =
+      ∑ a ∈ K, (𝒰&#x27;β (Pi.single a (z a)) - 𝒰&#x27;α (Pi.single a (z a)))) ∧
+    ((mismatchPower Fα 𝒰&#x27;α vα = 0 ∧ mismatchPower Fβ 𝒰&#x27;β vβ = 0 ∧
+        ∀ z ∈ Z, mismatchPower (Fαk z) 𝒰&#x27;α (vα + z) = 0 ∧
+          mismatchPower (Fβk z) 𝒰&#x27;β (vβ + z) = 0) →
+      ∀ z ∈ Submodule.span ℝ Z, 𝒰&#x27;β z = 𝒰&#x27;α z) ∧
+    ((∃ z ∈ Z, 𝒰&#x27;β z ≠ 𝒰&#x27;α z) →
+      ¬ (mismatchPower Fα 𝒰&#x27;α vα = 0 ∧ mismatchPower Fβ 𝒰&#x27;β vβ = 0 ∧
+        ∀ z ∈ Z, mismatchPower (Fαk z) 𝒰&#x27;α (vα + z) = 0 ∧
+          mismatchPower (Fβk z) 𝒰&#x27;β (vβ + z) = 0))</pre></div>
+</section>
+</main></body></html>

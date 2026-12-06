@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The bottom quark</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --s1:#2f5d8a; --s2:#8a3f6b; --s3:#2e6b3f; --s4:#8a5a12; --s5:#5b4a8a; --s6:#1f6a70; --s7:#b0412e;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+blockquote.approved{margin:10px 0 14px;padding:8px 14px;border-left:4px solid var(--fixed);background:var(--fixed-bg);border-radius:4px}
+blockquote.approved .who{display:block;font:600 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fixed);margin-bottom:4px}
+.we{background:var(--fz-bg);border:1px solid var(--fz);border-left:5px solid var(--fz);border-radius:6px;padding:12px 18px;margin:14px 0}
+.we .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fz);margin:0 0 6px}
+.we .lab code,.we .lab a{text-transform:none;letter-spacing:0}
+.toy{background:var(--open-bg);border:1px dashed var(--open);border-radius:6px;padding:12px 18px;margin:14px 0}
+.toy .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-big{font-size:22px;font-weight:700;fill:var(--ink2)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.4}
+.sv-boxA{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-boxF{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.4}
+.sv-boxO{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-grid{stroke:var(--line);stroke-width:1}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-pt{fill:var(--plane-line)}
+.sv-pt3{fill:var(--accent)}
+.sv-named{fill:var(--minus)}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-head{fill:var(--ink2)}
+.sv-dash{stroke:var(--open);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.sv-cell{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.sv-hdr{fill:var(--plane);stroke:var(--line);stroke-width:1}
+.sv-s1{fill:var(--s1)} .sv-s2{fill:var(--s2)} .sv-s3{fill:var(--s3)} .sv-s4{fill:var(--s4)} .sv-s5{fill:var(--s5)} .sv-s6{fill:var(--s6)} .sv-s7{fill:var(--s7)}
+.sv-txt.sv-minus{fill:var(--minus)}
+.sv-hl{fill:var(--open-bg)}
+.sv-bar1{fill:var(--accent)}
+.sv-bar2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1}
+.sv-line-acc{stroke:var(--accent);stroke-width:2.4;fill:none}
+.sv-line-min{stroke:var(--minus);stroke-width:2.4;fill:none}
+.sv-line-fix{stroke:var(--fixed);stroke-width:2.4;fill:none}
+.sv-dot{fill:var(--ink)}
+.sv-open{fill:var(--surface);stroke:var(--ink2);stroke-width:1.6}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:22%}
+#s5-table th:nth-child(3){width:26%}
+#s5-table th:nth-child(4){width:15%}
+#s5-table th:nth-child(5){width:12%}
+#s5-table td{overflow-wrap:anywhere}
+#s5-table .pill{white-space:normal}
+#s5-table code{font-size:11.5px}
+</style>
+</head>
+<body>
+<main>
+<section id="s4">
+<h2>4. The Lean proof chain</h2>
+<p>Each point's chain, in the short form of its function cards: inputs (what Lean takes as hypotheses), outputs (what is proved), code (each line a call, an include or a gap). Cards marked in green call theorems on file; cards marked in amber are this document's, still to come. The full statements are in <a href="#appxC">Appendix C</a>.</p>
+
+<h3>4.1 The chain, point by point</h3>
+<div class="fn-card called"><dl>
+<dt>3.1</dt><dd>Definitions only: <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Core/Types.lean#L96"><code>Core.Types.Electric.modeJ</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Core/Types.lean#L108"><code>Core.Types.Electric.circX</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Core/Types.lean#L55"><code>Core.Types.Electric.reflect</code></a> in <code>Quarks.Core.Types</code>. No proof.</dd>
+<dt>3.2</dt><dd>In: n ≥ 1, J, φ, τ. Out: J(circX, circV) = J, E = n|J|. Code: <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L100"><code>Up.Electric.Lemma.circle_readings</code></a>. The share: In: ρ, t (ρ &gt; 0 for the energy). Out: J = −ρ, E = 5ρ. Code: call <code>circle_readings</code> at n = 5, then rewrite the circulation by <code class="np">Bottom.Wholes.Lemma.signed_tags</code>: <code class="np">Bottom.Export.Lemma.signed_circulation</code>, <code class="np">Bottom.Export.Lemma.energy</code>; the verdict <code class="np">Bottom.Export.Lemma.bottom</code> is the pair (0 &lt; ρ, J = −ρ). Persistence: <code class="np">Bottom.Electric.Closed.persistence</code> is a second proof of <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L630"><code>Up.Electric.Closed.modal_persistence_closed</code></a>; card <a class="tcl" href="#card-c1">GENERAL-MOVE (c1)</a> <span class="pill tc">TO COME</span> makes it a call.</dd>
+<dt>3.3</dt><dd>In: ρ, r ∈ ℝ⁵. Out: Σ encode = Σr/2; encode(−r) = −encode(r); ρ ≠ 0 ⟹ decode ∘ encode = id. Code: unfold the five entries and ring (<code class="np">Bottom.Electric.Lemma.sum_encode</code>, <code class="np">Bottom.Electric.Lemma.reverse_spectrum</code>); case on the five entries and field_simp (<code class="np">Bottom.Electric.Lemma.inverse</code>). In: 0 &lt; ρ &lt; 1, a whole h. Out: Σ jₙ(ρ, h) = Q(h). Code: <code class="np">Bottom.Electric.Lemma.sum_encode</code>, then <code class="np">Bottom.Wholes.Lemma.independent_labels</code> (from <code class="np">Bottom.Wholes.Lemma.roster_identity</code>, decided on each of the 41 wholes): <code class="np">Bottom.Wholes.Closed.roster</code>. Second holder: <code>totals_eq</code> and <code>fifth_sum</code> on the Pilot's family, then <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/MF/DataClosures.lean#L2533"><code>Pilot.Closed.bottom_share_family_goal_closed</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/MF/Unknowns.lean#L83"><code>Pilot.ForAll.bottom_totals_every_share</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/MF/Unknowns.lean#L36"><code>Pilot.Unfixed.BottomShare.rho</code></a>. The general coding: gap, card <a class="tcl" href="#card-c6">WIDEN-CODING (c6)</a> <span class="pill tc">TO COME</span>.</dd>
+<dt>3.4</dt><dd>In: 0 &lt; ρ &lt; 1. Out: ρ ∉ ℤ, −ρ ∉ ℤ. Code: no integer lies strictly between 0 and 1 (omega on the integers): <code class="np">Bottom.Wholes.Lemma.separated</code>; then substitute J = ∓ρs into <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53"><code>CollapseFromObservation.wholeTurn_iff</code></a> (no new statement).</dd>
+<dt>3.5 to 3.7</dt><dd><code class="np">Bottom.Colour.Closed.reflection</code>, <code class="np">Bottom.Flavour.Closed.pure_mode</code>, <code class="np">Bottom.Inertia.Closed.standing_wave</code>, <code class="np">Bottom.GravCoupling.Closed.tidal</code>, <code class="np">Bottom.ChargeCoupling.Closed.signs</code> are second proofs of the up's <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1392"><code>Up.Colour.Closed.reflection_closed</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Flavour.lean#L1292"><code>Up.Flavour.Closed.pure_mode_closed</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Inertia.lean#L967"><code>Up.Inertia.Closed.standing_wave_closed</code></a>, <code class="np">Up.GravCoupling.Closed.tidal_reading_closed</code>, <code class="np">Up.ChargeCoupling.Closed.signs</code>; <code class="np">Bottom.Spin.Closed.turn</code> is the up's instance <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Spin.lean#L506"><code>Up.Spin.Closed.turn_closed</code></a> again. Card <a class="tcl" href="#card-c1">GENERAL-MOVE (c1)</a> <span class="pill tc">TO COME</span> makes each a call.</dd>
+<dt>3.8</dt><dd><code class="np">Bottom.Wholes.Lemma.roster_identity</code> by deciding each of the 41 rows; <code class="np">Bottom.Wholes.Lemma.neutral_modes</code> by simplification on the Λb⁰ row; <code class="np">Bottom.Wholes.Lemma.filter_difference</code> by the addition formulas and ring.</dd>
+<dt>3.9</dt><dd><code class="np">Bottom.Constants.Nonempty.edition_one</code>, <code class="np">Bottom.Constants.Lemma.identified</code>, <code class="np">Bottom.Constants.Lemma.freedom</code>, <code class="np">Bottom.Constants.Lemma.necessary_row</code>: calls by term of the up's constants. <code class="np">Bottom.Electric.Lemma.quarter_velocity</code>, <code class="np">Bottom.Electric.Lemma.work_inverse</code>, <code class="np">Bottom.Wholes.Lemma.work_axis</code> (through the up's <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L556"><code>Up.Electric.Lemma.probe_work_rate</code></a>): the content of <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L916"><code>Up.Electric.Closed.probe_inverse_closed</code></a>; card <a class="tcl" href="#card-c1">GENERAL-MOVE (c1)</a> <span class="pill tc">TO COME</span> makes them calls. The anchor of ρ: gap (no observation named).</dd>
+<dt>3.10</dt><dd>In: θ, the colour flag, two columns. Out: the return on a second application; (−J, E). Code: <code class="np">Down.Anti.Lemma.both_columns</code>, <code class="np">Down.Anti.Lemma.signed_pair</code>, <code class="np">Down.Anti.Lemma.reading_S4</code>. The bottom's θ = 0 copies (<code class="np">Bottom.Anti.Lemma.both_columns</code>, <code class="np">Bottom.Anti.Lemma.signed_pair</code>, <code class="np">Bottom.Anti.Lemma.reading_S4</code>, <code class="np">Bottom.Anti.Lemma.column_twice</code>, <code class="np">Bottom.Anti.Lemma.extra_projection</code>) become calls at θ = 0 (card <a class="tcl" href="#card-c1">GENERAL-MOVE (c1)</a> <span class="pill tc">TO COME</span>); <code class="np">Bottom.Anti.Closed.real_clock</code>, <code class="np">Bottom.Anti.Closed.joint_clock</code>, <code class="np">Bottom.Anti.Closed.hermitian_clock</code> already call the down's. The verdict <code class="np">Bottom.Export.Lemma.antibottom</code>: rewrite by <code>signed_pair</code>'s first part and <code class="np">Bottom.Export.Lemma.signed_circulation</code>. The share's readings: ring on the Cauchy data (<code class="np">Bottom.Export.Lemma.share_S4</code>, <code class="np">Bottom.Export.Lemma.share_real</code>, <code class="np">Bottom.Export.Lemma.share_joint</code>).</dd>
+</dl></div>
+
+<h3>4.2 This document's cards, still to come</h3>
+<p>No proof of any kind is written until every article is built (the author, 6 December 2026). The minimum-chain audit before any new proof gives each card a first verdict here; the batch audit after every article is built decides.</p>
+<div class="fn-card" id="card-c1"><dl><dt>c1 · GENERAL-MOVE (the up's c1, applied here)</dt>
+<dd>In: the 15 class-G targets and the 15 general theorems of the bottom's files, as frozen. Out: the bottom's files call the general statements: the six second proofs call the general files the up's c1 makes; the eight calls of the up's and the down's case files cite the general statements instead; <code>reflected_index</code>, <code>reflected_band</code> call the down's; the five θ = 0 statements call the down's θ-general statements at θ = 0; <code>quarter_velocity</code>, <code>work_inverse</code>, <code>work_axis</code> call the up's <code>probe_inverse_closed</code>. It also checks whether each of the up's other 3.5 statements covers the fifth-mode share. Test: the bottom's files import only general files, Mathlib and their targets; every hash unchanged; build, axioms, kernel replay. Freeze now: yes. First verdict: no new statement (calls only).</dd></dl></div>
+<div class="fn-card" id="card-c2"><dl><dt>c2 · RELABEL</dt>
+<dd>The whole-turn clause and C-LIFT to AXIOM in the docstring of <code class="np">Bottom.Wholes.Lemma.separated</code> and in a new edition of <code>claims.json</code>; e = κ<sub>Q</sub>s<sub>*</sub> stays UNTRACED. Freeze now: yes. First verdict: no new statement (docstrings).</dd></dl></div>
+<div class="fn-card" id="card-c3"><dl><dt>c3 · KERNEL</dt>
+<dd>The kernel checker on <code>Quarks.Bottom</code> again after c1 and c2 (it passed on 1 December 2026: 0 rejected). First verdict: a check, no statement.</dd></dl></div>
+<div class="fn-card" id="card-c4"><dl><dt>c4 · PART-I CLOCKS (the up's c4)</dt>
+<dd>III-10's IP3 and the second paper's premises 2, 3 and 5 are the same items as the up's; no card of its own here. First verdict: held by the up.</dd></dl></div>
+<div class="fn-card" id="card-c5"><dl><dt>c5 · ANCHORS (the up's c5)</dt>
+<dd>G as CODATA 2022 prints it (the torsion row kept as history); s<sub>Q</sub> as the library holds it; the joint register from <code>lib-anchors</code> c1. The bottom calls the up's constants and reruns after it. First verdict: held by the up.</dd></dl></div>
+<div class="fn-card" id="card-c6"><dl><dt>c6 · WIDEN-CODING</dt>
+<dd>In: AS-E03 (AS-P11, UNTRACED); the roster identity (IMPORT classifications). Out: for every N classified columns coded onto N modes, every set of wholes and every real N × N coding matrix whose column sums are 1/2: the modal sum equals Q on every whole with 2Q = Σr; the codings with those column sums form an affine family of dimension N(N − 1); a coding is invertible exactly when its determinant is nonzero; the fifth share is the fifth row applied to r. Code: search <code>Patterns</code>, <code>Pilot</code>, <code>ParticlePatterns</code> (call if found); else the column-sum map and rank–nullity, and <code>Matrix.det</code>. Test: (1) is the instance with determinant ρ²/8; <code class="np">Bottom.Electric.Lemma.sum_encode</code>, <code class="np">Bottom.Electric.Lemma.inverse</code>, <code class="np">Bottom.Electric.Lemma.family</code>, <code class="np">Bottom.Wholes.Closed.roster</code> and the Pilot closure follow by substitution; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Ranks.lean#L443"><code>Patterns.Finite.Ranks.five_column_sums_freedoms</code></a> is its N = 5 instance over ℚ; one holder kept. To state; a derivation first. First verdict: WRITE (a stated claim needs it, and nothing on file carries it in general).</dd></dl></div>
+<div class="fn-card" id="card-c7"><dl><dt>c7 · QS-18, <code>Quarks.All.Constants</code>, <code>Quarks.All.Table</code> (the up's c8)</dt>
+<dd>ρ enters as the bottom's constant with its form and no anchor. “the exact data will be provided with the output of lean proof Quarks.All.Table.” Waits on c1 to c5 of all six flavours and on A7. First verdict: held by the up (its card c8).</dd></dl></div>
+<div class="fn-card" id="card-c8"><dl><dt>c8 · THE INSTANCE</dt>
+<dd><code>Quarks.Bottom.Export</code> restated as the bottom's substitution into <code>build_particle</code> (<code>build-particle-overview</code> c1), for every ρ, every docstring "Instance of". Waits on that card. First verdict: ONE-LINE once <code>build_particle</code> stands.</dd></dl></div>
+<p class="small">Cited, not cards here: the up's c9 (the joint closing, with m from the Geometry), the general card for 3.4; <code>build-particle-overview</code> c1; the down's 3.10.</p>
+</section>
+</main></body></html>

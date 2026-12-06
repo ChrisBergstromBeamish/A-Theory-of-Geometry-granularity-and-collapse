@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The charm quark</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --s1:#2f5d8a; --s2:#8a3f6b; --s3:#2e6b3f; --s4:#8a5a12; --s5:#5b4a8a; --s6:#1f6a70; --s7:#b0412e;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+blockquote.approved{margin:10px 0 14px;padding:8px 14px;border-left:4px solid var(--fixed);background:var(--fixed-bg);border-radius:4px}
+blockquote.approved .who{display:block;font:600 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fixed);margin-bottom:4px}
+.we{background:var(--fz-bg);border:1px solid var(--fz);border-left:5px solid var(--fz);border-radius:6px;padding:12px 18px;margin:14px 0}
+.we .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fz);margin:0 0 6px}
+.we .lab code,.we .lab a{text-transform:none;letter-spacing:0}
+.toy{background:var(--open-bg);border:1px dashed var(--open);border-radius:6px;padding:12px 18px;margin:14px 0}
+.toy .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-big{font-size:22px;font-weight:700;fill:var(--ink2)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.4}
+.sv-boxA{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-boxF{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.4}
+.sv-boxO{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-grid{stroke:var(--line);stroke-width:1}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-pt{fill:var(--plane-line)}
+.sv-pt3{fill:var(--accent)}
+.sv-named{fill:var(--minus)}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-head{fill:var(--ink2)}
+.sv-dash{stroke:var(--open);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.sv-cell{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.sv-hdr{fill:var(--plane);stroke:var(--line);stroke-width:1}
+.sv-s1{fill:var(--s1)} .sv-s2{fill:var(--s2)} .sv-s3{fill:var(--s3)} .sv-s4{fill:var(--s4)} .sv-s5{fill:var(--s5)} .sv-s6{fill:var(--s6)} .sv-s7{fill:var(--s7)}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:22%}
+#s5-table th:nth-child(3){width:26%}
+#s5-table th:nth-child(4){width:15%}
+#s5-table th:nth-child(5){width:12%}
+#s5-table td{overflow-wrap:anywhere}
+#s5-table .pill{white-space:normal}
+#s5-table code{font-size:11.5px}
+</style>
+</head>
+<body>
+<main>
+<section id="appxC">
+<h2>Appendix C. The Lean statements, as their files hold them</h2>
+<p>Each cited declaration's statement, copied character for character from its file (docstrings left out), grouped by point. Public files are linked at the tag v1.2.0; the patterns root's files are local only.</p>
+<h3 id="cg-3-2">Point 3.2 · The electric space: the up share&#x27;s statement, and the charm&#x27;s whole</h3>
+<div class="card" id="c-signed_cosine_readout"><h4><code>signed_cosine_readout</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s 3.2: the transform reads every mode&#x27;s circulation, every finite superposition · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Spectra.lean#L907"><code>Patterns/Analysis/Spectra.lean</code>, line 907</a></p><pre class="src">theorem signed_cosine_readout {α v L : ℝ} (hL : 0 &lt; L) (hv : 0 &lt; v) (S : Finset ℕ)
+    (hS : ∀ n ∈ S, 0 &lt; n) (a₁ a₂ d₁ d₂ : ℕ → ℝ) {k : ℕ} (hk : 0 &lt; k) :
+    periodAverage v L (weightedCirculation S a₁ a₂ d₁ d₂ α v L k) =
+      -(if k ∈ S then modalJ a₁ a₂ d₁ d₂ α v L k else 0) / 2</pre></div>
+<div class="card" id="c-modal_additivity_closed"><h4><code>modal_additivity_closed</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s 3.2 · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L650"><code>quarks/Quarks/Up/Electric.lean</code>, line 650</a></p><pre class="src">theorem modal_additivity_closed : Quarks.Up.Targets.Electric.modal_additivity_goal</pre></div>
+<div class="card" id="c-modal_persistence_closed"><h4><code>modal_persistence_closed</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s 3.2; CH-Q proves it again · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L630"><code>quarks/Quarks/Up/Electric.lean</code>, line 630</a></p><pre class="src">theorem modal_persistence_closed : Quarks.Up.Targets.Electric.modal_persistence_goal</pre></div>
+<div class="card" id="c-circle_readings_closed"><h4><code>circle_readings_closed</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s 3.2 · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L641"><code>quarks/Quarks/Up/Electric.lean</code>, line 641</a></p><pre class="src">theorem circle_readings_closed : Quarks.Up.Targets.Electric.circle_readings_goal</pre></div>
+<div class="card" id="c-Charm-Electric-persistence"><h4><code>Charm.Electric.persistence</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: a second proof of the up&#x27;s (forbidden; cite the up&#x27;s) · CH-Q: the up&#x27;s modal_persistence_goal proved again · <code>quarks/Quarks/Charm/Electric.lean</code>, line 127 (patterns root, local only, not public)</p><pre class="src">theorem persistence : Targets.Electric.modal_persistence_goal</pre></div>
+<div class="card" id="c-whole"><h4><code>whole</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · the electric wave on modes 1 and 2 (neutral: H_s; or charged) · <code>quarks/Quarks/Charm/Wholes.lean</code>, line 35 (patterns root, local only, not public)</p><pre class="src">def whole (neutral : Bool) (s φ t : ℝ) (a : Fin 4) (ξ : ℝ) : ℝ :=
+  ∑ n ∈ bands, sin (n * π / π * ξ) * component neutral s φ t n a</pre></div>
+<div class="card" id="c-first_share"><h4><code>first_share</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · mode one of the whole reads 2s/3; an instance of signed_cosine_readout · <code>quarks/Quarks/Charm/Wholes.lean</code>, line 54 (patterns root, local only, not public)</p><pre class="src">theorem first_share (neutral : Bool) (s φ t : ℝ) :
+    charge (projection (whole neutral s φ t) 1) = 2*s/3</pre></div>
+<div class="card" id="c-whole_accounts"><h4><code>whole_accounts</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · the whole&#x27;s Q and E_Q, both preparations · <code>quarks/Quarks/Charm/Wholes.lean</code>, line 59 (patterns root, local only, not public)</p><pre class="src">theorem whole_accounts (s φ t : ℝ) :
+    (∑ n ∈ bands, charge (component true s φ t n)) = 0 ∧
+    (∑ n ∈ bands, energy n (component true s φ t n)) = 2*|s| ∧
+    (∑ n ∈ bands, charge (component false s φ t n)) = s ∧
+    (∑ n ∈ bands, energy n (component false s φ t n)) = 4*|s|/3</pre></div>
+<div class="card" id="c-charm_share_goal"><h4><code>charm_share_goal</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · the frozen statement of CH-V1 · <code>quarks/Quarks/Charm/Targets/Export.lean</code>, line 12 (patterns root, local only, not public)</p><pre class="src">def charm_share_goal (μ magnitude : ℝ) (X V : ℝ × ℝ) : Prop :=
+  0 &lt; magnitude ∧ Quarks.Core.Types.Electric.modeJ μ X V = magnitude</pre></div>
+<div class="card" id="c-charm"><h4><code>charm</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · CH-V1, the verdict: first_share at s = 1 (a worked example) · <code>quarks/Quarks/Charm/Export.lean</code>, line 66 (patterns root, local only, not public)</p><pre class="src">theorem charm : Targets.Export.charm_share_goal decoder twoThirds shareX shareV</pre></div>
+<h3 id="cg-3-3">Point 3.3 · The value 2/3 and the floor; the split is not selected</h3>
+<div class="card" id="c-mode_energy_bound_closed"><h4><code>mode_energy_bound_closed</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s 3.3: E_n ≥ ω_n|J_n| · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L697"><code>quarks/Quarks/Up/Electric.lean</code>, line 697</a></p><pre class="src">theorem mode_energy_bound_closed : Quarks.Up.Targets.Electric.mode_energy_bound_goal</pre></div>
+<div class="card" id="c-least_energy_whole_closed"><h4><code>least_energy_whole_closed</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s 3.3 · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L774"><code>quarks/Quarks/Up/Electric.lean</code>, line 774</a></p><pre class="src">theorem least_energy_whole_closed : Quarks.Up.Targets.Electric.least_energy_whole_goal</pre></div>
+<div class="card" id="c-circular_witness"><h4><code>circular_witness</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · a circle attains the floor, every μ, ω &gt; 0; a step of sharp_floor · <code>quarks/Quarks/Charm/Electric.lean</code>, line 57 (patterns root, local only, not public)</p><pre class="src">theorem circular_witness (μ ω J : ℝ) (hμ : 0 &lt; μ) (hω : 0 &lt; ω) :
+    ∃ X V : ℝ × ℝ, modeJ μ X V = J ∧ modeE μ ω X V = ω * |J|</pre></div>
+<div class="card" id="c-sharp_floor"><h4><code>sharp_floor</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: SPECIFIC · five modes; its general form is card c6 (i) · <code>quarks/Quarks/Charm/Electric.lean</code>, line 71 (patterns root, local only, not public)</p><pre class="src">theorem sharp_floor (μ a ω : ℝ) (hμ : 0 &lt; μ) (hω : 0 &lt; ω) (r : Spectrum) :
+    IsLeast (attainable μ a ω r) (floorEnergy a ω r)</pre></div>
+<div class="card" id="c-continuum"><h4><code>continuum</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: SPECIFIC · one family (Q = 0, E_Q = 2E₀); the general counterexample is card c6 (ii) · <code>quarks/Quarks/Charm/Wholes.lean</code>, line 74 (patterns root, local only, not public)</p><pre class="src">theorem continuum (a t : ℝ) (ha : |a| ≤ 2/3) :
+    let X : ℝ × ℝ</pre></div>
+<div class="card" id="c-distinct_neutral_spectra"><h4><code>distinct_neutral_spectra</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · H_s and AS&#x27;s D⁰ code at the same neutral charge · <code>quarks/Quarks/Charm/Wholes.lean</code>, line 105 (patterns root, local only, not public)</p><pre class="src">theorem distinct_neutral_spectra (s φ t : ℝ) :
+    projection (whole true s φ t) 4 = 0 ∧ Charm.Electric.parent 3 = 1 ∧
+    (-Charm.Electric.parent) 3 = -1</pre></div>
+<h3 id="cg-3-4">Point 3.4 · A lone share fails its own whole-turn test</h3>
+<div class="card" id="c-wave_exists_iff_wholeTurn"><h4><code>wave_exists_iff_wholeTurn</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the standing-wave axiom&#x27;s test · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 219</a></p><pre class="src">theorem wave_exists_iff_wholeTurn {s J : ℝ} {R : TripRoutes}
+    (hR : TripPhase s (2 * π * J) R) : R.WaveExists ↔ WholeTurn s J</pre></div>
+<div class="card" id="c-wholeTurn_iff"><h4><code>wholeTurn_iff</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 53</a></p><pre class="src">theorem wholeTurn_iff {s Q : ℝ} (hs : s ≠ 0) : WholeTurn s Q ↔ ∃ n : ℤ, Q = n * s</pre></div>
+<div class="card" id="c-separated_return_closed"><h4><code>separated_return_closed</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s 3.4: the ±2/3 multipliers · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L870"><code>quarks/Quarks/Up/Electric.lean</code>, line 870</a></p><pre class="src">theorem separated_return_closed : Quarks.Up.Targets.Electric.separated_return_goal</pre></div>
+<div class="card" id="c-separated"><h4><code>separated</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: a second copy (cite its holder) · the ±2/3 conjuncts of separated_return_closed, proved again · <code>quarks/Quarks/Charm/Wholes.lean</code>, line 86 (patterns root, local only, not public)</p><pre class="src">theorem separated :
+    returnMultiplier (2/3) 1 ≠ 1 ∧ returnMultiplier (-2/3) 1 ≠ 1</pre></div>
+<h3 id="cg-3-5">Point 3.5 · Flavour: the charm&#x27;s own point; colour and spin</h3>
+<div class="card" id="c-phase_witness_constant"><h4><code>phase_witness_constant</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · F560; the modes (1, 2) case of space-flavour&#x27;s card f2 · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L338"><code>Patterns/Analysis/Flavour.lean</code>, line 338</a></p><pre class="src">theorem phase_witness_constant (Ω t : ℝ) (z₁ z₂ : ℂ) :
+    (( z₁ * Complex.exp (-(((1:ℝ) * Ω * t : ℝ) : ℂ) * I)) ^ 2 *
+      starRingEnd ℂ (z₂ * Complex.exp (-(((2:ℝ) * Ω * t : ℝ) : ℂ) * I))).re =
+      (z₁ ^ 2 * starRingEnd ℂ z₂).re</pre></div>
+<div class="card" id="c-reflection_sign"><h4><code>reflection_sign</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · F560; every n · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L358"><code>Patterns/Analysis/Flavour.lean</code>, line 358</a></p><pre class="src">theorem reflection_sign {L : ℝ} (hL : 0 &lt; L) (n : ℕ) (ξ : ℝ) :
+    Real.sin (n * π / L * (L - ξ)) = (-1) ^ (n + 1) * Real.sin (n * π / L * ξ)</pre></div>
+<div class="card" id="c-reflection_reverses_witness"><h4><code>reflection_reverses_witness</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · F560 · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L364"><code>Patterns/Analysis/Flavour.lean</code>, line 364</a></p><pre class="src">theorem reflection_reverses_witness (z₁ z₂ : ℂ) :
+    (z₁ ^ 2 * starRingEnd ℂ (-z₂)).re = -(z₁ ^ 2 * starRingEnd ℂ z₂).re</pre></div>
+<div class="card" id="c-phase_reading_goal"><h4><code>phase_reading_goal</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · the frozen statement of CH-KF · <code>quarks/Quarks/Charm/Targets/Flavour.lean</code>, line 17 (patterns root, local only, not public)</p><pre class="src">def phase_reading_goal (z₁ z₂ : ℂ) (s : ℝ) : Prop :=
+  (z₁ ^ 2 * star z₂).re = s / 2</pre></div>
+<div class="card" id="c-phase_reading"><h4><code>phase_reading</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · CH-KF: W_F = s/2 on P_s · <code>quarks/Quarks/Charm/Flavour.lean</code>, line 48 (patterns root, local only, not public)</p><pre class="src">theorem phase_reading (s t : ℝ) :
+    Targets.Flavour.phase_reading_goal (phase t) (second s t 0) s</pre></div>
+<div class="card" id="c-detuned"><h4><code>detuned</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · (s/2) cos δ · <code>quarks/Quarks/Charm/Flavour.lean</code>, line 38 (patterns root, local only, not public)</p><pre class="src">theorem detuned (s t δ : ℝ) : reading (phase t) (second s t δ) = s/2 * cos δ</pre></div>
+<div class="card" id="c-phase_under_reflection"><h4><code>phase_under_reflection</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: a second copy (cite its holder) · reflection_reverses_witness proved again · <code>quarks/Quarks/Charm/Flavour.lean</code>, line 56 (patterns root, local only, not public)</p><pre class="src">theorem phase_under_reflection (z w : ℂ) : reading z (-w) = -reading z w</pre></div>
+<div class="card" id="c-read_ports"><h4><code>read_ports</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · the port inverse, every F ≠ 0, ω ≠ 0 · <code>quarks/Quarks/Charm/Flavour.lean</code>, line 60 (patterns root, local only, not public)</p><pre class="src">theorem read_ports (F ω x v : ℝ) (hF : F ≠ 0) (hω : ω ≠ 0) :
+    (F*v)/F = v ∧ -(-F*ω*x)/(F*ω) = x</pre></div>
+<div class="card" id="c-same_charge_independent_flavour"><h4><code>same_charge_independent_flavour</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · identical charge, opposite W_F · <code>quarks/Quarks/Charm/Wholes.lean</code>, line 68 (patterns root, local only, not public)</p><pre class="src">theorem same_charge_independent_flavour (e f φ t : ℝ) :
+    charge (projection (whole true e φ t) 1) = 2*e/3 ∧
+    Targets.Flavour.phase_reading_goal (Flavour.phase t) (Flavour.second f t 0) f ∧
+    Targets.Flavour.phase_reading_goal (Flavour.phase t) (Flavour.second (-f) t 0) (-f)</pre></div>
+<div class="card" id="c-Strange-laboratory_ports"><h4><code>Strange.laboratory_ports</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · quark-strange&#x27;s, cited (the port works at the source&#x27;s preparation) · <code>quarks/Quarks/Strange/Wholes.lean</code>, line 67 (patterns root, local only, not public)</p><pre class="src">theorem laboratory_ports (s : ℝ) (hs : s^2 = 1) :
+    portSolution 1 (-1) 1 (2*π) (2*π) = 0 ∧
+    portSolution (s/2) (s/2) 2 (2*π) (2*π) = s ∧
+    portVelocity 1 (-1) 1 (2*π) (2*π) = 0 ∧
+    portVelocity (s/2) (s/2) 2 (2*π) (2*π) = 0 ∧
+    (∫ t in (0:ℝ)..(2*π), portForce 1 1 (-1) (2*π) t * portVelocity 1 (-1) 1 (2*π) t) = -(1/2) ∧
+    (∫ t in (0:ℝ)..(2*π), portForce 1 2 (s/2) (2*π) t * portVelocity (s/2) (s/2) 2 (2*π) t) = 3/2</pre></div>
+<div class="card" id="c-Charm-laboratory_ports"><h4><code>Charm.laboratory_ports</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: a second copy (cite its holder) · a call of quark-strange&#x27;s statement (a case file) · <code>quarks/Quarks/Charm/Wholes.lean</code>, line 116 (patterns root, local only, not public)</p><pre class="src">theorem laboratory_ports (s : ℝ) (hs : s^2 = 1) :
+    portSolution 1 (-1) 1 (2*π) (2*π) = 0 ∧
+    portSolution (s/2) (s/2) 2 (2*π) (2*π) = s ∧
+    portVelocity 1 (-1) 1 (2*π) (2*π) = 0 ∧
+    portVelocity (s/2) (s/2) 2 (2*π) (2*π) = 0 ∧
+    (∫ t in (0:ℝ)..(2*π), portForce 1 1 (-1) (2*π) t * portVelocity 1 (-1) 1 (2*π) t) = -(1/2) ∧
+    (∫ t in (0:ℝ)..(2*π), portForce 1 2 (s/2) (2*π) t * portVelocity (s/2) (s/2) 2 (2*π) t) = 3/2</pre></div>
+<div class="card" id="c-driven_reading"><h4><code>driven_reading</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · W_F at the driven endpoint · <code>quarks/Quarks/Charm/Wholes.lean</code>, line 126 (patterns root, local only, not public)</p><pre class="src">theorem driven_reading (s : ℝ) (hs : s^2 = 1) :
+    let T</pre></div>
+<div class="card" id="c-Charm-Flavour-pure_energy"><h4><code>Charm.Flavour.pure_energy</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: a second proof of the up&#x27;s (forbidden; cite the up&#x27;s) · CH-FL: the up&#x27;s pure_mode_goal proved again · <code>quarks/Quarks/Charm/Flavour.lean</code>, line 28 (patterns root, local only, not public)</p><pre class="src">theorem pure_energy : Targets.Flavour.pure_mode_goal</pre></div>
+<div class="card" id="c-pure_mode_closed"><h4><code>pure_mode_closed</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s 3.5 · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Flavour.lean#L1292"><code>quarks/Quarks/Up/Flavour.lean</code>, line 1292</a></p><pre class="src">theorem pure_mode_closed : Quarks.Up.Targets.Flavour.pure_mode_goal</pre></div>
+<div class="card" id="c-Up-Colour-reflection_closed"><h4><code>Up.Colour.reflection_closed</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s 3.5 · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1392"><code>quarks/Quarks/Up/Colour.lean</code>, line 1392</a></p><pre class="src">theorem reflection_closed : Quarks.Up.Targets.Colour.reflection_goal</pre></div>
+<div class="card" id="c-Charm-Colour-reflection"><h4><code>Charm.Colour.reflection</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: a second proof of the up&#x27;s (forbidden; cite the up&#x27;s) · CH-CO: the up&#x27;s colour reflection_goal proved again · <code>quarks/Quarks/Charm/Colour.lean</code>, line 31 (patterns root, local only, not public)</p><pre class="src">theorem reflection : Targets.Colour.reflection_goal</pre></div>
+<div class="card" id="c-marked_overlap"><h4><code>marked_overlap</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · the marked colour profiles at β = π/6 · <code>quarks/Quarks/Charm/Colour.lean</code>, line 87 (patterns root, local only, not public)</p><pre class="src">theorem marked_overlap :
+    (marked 1).1 * (marked (-1)).1 + (marked 1).2 * (marked (-1)).2 = -1/2</pre></div>
+<div class="card" id="c-turn_closed"><h4><code>turn_closed</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s 3.5 · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Spin.lean#L506"><code>quarks/Quarks/Up/Spin.lean</code>, line 506</a></p><pre class="src">theorem turn_closed : Quarks.Up.Targets.Spin.turn_goal</pre></div>
+<div class="card" id="c-Charm-Spin-turn"><h4><code>Charm.Spin.turn</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: a second proof of the up&#x27;s (forbidden; cite the up&#x27;s) · CH-SP: the up&#x27;s turn_goal proved again · <code>quarks/Quarks/Charm/Spin.lean</code>, line 20 (patterns root, local only, not public)</p><pre class="src">theorem turn : Targets.Spin.turn_goal</pre></div>
+<div class="card" id="c-prepared"><h4><code>prepared</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · the station&#x27;s doublet (√3/2, 1/2) · <code>quarks/Quarks/Charm/Spin.lean</code>, line 36 (patterns root, local only, not public)</p><pre class="src">theorem prepared :
+    (√3 / 2 : ℝ)^2 + (1/2 : ℝ)^2 = 1 ∧
+    (√3 / 2 : ℝ) * (1/2) = √3 / 4 ∧
+    ((√3/2 : ℝ)^2 - (1/2 : ℝ)^2) / 2 = 1/4 ∧
+    (√3 / 4 : ℝ)^2 + (1/4 : ℝ)^2 = (1/2 : ℝ)^2</pre></div>
+<h3 id="cg-3-6">Point 3.6 · Inertia and gravitational coupling</h3>
+<div class="card" id="c-standing_wave_closed"><h4><code>standing_wave_closed</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s 3.6 · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Inertia.lean#L967"><code>quarks/Quarks/Up/Inertia.lean</code>, line 967</a></p><pre class="src">theorem standing_wave_closed : Quarks.Up.Targets.Inertia.standing_wave_goal</pre></div>
+<div class="card" id="c-Charm-Inertia-energy_range"><h4><code>Charm.Inertia.energy_range</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: a second proof of the up&#x27;s (forbidden; cite the up&#x27;s) · CH-IN: the up&#x27;s standing_wave_goal proved again · <code>quarks/Quarks/Charm/Inertia.lean</code>, line 20 (patterns root, local only, not public)</p><pre class="src">theorem energy_range : Targets.Inertia.standing_wave_goal</pre></div>
+<div class="card" id="c-tidal_reading_closed"><h4><code>tidal_reading_closed</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s 3.6 · <code>quarks/Quarks/Up/GravCoupling.lean</code>, line 215 (patterns root, local only, not public)</p><pre class="src">theorem tidal_reading_closed : Targets.GravCoupling.tidal_reading_goal</pre></div>
+<div class="card" id="c-Charm-GravCoupling-tide"><h4><code>Charm.GravCoupling.tide</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: a second proof of the up&#x27;s (forbidden; cite the up&#x27;s) · CH-GC: the up&#x27;s tidal_reading_goal proved again · <code>quarks/Quarks/Charm/GravCoupling.lean</code>, line 20 (patterns root, local only, not public)</p><pre class="src">theorem tide : Targets.GravCoupling.tidal_reading_goal</pre></div>
+<div class="card" id="c-susceptibility"><h4><code>susceptibility</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · at κ = ν = D = 1 · <code>quarks/Quarks/Charm/GravCoupling.lean</code>, line 54 (patterns root, local only, not public)</p><pre class="src">theorem susceptibility (lam : ℝ) (e : Fin 3 → ℝ) (i j : Fin 3) :
+    tidalReading 1 1 lam 1 e i j = lam / 2 * e i * e j</pre></div>
+<div class="card" id="c-zero_tide_test"><h4><code>zero_tide_test</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · two receivers at zero tide · <code>quarks/Quarks/Charm/GravCoupling.lean</code>, line 63 (patterns root, local only, not public)</p><pre class="src">theorem zero_tide_test :
+    (∑ i : Fin 3, (![1,0,0] i : ℝ)^2) = 1 ∧
+    receiverEnergy 0 1 1 0 1 0 = receiverEnergy 0 1 1 1 1 0 ∧
+    tidalReading 1 1 0 1 ![1,0,0] 0 0 ≠ tidalReading 1 1 1 1 ![1,0,0] 0 0</pre></div>
+<h3 id="cg-3-7">Point 3.7 · Charge coupling</h3>
+<div class="card" id="c-Up-ChargeCoupling-signs"><h4><code>Up.ChargeCoupling.signs</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s 3.7 · <code>quarks/Quarks/Up/ChargeCoupling.lean</code>, line 119 (patterns root, local only, not public)</p><pre class="src">theorem signs : Targets.ChargeCoupling.signs_goal</pre></div>
+<div class="card" id="c-Charm-ChargeCoupling-receiver_signs"><h4><code>Charm.ChargeCoupling.receiver_signs</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: a second proof of the up&#x27;s (forbidden; cite the up&#x27;s) · CH-EC: the up&#x27;s signs_goal proved again · <code>quarks/Quarks/Charm/ChargeCoupling.lean</code>, line 20 (patterns root, local only, not public)</p><pre class="src">theorem receiver_signs : Targets.ChargeCoupling.signs_goal</pre></div>
+<div class="card" id="c-constant_mode"><h4><code>constant_mode</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every rotating drive, every time (EQP4) · <code>quarks/Quarks/Charm/ChargeCoupling.lean</code>, line 35 (patterns root, local only, not public)</p><pre class="src">theorem constant_mode (x y px py a b Ω : ℝ → ℝ)
+    (hx : ∀ t, HasDerivAt x (a t * px t - Ω t * y t) t)
+    (hy : ∀ t, HasDerivAt y (a t * py t + Ω t * x t) t)
+    (hp : ∀ t, HasDerivAt px (-b t * x t - Ω t * py t) t)
+    (hq : ∀ t, HasDerivAt py (-b t * y t + Ω t * px t) t) (t u : ℝ) :
+    circulation (x t, y t) (px t, py t) = circulation (x u, y u) (px u, py u)</pre></div>
+<div class="card" id="c-prepared_response"><h4><code>prepared_response</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · ∓√3/12 at ±2/3 · <code>quarks/Quarks/Charm/ChargeCoupling.lean</code>, line 28 (patterns root, local only, not public)</p><pre class="src">theorem prepared_response :
+    force (√3/8) (2/3) 1 0 = -√3/12 ∧ force (√3/8) (-2/3) 1 0 = √3/12 ∧
+    force (√3/8) 0 1 0 = 0</pre></div>
+<h3 id="cg-3-8">Point 3.8 · The tests: D⁰ → K⁻π⁺, the floors, the tag</h3>
+<div class="card" id="c-neutral_daughter_goal"><h4><code>neutral_daughter_goal</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · the frozen statement of CH-KPI · <code>quarks/Quarks/Charm/Targets/Wholes.lean</code>, line 12 (patterns root, local only, not public)</p><pre class="src">def neutral_daughter_goal (deltaS deltaC conjugateDeltaS conjugateDeltaC : ℤ) : Prop :=
+  deltaS = -1 ∧ deltaC = -1 ∧ conjugateDeltaS = 1 ∧ conjugateDeltaC = 1</pre></div>
+<div class="card" id="c-daughters"><h4><code>daughters</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: CONSTRAINT CHECK · CH-KPI on the BN classifications (IMPORT) · <code>quarks/Quarks/Charm/Wholes.lean</code>, line 208 (patterns root, local only, not public)</p><pre class="src">theorem daughters : Targets.Wholes.neutral_daughter_goal deltaS deltaC barDeltaS barDeltaC</pre></div>
+<div class="card" id="c-classified_vectors"><h4><code>classified_vectors</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: CONSTRAINT CHECK · on the BN classifications (IMPORT) · <code>quarks/Quarks/Charm/Wholes.lean</code>, line 214 (patterns root, local only, not public)</p><pre class="src">theorem classified_vectors :
+    changes = ![2,0,-1,-1,0] ∧ barChanges = ![-2,0,1,1,0]</pre></div>
+<div class="card" id="c-conjugate_channels"><h4><code>conjugate_channels</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: CONSTRAINT CHECK · on the BN classifications (IMPORT) · <code>quarks/Quarks/Charm/Wholes.lean</code>, line 223 (patterns root, local only, not public)</p><pre class="src">theorem conjugate_channels : tuple .H16a = -kMinusRow ∧ tuple .H15c = -piPlusRow</pre></div>
+<div class="card" id="c-classified_attachment_test"><h4><code>classified_attachment_test</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: CONSTRAINT CHECK · on the BN classifications (IMPORT) · <code>quarks/Quarks/Charm/Wholes.lean</code>, line 247 (patterns root, local only, not public)</p><pre class="src">theorem classified_attachment_test :
+    changes 2 ≠ 0 ∧ changes 3 ≠ 0 ∧ barChanges 2 ≠ 0 ∧ barChanges 3 ≠ 0</pre></div>
+<div class="card" id="c-baryon_holdout"><h4><code>baryon_holdout</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: CONSTRAINT CHECK · the Λ_c row held out · <code>quarks/Quarks/Charm/Wholes.lean</code>, line 100 (patterns root, local only, not public)</p><pre class="src">theorem baryon_holdout :
+    Row.rosterQ .H19a = Row.rosterQ .H07 ∧ Row.rosterC .H19a = Row.rosterC .H07 ∧
+    Charm.Electric.tuple .H19a 1 = 0 ∧ Charm.Electric.tuple .H07 1 = 1 ∧
+    Charm.Electric.tuple .H19a 3 = 1 ∧ Charm.Electric.tuple .H07 3 = 1</pre></div>
+<div class="card" id="c-decay_totals_kept"><h4><code>decay_totals_kept</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · cited, not imported (the Quarks scope guard) · <code>collapse/collapse-from-observation/CollapseFromObservation/TotalsKept.lean</code>, line 228 (patterns root, local only, not public)</p><pre class="src">theorem decay_totals_kept {D : Type*} [DecidableEq D] [Fintype D] (owner : Fin n → D)
+    (q θ : Fin n → ℝ) (parent : Fin n → ℂ) :
+    ∑ k, daughterTotal owner q (phaseMap θ parent) k = weightedTotal q parent</pre></div>
+<div class="card" id="c-charge_modal_total"><h4><code>charge_modal_total</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · ATTR-READ&#x27;s form on the electric space, every μ, ω ≠ 0 · <code>quarks/Quarks/Charm/Wholes.lean</code>, line 255 (patterns root, local only, not public)</p><pre class="src">theorem charge_modal_total (μ ω : ℝ) (hω : ω ≠ 0) (X V : ℝ × ℝ) :
+    modeJ μ X V = μ / (4 * ω) *
+        (Complex.normSq ((ω : ℂ) * ⟨X.1, X.2⟩ - Complex.I * ⟨V.1, V.2⟩) -
+          Complex.normSq ((ω : ℂ) * ⟨X.1, X.2⟩ + Complex.I * ⟨V.1, V.2⟩)) ∧
+      modeE μ ω X V = μ / 4 *
+        (Complex.normSq ((ω : ℂ) * ⟨X.1, X.2⟩ - Complex.I * ⟨V.1, V.2⟩) +
+          Complex.normSq ((ω : ℂ) * ⟨X.1, X.2⟩ + Complex.I * ⟨V.1, V.2⟩))</pre></div>
+<div class="card" id="c-endpoint_floors_goal"><h4><code>endpoint_floors_goal</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · the frozen statement of CH-FLOOR · <code>quarks/Quarks/Charm/Targets/Electric.lean</code>, line 26 (patterns root, local only, not public)</p><pre class="src">def endpoint_floors_goal (actionUnit omegaOne parent daughter : ℝ) : Prop :=
+  0 &lt; actionUnit ∧ 0 &lt; omegaOne ∧ parent = 5 * actionUnit * omegaOne ∧
+    daughter = 6 * actionUnit * omegaOne</pre></div>
+<div class="card" id="c-channel_floors"><h4><code>channel_floors</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: SPECIFIC · on AS-P11 at the BN tuples · <code>quarks/Quarks/Charm/Electric.lean</code>, line 96 (patterns root, local only, not public)</p><pre class="src">theorem channel_floors (a ω : ℝ) (ha : 0 &lt; a) :
+    floorEnergy a ω parent = 5*a*ω ∧ floorEnergy a ω kMinusRow = 4*a*ω ∧
+    floorEnergy a ω piPlusRow = 2*a*ω</pre></div>
+<div class="card" id="c-required_work"><h4><code>required_work</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: SPECIFIC · on AS-P11 at the BN tuples · <code>quarks/Quarks/Charm/Electric.lean</code>, line 110 (patterns root, local only, not public)</p><pre class="src">theorem required_work (a ω excess work EK Eπ : ℝ) (ha : 0 &lt; a)
+    (hk : floorEnergy a ω kMinusRow ≤ EK) (hp : floorEnergy a ω piPlusRow ≤ Eπ)
+    (account : EK + Eπ = floorEnergy a ω parent + excess + work) : a*ω ≤ excess + work</pre></div>
+<div class="card" id="c-floors"><h4><code>floors</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · CH-FLOOR at J_* = 1/2, ω₁ = 1 · <code>quarks/Quarks/Charm/Electric.lean</code>, line 134 (patterns root, local only, not public)</p><pre class="src">theorem floors : Targets.Electric.endpoint_floors_goal actionUnit frequencyUnit
+    parentFloor daughterFloor</pre></div>
+<div class="card" id="c-midpoint_even_projection"><h4><code>midpoint_even_projection</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every symmetric profile, every even mode · <code>quarks/Quarks/Charm/ChargeCoupling.lean</code>, line 68 (patterns root, local only, not public)</p><pre class="src">theorem midpoint_even_projection (f : ℝ → ℝ) (L : ℝ) (hL : L ≠ 0) (hf : ∀ ξ, f (L - ξ) = f ξ) (k : ℕ) :
+    ∫ ξ in (0:ℝ)..L, Real.sin (((2 * k : ℕ) : ℝ) * Real.pi * ξ / L) * f ξ = 0</pre></div>
+<div class="card" id="c-tag_rank"><h4><code>tag_rank</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every w₊, w₋ · <code>quarks/Quarks/Charm/Wholes.lean</code>, line 312 (patterns root, local only, not public)</p><pre class="src">theorem tag_rank (wp wm : ℝ) :
+    Function.Injective (tagResponse wp wm) ↔ 1-wp-wm ≠ 0</pre></div>
+<div class="card" id="c-calibrated_inverse"><h4><code>calibrated_inverse</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every w₊, w₋ with 1 − w₊ − w₋ ≠ 0 · <code>quarks/Quarks/Charm/Wholes.lean</code>, line 308 (patterns root, local only, not public)</p><pre class="src">theorem calibrated_inverse (wp wm : ℝ) (rank : 1-wp-wm ≠ 0) (n : ℝ × ℝ) :
+    invertTag wp wm (tagResponse wp wm n) = n</pre></div>
+<h3 id="cg-3-9">Point 3.9 · The constants</h3>
+<div class="card" id="c-baseline"><h4><code>baseline</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s 3.9; one holder: lib-anchors c1 · <code>quarks/Quarks/Up/Constants.lean</code>, line 400 (patterns root, local only, not public)</p><pre class="src">theorem baseline : baseline_goal</pre></div>
+<div class="card" id="c-full_rank"><h4><code>full_rank</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s 3.9; one holder: lib-anchors c1 · <code>quarks/Quarks/Up/Constants.lean</code>, line 452 (patterns root, local only, not public)</p><pre class="src">theorem full_rank (d : Data) : full_rank_goal d</pre></div>
+<div class="card" id="c-edition_one"><h4><code>edition_one</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called from another flavour&#x27;s case file (forbidden; cite the general) · CH-NONEMPTY: a call of Quarks.Up.Constants · <code>quarks/Quarks/Charm/Constants.lean</code>, line 21 (patterns root, local only, not public)</p><pre class="src">theorem edition_one : Targets.Constants.nonempty_goal Row.edition1</pre></div>
+<div class="card" id="c-identified"><h4><code>identified</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called from another flavour&#x27;s case file (forbidden; cite the general) · CH-FIXED: a call of Quarks.Up.Constants · <code>quarks/Quarks/Charm/Constants.lean</code>, line 27 (patterns root, local only, not public)</p><pre class="src">theorem identified (d : Data) (x : Const) (hx : x ∈ ({.κQ, .sQ, .G} : Set Const)) :
+    Targets.Constants.fixed_by_goal d Quarks.Up.Constants.historicalRows x</pre></div>
+<div class="card" id="c-freedom"><h4><code>freedom</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called from another flavour&#x27;s case file (forbidden; cite the general) · CH-FREE: a call of Quarks.Up.Constants · <code>quarks/Quarks/Charm/Constants.lean</code>, line 31 (patterns root, local only, not public)</p><pre class="src">theorem freedom (d : Data) (x : Const) (hx : x ∉ ({.κQ, .sQ, .G} : Set Const)) :
+    Targets.Constants.unfixed_goal d x</pre></div>
+<div class="card" id="c-necessary_row"><h4><code>necessary_row</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called from another flavour&#x27;s case file (forbidden; cite the general) · CH-NEEDED: a call of Quarks.Up.Constants · <code>quarks/Quarks/Charm/Constants.lean</code>, line 35 (patterns root, local only, not public)</p><pre class="src">theorem necessary_row (a : Anchor) (x : Const)
+    (hx : Quarks.Up.Constants.inverseRow x (Quarks.Up.Constants.anchorIndex a) ≠ 0) :
+    Targets.Constants.needed_goal Row.edition1 Set.univ (.anchor a) x</pre></div>
+<h3 id="cg-3-10">Point 3.10 · The anticharm, reading by reading</h3>
+<div class="card" id="c-involution_goal"><h4><code>involution_goal</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: called (held elsewhere) · the up&#x27;s: the reversal twice is the identity, no flavour factor · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Targets/Anti.lean#L23"><code>quarks/Quarks/Up/Targets/Anti.lean</code>, line 23</a></p><pre class="src">def involution_goal : Prop :=
+  (∀ x : ℝ × ℝ, Electric.reflect (Electric.reflect x) = x) ∧
+    (∀ a : ℤ → ℂ, Colour.reflectCoeff (Colour.reflectCoeff a) = a) ∧ (∀ z : ℝ, -(-z) = z)</pre></div>
+<div class="card" id="c-Up-Electric-reflection_closed"><h4><code>Up.Electric.reflection_closed</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the up&#x27;s: CH-PAIR is it times μ · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L1001"><code>quarks/Quarks/Up/Electric.lean</code>, line 1001</a></p><pre class="src">theorem reflection_closed : Quarks.Up.Targets.Electric.reflection_goal</pre></div>
+<div class="card" id="c-reverse"><h4><code>reverse</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · the reversal on the seven columns, the flavour factor a choice · <code>quarks/Quarks/Charm/Anti.lean</code>, line 33 (patterns root, local only, not public)</p><pre class="src">def reverse (reflectFlavour : Bool) (c : Column) : Column :=
+  {c with electric := fun n =&gt; Electric.reflect (c.electric n)
+          colour := fun b =&gt; -(Colour.reflectCoeff c.colour b)
+          flavour := fun n =&gt; if reflectFlavour then modeSign n * c.flavour n else c.flavour n
+          receiver := fun u =&gt; -c.receiver u}</pre></div>
+<div class="card" id="c-both_columns"><h4><code>both_columns</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, the charm&#x27;s own form · CH-REV: the up&#x27;s involution widened by the flavour factor · <code>quarks/Quarks/Charm/Anti.lean</code>, line 49 (patterns root, local only, not public)</p><pre class="src">theorem both_columns (choice : Bool) (x p : Column) :
+    Targets.Anti.quadrature_return_goal (reverse choice) (reverse choice)
+      x (reverse choice x) p (reverse choice p)</pre></div>
+<div class="card" id="c-column_twice"><h4><code>column_twice</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, the charm&#x27;s own form · <code>quarks/Quarks/Charm/Anti.lean</code>, line 41 (patterns root, local only, not public)</p><pre class="src">theorem column_twice (choice : Bool) (c : Column) : reverse choice (reverse choice c) = c</pre></div>
+<div class="card" id="c-competing_actions"><h4><code>competing_actions</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every column · <code>quarks/Quarks/Charm/Anti.lean</code>, line 54 (patterns root, local only, not public)</p><pre class="src">theorem competing_actions (c : Column) :
+    (reverse true c).flavour 1 = c.flavour 1 ∧ (reverse true c).flavour 2 = -c.flavour 2 ∧
+    (reverse false c).flavour 2 = c.flavour 2 ∧
+    (reverse true c).electric = (reverse false c).electric</pre></div>
+<div class="card" id="c-signed_pair"><h4><code>signed_pair</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: a second proof of the up&#x27;s (forbidden; cite the up&#x27;s) · CH-PAIR: the up&#x27;s reflection_goal times μ, proved again · <code>quarks/Quarks/Charm/Anti.lean</code>, line 66 (patterns root, local only, not public)</p><pre class="src">theorem signed_pair (μ ω : ℝ) (X V : ℝ × ℝ) :
+    Targets.Anti.electric_pair_goal (Electric.modeJ μ X V)
+      (Electric.modeJ μ (Electric.reflect X) (Electric.reflect V))
+      (Electric.modeE μ ω X V) (Electric.modeE μ ω (Electric.reflect X) (Electric.reflect V))</pre></div>
+<div class="card" id="c-electric_pair_reading_goal"><h4><code>electric_pair_reading_goal</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · the frozen statement of CH-READ · <code>quarks/Quarks/Charm/Targets/Anti.lean</code>, line 34 (patterns root, local only, not public)</p><pre class="src">def electric_pair_reading_goal (κ η q qBar electricEnergy conjugateEnergy : ℂ) : Prop :=
+  qBar = κ * q ∧ conjugateEnergy = η * electricEnergy</pre></div>
+<div class="card" id="c-reading_S4"><h4><code>reading_S4</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, the charm&#x27;s own form · CH-READ, reading by reading · <code>quarks/Quarks/Charm/Anti.lean</code>, line 73 (patterns root, local only, not public)</p><pre class="src">theorem reading_S4 (μ ω : ℝ) (X V : ℝ × ℝ) :
+    Targets.Anti.electric_pair_reading_goal (-1) 1
+      (Electric.modeJ μ X V : ℂ) (Electric.modeJ μ (Electric.reflect X) (Electric.reflect V) : ℂ)
+      (Electric.modeE μ ω X V : ℂ) (Electric.modeE μ ω (Electric.reflect X) (Electric.reflect V) : ℂ)</pre></div>
+<div class="card" id="c-Down-Anti-inverse_return"><h4><code>Down.Anti.inverse_return</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · the down&#x27;s 3.10, cited · <code>quarks/Quarks/Down/Anti.lean</code>, line 203 (patterns root, local only, not public)</p><pre class="src">theorem inverse_return (x p : ℂ × ℂ) :
+    Targets.Anti.quadrature_inverse_return_goal imaginary
+      (fun y =&gt; (-Complex.I * y.1, -Complex.I * y.2)) imaginary
+      (fun y =&gt; (-Complex.I * y.1, -Complex.I * y.2)) x (imaginary x) p (imaginary p)</pre></div>
+<div class="card" id="c-Down-Anti-real_clock"><h4><code>Down.Anti.real_clock</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · the down&#x27;s 3.10, cited · <code>quarks/Quarks/Down/Anti.lean</code>, line 132 (patterns root, local only, not public)</p><pre class="src">theorem real_clock : Targets.Anti.electric_pair_real_clock_goal</pre></div>
+<div class="card" id="c-Down-Anti-joint_clock"><h4><code>Down.Anti.joint_clock</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · the down&#x27;s 3.10, cited · <code>quarks/Quarks/Down/Anti.lean</code>, line 138 (patterns root, local only, not public)</p><pre class="src">theorem joint_clock : Targets.Anti.electric_pair_joint_clock_goal</pre></div>
+<div class="card" id="c-Down-Anti-hermitian_clock"><h4><code>Down.Anti.hermitian_clock</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · the down&#x27;s 3.10, cited · <code>quarks/Quarks/Down/Anti.lean</code>, line 144 (patterns root, local only, not public)</p><pre class="src">theorem hermitian_clock : Targets.Anti.electric_pair_hermitian_goal</pre></div>
+<div class="card" id="c-Charm-Anti-inverse_return"><h4><code>Charm.Anti.inverse_return</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called from another flavour&#x27;s case file (forbidden; cite the general) · CH-INV: a call of Quarks.Down.Anti · <code>quarks/Quarks/Charm/Anti.lean</code>, line 100 (patterns root, local only, not public)</p><pre class="src">theorem inverse_return (x p : ℂ × ℂ) :
+    Targets.Anti.quadrature_inverse_return_goal Down.Anti.imaginary
+      (fun v =&gt; (-Complex.I*v.1, -Complex.I*v.2)) Down.Anti.imaginary
+      (fun v =&gt; (-Complex.I*v.1, -Complex.I*v.2)) x (Down.Anti.imaginary x) p (Down.Anti.imaginary p)</pre></div>
+<div class="card" id="c-Charm-Anti-real_clock"><h4><code>Charm.Anti.real_clock</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called from another flavour&#x27;s case file (forbidden; cite the general) · CH-RC: a call of Quarks.Down.Anti · <code>quarks/Quarks/Charm/Anti.lean</code>, line 93 (patterns root, local only, not public)</p><pre class="src">theorem real_clock : Targets.Anti.electric_pair_real_clock_goal</pre></div>
+<div class="card" id="c-Charm-Anti-joint_clock"><h4><code>Charm.Anti.joint_clock</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called from another flavour&#x27;s case file (forbidden; cite the general) · CH-JC: a call of Quarks.Down.Anti · <code>quarks/Quarks/Charm/Anti.lean</code>, line 94 (patterns root, local only, not public)</p><pre class="src">theorem joint_clock : Targets.Anti.electric_pair_joint_clock_goal</pre></div>
+<div class="card" id="c-Charm-Anti-hermitian_clock"><h4><code>Charm.Anti.hermitian_clock</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called from another flavour&#x27;s case file (forbidden; cite the general) · CH-HR: a call of Quarks.Down.Anti · <code>quarks/Quarks/Charm/Anti.lean</code>, line 95 (patterns root, local only, not public)</p><pre class="src">theorem hermitian_clock : Targets.Anti.electric_pair_hermitian_goal</pre></div>
+<div class="card" id="c-bilinearKF_real"><h4><code>bilinearKF_real</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every real quadrature · <code>quarks/Quarks/Charm/Flavour.lean</code>, line 107 (patterns root, local only, not public)</p><pre class="src">theorem bilinearKF_real (x₁ p₁ x₂ p₂ : ℝ) :
+    bilinearKF x₁ p₁ x₂ p₂ = (reading (x₁ + Complex.I * p₁) (x₂ + Complex.I * p₂) : ℂ)</pre></div>
+<div class="card" id="c-continued_bilinear"><h4><code>continued_bilinear</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL, held here · every complex quadrature · <code>quarks/Quarks/Charm/Flavour.lean</code>, line 123 (patterns root, local only, not public)</p><pre class="src">theorem continued_bilinear (x₁ p₁ x₂ p₂ : ℂ) :
+    bilinearKF (Complex.I * x₁) (Complex.I * p₁) (Complex.I * x₂) (Complex.I * p₂) =
+      -Complex.I * bilinearKF x₁ p₁ x₂ p₂</pre></div>
+<div class="card" id="c-continued_trial"><h4><code>continued_trial</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · the prepared blend · <code>quarks/Quarks/Charm/Flavour.lean</code>, line 93 (patterns root, local only, not public)</p><pre class="src">theorem continued_trial (s t : ℝ) :
+    reading (Complex.I * phase t) (Complex.I * second s t 0) = 0</pre></div>
+<div class="card" id="c-coupled_energy_per_reading"><h4><code>coupled_energy_per_reading</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: a second copy (cite its holder) · quark-strange&#x27;s identity proved again · <code>quarks/Quarks/Charm/ChargeCoupling.lean</code>, line 60 (patterns root, local only, not public)</p><pre class="src">theorem coupled_energy_per_reading (K J η z : ℂ) :
+    K * (-J) * Complex.sin (η * (-z)) = K * J * Complex.sin (η * z) ∧
+      K * (Complex.I * J) * Complex.sin (η * (-z)) = -Complex.I * (K * J * Complex.sin (η * z))</pre></div>
+<div class="card" id="c-anticharm_share_goal"><h4><code>anticharm_share_goal</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · the frozen statement of CH-V2 · <code>quarks/Quarks/Charm/Targets/Export.lean</code>, line 19 (patterns root, local only, not public)</p><pre class="src">def anticharm_share_goal (μ magnitude : ℝ) (X V : ℝ × ℝ) : Prop :=
+  0 &lt; magnitude ∧
+    Quarks.Core.Types.Electric.modeJ μ (Quarks.Core.Types.Electric.reflect X)
+      (Quarks.Core.Types.Electric.reflect V) = -magnitude</pre></div>
+<div class="card" id="c-anticharm"><h4><code>anticharm</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · CH-V2, the verdict (a worked example) · <code>quarks/Quarks/Charm/Export.lean</code>, line 69 (patterns root, local only, not public)</p><pre class="src">theorem anticharm : Targets.Export.anticharm_share_goal decoder twoThirds shareX shareV</pre></div>
+<div class="card" id="c-anticharm_share_reading_goal"><h4><code>anticharm_share_reading_goal</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: definition · the frozen statement of CH-V2-READ · <code>quarks/Quarks/Charm/Targets/Export.lean</code>, line 27 (patterns root, local only, not public)</p><pre class="src">def anticharm_share_reading_goal (μ κ : ℂ) (X V XBar VBar : ℂ × ℂ) : Prop :=
+  μ * (XBar.1 * VBar.2 - XBar.2 * VBar.1) = κ * (μ * (X.1 * V.2 - X.2 * V.1))</pre></div>
+<div class="card" id="c-share_S4"><h4><code>share_S4</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · CH-V2-READ at S4 · <code>quarks/Quarks/Charm/Export.lean</code>, line 76 (patterns root, local only, not public)</p><pre class="src">theorem share_S4 :
+    Targets.Export.anticharm_share_reading_goal (decoder : ℂ) (-1)
+      ((shareX.1 : ℂ), (shareX.2 : ℂ)) ((shareV.1 : ℂ), (shareV.2 : ℂ))
+      (((Electric.reflect shareX).1 : ℂ), ((Electric.reflect shareX).2 : ℂ))
+      (((Electric.reflect shareV).1 : ℂ), ((Electric.reflect shareV).2 : ℂ))</pre></div>
+<div class="card" id="c-share_real"><h4><code>share_real</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · κ = −1 (x ↦ ix, real clock) · <code>quarks/Quarks/Charm/Export.lean</code>, line 84 (patterns root, local only, not public)</p><pre class="src">theorem share_real :
+    Targets.Export.anticharm_share_reading_goal (decoder : ℂ) (-1)
+      ((shareX.1 : ℂ), (shareX.2 : ℂ)) ((shareV.1 : ℂ), (shareV.2 : ℂ))
+      (Complex.I * shareX.1, Complex.I * shareX.2)
+      (Complex.I * shareV.1, Complex.I * shareV.2)</pre></div>
+<div class="card" id="c-share_joint"><h4><code>share_joint</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · κ = i (jointly continued clock) · <code>quarks/Quarks/Charm/Export.lean</code>, line 93 (patterns root, local only, not public)</p><pre class="src">theorem share_joint :
+    Targets.Export.anticharm_share_reading_goal (decoder : ℂ) Complex.I
+      ((shareX.1 : ℂ), (shareX.2 : ℂ)) ((shareV.1 : ℂ), (shareV.2 : ℂ))
+      (Complex.I * shareX.1, Complex.I * shareX.2) ((shareV.1 : ℂ), (shareV.2 : ℂ))</pre></div>
+<div class="card" id="c-conjugate_columns"><h4><code>conjugate_columns</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (worked example) · the whole&#x27;s conjugate columns · <code>quarks/Quarks/Charm/Export.lean</code>, line 52 (patterns root, local only, not public)</p><pre class="src">theorem conjugate_columns (t φ : ℝ) (neutral : Bool) :
+    let m</pre></div>
+</section>
+</main></body></html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The bottom quark</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --s1:#2f5d8a; --s2:#8a3f6b; --s3:#2e6b3f; --s4:#8a5a12; --s5:#5b4a8a; --s6:#1f6a70; --s7:#b0412e;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+blockquote.approved{margin:10px 0 14px;padding:8px 14px;border-left:4px solid var(--fixed);background:var(--fixed-bg);border-radius:4px}
+blockquote.approved .who{display:block;font:600 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fixed);margin-bottom:4px}
+.we{background:var(--fz-bg);border:1px solid var(--fz);border-left:5px solid var(--fz);border-radius:6px;padding:12px 18px;margin:14px 0}
+.we .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fz);margin:0 0 6px}
+.we .lab code,.we .lab a{text-transform:none;letter-spacing:0}
+.toy{background:var(--open-bg);border:1px dashed var(--open);border-radius:6px;padding:12px 18px;margin:14px 0}
+.toy .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-big{font-size:22px;font-weight:700;fill:var(--ink2)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.4}
+.sv-boxA{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-boxF{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.4}
+.sv-boxO{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-grid{stroke:var(--line);stroke-width:1}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-pt{fill:var(--plane-line)}
+.sv-pt3{fill:var(--accent)}
+.sv-named{fill:var(--minus)}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-head{fill:var(--ink2)}
+.sv-dash{stroke:var(--open);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.sv-cell{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.sv-hdr{fill:var(--plane);stroke:var(--line);stroke-width:1}
+.sv-s1{fill:var(--s1)} .sv-s2{fill:var(--s2)} .sv-s3{fill:var(--s3)} .sv-s4{fill:var(--s4)} .sv-s5{fill:var(--s5)} .sv-s6{fill:var(--s6)} .sv-s7{fill:var(--s7)}
+.sv-txt.sv-minus{fill:var(--minus)}
+.sv-hl{fill:var(--open-bg)}
+.sv-bar1{fill:var(--accent)}
+.sv-bar2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1}
+.sv-line-acc{stroke:var(--accent);stroke-width:2.4;fill:none}
+.sv-line-min{stroke:var(--minus);stroke-width:2.4;fill:none}
+.sv-line-fix{stroke:var(--fixed);stroke-width:2.4;fill:none}
+.sv-dot{fill:var(--ink)}
+.sv-open{fill:var(--surface);stroke:var(--ink2);stroke-width:1.6}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:22%}
+#s5-table th:nth-child(3){width:26%}
+#s5-table th:nth-child(4){width:15%}
+#s5-table th:nth-child(5){width:12%}
+#s5-table td{overflow-wrap:anywhere}
+#s5-table .pill{white-space:normal}
+#s5-table code{font-size:11.5px}
+</style>
+</head>
+<body>
+<main>
+<section id="s5">
+<h2>5. The Lean proofs, links and status</h2>
+<p>Every cited declaration (95 with the definitions; 78 theorems), with its file, its status and its class in the SPEC's gate table. <span class="pill fixed">PROVED, PUBLIC</span>: in the public repository <code>particle-reconstruction-lean-proofs</code> at its tag v1.2.0, linked to its line; no independent review of it is named for this document. <span class="pill np">PROVED, NOT PUBLIC</span>: built in the local patterns root, not yet public (the bottom's unit QS-16 is local: publish after c1 to c3); its file and line are given, with no link. The bottom's 24 frozen targets are each closed by the theorem named for it (QS-16's check of the targets by name: 24 checked, no failure; the freeze of edition 9; the kernel replay of <code>Quarks.Bottom</code> on 1 December 2026: 0 rejected). <span class="pill tc">TO COME</span>: a card of Section 4.</p>
+<table id="s5-table"><tr><th>Point</th><th>Theorem</th><th>Where</th><th>Status</th><th>Class</th><th>Note</th></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L630"><code>Up.Electric.Closed.modal_persistence_closed</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L630"><code>quarks/Quarks/Up/Electric.lean</code>, line 630</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>the up&#x27;s 3.2; the holder</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L650"><code>Up.Electric.Closed.modal_additivity_closed</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L650"><code>quarks/Quarks/Up/Electric.lean</code>, line 650</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>the up&#x27;s 3.2</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Spectra.lean#L907"><code>Patterns.Analysis.Spectra.signed_cosine_readout</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Spectra.lean#L907"><code>Patterns/Analysis/Spectra.lean</code>, line 907</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>the up&#x27;s 3.2</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L100"><code>Up.Electric.Lemma.circle_readings</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L100"><code>quarks/Quarks/Up/Electric.lean</code>, line 100</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>every mode n &gt;= 1, every J; the share is its instance at n = 5, J = -rho</td></tr>
+<tr><td>3.2</td><td><code class="np">Bottom.Electric.Closed.persistence</code></td><td><code>quarks/Quarks/Bottom/Electric.lean</code>, line 20 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>a second proof of the up&#x27;s modal_persistence_closed (c1 makes it a call)</td></tr>
+<tr><td>3.2</td><td><code class="np">Bottom.Export.Lemma.signed_circulation</code></td><td><code>quarks/Quarks/Bottom/Export.lean</code>, line 36 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (worked example)</td><td>circle_readings at n = 5, J = -rho</td></tr>
+<tr><td>3.2</td><td><code class="np">Bottom.Export.Lemma.energy</code></td><td><code>quarks/Quarks/Bottom/Export.lean</code>, line 43 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (worked example)</td><td>circle_readings at n = 5, J = -rho</td></tr>
+<tr><td>3.2</td><td><code class="np">Bottom.Export.Lemma.bottom</code></td><td><code>quarks/Quarks/Bottom/Export.lean</code>, line 52 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>VERDICT (instance, worked example)</td><td>B-V1, the verdict; an instance of the general construction (worked example)</td></tr>
+<tr><td>3.3</td><td><code class="np">Bottom.Electric.Lemma.family</code></td><td><code>quarks/Quarks/Bottom/Electric.lean</code>, line 45 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>SPECIFIC</td><td>closed by definition (rfl); one family of AS-E03&#x27;s codings (card c6)</td></tr>
+<tr><td>3.3</td><td><code class="np">Bottom.Electric.Lemma.sum_encode</code></td><td><code>quarks/Quarks/Bottom/Electric.lean</code>, line 50 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>every real rho, every r</td></tr>
+<tr><td>3.3</td><td><code class="np">Bottom.Electric.Lemma.inverse</code></td><td><code>quarks/Quarks/Bottom/Electric.lean</code>, line 55 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>every rho != 0, every r</td></tr>
+<tr><td>3.3</td><td><code class="np">Bottom.Electric.Lemma.reverse_spectrum</code></td><td><code>quarks/Quarks/Bottom/Electric.lean</code>, line 60 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>every rho, every r</td></tr>
+<tr><td>3.3</td><td><code class="np">Bottom.Wholes.Closed.roster</code></td><td><code>quarks/Quarks/Bottom/Wholes.lean</code>, line 105 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>CONSTRAINT CHECK</td><td>B-ROSTER: every 0 &lt; rho &lt; 1, the 41 wholes decided one by one</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/MF/DataClosures.lean#L2533"><code>Pilot.Closed.bottom_share_family_goal_closed</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/MF/DataClosures.lean#L2533"><code>Pilot/MF/DataClosures.lean</code>, line 2533</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>second holder: any two shares, same 41 totals, different fifth shares</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/MF/Unknowns.lean#L83"><code>Pilot.ForAll.bottom_totals_every_share</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/MF/Unknowns.lean#L83"><code>Pilot/MF/Unknowns.lean</code>, line 83</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>second holder: every real rho</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/MF/Unknowns.lean#L36"><code>Pilot.Unfixed.BottomShare.rho</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/MF/Unknowns.lean#L36"><code>Pilot/MF/Unknowns.lean</code>, line 36</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>every share that meets the 41 charges has a different one that meets them</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/MF/Unknowns.lean#L89"><code>Pilot.ForAll.bottom_fifth_depends_on_share</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/MF/Unknowns.lean#L89"><code>Pilot/MF/Unknowns.lean</code>, line 89</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>INSTANCE (worked example)</td><td>at the two members 1/3 and 1/2: an instance of the family closure</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Ranks.lean#L443"><code>Patterns.Finite.Ranks.five_column_sums_freedoms</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Ranks.lean#L443"><code>Patterns/Finite/Ranks.lean</code>, line 443</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>SPECIFIC</td><td>5 x 5 over Q, 20 freedoms; SPECIFIC by the number test (card c6 owes the general form)</td></tr>
+<tr><td>3.3</td><td><code class="np">Bottom.Wholes.Lemma.signed_tags</code></td><td><code>quarks/Quarks/Bottom/Wholes.lean</code>, line 119 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (worked example)</td><td>(1) at B+, B0, Lambda_b0</td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53"><code>CollapseFromObservation.wholeTurn_iff</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 53</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>every unit s != 0, every Q</td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>CollapseFromObservation.wave_exists_iff_wholeTurn</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 219</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>the standing-wave axiom&#x27;s test, on TRIP-PHASE</td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L903"><code>Up.Electric.Closed.fractional_product_excluded_closed</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L903"><code>quarks/Quarks/Up/Electric.lean</code>, line 903</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>the up&#x27;s 3.4, on CU-P11</td></tr>
+<tr><td>3.4</td><td><code class="np">ParticlePatterns.Confinement.unit_ratio_turns</code></td><td><code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 76 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>every m: the closing in threes holds exactly when 3 does not divide m</td></tr>
+<tr><td>3.4</td><td><code class="np">Bottom.Wholes.Lemma.separated</code></td><td><code>quarks/Quarks/Bottom/Wholes.lean</code>, line 138 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>every 0 &lt; rho &lt; 1: neither rho nor -rho an integer</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1392"><code>Up.Colour.Closed.reflection_closed</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1392"><code>quarks/Quarks/Up/Colour.lean</code>, line 1392</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>the up&#x27;s colour reflection; the holder</td></tr>
+<tr><td>3.5</td><td><code class="np">Bottom.Colour.Closed.reflection</code></td><td><code>quarks/Quarks/Bottom/Colour.lean</code>, line 30 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>a second proof of the up&#x27;s reflection_closed</td></tr>
+<tr><td>3.5</td><td><code class="np">Bottom.Colour.Lemma.reflected_index</code></td><td><code>quarks/Quarks/Bottom/Colour.lean</code>, line 19 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>the down&#x27;s statement, proved again (c1)</td></tr>
+<tr><td>3.5</td><td><code class="np">Bottom.Colour.Lemma.reflected_band</code></td><td><code>quarks/Quarks/Bottom/Colour.lean</code>, line 22 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>the down&#x27;s statement, proved again (c1)</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Flavour.lean#L1292"><code>Up.Flavour.Closed.pure_mode_closed</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Flavour.lean#L1292"><code>quarks/Quarks/Up/Flavour.lean</code>, line 1292</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>the up&#x27;s; the holder</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L196"><code>Patterns.Analysis.Flavour.pure_wave_energy</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L196"><code>Patterns/Analysis/Flavour.lean</code>, line 196</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>the general flavour statement on file</td></tr>
+<tr><td>3.5</td><td><code class="np">Bottom.Flavour.Closed.pure_mode</code></td><td><code>quarks/Quarks/Bottom/Flavour.lean</code>, line 20 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>a second proof of the up&#x27;s pure_mode_closed</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Spin.lean#L506"><code>Up.Spin.Closed.turn_closed</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Spin.lean#L506"><code>quarks/Quarks/Up/Spin.lean</code>, line 506</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>the up&#x27;s; an instance in the up&#x27;s table</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Spin.lean#L214"><code>Up.Spin.Lemma.whole_wave_no_separate_up_spin</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Spin.lean#L214"><code>quarks/Quarks/Up/Spin.lean</code>, line 214</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>the up&#x27;s 3.5: spin belongs to the whole</td></tr>
+<tr><td>3.5</td><td><code class="np">Bottom.Spin.Closed.turn</code></td><td><code>quarks/Quarks/Bottom/Spin.lean</code>, line 19 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (worked example)</td><td>the doublet&#x27;s turn; an instance (worked example)</td></tr>
+<tr><td>3.6</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Inertia.lean#L967"><code>Up.Inertia.Closed.standing_wave_closed</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Inertia.lean#L967"><code>quarks/Quarks/Up/Inertia.lean</code>, line 967</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>the up&#x27;s; the holder</td></tr>
+<tr><td>3.6</td><td><code class="np">Bottom.Inertia.Closed.standing_wave</code></td><td><code>quarks/Quarks/Bottom/Inertia.lean</code>, line 19 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>a second proof of the up&#x27;s standing_wave_closed</td></tr>
+<tr><td>3.6</td><td><code class="np">Up.GravCoupling.Closed.tidal_reading_closed</code></td><td><code>quarks/Quarks/Up/GravCoupling.lean</code>, line 215 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>the up&#x27;s; the holder</td></tr>
+<tr><td>3.6</td><td><code class="np">Bottom.GravCoupling.Closed.tidal</code></td><td><code>quarks/Quarks/Bottom/GravCoupling.lean</code>, line 19 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>a second proof of the up&#x27;s tidal_reading_closed</td></tr>
+<tr><td>3.7</td><td><code class="np">Up.ChargeCoupling.Closed.signs</code></td><td><code>quarks/Quarks/Up/ChargeCoupling.lean</code>, line 119 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>the up&#x27;s; the holder</td></tr>
+<tr><td>3.7</td><td><code class="np">Bottom.ChargeCoupling.Closed.signs</code></td><td><code>quarks/Quarks/Bottom/ChargeCoupling.lean</code>, line 19 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>a second proof of the up&#x27;s signs</td></tr>
+<tr><td>3.8</td><td><code class="np">Bottom.Wholes.Lemma.roster_identity</code></td><td><code>quarks/Quarks/Bottom/Wholes.lean</code>, line 87 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>CONSTRAINT CHECK</td><td>2Q = 2I3 + B + S + C + B&#x27; on the 41 wholes, decided one by one</td></tr>
+<tr><td>3.8</td><td><code class="np">Bottom.Wholes.Lemma.independent_labels</code></td><td><code>quarks/Quarks/Bottom/Wholes.lean</code>, line 92 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>CONSTRAINT CHECK</td><td>the five classified columns give the whole charge</td></tr>
+<tr><td>3.8</td><td><code class="np">Bottom.Wholes.Lemma.decode_roster</code></td><td><code>quarks/Quarks/Bottom/Wholes.lean</code>, line 98 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>CONSTRAINT CHECK</td><td>every 0 &lt; rho: the labels come back</td></tr>
+<tr><td>3.8</td><td><code class="np">Bottom.Wholes.Lemma.neutral_modes</code></td><td><code>quarks/Quarks/Bottom/Wholes.lean</code>, line 113 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (worked example)</td><td>the Lambda_b0 row, every rho</td></tr>
+<tr><td>3.8</td><td><code class="np">Bottom.Wholes.Lemma.filter_difference</code></td><td><code>quarks/Quarks/Bottom/Wholes.lean</code>, line 153 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>algebra, every a, b, delta, phi; its use on MX-P11, MX-P12 UNTRACED</td></tr>
+<tr><td>3.9</td><td><code class="np">Bottom.Constants.Nonempty.edition_one</code></td><td><code>quarks/Quarks/Bottom/Constants.lean</code>, line 20 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>called by term from the up&#x27;s</td></tr>
+<tr><td>3.9</td><td><code class="np">Bottom.Constants.Lemma.identified</code></td><td><code>quarks/Quarks/Bottom/Constants.lean</code>, line 26 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>called by term from the up&#x27;s baseline</td></tr>
+<tr><td>3.9</td><td><code class="np">Bottom.Constants.Lemma.freedom</code></td><td><code>quarks/Quarks/Bottom/Constants.lean</code>, line 30 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>called by term from the up&#x27;s baseline</td></tr>
+<tr><td>3.9</td><td><code class="np">Bottom.Constants.Lemma.necessary_row</code></td><td><code>quarks/Quarks/Bottom/Constants.lean</code>, line 34 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>called by term from the up&#x27;s omission</td></tr>
+<tr><td>3.9</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L916"><code>Up.Electric.Closed.probe_inverse_closed</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L916"><code>quarks/Quarks/Up/Electric.lean</code>, line 916</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>the up&#x27;s two-axis, two-epoch probe inverse; holds the same content as the three below</td></tr>
+<tr><td>3.9</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L556"><code>Up.Electric.Lemma.probe_work_rate</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L556"><code>quarks/Quarks/Up/Electric.lean</code>, line 556</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>the up&#x27;s; called by work_axis</td></tr>
+<tr><td>3.9</td><td><code class="np">Bottom.Electric.Lemma.quarter_velocity</code></td><td><code>quarks/Quarks/Bottom/Electric.lean</code>, line 65 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>to call the up&#x27;s probe_inverse_closed (c1)</td></tr>
+<tr><td>3.9</td><td><code class="np">Bottom.Electric.Lemma.work_inverse</code></td><td><code>quarks/Quarks/Bottom/Electric.lean</code>, line 76 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>to call the up&#x27;s probe_inverse_closed (c1)</td></tr>
+<tr><td>3.9</td><td><code class="np">Bottom.Wholes.Lemma.work_axis</code></td><td><code>quarks/Quarks/Bottom/Wholes.lean</code>, line 80 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>to call the up&#x27;s probe_inverse_closed (c1)</td></tr>
+<tr><td>3.9</td><td><code class="np">Bottom.Wholes.Lemma.tagged_energies</code></td><td><code>quarks/Quarks/Bottom/Wholes.lean</code>, line 127 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (worked example)</td><td>the circular preparation&#x27;s electric energies at B+, B0, Lambda_b0</td></tr>
+<tr><td>3.9</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/MF/Unknowns.lean#L173"><code>Pilot.ForAll.bottom_share_fixed_by_J5</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/MF/Unknowns.lean#L173"><code>Pilot/MF/Unknowns.lean</code>, line 173</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>every value x; the reading is not an anchor (correction 11)</td></tr>
+<tr><td>3.9</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/MF/Unknowns.lean#L67"><code>Pilot.Fixes.BottomShare.rho_by_J5</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/MF/Unknowns.lean#L67"><code>Pilot/MF/Unknowns.lean</code>, line 67</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>two shares that meet the 41 charges, with equal readings, are equal</td></tr>
+<tr><td>3.9</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/MF/Unknowns.lean#L73"><code>Pilot.Needed.BottomShare.J5_neutral_B</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/MF/Unknowns.lean#L73"><code>Pilot/MF/Unknowns.lean</code>, line 73</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>INSTANCE (worked example)</td><td>at the two members 1/3 and 1/2</td></tr>
+<tr><td>3.10</td><td><code class="np">Down.Anti.Lemma.both_columns</code></td><td><code>quarks/Quarks/Down/Anti.lean</code>, line 46 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>every theta; the holder</td></tr>
+<tr><td>3.10</td><td><code class="np">Down.Anti.Lemma.signed_pair</code></td><td><code>quarks/Quarks/Down/Anti.lean</code>, line 68 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>every theta; the holder</td></tr>
+<tr><td>3.10</td><td><code class="np">Down.Anti.Lemma.reading_S4</code></td><td><code>quarks/Quarks/Down/Anti.lean</code>, line 156 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>every theta; the holder</td></tr>
+<tr><td>3.10</td><td><code class="np">Down.Anti.Lemma.inverse_return</code></td><td><code>quarks/Quarks/Down/Anti.lean</code>, line 203 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>the holder</td></tr>
+<tr><td>3.10</td><td><code class="np">Bottom.Anti.Lemma.column_twice</code></td><td><code>quarks/Quarks/Bottom/Anti.lean</code>, line 32 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (worked example)</td><td>theta = 0 of the down&#x27;s column_twice</td></tr>
+<tr><td>3.10</td><td><code class="np">Bottom.Anti.Lemma.both_columns</code></td><td><code>quarks/Quarks/Bottom/Anti.lean</code>, line 37 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (worked example)</td><td>theta = 0 of the down&#x27;s both_columns</td></tr>
+<tr><td>3.10</td><td><code class="np">Bottom.Anti.Lemma.signed_pair</code></td><td><code>quarks/Quarks/Bottom/Anti.lean</code>, line 42 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (worked example)</td><td>theta = 0 of the down&#x27;s signed_pair</td></tr>
+<tr><td>3.10</td><td><code class="np">Bottom.Anti.Lemma.reading_S4</code></td><td><code>quarks/Quarks/Bottom/Anti.lean</code>, line 49 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (worked example)</td><td>theta = 0 of the down&#x27;s reading_S4</td></tr>
+<tr><td>3.10</td><td><code class="np">Bottom.Anti.Lemma.extra_projection</code></td><td><code>quarks/Quarks/Bottom/Anti.lean</code>, line 58 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (worked example)</td><td>reading (5): the old projection, theta = 0</td></tr>
+<tr><td>3.10</td><td><code class="np">Bottom.Anti.Closed.real_clock</code></td><td><code>quarks/Quarks/Bottom/Anti.lean</code>, line 69 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>a call of the down&#x27;s real_clock</td></tr>
+<tr><td>3.10</td><td><code class="np">Bottom.Anti.Closed.joint_clock</code></td><td><code>quarks/Quarks/Bottom/Anti.lean</code>, line 70 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>a call of the down&#x27;s joint_clock</td></tr>
+<tr><td>3.10</td><td><code class="np">Bottom.Anti.Closed.hermitian_clock</code></td><td><code>quarks/Quarks/Bottom/Anti.lean</code>, line 71 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>a call of the down&#x27;s hermitian_clock</td></tr>
+<tr><td>3.10</td><td><code class="np">Bottom.Anti.Lemma.inverse_return</code></td><td><code>quarks/Quarks/Bottom/Anti.lean</code>, line 76 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>a call of the down&#x27;s inverse_return</td></tr>
+<tr><td>3.10</td><td><code class="np">Bottom.Anti.Lemma.reading_real_clock</code></td><td><code>quarks/Quarks/Bottom/Anti.lean</code>, line 82 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>a call of the down&#x27;s</td></tr>
+<tr><td>3.10</td><td><code class="np">Bottom.Anti.Lemma.reading_joint_clock</code></td><td><code>quarks/Quarks/Bottom/Anti.lean</code>, line 91 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>a call of the down&#x27;s</td></tr>
+<tr><td>3.10</td><td><code class="np">Bottom.Anti.Lemma.reading_hermitian</code></td><td><code>quarks/Quarks/Bottom/Anti.lean</code>, line 100 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>a call of the down&#x27;s</td></tr>
+<tr><td>3.10</td><td><code class="np">Bottom.Export.Lemma.antibottom</code></td><td><code>quarks/Quarks/Bottom/Export.lean</code>, line 56 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>VERDICT (instance, worked example)</td><td>B-V2, the verdict; an instance (worked example)</td></tr>
+<tr><td>3.10</td><td><code class="np">Bottom.Export.Lemma.share_S4</code></td><td><code>quarks/Quarks/Bottom/Export.lean</code>, line 67 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>every Cauchy datum, kappa = -1</td></tr>
+<tr><td>3.10</td><td><code class="np">Bottom.Export.Lemma.share_real</code></td><td><code>quarks/Quarks/Bottom/Export.lean</code>, line 73 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>every Cauchy datum, kappa = -1</td></tr>
+<tr><td>3.10</td><td><code class="np">Bottom.Export.Lemma.share_joint</code></td><td><code>quarks/Quarks/Bottom/Export.lean</code>, line 80 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL (second proof or call; c1)</td><td>every Cauchy datum, kappa = i</td></tr>
+</table>
+<h3>This document's cards, to come</h3>
+<table><tr><th>Card</th><th>Name</th><th>Status</th></tr>
+<tr><td>c1</td><td><a class="tcl" href="#card-c1">GENERAL-MOVE</a></td><td><span class="pill tc">TO COME</span></td></tr>
+<tr><td>c2</td><td><a class="tcl" href="#card-c2">RELABEL</a></td><td><span class="pill tc">TO COME</span></td></tr>
+<tr><td>c3</td><td><a class="tcl" href="#card-c3">KERNEL</a></td><td><span class="pill tc">TO COME</span></td></tr>
+<tr><td>c4</td><td><a class="tcl" href="#card-c4">PART-I CLOCKS (the up&#x27;s c4)</a></td><td><span class="pill tc">TO COME</span></td></tr>
+<tr><td>c5</td><td><a class="tcl" href="#card-c5">ANCHORS (the up&#x27;s c5)</a></td><td><span class="pill tc">TO COME</span></td></tr>
+<tr><td>c6</td><td><a class="tcl" href="#card-c6">WIDEN-CODING</a></td><td><span class="pill tc">TO COME</span></td></tr>
+<tr><td>c7</td><td><a class="tcl" href="#card-c7"><code>Quarks.All.Table</code></a></td><td><span class="pill tc">TO COME</span></td></tr>
+<tr><td>c8</td><td><a class="tcl" href="#card-c8">THE INSTANCE</a></td><td><span class="pill tc">TO COME</span></td></tr>
+</table>
+<h3>The gaps, and the plan to close each</h3>
+<ul>
+<li><b>Second proofs of the up's and the down's statements</b> (six second proofs; eight calls of case files; the five θ = 0 copies; the three probe statements). Plan: c1 after the up's c1 and the down's general files; then c3.</li>
+<li><b>The coding is SPECIFIC</b> (one family; a 5 × 5 rank over ℚ). Plan: c6, the general coding for every number of columns, a derivation first.</li>
+<li><b>Labels in the docstrings</b> (the whole-turn clause and C-LIFT read UNTRACED). Plan: c2.</li>
+<li><b>Two holders of the family</b> (<code>Quarks.Bottom.Electric.encode</code> and the Pilot's <code>BottomFamily</code> with <code>bottom_share_family_goal</code>): both cited here; one holder is kept after c6, reported to the library.</li>
+<li><b>The instance of the general construction.</b> Plan: c8, after <code>build-particle-overview</code> c1.</li>
+<li><b>Not public.</b> Plan: publish the bottom's files after c1 to c3.</li>
+</ul>
+<p>The owed derivations and observations that no card here can close (the anchor of ρ, a probe's registration of an internal mode, the assembly equation (2), the domain of the whole-turn test, which m, which reversal reading is physical) are in <a href="#s7-5">7.5</a>, each with its holder.</p>
+</section>
+</main></body></html>

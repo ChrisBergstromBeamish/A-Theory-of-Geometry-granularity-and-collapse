@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>unify-strong · The complete quantum theory of the strong nuclear force (working document, first pass)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e; --minus-bg:#f7e5e1;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --s1:#2f5d8a; --s2:#8a3f6b; --s3:#2e6b3f; --s4:#8a5a12; --s5:#5b4a8a; --s6:#1f6a70; --s7:#b0412e;
+  --cross:#c08a1e;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481; --minus-bg:#3a221d;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+    --cross:#e6b86a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481; --minus-bg:#3a221d;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+  --cross:#e6b86a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:24px}
+li{margin:0 0 6px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--cross);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.we{background:var(--fz-bg);border:1px solid var(--fz);border-left:5px solid var(--fz);border-radius:6px;padding:12px 18px;margin:14px 0}
+.toy{background:var(--open-bg);border:1px dashed var(--open);border-radius:6px;padding:12px 18px;margin:14px 0}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.tw{overflow-x:auto}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.pl{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.fz{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.sc{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.ow{background:var(--minus-bg);color:var(--minus);border:1px dashed var(--minus)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card.stub{border-left-color:var(--minus);border-left-style:dashed}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-red{fill:var(--minus)}
+.sv-txt.sv-ok{fill:var(--fixed)}
+.sv-txt.sv-sm{font-size:11.5px}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.4}
+.sv-boxA{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-boxF{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.4}
+.sv-boxO{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-boxX{fill:var(--minus-bg);stroke:var(--minus);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-axis{stroke:var(--ink2);stroke-width:1.3;fill:none}
+.sv-grid{stroke:var(--line);stroke-width:1}
+.sv-whole{fill:none;stroke:var(--ink);stroke-width:2.4}
+.sv-w1{fill:none;stroke:var(--s1);stroke-width:1.8}
+.sv-w2{fill:none;stroke:var(--s2);stroke-width:1.8}
+.sv-w3{fill:none;stroke:var(--s3);stroke-width:1.8}
+.sv-cross{fill:var(--cross);opacity:.35}
+.sv-bar{fill:var(--accent)}
+.sv-barX{fill:var(--minus)}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-dash{stroke:var(--open);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.sv-head{fill:var(--ink2)}
+.sv-pass{fill:var(--fixed)}
+.sv-fail{fill:var(--minus)}
+.sv-blob1{fill:var(--s1);opacity:.28;stroke:var(--s1);stroke-width:1.4}
+.sv-blob2{fill:var(--s2);opacity:.28;stroke:var(--s2);stroke-width:1.4}
+.sv-ov{fill:var(--cross);opacity:.55}
+.anim .moveA{animation:meetA 9s ease-in-out infinite}
+.anim .moveB{animation:meetB 9s ease-in-out infinite}
+.anim .fuse{animation:fuseShow 9s ease-in-out infinite}
+.anim .bounce{animation:bounceShow 9s ease-in-out infinite}
+@keyframes meetA{0%{transform:translateX(0)}40%{transform:translateX(120px)}55%{transform:translateX(120px)}100%{transform:translateX(0)}}
+@keyframes meetB{0%{transform:translateX(0)}40%{transform:translateX(-120px)}55%{transform:translateX(-120px)}100%{transform:translateX(0)}}
+@keyframes fuseShow{0%,38%{opacity:.15}45%,70%{opacity:1}100%{opacity:.15}}
+@keyframes bounceShow{0%,38%{opacity:.15}45%,70%{opacity:1}100%{opacity:.15}}
+@media (prefers-reduced-motion: reduce){.anim .moveA,.anim .moveB,.anim .fuse,.anim .bounce{animation:none}}
+.small{font-size:14.5px;color:var(--ink2)}
+.obj{font-style:italic}
+#s5-table,#audit-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:20%}
+#s5-table th:nth-child(3){width:28%}
+#s5-table th:nth-child(4){width:14%}
+#s5-table th:nth-child(5){width:12%}
+#s5-table td,#audit-table td{overflow-wrap:anywhere}
+#s5-table .pill,#audit-table .pill{white-space:normal}
+#s5-table code,#audit-table code{font-size:11.5px}
+#audit-table th:nth-child(1){width:7%}
+#audit-table th:nth-child(2){width:25%}
+#audit-table th:nth-child(3){width:15%}
+@media (max-width:640px){h1{font-size:26px}}
+</style>
+</head>
+<body>
+<main>
+<section id="s5">
+<h2>5 · The Lean proofs: links, status, gaps and plans</h2>
+<p class="small">Status words: PROVED, PUBLIC (in the public repository <code>particle-reconstruction-lean-proofs</code> at its tag v1.2.0, linked at its line); PROVED, NOT PUBLIC (in the patterns root, local only; printed in a dashed frame, not linked); PLACED, NOT PUBLIC (placed in the patterns root, review pending); PROVED IN SCRATCH (a draft or a derivation's Lean in the index repository, compiled and independently checked, not frozen, not placed); FROZEN, PROOF TO PLACE (its statement frozen in the index repository). Every cited theorem's statement is printed in <a href="#appxC">Appendix C</a>, copied from its file by the build.</p>
+
+<h3 id="s5-1">5.1 Every cited theorem</h3>
+<div class="tw"><table id="s5-table"><tr><th>Point</th><th>Lean</th><th>Where</th><th>Status</th><th>Class</th><th>Holder and note</th></tr>
+<tr><td>3.1</td><td><code class="np">positive_odds_iff</code></td><td><code>collapse/collapse-from-observation/CollapseFromObservation/DefinedOptions.lean</code>, line 216 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>the one odds (settled); force-strong-overlap 3.4 (iii)</td></tr>
+<tr><td>3.1</td><td><code class="np">surviving_odds_sum_one</code></td><td><code>collapse/collapse-from-observation/CollapseFromObservation/DefinedOptions.lean</code>, line 221 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>the passing options&#x27; odds add to one</td></tr>
+<tr><td>3.1</td><td><code class="np">separated_electric</code></td><td><code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 94 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE</td><td>force-strong-overlap 3.4 (i); general form: domain_tests_general&#x27;s first equivalence</td></tr>
+<tr><td>3.1</td><td><a class="wc" href="../../docs/geometry-where-when-what/derive/scripts/DeriveApart.lean"><code>centre_smul</code></a></td><td><a class="wc" href="../../docs/geometry-where-when-what/derive/scripts/DeriveApart.lean"><code>docs/geometry-where-when-what/derive/scripts/DeriveApart.lean</code></a>, line 128 (index repository, working copy)</td><td><span class="pill sc">PROVED IN SCRATCH</span></td><td>called (held elsewhere)</td><td>geometry-where-when-what&#x27;s DERIVE-APART 3.3 (b), checked AGREE; force-strong-overlap 3.5</td></tr>
+<tr><td>3.1</td><td><a class="wc" href="../../freeze_cores/Round3_ApartCore.lean"><code>distinct_own</code></a></td><td><a class="wc" href="../../freeze_cores/Round3_ApartCore.lean"><code>freeze_cores/Round3_ApartCore.lean</code></a>, line 91 (index repository, working copy)</td><td><span class="pill fz">FROZEN, PROOF TO PLACE</span></td><td>called (held elsewhere)</td><td>AP-1 (b), frozen in round 3; centre_smul&#x27;s contrapositive</td></tr>
+<tr><td>3.1</td><td><code class="np">free_colour</code></td><td><code>forces/Forces/ElectricDistance.lean</code>, line 470 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>its proof is hasDerivAt_const: it states only what the C-loop premise gives</td></tr>
+<tr><td>3.1</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L438"><code>free_separation_work</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L438"><code>quarks/Quarks/Up/Colour.lean</code>, line 438</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>on the C-loop premise (UNTRACED); force-strong-overlap 3.4 (iv)</td></tr>
+<tr><td>3.1</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1435"><code>free_separation_closed</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1435"><code>quarks/Quarks/Up/Colour.lean</code>, line 1435</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>the target closed by free_separation_work</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>wave_exists_iff_wholeTurn</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 219</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>the standing-wave axiom&#x27;s theorem (K1)</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L240"><code>eps_add</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L240"><code>Patterns/Finite/Algebra.lean</code>, line 240</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>INSTANCE</td><td>the electric instance of S-3; reviewed</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1139"><code>complete_cancellation</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1139"><code>quarks/Quarks/Up/Colour.lean</code>, line 1139</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>INSTANCE</td><td>the colour instance of S-3</td></tr>
+<tr><td>3.2</td><td><code class="np">spin_sectors</code></td><td><code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 139 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>CONFINE-1&#x27;s spin row: a share keeps its whole&#x27;s sectors</td></tr>
+<tr><td>3.2</td><td><code class="np">spin_third</code></td><td><code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 150 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE</td><td>the thirds of one spin wave</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L222"><code>classified_residual</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L222"><code>Patterns/Finite/Roster.lean</code>, line 222</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>CONSTRAINT CHECK</td><td>a kernel check on the 41 classified names; held by geometry-baryon-constraints</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53"><code>wholeTurn_iff</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 53</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>Granularity&#x27;s whole values Q = n s</td></tr>
+<tr><td>3.3</td><td><code class="np">electric_thirds</code></td><td><code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 59 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE</td><td>an instance of wholeTurn_iff at s = 1 with net_count_integrality</td></tr>
+<tr><td>3.3</td><td><code class="np">net_count_integrality</code></td><td><code>particle-patterns/ParticlePatterns/Composition.lean</code>, line 82 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>quark-attributes&#x27;: the one holder of the triality statement</td></tr>
+<tr><td>3.3</td><td><code class="np">lone_share_iff</code></td><td><code>particle-patterns/ParticlePatterns/QuarkReading.lean</code>, line 79 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE</td><td>quark-attributes C3</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>domain_tests_general</code></a></td><td><a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 198 (index repository, working copy)</td><td><span class="pill sc">PROVED IN SCRATCH</span></td><td>called (held elsewhere)</td><td>attr-standing-waves C3, held there (register R264)</td></tr>
+<tr><td>3.3</td><td><code class="np">seven_returns</code></td><td><code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 235 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE</td><td>CONFINE-1</td></tr>
+<tr><td>3.3</td><td><code class="np">joint_support</code></td><td><code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 250 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE</td><td>CONFINE-1</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean#L176"><code>colour_line_sign</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean#L176"><code>collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean</code>, line 176</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>every real line m</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean#L190"><code>electric_colour_joint_only</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean#L190"><code>collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean</code>, line 190</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>INSTANCE</td><td>an instance of domain_tests_general</td></tr>
+<tr><td>3.3</td><td><code class="np">spin_action</code></td><td><code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 142 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>CONFINE-1&#x27;s spin row</td></tr>
+<tr><td>3.3</td><td><code class="np">scalar_branch</code></td><td><code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 169 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>CONFINE-1&#x27;s spin row: the bounded scalar</td></tr>
+<tr><td>3.3</td><td><code class="np">scaled_cycle</code></td><td><code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 190 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>CONFINE-1: a local cycle after amplitude scaling</td></tr>
+<tr><td>3.3</td><td><code class="np">circle_candidates</code></td><td><code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 195 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>CONFINE-1: inertia, gravitational coupling, charge coupling rows</td></tr>
+<tr><td>3.3</td><td><code class="np">flavour_candidate</code></td><td><code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 223 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>CONFINE-1&#x27;s flavour row; quark-attributes C5</td></tr>
+<tr><td>3.3</td><td><code class="np">colour_candidates</code></td><td><code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 209 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>CONFINE-1&#x27;s colour row</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean#L218"><code>colour_closings</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean#L218"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean</code>, line 218</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>space-colour 3.8</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean#L294"><code>neutral_pair_closings</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean#L294"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean</code>, line 294</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>INSTANCE</td><td>one occupied neutral pair: a control</td></tr>
+<tr><td>3.3</td><td><code class="np">select_form_colour</code></td><td><code>Patterns/Round2/SpaceColour.lean</code>, line 160 (patterns root, local only, not public)</td><td><span class="pill pl">PLACED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>space-colour c6 (i), (ii): card B-2&#x27;s holder</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1050"><code>colour_J_power</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1050"><code>Patterns/Analysis/Variation.lean</code>, line 1050</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>space-colour 3.4: the colour reading with no drive</td></tr>
+<tr><td>3.3</td><td><code class="np">search_yield</code></td><td><code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 261 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>CONFINE-1: what an empty search channel shows</td></tr>
+<tr><td>3.5</td><td><code class="np">one_or_several</code></td><td><code>collapse/collapse-from-observation/CollapseFromObservation/Decay.lean</code>, line 178 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>central result 10&#x27;s types; geometry-where-when-what 3.4</td></tr>
+<tr><td>3.5</td><td><code class="np">collapse_keeps_of_conservation</code></td><td><code>collapse/collapse-from-observation/CollapseFromObservation/ConservationAxiom.lean</code>, line 90 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>A3 item 5 in every collapse</td></tr>
+<tr><td>3.5</td><td><a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>decay_totals_of_conservation</code></a></td><td><a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>docs/collapse-decay/codex_draft/CollapseDecay.lean</code></a>, line 99 (index repository, working copy)</td><td><span class="pill sc">PROVED IN SCRATCH</span></td><td>called (held elsewhere)</td><td>collapse-decay D-6, held there</td></tr>
+<tr><td>3.5</td><td><a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>stable_iff_no_separating_option</code></a></td><td><a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>docs/collapse-decay/codex_draft/CollapseDecay.lean</code></a>, line 237 (index repository, working copy)</td><td><span class="pill sc">PROVED IN SCRATCH</span></td><td>called (held elsewhere)</td><td>collapse-decay D-2 (ii), held there</td></tr>
+<tr><td>3.5</td><td><a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>survival_product</code></a></td><td><a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>docs/collapse-decay/codex_draft/CollapseDecay.lean</code></a>, line 33 (index repository, working copy)</td><td><span class="pill sc">PROVED IN SCRATCH</span></td><td>called (held elsewhere)</td><td>collapse-decay D-1, held there</td></tr>
+<tr><td>3.7</td><td><code class="np">no_overlap_no_force</code></td><td><code>forces/Forces/Shared/CollapseOffset.lean</code>, line 86 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>F-9&#x27;s carrier (a symmetric wave, a uniform factor)</td></tr>
+</table></div>
+
+<h3 id="s5-2">5.2 The gaps, and the plan to close each</h3>
+<div class="tw"><table><tr><th>Gap</th><th>Point</th><th>What blocks it</th><th>The plan, and its holder</th></tr>
+<tr><td>S-1 <code>lone_share_odds_zero</code>, to state</td><td>3.1</td><td>its freeze, after checking that one Lean package sees both the confinement and the odds files; SPECIFIC by the number test</td><td>restate it over every finite set of spaces with C3; derivation and check (a9 of <code>force-strong-overlap</code>)</td></tr>
+<tr><td>S-5 and F-6, the local factor</td><td>3.1, 3.6</td><td>how an internal overlap sets a factor at M3,1's places (routes R1, R2 on file, each stopped)</td><td>DERIVE-STRONG-FACTOR (<code>force-strong-overlap</code> a3); the factor's one holder, <code>force-gravity-overlap</code> F-6</td></tr>
+<tr><td>C3 <code>domain_tests_general</code>, in scratch</td><td>3.3</td><td>the freeze and the Lean at its holder</td><td><code>attr-standing-waves</code>; group W of the register (R264)</td></tr>
+<tr><td>B-2, the colour Form</td><td>3.3</td><td>no forward map from a colour wave to an observation; the test as worded cannot select</td><td>c6 (iii) at <code>space-colour</code>; the forward maps (R486) at <code>pattern-colour</code>; the computation R488</td></tr>
+<tr><td>B-3, the levels</td><td>3.4</td><td>A2; DT-13; the admission on five spaces (R045)</td><td>after A2's answer: a derivation of the whole's admitted waves, then the card</td></tr>
+<tr><td>B-4, the chance of each outcome</td><td>3.5</td><td>R046, R010, R033; the decay statements' freeze (R132, R224, R255)</td><td><code>collapse-fusion</code> and <code>collapse-decay</code> first; then this card</td></tr>
+<tr><td>B-5, strength and range</td><td>3.6</td><td>A2, A7; F-4; NYC-11</td><td>after A2 and A7: the distance branch's derivation; NYC-11 needs a reduction first</td></tr>
+<tr><td>B-6, the number of exchanges</td><td>3.7</td><td>a definition of an independent exchange tied to CB2 (R491)</td><td>the definition at <code>space-colour</code> and <code>pattern-colour</code>; then this card</td></tr>
+<tr><td>Reviews of called Lean that is proved with none on file</td><td>all</td><td>the independent reviews of the confinement, odds, decay and colour files</td><td>each file's holder (the review step of the batch after the hold)</td></tr>
+</table></div>
+
+<h3 id="s5-3">5.3 The audit of the cited Lean (by reading, not by building)</h3>
+<p class="small">This document holds none of the 40 theorems it cites. Each verdict says what the statement does for this page's claims and names the general statement where it is not one: ON CHAIN (a claim of this page needs it), STEP (used only inside a chain held elsewhere), DUPLICATE (another theorem carries it at the same or greater strength), SPECIFIC (a use case with a proof of its own; its general form named), UNUSED. Totals: DUPLICATE 4; ON CHAIN 24; SPECIFIC 11; STEP 1. Nothing is removed here: each DUPLICATE and SPECIFIC goes to the minimum-chain audit after the hold.</p>
+<div class="tw"><table id="audit-table"><tr><th>Point</th><th>Lean</th><th>Status</th><th>Verdict</th></tr>
+<tr><td>3.1</td><td><code class="np">positive_odds_iff</code></td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>ON CHAIN (2.1, 2.3, 2.5)</td></tr>
+<tr><td>3.1</td><td><code class="np">surviving_odds_sum_one</code></td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>ON CHAIN (2.1)</td></tr>
+<tr><td>3.1</td><td><code class="np">separated_electric</code></td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>SPECIFIC (Fin 7, the thirds, s = 1); general form domain_tests_general</td></tr>
+<tr><td>3.1</td><td><a class="wc" href="../../docs/geometry-where-when-what/derive/scripts/DeriveApart.lean"><code>centre_smul</code></a></td><td><span class="pill sc">PROVED IN SCRATCH</span></td><td>ON CHAIN (2.1, 2.6)</td></tr>
+<tr><td>3.1</td><td><a class="wc" href="../../freeze_cores/Round3_ApartCore.lean"><code>distinct_own</code></a></td><td><span class="pill fz">FROZEN, PROOF TO PLACE</span></td><td>ON CHAIN (2.6, the distance branch)</td></tr>
+<tr><td>3.1</td><td><code class="np">free_colour</code></td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>DUPLICATE (free_separation_work carries the same at the same strength)</td></tr>
+<tr><td>3.1</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L438"><code>free_separation_work</code></a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>ON CHAIN (2.1, 2.8)</td></tr>
+<tr><td>3.1</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1435"><code>free_separation_closed</code></a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>DUPLICATE (free_separation_work)</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>wave_exists_iff_wholeTurn</code></a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>ON CHAIN (2.2, 2.3)</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L240"><code>eps_add</code></a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>SPECIFIC (K_Q); an instance of S-3 (Mathlib, R403)</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1139"><code>complete_cancellation</code></a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>SPECIFIC (K_C); an instance of S-3 (Mathlib, R403)</td></tr>
+<tr><td>3.2</td><td><code class="np">spin_sectors</code></td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>ON CHAIN (2.2)</td></tr>
+<tr><td>3.2</td><td><code class="np">spin_third</code></td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>SPECIFIC (r = 1/3); instance of spin_action and of S-3</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L222"><code>classified_residual</code></a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>SPECIFIC (a constraint check on listed assignments; no claim rests on it)</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53"><code>wholeTurn_iff</code></a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>ON CHAIN (2.3)</td></tr>
+<tr><td>3.3</td><td><code class="np">electric_thirds</code></td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>SPECIFIC (the thirds, s = 1); one line from wholeTurn_iff with net_count_integrality</td></tr>
+<tr><td>3.3</td><td><code class="np">net_count_integrality</code></td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>ON CHAIN (2.3)</td></tr>
+<tr><td>3.3</td><td><code class="np">lone_share_iff</code></td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>DUPLICATE (electric_thirds&#x27; first part at n = 2m)</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>domain_tests_general</code></a></td><td><span class="pill sc">PROVED IN SCRATCH</span></td><td>ON CHAIN (2.3)</td></tr>
+<tr><td>3.3</td><td><code class="np">seven_returns</code></td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>SPECIFIC (Fin 7); general form domain_tests_general</td></tr>
+<tr><td>3.3</td><td><code class="np">joint_support</code></td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>SPECIFIC (Fin 7, the thirds); general form domain_tests_general&#x27;s joint-only part</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean#L176"><code>colour_line_sign</code></a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>ON CHAIN (2.3)</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean#L190"><code>electric_colour_joint_only</code></a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>SPECIFIC (Fin 7); instance of domain_tests_general</td></tr>
+<tr><td>3.3</td><td><code class="np">spin_action</code></td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>ON CHAIN (2.3)</td></tr>
+<tr><td>3.3</td><td><code class="np">scalar_branch</code></td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>ON CHAIN (2.3, the spin row)</td></tr>
+<tr><td>3.3</td><td><code class="np">scaled_cycle</code></td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>ON CHAIN (2.3)</td></tr>
+<tr><td>3.3</td><td><code class="np">circle_candidates</code></td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>ON CHAIN (2.3)</td></tr>
+<tr><td>3.3</td><td><code class="np">flavour_candidate</code></td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>ON CHAIN (2.3)</td></tr>
+<tr><td>3.3</td><td><code class="np">colour_candidates</code></td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>DUPLICATE candidate (its first part: colour_closings with the cycle actions; to confirm in the minimum-chain audit)</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean#L218"><code>colour_closings</code></a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>ON CHAIN (2.3)</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean#L294"><code>neutral_pair_closings</code></a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>SPECIFIC (one neutral pair)</td></tr>
+<tr><td>3.3</td><td><code class="np">select_form_colour</code></td><td><span class="pill pl">PLACED, NOT PUBLIC</span></td><td>ON CHAIN (2.3, via B-2 at space-colour)</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1050"><code>colour_J_power</code></a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>STEP (space-colour&#x27;s chain; used here only for 2.3&#x27;s kept reading)</td></tr>
+<tr><td>3.3</td><td><code class="np">search_yield</code></td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>ON CHAIN (2.3, reading OC-6)</td></tr>
+<tr><td>3.5</td><td><code class="np">one_or_several</code></td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>ON CHAIN (2.5)</td></tr>
+<tr><td>3.5</td><td><code class="np">collapse_keeps_of_conservation</code></td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>ON CHAIN (2.5)</td></tr>
+<tr><td>3.5</td><td><a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>decay_totals_of_conservation</code></a></td><td><span class="pill sc">PROVED IN SCRATCH</span></td><td>ON CHAIN (2.5)</td></tr>
+<tr><td>3.5</td><td><a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>stable_iff_no_separating_option</code></a></td><td><span class="pill sc">PROVED IN SCRATCH</span></td><td>ON CHAIN (2.5)</td></tr>
+<tr><td>3.5</td><td><a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>survival_product</code></a></td><td><span class="pill sc">PROVED IN SCRATCH</span></td><td>ON CHAIN (2.5)</td></tr>
+<tr><td>3.7</td><td><code class="np">no_overlap_no_force</code></td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>SPECIFIC (a symmetric wave); general form: offset zero exactly where the factor is constant (register R229, at force-gravity-overlap)</td></tr>
+</table></div>
+</section>
+</main></body></html>

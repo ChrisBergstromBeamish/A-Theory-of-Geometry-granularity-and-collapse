@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An overview of how we build a particle (working page, in progress)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#77756f;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#c9d2db;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf;
+  --plus:#2f5d8a; --minus:#b0412e; --zero:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+    --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+  --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:820px;margin:0 auto;padding:40px 16px 64px}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 28px;font-style:italic}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:40px 0 12px;display:flex;gap:10px;align-items:baseline}
+h2 .n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:14px}
+h3{font:600 16px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;margin:22px 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+.summary{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:20px 22px;font-size:18px}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin:0 0 14px}
+.formula .row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;padding:8px 0}
+.formula .row+.row{border-top:1px dashed var(--line)}
+.formula .lab{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.eq{font:20px/1.5 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15.5px;color:var(--ink2)}
+dl.key dt{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;color:var(--ink)}
+dl.key dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:600 12.5px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+td.c{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:17px;white-space:nowrap}
+.pill{display:inline-block;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;margin-bottom:4px}
+.pill.fixed{color:var(--fixed);background:var(--fixed-bg)}
+.pill.open{color:var(--open);background:var(--open-bg)}
+.label{font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 5px;white-space:nowrap}
+.note{font-size:15px;color:var(--ink2)}
+ul.gaps{padding-left:20px;margin:0}
+ul.gaps li{margin:0 0 12px}
+.wrap{overflow-x:auto}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+footer a,main a{color:var(--accent)}
+/* drawing classes */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.8}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.55;fill:none}
+.bar{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-zero{stroke:var(--zero)}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-zero{fill:var(--zero)} .f-acc{fill:var(--accent)}
+.env{stroke-width:2;fill:none}
+.env-d{stroke-width:1.5;fill:none;stroke-dasharray:4 4;opacity:.6}
+.ring{stroke-width:1.4;fill:none;opacity:.7}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.orbit{stroke-width:1.2;fill:none;opacity:.35}
+.o35{opacity:.35}
+.mk path{stroke:none}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .formula .row{grid-template-columns:1fr;gap:2px}
+  .eq{font-size:18px}
+  td.c{white-space:normal}
+}
+</style>
+<style>
+/* The article's own additions (from the electric charge article's shell). The style block above is unchanged. */
+.art-top{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.art-title{font-size:30px;line-height:1.22;margin:0 0 14px;font-weight:700}
+.art-note{font-size:15px;color:var(--ink2);margin:0 0 18px}
+nav.art-toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px;font-size:15.5px;margin:28px 0 34px}
+nav.art-toc ol{margin:6px 0 0;padding-left:22px}
+nav.art-toc li{margin:2px 0}
+nav.art-toc p.appx{margin:6px 0 0 22px}
+h2.art-h{display:block;font:700 25px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;letter-spacing:0;text-transform:none;color:var(--ink);border-top:3px solid var(--accent);padding-top:16px;margin:64px 0 6px}
+h2.art-h .sn{color:var(--accent);margin-right:10px}
+.art-lb{font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+.art-lb b{color:var(--ink2)}
+.pt{display:grid;grid-template-columns:54px 1fr;gap:4px 12px;margin:0 0 16px}
+.pt .k{font:700 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent)}
+.pt h3{margin:0 0 4px}
+.pt p{margin:0 0 8px}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px 8px;margin:0 0 20px}
+.blk>h3{margin:0 0 10px;font-size:17px}
+.blk>h3 .k{color:var(--accent);margin-right:8px}
+.lbl{font-size:15px;color:var(--ink2);margin:0 0 10px}
+.io{display:grid;grid-template-columns:118px 1fr;gap:6px 14px;margin:0 0 10px;font-size:15.5px}
+.io>dt{font:600 12.5px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.io>dd{margin:0;min-width:0}
+.io ul{margin:0;padding-left:18px}
+.io li{margin:0 0 4px}
+ol.pc{font:14px/1.55 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px 10px 38px;margin:4px 0 14px;overflow-x:auto}
+ol.pc li{margin:0 0 3px}
+ol.pc .cm{color:var(--muted)}
+code{font:13.5px ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;overflow-wrap:anywhere}
+.pill.rp{color:var(--fixed);background:var(--bg);border:1px dashed var(--fixed)}
+.pill.df{color:var(--ink2);background:var(--bg);border:1px solid var(--ink2)}
+table.art-t{font-size:14.5px;margin:0 0 20px}
+table.art-t td{padding:8px 10px}
+table.art-t th{padding:8px 10px}
+table.art-t td.m{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:16px}
+ul.plain{padding-left:20px;margin:0 0 14px}
+ul.plain li{margin:0 0 8px}
+ul.fl{columns:2 280px;column-gap:24px;font-size:13.5px;padding:12px 16px 12px 34px;margin:0 0 18px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+ul.fl li{break-inside:avoid;margin:0 0 3px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px 4px;min-width:0;margin:0 0 16px}
+.card h3{margin:0 0 6px;overflow-wrap:anywhere;font:600 14.5px/1.4 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+.card .gl{font-size:14.5px;color:var(--ink2);margin:0 0 6px}
+.card .cp{margin:0 0 8px;font-size:14.5px;overflow-wrap:anywhere}
+pre.src code,.card h3 code,.card .gl code{font:inherit}
+pre.src{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 4px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font:12.5px/1.45 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+ol.steps{padding-left:28px;margin:0 0 14px}
+ol.steps li{margin:0 0 8px}
+/* This document's own blocks. */
+.claim{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:18px 22px 12px;font-size:18px;margin:0 0 14px}
+.claim p{margin:0 0 10px}
+.claim .eqi{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.scope{display:grid;grid-template-columns:128px 1fr;gap:5px 14px;margin:0 0 6px;font-size:15px;color:var(--ink2)}
+dl.scope dt{font:600 12.5px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+dl.scope dd{margin:0}
+h2.dep{font:700 22px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;letter-spacing:0;text-transform:none;color:var(--ink);display:block;margin:34px 0 6px;border-top:3px solid var(--minus);padding-top:14px}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 16px 4px;margin:0 0 14px}
+.e>h3{margin:0 0 8px;font-size:16.5px}
+.e>h3 .k{color:var(--minus);margin-right:8px}
+dl.e5{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0 0 8px;font-size:15.5px}
+dl.e5>dt{font:600 12px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+dl.e5>dd{margin:0;min-width:0}
+.sbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}
+.sbs>div{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:16.5px}
+.sbs>div b{display:block;font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.partline{border-left:3px solid var(--minus);padding:2px 0 2px 10px;font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:16.5px}
+.partline b{font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--minus);margin-right:6px}
+.cmp{border-left:4px solid var(--open);background:var(--open-bg);padding:10px 14px;border-radius:4px;margin:0 0 14px;font-size:15.5px}
+.cmp b.side{font:600 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--open)}
+/* A formula with its Lean link beside it. */
+.fr{display:grid;grid-template-columns:1fr minmax(170px,38%);gap:4px 14px;align-items:baseline;padding:6px 0;border-top:1px dashed var(--line)}
+.fr:first-of-type{border-top:none}
+.fr .fx{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:17px;min-width:0}
+.fr .lx{font-size:13px;color:var(--muted);min-width:0;text-align:right}
+.fr .lx code{font-size:12.5px}
+.fr.hd .fx{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:15.5px;color:var(--ink2)}
+.frs{margin:0 0 10px}
+dl.e5>dt.w,dl.e5>dd.w{grid-column:1/-1}
+dl.e5>dt.w{margin-top:4px}
+dl.e5>dd p{margin:0 0 6px}
+ol.how{margin:2px 0 6px;padding-left:24px}
+ol.how li{margin:0 0 3px}
+ol.arg{margin:0 0 10px;padding-left:26px}
+ol.arg li{margin:0 0 5px}
+a.ll{text-decoration:none;border-bottom:1px dotted var(--accent)}
+/* A general Lean proof that is being written: a visible placeholder until it is public. */
+.ph{font:600 13px/1.5 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;color:var(--open);background:var(--open-bg);border:1px dashed var(--open);border-radius:3px;padding:0 4px;white-space:nowrap}
+/* The four-part header under the claim. */
+.hdr4{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px 6px;margin:0 0 14px;font-size:15px}
+.hdr4>h2{font:700 13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;border:none;padding:0}
+.hdr4 dl{display:grid;grid-template-columns:128px 1fr;gap:6px 14px;margin:0 0 8px}
+.hdr4 dt{font:600 12.5px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.hdr4 dd{margin:0;min-width:0}
+.hdr4 ul{margin:0;padding-left:18px}
+.hdr4 li{margin:0 0 4px}
+.hdr4 table.art-t{font-size:13.5px;margin:4px 0 8px}
+/* A toy calculation: it carries nothing. */
+.toy{border:2px dashed var(--muted);border-radius:6px;padding:10px 14px 4px;margin:4px 0 14px;font-size:15px;background:var(--bg)}
+.toy>p.toyh{font:700 12.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
+.toy p{margin:0 0 8px}
+.mv{opacity:.9}
+@media (prefers-reduced-motion: reduce){ .mv{display:none} }
+@media (max-width:600px){
+  .pt{grid-template-columns:1fr}
+  .io{grid-template-columns:1fr;gap:2px}
+  dl.scope,dl.e5{grid-template-columns:1fr;gap:2px}
+  .sbs{grid-template-columns:1fr}
+  .fr{grid-template-columns:1fr}
+  .fr .lx{text-align:left}
+  .art-title{font-size:25px}
+  .hdr4 dl{grid-template-columns:1fr;gap:2px}
+}
+</style>
+<style>
+/* build-particle-overview: this page's own additions; the two style blocks above are Document 3's, unchanged. */
+:root{--s1:#2f5d8a;--s2:#8a3f6b;--s3:#2e6b3f;--s4:#8a5a12;--s5:#5b4a8a;--s6:#1f6a70;--s7:#b0412e}
+@media (prefers-color-scheme: dark){
+ :root:not([data-theme="light"]){--s1:#8db6dd;--s2:#e3a3c8;--s3:#8fd0a0;--s4:#e6b86a;--s5:#c3b5f0;--s6:#8fd6dc;--s7:#ee9481}
+}
+:root[data-theme="dark"]{--s1:#8db6dd;--s2:#e3a3c8;--s3:#8fd0a0;--s4:#e6b86a;--s5:#c3b5f0;--s6:#8fd6dc;--s7:#ee9481}
+.wip{font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--open);background:var(--open-bg);border:1px dashed var(--open);border-radius:4px;padding:6px 10px;margin:0 0 16px}
+.idx{font-size:15.5px;color:var(--ink2);margin:0 0 14px}
+.qa{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:0 0 12px;color:var(--ink2);font-size:15.5px}
+.pill.ow{color:var(--minus);background:var(--bg);border:1px dashed var(--minus)}
+.pill.dr{color:var(--open);background:var(--open-bg)}
+.pill.nr{color:var(--muted);background:var(--bg);border:1px dashed var(--muted)}
+.tag{font:600 11.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+/* Picture 1: the steps */
+.st{fill:var(--surface);stroke:var(--ink2);stroke-width:1.3}
+.st.ok{fill:var(--fixed-bg);stroke:var(--fixed)}
+.st.part{fill:var(--open-bg);stroke:var(--open)}
+.st.nr{fill:var(--bg);stroke:var(--muted);stroke-dasharray:5 4}
+.arw{stroke:var(--ink2);stroke-width:1.5;fill:none}
+.arw-d{stroke:var(--accent);stroke-width:1.5;fill:none;stroke-dasharray:5 4}
+.ah{fill:var(--ink2)}
+.ah-d{fill:var(--accent)}
+.stn{font:700 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--accent)}
+/* Picture 2: the seven Forms */
+.fb{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.f1{stroke:var(--s1)} .f2{stroke:var(--s2)} .f3{stroke:var(--s3)} .f4{stroke:var(--s4)} .f5{stroke:var(--s5)} .f6{stroke:var(--s6)} .f7{stroke:var(--s7)}
+.d1{fill:var(--s1)} .d2{fill:var(--s2)} .d3{fill:var(--s3)} .d4{fill:var(--s4)} .d5{fill:var(--s5)} .d6{fill:var(--s6)} .d7{fill:var(--s7)}
+.fl{fill:none;stroke-width:2.4;stroke-linecap:round}
+.fw{fill:none;stroke-width:1.6;opacity:.75}
+.fthin{fill:none;stroke-width:1.1;opacity:.6}
+.band{stroke:none}
+/* Picture 3: the tree */
+.tn{fill:var(--surface);stroke:var(--ink2);stroke-width:1.3}
+.tn.root{fill:var(--accent-soft);stroke:var(--accent)}
+.lf{stroke-width:1.6}
+.lf.m{fill:var(--fixed-bg);stroke:var(--fixed)}
+.lf.h{fill:var(--accent-soft);stroke:var(--accent)}
+.lf.r{fill:var(--open-bg);stroke:var(--open)}
+.lf.o{fill:var(--bg);stroke:var(--minus);stroke-dasharray:4 3}
+.edge{stroke:var(--muted);stroke-width:1.3;fill:none}
+.lk{font:700 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink)}
+table.steps td:first-child{white-space:nowrap}
+.owed li{margin:0 0 8px}
+</style>
+</head>
+<body>
+<main>
+
+<p class="art-top">Part VI · Particle reconstruction: quarks · <code>build-particle-overview</code></p>
+<p class="wip">Working page, first pass, in progress (build wave 5, 6 December 2026). Every result on this page is cited from its carrier at the carrier's strength; nothing new is derived or proved here, and no Lean is written for it until every wave of pages is built. Where a carrier is not yet on file, the page says what is not yet understood and who holds it.</p>
+<h1 class="art-title" id="title">How a Particle Is Built: One General Construction, of Which Every Particle Is an Instance, with Its Steps as the Quark Sequence Ran Them; Each Step Is Carried Where Its Carrier Is on File, and Four Parts Are Not Yet Understood: Which Form Each Internal Space Has (Sufficient, Not Unique, on Two; None Selected on Five), the Admission on Five Spaces, One Common Preparation of the Observed Whole Read on Every Space, and the Rows That Fix Every Anchor; the Join of the Six Quarks Has Not Run</h1>
+<p class="idx">The index entry, in the author's words: <b>An overview of how we build a particle.</b> The index title stays his; the title above is the strongest statement the carriers hold today, with its conditions. It names one construction because every proof is in the general case and every case is an instance of a general result (<a href="#p3-9">3.9</a>); it does not call the construction proved, because its Lean statement is a checked draft with named gaps (<a href="#s5">Section 5</a>).</p>
+<p class="qa">The author (5 December 2026), on a question the general requirements already answer: "I think the math has already answered it"</p>
+
+<div class="claim" id="claim">
+<p><b>The claim</b> (in words; not load bearing). A particle is built by one general construction, and each particle's document is an instance of it: a substitution into the construction, never a general result of its own. The construction starts from a whole that is observed. It takes each internal space on its own, reads the whole's wave on that space, and tests it with Granularity's whole-turn test. It checks the readings back against every observed whole, fixes each constant against every observation on file or shows it free together with the reading that would fix it, reads the reversal of the whole (its antiparticle) reading by reading, and exports one certificate: the whole's readings on every internal space and on M³ + M¹. The quark sequence ran these steps for the up quark and then for the five other flavours; the joining step, one table of six flavours on seven spaces, did not run.</p>
+<p><b>In plain words</b> (not load bearing). We do not start from small pieces and stack them up. We start from a thing that has been seen, take each of its small internal spaces one at a time, read what its wave does there, keep only what the grain of the world allows, and check everything against what has been seen of every particle like it. Every particle goes through the same recipe. Four parts of the recipe are still open, and the last step, putting all six quarks into one table, has not been done.</p>
+<p><b>Exactly</b> (load bearing), the statements with their carriers:</p>
+<ol class="arg">
+<li><b>3.1</b> The input is an observed whole W, entered through a data edition d and the agreement predicate Agrees(d, θ) :⟺ ∀ r, holds(r, d, θ) over every row of the edition (<code>Agrees</code>, DEFINITION, public). No part of W is assumed before it is read.</li>
+<li><b>3.2</b> Geometry = M³ + M¹ + K<sub>Q</sub> + K<sub>S</sub> + K<sub>C</sub> + K<sub>F</sub> + K<sub>I</sub> + K<sub>G</sub> + K<sub>E</sub> ("+" claims no product, no shared metric, no coupling); each space has its own type, and a reading on space a takes that space's state and its own port only (<code>decoupled_read</code>, PROVED IN SCRATCH).</li>
+<li><b>3.3</b> Every claim is a frozen statement before any proof; each one is split until every leaf is mathematics (M), a named premise (H), a missing relation (R) or a missing observation (O); for every finite tree, the leaves' statements prove the root (<code>discharge</code>, GENERAL, PROVED IN SCRATCH).</li>
+<li><b>3.4</b> For each space a, a Form F<sub>a</sub> = select_form(a) that meets the space's targets: on K<sub>Q</sub> sufficient, not unique (SEL-Q, DERIVED; <code>formTargets_of_spectrum</code>, placed, reviewed); on K<sub>C</sub> sufficient, not unique (<code>select_form_colour</code>, frozen, placed); on K<sub>F</sub>, K<sub>S</sub>, K<sub>I</sub>, K<sub>G</sub>, K<sub>E</sub> no Form is selected (SEL-Q.generic: inputs only). On each working Form the readings are library results whose Form choices are UNTRACED.</li>
+<li><b>3.5</b> For every turn of action 2πJ with TRIP-PHASE: the wave exists ⟺ WholeTurn(s, J), and for s ≠ 0 ⟺ J = m s for an integer m (<code>wave_exists_iff_wholeTurn</code>, <code>wave_exists_iff_int</code>, PROVED, public). Which turn the prepared packet makes: on K<sub>Q</sub> TURN-Q on D-SPACE, on K<sub>S</sub> its registered family; on K<sub>C</sub>, K<sub>F</sub>, K<sub>I</sub>, K<sub>G</sub>, K<sub>E</sub> the admission G<sub>a</sub> is not yet understood (held by <code>object-granularity</code> c6).</li>
+<li><b>3.6</b> For every data edition d, every agreeing θ and every whole w with an observed charge q: the shares of w at θ sum to q, and every participant of an event has the same time (<code>whole_checks</code>, after its correction C5; PROVED IN SCRATCH). The Collapse at this step keeps every conserved total and draws among the options Granularity passes; how it works is out of scope.</li>
+<li><b>3.7</b> For every allowed set A ≠ ∅, every constant x, every family of readings and every finite eligible set E whose readings fix x on A: either x is the same at every point of A or every point of A has a partner in A with a different x; and some subset of E of least size fixes x (<code>constants_procedure</code>, GENERAL, PROVED IN SCRATCH). On the historical equations, for every edition with an agreeing point: a set J of readings fixes x ⟺ J holds every reading whose inverse coefficient for x is not zero (<code>historical_constants</code>, GENERAL over compatible editions, PROVED IN SCRATCH).</li>
+<li><b>3.8</b> The reversal of the whole, reading by reading, as <code>attr-antiparticle</code> holds it (six readings; which is physical not yet understood; <code>reversal_readings</code>, PROVED IN SCRATCH).</li>
+<li><b>3.9</b> The construction <code>build_particle</code>: from W, the Forms F<sub>a</sub>, the whole's wave on each Form, the standing-wave axiom on W, A3.4 on the event times and the anchors among the rows, one export: for each space a Form, one agreeing point in W's preparation, the wave, its registered cycle and admission verdict, both reading columns at every finite family of addresses, each constant's state, and the whole's readings on M³ + M¹ (TO COME; its checked draft has named gaps: the bindings <code>december</code>, the <code>joint</code> GAP, which is X-g at the observed whole, and the rows of the anchors).</li>
+<li><b>3.10</b> Every particle file imports general files and Mathlib only and states its theorems as instances; today the five other flavours' files import case files of the up and down quarks (read from their import lines).</li>
+<li><b>3.11</b> The join (QS-18: one table, six flavours by seven spaces, and the constants fixed jointly) has not run; its Lean modules do not exist.</li>
+</ol>
+<dl class="scope">
+<dt>Terms</dt><dd>W: an observed whole (a hadron, or any particle observed whole); d: a data edition, every observation on file with its row; θ: a point of the constants and the preparation unknowns; a Form: the wave space of one internal space with its measure, its units and its action, as <a href="../object-geometry/object-geometry.html"><code>object-geometry</code></a> c2 types it; M, H, R, O: the four kinds of leaf. The rest: <a href="#s6">Section 6</a>.</dd>
+<dt>Exact scope</dt><dd>Every observed whole; every internal space, the seven of axiom A2 one instance of any finite set; every data edition with an agreeing point; every observer, through the whole's own clock (<a href="../particle-standing-waves/particle-standing-waves.html"><code>particle-standing-waves</code></a> 3.1 (ii)). No particle is singled out: each quark and each other particle is a substitution. No estimate stands in place of an exact value. L enters nowhere: there is no difference between inside and outside L.</dd>
+<dt>Lean</dt><dd><span class="pill fixed">PROVED</span> built in a Lean root on the three standard axioms; Section 5's row says whether it is public at a release tag, frozen, placed or reviewed. <span class="pill df">DEFINITION</span> a definition, no proof. <span class="pill dr">PROVED IN SCRATCH</span> compiled in the checked draft (three standard axioms), one independent check, not frozen, its corrections listed and not yet applied. <span class="pill ow">TO COME</span> a card of this page, not yet stated in final form. <span class="pill nr">NOT RUN</span> a step that never ran.</dd>
+</dl>
+</div>
+
+<div class="hdr4" id="header">
+<h2>Requires · already proved · proves here · exports</h2>
+<dl>
+<dt>1. Requires</dt><dd><a href="../object-geometry/object-geometry.html"><code>object-geometry</code></a> (the approved line and "+"; c2, the general Form, with no clock in a Form); <a href="../object-granularity/object-granularity.html"><code>object-granularity</code></a> (the standing-wave axiom; c6, the admission G<sub>a</sub>); <a href="../object-collapse/object-collapse.html"><code>object-collapse</code></a> (the Collapse keeps every conserved total; its workings out of scope); <a href="../attr-standing-waves/attr-standing-waves.html"><code>attr-standing-waves</code></a> (3.1 the axiom and its labels; 3.7 D-SPACE and D-JOINT); <a href="../particle-standing-waves/particle-standing-waves.html"><code>particle-standing-waves</code></a> (3.1 (v) the reading map R<sub>W</sub>; 3.3 X-g); <a href="../space-charge/space-charge.html"><code>space-charge</code></a> (the electric selector); <a href="../space-colour/space-colour.html"><code>space-colour</code></a> (c6, the colour selector); <a href="../attr-antiparticle/attr-antiparticle.html"><code>attr-antiparticle</code></a> (C4, the six readings); <a href="../quark-attributes/quark-attributes.html"><code>quark-attributes</code></a> (the shares and the table); <a href="../quark-up/SPEC.md"><code>quark-up</code></a> (c1 the move to general files, c4 the clocks, c7 the instance, c8 the join); <a href="../lib-anchors/SPEC.md"><code>lib-anchors</code></a> (c1, the joint register of the anchors); <a href="../particle-photon/SPEC.md"><code>particle-photon</code></a> (c2, the plane across the ray; H-1).</dd>
+<dt>2. Already proved</dt><dd>Called, not proved again: <code>wave_exists_iff_wholeTurn</code>, <code>wave_exists_iff_int</code>; <code>signed_cosine_readout</code> and the up's per-space library results; <code>three_fundamental</code>; <code>select_form_colour</code>; <code>formTargets_of_spectrum</code>; <code>moving_observer_reads</code>. In the checked draft, PROVED IN SCRATCH: <code>discharge</code>, <code>decoupled_read</code>, <code>whole_checks</code>, <code>constants_procedure</code>, <code>historical_constants</code>, <code>reversal_readings</code>. Their links and states: <a href="#s5">Section 5</a>.</dd>
+<dt>3. Proves here</dt><dd><div class="wrap"><table class="art-t">
+<thead><tr><th>Card</th><th>Statement</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>c1</td><td><code>build_particle</code>: the one general construction; every particle document an instance (<a href="#p3-9">3.9</a>)</td><td><span class="pill ow">TO COME</span> drafted and checked, with GAPs; corrections C1 to C17 listed, not yet applied</td></tr>
+<tr><td>c2</td><td><code>select_form(a)</code> on K<sub>F</sub>, K<sub>S</sub>, K<sub>I</sub>, K<sub>G</sub>, K<sub>E</sub> (<a href="#p3-4">3.4</a>; on K<sub>C</sub> held by <code>space-colour</code> c6, placed)</td><td><span class="pill ow">TO COME</span> a derivation first, to state</td></tr>
+<tr><td>c3</td><td>the admission G<sub>a</sub> on K<sub>C</sub>, K<sub>F</sub>, K<sub>I</sub>, K<sub>G</sub>, K<sub>E</sub> (<a href="#p3-5">3.5</a>)</td><td>held by <code>object-granularity</code> c6; cited here, never restated</td></tr>
+</tbody></table></div>
+<p class="lbl"><b>Gate report (G8):</b> new proofs written on this page N = 0, S = 0; worked examples W = 0 and toy calculations T = 0 on this page. The checked draft holds two worked examples (<code>edition_one_constants</code>, <code>up_card</code>); each waits for the author's yes by name and is not shown here (<a href="#s7-3">7.3</a>). No place is singled out (G4).</p></dd>
+<dt>4. Exports</dt><dd>The construction to every <code>quark-*</code> and <code>particle-*</code> document (each is its instance: <code>quark-up</code> c7 restates the up's export as its substitution); its <code>joint</code> GAP to <code>particle-standing-waves</code> (X-g); its c2 to <code>space-flavour</code>, <code>space-spin</code>, <code>space-inertia</code>, <code>space-gravitational-coupling</code> and <code>space-charge-coupling</code> (each space's selector); its rows of six flavours by seven spaces to <code>quark-attributes</code> (the table, filled by the join).</dd>
+</dl>
+</div>
+
+<h2 class="dep" id="against">Exactly where this goes against established physics (bridge, then extension)</h2>
+<p class="lbl">Each premise is stated as its holders state it, labelled IMPORT, and used nowhere in the mathematics. Agreement is never a result. Where the two differ, the burden is on the premise.</p>
+
+<div class="e" id="E1"><h3><span class="k">E1</span>A hadron is built from constituents with fixed properties</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>The quark model and quantum chromodynamics (IMPORT, comparison only): a hadron is a bound state of constituent quarks, each with its own fixed charge, spin, colour and flavour, and the hadron's attributes are built up from the constituents' (for the proton, two up quarks of charge +2/3 and one down quark of charge −1/3).</dd>
+<dt>Bridge</dt><dd>Read from the observed wholes, the thirds are fixed on whole charges by two routes that agree, on the nucleons and on the Δ quartet (<code>quark-attributes</code>; <code>quark-up</code> 2.3). Where those numbers have been compared, the two give the same numbers.</dd>
+<dt>Extension</dt><dd>The construction runs from the observed whole down (<a href="#p3-1">3.1</a>). The same whole charge admits several modal spectra, thirds, halves or a single circle, and the least-energy proton has no fractional share (<code>quark-up</code> 2.3, from its appendix): the parts are read from the whole, not assumed. The burden is on the premise that fixed constituents come first.</dd>
+<dt>Decides</dt><dd>Observations of whole particles, as constraints that choose the Geometry and anchors that fix its numbers; no instrument makes an independent identification of a particle's internal modal readings, so none is asked for (the author's yes of 1 December 2026 to that decision: "yes to all 6 questions above."). How an outside probe registers an internal mode is not yet understood (R-PROBE). The author (30 November 2026): "It's not a requirement to be able to read one internal space directly all the time."</dd>
+</dl></div>
+
+<div class="e" id="E2"><h3><span class="k">E2</span>The time a particle keeps (cited, not restated; the job of item 8 of the physics instructions)</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>General relativity (IMPORT, comparison side): one metric for every observer, every clock read off it, and a particle's own time the proper time along its worldline in that metric. The block is <code>particle-standing-waves</code>' E3, cited here because the export carries the whole's readings on M³ + M¹ (<a href="#p3-9">3.9</a>, step 6a).</dd>
+<dt>Bridge</dt><dd>For a whole on a platform its clock runs at the rate f of the observer on a platform at its place, and in motion at f/γ (<code>moving_observer_reads</code>, PROVED, reviewed): the rates such a metric also gives where its time–time part is read as the clock rate. That is agreement, and agreement is never a result.</dd>
+<dt>Extension</dt><dd>Each reading belongs to the observer who makes it (A3.2); the clock rate at a place comes from the integral of f · dr, and no metric enters; the clock belongs to the whole, not to a Form or an event (<code>particle-standing-waves</code> 3.1 (ii)).</dd>
+<dt>Decides</dt><dd>As <code>particle-standing-waves</code> E3 names it. Not touched here: the step by which general relativity merges the frames' different values into one boundary; no statement on this page compares two frames' boundaries.</dd>
+</dl></div>
+
+<nav class="art-toc" aria-label="Contents">
+<b>Contents</b>
+<ol>
+<li><a href="#s1">Introduction, with pictures</a></li>
+<li><a href="#s2">What this document explains and claims</a></li>
+<li><a href="#s3">The mathematics of each point</a></li>
+<li><a href="#s4">The Lean proof chain</a></li>
+<li><a href="#s5">The Lean proofs: links, status, gaps</a></li>
+<li><a href="#s6">Definitions</a></li>
+<li><a href="#s7">Everything else: the steps as they ran, what is not yet understood, the premise table, the law list, what is owed</a></li>
+</ol>
+<p class="appx">Appendices: <a href="#appxA">A. Objections</a> · <a href="#appxB">B. What is shown and what is not yet shown</a> · <a href="#appxC">C. The draft's statements in full</a></p>
+</nav>
+
+<section id="s1">
+<h2 class="art-h"><span class="sn">1</span>Introduction, with pictures</h2>
+<p class="art-lb"><b>Not load bearing.</b> The idea, the form of the construction and the pictures; every statement here is carried in Section 3.</p>
+
+<p class="summary">A particle is not assembled from smaller parts that are known first. It is read. We start from a whole that has been observed, a proton, a neutron, a pion, and ask what wave on each internal space would give every reading that has been made of it. Each internal space is taken on its own, with its own wave, its own measure, its own units and its own action, and the whole keeps one clock. A wave is a possible state only if Granularity's whole-turn test passes. The answers are checked back against every observed whole on file, and every constant is either fixed by an observation or shown to be free, together with the reading that would fix it. The same recipe serves every particle: a particle's own document is the recipe with that particle substituted in.</p>
+
+<div class="formula">
+<div class="row"><span class="lab">The construction</span><span class="eq">W, (F<sub>a</sub>)<sub>a</sub>, axiom, A3.4, anchors &nbsp;⟼&nbsp; export(W)</span></div>
+<div class="row"><span class="lab">The export</span><span class="eq">for each space a: F<sub>a</sub>, wave z<sub>a</sub>, cycle, verdict, readings; each constant's state; the readings on M³ + M¹</span></div>
+<div class="row"><span class="lab">An instance</span><span class="eq">a particle's document = the construction with that whole substituted, nothing proved on its own</span></div>
+</div>
+<p class="note">The arrow is a theorem to state (<code>build_particle</code>, card c1): for every observed whole meeting its hypotheses there exists an export with the properties listed in <a href="#p3-9">3.9</a>. Its draft is checked; three of its steps wait on statements that are not yet understood (<a href="#s7-4">7.4</a>).</p>
+
+<figure id="fig1">
+<p class="figtitle">Picture 1 · The steps, from the observed whole to the page</p>
+<svg viewBox="0 0 860 470" role="img" aria-labelledby="fig1t fig1d">
+<title id="fig1t">Picture 1. The eleven steps of the construction as the quark sequence ran them</title>
+<desc id="fig1d">Eleven boxes in a snake of three rows, numbered 0 to 10. Green boxes ran and are carried; amber boxes ran with a part not yet understood; the dashed box, the join, never ran. A dashed arrow from step 5 back to step 0 marks that the observed wholes are the test set.</desc>
+<defs>
+<marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0 L10 5 L0 10 z"/></marker>
+<marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-d" d="M0 0 L10 5 L0 10 z"/></marker>
+</defs>
+<rect class="st ok" x="20" y="40" width="190" height="62" rx="8"/><text class="stn" x="32" y="60">0</text><text class="t-h" x="48" y="61">Observe the whole</text><text class="t-s" x="32" y="86">data edition, Agrees</text>
+<rect class="st ok" x="230" y="40" width="190" height="62" rx="8"/><text class="stn" x="242" y="60">1</text><text class="t-h" x="258" y="61">Decouple</text><text class="t-s" x="242" y="86">one type per space</text>
+<rect class="st ok" x="440" y="40" width="190" height="62" rx="8"/><text class="stn" x="452" y="60">2</text><text class="t-h" x="468" y="61">Freeze, then split</text><text class="t-s" x="452" y="86">leaves M, H, R, O</text>
+<rect class="st part" x="650" y="40" width="190" height="62" rx="8"/><text class="stn" x="662" y="60">3</text><text class="t-h" x="678" y="61">One space at a time</text><text class="t-s" x="662" y="86">Forms: 2 of 7 sufficient</text>
+<rect class="st part" x="650" y="170" width="190" height="62" rx="8"/><text class="stn" x="662" y="190">4</text><text class="t-h" x="678" y="191">Admission</text><text class="t-s" x="662" y="216">whole turns: K<tspan baseline-shift="sub" font-size="9">Q</tspan>, K<tspan baseline-shift="sub" font-size="9">S</tspan>; five open</text>
+<rect class="st part" x="440" y="170" width="190" height="62" rx="8"/><text class="stn" x="452" y="190">5</text><text class="t-h" x="468" y="191">Back into the wholes</text><text class="t-s" x="452" y="216">charge sums, one time</text>
+<rect class="st part" x="230" y="170" width="190" height="62" rx="8"/><text class="stn" x="242" y="190">6</text><text class="t-h" x="258" y="191">Constants</text><text class="t-s" x="242" y="216">fixed, or free with a reading</text>
+<rect class="st part" x="20" y="170" width="190" height="62" rx="8"/><text class="stn" x="32" y="190">7</text><text class="t-h" x="48" y="191">Antiparticle</text><text class="t-s" x="32" y="216">six readings</text>
+<rect class="st part" x="20" y="300" width="190" height="62" rx="8"/><text class="stn" x="32" y="320">8</text><text class="t-h" x="48" y="321">Export and page</text><text class="t-s" x="32" y="346">7 spaces and M³ + M¹</text>
+<rect class="st part" x="230" y="300" width="190" height="62" rx="8"/><text class="stn" x="242" y="320">9</text><text class="t-h" x="258" y="321">Reuse</text><text class="t-s" x="242" y="346">the next particle, by substitution</text>
+<rect class="st nr" x="440" y="300" width="190" height="62" rx="8"/><text class="stn" x="452" y="320">10</text><text class="t-h" x="474" y="321">Join (not run)</text><text class="t-s" x="452" y="346">six flavours × seven spaces</text>
+<path class="arw" d="M210 71 L228 71" marker-end="url(#m1)"/>
+<path class="arw" d="M420 71 L438 71" marker-end="url(#m1)"/>
+<path class="arw" d="M630 71 L648 71" marker-end="url(#m1)"/>
+<path class="arw" d="M745 102 L745 168" marker-end="url(#m1)"/>
+<path class="arw" d="M650 201 L632 201" marker-end="url(#m1)"/>
+<path class="arw" d="M440 201 L422 201" marker-end="url(#m1)"/>
+<path class="arw" d="M230 201 L212 201" marker-end="url(#m1)"/>
+<path class="arw" d="M115 232 L115 298" marker-end="url(#m1)"/>
+<path class="arw" d="M210 331 L228 331" marker-end="url(#m1)"/>
+<path class="arw" d="M420 331 L438 331" marker-end="url(#m1)"/>
+<path class="arw-d" d="M535 170 L535 146 L160 146 L160 106" marker-end="url(#m2)"/>
+<text class="t-s" x="250" y="138">the observed wholes are the test set</text>
+<rect class="st ok" x="20" y="402" width="18" height="14" rx="3"/><text class="t-s" x="46" y="414">ran; carried at its carrier's strength</text>
+<rect class="st part" x="290" y="402" width="18" height="14" rx="3"/><text class="t-s" x="316" y="414">ran; a part not yet understood</text>
+<rect class="st nr" x="540" y="402" width="18" height="14" rx="3"/><text class="t-s" x="566" y="414">never ran</text>
+<text class="t-s" x="20" y="446">QS-02A to QS-11: the up quark and its antiquark · QS-12 to QS-17: the five other pairs · QS-18: the join</text>
+</svg>
+<figcaption><b>Picture 1.</b> The steps of the construction in the order the quark sequence ran them (the step table of <a href="#s7-1">7.1</a>). The colour says what is carried today, not how far each unit got: a green box ran and is carried at its carrier's strength; an amber box ran and has a part that is not yet understood (step 3: which Form each space has; step 4: the admission on five spaces; step 5: one common preparation read on every space; step 6: the rows that fix the anchors; step 7: which reading is physical; steps 8 and 9: the construction's statement and the move to general files); the join never ran. A drawing; it adds no claim.</figcaption>
+</figure>
+
+<p>Step 3 is where each internal space is taken on its own. Picture 2 shows the seven working Forms the quark sequence used, one colour per space, as on the quark pages. Two of them are shown sufficient for their space's targets and not the only Forms that are; for the other five no Form has been selected from the inputs on file (<a href="#p3-4">3.4</a>). The "+" between them claims no product, no shared metric and no coupling, and the angle between two spaces is not yet defined.</p>
+
+<figure id="fig2">
+<p class="figtitle">Picture 2 · The seven working Forms, side by side</p>
+<svg viewBox="0 0 860 330" role="img" aria-labelledby="fig2t fig2d">
+<title id="fig2t">Picture 2. The seven working Forms of the internal spaces</title>
+<desc id="fig2d">Seven panels in two rows: the electric interval with fixed ends and two modes; the marked colour loop with its sense and its mark; the flavour interval; a projection of the spin three-sphere; the inertia circle; the tidal receiver circle; the charge receiver circle. Each panel names its selection status.</desc>
+<rect class="fb" x="15" y="10" width="200" height="150" rx="8"/>
+<rect class="band d1" x="15" y="10" width="200" height="6" rx="3"/>
+<text class="t-h" x="27" y="36">K<tspan baseline-shift="sub" font-size="9">Q</tspan> · electric</text>
+<line class="fl f1" x1="40" y1="84.0" x2="190" y2="84.0"/>
+<line class="fl f1" x1="40" y1="72.0" x2="40" y2="96.0"/>
+<line class="fl f1" x1="190" y1="72.0" x2="190" y2="96.0"/>
+<path class="fw f1" d="M40.0 84.0 L41.2 83.4 L42.5 82.7 L43.8 82.1 L45.0 81.5 L46.2 80.9 L47.5 80.2 L48.8 79.6 L50.0 79.0 L51.2 78.4 L52.5 77.8 L53.8 77.2 L55.0 76.6 L56.2 76.0 L57.5 75.4 L58.8 74.8 L60.0 74.2 L61.2 73.7 L62.5 73.1 L63.8 72.5 L65.0 72.0 L66.2 71.5 L67.5 70.9 L68.8 70.4 L70.0 69.9 L71.2 69.4 L72.5 68.9 L73.8 68.4 L75.0 67.9 L76.2 67.5 L77.5 67.0 L78.8 66.6 L80.0 66.2 L81.2 65.8 L82.5 65.3 L83.8 65.0 L85.0 64.6 L86.2 64.2 L87.5 63.9 L88.8 63.5 L90.0 63.2 L91.2 62.9 L92.5 62.6 L93.8 62.3 L95.0 62.1 L96.2 61.8 L97.5 61.6 L98.8 61.4 L100.0 61.2 L101.2 61.0 L102.5 60.8 L103.8 60.7 L105.0 60.5 L106.2 60.4 L107.5 60.3 L108.8 60.2 L110.0 60.1 L111.2 60.1 L112.5 60.0 L113.8 60.0 L115.0 60.0 L116.2 60.0 L117.5 60.0 L118.8 60.1 L120.0 60.1 L121.2 60.2 L122.5 60.3 L123.8 60.4 L125.0 60.5 L126.2 60.7 L127.5 60.8 L128.8 61.0 L130.0 61.2 L131.2 61.4 L132.5 61.6 L133.8 61.8 L135.0 62.1 L136.2 62.3 L137.5 62.6 L138.8 62.9 L140.0 63.2 L141.2 63.5 L142.5 63.9 L143.8 64.2 L145.0 64.6 L146.2 65.0 L147.5 65.3 L148.8 65.8 L150.0 66.2 L151.2 66.6 L152.5 67.0 L153.8 67.5 L155.0 67.9 L156.2 68.4 L157.5 68.9 L158.8 69.4 L160.0 69.9 L161.2 70.4 L162.5 70.9 L163.8 71.5 L165.0 72.0 L166.2 72.5 L167.5 73.1 L168.8 73.7 L170.0 74.2 L171.2 74.8 L172.5 75.4 L173.8 76.0 L175.0 76.6 L176.2 77.2 L177.5 77.8 L178.8 78.4 L180.0 79.0 L181.2 79.6 L182.5 80.2 L183.8 80.9 L185.0 81.5 L186.2 82.1 L187.5 82.7 L188.8 83.4 L190.0 84.0"/>
+<path class="fthin f1" d="M40.0 84.0 L41.2 83.2 L42.5 82.3 L43.8 81.5 L45.0 80.7 L46.2 79.9 L47.5 79.1 L48.8 78.3 L50.0 77.5 L51.2 76.7 L52.5 76.0 L53.8 75.3 L55.0 74.6 L56.2 73.9 L57.5 73.3 L58.8 72.7 L60.0 72.1 L61.2 71.6 L62.5 71.1 L63.8 70.6 L65.0 70.1 L66.2 69.7 L67.5 69.4 L68.8 69.1 L70.0 68.8 L71.2 68.5 L72.5 68.3 L73.8 68.2 L75.0 68.1 L76.2 68.0 L77.5 68.0 L78.8 68.0 L80.0 68.1 L81.2 68.2 L82.5 68.3 L83.8 68.5 L85.0 68.8 L86.2 69.1 L87.5 69.4 L88.8 69.7 L90.0 70.1 L91.2 70.6 L92.5 71.1 L93.8 71.6 L95.0 72.1 L96.2 72.7 L97.5 73.3 L98.8 73.9 L100.0 74.6 L101.2 75.3 L102.5 76.0 L103.8 76.7 L105.0 77.5 L106.2 78.3 L107.5 79.1 L108.8 79.9 L110.0 80.7 L111.2 81.5 L112.5 82.3 L113.8 83.2 L115.0 84.0 L116.2 84.8 L117.5 85.7 L118.8 86.5 L120.0 87.3 L121.2 88.1 L122.5 88.9 L123.8 89.7 L125.0 90.5 L126.2 91.3 L127.5 92.0 L128.8 92.7 L130.0 93.4 L131.2 94.1 L132.5 94.7 L133.8 95.3 L135.0 95.9 L136.2 96.4 L137.5 96.9 L138.8 97.4 L140.0 97.9 L141.2 98.3 L142.5 98.6 L143.8 98.9 L145.0 99.2 L146.2 99.5 L147.5 99.7 L148.8 99.8 L150.0 99.9 L151.2 100.0 L152.5 100.0 L153.8 100.0 L155.0 99.9 L156.2 99.8 L157.5 99.7 L158.8 99.5 L160.0 99.2 L161.2 98.9 L162.5 98.6 L163.8 98.3 L165.0 97.9 L166.2 97.4 L167.5 96.9 L168.8 96.4 L170.0 95.9 L171.2 95.3 L172.5 94.7 L173.8 94.1 L175.0 93.4 L176.2 92.7 L177.5 92.0 L178.8 91.3 L180.0 90.5 L181.2 89.7 L182.5 88.9 L183.8 88.1 L185.0 87.3 L186.2 86.5 L187.5 85.7 L188.8 84.8 L190.0 84.0"/>
+<text class="t-s" x="27" y="134.0">fixed ends; two values per point</text>
+<text class="t-l" x="27" y="153" font-weight="600">sufficient, not unique</text>
+<rect class="fb" x="225" y="10" width="200" height="150" rx="8"/>
+<rect class="band d2" x="225" y="10" width="200" height="6" rx="3"/>
+<text class="t-h" x="237" y="36">K<tspan baseline-shift="sub" font-size="9">C</tspan> · colour</text>
+<circle class="fthin f2" cx="325.0" cy="84.0" r="28"/>
+<path class="fw f2" d="M325.0 50.0 L325.9 50.0 L326.8 50.1 L327.7 50.1 L328.5 50.3 L329.4 50.4 L330.3 50.6 L331.2 50.8 L332.0 51.0 L332.9 51.3 L333.7 51.6 L334.5 51.9 L335.3 52.3 L336.1 52.7 L336.9 53.1 L337.6 53.5 L338.4 54.0 L339.1 54.5 L339.8 55.0 L340.5 55.5 L341.1 56.1 L341.8 56.7 L342.4 57.2 L343.0 57.9 L343.5 58.5 L344.1 59.1 L344.6 59.8 L345.1 60.5 L345.6 61.2 L346.0 61.9 L346.4 62.6 L346.8 63.3 L347.2 64.0 L347.5 64.8 L347.8 65.5 L348.1 66.2 L348.4 67.0 L348.7 67.7 L348.9 68.5 L349.1 69.2 L349.2 70.0 L349.4 70.8 L349.5 71.5 L349.6 72.2 L349.7 73.0 L349.8 73.7 L349.8 74.5 L349.9 75.2 L349.9 75.9 L349.9 76.6 L349.8 77.3 L349.8 78.0 L349.7 78.7 L349.6 79.4 L349.6 80.1 L349.5 80.8 L349.3 81.4 L349.2 82.1 L349.1 82.7 L348.9 83.4 L348.8 84.0 L348.6 84.6 L348.4 85.2 L348.2 85.8 L348.0 86.4 L347.8 87.0 L347.6 87.6 L347.4 88.1 L347.2 88.7 L346.9 89.3 L346.7 89.8 L346.4 90.4 L346.2 90.9 L346.0 91.4 L345.7 91.9 L345.4 92.5 L345.2 93.0 L344.9 93.5 L344.6 94.0 L344.3 94.5 L344.1 95.0 L343.8 95.5 L343.5 96.0 L343.2 96.5 L342.9 97.0 L342.5 97.5 L342.2 97.9 L341.9 98.4 L341.6 98.9 L341.2 99.4 L340.9 99.9 L340.5 100.4 L340.2 100.8 L339.8 101.3 L339.4 101.8 L339.0 102.3 L338.6 102.7 L338.2 103.2 L337.8 103.7 L337.3 104.1 L336.9 104.6 L336.4 105.0 L335.9 105.5 L335.5 105.9 L335.0 106.4 L334.4 106.8 L333.9 107.2 L333.4 107.6 L332.8 108.0 L332.2 108.4 L331.7 108.8 L331.1 109.2 L330.4 109.6 L329.8 109.9 L329.2 110.3 L328.5 110.6 L327.8 110.9 L327.1 111.2 L326.4 111.5 L325.7 111.8 L325.0 112.0 L324.3 112.2 L323.5 112.4 L322.7 112.6 L322.0 112.8 L321.2 112.9 L320.4 113.0 L319.6 113.1 L318.8 113.2 L318.0 113.2 L317.2 113.3 L316.3 113.3 L315.5 113.2 L314.7 113.2 L313.8 113.1 L313.0 112.9 L312.2 112.8 L311.3 112.6 L310.5 112.4 L309.7 112.2 L308.9 111.9 L308.1 111.6 L307.3 111.3 L306.5 111.0 L305.7 110.6 L304.9 110.2 L304.2 109.7 L303.4 109.3 L302.7 108.8 L302.0 108.3 L301.3 107.7 L300.6 107.1 L300.0 106.6 L299.3 105.9 L298.7 105.3 L298.1 104.6 L297.6 103.9 L297.0 103.2 L296.5 102.5 L296.0 101.8 L295.6 101.0 L295.1 100.2 L294.7 99.4 L294.3 98.6 L294.0 97.8 L293.7 97.0 L293.4 96.1 L293.2 95.3 L292.9 94.4 L292.8 93.6 L292.6 92.7 L292.5 91.8 L292.4 90.9 L292.3 90.1 L292.3 89.2 L292.3 88.3 L292.3 87.4 L292.4 86.6 L292.5 85.7 L292.6 84.8 L292.8 84.0 L292.9 83.2 L293.1 82.3 L293.4 81.5 L293.6 80.7 L293.9 79.9 L294.2 79.1 L294.6 78.4 L294.9 77.6 L295.3 76.9 L295.7 76.2 L296.2 75.5 L296.6 74.8 L297.1 74.1 L297.6 73.5 L298.0 72.8 L298.6 72.2 L299.1 71.6 L299.6 71.1 L300.2 70.5 L300.8 70.0 L301.3 69.5 L301.9 69.0 L302.5 68.5 L303.1 68.1 L303.7 67.7 L304.3 67.3 L304.9 66.9 L305.6 66.5 L306.2 66.2 L306.8 65.8 L307.5 65.5 L308.1 65.2 L308.7 64.9 L309.4 64.7 L310.0 64.4 L310.6 64.2 L311.2 64.0 L311.9 63.8 L312.5 63.6 L313.1 63.4 L313.7 63.3 L314.4 63.1 L315.0 63.0 L315.6 62.9 L316.2 62.7 L316.8 62.6 L317.4 62.5 L318.0 62.5 L318.6 62.4 L319.2 62.3 L319.8 62.2 L320.4 62.2 L320.9 62.1 L321.5 62.1 L322.1 62.1 L322.7 62.0 L323.3 62.0 L323.8 62.0 L324.4 62.0 L325.0 62.0"/>
+<line class="fl f2" x1="325.0" y1="46.0" x2="325.0" y2="64.0"/>
+<path class="d2" d="M359.0 86.0 l-4 -8 l8 0 z"/>
+<text class="t-s" x="237" y="134.0">a mark; a sign on the return</text>
+<text class="t-l" x="237" y="153" font-weight="600">sufficient, not unique</text>
+<rect class="fb" x="435" y="10" width="200" height="150" rx="8"/>
+<rect class="band d3" x="435" y="10" width="200" height="6" rx="3"/>
+<text class="t-h" x="447" y="36">K<tspan baseline-shift="sub" font-size="9">F</tspan> · flavour</text>
+<line class="fl f3" x1="460" y1="84.0" x2="610" y2="84.0"/>
+<circle class="d3" cx="460" cy="84.0" r="4"/>
+<circle class="d3" cx="610" cy="84.0" r="4"/>
+<path class="fw f3" d="M460.0 84.0 L461.2 82.6 L462.5 81.2 L463.8 79.8 L465.0 78.4 L466.2 77.1 L467.5 75.8 L468.8 74.6 L470.0 73.4 L471.2 72.3 L472.5 71.3 L473.8 70.3 L475.0 69.4 L476.2 68.7 L477.5 68.0 L478.8 67.4 L480.0 66.9 L481.2 66.5 L482.5 66.2 L483.8 66.1 L485.0 66.0 L486.2 66.1 L487.5 66.2 L488.8 66.5 L490.0 66.9 L491.2 67.4 L492.5 68.0 L493.8 68.7 L495.0 69.4 L496.2 70.3 L497.5 71.3 L498.8 72.3 L500.0 73.4 L501.2 74.6 L502.5 75.8 L503.8 77.1 L505.0 78.4 L506.2 79.8 L507.5 81.2 L508.8 82.6 L510.0 84.0 L511.2 85.4 L512.5 86.8 L513.8 88.2 L515.0 89.6 L516.2 90.9 L517.5 92.2 L518.8 93.4 L520.0 94.6 L521.2 95.7 L522.5 96.7 L523.8 97.7 L525.0 98.6 L526.2 99.3 L527.5 100.0 L528.8 100.6 L530.0 101.1 L531.2 101.5 L532.5 101.8 L533.8 101.9 L535.0 102.0 L536.2 101.9 L537.5 101.8 L538.8 101.5 L540.0 101.1 L541.2 100.6 L542.5 100.0 L543.8 99.3 L545.0 98.6 L546.2 97.7 L547.5 96.7 L548.8 95.7 L550.0 94.6 L551.2 93.4 L552.5 92.2 L553.8 90.9 L555.0 89.6 L556.2 88.2 L557.5 86.8 L558.8 85.4 L560.0 84.0 L561.2 82.6 L562.5 81.2 L563.8 79.8 L565.0 78.4 L566.2 77.1 L567.5 75.8 L568.8 74.6 L570.0 73.4 L571.2 72.3 L572.5 71.3 L573.8 70.3 L575.0 69.4 L576.2 68.7 L577.5 68.0 L578.8 67.4 L580.0 66.9 L581.2 66.5 L582.5 66.2 L583.8 66.1 L585.0 66.0 L586.2 66.1 L587.5 66.2 L588.8 66.5 L590.0 66.9 L591.2 67.4 L592.5 68.0 L593.8 68.7 L595.0 69.4 L596.2 70.3 L597.5 71.3 L598.8 72.3 L600.0 73.4 L601.2 74.6 L602.5 75.8 L603.8 77.1 L605.0 78.4 L606.2 79.8 L607.5 81.2 L608.8 82.6 L610.0 84.0"/>
+<text class="t-s" x="447" y="134.0">a real interval; indexed modes</text>
+<text class="t-l" x="447" y="153" font-weight="600">no Form selected</text>
+<rect class="fb" x="645" y="10" width="200" height="150" rx="8"/>
+<rect class="band d4" x="645" y="10" width="200" height="6" rx="3"/>
+<text class="t-h" x="657" y="36">K<tspan baseline-shift="sub" font-size="9">S</tspan> · spin</text>
+<circle class="fl f4" cx="745.0" cy="84.0" r="30"/>
+<ellipse class="fthin f4" cx="745.0" cy="84.0" rx="30" ry="10"/>
+<ellipse class="fthin f4" cx="745.0" cy="84.0" rx="11" ry="30"/>
+<text class="t-s" x="657" y="134.0">a projection of the three-sphere</text>
+<text class="t-l" x="657" y="153" font-weight="600">no Form selected</text>
+<rect class="fb" x="120" y="170" width="200" height="150" rx="8"/>
+<rect class="band d5" x="120" y="170" width="200" height="6" rx="3"/>
+<text class="t-h" x="132" y="196">K<tspan baseline-shift="sub" font-size="9">I</tspan> · inertia</text>
+<circle class="fthin f5" cx="220.0" cy="244.0" r="28"/>
+<path class="fw f5" d="M220.0 210.0 L220.9 210.0 L221.8 210.1 L222.7 210.3 L223.5 210.5 L224.4 210.7 L225.2 211.1 L226.0 211.4 L226.8 211.9 L227.6 212.3 L228.3 212.9 L229.1 213.4 L229.7 214.0 L230.4 214.7 L231.0 215.3 L231.6 216.0 L232.1 216.7 L232.7 217.5 L233.1 218.2 L233.6 219.0 L234.0 219.8 L234.4 220.5 L234.7 221.3 L235.1 222.1 L235.4 222.8 L235.6 223.6 L235.9 224.4 L236.1 225.1 L236.4 225.8 L236.6 226.5 L236.8 227.2 L237.0 227.9 L237.2 228.5 L237.4 229.1 L237.6 229.7 L237.8 230.3 L238.0 230.9 L238.3 231.4 L238.5 232.0 L238.8 232.5 L239.1 233.0 L239.4 233.5 L239.7 234.0 L240.0 234.5 L240.4 234.9 L240.7 235.4 L241.1 235.9 L241.6 236.4 L242.0 236.8 L242.5 237.3 L242.9 237.9 L243.4 238.4 L243.9 238.9 L244.4 239.5 L245.0 240.0 L245.5 240.6 L246.0 241.3 L246.5 241.9 L247.0 242.6 L247.5 243.3 L248.0 244.0 L248.5 244.7 L248.9 245.5 L249.3 246.3 L249.7 247.1 L250.0 248.0 L250.3 248.8 L250.6 249.7 L250.8 250.6 L251.0 251.4 L251.1 252.3 L251.2 253.2 L251.2 254.2 L251.2 255.1 L251.1 256.0 L251.0 256.8 L250.8 257.7 L250.5 258.6 L250.2 259.4 L249.9 260.2 L249.4 261.0 L249.0 261.8 L248.5 262.5 L247.9 263.2 L247.3 263.8 L246.6 264.4 L245.9 265.0 L245.2 265.5 L244.4 266.0 L243.6 266.4 L242.8 266.8 L242.0 267.1 L241.1 267.4 L240.2 267.7 L239.3 267.9 L238.4 268.0 L237.5 268.2 L236.7 268.2 L235.8 268.3 L234.9 268.3 L234.0 268.2 L233.1 268.2 L232.3 268.1 L231.5 268.0 L230.6 267.9 L229.8 267.7 L229.1 267.6 L228.3 267.4 L227.6 267.3 L226.8 267.1 L226.1 266.9 L225.5 266.8 L224.8 266.6 L224.2 266.5 L223.5 266.4 L222.9 266.3 L222.3 266.2 L221.7 266.1 L221.2 266.0 L220.6 266.0 L220.0 266.0 L219.4 266.0 L218.8 266.0 L218.3 266.1 L217.7 266.2 L217.1 266.3 L216.5 266.4 L215.8 266.5 L215.2 266.6 L214.5 266.8 L213.9 266.9 L213.2 267.1 L212.4 267.3 L211.7 267.4 L210.9 267.6 L210.2 267.7 L209.4 267.9 L208.5 268.0 L207.7 268.1 L206.9 268.2 L206.0 268.2 L205.1 268.3 L204.2 268.3 L203.3 268.2 L202.5 268.2 L201.6 268.0 L200.7 267.9 L199.8 267.7 L198.9 267.4 L198.0 267.1 L197.2 266.8 L196.4 266.4 L195.6 266.0 L194.8 265.5 L194.1 265.0 L193.4 264.4 L192.7 263.8 L192.1 263.2 L191.5 262.5 L191.0 261.8 L190.6 261.0 L190.1 260.2 L189.8 259.4 L189.5 258.6 L189.2 257.7 L189.0 256.8 L188.9 256.0 L188.8 255.1 L188.8 254.2 L188.8 253.2 L188.9 252.3 L189.0 251.4 L189.2 250.6 L189.4 249.7 L189.7 248.8 L190.0 248.0 L190.3 247.1 L190.7 246.3 L191.1 245.5 L191.5 244.7 L192.0 244.0 L192.5 243.3 L193.0 242.6 L193.5 241.9 L194.0 241.3 L194.5 240.6 L195.0 240.0 L195.6 239.5 L196.1 238.9 L196.6 238.4 L197.1 237.9 L197.5 237.3 L198.0 236.8 L198.4 236.4 L198.9 235.9 L199.3 235.4 L199.6 234.9 L200.0 234.5 L200.3 234.0 L200.6 233.5 L200.9 233.0 L201.2 232.5 L201.5 232.0 L201.7 231.4 L202.0 230.9 L202.2 230.3 L202.4 229.7 L202.6 229.1 L202.8 228.5 L203.0 227.9 L203.2 227.2 L203.4 226.5 L203.6 225.8 L203.9 225.1 L204.1 224.4 L204.4 223.6 L204.6 222.8 L204.9 222.1 L205.3 221.3 L205.6 220.5 L206.0 219.8 L206.4 219.0 L206.9 218.2 L207.3 217.5 L207.9 216.7 L208.4 216.0 L209.0 215.3 L209.6 214.7 L210.3 214.0 L210.9 213.4 L211.7 212.9 L212.4 212.3 L213.2 211.9 L214.0 211.4 L214.8 211.1 L215.6 210.7 L216.5 210.5 L217.3 210.3 L218.2 210.1 L219.1 210.0 L220.0 210.0"/>
+<text class="t-s" x="132" y="294.0">a circle</text>
+<text class="t-l" x="132" y="313" font-weight="600">no Form selected</text>
+<rect class="fb" x="330" y="170" width="200" height="150" rx="8"/>
+<rect class="band d6" x="330" y="170" width="200" height="6" rx="3"/>
+<text class="t-h" x="342" y="196">K<tspan baseline-shift="sub" font-size="9">G</tspan> · gravitational coupling</text>
+<circle class="fthin f6" cx="430.0" cy="244.0" r="28"/>
+<path class="fw f6" d="M430.0 211.0 L430.9 211.0 L431.7 211.1 L432.6 211.2 L433.4 211.3 L434.3 211.5 L435.1 211.6 L436.0 211.9 L436.8 212.1 L437.6 212.4 L438.4 212.8 L439.1 213.1 L439.9 213.5 L440.6 213.9 L441.4 214.4 L442.1 214.9 L442.7 215.4 L443.4 215.9 L444.0 216.4 L444.7 217.0 L445.2 217.6 L445.8 218.2 L446.4 218.8 L446.9 219.4 L447.4 220.1 L447.8 220.8 L448.3 221.4 L448.7 222.1 L449.1 222.8 L449.5 223.5 L449.8 224.2 L450.1 224.9 L450.4 225.6 L450.7 226.3 L451.0 227.0 L451.2 227.7 L451.4 228.5 L451.6 229.2 L451.8 229.9 L451.9 230.6 L452.1 231.2 L452.2 231.9 L452.3 232.6 L452.4 233.3 L452.5 234.0 L452.6 234.6 L452.7 235.3 L452.7 236.0 L452.8 236.6 L452.8 237.2 L452.9 237.9 L452.9 238.5 L452.9 239.1 L452.9 239.7 L453.0 240.4 L453.0 241.0 L453.0 241.6 L453.0 242.2 L453.0 242.8 L453.0 243.4 L453.0 244.0 L453.0 244.6 L453.0 245.2 L453.0 245.8 L453.0 246.4 L453.0 247.0 L453.0 247.6 L452.9 248.3 L452.9 248.9 L452.9 249.5 L452.9 250.1 L452.8 250.8 L452.8 251.4 L452.7 252.0 L452.7 252.7 L452.6 253.4 L452.5 254.0 L452.4 254.7 L452.3 255.4 L452.2 256.1 L452.1 256.8 L451.9 257.4 L451.8 258.1 L451.6 258.8 L451.4 259.5 L451.2 260.3 L451.0 261.0 L450.7 261.7 L450.4 262.4 L450.1 263.1 L449.8 263.8 L449.5 264.5 L449.1 265.2 L448.7 265.9 L448.3 266.6 L447.8 267.2 L447.4 267.9 L446.9 268.6 L446.4 269.2 L445.8 269.8 L445.2 270.4 L444.7 271.0 L444.0 271.6 L443.4 272.1 L442.7 272.6 L442.1 273.1 L441.4 273.6 L440.6 274.1 L439.9 274.5 L439.1 274.9 L438.4 275.2 L437.6 275.6 L436.8 275.9 L436.0 276.1 L435.1 276.4 L434.3 276.5 L433.4 276.7 L432.6 276.8 L431.7 276.9 L430.9 277.0 L430.0 277.0 L429.1 277.0 L428.3 276.9 L427.4 276.8 L426.6 276.7 L425.7 276.5 L424.9 276.4 L424.0 276.1 L423.2 275.9 L422.4 275.6 L421.6 275.2 L420.9 274.9 L420.1 274.5 L419.4 274.1 L418.6 273.6 L417.9 273.1 L417.3 272.6 L416.6 272.1 L416.0 271.6 L415.3 271.0 L414.8 270.4 L414.2 269.8 L413.6 269.2 L413.1 268.6 L412.6 267.9 L412.2 267.2 L411.7 266.6 L411.3 265.9 L410.9 265.2 L410.5 264.5 L410.2 263.8 L409.9 263.1 L409.6 262.4 L409.3 261.7 L409.0 261.0 L408.8 260.3 L408.6 259.5 L408.4 258.8 L408.2 258.1 L408.1 257.4 L407.9 256.8 L407.8 256.1 L407.7 255.4 L407.6 254.7 L407.5 254.0 L407.4 253.4 L407.3 252.7 L407.3 252.0 L407.2 251.4 L407.2 250.8 L407.1 250.1 L407.1 249.5 L407.1 248.9 L407.1 248.3 L407.0 247.6 L407.0 247.0 L407.0 246.4 L407.0 245.8 L407.0 245.2 L407.0 244.6 L407.0 244.0 L407.0 243.4 L407.0 242.8 L407.0 242.2 L407.0 241.6 L407.0 241.0 L407.0 240.4 L407.1 239.7 L407.1 239.1 L407.1 238.5 L407.1 237.9 L407.2 237.2 L407.2 236.6 L407.3 236.0 L407.3 235.3 L407.4 234.6 L407.5 234.0 L407.6 233.3 L407.7 232.6 L407.8 231.9 L407.9 231.2 L408.1 230.6 L408.2 229.9 L408.4 229.2 L408.6 228.5 L408.8 227.7 L409.0 227.0 L409.3 226.3 L409.6 225.6 L409.9 224.9 L410.2 224.2 L410.5 223.5 L410.9 222.8 L411.3 222.1 L411.7 221.4 L412.2 220.8 L412.6 220.1 L413.1 219.4 L413.6 218.8 L414.2 218.2 L414.8 217.6 L415.3 217.0 L416.0 216.4 L416.6 215.9 L417.3 215.4 L417.9 214.9 L418.6 214.4 L419.4 213.9 L420.1 213.5 L420.9 213.1 L421.6 212.8 L422.4 212.4 L423.2 212.1 L424.0 211.9 L424.9 211.6 L425.7 211.5 L426.6 211.3 L427.4 211.2 L428.3 211.1 L429.1 211.0 L430.0 211.0"/>
+<circle class="d6" cx="430.0" cy="244.0" r="4"/>
+<text class="t-s" x="342" y="294.0">a receiver circle (the tide)</text>
+<text class="t-l" x="342" y="313" font-weight="600">no Form selected</text>
+<rect class="fb" x="540" y="170" width="200" height="150" rx="8"/>
+<rect class="band d7" x="540" y="170" width="200" height="6" rx="3"/>
+<text class="t-h" x="552" y="196">K<tspan baseline-shift="sub" font-size="9">E</tspan> · charge coupling</text>
+<circle class="fthin f7" cx="640.0" cy="244.0" r="28"/>
+<path class="fw f7" d="M640.0 211.0 L640.9 211.0 L641.7 211.2 L642.6 211.3 L643.4 211.6 L644.2 211.9 L645.0 212.3 L645.8 212.8 L646.5 213.3 L647.2 213.9 L647.9 214.5 L648.5 215.2 L649.1 215.9 L649.7 216.6 L650.2 217.4 L650.7 218.1 L651.2 218.9 L651.6 219.7 L652.0 220.4 L652.4 221.2 L652.8 221.9 L653.1 222.6 L653.4 223.3 L653.8 224.0 L654.1 224.6 L654.4 225.2 L654.7 225.8 L655.1 226.3 L655.5 226.8 L655.9 227.3 L656.3 227.7 L656.7 228.1 L657.2 228.5 L657.7 228.9 L658.2 229.3 L658.8 229.6 L659.4 229.9 L660.0 230.2 L660.7 230.6 L661.4 230.9 L662.1 231.2 L662.8 231.6 L663.6 232.0 L664.3 232.4 L665.1 232.8 L665.9 233.3 L666.6 233.8 L667.4 234.3 L668.1 234.9 L668.8 235.5 L669.5 236.1 L670.1 236.8 L670.7 237.5 L671.2 238.2 L671.7 239.0 L672.1 239.8 L672.4 240.6 L672.7 241.4 L672.8 242.3 L673.0 243.1 L673.0 244.0 L673.0 244.9 L672.8 245.7 L672.7 246.6 L672.4 247.4 L672.1 248.2 L671.7 249.0 L671.2 249.8 L670.7 250.5 L670.1 251.2 L669.5 251.9 L668.8 252.5 L668.1 253.1 L667.4 253.7 L666.6 254.2 L665.9 254.7 L665.1 255.2 L664.3 255.6 L663.6 256.0 L662.8 256.4 L662.1 256.8 L661.4 257.1 L660.7 257.4 L660.0 257.8 L659.4 258.1 L658.8 258.4 L658.2 258.7 L657.7 259.1 L657.2 259.5 L656.7 259.9 L656.3 260.3 L655.9 260.7 L655.5 261.2 L655.1 261.7 L654.7 262.2 L654.4 262.8 L654.1 263.4 L653.8 264.0 L653.4 264.7 L653.1 265.4 L652.8 266.1 L652.4 266.8 L652.0 267.6 L651.6 268.3 L651.2 269.1 L650.7 269.9 L650.2 270.6 L649.7 271.4 L649.1 272.1 L648.5 272.8 L647.9 273.5 L647.2 274.1 L646.5 274.7 L645.8 275.2 L645.0 275.7 L644.2 276.1 L643.4 276.4 L642.6 276.7 L641.7 276.8 L640.9 277.0 L640.0 277.0 L639.1 277.0 L638.3 276.8 L637.4 276.7 L636.6 276.4 L635.8 276.1 L635.0 275.7 L634.2 275.2 L633.5 274.7 L632.8 274.1 L632.1 273.5 L631.5 272.8 L630.9 272.1 L630.3 271.4 L629.8 270.6 L629.3 269.9 L628.8 269.1 L628.4 268.3 L628.0 267.6 L627.6 266.8 L627.2 266.1 L626.9 265.4 L626.6 264.7 L626.2 264.0 L625.9 263.4 L625.6 262.8 L625.3 262.2 L624.9 261.7 L624.5 261.2 L624.1 260.7 L623.7 260.3 L623.3 259.9 L622.8 259.5 L622.3 259.1 L621.8 258.7 L621.2 258.4 L620.6 258.1 L620.0 257.8 L619.3 257.4 L618.6 257.1 L617.9 256.8 L617.2 256.4 L616.4 256.0 L615.7 255.6 L614.9 255.2 L614.1 254.7 L613.4 254.2 L612.6 253.7 L611.9 253.1 L611.2 252.5 L610.5 251.9 L609.9 251.2 L609.3 250.5 L608.8 249.8 L608.3 249.0 L607.9 248.2 L607.6 247.4 L607.3 246.6 L607.2 245.7 L607.0 244.9 L607.0 244.0 L607.0 243.1 L607.2 242.3 L607.3 241.4 L607.6 240.6 L607.9 239.8 L608.3 239.0 L608.8 238.2 L609.3 237.5 L609.9 236.8 L610.5 236.1 L611.2 235.5 L611.9 234.9 L612.6 234.3 L613.4 233.8 L614.1 233.3 L614.9 232.8 L615.7 232.4 L616.4 232.0 L617.2 231.6 L617.9 231.2 L618.6 230.9 L619.3 230.6 L620.0 230.2 L620.6 229.9 L621.2 229.6 L621.8 229.3 L622.3 228.9 L622.8 228.5 L623.3 228.1 L623.7 227.7 L624.1 227.3 L624.5 226.8 L624.9 226.3 L625.3 225.8 L625.6 225.2 L625.9 224.6 L626.2 224.0 L626.6 223.3 L626.9 222.6 L627.2 221.9 L627.6 221.2 L628.0 220.4 L628.4 219.7 L628.8 218.9 L629.3 218.1 L629.8 217.4 L630.3 216.6 L630.9 215.9 L631.5 215.2 L632.1 214.5 L632.8 213.9 L633.5 213.3 L634.2 212.8 L635.0 212.3 L635.8 211.9 L636.6 211.6 L637.4 211.3 L638.3 211.2 L639.1 211.0 L640.0 211.0"/>
+<circle class="d7" cx="640.0" cy="244.0" r="4"/>
+<text class="t-s" x="552" y="294.0">a receiver circle (the charge)</text>
+<text class="t-l" x="552" y="313" font-weight="600">no Form selected</text>
+<text class="t-h" x="213" y="85" text-anchor="middle">+</text>
+<text class="t-h" x="423" y="85" text-anchor="middle">+</text>
+<text class="t-h" x="633" y="85" text-anchor="middle">+</text>
+<text class="t-h" x="323" y="245" text-anchor="middle">+</text>
+<text class="t-h" x="533" y="245" text-anchor="middle">+</text>
+</svg>
+<figcaption><b>Picture 2.</b> The working Forms of the quark sequence (QS-01 §8 names them): the electric fixed-end interval, the marked sign-return colour loop, the real flavour interval, a projection of the spin three-sphere, the inertia circle and the two receiver circles. Under each, its selection today: "sufficient, not unique" on K<sub>Q</sub> and K<sub>C</sub>; "no Form selected" on the other five, whose working Forms carry their own results only on the condition of their UNTRACED Form choices. Drawings of chosen modes, not to scale; nothing is read from them.</figcaption>
+</figure>
+
+<p>Every step was written in the same way: first the claim as a frozen statement, then a split into smaller statements, again and again, until each piece is one of four kinds of leaf. Picture 3 shows that tree. A leaf of mathematics is proved; a named premise carries its label; a missing relation or a missing observation stays an obligation of every claim above it, and is named, never filled.</p>
+
+<figure id="fig3">
+<p class="figtitle">Picture 3 · One claim, split to its leaves</p>
+<svg viewBox="0 0 860 300" role="img" aria-labelledby="fig3t fig3d">
+<title id="fig3t">Picture 3. The recursion tree and its four kinds of leaf</title>
+<desc id="fig3d">A root box, a frozen claim, splits into two statements, each of which splits again into leaves labelled M, H, R and O.</desc>
+<rect class="tn root" x="320" y="20" width="220" height="48" rx="8"/><text class="t-h" x="430" y="49" text-anchor="middle">a frozen claim</text>
+<path class="edge" d="M430 68 L230 120"/><path class="edge" d="M430 68 L630 120"/>
+<rect class="tn" x="140" y="120" width="180" height="44" rx="8"/><text class="t-l" x="230" y="147" text-anchor="middle">a split: A ∧ B → claim</text>
+<rect class="tn" x="540" y="120" width="180" height="44" rx="8"/><text class="t-l" x="630" y="147" text-anchor="middle">a split: C ∧ D → B</text>
+<path class="edge" d="M230 164 L120 220"/><path class="edge" d="M230 164 L330 220"/>
+<path class="edge" d="M630 164 L530 220"/><path class="edge" d="M630 164 L740 220"/>
+<rect class="lf m" x="60" y="220" width="120" height="50" rx="8"/><text class="lk" x="120" y="242" text-anchor="middle">M</text><text class="t-s" x="120" y="261" text-anchor="middle">mathematics</text>
+<rect class="lf h" x="270" y="220" width="120" height="50" rx="8"/><text class="lk" x="330" y="242" text-anchor="middle">H</text><text class="t-s" x="330" y="261" text-anchor="middle">a named premise</text>
+<rect class="lf r" x="470" y="220" width="120" height="50" rx="8"/><text class="lk" x="530" y="242" text-anchor="middle">R</text><text class="t-s" x="530" y="261" text-anchor="middle">a missing relation</text>
+<rect class="lf o" x="680" y="220" width="120" height="50" rx="8"/><text class="lk" x="740" y="242" text-anchor="middle">O</text><text class="t-s" x="740" y="261" text-anchor="middle">a missing observation</text>
+</svg>
+<figcaption><b>Picture 3.</b> The design engine's recursion as the quark sequence used it (QS-01 §2): a claim is split by proved implications until every leaf is mathematics (M), a named premise with its label (H), a missing relation in the model's variables (R) or a missing observation (O). For every finite tree the leaves' statements prove the root (<code>discharge</code>, <a href="#p3-3">3.3</a>), so a claim is carried exactly as far as its leaves are. A drawing of one chosen tree; it adds no claim.</figcaption>
+</figure>
+
+<p><b>How to read this page.</b> Section 2 lists the eleven points in prose, one for each step; Section 3 gives the mathematics of each, with its carrier; Section 4 gives the cards of the construction; Section 5 gives every Lean statement with its link and status; Section 7 holds the steps as they ran, what is not yet understood, the premise table and the law list. The quark pages (<code>quark-up</code> to <code>quark-top</code>) are instances of this page's construction, and so is every page of a particle.</p>
+</section>
+
+<section id="s2">
+<h2 class="art-h"><span class="sn">2</span>What this document explains and claims</h2>
+<p class="art-lb"><b>Not load bearing.</b> The points in prose; point 2.k is carried by 3.k. The author's words are hints: they say where to look.</p>
+
+<div class="pt" id="p2-1"><span class="k">2.1</span><div><h3>Start from what is observed</h3><p>The construction begins with a whole that has been observed, with every observation on file about it, and nothing assumed about what is inside. The parts, if there are parts, are read from the whole afterwards. The author (16 November 2026): "I don't think it has the three patterns, just what is observed."</p></div></div>
+
+<div class="pt" id="p2-2"><span class="k">2.2</span><div><h3>Decouple: each attribute on its own internal space</h3><p>Each attribute has its own internal space, and each space its own wave, measure, units and action; the whole that carries the waves keeps the clock. A reading on one space uses that space alone. The author (26 November 2026): "We want do decouple the challenges as much as possible and solve each decoupled problem."</p></div></div>
+
+<div class="pt" id="p2-3"><span class="k">2.3</span><div><h3>Freeze before proving</h3><p>Every claim is written as a statement and frozen before anyone proves it, and every premise is named with its label. Each claim is split until every piece is a leaf of one of four kinds, so that what is carried and what is missing are both written down.</p></div></div>
+
+<div class="pt" id="p2-4"><span class="k">2.4</span><div><h3>One space at a time</h3><p>For each space the construction needs a Form, the space's wave space with its action, chosen against the space's targets. Today two spaces have a Form shown sufficient and not unique, and five have none selected. On each working Form the readings are mathematics on that Form.</p></div></div>
+
+<div class="pt" id="p2-5"><span class="k">2.5</span><div><h3>Admission: only whole turns</h3><p>A wave on a space passes only if one trip round its turn multiplies it by one: the standing-wave axiom, Granularity's test. Which turn the prepared wave makes is on file for the electric space and for spin, and not yet understood on the other five.</p></div></div>
+
+<div class="pt" id="p2-6"><span class="k">2.6</span><div><h3>Back into the wholes</h3><p>The readings of the shares are checked against every observed whole: the charges add to the whole's charge, and every part of an event keeps one time. The observed wholes are the test set of every particle. Here the Collapse acts, keeping every conserved total; how it works is out of scope.</p></div></div>
+
+<div class="pt" id="p2-7"><span class="k">2.7</span><div><h3>The constants</h3><p>Every constant is either fixed against every observation on file, or shown free in the strong sense (every point that agrees with the data has a partner with a different value) together with the smallest set of readings that would fix it.</p></div></div>
+
+<div class="pt" id="p2-8"><span class="k">2.8</span><div><h3>The antiparticle, reading by reading</h3><p>The reversal of the whole is read on each decoder, and every reading is kept; which reading is the physical antiparticle is not yet understood, and annihilation is the constraint that narrows them.</p></div></div>
+
+<div class="pt" id="p2-9"><span class="k">2.9</span><div><h3>The export and the page</h3><p>The construction ends in one certificate for the observed whole: on each internal space its Form, its wave, its cycle, its admission verdict and its readings; each constant's state; and the whole's readings on M³ + M¹. Every particle is an instance of this one construction. The page of the particle is written from the certificate.</p></div></div>
+
+<div class="pt" id="p2-10"><span class="k">2.10</span><div><h3>The next particle reuses the first</h3><p>The next particle is the same construction with another whole substituted: its files import only general files and state their theorems as instances. Today the files of the five other quarks still import case files of the up and the down quark; moving the general statements into general files is owed.</p></div></div>
+
+<div class="pt" id="p2-11"><span class="k">2.11</span><div><h3>The join of all six quarks: not run</h3><p>The last step of the quark sequence, one table of six flavours by seven spaces with the constants fixed jointly, has not run.</p></div></div>
+</section>
+
+<section id="s3">
+<h2 class="art-h"><span class="sn">3</span>The mathematics of each point</h2>
+<p class="art-lb"><b>Load bearing.</b> Each statement with its carrier and its labels. Nothing here is new: where no carrier is on file, the statement says what is not yet understood and who holds it.</p>
+
+<div class="blk" id="p3-1"><h3><span class="k">3.1</span>The input: an observed whole and every observation on file</h3>
+<p>A data edition d holds every observation on file as a row: each whole, channel, historical reading and constraint, with its units, uncertainty and use. A point θ gives every common constant and every preparation unknown. For a row r, holds(r, d, θ) says that the row is met at θ, and</p>
+<div class="frs"><div class="fr"><span class="fx">Agrees(d, θ) :⟺ ∀ r : RowKey, holds(r, d, θ)</span><span class="lx"><code>Quarks.Core.Evidence.Agrees</code>, DEFINITION, public</span></div></div>
+<p>An observed whole W enters through its roster key and its rows: its whole charge OBSERVED as reported (OC-1), the roster's charges OBSERVED (BNC-E01) with its classifications IMPORT. Nothing about W's parts is an input: the shares are outputs of 3.4 and 3.6. Every observation on file is placed in the edition before the predicate is frozen (QS-02B, evidence edition 1); a later edition carries its own hash and every theorem that uses it is run again. A point θ that meets every row exists only for an edition whose rows are compatible; every statement of 3.7 and 3.9 carries that condition (an agreeing point) by name.</p>
+<p class="lbl">Labels: the input rows OBSERVED or IMPORT as each row says; the author's word of 16 November 2026, a HINT (<a href="#p2-1">2.1</a>).</p>
+</div>
+
+<div class="blk" id="p3-2"><h3><span class="k">3.2</span>Decouple: one type per space, one reading per space</h3>
+<p>The approved line, Geometry = M³ + M¹ + K<sub>Q</sub> + K<sub>S</sub> + K<sub>C</sub> + K<sub>F</sub> + K<sub>I</sub> + K<sub>G</sub> + K<sub>E</sub> (axiom A2; seven internal spaces, nine internal dimensions; "+" claims no product, no shared metric, no coupling; the angle between two spaces is not yet defined). Each space has its own type (<code>Quarks.Core.Types</code>, one namespace per space, public). Two spaces read a typed port and nothing else of another space: the charge-coupling receiver reads the electric signed reading, and the gravitational-coupling receiver reads the inertia space's carried total (QS-02B's two ports). For every family of states x, y over the spaces, every space a and every reading on it:</p>
+<div class="frs"><div class="fr"><span class="fx">x(a) = y(a) ∧ p = q &nbsp;⟹&nbsp; read(x(a), p) = read(y(a), q)</span><span class="lx"><code>decoupled_read</code>, PROVED IN SCRATCH</span></div></div>
+<p>The theorem is a substitution: the decoupling sits in the type of <code>read</code>, which takes one space's state and its own port. It carries no physics beyond that type (CHECK-DRAFT-BUILD-OVERVIEW, declaration 4). No Form holds a clock: every internal wave of a whole keeps the clock of the whole that carries it (<code>object-geometry</code> c2, frozen with no clock slot; <code>particle-standing-waves</code> 3.1 (ii)). The plan of the quark sequence wrote "Each space owns its wave, measure, clock, units and action." (QS-01 §6); the later, frozen carrier leads, and the clock is the whole's.</p>
+</div>
+
+<div class="blk" id="p3-3"><h3><span class="k">3.3</span>Freeze, then split to the leaves</h3>
+<p>A proof tree for a claim p is a leaf, of kind M, H, R or O, whose statement is p, or a split: finitely many children q<sub>1</sub>, …, q<sub>n</sub> and a proved step (q<sub>1</sub> ∧ … ∧ q<sub>n</sub>) → p. The obligations of a leaf are its statement; of a split, the obligations of all its children. For every claim p and every finite tree for it:</p>
+<div class="frs"><div class="fr"><span class="fx">Obligations(tree) ⟹ p</span><span class="lx"><code>discharge</code>, GENERAL, PROVED IN SCRATCH</span></div></div>
+<p>So a claim is carried exactly as far as its leaves are: an R or O leaf, or an open M leaf (QS-09's pulse digits rest on one, <code>Pilot.Leaf.MA.pulse_approx</code>), stays an obligation of every claim above it. The freeze of the up quark's claims: 93 named premises (71 UNTRACED, 20 IMPORT, 2 OBSERVED) and 101 targets (<code>Quarks.Core.Premises</code> and the targets' file; the numbers read again from the claims file on this build). The pipeline's freeze, with its frozen list of statements and their hashes, now takes this role for every document.</p>
+</div>
+
+<div class="blk" id="p3-4"><h3><span class="k">3.4</span>One space at a time: a Form for each space, and its readings</h3>
+<p>For each space a, the construction needs a Form F<sub>a</sub> among the space's candidates that meets every test of the space's targets: Sufficient(a, F) :⟺ F ∈ candidates(a) ∧ ∀ t, meets(a, F, t) (the draft's <code>select_form</code>, a GAP; card c2). Today:</p>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Space</th><th>select_form(a)</th><th>Carrier</th></tr></thead>
+<tbody>
+<tr><td>K<sub>Q</sub></td><td>sufficient, not unique: the published Form meets every target, and a Form with a common rest frequency meets every target and is not the same Form; and the targets T1 to T9 hold for every spectrum with a positive least lowest frequency, so the targets alone select no Form</td><td>SEL-Q.sufficiency, SEL-Q.nonunique (DERIVED in the selectors' file; Lean to write; its analytic step W.TRACE.QCFIGE.Q open, mathematics); <code>formTargets_of_spectrum</code> (placed, reviewed; <code>space-charge</code>); the physical choices P1 to P4 and P6 UNTRACED</td></tr>
+<tr><td>K<sub>C</sub></td><td>sufficient, not unique: for every half-shift ε with 2ε ∈ ℤ the colour targets hold; for every unit s ≠ 0, (∃ k ∈ ℤ, 0 = (k − ε)s) ⟺ ε ∈ ℤ; and the ranges of the waves at ε and ε′ agree ⟺ ε′ − ε ∈ ℤ. The twisted loop and the periodic loop both meet the targets and are not the same Form</td><td><code>select_form_colour</code> (GENERAL; frozen, placed; <code>space-colour</code> c6); TRIP-SIGN UNTRACED where the return is −1</td></tr>
+<tr><td>K<sub>F</sub>, K<sub>S</sub>, K<sub>I</sub>, K<sub>G</sub>, K<sub>E</sub></td><td>no Form is selected: the selectors' file gives the inputs of select_form for each and selects none</td><td>SEL-Q.generic (inputs only); register R102</td></tr>
+</tbody></table></div>
+<p>What selects: an observation read through a forward map, from the wave to what an instrument registers, or a constraint; only K<sub>Q</sub> has a forward map on file (central insight 13). On each working Form the readings are library results, each a statement over all of its arguments (the draft's <code>per_space_readout</code> re-exports them): on K<sub>Q</sub>, for every finite superposition, the period average of the signed cosine moment of order k is −J<sub>k</sub>/2, with J<sub>k</sub> the modal circulation of mode k (<code>signed_cosine_readout</code>, PROVED, public), with modal additivity and persistence; on K<sub>C</sub> the loop readings; on K<sub>F</sub> the transform; on K<sub>S</sub> the scale readings and the packet's return; on K<sub>I</sub> the wave's action; on K<sub>G</sub> the tidal reading; on K<sub>E</sub> the persistence of the shares and the split of the force. Each holds on its Form; the Form choices are UNTRACED (electric P1 to P6, colour CC-P01 to P05, flavour P1 to P6, spin A1 to A3 and M1, the inertia circle, GP2 to GP6, EQP1 to EQP6). These general statements sit today in the up quark's case files; moving them into general files is <code>quark-up</code> c1.</p>
+</div>
+
+<div class="blk" id="p3-5"><h3><span class="k">3.5</span>Admission: the whole-turn test on each space</h3>
+<p>For every unit s, every reading J and every trip routes R whose trips add the phase of the turn (TRIP-PHASE):</p>
+<div class="frs">
+<div class="fr"><span class="fx">R.WaveExists ⟺ WholeTurn(s, J)</span><span class="lx"><code>wave_exists_iff_wholeTurn</code>, PROVED, public</span></div>
+<div class="fr"><span class="fx">s ≠ 0: &nbsp;R.WaveExists ⟺ ∃ m ∈ ℤ, J = m s</span><span class="lx"><code>wave_exists_iff_int</code>, PROVED, public</span></div>
+</div>
+<p>Premises as <code>attr-standing-waves</code> 3.1 labels them: ANCHOR-EXT OBSERVED; ROUTE-TURN and TRIP-PHASE the standing-wave axiom (an AXIOM by the author's word); EXIST-READING; the unit s = ħ (AN-1; registry 3.1). Which turn the prepared packet makes, space by space: on K<sub>Q</sub> TURN-Q, unique among the two closed turns on file, on the domain D-SPACE (the selectors' item 7); on K<sub>S</sub> its registered family; on K<sub>C</sub>, K<sub>F</sub>, K<sub>I</sub>, K<sub>G</sub> and K<sub>E</sub> the admission G<sub>a</sub> is not yet understood. It waits on one premise of Granularity in two parts, which closed cycle the axiom compares on each space (READ-TURN) and which waves make their own trips (TRIP-DOMAIN, D-SPACE or D-JOINT), one derivation or one observation for all five spaces (central insight 9; register R045, R053). G<sub>a</sub> is held by <code>object-granularity</code> c6 and cited here. Before a cycle is selected, the comparisons on file are the candidates' (<code>candidate_comparisons</code>, a re-export of the confinement unit's colour, flavour and circle candidates and of its joint support; TRIP-SIGN UNTRACED for signed returns; a joint product needs its own return).</p>
+</div>
+
+<div class="blk" id="p3-6"><h3><span class="k">3.6</span>Back into the observed wholes</h3>
+<p>For every index of event participants, every data edition d, every θ with Agrees(d, θ), every whole w with an observed charge q, and event times that are all T:</p>
+<div class="frs"><div class="fr"><span class="fx">Σ<sub>n ≥ 1</sub> share<sub>θ</sub>(w, n) = q &nbsp;∧&nbsp; ∀ i j, time(i) = time(j)</span><span class="lx"><code>whole_checks</code> after correction C5, PROVED IN SCRATCH</span></div></div>
+<p>Labels: the whole charge OBSERVED as reported, with no modal observation inserted; the times' premise I03_TIME UNTRACED in the claims file, its content A3.4, every change acts at once (correction C4). The roster residual, 2Q − 2I<sub>3</sub> − B − S − C − B′ = 0 on the 41 classified wholes (<code>Quarks.Up.Wholes.Closed.roster_residual</code>), is a constraint check on a finite list: SPECIFIC, its classifications IMPORT; correction C5 takes it out of the general statement and cites it beside it. Read as a law, Q = I<sub>3</sub> + (B + S + C + B′)/2 is on the law list (<a href="#s7-6">7.6</a>).</p>
+<p>The Collapse at this step. It keeps every conserved total, and it draws only among the options Granularity passes (registry 2.1, 2.2; <code>object-collapse</code>). The author (1 December 2026): "Conservation laws require collapse to moves content and never removes it." Which option it draws, and how, is out of scope: the draft stops there (STOP 1, "Computing which branch Collapse chooses would supply its workings at registry 2.1."), and the stop is right. Correction C6 adds, as calls or as named GAPs, what the stop left out and what is not its workings: that the passing options' odds sum to one and some option has positive odds (<code>surviving_odds_sum_one</code>, <code>exists_positive_choice</code>; the chance premises UNTRACED); the odds as each option's share of physical volume (<code>OddsJoin.c3_odds_eq_f1_odds_iff</code> on REGION-ACTION; the general forms in the relativity root); every conserved total kept (<code>collapse_keeps_of_conservation</code>, if its hypotheses hold, with ROLLS-OCCUR taken at the input that collapses); SA-8's thirds; and BN-P05 (no change of baryon number on the covered events, OBSERVED).</p>
+<p class="lbl">Not yet understood at this step: one common preparation, one agreeing point read by the whole's own wave on every Form (the <code>joint</code> GAP of <a href="#p3-9">3.9</a>; X-g at the observed whole).</p>
+</div>
+
+<div class="blk" id="p3-7"><h3><span class="k">3.7</span>The constants: fixed, or free in the strong sense with the readings that would fix them</h3>
+<p>For every set A of allowed points with A ≠ ∅, every constant x, every family of readings and every finite eligible set E of readings such that any two points of A that agree on every reading of E have the same x:</p>
+<div class="frs"><div class="fr"><span class="fx">(∀ θ, θ′ ∈ A, x(θ) = x(θ′)) ∨ (∀ θ ∈ A, ∃ θ′ ∈ A, x(θ′) ≠ x(θ)); &nbsp;and&nbsp; ∃ J ⊆ E fixing x on A with |J| ≤ |S| for every S ⊆ E fixing x on A</span><span class="lx"><code>constants_procedure</code>, GENERAL, PROVED IN SCRATCH</span></div></div>
+<p>The first conjunct is logic once A ≠ ∅; the content is the smallest fixing set, ties allowed (CHECK-DRAFT-BUILD-OVERVIEW, declaration 9). On the historical equations of QS-10B (the stopping slope fixes κ<sub>Q</sub>, the oil-drop step then fixes s<sub>Q</sub>, the torsion inverse fixes G), for every data edition d with an agreeing point, every constant x and every set J of readings:</p>
+<div class="frs"><div class="fr"><span class="fx">J fixes x on d ⟺ every reading r with inverse coefficient(x, r) ≠ 0 lies in J</span><span class="lx"><code>historical_constants</code>, conjunct 4, GENERAL over compatible editions, PROVED IN SCRATCH</span></div></div>
+<p>Without an agreeing point the equivalence fails at J = ∅ for every constant, so the condition cannot be dropped (the check's own Lean, <code>iff_fails_without_compatibility</code>). The historical reductions (drag with slip, the stopping-potential work relation, the inverse-square torsion reduction) are IMPORT; the identification of the primitive step is UNTRACED. The anchors: s = ħ, with h = 6.626 070 15 × 10⁻³⁴ J s exactly (SI; AN-1; registry 3.1); C, the unit of every speed (AN-2; registry 3.2); what small is, one registered vibration (AN-3, not registered; registry 3.3); G = 6.674 30(15) × 10⁻¹¹ m³ kg⁻¹ s⁻², as CODATA 2022 prints it, with that standard uncertainty. Together the three anchors fix every unit, each is needed and none follows from the other two (<code>three_fundamental</code>, PROVED, public, on a nonempty agreeing family and a known positive factor).</p>
+<p>Two holders of s<sub>Q</sub> cannot be rows of one edition: the electric unit as the standing-wave axiom holds it gives s<sub>Q</sub> = ħ, and Millikan's reduction (<code>Fixes.electric_action</code>) gives s<sub>Q</sub>/ħ = 18768640/18931629 exactly, so no point agrees with both; each holder is its own edition (correction C9). The rows the construction still needs: AN-1's holder s<sub>Q</sub> = ħ, AN-2 and AN-3 (the author's A7); G at CODATA 2022 and AN-7 already enter on the historical rows. The joint register of the anchors is <code>lib-anchors</code> c1, which <code>quark-up</code> c5 calls.</p>
+</div>
+
+<div class="blk" id="p3-8"><h3><span class="k">3.8</span>The antiparticle, reading by reading</h3>
+<p>The reversal of the whole is held by <code>attr-antiparticle</code> (C4), cited here: on the electric plane, for every μ, ω, κ, every displacement X and velocity V, every spectator y, and q = κJ(X, V) (EL-P5, UNTRACED), with e = E(X, V), the readings are (1) (−q, +e), (2) (−q, −e), (3) (iq, e), (4) (−q, e), (5) (−q, e), and (6), an added direction with data of its own, stops at its readout (<code>reversal_readings</code>, PROVED IN SCRATCH, readings 1 to 5). The draft's stop (STOP 2, "Giving an independently occupied extra direction a readout would change the approved Geometry.") is right. Which reading is the physical antiparticle is not yet understood (result 9; register R460); annihilation is the constraint: the readings with opposite charge and equal energy meet it (<code>attr-antiparticle</code>). Premises: G4, the author's idea that antimatter is matter with one distance imaginary (a principle; HINT); AS-P03 to AS-P09 choose the active map (UNTRACED).</p>
+</div>
+
+<div class="blk" id="p3-9"><h3><span class="k">3.9</span>The construction, its export, and every particle an instance</h3>
+<p>Every particle is an instance of one general construction: the requirements of the proofs read "A particular case is never proved on its own; it is an instance of a general result". The author (3 December 2026): "Every single proof needs to be in the general case." So a particle's document states the construction it instantiates and its instance, and never a general result of its own. The construction, card c1, as its checked draft states it, for every observed whole W of the bindings:</p>
+<div class="frs"><div class="fr hd"><span class="fx">given: W observed; Forms F<sub>a</sub> with Sufficient(a, F<sub>a</sub>) for every a; for every a a wave of the whole on F<sub>a</sub> (A2); the standing-wave axiom on every cycle registered for W (G1); event times all T (A3.4); every anchor row among the rows</span><span class="lx"><code>build_particle</code>, a GAP statement (card c1)</span></div>
+<div class="fr"><span class="fx">∃ an export p of W: p.form = F, every anchor row holds at p.θ, and every event time is T</span><span class="lx">TO COME</span></div></div>
+<p>The export of W holds, for every space a: its Form and the Form's sufficiency; one point θ that agrees with every row and lies in W's preparation; the wave z<sub>a</sub> on F<sub>a</sub> that represents W at θ and is the whole's own; a registered cycle, the space's own or a joint one; the verdict, the wave exists ⟺ the trip factor is 1; at every finite family of addresses, the reading column and the reversed-reading column; and for every constant its state (fixed, or free with its smallest fixing set). Its export also carries the whole's readings on M³ + M¹: (H, P) by SA-5, the plane across the ray (<code>particle-photon</code> c2) and the path (Document 6). On the seven Forms alone the photon's instance, seven empty cells, is the vacuum's (<code>particle-photon</code> H-1); the readings on M³ + M¹ are part of the construction. At the observed whole the export is <code>particle-standing-waves</code>' reading map R<sub>W</sub> (its 3.1 (v)). The momentum P = HV/C² inside SA-5 is not yet traced to the Collapse and Granularity (A3-M; central insight 14). The whole's readings for an observer in motion reach the relativity series' Lean through <code>quark-up</code> c4 and <code>moving_observer_reads</code>.</p>
+<p>Its gaps, each named, none turned into a hypothesis:</p>
+<ul class="plain">
+<li><b><code>december</code></b>, the bindings of the fixed inputs (the selectors' tests and candidate families, <code>meets</code>, <code>sameForm</code>, the comparisons, the rows and the forward functions): not yet Lean data. Writing it is a statement to freeze. The statement is on one edition; a form over every binding needs a condition of compatibility, since an export exists only where some point agrees.</li>
+<li><b><code>joint</code></b>, in the draft's words "construct one common preparation on sufficient Forms for the observed whole and every eligible row": X-g at the observed whole, held by <code>particle-standing-waves</code> 3.3, its statement unchanged; the same step is missing in five places (central insight 10).</li>
+<li><b><code>inventory</code></b>: the rows of 3.7 for AN-1's holder, AN-2 and AN-3; each holder of s<sub>Q</sub> its own edition.</li>
+</ul>
+<p>The test case of the specification: the up quark as an instance gives the statement of its verdict UP-V1. Today the per-space parts are carried on the electric space and in part on spin; select_form is not carried on six spaces. The draft's <code>up_card</code> takes the Forms, the waves, the axiom and the anchors as hypotheses without discharging them, and its verdict conjunct comes from the up's export, not from the construction (correction C10); it is a worked example and waits for the author's yes by name.</p>
+</div>
+
+<div class="blk" id="p3-10"><h3><span class="k">3.10</span>Reuse: the next particle by substitution</h3>
+<p>The instance requirement: a particle's Lean file imports only general files and Mathlib, and each of its theorems is stated as an instance of a general theorem, its docstring beginning "Instance of". Read from the import lines of the patterns root on this build, the five other flavours import case files of other flavours:</p>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Flavour</th><th>Case files it imports today</th></tr></thead>
+<tbody>
+<tr><td>down</td><td><code>Quarks.Up.Anti</code>, <code>Quarks.Up.Constants</code>, <code>Quarks.Up.Export</code></td></tr>
+<tr><td>strange</td><td><code>Quarks.Up.Constants</code>, <code>Quarks.Up.Electric</code>, <code>Quarks.Up.Export</code>, <code>Quarks.Up.Flavour</code>, <code>Quarks.Down.Anti</code>, <code>Quarks.Down.Wholes</code></td></tr>
+<tr><td>charm</td><td><code>Quarks.Up.Constants</code>, <code>Quarks.Up.Export</code>, <code>Quarks.Down.Anti</code>, <code>Quarks.Strange.Wholes</code></td></tr>
+<tr><td>bottom</td><td><code>Quarks.Up.Constants</code>, <code>Quarks.Up.Electric</code>, <code>Quarks.Down.Anti</code></td></tr>
+<tr><td>top</td><td><code>Quarks.Up.Constants</code>, <code>Quarks.Up.Electric</code>, <code>Quarks.Down.Anti</code></td></tr>
+</tbody></table></div>
+<p>Under the requirement these become imports of general files: <code>quark-up</code> c1 moves the 61 general statements held in the up's files into general per-space files, and the flavours' word-for-word copies become calls (down 7, strange 7, charm 8, bottom 6, top 6). Each quark's own document then restates its export as its substitution into c1 (<code>quark-up</code> c7 for the up).</p>
+</div>
+
+<div class="blk" id="p3-11"><h3><span class="k">3.11</span>The join of the six quarks: not run</h3>
+<p>QS-18 never ran: "the conclusion QS-18 is not on disk" (the survey of this region's files, quoting the quark sequence's handoff). Its two modules, <code>Quarks.All.Constants</code> and <code>Quarks.All.Table</code>, do not exist in the patterns root. Its plan (QS-01 §4, EXPLANATION): recompute the blocks of constants, the distinct anchors, the smallest fixing sets, the partners and the held-out predictions jointly over all six flavours, and give one table with six flavour rows and seven space columns, both signs in each cell. It is <code>quark-up</code> c8, after the move to general files on all six flavours; the table's rows are instances of the construction (register R461, SPECIFIC rows).</p>
+</div>
+</section>
+
+<section id="s4">
+<h2 class="art-h"><span class="sn">4</span>The Lean proof chain</h2>
+<p class="art-lb"><b>Load bearing.</b> The function cards, short: inputs (what Lean takes as given), outputs (what is proved), pseudo code. The full statements of the checked draft are in <a href="#appxC">Appendix C</a>.</p>
+
+<div class="card" id="p4-1"><h3>4.1 · <code>Agrees</code> (the input; a definition)</h3>
+<dl class="io"><dt>Inputs</dt><dd>a data edition d; a point θ</dd><dt>Output</dt><dd>Agrees(d, θ) :⟺ every row of d holds at θ</dd><dt>Pseudo code</dt><dd><ol class="pc"><li>for every row key r: holds(r, d, θ)</li><li class="cm">a blank value never enters as zero; a row with no forward map is registered as missing</li></ol></dd></dl></div>
+
+<div class="card" id="p4-2"><h3>4.2 · <code>decoupled_read</code></h3>
+<dl class="io"><dt>Inputs</dt><dd>a type of states per space; a space a; a reading on a's state and a's port; two families x, y with x(a) = y(a); two equal ports</dd><dt>Output</dt><dd>the two readings are equal</dd><dt>Pseudo code</dt><dd><ol class="pc"><li>rewrite x(a) to y(a) and p to q</li><li class="cm">the decoupling is in the reading's type; the minimum-chain audit decides whether the card stays</li></ol></dd></dl></div>
+
+<div class="card" id="p4-3"><h3>4.3 · <code>discharge</code></h3>
+<dl class="io"><dt>Inputs</dt><dd>a claim p; a finite tree of splits ending at leaves of kind M, H, R or O; every leaf's statement</dd><dt>Output</dt><dd>p</dd><dt>Pseudo code</dt><dd><ol class="pc"><li>induction on the tree: a leaf gives its statement</li><li>a split applies its proved step to its children's results</li></ol></dd></dl></div>
+
+<div class="card" id="p4-4"><h3>4.4 · c2 <code>select_form(a)</code> (TO COME; a derivation first)</h3>
+<dl class="io"><dt>Inputs</dt><dd>a space a; its candidates and its tests (SEL-Q.generic's row for a); the relation "the same Form"; the observations on file read through a forward map, where one exists, and the constraints</dd><dt>Output</dt><dd>a Form F with Sufficient(a, F); where the targets admit more than one, a second sufficient Form that is not the same (the form of K<sub>Q</sub>'s and K<sub>C</sub>'s results)</dd><dt>Pseudo code</dt><dd><ol class="pc"><li>K<sub>Q</sub>: call SEL-Q.sufficiency, SEL-Q.nonunique (Lean to write) and <code>formTargets_of_spectrum</code></li><li>K<sub>C</sub>: call <code>select_form_colour</code></li><li>K<sub>F</sub>, K<sub>S</sub>, K<sub>I</sub>, K<sub>G</sub>, K<sub>E</sub>: derive from the inputs (a derivation first); where the derivation stops, state what is not yet understood</li></ol></dd></dl></div>
+
+<div class="card" id="p4-5"><h3>4.5 · the admission: <code>wave_exists_iff_wholeTurn</code>, <code>wave_exists_iff_int</code>; c3 cited</h3>
+<dl class="io"><dt>Inputs</dt><dd>a unit s (s ≠ 0 for the second); a reading J; trip routes R with TRIP-PHASE for the turn of action 2πJ</dd><dt>Output</dt><dd>the wave exists ⟺ the whole-turn test passes ⟺ J ∈ sℤ</dd><dt>Pseudo code</dt><dd><ol class="pc"><li>call the two public theorems (the draft's <code>admission</code> re-exports them)</li><li>which turn: K<sub>Q</sub> TURN-Q on D-SPACE; K<sub>S</sub> its registered family; the other five: call G<sub>a</sub> (<code>object-granularity</code> c6) once it is stated</li></ol></dd></dl></div>
+
+<div class="card" id="p4-6"><h3>4.6 · <code>whole_checks</code> (after correction C5)</h3>
+<dl class="io"><dt>Inputs</dt><dd>a data edition d; θ with Agrees(d, θ); a whole w with observed charge q; event times with I03_TIME</dd><dt>Output</dt><dd>the shares of w at θ sum to q; every event time is the same</dd><dt>Pseudo code</dt><dd><ol class="pc"><li>the charge row of Agrees gives the sum</li><li>I03_TIME gives the equal times</li><li class="cm">beside it, cited: the roster residual on the 41 classified wholes (SPECIFIC); the Collapse's calls or GAPs of correction C6</li></ol></dd></dl></div>
+
+<div class="card" id="p4-7"><h3>4.7 · <code>constants_procedure</code>; <code>historical_constants</code></h3>
+<dl class="io"><dt>Inputs</dt><dd>an allowed set A ≠ ∅; a constant; readings; a finite eligible set fixing the constant on A. For the second: an edition with an agreeing point, a constant x, a set J of readings</dd><dt>Output</dt><dd>fixed, or free in the strong form; a smallest fixing set. For the second: J fixes x ⟺ J holds every reading with a nonzero inverse coefficient for x</dd><dt>Pseudo code</dt><dd><ol class="pc"><li>split on whether x is constant on A</li><li>take the least size among the eligible fixing sets (<code>Nat.find</code>)</li><li>second: replay the omission witness at the agreeing point (partner θ r) for one direction; the support lemma for the other</li></ol></dd></dl></div>
+
+<div class="card" id="p4-8"><h3>4.8 · <code>reversal_readings</code> (held at <code>attr-antiparticle</code> C4)</h3>
+<dl class="io"><dt>Inputs</dt><dd>μ, ω, κ, q; X, V; a spectator y; q = κJ(X, V) (EL-P5)</dd><dt>Output</dt><dd>readings 1 to 5 of <a href="#p3-8">3.8</a></dd><dt>Pseudo code</dt><dd><ol class="pc"><li>call the electric mode's reversal, the continued real clock, the continued joint clock, the Hermitian real clock and the spectator readout; multiply by κ</li><li class="cm">reading 6: stopped at its readout (STOP 2)</li></ol></dd></dl></div>
+
+<div class="card" id="p4-9"><h3>4.9 · c1 <code>build_particle</code> (TO COME; checked draft with GAPs)</h3>
+<dl class="io"><dt>Inputs</dt><dd>an observed whole W (OBSERVED); the Forms F<sub>a</sub> = select_form(a); the whole's wave on each Form (A2); the standing-wave axiom on W's registered cycles (G1, an AXIOM; TRIP-SIGN UNTRACED where used); A3.4 on the event times; the anchors among the rows</dd><dt>Output</dt><dd>an export of W (<a href="#p3-9">3.9</a>), its readings on M³ + M¹ included</dd><dt>Pseudo code</dt><dd><ol class="pc">
+<li>include select_form(a) for every space a <span class="cm">— a gap on six spaces (c2)</span></li>
+<li>call the per-space readout (on K<sub>Q</sub> <code>signed_cosine_readout</code>; the others from the general files of <code>quark-up</code> c1)</li>
+<li>call the admission on each space <span class="cm">— a gap on K<sub>C</sub>, K<sub>F</sub>, K<sub>I</sub>, K<sub>G</sub>, K<sub>E</sub> (c3, <code>object-granularity</code> c6)</span></li>
+<li>call the constraint checks on the observed wholes (4.6)</li>
+<li>call the constants procedure (4.7): agreement, strong freedom, identification, smallest sets</li>
+<li>call the reversal readings (4.8)</li>
+<li>read the whole on M³ + M¹: SA-5's (H, P); the plane across the ray; the path (Document 6)</li>
+<li>export <span class="cm">— the <code>joint</code> GAP (X-g at the observed whole) and the <code>inventory</code> GAP (the anchors' rows) block it today</span></li>
+</ol></dd></dl></div>
+
+<div class="card" id="p4-10"><h3>4.10 · an instance (one per particle document)</h3>
+<dl class="io"><dt>Inputs</dt><dd>the particle's observed whole or wholes, and the hypotheses of c1 discharged for them</dd><dt>Output</dt><dd>its export, by substitution into c1</dd><dt>Pseudo code</dt><dd><ol class="pc"><li>import general files and Mathlib only</li><li>apply c1; every docstring begins "Instance of"</li><li class="cm">its numbers are worked examples: each waits for the author's yes by name</li></ol></dd></dl></div>
+
+<div class="card" id="p4-11"><h3>4.11 · the join (<code>quark-up</code> c8; not run)</h3>
+<dl class="io"><dt>Inputs</dt><dd>the six flavours' exports; every observation on file; the joint agreement predicate</dd><dt>Output</dt><dd>the constants fixed jointly, or free with their readings; one table of six flavours by seven spaces, both signs in each cell</dd><dt>Pseudo code</dt><dd><ol class="pc"><li>after <code>quark-up</code> c1 to c5 on all six flavours: the constants procedure (4.7) over the union of the rows</li><li>the table's rows as instances of c1</li></ol></dd></dl></div>
+</section>
+
+<section id="s5">
+<h2 class="art-h"><span class="sn">5</span>The Lean proofs: links, status, gaps</h2>
+<p class="art-lb"><b>Load bearing.</b> A link goes only to a public file at its release tag, or to the working copy in this index repository. A statement that is not public says so. The checked draft is <a href="codex_draft/BuildParticleOverview.lean">BuildParticleOverview.lean</a> (working copy); its check is <a href="reviews/CHECK-DRAFT-BUILD-OVERVIEW.md">CHECK-DRAFT-BUILD-OVERVIEW</a>, whose corrections C1 to C17 are not yet applied.</p>
+<div class="wrap"><table class="art-t" id="t5">
+<thead><tr><th>5.k</th><th>Lean</th><th>Where</th><th>Status</th><th>Gap, and the plan to close it</th></tr></thead>
+<tbody>
+<tr><td>5.1</td><td><code>Agrees</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Core/Evidence.lean#L243">Quarks/Core/Evidence.lean, line 243</a></td><td><span class="pill df">DEFINITION</span> public</td><td>none; a new evidence edition gets its own hash</td></tr>
+<tr><td>5.2</td><td><code>decoupled_read</code></td><td>the draft, line 127</td><td><span class="pill dr">PROVED IN SCRATCH</span> AGREE</td><td>a congruence: the minimum-chain audit decides ONE-LINE or WRITE</td></tr>
+<tr><td>5.3</td><td><code>discharge</code></td><td>the draft, line 114</td><td><span class="pill dr">PROVED IN SCRATCH</span> AGREE; GENERAL</td><td>freeze, then the patterns root's Lean writer, after the hold on proofs</td></tr>
+<tr><td>5.4</td><td>c2 <code>select_form</code></td><td>the draft, line 374 (a GAP; first block <code>december</code>, line 363)</td><td><span class="pill ow">TO COME</span></td><td>K<sub>Q</sub>: the Lean of SEL-Q.sufficiency and SEL-Q.nonunique (mathematics, once <code>Meets</code> and <code>SameForm</code> are frozen); five spaces: a derivation first (register R102)</td></tr>
+<tr><td>5.4</td><td><code>select_form_colour</code></td><td>the patterns root, <code>Patterns/Round2/SpaceColour.lean</code>, line 160 (not public)</td><td><span class="pill fixed">PROVED</span> frozen, placed; GENERAL</td><td>placement in public with the patterns root</td></tr>
+<tr><td>5.4</td><td><code>formTargets_of_spectrum</code></td><td>the patterns root, <code>Patterns/Spaces/Charge.lean</code>, line 362 (not public)</td><td><span class="pill fixed">PROVED</span> placed, reviewed</td><td>placement in public with the patterns root</td></tr>
+<tr><td>5.4</td><td><code>signed_cosine_readout</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Spectra.lean#L907">Patterns/Analysis/Spectra.lean, line 907</a></td><td><span class="pill fixed">PROVED</span> public; GENERAL</td><td>none</td></tr>
+<tr><td>5.4</td><td><code>signed_cosine_readout_closed</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L583">Quarks/Up/Electric.lean, line 583</a></td><td><span class="pill fixed">PROVED</span> public; in a case file</td><td>to a general file (<code>quark-up</code> c1)</td></tr>
+<tr><td>5.4</td><td><code>loop_readings</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L919">Quarks/Up/Colour.lean, line 919</a></td><td><span class="pill fixed">PROVED</span> public; in a case file</td><td>to a general file (<code>quark-up</code> c1; <code>space-colour</code>'s move, R490)</td></tr>
+<tr><td>5.4</td><td><code>transform</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Flavour.lean#L454">Quarks/Up/Flavour.lean, line 454</a></td><td><span class="pill fixed">PROVED</span> public; in a case file</td><td>to a general file (<code>quark-up</code> c1)</td></tr>
+<tr><td>5.4</td><td><code>scale_readings</code>, <code>packet_return</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Spin.lean#L134">Quarks/Up/Spin.lean, line 134</a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Spin.lean#L295">line 295</a></td><td><span class="pill fixed">PROVED</span> public; in a case file</td><td>to a general file (<code>quark-up</code> c1)</td></tr>
+<tr><td>5.4</td><td><code>wave_action</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Inertia.lean#L196">Quarks/Up/Inertia.lean, line 196</a></td><td><span class="pill fixed">PROVED</span> public; in a case file</td><td>to a general file (<code>quark-up</code> c1; <code>space-inertia</code>'s move, R509)</td></tr>
+<tr><td>5.4</td><td><code>tidal_reading_closed</code>; <code>share_persistence</code></td><td>the patterns root, <code>Quarks/Up/GravCoupling.lean</code>, <code>Quarks/Up/ChargeCoupling.lean</code> (not public: QS-08, QS-09)</td><td><span class="pill fixed">PROVED</span> built, one review; not public</td><td>to general files, then public</td></tr>
+<tr><td>5.4</td><td><code>per_space_readout</code></td><td>the draft, line 152</td><td><span class="pill dr">PROVED IN SCRATCH</span> a re-export</td><td>cite the library names; no new proof</td></tr>
+<tr><td>5.5</td><td><code>wave_exists_iff_wholeTurn</code>, <code>wave_exists_iff_int</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219">TripsWholeTurn.lean, line 219</a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L227">line 227</a></td><td><span class="pill fixed">PROVED</span> public; GENERAL</td><td>none; premises labelled at <code>attr-standing-waves</code> 3.1</td></tr>
+<tr><td>5.5</td><td><code>admission</code>; <code>candidate_comparisons</code></td><td>the draft, lines 169 and 177 (re-exports; the confinement unit's candidates are in the patterns root, <code>ParticlePatterns/Confinement.lean</code>, lines 195 to 250, not public)</td><td><span class="pill dr">PROVED IN SCRATCH</span> re-exports</td><td>cite the library names; no new proof</td></tr>
+<tr><td>5.5</td><td>c3 <code>packet_comparison</code></td><td>the draft, line 384 (a GAP)</td><td>held by <code>object-granularity</code> c6</td><td>READ-TURN and TRIP-DOMAIN (register R045, R053): one derivation or one observation for the five spaces</td></tr>
+<tr><td>5.6</td><td><code>whole_checks</code></td><td>the draft, line 189</td><td><span class="pill dr">PROVED IN SCRATCH</span> AGREE AFTER CORRECTION (C4, C5, C6)</td><td>split the roster residual out (C5); add the Collapse's calls or GAPs (C6)</td></tr>
+<tr><td>5.6</td><td><code>roster_residual</code></td><td>the patterns root, <code>Quarks/Up/Wholes.lean</code>, line 82 (not public)</td><td><span class="pill fixed">PROVED</span> built; SPECIFIC (41 classified wholes)</td><td>a constraint check, cited beside the general statement</td></tr>
+<tr><td>5.6</td><td><code>surviving_odds_sum_one</code>, <code>exists_positive_choice</code>, <code>c3_odds_eq_f1_odds_iff</code>, <code>collapse_keeps_of_conservation</code></td><td>the patterns root, <code>CollapseFromObservation/DefinedOptions.lean</code> lines 221, 230; <code>OddsJoin.lean</code> line 149; <code>ConservationAxiom.lean</code> line 90 (not public)</td><td><span class="pill fixed">PROVED</span> built</td><td>to be called at step 5 (C6), each with its hypotheses</td></tr>
+<tr><td>5.7</td><td><code>constants_procedure</code></td><td>the draft, line 208</td><td><span class="pill dr">PROVED IN SCRATCH</span> AGREE; GENERAL</td><td>freeze, then the Lean writer, after the hold</td></tr>
+<tr><td>5.7</td><td><code>historical_constants</code></td><td>the draft, line 234</td><td><span class="pill dr">PROVED IN SCRATCH</span> AGREE; GENERAL over compatible editions</td><td>freeze its conjunct 4; conjuncts 1 to 3 cite <code>baseline</code>, <code>full_rank</code> (the patterns root, <code>Quarks/Up/Constants.lean</code>, lines 400, 452)</td></tr>
+<tr><td>5.7</td><td><code>three_fundamental</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L535">MinimumScale/Fundamental.lean, line 535</a></td><td><span class="pill fixed">PROVED</span> public</td><td>none; AN-3 not registered (the author's A7)</td></tr>
+<tr><td>5.7</td><td><code>electric_action</code></td><td>the patterns root, <code>Quarks/Up/Constants.lean</code>, line 428 (not public)</td><td><span class="pill fixed">PROVED</span> built</td><td>its holder of s<sub>Q</sub> is its own edition (C9)</td></tr>
+<tr><td>5.8</td><td><code>reversal_readings</code></td><td>the draft, line 268</td><td><span class="pill dr">PROVED IN SCRATCH</span> AGREE; GENERAL on its decoders</td><td>its home is decided at the freeze (<code>attr-antiparticle</code> C4 cites it)</td></tr>
+<tr><td>5.9</td><td>c1 <code>build_particle</code></td><td>the draft, line 438; the <code>joint</code> GAP at line 446, the <code>inventory</code> GAP at line 458; <code>Export</code> line 406; <code>december</code> line 363</td><td><span class="pill ow">TO COME</span> drafted and checked, with GAPs</td><td>the freeze of <code>december</code>; c2 and c3; X-g (<code>particle-standing-waves</code> 3.3); the anchors' rows (<code>lib-anchors</code> c1); the readings on M³ + M¹ in its export (queue P1)</td></tr>
+<tr><td>5.9</td><td><code>moving_observer_reads</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Motion.lean#L592">General/Motion.lean, line 592</a></td><td><span class="pill fixed">PROVED</span> reviewed</td><td>none for this page; reached through <code>quark-up</code> c4</td></tr>
+<tr><td>5.9</td><td><code>up_card</code>; <code>edition_one_constants</code>; <code>up_exports</code></td><td>the draft, lines 508, 471, 493 (the up's verdicts: the patterns root, <code>Quarks/Up/Export.lean</code>, lines 100, 111)</td><td>worked examples and a citation</td><td>each worked example waits for the author's yes by name; <code>up_exports</code> is a citation of the up's verdicts (C11)</td></tr>
+<tr><td>5.10</td><td>the move to general files</td><td><code>quark-up</code> c1 (to state)</td><td><span class="pill ow">TO COME</span></td><td>after the hold; then every flavour's file imports general files only</td></tr>
+<tr><td>5.11</td><td><code>Quarks.All.Constants</code>, <code>Quarks.All.Table</code></td><td>not written</td><td><span class="pill nr">NOT RUN</span></td><td><code>quark-up</code> c8, after c1 to c5 on all six flavours</td></tr>
+</tbody></table></div>
+<p class="lbl">The draft's other four declarations, <code>receipt_coverage</code> and <code>edition_details</code> (checks of the draft's own transcription), <code>up_electric</code> and <code>electric_packet</code> (substitutions on the electric space), are in <a href="#appxC">Appendix C</a> with their verdicts (<a href="#s7-8">7.8</a>).</p>
+</section>
+
+<section id="s6">
+<h2 class="art-h"><span class="sn">6</span>Definitions</h2>
+<p class="art-lb"><b>Load bearing.</b> Every object used above, as its carrier defines it.</p>
+<div class="wrap"><table class="art-t" id="t6">
+<thead><tr><th>Term</th><th>Definition</th><th>Carrier</th></tr></thead>
+<tbody>
+<tr><td>observed whole W</td><td>a whole that has been observed, entered by its roster key and its rows; nothing about its parts is an input</td><td>3.1; the draft's <code>Bindings.Tag</code>, <code>rosterKey</code></td></tr>
+<tr><td>data edition d; row; Agrees</td><td>every observation on file as a row with its units, uncertainty and use; Agrees(d, θ): every row holds at θ; an edition is compatible when some θ agrees with it</td><td><code>Quarks.Core.Evidence</code> (<code>Data</code>, <code>Theta</code>, <code>Agrees</code>)</td></tr>
+<tr><td>θ</td><td>a point: the common constants, the preparation unknowns and the documented alternatives</td><td><code>Theta</code></td></tr>
+<tr><td>Form</td><td>for one internal space: its domain and measure, its waves and how a wave is read at a point of the domain, its spectrum and the transform to it, its addresses and the reading at each, the reversed readings, its unit, its cycles and the turn each wave makes on each; no clock (a wave keeps the clock of its whole). The draft's <code>Form</code> has a <code>Clock</code> slot; the frozen c2, the later carrier, has none, and the slot leaves at the freeze</td><td><code>object-geometry</code> c2 (frozen); the draft's <code>Form</code></td></tr>
+<tr><td>reading column</td><td>at an address, one of: a share's value; a value the whole holds only as a whole; an occupied zero; empty; unread. The five are distinct entries</td><td>the draft's <code>Column</code>; QS-01 §1</td></tr>
+<tr><td>select_form(a); Sufficient</td><td>a Form among the space's candidates that meets every test of the space's targets; "sufficient, not unique": a second sufficient Form that is not the same</td><td>the selectors' file; c2</td></tr>
+<tr><td>turn; trip factor; WholeTurn(s, J)</td><td>a turn carries trip routes, a unit s, an action and a return sign; its trip factor is the return sign times e^(i·action/s); WholeTurn(s, J): J/s is an integer</td><td>the draft's <code>Turn</code>; <code>TripsWholeTurn</code></td></tr>
+<tr><td>admission G<sub>a</sub>; D-SPACE, D-JOINT</td><td>which waves of space a are complete packets; the whole-turn test applied to each space's wave on its own (D-SPACE) or to the whole's joint wave across the spaces (D-JOINT)</td><td><code>object-granularity</code> c6; <code>attr-standing-waves</code> 3.7</td></tr>
+<tr><td>leaf M, H, R, O; split; obligations</td><td>a leaf is mathematics, a named premise with its label, a missing relation in the model's variables, or a missing observation; a split is a proved implication from its children to its claim; a tree's obligations are its leaves' statements</td><td>QS-01 §2; the draft's <code>Chain</code>, <code>Obligations</code></td></tr>
+<tr><td>fixing set; strong freedom</td><td>a set of readings fixes x on A when any two points of A agreeing on those readings have the same x; x is free in the strong form when every point of A has a partner in A with a different x</td><td>the draft's <code>FixesOn</code>; QS-01 §7</td></tr>
+<tr><td>export of W</td><td>the certificate of 3.9: per space a Form, the agreeing point in W's preparation, the wave, the registered cycle and its verdict, the two reading columns at every finite family of addresses; each constant's state; the readings on M³ + M¹</td><td>the draft's <code>Export</code>; queue P1</td></tr>
+<tr><td>common preparation; X-g</td><td>one agreeing point at which the whole's own wave on every Form represents W; X-g: for a named whole, its set of histories and the restriction its one history realizes on each space</td><td>the draft's <code>joint</code> GAP; <code>particle-standing-waves</code> 3.3</td></tr>
+<tr><td>instance; case file; general file</td><td>an instance is a general theorem with one case substituted, proving nothing of its own; a case file holds one particle's instances and imports only general files and Mathlib; a general file holds statements over a whole class</td><td>the requirements of the proofs; <code>quark-up</code> c1, c7</td></tr>
+<tr><td>worked example</td><td>a substitution with numbers or one chosen case; it carries no result and waits for the author's yes by name</td><td>the requirements of the proofs, point 5</td></tr>
+<tr><td>the join</td><td>QS-18: the constants of all six flavours fixed jointly, and one table of six flavours by seven spaces with both signs in each cell</td><td>QS-01 §4; <code>quark-up</code> c8</td></tr>
+<tr><td>labels</td><td>DERIVED, OBSERVED, EXPLANATION, HINT, IMPORT, UNTRACED for premises; JUST IS for an entry of the registry of things that just are</td><td>the premise instructions; the registry</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s7">
+<h2 class="art-h"><span class="sn">7</span>Everything else</h2>
+<p class="art-lb"><b>The working area.</b> The steps as they ran, what is not yet understood, the premise table, the law list and what is owed. Nothing here adds a result.</p>
+
+<h3 id="s7-1">7.1 The steps as the quark sequence ran them, with their carriers today</h3>
+<div class="wrap"><table class="art-t steps">
+<thead><tr><th>Step</th><th>Ran as (receipt state)</th><th>Library entry it uses today</th><th>Lean (the patterns root)</th></tr></thead>
+<tbody>
+<tr><td>0 Observe the whole</td><td>QS-02B, evidence edition 1</td><td>the author's word of 16 November 2026 (HINT); OC-1, OC-10; the census</td><td><code>Quarks.Core.Evidence</code> (definitions; public)</td></tr>
+<tr><td>1 Decouple</td><td>QS-02B</td><td>axiom A2 and the approved line; the approved table of the seven spaces; the author's word of 26 November 2026 (HINT)</td><td><code>Quarks.Core.Types</code> (one namespace per space; public)</td></tr>
+<tr><td>2 Freeze</td><td>QS-02A stopped at the assembler's freeze, closed by a repair; QS-02B complete</td><td>the pipeline's freeze now takes this role</td><td><code>Quarks.Core.Premises</code> (93 premises: 71 UNTRACED, 20 IMPORT, 2 OBSERVED); 101 up targets</td></tr>
+<tr><td>3 One space at a time</td><td>QS-03 to QS-09: each complete or integrated, one independent check, one round of corrections; QS-09's pulse digits on an open M leaf</td><td>select_form(a): sufficient, not unique on K<sub>Q</sub> and K<sub>C</sub>; no Form selected on five; the per-space entries of the Geometry's file</td><td><code>Patterns.Analysis.*</code> (public); <code>Quarks.Up.Electric</code> to <code>Quarks.Up.ChargeCoupling</code> (Electric to Inertia public)</td></tr>
+<tr><td>4 Admission</td><td>inside QS-03 to QS-06</td><td>the standing-wave axiom (G1); GRN-31, GRN-33, GRN-46; CONFINE-1; registry 3.1</td><td><code>wave_exists_iff_wholeTurn</code> (public); <code>Confinement</code> (local)</td></tr>
+<tr><td>5 Wholes and events</td><td>QS-10A integrated (23 claims; stops D1 to D15)</td><td>A3.4 (every change acts at once); the Collapse's principles C1 to C5, its workings out of scope (registry 2.1); SA-8; BN-P05; the settled odds</td><td><code>Quarks.Up.Wholes</code> (local)</td></tr>
+<tr><td>6 Constants</td><td>QS-10B: both targets proved; kernel replay later</td><td>AN-1, AN-2, AN-3 (not registered), AN-7, AN-8, AN-9, AN-11; G as CODATA 2022 prints it; registry 3.1 to 3.5; <code>three_fundamental</code></td><td><code>Quarks.Up.Constants</code> (local); <code>Pilot.P.Constants</code> (public)</td></tr>
+<tr><td>7 Antiparticle</td><td>QS-11: nine targets proved; identification stopped</td><td>G4 and result 9; ANTI-P, ANTI-P2; <code>attr-antiparticle</code> C4</td><td><code>Quarks.Up.Anti</code>; <code>ParticlePatterns.AntiParityDecide</code> (local)</td></tr>
+<tr><td>8 Export and page</td><td>QS-11: the verdicts UP-V1, UP-V2; a draft page, not published</td><td>the article template of 2 December 2026 (seven sections)</td><td><code>Quarks.Up.Export</code> (local)</td></tr>
+<tr><td>9 Reuse</td><td>QS-12 skeletons (kernel replay then held); QS-13 to QS-17 local; QS-16 and QS-17: the bottom and top modules pass the kernel replay, the whole library's replay reached the guard's 3600 s limit</td><td>under the requirements of the proofs, reuse calls general files</td><td>the five flavours import case files today (<a href="#p3-10">3.10</a>)</td></tr>
+<tr><td>10 Join</td><td><span class="pill nr">NOT RUN</span> QS-18 never ran (nor UNI-14 to UNI-70)</td><td>the constants procedure (QS-01 §7)</td><td><code>Quarks.All.Constants</code>, <code>Quarks.All.Table</code>: not written</td></tr>
+</tbody></table></div>
+<p class="note">The public quark library holds units QS-02A to QS-07 ("This release holds units QS-02A to QS-07." in its README at its release tag); QS-08 to QS-17 are local to the patterns root.</p>
+
+<h3 id="s7-2">7.2 How the units ran (EXPLANATION, not load bearing)</h3>
+<p>Each unit had a producer pass, an integrator, one independent check under the iron-man method, one round of corrections, the freeze, the guard and a kernel replay. The design-engine moves the plan maps to Lean (QS-01 §2): decouple; recurse to the leaves M, H, R, O; reduce the constants block by block; keep the alternatives; reuse and translate once. Who writes each unit was set by the author's word of 29 November 2026 and is set aside on this page (list (d), d2).</p>
+
+<h3 id="s7-3">7.3 Worked examples</h3>
+<p>This page carries none. The checked draft holds two, each an instance of a general statement on file and each waiting for the author's yes by name: <code>edition_one_constants</code> (the smallest fixing sets on the first evidence edition; an instance of <code>historical_constants</code>, whose compatibility witness the edition supplies) and <code>up_card</code> (the proton's prepared share of 2/3 of the unit on the electric space; an instance of <code>build_particle</code>, with its hypotheses taken and not discharged, and its own GAP at the address of the prepared mode).</p>
+
+<h3 id="s7-4">7.4 What is not yet understood (exact statements)</h3>
+<ol class="owed">
+<li><b>Which Form each space has.</b> On K<sub>F</sub>, K<sub>S</sub>, K<sub>I</sub>, K<sub>G</sub> and K<sub>E</sub>, a Form selected from the inputs on file that meets its targets; on K<sub>Q</sub> and K<sub>C</sub>, which of the sufficient Forms is the space's. What selects is an observation read through a forward map or a constraint; only K<sub>Q</sub> has a forward map on file (central insight 13).</li>
+<li><b>The admission on five spaces.</b> For K<sub>C</sub>, K<sub>F</sub>, K<sub>I</sub>, K<sub>G</sub>, K<sub>E</sub>: which turn the prepared packet makes, its comparison cycle (READ-TURN), and whether each space's wave makes its own trips (TRIP-DOMAIN).</li>
+<li><b>One common preparation.</b> One agreeing point at which the observed whole's own wave on every Form represents it: X-g at the observed whole. How an outside probe registers an internal mode (R-PROBE) is not yet understood, named once for the series.</li>
+<li><b>The anchors' rows.</b> Rows for AN-1's holder s<sub>Q</sub> = ħ and for AN-2 in the construction's edition; AN-3, what small is, is not registered (the author's A7).</li>
+<li><b>Which reversal reading is physical</b> (result 9; <code>attr-antiparticle</code>).</li>
+<li><b>The momentum inside SA-5.</b> P = HV/C² for every body and every store, traced to the Collapse and Granularity (A3-M).</li>
+<li><b>In mathematics only:</b> the identification in both directions of interval energy data with modal data, carrying energy, turning and evolution (W.TRACE.QCFIGE.Q), the open analytic step of K<sub>Q</sub>'s sufficiency.</li>
+</ol>
+<p class="note">Set aside by the author's word, not "not yet understood": how the Collapse works, which option it draws (list (d), d1; registry 2.1).</p>
+
+<h3 id="s7-5">7.5 The premise table</h3>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Premise</th><th>Label</th><th>Where used</th><th>Could Granularity or the Collapse carry it?</th></tr></thead>
+<tbody>
+<tr><td>A2: seven internal spaces, one per attribute; "+" claims no product</td><td>JUST IS (registry 1.0 to 1.7); the line approved</td><td>3.2</td><td>No; the Collapse acts no finer than an internal space (registry 2.2)</td></tr>
+<tr><td>The standing-wave axiom (ROUTE-TURN, TRIP-PHASE, EXIST-READING)</td><td>an AXIOM by the author's word; a JUST IS candidate</td><td>3.5, 3.9</td><td>Granularity: it is Granularity's test</td></tr>
+<tr><td>s = ħ; C; what small is</td><td>OBSERVED, used as the anchor (registry 3.1); the anchor of speed (3.2); not registered (3.3)</td><td>3.5, 3.7</td><td>Granularity's unit is s</td></tr>
+<tr><td>G = 6.674 30(15) × 10⁻¹¹ m³ kg⁻¹ s⁻²</td><td>OBSERVED (as CODATA 2022 prints it)</td><td>3.7</td><td>No</td></tr>
+<tr><td>The observed rows of the edition</td><td>OBSERVED as reported; the roster's classifications IMPORT</td><td>3.1, 3.6</td><td>No</td></tr>
+<tr><td>A3.4, through I03_TIME</td><td>I03_TIME UNTRACED in the claims file; its content the axiom A3.4</td><td>3.6, 3.9</td><td>The Collapse: every change acts at once (the Collapse's list of properties, C06; central insight 3)</td></tr>
+<tr><td>The Form choices of each space</td><td>UNTRACED (sufficient, not unique on two spaces)</td><td>3.4</td><td>Granularity's whole-turn condition is one of the constraints</td></tr>
+<tr><td>TURN-Q on D-SPACE; TRIP-DOMAIN; READ-TURN; TRIP-SIGN</td><td>on file (K<sub>Q</sub>); JUST IS candidate or an OBSERVATION decides; UNTRACED; UNTRACED</td><td>3.5</td><td>Granularity (its domain); the Collapse, if it acts on each space separately (registry 2.2)</td></tr>
+<tr><td>q = κJ (EL-P5); AS-P03 to AS-P09</td><td>UNTRACED</td><td>3.8</td><td>No</td></tr>
+<tr><td>G4, antimatter is matter with one distance imaginary</td><td>HINT (a principle of the author)</td><td>3.8</td><td>No</td></tr>
+<tr><td>The historical reductions; the primitive step</td><td>IMPORT; UNTRACED</td><td>3.7</td><td>The primitive step: Granularity (whole units)</td></tr>
+<tr><td>The Collapse keeps every conserved total</td><td>DERIVED from the conservation axiom (registry 2.1)</td><td>3.6</td><td>It is the Collapse's</td></tr>
+<tr><td>The Collapse draws only among the options Granularity passes; the odds</td><td>JUST IS (registry 2.2); the odds DERIVED on UNTRACED chance premises</td><td>3.6</td><td>Both: the Collapse draws, Granularity passes</td></tr>
+<tr><td>ROLLS-OCCUR at the input that collapses</td><td>JUST IS candidate</td><td>3.6</td><td>The Collapse</td></tr>
+<tr><td>SA-5's (H, P) with P = HV/C²</td><td>NOT YET UNDERSTOOD (A3-M)</td><td>3.9</td><td>The Collapse and Granularity together (central insight 14)</td></tr>
+<tr><td>SA-8's thirds; BN-P05</td><td>a Geometry choice fixed on anchors; OBSERVED on the covered events</td><td>3.6</td><td>BN-P05: the Collapse keeps signed baryon number (A3, item 5)</td></tr>
+<tr><td>The clock belongs to the whole</td><td>DERIVED (a frozen definition)</td><td>3.2</td><td>Not needed</td></tr>
+<tr><td>Every particle an instance of one construction</td><td>DERIVED as a requirement of method (the requirements of the proofs)</td><td>3.9, 3.10</td><td>Not needed</td></tr>
+<tr><td>The author's words</td><td>HINT</td><td>throughout</td><td>—</td></tr>
+<tr><td>Fixed constituents (the quark model); one metric for every observer (general relativity)</td><td>IMPORT, comparison only</td><td>E1, E2</td><td>—</td></tr>
+</tbody></table></div>
+
+<h3 id="s7-6">7.6 The law list</h3>
+<ul class="plain">
+<li><b>A3 (A3.1 to A3.4).</b> The conservation axiom; it passes as an axiom of the axioms page. Used here only through A3.4.</li>
+<li><b>The standing-wave axiom.</b> An axiom by the author's word; his words that it can be proved with the Geometry make it derivable in hope (central insight 5).</li>
+<li><b>Q = I<sub>3</sub> + (B + S + C + B′)/2 on the classified wholes.</b> A red flag: no derivation from the three objects is on file (register R459). Used only as a constraint check on a finite list (<code>roster_residual</code>), never as a law; on the law list for the author's review.</li>
+<li><b>The historical reductions</b> (drag with slip, the stopping-potential work relation, the inverse-square torsion reduction). IMPORT; carried as conditions of <code>historical_constants</code>; on the law list.</li>
+<li><b>P = HV/C².</b> Inside SA-5; not yet traced to the Collapse and Granularity; on the law list until it is.</li>
+<li><b>q = κJ (EL-P5).</b> UNTRACED; on the law list.</li>
+</ul>
+<p class="note">Laws this page adds: none. Unreviewed laws and imports the page's results rest on: the historical reductions (3.7, the historical constants only), EL-P5 (3.8), SA-5's momentum (3.9, the readings on M³ + M¹ only).</p>
+
+<h3 id="s7-7">7.7 What is owed, with its holder</h3>
+<ol class="owed">
+<li>c1 <code>build_particle</code>: this document. After the hold on proofs: the one round of corrections of its draft (C1 to C17), the freeze of <code>december</code>, the minimum-chain audit, then the patterns root's Lean writer.</li>
+<li>c2 <code>select_form(a)</code> on K<sub>F</sub>, K<sub>S</sub>, K<sub>I</sub>, K<sub>G</sub>, K<sub>E</sub>: this document, a derivation first; K<sub>Q</sub>'s Lean (SEL-Q.sufficiency, SEL-Q.nonunique) and W.TRACE.QCFIGE.Q, mathematics; K<sub>C</sub> cited (<code>space-colour</code>).</li>
+<li>c3, the admission G<sub>a</sub>: <code>object-granularity</code> c6 (register R045).</li>
+<li>X-g: <code>particle-standing-waves</code> (register R436).</li>
+<li>The anchors' rows: <code>lib-anchors</code> c1, called by <code>quark-up</code> c5; AN-3 waits on the author's A7.</li>
+<li>The Collapse's calls or GAPs at step 5 (correction C6): this document's c1.</li>
+<li>The move to general files: <code>quark-up</code> c1; the up's instance: <code>quark-up</code> c7.</li>
+<li>The kernel replay of the quark modules: <code>quark-up</code> c3.</li>
+<li>The join: <code>quark-up</code> c8 (the table's rows, register R461).</li>
+<li>Which reversal reading is physical: <code>attr-antiparticle</code> (register R460).</li>
+<li>A3-M: register R022 (<code>collapse-velocity</code>, <code>space-inertia</code>).</li>
+<li>The readings on M³ + M¹ for an observer in motion: <code>quark-up</code> c4; the plane across the ray: <code>particle-photon</code> c2.</li>
+<li>One physics derivation beside each Lean proof of the minimum set: none yet for this document.</li>
+</ol>
+
+<h3 id="s7-8">7.8 The audit of this document's Lean (by reading)</h3>
+<p>Each declaration of the checked draft, with one verdict: ON CHAIN (a claim of this page needs it), STEP (used only inside one proof), DUPLICATE (another statement carries it at the same strength), SPECIFIC (a case carrying a proof of its own), UNUSED.</p>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Declaration</th><th>Verdict</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td><code>receipt_coverage</code></td><td>UNUSED</td><td>a check of the draft's own transcription; no claim needs it</td></tr>
+<tr><td><code>edition_details</code></td><td>UNUSED</td><td>the same; only its freeze-number conjunct reads a file on disk</td></tr>
+<tr><td><code>discharge</code></td><td>STEP</td><td>used inside <code>up_exports</code>; the method of 3.3, GENERAL</td></tr>
+<tr><td><code>decoupled_read</code></td><td>DUPLICATE</td><td>a congruence (Lean's <code>congrArg₂</code> at the same strength); ONE-LINE expected</td></tr>
+<tr><td><code>per_space_readout</code></td><td>DUPLICATE</td><td>re-exports seven library results</td></tr>
+<tr><td><code>admission</code></td><td>DUPLICATE</td><td>re-exports <code>wave_exists_iff_wholeTurn</code> and <code>wave_exists_iff_int</code></td></tr>
+<tr><td><code>candidate_comparisons</code></td><td>DUPLICATE</td><td>re-exports the confinement unit</td></tr>
+<tr><td><code>whole_checks</code> (charge sum, times)</td><td>ON CHAIN</td><td>3.6; after C5</td></tr>
+<tr><td><code>whole_checks</code> (roster residual)</td><td>SPECIFIC</td><td>41 classified wholes; general form: the constraint check stated over every classified roster (not on file); cited beside, never inside</td></tr>
+<tr><td><code>constants_procedure</code></td><td>ON CHAIN</td><td>3.7</td></tr>
+<tr><td><code>historical_constants</code></td><td>ON CHAIN</td><td>3.7; conjuncts 1 to 3 re-export <code>baseline</code>, <code>full_rank</code></td></tr>
+<tr><td><code>reversal_readings</code></td><td>ON CHAIN</td><td>3.8, and <code>attr-antiparticle</code> C4</td></tr>
+<tr><td><code>select_form</code></td><td>ON CHAIN</td><td>c2; a GAP</td></tr>
+<tr><td><code>packet_comparison</code></td><td>DUPLICATE</td><td>of <code>object-granularity</code> c6 (G<sub>a</sub>), its holder; a GAP</td></tr>
+<tr><td><code>build_particle</code></td><td>ON CHAIN</td><td>c1; GAPs</td></tr>
+<tr><td><code>edition_one_constants</code></td><td>SPECIFIC</td><td>a worked example; general form <code>historical_constants</code> (on file)</td></tr>
+<tr><td><code>up_electric</code></td><td>DUPLICATE</td><td>re-exports <code>signed_cosine_readout_closed</code></td></tr>
+<tr><td><code>electric_packet</code></td><td>ON CHAIN</td><td>3.5 on K<sub>Q</sub>: <code>electric_turn_action</code> substituted into <code>wave_exists_iff_int</code>; ONE-LINE expected</td></tr>
+<tr><td><code>up_exports</code></td><td>DUPLICATE</td><td>a citation of <code>up_verdict</code>, <code>anti_up_verdict</code></td></tr>
+<tr><td><code>up_card</code></td><td>SPECIFIC</td><td>a worked example; general form <code>build_particle</code> (to come)</td></tr>
+</tbody></table></div>
+<p class="lbl">Numbers: 19 declarations, 20 verdicts (<code>whole_checks</code> split by C5): ON CHAIN 7, STEP 1, DUPLICATE 7, SPECIFIC 3, UNUSED 2. Nothing is removed here: every DUPLICATE, SPECIFIC and UNUSED goes to the minimum-chain audit after the hold.</p>
+
+<h3 id="s7-9">7.9 The earlier sources, and where they said more or less than today's carriers</h3>
+<p>No earlier page of this document exists, and no prose of the author's is approved for it. The plan (QS-01) and the unpublished draft pages of four quarks are sources of hints. Where they, or this document's specification, said more or less than today's carriers (for the next release's list; nothing published changes here):</p>
+<ul class="plain">
+<li>The plan gave each space its own clock (QS-01 §6); today the clock is the whole's (<a href="#p3-2">3.2</a>).</li>
+<li>The plan and the specification asked for an independently tagged modal spectrum to decide the thirds (III-up D2); after the author's yes of 1 December 2026 no such identification is asked, and R-PROBE is named as not yet understood (E1).</li>
+<li>The plan's page standard (QS-01 §8) gives way to the article template of 2 December 2026.</li>
+<li>The draft's header numbered its proofs as "eleven closed general declarations"; the check's recount: six new general proofs, three re-exports, two transcription checks, two general substitutions, one citation, two worked examples, three general GAPs (correction C17).</li>
+<li>The specification kept the hold on particles and A11 as questions; both are decided on file (<a href="#s7-10">7.10</a>).</li>
+</ul>
+
+<h3 id="s7-10">7.10 For the author</h3>
+<p>Nothing new to ask. A11 is decided by the requirements of the proofs, and the hold on particles by the author's words of 5 December 2026 that every document of the series is built. A7, what small is, is already with the author. The two worked examples in the draft (<a href="#s7-3">7.3</a>) wait for his yes by name before any of their numbers is on a page.</p>
+</section>
+
+<section id="appxA">
+<h2 class="art-h"><span class="sn">A</span>Objections, and where the page answers each</h2>
+<p class="art-lb"><b>Not load bearing.</b> Each objection is unfounded as stated; the place that answers it is named. An objection is never a new proof: each is an instance of a statement above.</p>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Objection</th><th>Where it is answered</th></tr></thead>
+<tbody>
+<tr><td>A particle must be built from its constituents; starting from the whole assumes the answer.</td><td>E1 and <a href="#p3-1">3.1</a>: nothing about the parts is an input; the same whole charge admits thirds, halves or a single circle, so the parts are read from the whole.</td></tr>
+<tr><td>Each kind of particle needs a theory of its own; one construction cannot serve quarks, leptons and bosons.</td><td><a href="#p3-9">3.9</a>: every case is an instance of a general result; the construction's export carries the readings on M³ + M¹, without which the photon's instance would be the vacuum's.</td></tr>
+<tr><td>Without a unique Form on each space nothing is derived.</td><td><a href="#p3-4">3.4</a>: "sufficient, not unique" is itself derived on K<sub>Q</sub> and K<sub>C</sub>; every reading holds on its Form with the Form's choices named; what selects is named (an observation through a forward map, or a constraint).</td></tr>
+<tr><td>The Collapse has to be modelled before the wholes can be checked.</td><td><a href="#p3-6">3.6</a>: the totals it keeps and its odds are carried; which option it draws is out of scope by the author's word, and nothing in the export needs the draw.</td></tr>
+<tr><td>Free constants leave the construction with no content.</td><td><a href="#p3-7">3.7</a>: freedom is shown in the strong form together with the smallest set of readings that would fix each constant, and the three anchors fix every unit.</td></tr>
+<tr><td>The antiparticle is charge conjugation, nothing more.</td><td><a href="#p3-8">3.8</a>: six readings are on file; annihilation is the constraint; which is physical is not yet understood.</td></tr>
+<tr><td>The quark sequence's Lean is written per quark, so it is specific.</td><td><a href="#p3-10">3.10</a> and <a href="#s7-8">7.8</a>: the general statements move to general files; every specific item is listed with its general form.</td></tr>
+<tr><td>The construction is not proved, so nothing on this page stands.</td><td><a href="#s5">Section 5</a>: each step is carried by its own carrier at that carrier's strength; the construction's statement is to come, with its gaps named.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="appxB">
+<h2 class="art-h"><span class="sn">B</span>What is shown, and what is not yet shown</h2>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Shown, with its carrier</th><th>Not yet shown, with its holder</th></tr></thead>
+<tbody>
+<tr><td>The input is the observed whole and every row on file (<code>Agrees</code>)</td><td>An edition holding every anchor's row (<code>lib-anchors</code> c1; AN-3, the author's A7)</td></tr>
+<tr><td>A reading on one space uses that space alone (<code>decoupled_read</code>, in the type)</td><td>The angle between two spaces (not yet defined)</td></tr>
+<tr><td>A claim is carried exactly as far as its leaves (<code>discharge</code>)</td><td>—</td></tr>
+<tr><td>Sufficient, not unique on K<sub>Q</sub> and K<sub>C</sub>; the targets alone select no Form on K<sub>Q</sub></td><td>A Form selected on K<sub>F</sub>, K<sub>S</sub>, K<sub>I</sub>, K<sub>G</sub>, K<sub>E</sub> (c2)</td></tr>
+<tr><td>The whole-turn test on every turn with TRIP-PHASE; on K<sub>Q</sub> and K<sub>S</sub>, which turn</td><td>Which turn on the other five (<code>object-granularity</code> c6)</td></tr>
+<tr><td>The shares add to the observed whole charge; one time for every participant</td><td>One common preparation read on every space (X-g)</td></tr>
+<tr><td>Fixed or strongly free, with smallest fixing sets; the historical identification over every compatible edition</td><td>The join of the six quarks (<code>quark-up</code> c8)</td></tr>
+<tr><td>Six readings of the reversal</td><td>Which reading is physical (<code>attr-antiparticle</code>)</td></tr>
+<tr><td>Every particle is an instance of one construction (a requirement of method)</td><td>The construction's statement in Lean (c1); the move to general files (<code>quark-up</code> c1)</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="appxC">
+<h2 class="art-h"><span class="sn">C</span>The draft's statements in full</h2>
+<p class="art-lb"><b>Load bearing where Section 3 cites them.</b> Each statement is copied by the build from the checked draft at its line (the statement only; its proof and docstring stay in the file). Its verdict is the check's; corrections C1 to C17 are not yet applied.</p>
+<div class="card" id="c-receipt_coverage"><h3><code>receipt_coverage</code> · line 66</h3><p class="gl">The check: AGREE AFTER CORRECTION (C1, C2) · this page's audit: UNUSED</p><pre class="src"><code>theorem receipt_coverage (s : Step) :
+    (entry s).receipt ≠ &quot;&quot; ∧ (entry s).library ≠ &quot;&quot; ∧ (entry s).leanSource ≠ &quot;&quot; ∧
+      ((entry s).ran = false ↔ s = .join) := …</code></pre></div>
+<div class="card" id="c-edition_details"><h3><code>edition_details</code> · line 94</h3><p class="gl">The check: AGREE AFTER CORRECTION (C3) · this page's audit: UNUSED</p><p class="cp">Not copied: a check of the draft's own transcription (the unrun UNI interval, the freeze numbers read from the claims file, three lookups in the draft's own lists); its statement names the roles that ran the units, which stay off a page (correction C14). It is in the draft at its line.</p></div>
+<div class="card" id="c-discharge"><h3><code>discharge</code> · line 114</h3><p class="gl">The check: AGREE; GENERAL · this page's audit: STEP</p><pre class="src"><code>theorem discharge {p : Prop} (tree : Chain p) (hLeaves : Obligations tree) : p := …</code></pre></div>
+<div class="card" id="c-decoupled_read"><h3><code>decoupled_read</code> · line 127</h3><p class="gl">The check: AGREE; GENERAL · this page's audit: DUPLICATE</p><pre class="src"><code>theorem decoupled_read {State : Space → Type} {V : Type} (a : Space)
+    (read : State a → Port a → V) (x y : (k : Space) → State k) (p q : Port a)
+    (hLocal : x a = y a) (hPort : p = q) : read (x a) p = read (y a) q := …</code></pre></div>
+<div class="card" id="c-per_space_readout"><h3><code>per_space_readout</code> · line 152</h3><p class="gl">The check: AGREE; a re-export · this page's audit: DUPLICATE</p><pre class="src"><code>theorem per_space_readout (a : Space) : readout a := …</code></pre></div>
+<div class="card" id="c-admission"><h3><code>admission</code> · line 169</h3><p class="gl">The check: AGREE; a re-export · this page's audit: DUPLICATE</p><pre class="src"><code>theorem admission {s J : ℝ} {R : TripRoutes} (hUnit : s ≠ 0)
+    (hPhase : TripPhase s (2 * Real.pi * J) R) :
+    (R.WaveExists ↔ WholeTurn s J) ∧ (R.WaveExists ↔ ∃ m : ℤ, J = m*s) := …</code></pre></div>
+<div class="card" id="c-candidate_comparisons"><h3><code>candidate_comparisons</code> · line 177</h3><p class="gl">The check: AGREE; a re-export · this page's audit: DUPLICATE</p><pre class="src"><code>theorem candidate_comparisons :
+    (type_of% ParticlePatterns.Confinement.colour_candidates.1) ∧
+    ParticlePatterns.UnifiedTargets.Confinement.flavourCandidate ∧
+    ParticlePatterns.UnifiedTargets.Confinement.circleCandidates ∧
+    (type_of% ParticlePatterns.Confinement.joint_support.1) := …</code></pre></div>
+<div class="card" id="c-whole_checks"><h3><code>whole_checks</code> · line 189</h3><p class="gl">The check: AGREE AFTER CORRECTION (C4, C5, C6) · this page's audit: ON CHAIN; its roster conjunct SPECIFIC</p><pre class="src"><code>theorem whole_checks {ι : Type} (d : Data) (θ : Theta) (w : Whole) (q : ℤ)
+    (hAll : Agrees d θ) (hCharge : d.charge w = some q)
+    (times : ι → ℝ) (T : ℝ) (hTime : Quarks.Core.H.I03_TIME times T) :
+    HasSum (fun n : ℕ =&gt; θ.share w (n+1)) (q : ℝ) ∧
+    2 * Row.rosterQ w - Row.roster2I3 w - Row.rosterB w - Row.rosterS w -
+        Row.rosterC w - Row.rosterBp w = 0 ∧ ∀ i j, times i = times j := …</code></pre></div>
+<div class="card" id="c-FixesOn"><h3><code>FixesOn</code> · line 201</h3><p class="gl">The check: a definition · this page's audit: used by 3.7</p><pre class="src"><code>def FixesOn (allowed : Set Θ) (value : Θ → ℝ) (read : O → Θ → ℝ) (J : Finset O) : Prop :=
+  ∀ x ∈ allowed, ∀ y ∈ allowed, (∀ o ∈ J, read o x = read o y) → value x = value y</code></pre></div>
+<div class="card" id="c-constants_procedure"><h3><code>constants_procedure</code> · line 208</h3><p class="gl">The check: AGREE; GENERAL · this page's audit: ON CHAIN</p><pre class="src"><code>theorem constants_procedure (allowed : Set Θ) (value : Θ → ℝ) (read : O → Θ → ℝ)
+    (eligible : Finset O) (hCompatible : allowed.Nonempty)
+    (hInventory : FixesOn allowed value read eligible) :
+    allowed.Nonempty ∧
+    ((∀ x ∈ allowed, ∀ y ∈ allowed, value x = value y) ∨
+      ∀ x ∈ allowed, ∃ y ∈ allowed, value y ≠ value x) ∧
+    ∃ J ⊆ eligible, FixesOn allowed value read J ∧
+      ∀ S ⊆ eligible, FixesOn allowed value read S → J.card ≤ S.card := …</code></pre></div>
+<div class="card" id="c-historical_constants"><h3><code>historical_constants</code> · line 234</h3><p class="gl">The check: AGREE; GENERAL over compatible editions · this page's audit: ON CHAIN</p><pre class="src"><code>theorem historical_constants (d : Data) (hCompatible : ∃ θ, Agrees d θ) (x : Const) (J : Set Reading) :
+    (∀ k ∈ historicalConstants, Quarks.Up.Targets.Constants.fixed_by_goal d historicalRows k) ∧
+    (∀ k ∉ historicalConstants, Quarks.Up.Targets.Constants.unfixed_goal d k) ∧
+    Quarks.Up.Targets.Constants.full_rank_goal d ∧
+    (identifiesValue d J (fun θ =&gt; θ.c x) ↔ ∀ r, inverseRow x r ≠ 0 → r ∈ J) := …</code></pre></div>
+<div class="card" id="c-reversal_readings"><h3><code>reversal_readings</code> · line 268</h3><p class="gl">The check: AGREE; GENERAL · this page's audit: ON CHAIN</p><pre class="src"><code>theorem reversal_readings (μ ω κ q : ℝ) (X V : ℝ × ℝ) (y : ℝ)
+    (hRead : Quarks.Core.H.EL_P5 q κ (circulation μ (X,V))) :
+    let u := (X,V)
+    let e := electricEnergy μ ω u
+    let xI := planeContinue (planeEmbed X)
+    let vI := planeContinue (planeEmbed V)
+    (κ * circulation μ (electricD u) = -q ∧ electricEnergy μ ω (electricD u) = e) ∧
+    ((κ : ℂ) * modeJC μ xI vI = -q ∧ modeEC μ ω xI vI = -(e : ℂ)) ∧
+    ((κ : ℂ) * modeJC μ xI (planeEmbed V) = Complex.I * q ∧
+      modeEC μ (-Complex.I * ω) xI (planeEmbed V) = e) ∧
+    ((κ : ℂ) * modeJC μ xI vI = -q ∧ modeEH μ ω xI vI = e) ∧
+    ((fun p : ElectricMode × ℝ =&gt; (κ * circulation μ p.1, electricEnergy μ ω p.1))
+      (electricD u, -y) = (-q, e)) := …</code></pre></div>
+<div class="card" id="c-Turn"><h3><code>Turn</code> · line 308</h3><p class="gl">The check: a structure · this page's audit: used by the export</p><pre class="src"><code>structure Turn where
+  trips : TripRoutes
+  unit : ℝ
+  action : ℝ
+  returnSign : ℂ</code></pre></div>
+<div class="card" id="c-Form"><h3><code>Form</code> · line 317</h3><p class="gl">The check: a structure · this page's audit: used by c1, c2</p><pre class="src"><code>structure Form (a : Space) where
+  Domain : Type
+  measurable : MeasurableSpace Domain
+  measure : @MeasureTheory.Measure Domain measurable
+  Clock : Type
+  Wave : Type
+  AtPoint : Type
+  evaluate : Wave → Clock → Domain → AtPoint
+  Spectrum : Type
+  Address : Type
+  Value : Type
+  unit : ℝ
+  transform : Wave → Spectrum
+  read : Spectrum → Address → Column (ValueAt a Value)
+  reverseRead : ReversalReading → Wave → Address → Column (ValueAt a Value)
+  Cycle : Type
+  turn : Wave → Cycle → Turn</code></pre></div>
+<div class="card" id="c-Bindings"><h3><code>Bindings</code> · line 339</h3><p class="gl">The check: a structure · this page's audit: used by c1</p><pre class="src"><code>structure Bindings where
+  Tag : Type
+  rosterKey : Tag → Option Whole
+  candidates : (a : Space) → Set (Form a)
+  Test : Space → Type
+  meets : (a : Space) → Form a → Test a → Prop
+  sameForm : (a : Space) → Form a → Form a → Prop
+  observed : Tag → Prop
+  preparation : Tag → Set Theta
+  onWhole : (a : Space) → (F : Form a) → Tag → F.Wave → Prop
+  represents : (a : Space) → (F : Form a) → Tag → Theta → F.Wave → Prop
+  JointCycle : Type
+  jointTurn : Tag → Theta → JointCycle → Turn
+  comparison : (a : Space) → (F : Form a) → Tag → Theta → F.Wave → F.Cycle ⊕ JointCycle → Prop
+  wholeData : Data
+  rows : Set (Theta → Prop)
+  anchorRows : Set (Theta → Prop)
+  Eligible : Type
+  eligible : Finset Eligible
+  forward : Eligible → Theta → ℝ</code></pre></div>
+<div class="card" id="c-december"><h3><code>december</code> · line 363</h3><p class="gl">The check: a GAP (its first block) · this page's audit: to freeze</p><pre class="src"><code>noncomputable def december : Bindings := by
+  -- GAP: bind SEL-Q.generic&#x27;s six tests to candidate Forms, D4/D5/D15 to packet comparisons,
+  -- and the revised anchor/readout rows to their forward functions. No such joint binding is on file.
+  sorry</code></pre></div>
+<div class="card" id="c-Sufficient"><h3><code>Sufficient</code> · line 368</h3><p class="gl">The check: a definition · this page's audit: used by c1, c2</p><pre class="src"><code>def Sufficient (b : Bindings) (a : Space) (F : Form a) : Prop :=
+  F ∈ b.candidates a ∧ ∀ t, b.meets a F t</code></pre></div>
+<div class="card" id="c-select_form"><h3><code>select_form</code> · line 374</h3><p class="gl">The check: GAP: AGREE AFTER CORRECTION (C7) · this page's audit: ON CHAIN (c2)</p><pre class="src"><code>theorem select_form (a : Space) : ∃ F, Sufficient december a F ∧
+    (a = .electric → ∃ G, Sufficient december a G ∧ ¬ december.sameForm a F G) := …</code></pre><p class="cp"><b>GAP (the draft's words; the check restates it):</b> GAP: supply a candidate and a witness for every registered target. For electric, bind the published sufficiency proof including its energy-space identification. For the six others no sufficient Form has been selected from their inputs (SELECTORS §4).</p></div>
+<div class="card" id="c-packet_comparison"><h3><code>packet_comparison</code> · line 384</h3><p class="gl">The check: GAP: AGREE AFTER CORRECTION (C8) · this page's audit: DUPLICATE (object-granularity c6)</p><pre class="src"><code>theorem packet_comparison (a : Space) (F : Form a) (W : december.Tag) (θ : Theta) (z : F.Wave)
+    (hForm : Sufficient december a F) (hWave : december.represents a F W θ z) :
+    ∃ c, december.comparison a F W θ z c := …</code></pre><p class="cp"><b>GAP (the draft's words; the check restates it):</b> GAP: identify the comparison on colour, flavour, inertia and both receivers. The candidate tests do not identify which turn the prepared packet makes. Spin covers the registered family.</p></div>
+<div class="card" id="c-agreeing"><h3><code>agreeing</code> · line 391</h3><p class="gl">The check: a definition · this page's audit: used by c1</p><pre class="src"><code>def agreeing (b : Bindings) : Set Theta := {θ | (∀ row ∈ b.rows, row θ) ∧
+  ∀ r, (∀ a, r ≠ RowKey.anchor a) → holds r b.wholeData θ}</code></pre></div>
+<div class="card" id="c-ConstantResult"><h3><code>ConstantResult</code> · line 397</h3><p class="gl">The check: a definition · this page's audit: used by c1</p><pre class="src"><code>def ConstantResult (b : Bindings) (x : Const) : Prop :=
+  let A := agreeing b
+  ((∀ θ ∈ A, ∀ θ&#x27; ∈ A, θ.c x = θ&#x27;.c x) ∨ ∀ θ ∈ A, ∃ θ&#x27; ∈ A, θ&#x27;.c x ≠ θ.c x) ∧
+  ∃ J ⊆ b.eligible, FixesOn A (fun θ =&gt; θ.c x) b.forward J ∧
+    ∀ S ⊆ b.eligible, FixesOn A (fun θ =&gt; θ.c x) b.forward S → J.card ≤ S.card</code></pre></div>
+<div class="card" id="c-Export"><h3><code>Export</code> · line 406</h3><p class="gl">The check: a structure · this page's audit: used by c1</p><pre class="src"><code>structure Export (b : Bindings) (W : b.Tag) where
+  form : (a : Space) → Form a
+  sufficient : ∀ a, Sufficient b a (form a)
+  θ : Theta
+  agrees : θ ∈ agreeing b
+  preparedPoint : θ ∈ b.preparation W
+  wave : (a : Space) → (form a).Wave
+  prepared : ∀ a, b.represents a (form a) W θ (wave a)
+  cycle : (a : Space) → (form a).Cycle ⊕ b.JointCycle
+  registered : ∀ a, b.comparison a (form a) W θ (wave a) (cycle a)
+  verdict : ∀ a, let c := tested b (form a) W θ (wave a) (cycle a)
+                 c.trips.WaveExists ↔ c.factor = 1
+  waveOfWhole : ∀ a, b.onWhole a (form a) W (wave a)
+  constants : ∀ x, ConstantResult b x</code></pre></div>
+<div class="card" id="c-G1On"><h3><code>G1On</code> · line 426</h3><p class="gl">The check: a definition · this page's audit: used by c1</p><pre class="src"><code>def G1On (b : Bindings) (W : b.Tag) : Prop :=
+  ∀ a (F : Form a) θ z c, b.comparison a F W θ z c →
+    let t := tested b F W θ z c
+    0 &lt; t.unit ∧ ‖t.factor‖ = 1 ∧ TripPhaseReturn t.unit t.action t.returnSign t.trips</code></pre></div>
+<div class="card" id="c-build_particle"><h3><code>build_particle</code> · line 438</h3><p class="gl">The check: GAP: AGREE AFTER CORRECTION (C9) · this page's audit: ON CHAIN (c1)</p><pre class="src"><code>theorem build_particle (W : december.Tag) (hObserved : december.observed W)
+    (F : (a : Space) → Form a) (hForms : ∀ a, Sufficient december a (F a))
+    (hA2 : ∀ a, ∃ z, december.onWhole a (F a) W z) (hG1 : G1On december W)
+    {ι : Type} (time : ι → ℝ) (T : ℝ) (hA3 : Quarks.Core.H.I03_TIME time T)
+    (hAnchors : december.anchorRows ⊆ december.rows) :
+    ∃ p : Export december W, p.form = F ∧ (∀ row ∈ december.anchorRows, row p.θ) ∧
+      ∀ i, time i = T := …</code></pre><p class="cp"><b>GAP (the draft's words; the check restates it):</b> GAP: construct one common preparation on sufficient Forms for the observed whole and every eligible row. Per-space witnesses alone do not implement the joint preparation (III-up D2/D3).</p><p class="cp"><b>GAP (the draft's words; the check restates it):</b> GAP: establish the forward/fixing inventory on the revised AN-1/2/3/7/8/9/11 edition. QS-10B&#x27;s inverse uses historical rows. AN-3 is unregistered. Keep both s_Q holders.</p></div>
+<div class="card" id="c-edition_one_constants"><h3><code>edition_one_constants</code> · line 471</h3><p class="gl">The check: AGREE; an instance (a worked example) · this page's audit: SPECIFIC</p><pre class="src"><code>theorem edition_one_constants (x : Const) (J : Set Reading) :
+    identifiesValue Row.edition1 J (fun θ =&gt; θ.c x) ↔ ∀ r, inverseRow x r ≠ 0 → r ∈ J := …</code></pre></div>
+<div class="card" id="c-up_electric"><h3><code>up_electric</code> · line 477</h3><p class="gl">The check: AGREE AFTER CORRECTION (C12) · this page's audit: DUPLICATE</p><pre class="src"><code>theorem up_electric : Quarks.Up.Targets.Electric.signed_cosine_readout_goal := …</code></pre></div>
+<div class="card" id="c-electric_packet"><h3><code>electric_packet</code> · line 483</h3><p class="gl">The check: AGREE; general on the electric turn · this page's audit: ON CHAIN</p><pre class="src"><code>theorem electric_packet {s : ℝ} (hUnit : s ≠ 0) {n : ℕ} (X P : Fin n → ℝ × ℝ) {R : TripRoutes}
+    (hPhase : TripPhase s (∫ ψ in (0 : ℝ)..(2 * Real.pi), turnOneForm X P ψ) R) :
+    R.WaveExists ↔ ∃ m : ℤ, circulation X P = m*s := …</code></pre></div>
+<div class="card" id="c-up_exports"><h3><code>up_exports</code> · line 493</h3><p class="gl">The check: AGREE AFTER CORRECTION (C11, C13); a citation · this page's audit: DUPLICATE</p><pre class="src"><code>theorem up_exports : Quarks.Up.Targets.Export.up_verdict_goal ∧
+    Quarks.Up.Targets.Export.anti_up_verdict_goal := …</code></pre></div>
+<div class="card" id="c-up_card"><h3><code>up_card</code> · line 508</h3><p class="gl">The check: GAP: AGREE AFTER CORRECTION (C10); an instance (a worked example) · this page's audit: SPECIFIC</p><pre class="src"><code>theorem up_card (W : december.Tag) (hObserved : december.observed W)
+    (hTag : december.rosterKey W = some .H01a)
+    (hThirds : ∀ θ ∈ december.preparation W, θ.share .H01a 1 = 2/3)
+    (F : (a : Space) → Form a) (hForms : ∀ a, Sufficient december a (F a))
+    (hA2 : ∀ a, ∃ z, december.onWhole a (F a) W z) (hG1 : G1On december W)
+    {ι : Type} (time : ι → ℝ) (T : ℝ) (hA3 : Quarks.Core.H.I03_TIME time T)
+    (hAnchors : december.anchorRows ⊆ december.rows) :
+    ∃ p : Export december W, p.form = F ∧ Quarks.Up.Targets.Export.up_verdict_goal ∧
+      ∃ i : (p.form .electric).Address, (p.form .electric).read
+        ((p.form .electric).transform (p.wave .electric)) i =
+          .share ((2/3 : ℂ) * ((p.form .electric).unit : ℂ)) := …</code></pre><p class="cp"><b>GAP (the draft's words; the check restates it):</b> GAP: identify the address of this prepared mode in the returned electric transform and prove its circulation is θ.share H01a 1 times the unit. D2/D3 lack the tagged readout.</p></div>
+</section>
+
+<footer>
+<p>Working page of the index repository, built 6 December 2026 (build wave 5) from <a href="SPEC.md">its specification</a> and the carriers it names: the checked draft (<a href="codex_draft/BuildParticleOverview.lean">BuildParticleOverview.lean</a>, with <a href="reviews/CHECK-DRAFT-BUILD-OVERVIEW.md">its check</a>), the built pages <a href="../particle-standing-waves/particle-standing-waves.html"><code>particle-standing-waves</code></a>, <a href="../quark-attributes/quark-attributes.html"><code>quark-attributes</code></a>, <a href="../attr-standing-waves/attr-standing-waves.html"><code>attr-standing-waves</code></a> and <a href="../attr-antiparticle/attr-antiparticle.html"><code>attr-antiparticle</code></a>, the specification of <a href="../quark-up/SPEC.md"><code>quark-up</code></a>, and the public Lean at its release tags. It derives nothing new. The build's report: <a href="reviews/BUILD-build-particle-overview_HANDBACK.md">BUILD-build-particle-overview_HANDBACK.md</a>; the open proofs this page waits on: <a href="OPEN_PROOFS.json">OPEN_PROOFS.json</a>; what it needs of the three objects: <a href="OBJECT_PROPERTIES.json">OBJECT_PROPERTIES.json</a>.</p>
+</footer>
+</main>
+</body>
+</html>

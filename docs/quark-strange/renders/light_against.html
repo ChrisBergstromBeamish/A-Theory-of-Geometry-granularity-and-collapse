@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The strange quark</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --s1:#2f5d8a; --s2:#8a3f6b; --s3:#2e6b3f; --s4:#8a5a12; --s5:#5b4a8a; --s6:#1f6a70; --s7:#b0412e;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+blockquote.approved{margin:10px 0 14px;padding:8px 14px;border-left:4px solid var(--fixed);background:var(--fixed-bg);border-radius:4px}
+blockquote.approved .who{display:block;font:600 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fixed);margin-bottom:4px}
+.we{background:var(--fz-bg);border:1px solid var(--fz);border-left:5px solid var(--fz);border-radius:6px;padding:12px 18px;margin:14px 0}
+.we .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fz);margin:0 0 6px}
+.we .lab code,.we .lab a{text-transform:none;letter-spacing:0}
+.toy{background:var(--open-bg);border:1px dashed var(--open);border-radius:6px;padding:12px 18px;margin:14px 0}
+.toy .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+pre.src code{background:none;padding:0;border-radius:0;font:inherit;overflow-wrap:normal}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-big{font-size:22px;font-weight:700;fill:var(--ink2)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.4}
+.sv-boxA{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-boxF{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.4}
+.sv-boxO{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-grid{stroke:var(--line);stroke-width:1}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-pt{fill:var(--plane-line)}
+.sv-pt3{fill:var(--accent)}
+.sv-named{fill:var(--minus)}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-head{fill:var(--ink2)}
+.sv-dash{stroke:var(--open);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.sv-cell{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.sv-hdr{fill:var(--plane);stroke:var(--line);stroke-width:1}
+.sv-s1{fill:var(--s1)} .sv-s2{fill:var(--s2)} .sv-s3{fill:var(--s3)} .sv-s4{fill:var(--s4)} .sv-s5{fill:var(--s5)} .sv-s6{fill:var(--s6)} .sv-s7{fill:var(--s7)}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:19%}
+#s5-table th:nth-child(3){width:21%}
+#s5-table th:nth-child(4){width:12%}
+#s5-table th:nth-child(5){width:11%}
+#s5-table th:nth-child(6){width:16%}
+.sv-mode1{stroke:var(--s1);stroke-width:2.2;fill:none}
+.sv-mode2{stroke:var(--s2);stroke-width:2.2;fill:none}
+.sv-mode2n{stroke:var(--s2);stroke-width:2.2;fill:none;stroke-dasharray:6 4}
+.sv-flav{stroke:var(--s4);stroke-width:2.4;fill:none}
+.sv-prod{stroke:var(--minus);stroke-width:2.6;fill:none}
+.sv-arr1{fill:var(--s1)} .sv-arr2{fill:var(--s2)} .sv-arrp{fill:var(--minus)}
+.sv-faint{stroke:var(--plane-line);stroke-width:1;fill:none;stroke-dasharray:3 3}
+.grid4 td,.grid4 th{text-align:center}
+.grid4 td:first-child,.grid4 th:first-child{text-align:left}
+@media (prefers-reduced-motion: reduce){ .anim{display:none} }
+#s5-table td{overflow-wrap:anywhere}
+#s5-table .pill{white-space:normal}
+#s5-table code{font-size:11.5px}
+</style>
+</head>
+<body>
+<main>
+<h2 id="against">Exactly where this goes against established physics</h2>
+<p>Each entry states the premise of established physics as that physics holds it, in its own domain (the bridge first: where the two give the same thing, one sentence says so); then what this document says; the mathematics that carries it; why the burden is on the premise; and the observation that could decide. Agreement is never a result here. E5 and E8 touch general relativity; E8 is the step that merges the observers' values into one causal boundary, which this document does not test.</p>
+
+<div class="e" id="E1"><h3>E1 · A strange constituent of charge −1/3, the same as the down's</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> Each kind of quark carries its own fixed fractional charge, a property of the constituent itself; the strange's is −1/3, equal to the down's (q<sub>s</sub> = q<sub>d</sub>; QMC-1, M7).</dd>
+<dt>2. This document says</dt><dd>The bridge: on the 41 classified wholes both readings give the residual zero. Beyond it: the strange share is a Fourier component of one whole wave; its −1/3 is a preparation datum on SA-8 with TYPE-EXTENSION (IMPORT); two different spectra give the same total, the first-mode trial and the multimode trial of the earlier draft (III-24), so the total does not fix the spectrum.</dd>
+<dt>3. Our mathematics</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L264"><code>Up.Electric.Lemma.sine_coeff</code></a> with <code class="np">Down.Electric.Lemma.circle</code>: the first mode of either whole reads σ/3 (<code class="np">Wholes.Lemma.first_mode</code>, an instance); the least energy at every list of mode circulations (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L774"><code>Up.Electric.least_energy_whole_closed</code></a>; <code class="np">Down.Electric.Lemma.modal_bound</code>) and its five-mode instance <code class="np">Wholes.Lemma.as_minimum</code> (<a href="#p3-2">3.2</a>, <a href="#p3-3">3.3</a>).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The premise puts the value in a constituent of its own. On file the strange's value is carried over from the down's by an import, the whole charges fix only totals, and no instrument reads a share inside a tagged whole. A value that belongs to the constituent is a further premise that no observation on file carries.</dd>
+<dt>5. What would decide</dt><dd>An observation on whole systems whose value depends on which spectrum a whole holds: none named yet. The Ω⁻'s whole charge as the anchor, with the census's other strange rows as the test, would fix q<sub>s</sub> on the strange's own wholes (card <a class="tcl" href="#card-c10">THIRDS (c10)</a> <span class="pill tc">TO COME</span>). A tagged modal reading of a strange whole (S-TAG) is not an anchor.</dd></dl></div>
+
+<div class="e" id="E2"><h3>E2 · Strangeness as a listed quantum number</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> Every hadron carries a strangeness S, a whole number listed with it, kept in strong and electromagnetic channels and changed by one unit in weak decays (OPL-0101, OPL-0112).</dd>
+<dt>2. This document says</dt><dd>The bridge: S balances on CPLEAR's associated triples and changes by +1 and −1 on the Λ⁰ channel and its conjugate, as listed. Beyond it: the strange's flavour sign is a persistent relative phase of two flavour modes, reversed with the charge held; one pure mode cannot carry such a sign; whether it is S is not yet understood. On the Λ channels the listed S is not a value that meets every hypothesis of the carried-total statement (C9).</dd>
+<dt>3. Our mathematics</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L338"><code>phase_witness_constant</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L364"><code>reflection_reverses_witness</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L358"><code>reflection_sign</code></a>, <code class="np">Flavour.Lemma.single_mode</code>, <code class="np">Wholes.Lemma.separate_controls</code> (<a href="#p3-5">3.5</a>); <code class="np">Wholes.Lemma.production_tags</code>, <code class="np">Wholes.Lemma.daughter_counts</code>, <code class="np">Wholes.Lemma.classified_attachment_test</code>, <code class="np">Down.Wholes.Lemma.carried_balance</code> (<a href="#p3-8">3.8</a>).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>A listed number is a label until it is derived from the Geometry, Granularity or the Collapse; none of them gives S on file, and the listed S changes on the Λ channels, so it is not one of the totals every collapse keeps. The premise has to say what S is a reading of; the flavour sign here is a reading of a wave, with its own statement.</dd>
+<dt>5. What would decide</dt><dd>Both flavour quadratures recovered on tagged neutral kaons by a mode-selective probe, compared with the listed S of the same tags.</dd></dl></div>
+
+<div class="e" id="E3"><h3>E3 · A neutral-meson propagation law</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> A neutral kaon and its antikaon are two states that turn into each other in flight under a two-state propagation law, with its own decay constants and mixing frequency fixed on the kaon observations.</dd>
+<dt>2. This document says</dt><dd>The bridge: CPLEAR's production-sign by decay-sign correlations change with decay time (OBSERVED; reading them as tags uses CPLEAR's tag model, IMPORT). Beyond it: with a neutral kaon's tags read as opposite signs of an occupied modal circulation (AS-P11, UNTRACED), free motion and the coupled motion with any rates that change in time keep every such circulation, for every value of the constants, so that motion turns neither tag into the other; a path at fixed modal energy joins them. What carries a kaon along it at its measured rate is not yet understood. This is an alarm on identifying the changing tag with the conserved sign, the same alarm as <code>space-flavour</code>'s on the characteristic FL3; it is not a conclusion against FL3.</dd>
+<dt>3. Our mathematics</dt><dd><code class="np">ChargeCoupling.Lemma.constant_mode</code>, <code class="np">ChargeCoupling.Lemma.no_conversion</code> (the free case also <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L677"><code>zero_reversal_rate</code></a>), <code class="np">Wholes.Lemma.neutral_path</code>, <code class="np">Wholes.Lemma.neutral_tag_ambiguity</code> (<a href="#p3-7">3.7</a>).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The propagation law is fixed on the same observations it describes, and nothing on file derives it from the Geometry, Granularity or the Collapse; its two states are not a space of the Geometry. The premise has to show what in the Geometry carries the change it describes; until it does, it describes the observations without saying what changes.</dd>
+<dt>5. What would decide</dt><dd>CPLEAR's sign-by-time bins, the two survival distributions of the neutral kaons, and KTeV's dependence on the material of the beam, each from its primary data with every digit and uncertainty (card <a class="tcl" href="#card-c7">NEUTRAL TAG (K-MAP) (c7)</a> <span class="pill tc">TO COME</span>).</dd></dl></div>
+
+<div class="e" id="E4"><h3>E4 · A flavour change through a charged-current carrier with a mixing coefficient</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> A weak flavour change runs through a charged-current carrier, its strength set by a quark-mixing coefficient.</dd>
+<dt>2. This document says</dt><dd>The bridge: the observed charge and baryon-number balances of Λ⁰ → pπ⁻ hold. Beyond it: a flavour change between registered endpoints is a driven transition with two work ports and exact receipts; a decay is the Collapse on each space (<code>collapse-decay</code>); no carrier, coupling strength or branching fraction is derived here.</dd>
+<dt>3. Our mathematics</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Flavour.lean#L903"><code>Up.Flavour.Lemma.port_transfer</code></a>, with its instance <code class="np">Wholes.Lemma.laboratory_ports</code> (<a href="#p3-5">3.5</a>); <code class="np">Wholes.Closed.daughter_charges</code> (<a href="#p3-8">3.8</a>).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The carrier and its coefficient are fixed on decay observations, and neither is derived from the Geometry, Granularity or the Collapse. The receipts of a driven flavour transition need no carrier; the premise has to show that its carrier is needed beyond them.</dd>
+<dt>5. What would decide</dt><dd>BESIII's double-tag angular distributions of Λ and Λ̄; the Λ decay-time distribution.</dd></dl></div>
+
+<div class="e" id="E5"><h3>E5 · General relativity: a proper clock shared by matter and antimatter</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> General relativity gives every body at a place, matter or antimatter, the same proper time along its path: the same clock, read alike by every internal wave of the body.</dd>
+<dt>2. This document says</dt><dd>The bridge: the reversal S4 and the Hermitian energy on the real clock give the antistrange (−q, E), the strange's energy with the charge reversed. Beyond it: on the jointly continued clock (coordinate and clock both continued) the antistrange reads (iq, E), the same energy again; so the observations of equal energies on file do not carry the premise of a shared clock, and the burden is on the premise.</dd>
+<dt>3. Our mathematics</dt><dd><code class="np">Down.Anti.Lemma.signed_pair</code>, <code class="np">Down.Anti.Closed.hermitian_clock</code>, <code class="np">Down.Anti.Closed.joint_clock</code>, <code class="np">Down.Anti.Closed.real_clock</code> (<a href="#p3-10">3.10</a>).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>Each reading is defined on file and none is chosen by an observation on file. A shared clock is one choice among them that the equal-energy observations do not select; the premise adds it without a measurement that selects it.</dd>
+<dt>5. What would decide</dt><dd>A reading of an internal interval on a tagged antiparticle beside a matter reference, on a common clock.</dd></dl></div>
+
+<div class="e" id="E6"><h3>E6 · The pairing of particle and antiparticle by one symmetry</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> A particle and its antiparticle are paired by one symmetry: equal rest energies, every additive reading reversed, strangeness included.</dd>
+<dt>2. This document says</dt><dd>The bridge: S4 with the flavour reflected gives the antistrange (+1/3, Ξ<sub>F</sub> = +1). Beyond it: reading by reading, with the flavour reflected or kept, the antistrange reads Ξ<sub>F</sub> = +1, −1, or 0 on continued flavour coordinates; its charge −q or iq; its energy E or −E.</dd>
+<dt>3. Our mathematics</dt><dd><code class="np">Anti.Lemma.both_columns</code>, <code class="np">Anti.Lemma.competing_actions</code>, <code class="np">Flavour.Lemma.continued_relative</code>, <code class="np">Down.Anti.Lemma.signed_pair</code>, <code class="np">Down.Anti.Closed.real_clock</code>, <code class="np">Down.Anti.Closed.joint_clock</code>, <code class="np">Down.Anti.Closed.hermitian_clock</code> (<a href="#p3-10">3.10</a>).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The pairing selects one reading by a symmetry assumed beforehand; on file several readings are each well defined, and which one is physical is a question for observation. The premise selects without the measurement that would.</dd>
+<dt>5. What would decide</dt><dd>The signed phase of flavour mode two against mode one on a conjugate tag (SBAR-TAG), compared with the same reading on its strange partner.</dd></dl></div>
+
+<div class="e" id="E7"><h3>E7 · The up's rows: confinement, additive spins, universal free fall, a change carried at the speed of light, baryon number as an accidental symmetry</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> Confinement as a dynamical premise; quark spins that add; universality of free fall and a change of the sources carried outward at the speed of light (general relativity); baryon number as an accidental symmetry.</dd>
+<dt>2. This document says</dt><dd>The up's rows, the same statements, for the strange share: a lone strange share fails its whole-turn test (<a href="#p3-4">3.4</a>); spin belongs to the whole (<a href="#p3-5">3.5</a>); equal fall for every carrier of energy from the conservation laws (<a href="#p3-6">3.6</a>); every change at once; the baryon number kept on every admitted outcome.</dd>
+<dt>3. Our mathematics</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53"><code>wholeTurn_iff</code></a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Spin.lean#L214"><code>Up.Spin.whole_wave_no_separate_up_spin</code></a>; <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-ii">Document 6, 3.5 (ii)</a> and <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-iv">(iv)</a>: in every arrangement that does not change in time, every carrier of energy in free motion at zero velocity relative to a platform has the acceleration −C²∇ln f there; A3 item 4, every change at once (Document 5).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>As in the up's rows. For a change carried outward at a finite speed: Document 5 shows, on its hypothesis that only the bodies and light hold energy with the potential energy a function of the places at that moment, that a delayed law does not keep the amount of energy the same at every moment after such a change (its Theorem B, with the condition its Lean statement carries); the burden is on the premise of a delay.</dd>
+<dt>5. What would decide</dt><dd>The up's: free-third searches at their own exposures; the whole's angular response; bodies with different gravitational coupling let go in a measured varying tide; onsets on registered clocks at separated participants; a verified event that changes the baryon number.</dd></dl></div>
+
+<div class="e" id="E8"><h3>E8 · General relativity: the step that merges the observers' values into one causal boundary</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> General relativity takes the values that different observers read for a causal boundary to be one boundary, the same for every observer.</dd>
+<dt>2. This document says</dt><dd>Nothing about that step. The sign, admission and tag equations here compare no observer's causal boundary with another's; this document gives no test of the step.</dd>
+<dt>3. Our mathematics</dt><dd>None of 3.1 to 3.10 contains a causal boundary. Each observer's own boundary is carried by Part I (<code>own_length_surface_of_every_observer</code>, <code>General/CausalBoundary.lean</code>).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>As Part I sets it: each observer has its own causal boundary at a finite value of the integral of f · dr; the merging step is the premise's to carry. Nothing here lifts that burden or adds to it.</dd>
+<dt>5. What would decide</dt><dd>None named here: kaon and hyperon tag readings cannot decide where an observer's causal boundary is.</dd></dl></div>
+
+</main></body></html>

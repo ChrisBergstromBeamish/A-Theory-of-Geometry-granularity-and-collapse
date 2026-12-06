@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The complete quantum theory of electrostatics (unify-electrostatics, first pass)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#77756f;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#c9d2db;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf;
+  --plus:#2f5d8a; --minus:#b0412e; --zero:#6f6d67; --owed:#8a5a12;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+    --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a; --owed:#e6b86a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+  --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a; --owed:#e6b86a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+p{margin:0 0 14px}
+.art-top{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.art-index{font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin:0 0 10px}
+.art-title{font-size:27px;line-height:1.25;margin:0 0 14px;font-weight:700}
+.sub{color:var(--ink2);margin:0 0 22px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--open);background:var(--open-bg);border-radius:6px;padding:8px 12px;margin:0 0 22px}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:18px 22px 12px;font-size:17px;margin:0 0 14px}
+.claim p{margin:0 0 10px}
+ol.arg{margin:0 0 10px;padding-left:24px}
+ol.arg li{margin:0 0 8px}
+.m{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.scope{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:14px 0 6px;font-size:15px;color:var(--ink2)}
+dl.scope dt{font:600 12.5px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+dl.scope dd{margin:0}
+nav.art-toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px;font-size:15.5px;margin:28px 0 34px}
+nav.art-toc ol{margin:6px 0 0;padding-left:22px}
+nav.art-toc li{margin:2px 0}
+h2.art-h{display:block;font:700 25px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;color:var(--ink);border-top:3px solid var(--accent);padding-top:16px;margin:60px 0 6px}
+h2.art-h .sn{color:var(--accent);margin-right:10px}
+.art-lb{font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+h3{font:600 16.5px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:22px 0 8px;color:var(--ink)}
+.pt{display:grid;grid-template-columns:50px 1fr;gap:4px 12px;margin:0 0 16px}
+.pt .k{font:700 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent)}
+.pt h3{margin:0 0 4px}
+.pt p{margin:0 0 8px}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px 8px;margin:0 0 20px}
+.blk>h3{margin:0 0 10px;font-size:17px}
+.blk>h3 .k{color:var(--accent);margin-right:8px}
+.lbl{font-size:15px;color:var(--ink2);margin:0 0 10px}
+.label{font:600 11.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 5px;white-space:nowrap}
+.owed{color:var(--owed);font-weight:600}
+h2.dep{font:700 22px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;color:var(--ink);display:block;margin:34px 0 6px;border-top:3px solid var(--minus);padding-top:14px}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 16px 4px;margin:0 0 14px}
+.e>h3{margin:0 0 8px;font-size:16.5px}
+.e>h3 .k{color:var(--minus);margin-right:8px}
+dl.e5{display:grid;grid-template-columns:170px 1fr;gap:6px 14px;margin:0 0 8px;font-size:15.5px}
+dl.e5 dt{font:600 12.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted)}
+dl.e5 dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0 0 18px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:600 12px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+.wrap{overflow-x:auto}
+.io{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;margin:0 0 10px;font-size:15.5px}
+.io>dt{font:600 12.5px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.io>dd{margin:0;min-width:0}
+ol.pc{font:14px/1.55 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px 10px 38px;margin:4px 0 14px;overflow-x:auto}
+ol.pc li{margin:0 0 3px}
+code{font:13.5px ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;overflow-wrap:anywhere}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px 6px;min-width:0;margin:0 0 16px}
+.card h3{margin:0 0 6px;overflow-wrap:anywhere;font:600 14.5px/1.4 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+.card .gl{font-size:14.5px;color:var(--ink2);margin:0 0 6px}
+.card .cp{margin:0 0 8px;font-size:14.5px;overflow-wrap:anywhere}
+pre.src{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 6px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font:12.5px/1.45 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+ul.plain{padding-left:20px;margin:0 0 14px}
+ul.plain li{margin:0 0 8px}
+ol.steps{padding-left:28px;margin:0 0 14px}
+ol.steps li{margin:0 0 8px}
+p.obj{font-style:italic;margin:0 0 4px}
+.ans{margin:0 0 16px;font-size:15.5px}
+.pill{display:inline-block;font:600 11.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.pill.fixed{color:var(--fixed);background:var(--fixed-bg)}
+.pill.open{color:var(--open);background:var(--open-bg)}
+.note{font-size:15px;color:var(--ink2)}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+/* drawing classes */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:11.5px;opacity:.85}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1;fill:none}
+.ink{stroke:var(--ink);fill:none;stroke-width:1.4}
+.thin{stroke:var(--ink);fill:none;stroke-width:1}
+.dash{stroke:var(--owed);fill:none;stroke-width:1.6;stroke-dasharray:6 5}
+.box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.2}
+.boxo{fill:var(--open-bg);stroke:var(--owed);stroke-width:1.4;stroke-dasharray:6 4}
+.boxc{fill:var(--bg);stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3}
+.wp{fill:var(--plus);fill-opacity:.16;stroke:var(--plus);stroke-width:1.4}
+.wm{fill:var(--minus);fill-opacity:.16;stroke:var(--minus);stroke-width:1.4}
+.wr{fill:var(--accent);fill-opacity:.10;stroke:var(--accent);stroke-width:1.8}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-acc{fill:var(--accent)} .f-ink{fill:var(--ink)} .f-owed{fill:var(--owed)}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-acc{stroke:var(--accent)}
+.arr{stroke:var(--accent);stroke-width:2.4;fill:none;stroke-linecap:round}
+.arrp{stroke:var(--plus);stroke-width:2.4;fill:none;stroke-linecap:round}
+.arrm{stroke:var(--minus);stroke-width:2.4;fill:none;stroke-linecap:round}
+.arrk{stroke:var(--ink);stroke-width:2.6;fill:none;stroke-linecap:round}
+.band{fill:var(--fixed);fill-opacity:.14;stroke:var(--fixed);stroke-width:1;stroke-dasharray:4 3}
+.dot{fill:var(--accent)}
+.hollow{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.still{display:none}
+.tl{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.lt{stroke:var(--fixed);stroke-width:2.2;fill:none;stroke-dasharray:3 4}
+.lvl{stroke:var(--accent);stroke-width:1.6;fill:none}
+@media (prefers-reduced-motion: reduce){ .anim{display:none} .still{display:inline} }
+@media (max-width:640px){
+  .art-title{font-size:23px}
+  dl.scope,dl.e5,.io{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main>
+
+
+<p class="art-top">Part V · full unification of general relativity and the quantum forces · <code>unify-electrostatics</code></p>
+<p class="art-index">Index entry: <b>The complete quantum theory of electrostatics.</b></p>
+<h1 class="art-title" id="title">Toward the Complete Quantum Theory of Electrostatics: On the Standing-Wave Axiom Every Charge Is a Whole Number of Steps κ<sub>Q</sub>ħ, the Same at Every Clock Rate; the Static Force Between N Charges Is the Offset of the Collapse's Odds, Observed to Go as the First Power of Each Charge, With One Measured Strength; Where the Local Factor Is Set by the Arrangement at the Moment, a Change at Any Charge Acts at Every Other Charge From the Moment of the Change Wherever the Rate It Gives There Is Not Zero; Bound Levels, Moving Charges and Light Each Stop at a Named Input</h1>
+<p class="sub">This page gathers what the theory of the three objects (the Geometry, Granularity and the Collapse) holds today about electric charges: the charge itself, the force between charges held still, its strength, when a change of it acts, and the routes to bound levels, to moving charges and to light. Each result is cited from the place that carries it, at that place's strength. Nothing here is a complete theory yet: each route that is not yet carried is followed to the input at which it stops, and that input is named.</p>
+<p class="state" id="state">Working document, first pass, Sunday 6 December 2026. Built from the specification (<a href="SPEC.md">SPEC.md</a>, its second part) and from the pages and derivations it cites. Nothing is derived new here, and no proof of any kind is written: the author holds every proof until every article of the index is built (6 December 2026). No review of this page and no edit round yet.</p>
+
+<div class="claim" id="claim">
+<p><b>The claim</b> (in words; not load bearing). A charge is a whole number of one step, and that number reads the same on every clock. The force between charges held still is the offset of the centre of the Collapse's odds from each wave's own centre; its sign table, the empty inside of a charged shell and the bound on every offset are exact on file, and measurements read at their primary sources show that the force goes as the first power of each charge. One measured number, α, gives the strength. Where the local factor that the odds read is set by the arrangement at each moment, a change at any charge starts to act at every other charge at the moment of the change, not after the time light takes between them; light itself moves at C, and the two are kept apart. Three things are not yet carried: which local factor the overlapping waves of the charges set (so the force's exact form), how a wave moves between collapses (so bound levels and light's own law of motion), and how the overlap of moving charges over their whole histories gives their force. Each stops at a named input; none is a conflict with an observation.</p>
+<p><b>Exactly</b> (load bearing):</p>
+<ol class="arg">
+<li><a href="#p3-1">3.1</a> (cited) On the standing-wave axiom, for every whole that makes its own trips on the electric space: J<sub>Q</sub> ∈ ħℤ, so q = κ<sub>Q</sub>J<sub>Q</sub> ∈ κ<sub>Q</sub>ħℤ and every nonzero charge has |q| ≥ κ<sub>Q</sub>ħ; between collapses a whole's J<sub>Q</sub> is constant; and on a clock of every rate f &gt; 0 of the space's clock, E′ = fE, J′ = J and q′ = q, mode by mode.</li>
+<li><a href="#p3-2">3.2</a> (cited from <code>force-electrostatic-overlap</code>) For every receiver among N charged waves, every share p ≥ 0 on a finite set of its options and every local factor w ≥ 0 with Σpw &gt; 0: <span class="m">offset = Cov<sub>p</sub>(x, w)/E<sub>p</sub>[w]</span>, zero where w is the same at every occupied option and never beyond the wave's own reach; like charges repelling and opposite charges attracting holds exactly when the part of the offset odd in both signs exceeds four signed sums of the other parts; and a factor that is a function of place gives no offset to any share in a region exactly when it is the same throughout the region.</li>
+<li><a href="#p3-2">3.2</a> (OBSERVED) At one source and one separation the force on a receiver goes as the first power of the source's charge (a three-ion string with its middle ion changed from charge e to 2e: force ratio 1.964, from 1.823 to 2.112, against 2 for the first power and √2 for the root) and of the receiver's charge (one oil drop, its charge doubled: mean ratio 1.998). So the force's dependence on the charges is the product q<sub>a</sub>q<sub>b</sub>, read at the primary sources; the string's reading passes through the separation law r⁻² (IMPORT; r⁻¹·⁹ or r⁻²·¹ move the ratio over 1.936 to 1.994), and the drop's rests on every caught ion adding the same charge (UNTRACED).</li>
+<li><a href="#p3-3">3.3</a> (mathematics; an identity of units) For every e ≠ 0, ħ &gt; 0, C &gt; 0 and every α, k, n, m with α = ke²/(ħC): k = αħC/e² and k(en)(em) = αħCnm. The strength is anchored on a measured value, α⁻¹ = 137.035 999 177(21) (CODATA 2022).</li>
+<li><a href="#p3-7">3.7</a> (DERIVED, checked and fixed; proved in scratch) For every quantity G<sub>j</sub> at a site j that the arrangement sets at the moment, and every change at site i at the moment T<sub>0</sub> that keeps the places: the difference it makes at j is zero at T<sub>0</sub> and has, just after T<sub>0</sub>, the rate J<sub>j</sub>, the derivative of G<sub>j</sub> along the change; where J<sub>j</sub> ≠ 0 it is not zero at any moment of some interval just after T<sub>0</sub>. Under the at-once law every onset at j is at T<sub>0</sub>; under the premise that a change acts at j only when light from it reaches j, the onset is at T<sub>0</sub> + D<sub>ij</sub>. Read for the electric force: wherever the electric local factor is set by the arrangement at the moment, a change at any charge acts at every other charge from T<sub>0</sub>.</li>
+<li><a href="#p3-4">3.4</a> to <a href="#p3-6">3.6</a> (<span class="owed">owed</span>) The bound levels of opposite charges (card Q-3) wait on the wave's motion between collapses and on the local factor (card E-3); the force between moving charges (card Q-4) waits on the local factor and on how a pairing that reads the charge changes with the other charges' places; the inventory of light across emission, flight and taking up (card Q-6) is the instance for light of <code>force-carrying-excitation</code>'s card X-2, which is owed, and it stops where the Collapse's workings begin.</li>
+<li><a href="#p3-8">3.8</a> (a label of the comparison) Every value that quantum electrodynamics computes enters as OBSERVED through a QED model: a constraint the theory is checked against, never a premise.</li>
+</ol>
+<p>The class of every statement: N charged wholes in any arrangement, every finite wave, every observer with its own clock; no number of charges fixed and no place singled out. No region named by L enters any hypothesis: there is no difference between inside and outside L.</p>
+<p><b>In plain words</b> (not load bearing). Charge comes in whole steps, and the step is the same for every clock. When the Collapse picks where a charged particle is found, the odds lean, and the lean is the force; we know exactly what the lean has to do, and measurements show that doubling either charge doubles it. One measured number sets how strong it is. When any charge moves, the lean at every other charge, wherever the arrangement at each moment sets it, changes at that very moment, while light still moves at C. What we do not yet know is which lean the overlapping waves make, how a wave moves between collapses, and how moving charges act on each other; each of these is named, with what it waits for.</p>
+</div>
+
+<dl class="scope" id="header">
+<dt>Requires</dt><dd><code>force-electrostatic-overlap</code> (the static offset and its sign table, card E-3 owed there); <code>space-charge</code>, <code>unit-electric-charge</code>, <code>pattern-charge</code> (the charge and which charges occur); <code>space-charge-coupling</code> (the family U = J<sub>Q</sub>Ω, card e1); <code>force-gravity-overlap</code> (the offset, card F-2; the step to an acceleration, card F-4); <code>momentum</code>; <code>wf-born-rule</code> (the Collapse's one odds); <code>force-carrying-excitation</code> (card X-2); <code>attr-magnetism</code>; <code>geometry-where-when-what</code> (the overlap as a quantity); <code>gr-doc5-at-once</code> (every change acts at once; the onset at a separated site); the answer to question A4 (the wave's motion between collapses) for 3.4 and for light's law of motion.</dd>
+<dt>Already proved</dt><dd>Called, never restated: <code>turning_const_of_whole</code>, <code>clockChange_modal</code>, <code>mirror_modal</code> (placed, reviewed); <code>wave_exists_iff_wholeTurn</code>, <code>whole_turn_charge</code>, <code>offset_eq</code>, <code>at_once_from_energy</code>, <code>delayed_law_breaks_energy</code>, <code>moving_observer_reads</code>, <code>photon_momentum</code>, <code>light_path</code> (public); <code>electric_strength</code>, <code>alpha_inverse</code> (patterns root, not public, not gate-checked); the frozen statements of <code>force-electrostatic-overlap</code> and the onset cards of DERIVE-ONSET (proved in scratch). Statuses in <a href="#s5">Section 5</a>.</dd>
+<dt>Proves here</dt><dd>Nothing yet: every proof waits for the batch after every article is built. Cards held here (<a href="#s4">Section 4</a>): Q-1 (a call chain), Q-2 (the gate check of <code>electric_strength</code>), Q-3, Q-4, Q-5, Q-6 (the instance for light of X-2) and Q-7 (the onset target, an instance of DERIVE-ONSET's fourth result).</dd>
+<dt>Exports</dt><dd>None yet. The onset reading of 3.7 and the observation that would decide it are named for <code>attr-magnetism</code> (its E4) and <code>force-carrying-excitation</code> (its E1).</dd>
+<dt>Gate report</dt><dd>New proofs, general: N = 4 (Q-3, Q-4, Q-5, Q-7), with one call chain (Q-1), one re-gate (Q-2) and one instance (Q-6); Q-7 may become a one-line instance (<a href="#s4-7">4.7</a>); specific: S = 0; worked examples W = 0; toy calculations T = 0.</dd>
+</dl>
+
+<nav class="art-toc" aria-label="Contents">
+<b>Contents</b>
+<ol start="0">
+<li><a href="#against">Exactly where this goes against established physics</a></li>
+<li><a href="#s1">Introduction, with pictures</a></li>
+<li><a href="#s2">The points, in prose</a></li>
+<li><a href="#s3">The mathematics of each point</a></li>
+<li><a href="#s4">The Lean proof chain</a></li>
+<li><a href="#s5">The Lean proofs: links, status, gaps and plans</a></li>
+<li><a href="#s6">Definitions</a></li>
+<li><a href="#s7">Everything else: the derivation in outline, what is not yet understood, premises and laws</a></li>
+</ol>
+<p>Appendices: <a href="#appxA">A. Objections, each with the place that answers it</a> · <a href="#appxB">B. What is shown and what is not yet shown</a></p>
+</nav>
+
+
+<h2 class="dep" id="against">Exactly where this goes against established physics</h2>
+<p class="lbl">Each block states a premise of established physics as its authors hold it (IMPORT, the comparison side), what this document says (the bridge first, then the extension), the mathematics that carries it, why the burden is on the premise, and the observation that would decide. Agreement with established physics is never a result here.</p>
+
+<div class="e" id="E1"><h3><span class="k">E1</span>Coulomb's law at every separation</h3><dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> Two charges held still act on each other along the line between them, in proportion to the product of their charges and to the inverse square of their separation, F = q<sub>A</sub>q<sub>B</sub>/(4πε<sub>0</sub>d²), at every separation d &gt; 0 (Coulomb, Second Memoir of 1785, as its recapitulation states it; the memoir carries no measurement of the charge dependence).</dd>
+<dt>2. This document says</dt><dd>Bridge: the product of the charges is now OBSERVED at its primary sources (<a href="#p3-2">3.2</a>, DO-11); the inverse square at laboratory separations is OBSERVED through the null inside a charged shell, which the first part reads exactly as a factor that is the same throughout the inside. Extension: every offset stays inside the wave's own reach at every separation, coincidence included, so the point source continued down to d = 0 is not carried.</dd>
+<dt>3. Our mathematics</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L306">offset_eq</a> (public); card F-2 (iv), frozen in <code>force-gravity-overlap</code>; card E-5, to come; LF-2 <code>offset_zero_on_region_iff_factor_const</code> (frozen, proved in scratch; <a href="../force-electrostatic-overlap/force-electrostatic-overlap.html#p3-5">the first part, 3.5</a>); <code>bounded_overlap_excludes_inverse</code> (patterns root, not gate-checked): no wave of finite norm has an overlap with its translate equal to k/r + b, k ≠ 0, at every r &gt; 0.</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The premise continues a point source below the reach of the charges' waves; nothing on file reads the force there. Where the waves overlap, the offset is bounded by mathematics, so the burden is on the point source continued to coincidence.</dd>
+<dt>5. What would decide</dt><dd>A force read where the charges' waves overlap. No such observation is named yet. Coulomb's halving experiment of 1786 does not decide the charge dependence: it infers equal sharing from the product law itself.</dd>
+</dl></div>
+
+<div class="e" id="E2"><h3><span class="k">E2</span>Maxwell's retarded action</h3><dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> A change in any charge's motion acts on another charge only after the separation divided by C (the retarded potentials of Liénard and Wiechert); in between, the energy and momentum are held by E and B.</dd>
+<dt>2. This document says</dt><dd>Bridge: in every arrangement held still, a delayed law and an at-once law give the same force, since the delay acts on nothing; the carrier on this side is the first part's static offset, through card E-4 (owed). Extension: every change acts at once (axiom A3.4; Part I's Document 5); wherever the local factor is set by the arrangement at the moment, the onset of a change at another charge is at the moment of the change (<a href="#p3-7">3.7</a>). Light moves at C. The two readings are carried separately and never merged.</dd>
+<dt>3. Our mathematics</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L484">at_once_from_energy</a> (Theorem A, reviewed) on the hypotheses H1, H2, H4 and the untraced H5 and V0; <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L595">delayed_law_breaks_energy</a> (Theorem B, reviewed); DERIVE-ONSET, results 1, 4 and 5 (checked and fixed; cards proved in scratch, held for freeze round 4).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>By Theorem B, wherever a change alters, by more than one common acceleration, what the arrangement gives the parts of another body, a delayed law keeps the amount of energy the same at every moment only if something besides the bodies and light holds energy (the hypothesis H1 fails). Maxwell's account gives that entry to E and B. The burden is on the premise that a disturbance moving at C carries the force.</dd>
+<dt>5. What would decide</dt><dd>The onset timing (DO-4 ONSET, not yet made): at a charge j, the jump of the rate of what an instrument registers, read at the change's moment on j's own clock, against the light from the change read on the same clock. Over the window from T<sub>0</sub> to T<sub>0</sub> + D<sub>ij</sub> the two readings differ by exactly the difference the change makes at j, bounded below by card OS-4 (DERIVE-ONSET, result 5).</dd>
+</dl></div>
+
+<div class="e" id="E3"><h3><span class="k">E3</span>Quantum electrodynamics</h3><dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> The quantized interaction of charges and light, with α as its coupling; it computes, among other values, the electron's magnetic moment, the shift of hydrogen's levels named after Lamb, and the change of α with energy. Its charge comes in units by assignment, and its force is an exchange carried at C.</dd>
+<dt>2. This document says</dt><dd>Bridge: each value it computes enters as OBSERVED through a QED model, a constraint on cards Q-3 and Q-5 (<a href="#p3-8">3.8</a>). No reduction of this theory to QED's values is carried yet. Extension: the charge comes in whole steps from the electric space's standing waves; the force is the offset of the Collapse's odds, acting at once; every offset is bounded at coincidence.</dd>
+<dt>3. Our mathematics</dt><dd>The carriers of <a href="#p3-1">3.1</a> (whole steps; the same at every clock rate), of <a href="#p3-2">3.2</a> (the offset and its bound) and of <a href="#p3-7">3.7</a> (the onset).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>QED takes the unit of charge and the exchange at C as given. Here the unit follows from the standing-wave axiom with one anchor, and a delayed exchange is what Theorem B puts the burden on (E2). Where a value computed through QED and a value of this theory differ, the burden is on QED's premise, not on the observation and not on this document.</dd>
+<dt>5. What would decide</dt><dd>The onset timing of E2; and, once cards Q-3 and Q-5 exist, the measured levels and moments read at their primary sources (not yet read here) against them.</dd>
+</dl></div>
+
+<div class="e" id="E4"><h3><span class="k">E4</span>Where the electric energy sits as a source of curvature</h3><dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> In Einstein and Maxwell's account the electric energy is distributed through all of space, ε<sub>0</sub>|E|²/2 per unit volume (for every pair of charges an interaction part ε<sub>0</sub>E<sub>A</sub>·E<sub>B</sub> at every place), and its stress-energy stands beside matter's as a source of curvature; each charge's rest energy is the same at every place, and the charge enters the source only through an energy that the charge sets.</dd>
+<dt>2. This document says</dt><dd>Bridge: the curvature total of every region of M3,1 that holds the whole support of the placement holds the pair's potential energy once (axiom A3.1 with law (T) through totals). Extension: conservation fixes those totals and not the placement inside them; Maxwell's placement is one of the placements A3.1 allows, and it holds the pair's energy once only over all of space. A charged whole's electric energy has a floor and is not set by its charge (<code>space-charge</code>, its E1).</dd>
+<dt>3. Our mathematics</dt><dd>DERIVE-OVERLAP, OV-5 (1) to (6), checked and fixed (<a href="../geometry-where-when-what/derive/DERIVE-OVERLAP.md">the derivation</a>): the overlap's energy as a function of the overlap, and the general counterexample to "conservation fixes the placement"; <code>space-charge</code> 3.6 (the floor, reviewed).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>A3.1 and A3.2 read only the amount inside each region; the premise that Maxwell's placement, read for the clock-rate totals, is the one is not needed by them, so the burden is on that premise; and on the premise that the electric part of a source is set by its charge (DO-8, held by <code>space-charge</code>).</dd>
+<dt>5. What would decide</dt><dd>The curvature totals of regions that cut the support of the placement, read from the holding accelerations of observers on platforms on each region's boundary (defined; not yet shown performable: no arrangement on file has an electric binding that is a large share of its amount); and DO-8.</dd>
+</dl></div>
+
+<div class="e" id="E5"><h3><span class="k">E5</span>The force on a moving charge as a law added to the motion</h3><dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> The force on a charge is q(E + V × B), a law added to the motion, with dP/dt equal to the force; for slow motion, F = ma.</dd>
+<dt>2. This document says</dt><dd>Bridge: on the named premise P7 (UNTRACED: the charge comparison extends from the internal clock to paths in M3,1 as one comparison), the centre's momentum changes by q(E + V × B) on every path at every speed (<a href="../attr-magnetism/attr-magnetism.html#p3-3"><code>attr-magnetism</code> 3.3</a>). Extension: the force is the offset of the Collapse's odds; momentum, linear and angular, comes from the Collapse and Granularity; neither the Lorentz law nor F = ma is a premise of any result here.</dd>
+<dt>3. Our mathematics</dt><dd><code>receiver_centre_fixed_controls</code> (proved, review pending): as the charge-coupling family is built, nothing moves a charged centre through its charge; <code>path_comparison_centre_force</code>, <code>calibrated_momentum_rate</code> (proved in scratch, on P7); <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Motion.lean#L592">moving_observer_reads</a> (public): a moving observer's clock rate is f/γ.</dd>
+<dt>4. Why the burden is on the premise</dt><dd>A law added to the motion is a premise that names no object it comes from; here every force is to come from the offset, and momentum from the Collapse and Granularity (central insight 4). The burden is on the added law; measured moments and bent tracks are constraints and anchors for cards Q-4 and Q-5, never a law.</dd>
+<dt>5. What would decide</dt><dd>Card Q-4 against bent charged tracks at every speed, and card Q-5 against one species' measured moment, checked on a second; the onset of a magnetic response at a distance after a change of current (DO-4 ONSET).</dd>
+</dl></div>
+
+
+<h2 class="art-h" id="s1"><span class="sn">1</span>Introduction, with pictures</h2>
+<p class="art-lb">Not load bearing · the idea in plain words, the formula, the pictures</p>
+
+<p>The author asked for this document on 30 November 2026. The author (30 November 2026): "Let's write a LEAN document with the full qauntum theory of the electrostatic force. I think our geometry supports it." On 4 December he named it among the theories to be specified. The author (4 December 2026): "confirming that it is the specifications for the full electrostatic, full weak and full strong force quantum theories." No prose of his is approved for this page yet; every sentence below that is not in quotation marks is the page's own, and his words are hints.</p>
+
+<p><b>The idea.</b> Every particle is a standing wave. On the electric space K<sub>Q</sub>, one of the internal spaces of the Geometry, the wave turns; the amount by which it turns is its action J<sub>Q</sub>, and its charge is that action read in electric units, <span class="m">q = κ<sub>Q</sub>J<sub>Q</sub></span>. The standing-wave axiom makes J<sub>Q</sub> a whole number of steps ħ, so every charge is a whole number of one step κ<sub>Q</sub>ħ. A collapse keeps the charge, and a clock that runs at another rate reads the same charge. That much is carried (<a href="#p3-1">3.1</a>).</p>
+
+<p><b>The force.</b> A force is the offset of the centre of the Collapse's odds from the wave's own centre. The odds of each option are the wave's share there times a local factor; where the factor is larger the odds lean, and the lean is the force. For electric charges, the first part of this theory (<a href="../force-electrostatic-overlap/force-electrostatic-overlap.html"><code>force-electrostatic-overlap</code></a>) holds exactly what that factor must do: like charges repel and opposite charges attract exactly when one part of the lean beats four signed sums of the others; inside a charged shell the factor must be flat; every lean stays inside the wave's own reach. Measurements read at their primary sources now show that the lean goes as the first power of each charge. Which factor the overlapping waves of the charges set is the one thing that part still owes (card E-3, <a href="#p3-2">3.2</a>).</p>
+
+<p><b>The strength and the moment of acting.</b> One measured number, α, gives the strength, through an identity of units (<a href="#p3-3">3.3</a>). And every change acts at once: where the local factor is set by the arrangement at each moment, a change at any charge acts at every other charge from that very moment, while the light from the change moves at C and reaches the other charge later (<a href="#p3-7">3.7</a>, Figure 3).</p>
+
+<p><b>What is not yet carried.</b> Bound levels, moving charges and light each need something that is not yet on file: the wave's motion between collapses (the author's question A4), the local factor E-3, and how a pairing that reads the charge changes with the other charges' places. Figure 1 shows the whole document as a map; the dashed boxes are owed.</p>
+
+<figure id="fig1">
+<p class="figtitle">Figure 1 · The document as a map: what is carried, what is owed</p>
+<svg viewBox="0 0 820 430" role="img" aria-labelledby="fig1t fig1d">
+<title id="fig1t">The map of the document</title>
+<desc id="fig1d">Boxes for the eight points. Solid boxes are carried on file: the charge in whole steps, the strength, the static offset with its sign table, the onset at once, the label for values computed through a QED model. Dashed boxes are owed: the local factor E-3, bound levels, moving charges and the inventory of light. Arrows show which point uses which.</desc>
+<defs><marker id="f1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<rect class="box" x="20" y="16" width="380" height="62" rx="6"/>
+<text class="t-h" x="34" y="40">3.1 Charge</text>
+<text class="t-l" x="34" y="62">whole steps κ<tspan baseline-shift="sub" font-size="10">Q</tspan>ħ; the same at every clock rate</text>
+<rect class="box" x="420" y="16" width="380" height="62" rx="6"/>
+<text class="t-h" x="434" y="40">3.3 One strength</text>
+<text class="t-l" x="434" y="62">k = αħC/e², α a measured anchor</text>
+<rect class="box" x="20" y="116" width="520" height="80" rx="6"/>
+<text class="t-h" x="34" y="140">3.2 The static force: the offset of the odds</text>
+<text class="t-l" x="34" y="162">sign table, flat factor in a shell, bound: exact</text>
+<text class="t-l" x="34" y="182">first power in each charge: OBSERVED</text>
+<rect class="boxo" x="560" y="116" width="240" height="80" rx="6"/>
+<text class="t-h f-owed" x="574" y="140">E-3: the local factor</text>
+<text class="t-l" x="574" y="162">set by the overlap of the</text>
+<text class="t-l" x="574" y="182">charges' waves: owed</text>
+<line class="thin" x1="210" y1="78" x2="210" y2="112" marker-end="url(#f1a)"/>
+<line class="thin" x1="610" y1="78" x2="440" y2="112" marker-end="url(#f1a)"/>
+<line class="dash" x1="558" y1="156" x2="544" y2="156"/>
+<rect class="box" x="20" y="236" width="250" height="70" rx="6"/>
+<text class="t-h" x="34" y="260">3.7 The onset</text>
+<text class="t-l" x="34" y="282">at once, at every other charge</text>
+<rect class="boxo" x="285" y="236" width="250" height="70" rx="6"/>
+<text class="t-h f-owed" x="299" y="260">3.6 Light</text>
+<text class="t-l" x="299" y="282">moves at C; inventory owed</text>
+<rect class="boxc" x="550" y="236" width="250" height="70" rx="6"/>
+<text class="t-h" x="564" y="260">3.8 QED's values</text>
+<text class="t-l" x="564" y="282">constraints, never premises</text>
+<rect class="boxo" x="20" y="346" width="380" height="70" rx="6"/>
+<text class="t-h f-owed" x="34" y="370">3.4 Bound levels</text>
+<text class="t-l" x="34" y="392">wait on A4 and on E-3</text>
+<rect class="boxo" x="420" y="346" width="380" height="70" rx="6"/>
+<text class="t-h f-owed" x="434" y="370">3.5 Moving charges</text>
+<text class="t-l" x="434" y="392">wait on E-3 and the pairing's law of change</text>
+<line class="thin" x1="145" y1="196" x2="145" y2="232" marker-end="url(#f1a)"/>
+<line class="thin" x1="410" y1="196" x2="410" y2="232" marker-end="url(#f1a)"/>
+<line class="thin" x1="277" y1="196" x2="277" y2="342" marker-end="url(#f1a)"/>
+<line class="thin" x1="530" y1="196" x2="542" y2="342" marker-end="url(#f1a)"/>
+<line class="dash" x1="700" y1="306" x2="700" y2="342"/>
+<line class="dash" x1="620" y1="306" x2="380" y2="342"/>
+</svg>
+<figcaption>Solid boxes: carried on file, each at the strength of its carrier. Dashed boxes: owed, each waiting on the input named in it. The dashed lines from 3.8 mark that QED's values enter 3.4 and 3.5 only as constraints.</figcaption>
+</figure>
+
+<p><b>Moving charges, as the author pointed.</b> For the force between moving charges the author's hint is the overlap of the two waves over their whole histories. The author (16 November 2026): "Let's make sure we do the overlap using the integral of the overlap of the two particles from t=-infinite to + infinity. As it speeds up, the overlap between the two at t-1, t-2 etc or t+1, t+2, t+3 etc. will be greater." (His words were written about gravity and speed; the specification takes them as the hint for card Q-4.) Figure 2 shows what is to be summed; the sum and what it gives are owed.</p>
+
+<figure id="fig2">
+<p class="figtitle">Figure 2 · Charges in relative motion, and their overlap over the whole history (card Q-4: owed)</p>
+<svg viewBox="0 0 820 300" role="img" aria-labelledby="fig2t fig2d">
+<title id="fig2t">The overlap of moving charges over their histories</title>
+<desc id="fig2d">A charge's wave stands at the centre of a strip of space; another charge's wave moves through the strip from left to right. Below, a curve over time shows the overlap of the two waves at each moment, largest when they pass; the area under the whole curve, from the far past to the far future, is the quantity the author's hint names. The sum and what force it gives are owed.</desc>
+<rect class="plane" x="20" y="20" width="780" height="150" rx="6"/>
+<text class="t-s" x="30" y="38">a slice of M3 at each moment</text>
+<circle class="wp" cx="410" cy="95" r="46"/>
+<circle class="dot" cx="410" cy="95" r="4"/>
+<text class="t-l" x="394" y="160">charge a</text>
+<g class="anim">
+<circle class="wm" cx="80" cy="95" r="46"><animate attributeName="cx" values="80;740;80" dur="10s" repeatCount="indefinite"/></circle>
+<circle class="f-minus" cx="80" cy="95" r="4"><animate attributeName="cx" values="80;740;80" dur="10s" repeatCount="indefinite"/></circle>
+</g>
+<g class="still">
+<circle class="wm" cx="150" cy="95" r="46" opacity=".35"/>
+<circle class="wm" cx="300" cy="95" r="46" opacity=".6"/>
+<circle class="wm" cx="520" cy="95" r="46" opacity=".6"/>
+<circle class="wm" cx="670" cy="95" r="46" opacity=".35"/>
+</g>
+<text class="t-l" x="640" y="160">charge b, moving</text>
+<line class="tl" x1="60" y1="270" x2="780" y2="270"/>
+<text class="t-s" x="770" y="288">t</text>
+<path class="ink" d="M60,268 C300,268 340,190 410,190 C480,190 520,268 760,268"/>
+<path class="wr" d="M60,268 C300,268 340,190 410,190 C480,190 520,268 760,268 Z" opacity=".5"/>
+<text class="t-s" x="130" y="214">the overlap at each moment</text>
+<text class="t-s" x="70" y="258">t → −∞</text>
+<text class="t-s" x="700" y="258">t → +∞</text>
+<text class="t-h f-owed" x="560" y="206">summed over every moment: owed</text>
+</svg>
+<figcaption>The moving wave is animated; with reduced motion, four of its positions are shown faded. The curve below is drawn, not computed: its form and what force its sum gives are card Q-4, which waits on the local factor E-3 and on how a pairing that reads the charge changes with the other charges' places.</figcaption>
+</figure>
+
+<figure id="fig3">
+<p class="figtitle">Figure 3 · When a change at any charge acts at another: at once, and light at C</p>
+<svg viewBox="0 0 820 280" role="img" aria-labelledby="fig3t fig3d">
+<title id="fig3t">The onset at another charge, and the light from the change</title>
+<desc id="fig3d">A time line for charge i and a time line for charge j. A change happens at charge i at the moment T zero. On the time line of charge j, a filled mark at the same moment shows the onset of the change of what acts there, under the at-once law. A dashed line shows light from the change; it reaches charge j later, at T zero plus D i j. Between the two marks on charge j's line is the window in which the two readings differ, which the onset observation would decide.</desc>
+<defs><marker id="f3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<text class="t-h" x="20" y="74">charge i</text>
+<text class="t-h" x="20" y="184">charge j</text>
+<line class="tl" x1="110" y1="70" x2="790" y2="70" marker-end="url(#f3a)"/>
+<line class="tl" x1="110" y1="180" x2="790" y2="180" marker-end="url(#f3a)"/>
+<text class="t-s" x="770" y="60">T<tspan baseline-shift="sub" font-size="9">C</tspan></text>
+<line class="arrk" x1="250" y1="58" x2="250" y2="82"/>
+<text class="t-l" x="200" y="46">a change at T₀</text>
+<circle class="dot" cx="250" cy="180" r="7"/>
+<text class="t-l" x="150" y="214">onset at T₀ (at once)</text>
+<line class="lt" x1="250" y1="70" x2="540" y2="180"/>
+<text class="t-s" x="400" y="112">light from the change, moving at C</text>
+<circle class="hollow" cx="540" cy="180" r="7"/>
+<text class="t-l" x="500" y="214">light reaches j: T₀ + D<tspan baseline-shift="sub" font-size="10">ij</tspan></text>
+<path class="band" d="M256,236 L534,236 L534,246 L256,246 Z"/>
+<text class="t-s" x="256" y="266">the window: the two readings differ here; the onset observation decides</text>
+</svg>
+<figcaption>On the at-once law (DERIVE-ONSET, results 1 and 4) the change at i acts at j from T₀, wherever its rate there is not zero. Under the premise that a change acts at j only when light from it reaches j, the onset would be at T₀ + D<sub>ij</sub>. Light itself moves at C in both readings; the two are kept apart (<a href="#p3-7">3.7</a>).</figcaption>
+</figure>
+
+<figure id="fig4">
+<p class="figtitle">Figure 4 · Bound levels (owed) and the bridge from QED's values to constraints</p>
+<svg viewBox="0 0 820 300" role="img" aria-labelledby="fig4t fig4d">
+<title id="fig4t">Bound levels as standing waves, and QED's values as constraints</title>
+<desc id="fig4d">Left: opposite charges held together; its levels are to be the standing waves of the pair's wave in M3,1 under the offset; the level lines are dashed because they wait on the wave's motion between collapses and on the local factor. Right: values computed through a QED model, the electron's moment, the shifts of levels and α at each energy, each pointing to the card it constrains.</desc>
+<defs><marker id="f4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<rect class="plane" x="20" y="20" width="360" height="260" rx="6"/>
+<path class="ink" d="M40,60 C120,62 150,250 200,250 C250,250 280,62 360,60"/>
+<line class="dash" x1="176" y1="226" x2="224" y2="226"/>
+<line class="dash" x1="150" y1="170" x2="250" y2="170"/>
+<line class="dash" x1="128" y1="120" x2="272" y2="120"/>
+<path class="lvl" d="M150,170 C175,152 225,152 250,170" opacity=".7"/>
+<path class="lvl" d="M128,120 C146,104 170,104 200,120 C230,136 254,136 272,120" opacity=".7"/>
+<text class="t-h f-owed" x="36" y="44">Q-3: after A4 and E-3</text>
+<text class="t-s" x="36" y="272">standing waves of the bound pair's wave in M3,1</text>
+<rect class="boxc" x="420" y="30" width="170" height="54" rx="6"/>
+<text class="t-l" x="432" y="54">the electron's</text>
+<text class="t-l" x="432" y="72">moment</text>
+<rect class="boxc" x="420" y="120" width="170" height="54" rx="6"/>
+<text class="t-l" x="432" y="144">shifts of</text>
+<text class="t-l" x="432" y="162">bound levels</text>
+<rect class="boxc" x="420" y="210" width="170" height="54" rx="6"/>
+<text class="t-l" x="432" y="234">α at each</text>
+<text class="t-l" x="432" y="252">energy</text>
+<rect class="boxo" x="640" y="30" width="160" height="54" rx="6"/>
+<text class="t-l" x="652" y="62">constrains Q-5</text>
+<rect class="boxo" x="640" y="120" width="160" height="54" rx="6"/>
+<text class="t-l" x="652" y="152">constrains Q-3</text>
+<rect class="box" x="640" y="210" width="160" height="54" rx="6"/>
+<text class="t-l" x="652" y="242">constrains 3.3</text>
+<line class="thin" x1="590" y1="57" x2="636" y2="57" marker-end="url(#f4a)"/>
+<line class="thin" x1="590" y1="147" x2="636" y2="147" marker-end="url(#f4a)"/>
+<line class="thin" x1="590" y1="237" x2="636" y2="237" marker-end="url(#f4a)"/>
+<text class="t-s" x="420" y="290">computed through a QED model: OBSERVED through a QED model</text>
+</svg>
+<figcaption>Left: drawn, not computed; no level is derived on this page. Right: each value computed through QED is a constraint the theory is checked against (<a href="#p3-8">3.8</a>); none is a premise, and no value is printed here until it is read at its primary source with every digit.</figcaption>
+</figure>
+
+
+<h2 class="art-h" id="s2"><span class="sn">2</span>The points, in prose</h2>
+<p class="art-lb"><b>Not load bearing.</b> Point 2.k is carried by 3.k.</p>
+
+<div class="pt" id="p2-1"><span class="k">2.1</span><div><h3>Charge in whole steps, the same on every clock (cited)</h3>
+<p>On the standing-wave axiom, every free charge is a whole multiple of one step κ<sub>Q</sub>ħ, which one measurement of the electron's charge fixes once. Between collapses a whole's charge does not change, and a collapse keeps the total. Thirds occur only as parts of a whole. A clock that runs at any other rate reads the same charge, though it reads the electric energy at that rate. These are the results of <code>space-charge</code>, <code>unit-electric-charge</code> and <code>pattern-charge</code>, cited by name in 3.1.</p></div></div>
+
+<div class="pt" id="p2-2"><span class="k">2.2</span><div><h3>The static force between N charges (the first part, cited; one observation read in)</h3>
+<p>The force on each charged wave is the offset of the centre of the Collapse's odds from the wave's own centre. The first part, <code>force-electrostatic-overlap</code>, carries exactly what any electric local factor must do: the sign table of like and opposite charges as a condition on the parts of the offset, the null inside a charged shell as a flat factor, the cancellation of opposite charges as circling waves with no cross term, and a bound on every offset at every separation. Since that page was built, the dependence of the force on the sizes of the charges has been read at primary sources: the force goes as the first power of each charge, so as their product. Which local factor the overlapping waves set is still owed (card E-3). Five routes on file survive the mathematics and that observation, and each waits on how its coupling changes with the other charges' places.</p></div></div>
+
+<div class="pt" id="p2-3"><span class="k">2.3</span><div><h3>One strength</h3>
+<p>The constant in front of the force is tied to α by an identity of units, k = αħC/e². α is a measured anchor. That the same value of the strength serves every pair of charges, and how the strength is tied to the coupling of the charge-coupling space, are not yet carried; how α changes with energy is read through a QED model.</p></div></div>
+
+<div class="pt" id="p2-4"><span class="k">2.4</span><div><h3>Bound levels (owed)</h3>
+<p>Opposite charges held together have levels: the standing waves of the pair's wave in M3,1 under the force of 2.2. Nothing on file carries a wave in M3,1 from one moment to the next between collapses (the author's question A4), and the local factor is owed, so no level is derived here. Schrödinger's and Dirac's levels with Coulomb's potential are a comparison only.</p></div></div>
+
+<div class="pt" id="p2-5"><span class="k">2.5</span><div><h3>Moving charges and magnetism (owed, with what is on file)</h3>
+<p>The author's hint for the force between moving charges is the overlap of the two waves summed over their whole histories. What is on file: the charge-coupling family as built moves no charged centre through its charge; on one named premise that is not yet traced, a comparison along paths in M3,1 gives the textbook's velocity term at every speed (<code>attr-magnetism</code>); a moving observer's clock runs at f/γ and reads the same charge. How a moving pair's force depends on its velocity is not yet understood. A spin's magnetic moment is to be anchored on one species' measured moment and checked on a second; measured moments are constraints or anchors, never a law.</p></div></div>
+
+<div class="pt" id="p2-6"><span class="k">2.6</span><div><h3>Light: emission, flight and taking up (owed in its accounting)</h3>
+<p>The energy and momentum handed on across emission, flight and taking up are held by one card for every excitation that carries a force (<code>force-carrying-excitation</code>, card X-2); light is its instance here (card Q-6), and the accounting stops where the Collapse's own workings begin. On file: the totals are the same between collapses and across each collapse on the hypotheses named there; light with no rest amount has momentum E/C; light's amount along a free path in the still class. Light's own law of motion between collapses (ω = C|k|) is a gap of the axioms file, and that light carries no amplitude in any internal space is not yet traced.</p></div></div>
+
+<div class="pt" id="p2-7"><span class="k">2.7</span><div><h3>When a change acts at another charge (cited)</h3>
+<p>Every change acts at once. Wherever the local factor at a charge is set by the arrangement at the moment, a change at another charge acts there from the moment of the change, wherever the rate it gives there is not zero; under the premise that a change acts at a charge only when light from it reaches that charge, the onset would wait for the light time. Light moves at C. The two readings are carried separately, and one observation, the onset timing, would decide between them.</p></div></div>
+
+<div class="pt" id="p2-8"><span class="k">2.8</span><div><h3>The bridge to quantum electrodynamics</h3>
+<p>Quantum electrodynamics is an import. Each value it computes enters as OBSERVED through a QED model: a constraint the theory is checked against. The author (1 December 2026): "We can check the QED model, and see if it agrees with out physics. If it is does, then it's proven and it's a constraint."</p></div></div>
+
+
+<h2 class="art-h" id="s3"><span class="sn">3</span>The mathematics of each point</h2>
+<p class="art-lb"><b>Load bearing.</b> Labels: DERIVED, OBSERVED, EXPLANATION, HINT, IMPORT, UNTRACED; AXIOM, DEFINITION and mathematics as the files have them. (G) marks a statement over its whole class. Class of every statement: N charged wholes in any arrangement, every finite wave, every observer with its own clock (amounts read by A3.2, and by γ/f for an observer in motion); no number of charges fixed; no place singled out.</p>
+
+<div class="blk" id="p3-1"><h3><span class="k">3.1</span>(G) Charge in whole steps, the same at every clock rate (cited)</h3>
+<ol class="steps" type="i">
+<li><b>Whole steps.</b> On the standing-wave axiom (<span class="label">AXIOM</span>, the author's yes of 2 December 2026), the wave of a whole that makes its own trips on K<sub>Q</sub> exists exactly when its turning action is a whole number of steps s: <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219">wave_exists_iff_wholeTurn</a> (public). s = ħ (anchor AN-1, Planck's constant, <span class="label">OBSERVED</span>). "Makes its own trips" (TRIP-DOMAIN) is a condition of the class; which waves meet it is central insight 9's question.</li>
+<li><b>The charge.</b> q = κ<sub>Q</sub>J<sub>Q</sub> (<span class="label">DEFINITION</span>); κ<sub>Q</sub> is fixed by the measured charge of the electron (<span class="label">OBSERVED</span>). Then J<sub>Q</sub> ∈ ħℤ exactly when q ∈ κ<sub>Q</sub>ħℤ (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L387">whole_turn_charge</a>, public, reviewed), and for J<sub>Q</sub> ≠ 0, |q| ≥ κ<sub>Q</sub>ħ (whole-number arithmetic). The step is the same for every family and every value of the space's constants (<a href="../unit-electric-charge/unit-electric-charge.html#p3-3"><code>unit-electric-charge</code> 3.3</a>).</li>
+<li><b>Kept.</b> For every preconnected set S of readings, every s &gt; 0 and every J continuous on S with values in sℤ, J is the same at every point of S: <code>turning_const_of_whole</code> <span class="where" data-root="Patterns/Spaces/Common.lean" data-line="57" data-name="turning_const_of_whole">(Lean root, <code>Patterns/Spaces/Common.lean</code>, line 57; placed, reviewed; not public)</span>. So between collapses a whole's J<sub>Q</sub> does not change; across a collapse the total is kept (axiom A3, item 5; <code>collapse_keeps_of_conservation</code>, patterns root, on ROLLS-OCCUR, <span class="label">UNTRACED</span>). Either sign: <code>mirror_modal</code> <span class="where" data-root="Patterns/Spaces/Charge.lean" data-line="69" data-name="mirror_modal">(Lean root, <code>Patterns/Spaces/Charge.lean</code>, line 69; placed, reviewed; not public)</span>.</li>
+<li><b>Every clock rate.</b> For every f &gt; 0 and every modal state x of K<sub>Q</sub> with constants μ, v, L there is a modal state y with constants μ/f, fv, L whose every mode has energy f times x's, the same J and the same momentum μ/f · V′ = μV: <code>clockChange_modal</code> <span class="where" data-root="Patterns/Spaces/Charge.lean" data-line="167" data-name="clockChange_modal">(Lean root, <code>Patterns/Spaces/Charge.lean</code>, line 167; placed, reviewed; not public)</span>. So E′ = fE, J′ = J and q′ = q for every κ<sub>Q</sub>. Its reading as a clock of the space rests on CU-E1 (<span class="label">UNTRACED</span>); f/γ is a value of f, and how an observer in motion reads the wave is <code>space-charge</code>'s owed item b5.</li>
+<li><b>Which charges occur.</b> The census of <code>pattern-charge</code> (<code>lattice_iff</code>, <code>charge_window</code>, <code>admitted_every_value</code>, <code>only_zero_under_one_step</code>, <code>share_admitted</code>; draft, checked): thirds pass only as parts of a whole.</li>
+</ol>
+<p class="note">Card Q-1 (<a href="#s4-1">4.1</a>) joins (ii) to (iv) as one statement: a call chain.</p></div>
+
+<div class="blk" id="p3-2"><h3><span class="k">3.2</span>(G) The static force between N charges (cited from the first part), and DO-11 (OBSERVED)</h3>
+<p>Cited from <a href="../force-electrostatic-overlap/force-electrostatic-overlap.html#claim"><code>force-electrostatic-overlap</code></a>, each at its strength there:</p>
+<ol class="steps" type="i">
+<li>For every finite ι, every p ≥ 0 with Σp &gt; 0, every w ≥ 0 with Σpw &gt; 0 and places x : ι → E, with c = Σpx/Σp: <span class="m">centre(p, w) − c = Cov<sub>p</sub>(x, w)/E<sub>p</sub>[w]</span> (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L306">offset_eq</a>, public, per coordinate); a factor the same on {p &gt; 0} gives no offset; the centre lies in the convex hull of the occupied places, so |offset| ≤ max |x<sub>i</sub> − c| at every separation (card F-2, frozen in <code>force-gravity-overlap</code>; card E-5, to come).</li>
+<li>The sign table (RA-1; frozen, proved in scratch): for a receiver a and a source b ≠ a, every other sign held, O(s<sub>a</sub>, s<sub>b</sub>) = n·offset<sub>a</sub> = O<sub>ee</sub> + s<sub>a</sub>O<sub>oe</sub> + s<sub>b</sub>O<sub>eo</sub> + s<sub>a</sub>s<sub>b</sub>O<sub>oo</sub> exactly; like charges repel and opposite charges attract exactly when −O<sub>oo</sub> exceeds each of four signed sums of the other three parts; equal sizes in the observed pattern exactly when O<sub>ee</sub> = O<sub>oe</sub> = O<sub>eo</sub> = 0 and O<sub>oo</sub> &lt; 0.</li>
+<li>The shell (LF-2; frozen, proved in scratch): for every factor w that is a function of place and positive on a region V, every share on every finite set of places in V has its centre of odds at its own centre exactly when w is the same throughout V.</li>
+<li>The cancellation (LF-4; frozen, proved in scratch): on the Form of K<sub>Q</sub> and CIRC (both <span class="label">UNTRACED</span>), circular waves of opposite sense add with no cross term in charge or energy at any phase.</li>
+<li><span class="owed">Owed:</span> the local factor w<sub>a</sub> that the overlap of the charges' waves sets at wave a's places on M3,1 (card E-3, held by the first part; register row R002).</li>
+</ol>
+<p><b>DO-11, the dependence on the sizes of the charges</b> (<span class="label">OBSERVED</span>; read at the primary sources in <a href="../../reviews/SOURCE-DO11.md">SOURCE-DO11</a>; read into the overlap derivation as its OV-6, checked and fixed). Values are shown to four significant digits as the source file shows them, unless more are shown; the full values are in <code>reviews/SOURCE-DO11_work/rows.json</code>.</p>
+<ul class="plain">
+<li><b>The source's charge.</b> A string of three ⁴⁰Ca⁺ ions in a static trap; the middle ion is ionized once more by light whose energy alone fixes that exactly two electrons are removed (the atom's levels and limits, NIST). The string lengthens by 21 % (about 8 µm). With R the force between the middle and an outer ion over the force between two e ions, the outer ion's balance gives d³ ∝ R + 1/4: the first power of the source's charge predicts R = 2 (21.6 %), the root predicts R = √2 (10.0 %); observed R = 1.964, from 1.823 to 2.112 for ±1 µm on the 8 µm. The exponent of the source's charge, log<sub>2</sub>R = 0.97412636619012925579 (0.86665712514786381443 to 1.0784204854242702941), 20 significant digits shown. The reading passes through the separation law r⁻² (<span class="label">IMPORT</span>); r⁻¹·⁹ or r⁻²·¹ move R over 1.936 to 1.994. (T. Feldker et al., "Mode shaping in mixed ion crystals of ⁴⁰Ca²⁺ and ⁴⁰Ca⁺", 2013.)</li>
+<li><b>The receiver's charge.</b> One oil drop between one pair of plates, its charge changed by caught ions; for states n and 2n the force ratios are 2.003, 2.009, 1.996, 1.992, 1.989, mean 1.998, each about ±0.7 %. The exponent of the receiver's charge is 0.99608650875704319561 with standard error 0.0018670896043027990739, 20 significant digits shown, on the premise that every caught ion adds the same charge (<span class="label">UNTRACED</span>). (R. A. Millikan, Physical Review 32, 1911.)</li>
+<li><b>So</b> card E-4's target (ii) is decided as the product of the charges (OBSERVED). Excluded by this observation, not by mathematics: every force proportional to the cross terms of one reading at fixed profiles, which go as the square root of the product. They survive: every form in which the receiver's odd reading enters linearly with a coefficient set by the source. For every member of the charge-coupling family the receiver's force is the first power of its J<sub>Q</sub> (<code>space-charge-coupling</code>, card e1 (vi), proved in scratch), so every route through K<sub>E</sub> reading J<sub>Q</sub> meets the receiver's side; the source's side waits on the route's law of change.</li>
+</ul>
+<p><b>The five routes on file that survive the mathematics and DO-11</b> (<a href="../geometry-where-when-what/derive/DERIVE-OVERLAP.md">DERIVE-OVERLAP</a>, checked and fixed, its section 10; listed in its fix's hand-back, section 4). Each is able in form; none is shown to give the force:</p>
+<ol class="steps">
+<li>M3,1's clock rate with an entry odd in the receiver's charge in law (T)'s read density (route (a)): coefficient 4πG/C², which α tests; waits on the entry's amount and, for a response, on its placement.</li>
+<li>A projection of a signed charge reading onto M3,1: waits on the profile, on the identification of the projected reading with an amount, and on its placement.</li>
+<li>A tilt between two internal spaces, read through the receiver's charge moment: waits on the tilt's law of change, on Ω<sub>0</sub>, or on a Form of K<sub>E</sub> that depends on the place.</li>
+<li>Cross terms between an internal direction and M3,1, through the energy and the motion: its part odd in the receiver's charge moment is linear in that moment; waits on the cross block's law of change.</li>
+<li>The cross terms of one reading through Granularity's filter (a part of one candidate only): by itself proved unable to give opposite charges an attraction; DO-11 does not decide it.</li>
+</ol>
+<p>Closed by mathematics, each with its proof in the derivation: M3,1's clock rate alone, the shared share, the marginal of the odds, the cross terms of one reading on every space on which the reversal is the identity and on K<sub>Q</sub> for opposite circular charges, a tilt through an angle alone, and cross terms through the volume alone. The angle between two spaces is not determined. The author (6 December 2026): "We haven't determined the answer." And: "We assume possibilities exist unless we can prove they can't." Every surviving route waits on one datum: how its coupling changes with the other charges' places and charges (the derivation's section 11, item 1; register rows R104, R107).</p>
+<p>From an offset per collapse to an acceleration: card F-4 (<code>force-gravity-overlap</code>; register row R019), not yet understood. Momentum is derived from the Collapse and Granularity (<code>momentum</code>), never added as a law.</p></div>
+
+<div class="blk" id="p3-3"><h3><span class="k">3.3</span>(G) One strength</h3>
+<ol class="steps" type="i">
+<li><b>The identity</b> (mathematics). For every e ≠ 0, ħ &gt; 0, C &gt; 0 and every α, k, n, m with α = ke²/(ħC): k = αħC/e² and k(en)(em) = αħCnm: <code>electric_strength</code> <span class="where" data-root="forces/Forces/Projection.lean" data-line="772" data-name="electric_strength">(Lean root, <code>forces/Forces/Projection.lean</code>, line 772; not public; not gate-checked)</span>, which calls <code>alpha_inverse</code> <span class="where" data-root="forces/Forces/ElectricDistance.lean" data-line="420" data-name="alpha_inverse">(Lean root, <code>forces/Forces/ElectricDistance.lean</code>, line 420; not public; not gate-checked)</span>: α = ke²/(ħC) exactly when k = αħC/e². The identity converts units: it carries no distance law and no force law.</li>
+<li><b>The anchor</b> (<span class="label">OBSERVED</span>). α⁻¹ = 137.035 999 177(21): standard uncertainty 0.000 000 021, relative standard uncertainty 1.6 × 10⁻¹⁰ (CODATA 2022, read at the NIST page of the inverse fine-structure constant, 6 December 2026; every printed digit carried). Once card E-3 gives the factor, its coefficient is anchored on α.</li>
+<li><b>Not yet carried.</b> That the same value of the strength serves every pair of charges is CC3, owed by <code>space-charge-coupling</code> (a relation from the coupling g of K<sub>E</sub> to the measured strength; register row R529); the specification names reductions of measurements (von Klitzing, Dorda and Pepper 1980) that are not read at their source here; the observation DO-18 (a calibrated force between registered charge numbers at a registered separation) is not found on file. How α changes with energy is OBSERVED through a QED model.</li>
+</ol>
+<p class="note">Card Q-2 (<a href="#s4-2">4.2</a>) puts the identity through the proof gate.</p></div>
+
+<div class="blk" id="p3-4"><h3><span class="k">3.4</span>(G) Bound levels: a target, with its stops</h3>
+<p><b>Target.</b> For N charged wholes held together, the levels are the standing waves of their wave in M3,1 under the offset of 3.2, with the coefficient of 3.3.</p>
+<p><b>Stops</b> (each with its holder): the wave's motion in M3,1 between collapses (question A4, with the author; register row R037); which share the other bodies leave, P-WAVE-KEPT or MEASURE-KEPT, which the same motion decides (R044; under MEASURE-KEPT, <span class="label">IMPORT</span>, the other waves' factor would cancel from the odds); the local factor (card E-3, R002); the step from offset to acceleration (F-4, R019). No level is attempted on file.</p>
+<p><b>Comparison</b> (<span class="label">IMPORT</span>): Schrödinger's and Dirac's levels with Coulomb's potential; the measured shifts of hydrogen's levels are OBSERVED through a QED model. Card Q-3.</p></div>
+
+<div class="blk" id="p3-5"><h3><span class="k">3.5</span>(G) Moving charges and magnetism: a target, with what is on file</h3>
+<p><b>Target.</b> The offset of a moving charge's odds, from the overlap of the waves over their whole histories (the author's hint of 16 November 2026, <span class="label">HINT</span>; Figure 2).</p>
+<p><b>Carried on file:</b></p>
+<ol class="steps" type="i">
+<li>As the charge-coupling family is built, for every path, every source preparation and every fixed internal preparation, the interaction −J<sub>Q</sub>Ω(z, t) has no derivative in the centre's place or velocity: <code>receiver_centre_fixed_controls</code> (proved, review pending; <a href="../attr-magnetism/attr-magnetism.html#p3-2"><code>attr-magnetism</code> 3.2</a>).</li>
+<li>On the premise P7 (<span class="label">UNTRACED</span>: the charge comparison extends from the internal clock to paths in M3,1 as one comparison A = Ω dt − a·dX), for every J<sub>Q</sub>, every Ω and a differentiable at the event and every path differentiable there: the centre variation is J<sub>Q</sub>[−∇Ω − ∂<sub>t</sub>a + V × (∇ × a)], with V·(V × (∇ × a)) = 0; with q = κ<sub>Q</sub>J<sub>Q</sub>, dP/dt = q(E + V × B) at every speed (<code>path_comparison_centre_force</code>, <code>calibrated_momentum_rate</code>, proved in scratch; <a href="../attr-magnetism/attr-magnetism.html#p3-3"><code>attr-magnetism</code> 3.3</a>). This is a calibrated response on P7, not yet the offset of the odds.</li>
+<li>An observer in motion has the clock rate f/γ and reads every amount at γ times the reading of the observer on the platform at its place (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Motion.lean#L592">moving_observer_reads</a>, public, review pending); with 3.1 (iv), the charge it reads is q.</li>
+<li>On every spin multiplet, a reading that turns as a vector is a multiple of the spin, so a moment has no direction of its own (<a href="../attr-magnetism/attr-magnetism.html#p3-5"><code>attr-magnetism</code> 3.5</a>; one open Lean step).</li>
+</ol>
+<p><b>Stops:</b> how a moving pair's energy depends on its velocity is not yet understood (the forces README, D8); the local factor (E-3); the law of change of a pairing that reads the charge (DERIVE-OVERLAP section 11, item 1); the role in the odds of the overlap over every moment (the same, item 5). The moment (card Q-5) is anchored on one species' measured moment and checked on a second; every measured value is read at its primary source with every digit (not yet done; the truncated value on the earlier Magnetism page is not carried). <b>Comparison</b> (<span class="label">IMPORT</span>): Lorentz's force; Biot and Savart. Cards Q-4, Q-5.</p></div>
+
+<div class="blk" id="p3-6"><h3><span class="k">3.6</span>(G) Light: the inventory across emission, flight and taking up, a target</h3>
+<p><b>Target.</b> The instance for light of <code>force-carrying-excitation</code>'s card X-2 <code>holders_inventory_across_collapses</code> (owed there; register row R108): on HOLD (H1, HOLD-P), every amount in a named observer's units, for N holders and any finite number of collapses, each total the same; trimmed so that it stops at registry entry 2.1. Card Q-6; no accounting of its own here.</p>
+<p><b>Carried on file</b> (<a href="../force-carrying-excitation/force-carrying-excitation.html#p3-2"><code>force-carrying-excitation</code> 3.2</a>, <a href="../force-carrying-excitation/force-carrying-excitation.html#p3-6">3.6</a>): the totals are the same between collapses on HOLD (A3.1, A3.4) and equal across each collapse (A3, item 5, with <code>collapse_keeps_of_conservation</code> on ROLLS-OCCUR, <span class="label">UNTRACED</span>); E² = E<sub>0</sub>² + C²|P|², so |P| = E/C at E<sub>0</sub> = 0 (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/SR/LightInertia.lean#L48">photon_momentum</a>, public); light's amount along its free path in Document 6's still class (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/FieldEquations.lean#L1111">light_path</a>, public, reviewed). Momentum is <code>momentum</code>'s, derived from the Collapse and Granularity.</p>
+<p><b>Stops:</b> how a pair's content passes into light is the Collapse's working (registry entry 2.1: out of scope); light's dispersion ω = C|k| is gap 33 of the secondary axioms; light's law of motion between collapses (the wave law, which a check on file found to be an import under another name) and question A4; that light carries no amplitude in any internal space and moves one way with positive energy (N9, N19, <span class="label">UNTRACED</span>); what makes each emitted amount whole (<code>collapse-minimum-step</code>). Observation as a collapse made definite by an overlap (principle C5, <span class="label">UNTRACED</span> here) is an input.</p></div>
+
+<div class="blk" id="p3-7"><h3><span class="k">3.7</span>(G) The onset at another charge, and light at C (cited)</h3>
+<p>Cited from <a href="../gr-doc5-at-once/derive/DERIVE-ONSET.md">DERIVE-ONSET</a> (<code>gr-doc5-at-once</code>; checked and fixed; cards OS-1 to OS-5, C-3, C-3′ and C-4 to C-8 proved in scratch on the three standard axioms, held for freeze round 4):</p>
+<ol class="steps" type="i">
+<li><b>Result 1.</b> For every space of arrangements, every quantity G<sub>j</sub> at a site j that the arrangement sets at the moment, every change at site i at T<sub>0</sub> that keeps the places and gives the parts of the changing body the outcome u, and every two histories (without the change and with it): the difference ΔG<sub>j</sub> is zero at T<sub>0</sub> and has, just after T<sub>0</sub>, the rate J<sub>j</sub>, the derivative of G<sub>j</sub> along u; where J<sub>j</sub> ≠ 0 it is not zero at any moment of some interval just after T<sub>0</sub>; a window of zeros just after T<sub>0</sub> gives J<sub>j</sub> = 0; where ΔG<sub>j</sub> is analytic in the time, it is zero on the whole connected interval or not zero at moments as close after T<sub>0</sub> as one likes: no onset waits.</li>
+<li><b>Result 4.</b> (a) In the time T<sub>C</sub> (<span class="label">DEFINITION</span>; one up to relabelling on ISO and CONN, HYPOTHESES): under the at-once law every onset at j is at T<sub>0</sub>; under every delayed law of Document 5's class with a potential energy U, none is before T<sub>0</sub> + τ, τ its delay; under general relativity's premise that a change acts at j when light from it reaches j, the onset is at T<sub>0</sub> + D<sub>ij</sub>(T<sub>C</sub>). (b) Every observer at j reads the onset at its own reading of the one event at T<sub>0</sub>. (c) Through light, an observer O registers the onset at j before the change at i exactly when D<sub>jO</sub> &lt; D<sub>iO</sub>, under the at-once law; under every law whose onset waits at least D<sub>ij</sub>, never.</li>
+<li><b>Hypotheses.</b> The at-once law is Theorem A (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L484">at_once_from_energy</a>, public, reviewed) on H1, H2, H4 (<span class="label">HYPOTHESES</span>) and H5, V0 (<span class="label">UNTRACED</span>), or axiom A3.4 taken as the law; the places do not jump at a change (D7, <span class="label">DEFINITION</span> of Document 5); a change of the Collapse's kind can occur at any moment (registry 2.1 with H4).</li>
+<li><b>Read for the electric force.</b> The offset of charge j's odds is set by j's share and the local factor at j's options (3.2 (i)). Where the factor is set by the arrangement at the moment, the offset is such a G<sub>j</sub>, and (i) and (ii) give its onset at T<sub>0</sub>. On route (a), w = 1/f and the clock rate f(T, ·) is set by the arrangement at T (Document 5's Corollary A3, on Theorem A's hypotheses); on the other routes it holds exactly when card E-3's factor is a function of the arrangement at the moment (owed with E-3).</li>
+<li><b>Light.</b> Light moves at C (C exact by definition, AN-2). The author (4 December 2026): "I know light moves at C." The onset at once and light at C are two readings, carried separately (Figure 3).</li>
+<li><b>What would decide</b> (DERIVE-ONSET, result 5). At j, the jump of the rate of what an instrument registers, at T<sub>0</sub> on j's clock, against the light from the change on the same clock; over the window from T<sub>0</sub> to T<sub>0</sub> + D<sub>ij</sub> the at-once law and every law that waits at least D<sub>ij</sub> differ by exactly ΔG<sub>j</sub>, bounded below by card OS-4; and the triangle test: under the at-once law every cycle of the lags between sites sums to zero, free of every clock offset, while under the delayed premise every swapped pair sums to D<sub>ij</sub> + D<sub>ji</sub> &gt; 0. The observation, DO-4 ONSET, is not yet made.</li>
+</ol>
+<p class="note">Card Q-7 (<a href="#s4-7">4.7</a>) is (ii) (a) read for the electric force.</p></div>
+
+<div class="blk" id="p3-8"><h3><span class="k">3.8</span>The bridge to quantum electrodynamics (a label of the comparison)</h3>
+<p>Quantum electrodynamics is <span class="label">IMPORT</span>. Each value it computes (the electron's moment, the shifts of bound levels, α at each energy) is labelled OBSERVED through a QED model: the label was put to the author on 30 November 2026 and he agreed ("Agreed."). The author (1 December 2026): "We can check the QED model, and see if it agrees with out physics. If it is does, then it's proven and it's a constraint." So each such value is a constraint on card Q-3 or Q-5 or on 3.3, never a premise; no such value is printed here until it is read at its primary source with every digit and its uncertainty.</p></div>
+
+
+<h2 class="art-h" id="s4"><span class="sn">4</span>The Lean proof chain</h2>
+<p class="art-lb"><b>Load bearing.</b> The function cards of this document, short: inputs, outputs, pseudo code. Each line of pseudo code is a premise or a call. None is written yet: the author holds every proof until every article is built (6 December 2026), and before any is written a minimum-chain audit gives each one verdict (write, one line, already, not needed). Statuses in <a href="#s5">Section 5</a>.</p>
+
+<p><b>Called, no card here:</b> the first part's cards (<code>force-electrostatic-overlap</code>: E-1, E-3, E-4's structure and selection, E-5, E-6, and the frozen LF-2, LF-4, RA-1 to RA-4); F-2 and F-4 (<code>force-gravity-overlap</code>); e1 (<code>space-charge-coupling</code>); X-2 (<code>force-carrying-excitation</code>); the onset cards of DERIVE-ONSET (<code>gr-doc5-at-once</code>).</p>
+
+<div class="card" id="s4-1"><h3>4.1 · Q-1 <code>charge_least_step_every_clock</code> (a call chain)</h3>
+<dl class="io"><dt>Inputs</dt><dd><code>turning_const_of_whole</code> (the standing-wave axiom with <code>space-charge</code>'s label); <code>clockChange_modal</code> (every f &gt; 0); q = κ<sub>Q</sub>J (DEFINITION).</dd>
+<dt>Output</dt><dd>Every nonzero charge has |q| ≥ κ<sub>Q</sub>ħ, and q′ = q under every clock change f &gt; 0.</dd></dl>
+<ol class="pc"><li>include Patterns.Spaces.Charge and Patterns.Spaces.Common</li><li>call clockChange_modal; call whole_turn_charge</li><li>Int arithmetic: J ∈ ħℤ, J ≠ 0 ⟹ |J| ≥ ħ</li></ol>
+<p class="note">Test: the three standard axioms; no new lemma beyond arithmetic (G2). Minimum chain: a candidate for "one line". Serves 3.1.</p></div>
+
+<div class="card" id="s4-2"><h3>4.2 · Q-2 <code>electric_strength</code> under the gate (a re-gate)</h3>
+<dl class="io"><dt>Inputs</dt><dd>The existing statement; α (OBSERVED; CODATA 2022).</dd>
+<dt>Output</dt><dd>The same identity, gate-checked against G1 to G10, with a kernel replay and a guard audit.</dd></dl>
+<ol class="pc"><li>include forces/Forces/Projection.lean</li><li>kernel replay</li><li>guard audit</li></ol>
+<p class="note">Serves 3.3. <code>alpha_inverse</code> is a step inside it.</p></div>
+
+<div class="card" id="s4-3"><h3>4.3 · Q-3 <code>bound_levels_electric</code> (<span class="owed">owed</span>)</h3>
+<dl class="io"><dt>Inputs</dt><dd>The wave's motion between collapses (A4); card E-3's factor; card F-4; the coefficient of 3.3.</dd>
+<dt>Output</dt><dd>The levels of N bound charged wholes as standing waves of their wave in M3,1 under the offset.</dd></dl>
+<ol class="pc"><li>include E-1, F-4 and the motion A4 settles</li><li>GAP: A4</li><li>GAP: E-3</li><li>the spectral mathematics on the operator so given</li></ol>
+<p class="note">Cannot be frozen until A4 and E-3. Serves 3.4.</p></div>
+
+<div class="card" id="s4-4"><h3>4.4 · Q-4 <code>moving_pair_whole_history_overlap</code> (<span class="owed">owed</span>)</h3>
+<dl class="io"><dt>Inputs</dt><dd>The overlap as a quantity (<code>geometry-where-when-what</code>, OV-0, OV-1); the clocks of moving observers (<code>moving_observer_reads</code>, <code>clockChange_modal</code>); card E-3; the law of change of a pairing that reads the charge.</dd>
+<dt>Output</dt><dd>The offset of each moving charge's odds from the overlap of the waves over every moment, for N charges in any motion.</dd></dl>
+<ol class="pc"><li>include E-1 and the pairing's type</li><li>GAP: the role of the overlap over every moment in the odds</li><li>GAP: E-3 and the law of change</li><li>compare with the calibrated response of <code>attr-magnetism</code> 3.3 on P7</li></ol>
+<p class="note">Cannot be frozen (E-3; the scope question B11). Its ground is general relativity's (the clocks of moving charges). Serves 3.5.</p></div>
+
+<div class="card" id="s4-5"><h3>4.5 · Q-5 <code>spin_moment_from_charge_coupling</code> (<span class="owed">owed</span>)</h3>
+<dl class="io"><dt>Inputs</dt><dd>Q-4; the spin (K<sub>S</sub>) with the charge coupling; one species' measured moment as the anchor, a second as the check (at full precision from primary sources).</dd>
+<dt>Output</dt><dd>Each species' moment from its spin and its charge coupling.</dd></dl>
+<ol class="pc"><li>include Q-4 and the spin multiplet's readings</li><li>GAP: Q-4; the angle between spaces is not determined</li><li>fix the one constant on the anchor; test on the second species</li></ol>
+<p class="note">Cannot be frozen until Q-4. Serves 3.5.</p></div>
+
+<div class="card" id="s4-6"><h3>4.6 · Q-6 <code>light_inventory_emission_flight_capture</code> (an instance of X-2)</h3>
+<dl class="io"><dt>Inputs</dt><dd>X-2 <code>holders_inventory_across_collapses</code>; momentum from <code>momentum</code>; N9 and N19 (UNTRACED).</dd>
+<dt>Output</dt><dd>The inventory of energy and momentum across emission, flight and taking up, for light, stopping at registry entry 2.1.</dd></dl>
+<ol class="pc"><li>include X-2</li><li>substitute light (E<sub>0</sub> = 0, |P| = E/C) as the excitation</li><li>stop at registry 2.1; GAP: gap 33 and A4 for the flight</li></ol>
+<p class="note">The trimmed statement can be frozen once X-2 is; the rest after registry 2.1 and gap 33. Serves 3.6.</p></div>
+
+<div class="card" id="s4-7"><h3>4.7 · Q-7 <code>onset_timing_target</code></h3>
+<dl class="io"><dt>Inputs</dt><dd>DERIVE-ONSET's results 1 and 4 (cards OS-1, OS-5 and their corrections); axiom A3.4; the observation DO-4 ONSET (not yet made).</dd>
+<dt>Output</dt><dd>For a change at any charge at a named moment, the onset at every other charge under the at-once reading and under the reading at C, as functions of the light times, carried separately.</dd></dl>
+<ol class="pc"><li>include DERIVE-ONSET's cards</li><li>G<sub>j</sub> := the offset of charge j's odds, with the factor set by the arrangement at the moment</li><li>call result 4 (a)</li></ol>
+<p class="note">Minimum chain: result 4 (a) of DERIVE-ONSET already states it for every quantity set by the state at the moment, so Q-7 is a candidate for "one line" once those cards are frozen. Serves 3.7.</p></div>
+
+
+<h2 class="art-h" id="s5"><span class="sn">5</span>The Lean proofs: links, status, gaps and plans</h2>
+<p class="art-lb"><b>Load bearing.</b> Every statement this page uses, where it is, its status, and for each that is not complete the gap and the plan. Public links point to a release tag. A statement in the Lean root on this machine is named with its file and line and marked "not public". No Lean was built for this page.</p>
+
+<div class="wrap"><table id="s5-table">
+<tr><th>Statement</th><th>Point</th><th>Where</th><th>Status</th><th>Gap, and the plan to close it</th></tr>
+<tr><td><code>wave_exists_iff_wholeTurn</code>, <code>whole_turn_charge</code></td><td>3.1</td><td>particle-reconstruction-lean-proofs v1.2.0 (public)</td><td>PROVED; <code>whole_turn_charge</code> reviewed</td><td>none for this page</td></tr>
+<tr><td><code>turning_const_of_whole</code>, <code>mirror_modal</code>, <code>clockChange_modal</code></td><td>3.1</td><td>Lean root, Patterns/Spaces (not public)</td><td>PROVED, placed, reviewed (23 declarations: 14 agree, 9 agree after correction), kernel-checked</td><td>not public: a later release. <code>clockChange_modal</code>'s reading as a clock rests on CU-E1 (UNTRACED) and <code>space-charge</code>'s b5</td></tr>
+<tr><td><code>offset_eq</code></td><td>3.2</td><td>lean-proofs, gr-site-v2.26.0 (public)</td><td>PROVED</td><td>its general form F-2 is frozen in <code>force-gravity-overlap</code>; Lean to state in the batch</td></tr>
+<tr><td>RA-1, LF-2, LF-4 (the first part)</td><td>3.2</td><td><code>force-electrostatic-overlap</code>, its Appendix C</td><td>frozen; proved in scratch; one check</td><td>placement in a Lean root, after the batch</td></tr>
+<tr><td>E-3 <code>electric_local_factor</code></td><td>3.2, 3.4, 3.5, 3.7</td><td><code>force-electrostatic-overlap</code></td><td><span class="owed">owed</span> (register row R002)</td><td>each of the five surviving routes waits on its law of change (R104, R107); a derivation after the batch, on the routes of 3.2</td></tr>
+<tr><td>E-4's structure, E-5</td><td>3.2</td><td><code>force-electrostatic-overlap</code></td><td>to come (freeze now)</td><td>the batch</td></tr>
+<tr><td><code>electric_strength</code>, <code>alpha_inverse</code></td><td>3.3</td><td>Lean root, forces/Forces (not public)</td><td>PROVED; never gate-checked; one review of the forces Lean</td><td>card Q-2: the gate audit of the forces Lean (kernel replay, guard audit)</td></tr>
+<tr><td>CC3 (one strength for every pair)</td><td>3.3</td><td><code>space-charge-coupling</code></td><td>owed (R529)</td><td>a relation from g to the measured strength; with the sources of a4</td></tr>
+<tr><td><code>at_once_from_energy</code>, <code>delayed_law_breaks_energy</code></td><td>3.7, E2</td><td>lean-proofs, gr-site-v2.26.0 (public)</td><td>PROVED, reviewed</td><td>none for this page (their hypotheses are named where used)</td></tr>
+<tr><td>DERIVE-ONSET's cards (OS-1 to OS-5, C-3, C-3′, C-4 to C-8)</td><td>3.7</td><td><code>gr-doc5-at-once</code>, derive/scripts_onset</td><td>proved in scratch; checked and fixed</td><td>held for freeze round 4, after the minimum-chain audit of Document 5</td></tr>
+<tr><td><code>moving_observer_reads</code></td><td>3.5</td><td>lean-proofs, gr-site-v2.26.0 (public)</td><td>PROVED, review pending</td><td>one independent review (R402); whether SR-1 replaces the imported special relativity inside it (R113)</td></tr>
+<tr><td><code>receiver_centre_fixed_controls</code>; <code>path_comparison_centre_force</code>, <code>calibrated_momentum_rate</code></td><td>3.5</td><td><code>attr-magnetism</code></td><td>PROVED, review pending; proved in scratch (on P7)</td><td>P7 is UNTRACED; the batch</td></tr>
+<tr><td><code>photon_momentum</code>, <code>light_path</code></td><td>3.6</td><td>lean-proofs, gr-site-v2.26.0 (public)</td><td>PROVED; <code>light_path</code> reviewed</td><td>none for this page</td></tr>
+<tr><td>X-2 <code>holders_inventory_across_collapses</code></td><td>3.6</td><td><code>force-carrying-excitation</code></td><td>owed (R108)</td><td>its derivation a1 there</td></tr>
+<tr><td>Q-1</td><td>3.1</td><td>this page</td><td>to come (a call chain)</td><td>the batch; a candidate for one line</td></tr>
+<tr><td>Q-2</td><td>3.3</td><td>this page</td><td>to come (a re-gate)</td><td>with the gate audit of the forces Lean</td></tr>
+<tr><td>Q-3</td><td>3.4</td><td>this page</td><td><span class="owed">owed</span></td><td>after A4 (the author's question) and E-3</td></tr>
+<tr><td>Q-4</td><td>3.5</td><td>this page</td><td><span class="owed">owed</span></td><td>after E-3, the law of change of a pairing that reads the charge, and B11</td></tr>
+<tr><td>Q-5</td><td>3.5</td><td>this page</td><td><span class="owed">owed</span></td><td>after Q-4; two measured moments read at their primary sources</td></tr>
+<tr><td>Q-6</td><td>3.6</td><td>this page</td><td>to come (an instance of X-2)</td><td>the trimmed statement once X-2 is frozen; the rest after registry 2.1 and gap 33</td></tr>
+<tr><td>Q-7</td><td>3.7</td><td>this page</td><td>to come</td><td>after DERIVE-ONSET's freeze round 4; a candidate for one line</td></tr>
+</table></div>
+<p class="note">The hold: the author (6 December 2026): "Let's hold off on any proofs until all waves are built." Every "to come" and every owed derivation above waits for that batch.</p>
+
+
+<h2 class="art-h" id="s6"><span class="sn">6</span>Definitions</h2>
+<p class="art-lb"><b>Load bearing.</b> Each object used above, with where it is defined in full.</p>
+
+<div class="wrap"><table>
+<tr><th>Object</th><th>Definition</th><th>Where in full</th></tr>
+<tr><td>K<sub>Q</sub>, J<sub>Q</sub></td><td>The electric space, one of the seven internal spaces of the Geometry; J<sub>Q</sub> is a whole's turning action on it, the turn of its value plane (∮Θ = 2πJ<sub>Q</sub> on every modal wave).</td><td><code>space-charge</code> 3.1, 3.7</td></tr>
+<tr><td>Charge q, the step</td><td>q = κ<sub>Q</sub>J<sub>Q</sub> (DEFINITION); the step κ<sub>Q</sub>ħ, with κ<sub>Q</sub> fixed by the measured charge of the electron.</td><td><code>space-charge</code> 3.4; <code>unit-electric-charge</code> 3.2</td></tr>
+<tr><td>Makes its own trips</td><td>The class of wholes to which the standing-wave axiom's whole-turn test applies on a space (TRIP-DOMAIN).</td><td>central insight 9; <code>unit-electric-charge</code></td></tr>
+<tr><td>Odds, offset</td><td>The Collapse's odds of option i are p<sub>i</sub>w<sub>i</sub>/Σp<sub>j</sub>w<sub>j</sub>; the offset is the centre of the odds less the wave's own centre, Cov<sub>p</sub>(x, w)/E<sub>p</sub>[w]. A force is this offset (the author's standing word of 30 November 2026).</td><td><code>wf-born-rule</code>; <code>force-gravity-overlap</code> 3.2</td></tr>
+<tr><td>Local factor w</td><td>The physical volume per unit of grid volume that the odds read at an option; every curvature enters it; on route (a), w = 1/f. The electric local factor w<sub>a</sub> is card E-3's (owed).</td><td><code>force-electrostatic-overlap</code> 3.4</td></tr>
+<tr><td>The overlap</td><td>"the overlap of the particle observing, and the particle being observed in m3,1" (the author's words of 4 December 2026); as mathematics, the pairing of two waves' readings (OV-0, a proposed definition: a domain over M3,1, a comparison space at each point, an inner product with cross blocks, a measure).</td><td><a href="../geometry-where-when-what/derive/DERIVE-OVERLAP.md">DERIVE-OVERLAP</a>, OV-0, OV-1</td></tr>
+<tr><td>E-4's targets</td><td>(i) like charges repel, opposite attract; (ii) the first power in each charge (now OBSERVED); (iii) the null inside a charged shell; (iv) bounded at every separation; (v) the strength through α.</td><td><code>force-electrostatic-overlap</code> 3.5</td></tr>
+<tr><td>Strength k, α</td><td>k = αħC/e², an identity of units; α the measured coupling, α⁻¹ = 137.035 999 177(21) (CODATA 2022).</td><td>3.3</td></tr>
+<tr><td>Bound level</td><td>A standing wave of the wave in M3,1 of N charged wholes held together, under the offset (a target).</td><td>3.4, card Q-3</td></tr>
+<tr><td>Moment</td><td>A calibrated reading of a spin's turning response to a prepared source; on every spin multiplet a multiple of the spin.</td><td><code>attr-magnetism</code> 3.1, 3.5</td></tr>
+<tr><td>The light inventory</td><td>The totals of energy and momentum over the holders a collapse involves, across emission, flight and taking up, each in a named observer's units.</td><td><code>force-carrying-excitation</code> 3.2, card X-2</td></tr>
+<tr><td>The at-once law</td><td>What acts on each part at a moment is set by the arrangement at that moment (axiom A3.4; Theorem A on its hypotheses).</td><td>Document 5; <code>gr-doc5-at-once</code></td></tr>
+<tr><td>T<sub>C</sub>, D<sub>ij</sub>, onset</td><td>T<sub>C</sub>: the time whose moments put every class of the pairing of moments at one moment (DEFINITION). D<sub>ij</sub>: the time of the first light from site i that reaches site j. The onset at j: the first moment at which the difference a change makes at j is not zero.</td><td><a href="../gr-doc5-at-once/derive/DERIVE-ONSET.md">DERIVE-ONSET</a>, section 2</td></tr>
+<tr><td>OBSERVED through a QED model</td><td>The label of a value reduced from measurements through quantum electrodynamics: a constraint, never a premise or an anchor of its own.</td><td>3.8</td></tr>
+</table></div>
+
+
+<h2 class="art-h" id="s7"><span class="sn">7</span>Everything else: the derivation in outline, what is not yet understood, premises and laws</h2>
+<p class="art-lb">The working area. Not load bearing for the claims above, except where a line names its carrier.</p>
+
+<h3 id="p7-1">7.1 The derivation in outline, with its carriers</h3>
+<ol class="steps">
+<li>The standing-wave axiom on K<sub>Q</sub>, with s = ħ, gives whole steps of J<sub>Q</sub>; the definition q = κ<sub>Q</sub>J<sub>Q</sub> gives whole steps of charge; continuity in sℤ keeps it between collapses, and axiom A3 keeps the total across them; the clock change keeps J and q (3.1: <code>wave_exists_iff_wholeTurn</code>, <code>whole_turn_charge</code>, <code>turning_const_of_whole</code>, <code>clockChange_modal</code>).</li>
+<li>The Collapse's odds, read with a local factor, give each wave's offset; its sign table, shell condition and bound are exact (3.2: the first part's frozen cards and F-2).</li>
+<li>The dependence on the sizes of the charges is read at its primary sources: the first power of each (3.2: DO-11).</li>
+<li>The strength is anchored on α through an identity of units (3.3).</li>
+<li>Every change acts at once; wherever the factor is set by the arrangement at the moment, a change at any charge acts at every other charge from the moment of the change (3.7: DERIVE-ONSET results 1 and 4).</li>
+<li>The routes to the local factor, to bound levels, to moving charges and to light are each followed to a named input (3.2, 3.4 to 3.6).</li>
+</ol>
+
+<h3 id="p7-2">7.2 Worked examples and toy calculations</h3>
+<p>None (W = 0, T = 0). Figures 2 and 4 are drawn, not computed; no number in them is a result.</p>
+
+<h3 id="p7-3">7.3 What is not yet understood (each exactly, with its holder; nothing offered to close it)</h3>
+<ol class="steps">
+<li>Which local factor the overlap of the charges' waves sets on M3,1 (card E-3; <code>force-electrostatic-overlap</code>; R002); behind it, for each of the five surviving routes, how its coupling changes with the other charges' places and charges (<code>geometry-where-when-what</code> and the Geometry; R104, R107).</li>
+<li>How a wave moves in M3,1 between collapses (question A4, with the author; R037), and with it which share the other bodies leave (R044).</li>
+<li>How an offset per collapse becomes an acceleration (card F-4, <code>force-gravity-overlap</code>; R019).</li>
+<li>That the same value of the strength serves every pair of charges, and how the strength is tied to the coupling g of K<sub>E</sub> (CC3, <code>space-charge-coupling</code>; R529).</li>
+<li>How a moving pair's energy depends on its velocity (the forces README, D8), and the role in the odds of the overlap over every moment (DERIVE-OVERLAP section 11, item 5).</li>
+<li>What turns a spin's moving axes, and so each species' moment (<code>attr-magnetism</code>; card Q-5 here).</li>
+<li>The inventory of energy and momentum across emission, flight and taking up (card X-2, <code>force-carrying-excitation</code>; R108); light's dispersion (gap 33); whether light carries amplitude in an internal space (N9, N19).</li>
+<li>Whether a cross block of the Geometry holds an energy of its own, and where a route's once-added amount sits among places (DERIVE-OVERLAP section 11, items 2 and 3; R011, R001).</li>
+<li>Whose time the moment of a collapse is across separated bodies, so that "at once" names no particular observer's clock (T<sub>C</sub> on ISO and CONN; R081).</li>
+</ol>
+
+<h3 id="p7-4">7.4 The scope</h3>
+<p>This page includes magnetism and light on the default of question B11 ("one document that includes both, with the title brought to what it carries"), set from the author's answer of 30 November 2026 on the Lean document ("Q1:B"). Under the other reading, that they get documents of their own, points 3.5 and 3.6 move there with their cards Q-4, Q-5 and Q-6 unchanged. The question is with the author (<a href="#p7-9">7.9</a>).</p>
+
+<h3 id="p7-5">7.5 The premise table</h3>
+<p class="note">Labels as item 7 of the physics instructions sets them, with AXIOM and DEFINITION as the files have them. The last column answers the author's request of 6 December 2026 that no premise leave out the Granularity and the Collapse.</p>
+<div class="wrap"><table>
+<tr><th>Premise</th><th>Label</th><th>Used in</th><th>Could Granularity or the Collapse carry it?</th></tr>
+<tr><td>The standing-wave axiom (whole steps)</td><td>AXIOM (registry 3.4: Granularity is derived)</td><td>3.1</td><td>Granularity carries it</td></tr>
+<tr><td>s = ħ (AN-1)</td><td>OBSERVED (anchor)</td><td>3.1</td><td>Granularity's unit, anchored</td></tr>
+<tr><td>q = κ<sub>Q</sub>J<sub>Q</sub>; κ<sub>Q</sub> fixed by the electron's charge</td><td>DEFINITION; OBSERVED</td><td>3.1</td><td>Granularity carries the steps</td></tr>
+<tr><td>TRIP-DOMAIN (which waves make their own trips)</td><td>UNTRACED (central insight 9)</td><td>3.1</td><td>Granularity's domain; an observation decides</td></tr>
+<tr><td>A3, item 5 (a collapse keeps the totals); ROLLS-OCCUR</td><td>AXIOM; UNTRACED</td><td>3.1, 3.6</td><td>the Collapse (registry 2.1)</td></tr>
+<tr><td>CU-E1 (the space's clock is the clock the change reads)</td><td>UNTRACED</td><td>3.1 (iv)</td><td>neither on file; central insight 11 (the clock belongs to the body)</td></tr>
+<tr><td>The Form of K<sub>Q</sub>; CIRC</td><td>UNTRACED (selected)</td><td>3.2 (iv)</td><td>the Geometry; Granularity's floor could select CIRC</td></tr>
+<tr><td>The odds' form (P-AA-SAMPLE, P-WAVE-KEPT)</td><td>UNTRACED</td><td>3.2, 3.4</td><td>the Collapse; Granularity's filter</td></tr>
+<tr><td>A force is the offset</td><td>DEFINITION on the author's standing word</td><td>3.2, 3.7</td><td>the Collapse (its odds)</td></tr>
+<tr><td>Like charges repel, opposite attract; the shell null</td><td>OBSERVED</td><td>3.2</td><td>constraints</td></tr>
+<tr><td>DO-11 (first power in each charge)</td><td>OBSERVED, with M-3 UNTRACED and r⁻² IMPORT in its readings</td><td>3.2</td><td>a constraint</td></tr>
+<tr><td>α⁻¹ = 137.035 999 177(21)</td><td>OBSERVED (anchor)</td><td>3.3</td><td>an anchor</td></tr>
+<tr><td>A3.4 (every change acts at once)</td><td>AXIOM; DERIVED in its at-once part on H1 (Theorem A)</td><td>3.7</td><td>the Collapse: whether it carries "at once" without H1 is central insight 3's open candidate</td></tr>
+<tr><td>H1, H2, H4 (Theorem A); H5, V0</td><td>UNTRACED (hypotheses, named)</td><td>3.7</td><td>H1: the Collapse with Granularity (the Collapse's property C38)</td></tr>
+<tr><td>D7 (the places do not jump at a change)</td><td>DEFINITION</td><td>3.7</td><td>the Collapse decides it (the Collapse's property C37)</td></tr>
+<tr><td>T<sub>C</sub>; ISO, CONN</td><td>DEFINITION; UNTRACED</td><td>3.7</td><td>the Collapse (the Collapse's property C34)</td></tr>
+<tr><td>P7 (the charge comparison along paths)</td><td>UNTRACED</td><td>3.5</td><td>the Geometry (it has the form of a cross block between an internal direction and M3,1)</td></tr>
+<tr><td>Special relativity at a place inside <code>moving_observer_reads</code></td><td>IMPORT, reduced (R113)</td><td>3.5</td><td>neither on file</td></tr>
+<tr><td>HOLD (H1, HOLD-P) for the inventory</td><td>UNTRACED (hypothesis)</td><td>3.6</td><td>the Collapse with Granularity (only wholes hold an amount)</td></tr>
+<tr><td>N9, N19 (light: no internal amplitude; one way, positive energy)</td><td>UNTRACED</td><td>3.6</td><td>Granularity could carry it if light makes no trip on any internal space; not on file</td></tr>
+<tr><td>Principle C5 (observation is a collapse made definite by an overlap)</td><td>UNTRACED here</td><td>3.6</td><td>the Collapse</td></tr>
+<tr><td>Hamilton's equations under each internal Form's motion</td><td>IMPORT</td><td>3.1 (iv), 3.5</td><td>a candidate: the motion between collapses from the Collapse and Granularity (A4)</td></tr>
+<tr><td>Registry 2.1 (the Collapse obeys conservation; its workings out of scope)</td><td>JUST IS</td><td>3.6</td><td>the Collapse's own entry</td></tr>
+<tr><td>The author's words</td><td>HINT</td><td>throughout</td><td>—</td></tr>
+</table></div>
+
+<h3 id="p7-6">7.6 The law list (every law a red flag)</h3>
+<div class="wrap"><table>
+<tr><th>Law</th><th>Label</th><th>What rests on it here</th></tr>
+<tr><td>Coulomb's law at every separation</td><td>IMPORT, comparison side</td><td>nothing (E1)</td></tr>
+<tr><td>Maxwell's retarded action</td><td>IMPORT, comparison side</td><td>nothing (E2)</td></tr>
+<tr><td>Quantum electrodynamics</td><td>IMPORT; its values OBSERVED through a QED model</td><td>constraints only (3.8)</td></tr>
+<tr><td>Einstein and Maxwell's placement of the electric energy</td><td>IMPORT, comparison side</td><td>nothing (E4)</td></tr>
+<tr><td>The Lorentz force as a law; F = ma</td><td>IMPORT, comparison side; not used</td><td>nothing (E5)</td></tr>
+<tr><td>Schrödinger's and Dirac's levels with Coulomb's potential</td><td>IMPORT, comparison side</td><td>nothing (3.4)</td></tr>
+<tr><td>The separation law r⁻² in the three-ion reading</td><td>IMPORT</td><td>the reading of DO-11's source side, with its sensitivity shown (3.2)</td></tr>
+<tr><td>Hamilton's equations for the internal waves</td><td>IMPORT</td><td>the evolution in <code>clockChange_modal</code>'s fourth conjunct and every receiver statement; not the whole steps</td></tr>
+<tr><td>The at-once law</td><td>DERIVED on H1, H2, H4, H5, V0 (Theorem A); AXIOM A3.4</td><td>3.7</td></tr>
+</table></div>
+<p class="note">Unreviewed laws or imports a result here rests on: r⁻² (DO-11's source side), M-3 (DO-11's receiver side, UNTRACED), Hamilton's equations (the evolution conjunct of 3.1 (iv)). Every other law above is on the comparison side.</p>
+
+<h3 id="p7-7">7.7 Alarms</h3>
+<p>No result on this page reads against the author's words. The first part reports one alarm (<a href="../force-electrostatic-overlap/force-electrostatic-overlap.html#p7-9"><code>force-electrostatic-overlap</code> 7.9</a>); nothing here adds to it. Two notes: the specification cites a line of the author's on the Collapse acting everywhere at once (an earlier list's entry 586) that is not found word for word in either of his archives, so it is not quoted here; and his words of 16 November 2026 on the overlap over the whole history were written about gravity and speed, so their use for moving charges is the specification's reading, a hint only.</p>
+
+<h3 id="p7-8">7.8 The earlier pages and plans</h3>
+<ul class="plain">
+<li>The published Magnetism page (27 to 28 November) said that "what is not yet built is the force of a charge on a centre at all"; today's carrier says the same for the charge-coupling family as built (3.5 (i)). It printed the electron's moment as a truncated value; that value is not carried, and no moment is printed until it is read at its source. Its approved prose is held, listed and rebuilt by <code>attr-magnetism</code>.</li>
+<li>The charge-coupling page's interaction U = g q q<sub>s</sub> λ<sub>C</sub> sin(ηz) is UNTRACED and gives no force on a centre (3.5 (i)).</li>
+<li>The plan of ten cards for this document (written 30 November, none run): their wording −dU/dd and the retired name for a causal boundary are not carried; the line "Conservation of energy, momentum and charge is the premise" gives way to <code>momentum</code>'s derived momentum. Card map: overlap cards → E-3; strength → Q-2; levels → Q-3 (held under A4); moving charges → Q-4; moments → Q-5; light → Q-6 and Q-7.</li>
+<li>Where an earlier page said more than today's carriers: the claim of a complete theory (not carried; the title says "Toward"); the force as minus a pair-energy gradient (retired; the offset). Where it said less: nothing found.</li>
+</ul>
+
+<h3 id="p7-9">7.9 Questions with the author (already asked; repeated because they block this page)</h3>
+<ol class="steps">
+<li><b>B11.</b> Does the document "The complete quantum theory of electrostatics" include magnetism (moving charges, the spin's magnetic moment) and light (emission and taking up), as your answer "Q1:B" of 30 November set for the Lean electrostatics document? Or do magnetism and light get documents of their own? (Default on file: one document that includes both, with the title brought to what it carries.)</li>
+<li><b>A4.</b> Is the wave's motion in M3,1 between collapses to be derived, or anchored on observations? Of particles taking all possible paths, the author (13 November 2026): "It's not going to be derived. Instead, it will be anchored on observations and it can be used to help contruct Geometry, Granularity and Collapse." Should the wave's free motion be treated the same way, or must the Geometry supply it? (Here it blocks the bound levels, card Q-3, and light's law of motion, card Q-6.)</li>
+</ol>
+
+<h3 id="p7-10">7.10 Secondary documents</h3>
+<ul class="plain">
+<li>The forces mechanism table, with the earlier word for the local factor read as the local factor (the introduction shared with the other force documents).</li>
+<li>The older electric Lean (the distance and projection files) as hints for routes, with the forces README's Appendix D.</li>
+<li>The plan of cards with its audit's verdicts (the card map of 7.8).</li>
+<li>Light's Form (N9, N19; gap 33): a short secondary document for 3.6.</li>
+<li>The earlier forces page (taken down on 3 December) and the published charge-coupling and Magnetism pages, their approved prose listed for the author, never changed.</li>
+</ul>
+
+
+<h2 class="art-h" id="appxA"><span class="sn">A</span>Objections, each with the place that answers it</h2>
+<p class="art-lb">For every reader who checks the page: each objection is followed by the place on this page that answers it.</p>
+<ol class="steps">
+<li><p class="obj">"The page claims a complete quantum theory of electrostatics."</p><p class="ans">It does not: the title says "Toward", and claim item 6 and <a href="#p7-3">7.3</a> list what is owed. The index entry is the author's name for the document.</p></li>
+<li><p class="obj">"Coulomb's law is established, so the force is kq<sub>a</sub>q<sub>b</sub>/d² at every separation."</p><p class="ans"><a href="#E1">E1</a> and <a href="#p3-2">3.2 (i)</a>: every offset stays inside the wave's own reach at every separation; the burden is on the point source continued to coincidence. Being standard proves nothing.</p></li>
+<li><p class="obj">"The product of the charges is simply assumed."</p><p class="ans">It is read at primary sources, with the charge fixed apart from any force in the three-ion string (<a href="#p3-2">3.2</a>, DO-11); Coulomb's own halving experiment does not decide it and is not used (<a href="#E1">E1</a>, part 5).</p></li>
+<li><p class="obj">"A change of the force must take the light time to act; acting at once breaks relativity."</p><p class="ans"><a href="#E2">E2</a> and <a href="#p3-7">3.7</a>: Theorem B puts the burden on a delayed law, which keeps the amount of energy only if something besides the bodies and light holds energy; light still moves at C, and the two readings are kept apart; the onset timing decides.</p></li>
+<li><p class="obj">"α should be derived, not put in."</p><p class="ans"><a href="#p3-3">3.3</a>: α is an anchor, an observation that fixes a constant; the identity k = αħC/e² only converts units. That one strength serves every pair is owed (CC3), not assumed.</p></li>
+<li><p class="obj">"The electric energy must sit in the space between the charges."</p><p class="ans"><a href="#E4">E4</a>: conservation fixes the total inside every region that holds the whole placement, not the placement; Maxwell's is one placement among those allowed, and an observation of regions that cut the placement decides.</p></li>
+<li><p class="obj">"Without the Lorentz law there is no magnetism."</p><p class="ans"><a href="#E5">E5</a> and <a href="#p3-5">3.5</a>: on the named premise P7 the velocity term comes out at every speed; the offset for moving charges (card Q-4) is owed with its stops named.</p></li>
+<li><p class="obj">"Bound levels must come from Schrödinger's equation with Coulomb's potential."</p><p class="ans"><a href="#p3-4">3.4</a>: that is a comparison (IMPORT); the wave's motion between collapses is the author's question A4.</p></li>
+<li><p class="obj">"QED's computed values must be reproduced as premises."</p><p class="ans"><a href="#p3-8">3.8</a>: each is OBSERVED through a QED model, a constraint, never a premise.</p></li>
+<li><p class="obj">"With the local factor not derived, there is no electric force here."</p><p class="ans"><a href="#p3-2">3.2</a>: the sign table, the shell condition and the bound are exact for every factor; five routes survive and each waits on one named datum; a step not yet derived is never a conflict with an observation.</p></li>
+<li><p class="obj">"The onset result is about clock rates only."</p><p class="ans"><a href="#p3-7">3.7 (i)</a>: it holds for every quantity the arrangement sets at the moment; (iv) reads it for the electric offset and names when it applies.</p></li>
+<li><p class="obj">"Whole charges are put in by hand."</p><p class="ans"><a href="#p3-1">3.1</a>: they follow from the standing-wave axiom with one anchor, ħ, and one measured unit of charge; the steps are Granularity's.</p></li>
+</ol>
+
+<h2 class="art-h" id="appxB"><span class="sn">B</span>What is shown and what is not yet shown</h2>
+<div class="wrap"><table>
+<tr><th>Point</th><th>Shown (with its carrier)</th><th>Not yet shown (with its holder)</th></tr>
+<tr><td>3.1</td><td>Whole steps on the axiom; the least nonzero charge; kept between collapses; the same at every clock rate</td><td>the reading of an observer in motion (b5); which waves make their own trips (insight 9)</td></tr>
+<tr><td>3.2</td><td>The offset and its bound; the sign table; the shell as a flat factor; the cancellation (frozen, proved in scratch); the first power in each charge (OBSERVED)</td><td>the local factor (E-3); the five routes' law of change; offset to acceleration (F-4)</td></tr>
+<tr><td>3.3</td><td>The identity k = αħC/e²; α read at its source</td><td>one strength for every pair (CC3); the gate check (Q-2)</td></tr>
+<tr><td>3.4</td><td>nothing yet</td><td>the levels (Q-3), after A4 and E-3</td></tr>
+<tr><td>3.5</td><td>No centre force through the charge as built; on P7 the velocity term at every speed; the moving clock f/γ; no direction of a moment but the spin's</td><td>the offset for moving charges (Q-4); the moment (Q-5); P7 traced</td></tr>
+<tr><td>3.6</td><td>Totals the same between collapses on HOLD and across each collapse; |P| = E/C for light</td><td>the inventory (X-2, Q-6); gap 33; N9, N19; A4</td></tr>
+<tr><td>3.7</td><td>The onset at the moment of the change, for every quantity set by the arrangement at the moment (on Theorem A's hypotheses); the three accounts; what an instrument must resolve</td><td>the electric factor set by the arrangement on routes other than (a) (with E-3); the observation DO-4 ONSET</td></tr>
+<tr><td>3.8</td><td>The label and its use</td><td>each QED-reduced value read at its primary source</td></tr>
+</table></div>
+
+<footer id="foot">
+<p>Working files of this document: <a href="SPEC.md">the specification</a>; the list of the proofs this page waits on, <a href="OPEN_PROOFS.json">OPEN_PROOFS.json</a>; what the page needs of the three objects, <a href="OBJECT_PROPERTIES.json">OBJECT_PROPERTIES.json</a>. The first part: <a href="../force-electrostatic-overlap/force-electrostatic-overlap.html"><code>force-electrostatic-overlap</code></a>. The public Lean library: <a href="https://github.com/ChrisBergstromBeamish/lean-proofs">lean-proofs</a>; its physics proofs: <a href="https://github.com/ChrisBergstromBeamish/physics-proofs">physics-proofs</a>.</p>
+<p>First pass, built Sunday 6 December 2026. A working document in progress: no review of this page and no edit round yet.</p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The strange quark</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --s1:#2f5d8a; --s2:#8a3f6b; --s3:#2e6b3f; --s4:#8a5a12; --s5:#5b4a8a; --s6:#1f6a70; --s7:#b0412e;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+blockquote.approved{margin:10px 0 14px;padding:8px 14px;border-left:4px solid var(--fixed);background:var(--fixed-bg);border-radius:4px}
+blockquote.approved .who{display:block;font:600 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fixed);margin-bottom:4px}
+.we{background:var(--fz-bg);border:1px solid var(--fz);border-left:5px solid var(--fz);border-radius:6px;padding:12px 18px;margin:14px 0}
+.we .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fz);margin:0 0 6px}
+.we .lab code,.we .lab a{text-transform:none;letter-spacing:0}
+.toy{background:var(--open-bg);border:1px dashed var(--open);border-radius:6px;padding:12px 18px;margin:14px 0}
+.toy .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+pre.src code{background:none;padding:0;border-radius:0;font:inherit;overflow-wrap:normal}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-big{font-size:22px;font-weight:700;fill:var(--ink2)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.4}
+.sv-boxA{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-boxF{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.4}
+.sv-boxO{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-grid{stroke:var(--line);stroke-width:1}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-pt{fill:var(--plane-line)}
+.sv-pt3{fill:var(--accent)}
+.sv-named{fill:var(--minus)}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-head{fill:var(--ink2)}
+.sv-dash{stroke:var(--open);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.sv-cell{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.sv-hdr{fill:var(--plane);stroke:var(--line);stroke-width:1}
+.sv-s1{fill:var(--s1)} .sv-s2{fill:var(--s2)} .sv-s3{fill:var(--s3)} .sv-s4{fill:var(--s4)} .sv-s5{fill:var(--s5)} .sv-s6{fill:var(--s6)} .sv-s7{fill:var(--s7)}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:19%}
+#s5-table th:nth-child(3){width:21%}
+#s5-table th:nth-child(4){width:12%}
+#s5-table th:nth-child(5){width:11%}
+#s5-table th:nth-child(6){width:16%}
+.sv-mode1{stroke:var(--s1);stroke-width:2.2;fill:none}
+.sv-mode2{stroke:var(--s2);stroke-width:2.2;fill:none}
+.sv-mode2n{stroke:var(--s2);stroke-width:2.2;fill:none;stroke-dasharray:6 4}
+.sv-flav{stroke:var(--s4);stroke-width:2.4;fill:none}
+.sv-prod{stroke:var(--minus);stroke-width:2.6;fill:none}
+.sv-arr1{fill:var(--s1)} .sv-arr2{fill:var(--s2)} .sv-arrp{fill:var(--minus)}
+.sv-faint{stroke:var(--plane-line);stroke-width:1;fill:none;stroke-dasharray:3 3}
+.grid4 td,.grid4 th{text-align:center}
+.grid4 td:first-child,.grid4 th:first-child{text-align:left}
+@media (prefers-reduced-motion: reduce){ .anim{display:none} }
+#s5-table td{overflow-wrap:anywhere}
+#s5-table .pill{white-space:normal}
+#s5-table code{font-size:11.5px}
+</style>
+</head>
+<body>
+<main>
+<div id="s7-2"><h3>7.2 Worked examples, each an instance, each awaiting the author's yes by name</h3>
+<p>The author (3 December 2026): “My expectation is we will ONLY include specific toy calculations of worked examples once the thoery is completed.” Each block below is a substitution into a general result and carries no result of its own. No physics derivation is on file yet for any of the general results named (one is written for each proof of the minimum set, after the batch audit).</p>
+
+<div class="we" id="we1"><p class="lab">WORKED EXAMPLE W1 · an instance of <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L264"><code>Up.Electric.Lemma.sine_coeff</code></a> with <code class="np">Down.Electric.Lemma.circle</code> (the strange share at σ = −1)</p>
+<p>General Lean: <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L264"><code>Up.Electric.Lemma.sine_coeff</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Spectra.lean#L907"><code>Patterns.Analysis.Spectra.signed_cosine_readout</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L650"><code>Up.Electric.modal_additivity_closed</code></a>, <code class="np">Down.Electric.Lemma.circle</code>. Physics derivation: none yet. Section: <a href="#p3-1">3.1</a>, <a href="#p3-2">3.2</a>.</p>
+<p>At σ = −1: the charged whole's modes carry −1/3 and −2/3, total −1, energy 5/3 in E₀; the neutral whole's carry −1/3 and +1/3, total 0, energy 1 in E₀ (<code class="np">Wholes.Lemma.whole_accounts</code>). The first mode of either reads −1/3 (<code class="np">Wholes.Lemma.first_mode</code>, <code class="np">Export.Lemma.share</code>; the verdict STR-V1, <code class="np">Export.Closed.strange</code>). At σ = +1 the trial's columns are the reflected columns of the σ = −1 trial (<code class="np">Export.Lemma.conjugate_columns</code>). The projections recover the modes (<code class="np">Wholes.Lemma.recover</code>).</p></div>
+
+<div class="we" id="we2"><p class="lab">WORKED EXAMPLE W2 · an instance of <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L774"><code>Up.Electric.least_energy_whole_closed</code></a> with <code class="np">Down.Electric.Lemma.modal_bound</code> (the tuples, and a charge at many energies)</p>
+<p>General Lean: <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L774"><code>Up.Electric.least_energy_whole_closed</code></a>, <code class="np">Down.Electric.Lemma.modal_bound</code>, <code class="np">Down.Electric.Lemma.circle</code>. Physics derivation: none yet. Section: <a href="#p3-3">3.3</a>.</p>
+<p>On AS-P11's tuples, in J*ω₁: K⁰, r = (−1, 0, 1, 0, 0), least energy 1·1 + 3·1 = 4; K̄⁰, the negative tuple, 4; Λ⁰, r = (0, 1, −1, 0, 0), 2·1 + 3·1 = 5 (<code class="np">Wholes.Lemma.as_minimum</code>, <code class="np">Wholes.Lemma.neutral_alternatives</code>); the conventional target (0, −σ/3, σ, 0, 0), 2·(1/3) + 3·1 = 11/3 (the draft's III-24; no Lean). On the first mode at circulation σ/3: amplitudes a/√3 and σ/(a√3) give energy (a² + a⁻²)/6 in E₀ (<code class="np">Constants.Lemma.eccentric_family</code>): 1/3 at a = 1, the circle; 17/24 at a = 2, the draft's value.</p></div>
+
+<div class="we" id="we3"><p class="lab">WORKED EXAMPLE W3 · an instance of <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L338"><code>phase_witness_constant</code></a> and <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L364"><code>reflection_reverses_witness</code></a> (the flavour endpoints)</p>
+<p>General Lean: <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L338"><code>phase_witness_constant</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L358"><code>reflection_sign</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L364"><code>reflection_reverses_witness</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Flavour.lean#L903"><code>Up.Flavour.Lemma.port_transfer</code></a>. Physics derivation: none yet. Section: <a href="#p3-5">3.5</a>.</p>
+<p>On the prepared blend, Ξ<sub>F</sub> = (s/|s|) cos δ (<code class="np">Flavour.Lemma.phase_reading</code>); the reflection reverses it with both modal energies kept (STR-XI, <code class="np">Flavour.Lemma.reflection</code>); at δ = 0 and s = σ = −1, Ξ<sub>F</sub> = −1 with E₁ = E₂ = 1/2 in E₀ (<code class="np">Flavour.Lemma.endpoint</code>); the four preparations give (Q, Ξ<sub>F</sub>) = (e/3, f) for every e and f = ±1 (<code class="np">Wholes.Lemma.four_preparations</code>). The laboratory drive takes mode 1 from amplitude 1 to 0 with work −1/2 and mode 2 from s/2 to s with work +3/2, in E₀: one net unit in all (<code class="np">Wholes.Lemma.laboratory_ports</code>).</p></div>
+
+<div class="we" id="we4"><p class="lab">WORKED EXAMPLE W4 · instances of the up's statements on the other spaces (the prepared waves)</p>
+<p>General Lean: <code class="np">Up.ChargeCoupling.Closed.signs</code>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1392"><code>Up.Colour.reflection_closed</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Spin.lean#L506"><code>Up.Spin.turn_closed</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Inertia.lean#L967"><code>Up.Inertia.standing_wave_closed</code></a>, <code class="np">Up.GravCoupling.tidal_reading_closed</code>. Physics derivation: none yet. Section: <a href="#p3-5">3.5</a>, <a href="#p3-6">3.6</a>, <a href="#p3-7">3.7</a>.</p>
+<p>The prepared receiver's response at the prepared source is +√3/24 for the strange trial, −√3/24 for the antistrange, 0 for a neutral whole (<code class="np">ChargeCoupling.Lemma.prepared_response</code>; the response as written is the gradient of a coupled energy, IMPORT, comparison only). The colour wave's two directions carry 1/4 each, and their circulations cancel (<code class="np">Colour.Lemma.occupied_neutral</code>). The laboratory spin doublet (√3/2, 1/2) has action 1 and rotation reading (√3/4, 0, 1/4), of size 1/2 (<code class="np">Spin.Lemma.prepared</code>, <code class="np">Spin.Lemma.prepared_rotation</code>): a preparation, not the share's spin. The inertia wave's energy is 1/2 (<code class="np">Inertia.Lemma.prepared_energy</code>); the tidal receiver's susceptibility at unit constants is λ/2 · e<sub>i</sub>e<sub>j</sub> (<code class="np">GravCoupling.Lemma.susceptibility</code>).</p></div>
+
+<div class="we" id="we5"><p class="lab">WORKED EXAMPLE W5 · an instance of <code class="np">Down.Anti.Lemma.signed_pair</code> and the continued readings (the antistrange)</p>
+<p>General Lean: <code class="np">Down.Anti.Lemma.signed_pair</code>, <code class="np">Down.Anti.Closed.real_clock</code>, <code class="np">Down.Anti.Closed.joint_clock</code>, <code class="np">Down.Anti.Closed.hermitian_clock</code>, <code class="np">Flavour.Lemma.continued_relative</code>. Physics derivation: none yet. Section: <a href="#p3-10">3.10</a>.</p>
+<p>The antistrange share reads +1/3 on S4 (STR-V2, <code class="np">Export.Closed.antistrange</code>); its circulation is κ times the strange's with κ = −1 on S4 and on the real clock, and κ = i on the jointly continued clock (<code class="np">Export.Lemma.share_S4</code>, <code class="np">Export.Lemma.share_real</code>, <code class="np">Export.Lemma.share_joint</code>). With the flavour reflected Ξ<sub>F</sub> = +1, kept −1; on the continued flavour coordinates of the prepared blend, 0 (<code class="np">Flavour.Lemma.continued_trial</code>).</p></div>
+<p>No toy calculation is on this page.</p></div>
+</main></body></html>
