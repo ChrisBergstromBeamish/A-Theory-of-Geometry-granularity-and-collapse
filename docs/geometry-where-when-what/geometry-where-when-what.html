@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The where, when, what Geometry (working page, in progress)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#77756f;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#c9d2db;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf;
+  --plus:#2f5d8a; --minus:#b0412e; --zero:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+    --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+  --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:820px;margin:0 auto;padding:40px 16px 64px}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 28px;font-style:italic}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:40px 0 12px;display:flex;gap:10px;align-items:baseline}
+h2 .n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:14px}
+h3{font:600 16px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;margin:22px 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+.summary{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:20px 22px;font-size:18px}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin:0 0 14px}
+.formula .row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;padding:8px 0}
+.formula .row+.row{border-top:1px dashed var(--line)}
+.formula .lab{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.eq{font:20px/1.5 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15.5px;color:var(--ink2)}
+dl.key dt{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;color:var(--ink)}
+dl.key dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:600 12.5px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+td.c{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:17px;white-space:nowrap}
+.pill{display:inline-block;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;margin-bottom:4px}
+.pill.fixed{color:var(--fixed);background:var(--fixed-bg)}
+.pill.open{color:var(--open);background:var(--open-bg)}
+.label{font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 5px;white-space:nowrap}
+.note{font-size:15px;color:var(--ink2)}
+ul.gaps{padding-left:20px;margin:0}
+ul.gaps li{margin:0 0 12px}
+.wrap{overflow-x:auto}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+footer a,main a{color:var(--accent)}
+/* drawing classes */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.8}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.55;fill:none}
+.bar{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-zero{stroke:var(--zero)}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-zero{fill:var(--zero)} .f-acc{fill:var(--accent)}
+.env{stroke-width:2;fill:none}
+.env-d{stroke-width:1.5;fill:none;stroke-dasharray:4 4;opacity:.6}
+.ring{stroke-width:1.4;fill:none;opacity:.7}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.orbit{stroke-width:1.2;fill:none;opacity:.35}
+.o35{opacity:.35}
+.mk path{stroke:none}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .formula .row{grid-template-columns:1fr;gap:2px}
+  .eq{font-size:18px}
+  td.c{white-space:normal}
+}
+</style>
+<style>
+/* The article's own additions (from the electric charge article's shell). The style block above is unchanged. */
+.art-top{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.art-title{font-size:30px;line-height:1.22;margin:0 0 14px;font-weight:700}
+.art-note{font-size:15px;color:var(--ink2);margin:0 0 18px}
+nav.art-toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px;font-size:15.5px;margin:28px 0 34px}
+nav.art-toc ol{margin:6px 0 0;padding-left:22px}
+nav.art-toc li{margin:2px 0}
+nav.art-toc p.appx{margin:6px 0 0 22px}
+h2.art-h{display:block;font:700 25px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;letter-spacing:0;text-transform:none;color:var(--ink);border-top:3px solid var(--accent);padding-top:16px;margin:64px 0 6px}
+h2.art-h .sn{color:var(--accent);margin-right:10px}
+.art-lb{font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+.art-lb b{color:var(--ink2)}
+.pt{display:grid;grid-template-columns:54px 1fr;gap:4px 12px;margin:0 0 16px}
+.pt .k{font:700 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent)}
+.pt h3{margin:0 0 4px}
+.pt p{margin:0 0 8px}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px 8px;margin:0 0 20px}
+.blk>h3{margin:0 0 10px;font-size:17px}
+.blk>h3 .k{color:var(--accent);margin-right:8px}
+.lbl{font-size:15px;color:var(--ink2);margin:0 0 10px}
+.io{display:grid;grid-template-columns:118px 1fr;gap:6px 14px;margin:0 0 10px;font-size:15.5px}
+.io>dt{font:600 12.5px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.io>dd{margin:0;min-width:0}
+.io ul{margin:0;padding-left:18px}
+.io li{margin:0 0 4px}
+ol.pc{font:14px/1.55 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px 10px 38px;margin:4px 0 14px;overflow-x:auto}
+ol.pc li{margin:0 0 3px}
+ol.pc .cm{color:var(--muted)}
+code{font:13.5px ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;overflow-wrap:anywhere}
+.pill.rp{color:var(--fixed);background:var(--bg);border:1px dashed var(--fixed)}
+.pill.df{color:var(--ink2);background:var(--bg);border:1px solid var(--ink2)}
+table.art-t{font-size:14.5px;margin:0 0 20px}
+table.art-t td{padding:8px 10px}
+table.art-t th{padding:8px 10px}
+table.art-t td.m{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:16px}
+ul.plain{padding-left:20px;margin:0 0 14px}
+ul.plain li{margin:0 0 8px}
+ul.fl{columns:2 280px;column-gap:24px;font-size:13.5px;padding:12px 16px 12px 34px;margin:0 0 18px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+ul.fl li{break-inside:avoid;margin:0 0 3px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px 4px;min-width:0;margin:0 0 16px}
+.card h3{margin:0 0 6px;overflow-wrap:anywhere;font:600 14.5px/1.4 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+.card .gl{font-size:14.5px;color:var(--ink2);margin:0 0 6px}
+.card .cp{margin:0 0 8px;font-size:14.5px;overflow-wrap:anywhere}
+pre.src code,.card h3 code,.card .gl code{font:inherit}
+pre.src{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 4px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font:12.5px/1.45 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+ol.steps{padding-left:28px;margin:0 0 14px}
+ol.steps li{margin:0 0 8px}
+/* This document's own blocks. */
+.claim{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:18px 22px 12px;font-size:18px;margin:0 0 14px}
+.claim p{margin:0 0 10px}
+.claim .eqi{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.scope{display:grid;grid-template-columns:128px 1fr;gap:5px 14px;margin:0 0 6px;font-size:15px;color:var(--ink2)}
+dl.scope dt{font:600 12.5px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+dl.scope dd{margin:0}
+h2.dep{font:700 22px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;letter-spacing:0;text-transform:none;color:var(--ink);display:block;margin:34px 0 6px;border-top:3px solid var(--minus);padding-top:14px}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 16px 4px;margin:0 0 14px}
+.e>h3{margin:0 0 8px;font-size:16.5px}
+.e>h3 .k{color:var(--minus);margin-right:8px}
+dl.e5{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0 0 8px;font-size:15.5px}
+dl.e5>dt{font:600 12px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+dl.e5>dd{margin:0;min-width:0}
+.sbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}
+.sbs>div{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:16.5px}
+.sbs>div b{display:block;font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.partline{border-left:3px solid var(--minus);padding:2px 0 2px 10px;font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:16.5px}
+.partline b{font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--minus);margin-right:6px}
+.cmp{border-left:4px solid var(--open);background:var(--open-bg);padding:10px 14px;border-radius:4px;margin:0 0 14px;font-size:15.5px}
+.cmp b.side{font:600 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--open)}
+/* A formula with its Lean link beside it. */
+.fr{display:grid;grid-template-columns:1fr minmax(170px,38%);gap:4px 14px;align-items:baseline;padding:6px 0;border-top:1px dashed var(--line)}
+.fr:first-of-type{border-top:none}
+.fr .fx{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:17px;min-width:0}
+.fr .lx{font-size:13px;color:var(--muted);min-width:0;text-align:right}
+.fr .lx code{font-size:12.5px}
+.fr.hd .fx{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:15.5px;color:var(--ink2)}
+.frs{margin:0 0 10px}
+dl.e5>dt.w,dl.e5>dd.w{grid-column:1/-1}
+dl.e5>dt.w{margin-top:4px}
+dl.e5>dd p{margin:0 0 6px}
+ol.how{margin:2px 0 6px;padding-left:24px}
+ol.how li{margin:0 0 3px}
+ol.arg{margin:0 0 10px;padding-left:26px}
+ol.arg li{margin:0 0 5px}
+a.ll{text-decoration:none;border-bottom:1px dotted var(--accent)}
+/* A general Lean proof that is being written: a visible placeholder until it is public. */
+.ph{font:600 13px/1.5 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;color:var(--open);background:var(--open-bg);border:1px dashed var(--open);border-radius:3px;padding:0 4px;white-space:nowrap}
+/* The four-part header under the claim. */
+.hdr4{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px 6px;margin:0 0 14px;font-size:15px}
+.hdr4>h2{font:700 13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;border:none;padding:0}
+.hdr4 dl{display:grid;grid-template-columns:128px 1fr;gap:6px 14px;margin:0 0 8px}
+.hdr4 dt{font:600 12.5px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.hdr4 dd{margin:0;min-width:0}
+.hdr4 ul{margin:0;padding-left:18px}
+.hdr4 li{margin:0 0 4px}
+.hdr4 table.art-t{font-size:13.5px;margin:4px 0 8px}
+/* A toy calculation: it carries nothing. */
+.toy{border:2px dashed var(--muted);border-radius:6px;padding:10px 14px 4px;margin:4px 0 14px;font-size:15px;background:var(--bg)}
+.toy>p.toyh{font:700 12.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
+.toy p{margin:0 0 8px}
+.mv{opacity:.9}
+@media (prefers-reduced-motion: reduce){ .mv{display:none} }
+@media (max-width:600px){
+  .pt{grid-template-columns:1fr}
+  .io{grid-template-columns:1fr;gap:2px}
+  dl.scope,dl.e5{grid-template-columns:1fr;gap:2px}
+  .sbs{grid-template-columns:1fr}
+  .fr{grid-template-columns:1fr}
+  .fr .lx{text-align:left}
+  .art-title{font-size:25px}
+  .hdr4 dl{grid-template-columns:1fr;gap:2px}
+}
+</style>
+<style>
+/* geometry-where-when-what: this page's own additions; the two style blocks above are Document 3's, unchanged. */
+.wip{font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--open);background:var(--open-bg);border:1px dashed var(--open);border-radius:4px;padding:6px 10px;margin:0 0 16px}
+.idx{font-size:15.5px;color:var(--ink2);margin:0 0 14px}
+.pill.fz{color:var(--accent);background:var(--accent-soft)}
+.pill.dr{color:var(--open);background:var(--open-bg)}
+.pill.ow{color:var(--minus);background:var(--bg);border:1px dashed var(--minus)}
+.qa{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:0 0 12px;color:var(--ink2);font-size:15.5px}
+.approved{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:12px 16px;margin:0 0 14px}
+.approved .eq{font-size:21px}
+.tag{font:600 11.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.slider{display:flex;align-items:center;gap:12px;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin:4px 0 8px}
+.slider input{flex:1}
+.f-share1{fill:#2f5d8a} .f-share2{fill:#b0412e} .f-share3{fill:#2e6b3f}
+.s-share1{stroke:#2f5d8a} .s-share2{stroke:#b0412e} .s-share3{stroke:#2e6b3f}
+:root[data-theme="dark"] .s-share1{stroke:#8db6dd} :root[data-theme="dark"] .s-share2{stroke:#ee9481} :root[data-theme="dark"] .s-share3{stroke:#8fd0a0}
+:root[data-theme="dark"] .f-share1{fill:#8db6dd} :root[data-theme="dark"] .f-share2{fill:#ee9481} :root[data-theme="dark"] .f-share3{fill:#8fd0a0}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .s-share1{stroke:#8db6dd} :root:not([data-theme="light"]) .s-share2{stroke:#ee9481} :root:not([data-theme="light"]) .s-share3{stroke:#8fd0a0}
+  :root:not([data-theme="light"]) .f-share1{fill:#8db6dd} :root:not([data-theme="light"]) .f-share2{fill:#ee9481} :root:not([data-theme="light"]) .f-share3{fill:#8fd0a0}
+}
+.shade{fill:var(--accent);opacity:.18}
+.shade2{fill:var(--open);opacity:.28}
+.lift{animation:lift 6s ease-in-out infinite}
+.liftmark{animation:liftmark 6s ease-in-out infinite;opacity:0}
+@keyframes lift{0%,30%{transform:translate(0,0)}50%,80%{transform:translate(250px,0)}100%{transform:translate(0,0)}}
+@keyframes liftmark{0%,40%{opacity:0}52%,78%{opacity:1}90%,100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){ .lift{animation:none;transform:translate(250px,0)} .liftmark{animation:none;opacity:1} }
+table.map td:first-child{white-space:nowrap}
+.owed li{margin:0 0 8px}
+</style>
+</head>
+<body>
+<main>
+
+<p class="art-top">The link between the wave function, curvature, general relativity and the forces (overlaps) · <code>geometry-where-when-what</code></p>
+<p class="wip">Working page, first pass, in progress (build wave 1, 6 December 2026). Every result on this page is cited from its carrier at the carrier's strength; nothing new is derived here. Where a carrier is not yet on file, the page says what is not yet understood and who holds it.</p>
+<h1 class="art-title" id="title">Where, When and What: An Event of M3,1 Says Where and When, a Standing Wave on Each Internal Space Above It Says What; One Particle Is a Wave That Passes Granularity's Whole-Turn Test, Inside One Particle Is Between the Shares of One Whole, Between Particles Is Between Wholes That Each Pass the Test and Are Apart, Two Wholes on One Support Are Never Apart Under Any of the Four Candidate Separation Comparisons (Under Disjoint Supports, Unless Both Densities Vanish at Every Event), and One Overlap, the Cross Terms of One Reading, Serves Both</h1>
+<p class="idx">The index entry, in the author's words: <b>The where, when, what Geometry</b>, only as far as the two documents below need it (<a href="../force-weak-overlap/SPEC.md"><code>force-weak-overlap</code></a> and <a href="../force-strong-overlap/SPEC.md"><code>force-strong-overlap</code></a>). The index title stays his; the title above is the strongest statement the carriers hold, with its conditions.</p>
+<p class="qa">The author (4 December 2026), index item 5: "Explain the where, when what geometry, but only enough to show the two points below."</p>
+<p class="qa">The author (1 December 2026): "A central AXIOM is our where, when what geometry, and what is encoded in the internal spaces."</p>
+
+<div class="claim" id="claim">
+<p><b>The claim</b> (in words; not load bearing). Where and when is an event of M3,1, read on the clock and the rulers of a named observer; what is a standing wave on each attribute's own internal space, which sits above every event and has no size in M3,1. The parts of a whole run on one clock exactly when the integral of f · dr along a path between their places is zero. One particle is a history that passes Granularity's test (a whole); two parts are inside one particle when they are shares of one whole, whose sum passes and neither of which has to pass alone; two wholes are between particles when each passes and the two are apart under the separation comparison. Under each of the four candidates for that comparison that the specification lists, two wholes that are apart have their own histories on M3,1 (their densities are not positive multiples of each other), so two daughters on one support are never two particles of one outcome; whether the comparison is exactly "own histories" is not yet shown. On every internal space whose reading is quadratic in the wave, the overlap is the cross terms of that reading, inside one particle and between particles alike; where each wave is a profile on M3,1 times a wave on the internal space, the overlap is the overlap of the two profiles times the pairing of the two internal waves. Where the shares of a whole have one support on M3,1, every share has the whole's centre.</p>
+<p><b>In plain words</b> (not load bearing). A place and a time say where and when something is. What it is sits in its own small spaces above that place, one for each attribute; those spaces are not somewhere in space. A particle is a whole wave that the grain of the world allows. Its shares may each be disallowed alone and still make one allowed whole. Two particles are two allowed wholes that are apart; under each candidate comparison the specification lists, two wholes spread over exactly the same region in the same proportions are never two particles. The overlap that the strong and weak documents need is the same thing in both cases: the extra part of a reading that comes from adding waves together.</p>
+<p><b>Exactly</b> (load bearing), the statements with their carriers:</p>
+<ol class="arg">
+<li><b>3.1, 3.3</b> Events x = (t, <b>x</b>) ∈ ℝ × ℝⁿ (n = 3 the case the author allows); an energy E read at a place comes to f · E in the units of A (A3.2); along every path between two places on which the clock step f′ = g/C² holds, f &gt; 0 and g/(C²f) is continuous: f(a) = f(b) ⟺ ∫ₐᵇ g/(C²f) ds = 0 (<code>same_clock_iff_fdr_integral_zero</code>, PROVED, reviewed).</li>
+<li><b>3.2</b> K<sub>a,x</sub> = π<sub>a</sub>⁻¹(x) for every attribute a and event x; Dπ<sub>a</sub>(v) = 0 on internal tangents, so no internal length is a distance in M3,1; <b>Geometry = M³ + M¹ + K_Q + K_S + K_C + K_F + K_I + K_G + K_E</b>, approved by the author.</li>
+<li><b>3.4 to 3.6</b> Whole(z) :⟺ Complete(g, test, z); Parts(z; (z<sub>k</sub>)<sub>k∈K</sub>) :⟺ K finite ∧ z<sub>i</sub>(f) = Σ<sub>k</sub> z<sub>k,i</sub>(f) for every block i and frame f; Inside(z; z<sub>k</sub>, z<sub>l</sub>) :⟺ k ≠ l ∧ Parts ∧ Whole(z); Between(y, y′) :⟺ Whole(y) ∧ Whole(y′) ∧ apart(y, y′), <code>apart</code> an argument (DEFINITIONS, frozen).</li>
+<li><b>3.6</b> WITHIN-OWN on wholes: Whole(y) ∧ Whole(y′) ∧ apart(y, y′) ⟹ ¬∃c &gt; 0, ρ<sub>y′</sub> = c·ρ<sub>y</sub> at every event. Each of the four candidates meets it: (i) disjoint supports, where every whole's density is not zero at some event; (ii) distinct centres and (iii) centres at least ℓ &gt; 0 apart, for every measure, factor and map of places; (iv) own histories itself, the widest that does. Under it, i ≠ j and ONE-SUPPORT(y<sub>i</sub>, y<sub>j</sub>) ⟹ ¬Candidate (AP-1, frozen, proved in the derivation's Lean). ONE-SUPPORT and disjoint supports are unchanged by every real factor that is not zero at any event and by every bijection of the events (AP-2, frozen, proved there). Not yet shown: that apart = own histories.</li>
+<li><b>3.7</b> For a symmetric bilinear B with Q(u) = B(u, u) and every finite family of shares: Q(Σz<sub>k</sub>) = ΣQ(z<sub>k</sub>) + Σ<sub>k≠l</sub> B(z<sub>k</sub>, z<sub>l</sub>) (S-3, to prove at its holder); the overlap is the cross terms B(z<sub>k</sub>, z<sub>l</sub>), for Inside and for Between alike (DEFINITION). On FACTOR: 𝒪 = ⟨ψ<sub>A</sub>, ψ<sub>B</sub>⟩<sub>M3,1</sub> · ⟨u<sub>A</sub>, u<sub>B</sub>⟩<sub>K_a</sub> (c2, <code>overlap_factorizes</code>, proved in Codex's draft, checked).</li>
+<li><b>3.8</b> On ONE-SUPPORT (ρ<sub>k</sub> = c<sub>k</sub>ρ, c<sub>k</sub> ≥ 0): centre(ρ<sub>k</sub>) = centre(ρ) for every c<sub>k</sub> &gt; 0, so the distance between any two such shares is zero (c1, <code>share_centre_eq_whole_centre</code>, proved in Codex's draft, checked).</li>
+</ol>
+<dl class="scope">
+<dt>Terms</dt><dd>f: the clock rate of the observer on a platform at a place, as a share of A's, the observer at infinite distance; g: what holds that observer on its platform; the integral of f · dr between places is the integral of g/(C²f) along a path. ρ<sub>y</sub>: the density of a whole y on M3,1 (c5's slot; which density is NOT FIXED). Complete: Granularity's test of a history. The rest: <a href="#s6">Section 6</a>.</dd>
+<dt>Exact scope</dt><dd>Every whole of any number of shares; N wholes in any arrangement; any finite set of internal spaces (the seven of A2 one instance); any number of distance coordinates, three the case the author allows; every observer, on a platform or in motion; every moment, past, present and future; either domain test (D-SPACE or D-JOINT). No number of bodies, no chosen particle, no place singled out, no estimate in place of an exact value. L enters nowhere: there is no difference between inside and outside L.</dd>
+<dt>Lean</dt><dd><span class="pill fixed">PROVED</span> built, kernel-checked, reviewed, public. <span class="pill rp">PROVED, REVIEW PENDING</span> the same, its review to come. <span class="pill fz">FROZEN</span> the statement frozen for the Lean writer (step T3), proved in the derivation's scratch Lean, not yet in a Lean root. <span class="pill dr">DRAFTED, CHECKED</span> proved in Codex's draft and independently checked, not yet in a Lean root. <span class="pill df">DEFINITION</span> frozen definitions, no proof. <span class="pill ow">TO COME</span> not yet written.</dd>
+</dl>
+</div>
+
+<div class="hdr4" id="header">
+<h2>Requires · already proved · proves here · exports</h2>
+<dl>
+<dt>1. Requires</dt><dd><a href="../objects-framework/SPEC.md"><code>objects-framework</code></a> (the homes; its 3.4 (i), (ii), (vi)); <a href="../object-geometry/SPEC.md"><code>object-geometry</code></a> (the Geometry's Layer 1, M3, Time, how the spaces sit together; its frozen c5, <a href="../object-geometry/derive/FREEZE-GEO-DEFS.md">FREEZE-GEO-DEFS</a>); <a href="../gr-field-equations/SPEC.md"><code>gr-field-equations</code></a> (A3.2; the bridge; the clock rate along a path); <a href="../gr-doc5-at-once/SPEC.md"><code>gr-doc5-at-once</code></a> (every change acts at once, A3.4); <a href="../gr-doc10-causal-boundary/SPEC.md"><code>gr-doc10-causal-boundary</code></a> (each observer's own causal boundary); <a href="../collapse-velocity/SPEC.md"><code>collapse-velocity</code></a> (3.1, the history over past, present and future; 3.2, the place on M3,1's block); <a href="../object-collapse/SPEC.md"><code>object-collapse</code></a> (3.7, the domain); <a href="../momentum/SPEC.md"><code>momentum</code></a> (the centre of energy); <a href="../collapse-decay/SPEC.md"><code>collapse-decay</code></a> (3.1: <code>Complete</code>, <code>Candidate</code>, <code>one_or_several</code>); <a href="../attr-standing-waves/SPEC.md"><code>attr-standing-waves</code></a> (the whole-turn test); <a href="../unify-strong/SPEC.md"><code>unify-strong</code></a> (S-3); <a href="../particle-standing-waves/SPEC.md"><code>particle-standing-waves</code></a> (3.1: one history per whole and the density slot's content, queues PS1 and P1).</dd>
+<dt>2. Already proved</dt><dd>Called, not proved again: <code>same_clock_iff_fdr_integral_zero</code>, <code>clock_eq_exp_neg_fdr_integral_path</code>, <code>bridge_between_two_places</code>, <code>own_length_surface_of_every_observer</code> (reviewed), <code>moving_observer_reads</code> (review pending); <code>Ownership.one_clock</code>, <code>one_clock_any_reading</code>, <code>internal_change_preserves_clock</code>; <code>Decay.one_or_several</code>, <code>split_chance_positive_iff</code>; <code>zero_mixed_derivative</code>; <code>wave_exists_iff_wholeTurn</code>; <code>Confinement.separated_electric</code>; <code>inverse_square_iff</code> with <code>radial_comparison</code>. Their links and states: <a href="#s5">Section 5</a>.</dd>
+<dt>3. Proves here</dt><dd><div class="wrap"><table class="art-t">
+<thead><tr><th>Card</th><th>Statement</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>c3</td><td><code>WhereWhenWhat.Defs</code>: Whole, Parts, Inside, Between (<a href="#p3-4">3.4</a> to <a href="#p3-6">3.6</a>)</td><td><span class="pill df">DEFINITION</span> frozen 6 December 2026, 04:01 PST, inside <code>FreezeGeoDefs</code></td></tr>
+<tr><td>WITHIN-OWN</td><td>OneSupport, OwnHistories, DisjointSupports, centre, DistinctCentres, FarCentres, ownBoundary, WithinOwn, WithinOwnW (<a href="#p3-6">3.6</a>)</td><td><span class="pill df">DEFINITION</span> frozen 6 December 2026, 06:38 PST</td></tr>
+<tr><td>AP-1</td><td>each of the four candidates implies own histories; under WITHIN-OWN on wholes, two daughters on one support are never a candidate (<a href="#p3-6">3.6</a>; nine statements)</td><td><span class="pill fz">FROZEN</span> proved in the derivation's Lean</td></tr>
+<tr><td>AP-2</td><td>ONE-SUPPORT and disjoint supports unchanged by every real factor not zero at any event and every bijection of the events (<a href="#p3-6">3.6</a>; four statements)</td><td><span class="pill fz">FROZEN</span> proved in the derivation's Lean</td></tr>
+<tr><td>c2</td><td><code>overlap_factorizes</code>: the overlap on FACTOR is the overlap of the profiles times the internal pairing (<a href="#p3-7">3.7</a>)</td><td><span class="pill dr">DRAFTED, CHECKED</span></td></tr>
+<tr><td>c1</td><td><code>share_centre_eq_whole_centre</code>: on ONE-SUPPORT every share has the whole's centre (<a href="#p3-8">3.8</a>)</td><td><span class="pill dr">DRAFTED, CHECKED</span>; its widening to every factor and map of places owed</td></tr>
+</tbody></table></div>
+<p class="lbl"><b>Gate report (G8):</b> new proofs N = 4 (c1, c2, AP-1, AP-2), every one GENERAL; S = 0; worked examples W = 0; toy calculations T = 0. c3 and WITHIN-OWN are definitions. The widening of c1 is not a new proof. No place is singled out (G4).</p></dd>
+<dt>4. Exports</dt><dd>To <code>force-strong-overlap</code> and <code>unify-strong</code>: inside one particle (<a href="#p3-5">3.5</a>), the place of the shares with c1 (<a href="#p3-8">3.8</a>), the measure on an internal space (<a href="#p3-2">3.2</a> (vi)). To <code>force-weak-overlap</code> and <code>unify-weak</code>: between particles (<a href="#p3-6">3.6</a>), the overlap and its split with c2 (<a href="#p3-7">3.7</a>), how a tilt between two spaces would be decided (<a href="#p3-9">3.9</a>). To <code>collapse-decay</code> and <code>collapse-fusion</code>: the separation comparison and what each candidate gives (<a href="#p3-6">3.6</a>). To <code>attr-standing-waves</code> C7: the data C<sub>a</sub>, C<sub>b</sub>, ν of an internal overlap (<a href="#p3-7">3.7</a>). To <code>force-electrostatic-overlap</code>, <code>space-charge-coupling</code> and <code>pattern-charge-coupling</code>: the one statement on a separation held here (<a href="#p3-6">3.6</a> (g)).</dd>
+</dl>
+</div>
+
+<h2 class="dep" id="against">Exactly where this goes against established physics (bridge, then extension)</h2>
+<p class="lbl">Each premise is stated as its holders state it, labelled IMPORT, and used nowhere in the mathematics. Agreement is never a result. Where the two differ, the burden is on the premise.</p>
+
+<div class="e" id="E1"><h3><span class="k">E1</span>One internal symmetry acting on one fibre</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>Quantum field theory and the standard model (IMPORT): a particle is an excitation of quantum fields (their term; here no field is a thing) on spacetime; its internal quantum numbers label representations of one internal symmetry group acting on a fibre over each event, all attributes in one product with a common symmetry.</dd>
+<dt>Bridge</dt><dd>The skeleton agrees: above each event of M3,1 sits an internal space, and no internal value is a distance in spacetime (<a href="#p3-2">3.2</a> (iii)).</dd>
+<dt>Extension</dt><dd>Each attribute has its own space; "+" claims no product of spaces and no shared metric; the angle between two spaces is not yet defined (<a href="#p3-9">3.9</a>).</dd>
+<dt>Decides</dt><dd>Full-wave registrations on one identified preparation (GEO-X-9); none made.</dd>
+</dl></div>
+
+<div class="e" id="E2"><h3><span class="k">E2</span>Quarks at separate places inside a hadron</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>Hadron structure as quantum chromodynamics reads it (IMPORT): the quarks of a hadron are constituents at separate places inside it, bound by an energy that grows with their distance.</dd>
+<dt>Bridge</dt><dd>Hadrons are observed as wholes with whole charges, and no free fractional charge is observed (OBSERVED; <code>unify-strong</code>'s bridge, cited).</dd>
+<dt>Extension</dt><dd>On the construction on file the shares of one whole share its centre (<a href="#p3-8">3.8</a> (i), on ONE-SUPPORT), so "inside one particle" needs no distance in M3,1, and confinement comes from Granularity's test (<code>unify-strong</code> E1, cited).</dd>
+<dt>Decides</dt><dd>The elastic electric form factors of the neutron and of the proton, and the neutron–electron scattering length (a4); what each branch of <a href="#p3-8">3.8</a> gives is a4's task, and no value is read here.</dd>
+</dl></div>
+
+<div class="e" id="E3"><h3><span class="k">E3</span>The clock of the parts of a body</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>A line on file reads "GR assumes every part of a body runs on one clock" (QS-07's report; UNTRACED as a statement of general relativity). It is not written here as general relativity's premise, which would be a straw figure: general relativity gives each worldline its own proper time. No premise of general relativity is placed against this point.</dd>
+<dt>Bridge</dt><dd>For parts at one place, one clock (<a href="#p3-3">3.3</a> (ii) with P = Q). That general relativity also gives different rates at places where its potential differs is agreement, and agreement is never a result.</dd>
+<dt>Extension</dt><dd>The parts of a whole run on one clock exactly when the integral of f · dr along a path between their places is zero, and at different rates otherwise (<code>same_clock_iff_fdr_integral_zero</code>, both directions), derived from the conservation laws (A3.1, A3.2) through the clock step, not from a metric.</dd>
+<dt>Decides</dt><dd>No observation is named on file.</dd>
+</dl></div>
+
+<div class="e" id="E4"><h3><span class="k">E4</span>One metric for every observer</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>General relativity (IMPORT, comparison side; no printed line of Einstein's is quoted for it): one metric for every observer, so the length of each given curve is one number for every observer.</dd>
+<dt>Bridge</dt><dd>For an observer in free motion against the platform at a place, along the relative motion, the bridge gives the factor γ<sub>P</sub>·Γ of the rulers, where general relativity also gives a factor; where the integral of f · dr does not change between two centres and the observers do not move relative to each other along their separation, every observer reads one length between the centres (Γ = 1 exactly when W = 0).</dd>
+<dt>Extension</dt><dd>None placed here for lengths: own histories, the comparison's widest form, uses no length. That two observers on platforms read one given curve's length differently is a computation by the integral of f · dr (THEORY_COMMON 2a), owed (<a href="#s7-6">7.6</a>).</dd>
+<dt>Decides</dt><dd>Nothing on file can yet decide; to compute first: the floor ℓ<sub>O</sub> for a named class and the daughters' separation at the event in two observers' units.</dd>
+</dl></div>
+
+<div class="e" id="E5"><h3><span class="k">E5</span>An energy density read in motion</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>Special and general relativity (IMPORT): an energy density read by an observer in motion depends on the velocity of the matter relative to that observer.</dd>
+<dt>Bridge</dt><dd>For wholes that move together through an event, every observer converts their densities there by one factor, and own histories is the same relation for every observer on both premises.</dd>
+<dt>Extension</dt><dd>On MOVING (an observer in motion "reads every amount at γ times the reading of the observer on the platform at its place", <code>moving_observer_reads</code>, review pending), the factor is common to every whole at the event whatever its motion, so own histories is the same relation for every observer whose factor is real and not zero, for every pair (AP-2). By this mathematics the premise stops holding at every event where two wholes move differently relative to the observer: there it converts their densities by different factors, and one support can hold for one observer and fail for another as soon as their momentum densities differ (computed exactly in the check of the derivation, its script G1; on MOVING, script G2, one support is kept).</dd>
+<dt>Decides</dt><dd>The observation that decides MOVING; none is named on file for it.</dd>
+</dl></div>
+
+<div class="e" id="E6"><h3><span class="k">E6</span>Particles told apart at infinite time</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>Scattering theory as the textbooks set it out (IMPORT): the particles of an outcome are told apart in the limit of infinite time, where their packets have separated.</dd>
+<dt>Bridge</dt><dd>On REG-PLACE (UNTRACED), every registered decay and scattering meets distinct centres at some moment and own histories (<a href="#p3-6">3.6</a> (e)).</dd>
+<dt>Extension</dt><dd>Here an outcome's daughters are fixed at the collapse, at one event time on one named observer's clock, with no limit; the comparison asks only that the daughters do not share one support.</dd>
+<dt>Decides</dt><dd>An outcome registered as two complete particles that never separate; none made.</dd>
+</dl></div>
+
+<div class="e" id="E7"><h3><span class="k">E7</span>Distinguishable outcomes by disjoint supports</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>The textbooks (IMPORT; on file as the derived route to TAGS, AUDIT_B B-6): distinguishable outcomes have a zero pairing because their supports are disjoint.</dd>
+<dt>Bridge</dt><dd>Disjoint supports do give a zero pairing.</dd>
+<dt>Extension</dt><dd>On C2 (HINT), or on a top frequency with CB-INSIDE (UNTRACED), no two wholes have disjoint supports (<a href="#p3-6">3.6</a> (c)), so disjoint supports cannot be the comparison, and a zero pairing, where it is needed, has to come from cancellation (M-10 NOT FIXED).</dd>
+<dt>Decides</dt><dd>The observed decays already exclude disjoint supports on those premises (<a href="#p3-6">3.6</a> (c)).</dd>
+</dl></div>
+
+<nav class="art-toc" aria-label="Contents">
+<b>Contents</b>
+<ol>
+<li><a href="#s1">Introduction, with pictures</a></li>
+<li><a href="#s2">What this document explains and claims</a></li>
+<li><a href="#s3">The mathematics of each point</a></li>
+<li><a href="#s4">The Lean proof chain</a></li>
+<li><a href="#s5">The Lean proofs: links, status, gaps</a></li>
+<li><a href="#s6">Definitions</a></li>
+<li><a href="#s7">Everything else: the derivation in outline, what is not yet understood, the premise table, the law list, what is owed</a></li>
+</ol>
+<p class="appx">Appendices: <a href="#appxA">A. Objections</a> · <a href="#appxB">B. What is shown and what is not yet shown</a> · <a href="#appxC">C. The function cards in full</a></p>
+</nav>
+
+<section id="s1">
+<h2 class="art-h"><span class="sn">1</span>Introduction</h2>
+<p class="art-lb"><b>Not load bearing.</b> The idea in plain words, with pictures. Each picture adds no claim; the mathematics is in <a href="#s3">Section 3</a>.</p>
+
+<p>Two documents of the index ask this one for an operational meaning: the strong document needs to know what "inside one particle" means, and the weak document needs to know what "between particles" means, and both need one meaning of "the overlap". This page gives them that meaning, and no more of the Geometry than they need.</p>
+
+<p><b>Where and when.</b> An event is a place and a time in M3,1. Every reading belongs to the observer who makes it: a clock at a place runs at the rate f there, and the rulers between places come from the integral of f · dr. The place of a whole at a moment is the centre of its density on M3,1, in the units of one named observer.</p>
+
+<p><b>What.</b> Above every event sits each attribute's own internal space, and the wave on it says what the thing is. The spaces stand side by side: "+" claims no product, no shared metric and no coupling. An internal space has no size in M3,1, and curvature is of M3,1 only.</p>
+
+<figure id="fig1">
+<p class="figtitle">Picture 1 · what sits above an event</p>
+<svg viewBox="0 0 760 330" role="img" aria-labelledby="fig1t fig1d">
+<title id="fig1t">M3,1 as a sheet of events, with seven internal spaces above one event</title>
+<desc id="fig1d">A sheet of events with one event marked; above it, seven small spaces in a row, each joined to the event by its own dashed line; no line joins two spaces.</desc>
+<path class="plane" d="M60 300 L520 300 L680 220 L220 220 Z"/>
+<path class="grid" d="M150 300 L310 220 M240 300 L400 220 M330 300 L490 220 M420 300 L580 220 M100 280 L560 280 M140 260 L600 260 M180 240 L640 240"/>
+<circle class="node" cx="370" cy="262" r="5"/>
+<text class="t-l" x="384" y="276">an event x = (t, x)</text>
+<text class="t-h" x="70" y="322">M3,1: places and times, read on a named observer's clock and rulers</text>
+<g class="ax" stroke-dasharray="3 4">
+<path d="M370 257 L105 112"/><path d="M370 257 L190 112"/><path d="M370 257 L275 112"/><path d="M370 257 L360 112"/><path d="M370 257 L445 112"/><path d="M370 257 L530 112"/><path d="M370 257 L615 112"/>
+</g>
+<g class="dim">
+<path d="M80 80 L130 80"/><path d="M80 74 L80 86 M130 74 L130 86" stroke-width="2"/>
+<circle cx="190" cy="80" r="24"/><ellipse cx="190" cy="80" rx="24" ry="8" stroke-width="1.4"/>
+<circle cx="275" cy="80" r="24"/>
+<path d="M335 80 L385 80"/><path d="M335 74 L335 86 M385 74 L385 86" stroke-width="2"/>
+<circle cx="445" cy="80" r="24"/>
+<circle cx="530" cy="80" r="24"/>
+<circle cx="615" cy="80" r="24"/>
+</g>
+<circle class="f-acc" cx="275" cy="56" r="5"/>
+<path class="s-plus" d="M530 50 L530 62 M615 50 L615 62" stroke-width="3"/>
+<g class="t-l" text-anchor="middle">
+<text x="105" y="36">K_Q</text><text x="190" y="36">K_S</text><text x="275" y="36">K_C</text><text x="360" y="36">K_F</text><text x="445" y="36">K_I</text><text x="530" y="36">K_G</text><text x="615" y="36">K_E</text>
+</g>
+<g class="t-s" text-anchor="middle">
+<text x="105" y="126">interval</text><text x="190" y="126">three-sphere</text><text x="275" y="126">marked circle</text><text x="360" y="126">interval</text><text x="445" y="126">circle</text><text x="530" y="126">receiver circle</text><text x="615" y="126">receiver circle</text>
+</g>
+<text class="t-s" x="640" y="172" text-anchor="end">each line is K_a,x = π_a⁻¹(x)</text>
+</svg>
+<figcaption>Picture 1 (no claim). M3,1 drawn as a sheet of events; above one event, each attribute's own internal space, K<sub>a,x</sub> = π<sub>a</sub>⁻¹(x), with the carriers of the approved table (electric charge K_Q, spin K_S, colour K_C, flavour K_F, inertia K_I, gravitational coupling K_G, charge coupling K_E). The spaces are drawn above the sheet only to show them: an internal space has no size in M3,1. Nothing is drawn between two spaces: "+" claims no product, no shared metric and no coupling, and the angle between two spaces is not yet defined. The same column sits above every event.</figcaption>
+</figure>
+
+<p><b>When, for the internal waves.</b> Each internal wave keeps time on the clock at its place in M3,1. The parts of a whole run on one clock exactly when the integral of f · dr between their places is zero; parts at one place are the case the author named.</p>
+
+<figure id="fig2">
+<p class="figtitle">Picture 2 · when two parts share one clock</p>
+<svg viewBox="0 0 760 250" role="img" aria-labelledby="fig2t fig2d">
+<title id="fig2t">Two clocks at two places joined by a path</title>
+<desc id="fig2d">Two clock faces at places P and Q; a path between them is labelled with the integral of f dot dr; the rates are equal exactly when that integral is zero.</desc>
+<path class="plane" d="M40 215 L560 215 L720 135 L200 135 Z"/>
+<path class="wave" d="M170 190 C 280 150, 360 230, 450 175 S 560 150, 590 158"/>
+<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="170" cy="150" r="30"/><circle cx="590" cy="118" r="30"/></g>
+<path d="M170 150 L170 128 M170 150 L186 158" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M590 118 L590 96 M590 118 L606 126" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+<circle class="node" cx="170" cy="190" r="5"/><circle class="node" cx="590" cy="158" r="5"/>
+<text class="t-h" x="128" y="205">P</text><text class="t-h" x="606" y="175">Q</text>
+<text class="t-l" x="300" y="246" text-anchor="middle">along the path: ∫ f · dr</text>
+<text class="t-h" x="380" y="40" text-anchor="middle">f(P) = f(Q) exactly when ∫ f · dr along the path is zero</text>
+<text class="t-s" x="380" y="62" text-anchor="middle">P = Q is one case of it; the general statement is stronger, never narrower</text>
+</svg>
+<figcaption>Picture 2 (no claim). Two parts of a whole at places P and Q, each with the clock of the observer on a platform there. The two rates are equal exactly when the integral of f · dr along a path between the places is zero (3.3 (ii)).</figcaption>
+</figure>
+
+<p><b>One particle, and inside one particle.</b> One particle is a wave over M3,1 and every internal space that passes Granularity's test at every moment of its history. Its shares need not pass on their own: a share can fail alone and the sum still pass. Inside one particle the overlap is the extra part of a reading that comes from adding the shares together, the cross terms.</p>
+
+<figure id="fig3">
+<p class="figtitle">Picture 3 · one whole and its shares</p>
+<svg viewBox="0 0 800 270" role="img" aria-labelledby="fig3t fig3d">
+<title id="fig3t">One history on M3,1 and three shares that close one whole turn together</title>
+<desc id="fig3d">Left: a strip of M3,1 with one history. Right: an internal space drawn as a circle; three coloured arcs, each a third of a turn, close one whole turn together. One arc moves out alone and is marked as not a whole turn.</desc>
+<rect class="plane" x="40" y="30" width="200" height="210" rx="6"/>
+<path class="wave" d="M140 235 C 120 190, 170 160, 140 120 S 120 60, 145 35"/>
+<circle class="node" cx="140" cy="120" r="5"/>
+<text class="t-l" x="50" y="258">one history in M3,1 (time upward)</text>
+<path class="ax" stroke-dasharray="3 4" d="M145 118 L448 150"/>
+<circle cx="520" cy="150" r="70" fill="none" stroke="var(--line)" stroke-width="1.2"/>
+<path class="s-share1" d="M520 80 A70 70 0 0 1 580.62 185" fill="none" stroke-width="7" stroke-linecap="round"/>
+<path class="s-share2" d="M580.62 185 A70 70 0 0 1 459.38 185" fill="none" stroke-width="7" stroke-linecap="round"/>
+<g class="lift"><path class="s-share3" d="M459.38 185 A70 70 0 0 1 520 80" fill="none" stroke-width="7" stroke-linecap="round"/></g>
+<text class="t-l" x="520" y="154" text-anchor="middle">K_a above the event</text>
+<text class="t-l" x="520" y="250" text-anchor="middle">together: one whole turn, the sum passes</text>
+<g class="liftmark">
+<text class="t-h" x="735" y="70" text-anchor="middle" fill="var(--minus)">alone: not a whole turn</text>
+<text class="t-l" x="735" y="250" text-anchor="middle">it fails its own test</text>
+<path d="M700 178 l18 18 M718 178 l-18 18" stroke="var(--minus)" stroke-width="3"/>
+</g>
+</svg>
+<p class="eq" style="text-align:center;margin:6px 0 4px">Q(z₁ + z₂ + z₃) = Q(z₁) + Q(z₂) + Q(z₃) + <span style="background:var(--open-bg);padding:0 4px;border-radius:3px">Σ<sub>k≠l</sub> B(z<sub>k</sub>, z<sub>l</sub>)</span></p>
+<figcaption>Picture 3 (no claim; animated, still where reduced motion is asked for). One whole: one history in M3,1, and on an internal space above it shares that close one whole turn only together. One share moved out alone does not close a whole turn and fails its own test; the whole still passes. The shaded sum is the cross terms, the overlap inside one particle (3.5, 3.7). The thirds are drawn only to show the idea; that a separated share can fail its own test is <code>separated_electric</code> (SPECIFIC by the number test; 3.5).</figcaption>
+</figure>
+
+<p><b>Between particles.</b> Two particles are two wholes, each of which passes on its own, that are apart. Under each of the four candidate comparisons the specification lists (for disjoint supports, unless both densities vanish at every event), two wholes whose densities on M3,1 are positive multiples of each other are never apart. Their overlap on an internal space is again the cross terms of one reading. Where each wave is a profile on M3,1 times a wave on the internal space, the overlap is the overlap of the two profiles times the pairing of the two internal waves: the M3,1 factor carries every dependence on where they are.</p>
+<p class="qa">The author (26 November 2026): "The weak nuclear force will be the same thing, but it's the overlap in the internal spaces between particles."</p>
+
+<figure id="fig4">
+<p class="figtitle">Picture 4 · two wholes: the overlap splits into two factors</p>
+<div class="slider"><label for="p3d">move profile B</label><input type="range" id="p3d" min="0" max="240" value="100" aria-describedby="fig4c"></div>
+<svg viewBox="0 0 760 260" role="img" aria-labelledby="fig4t fig4d">
+<title id="fig4t">Two profiles on M3,1 and the two factors of their overlap</title>
+<desc id="fig4d">Two bumps on a line of places, their product shaded; beside them three bars: the M3,1 factor, the internal pairing, and their product, the overlap on one internal space.</desc>
+<path class="ax" d="M30 210 L500 210"/>
+<path id="p3prod" class="shade2" d="M30 210 L30.0 210.0 L33.9 210.0 L37.8 210.0 L41.8 210.0 L45.7 210.0 L49.6 210.0 L53.5 210.0 L57.4 210.0 L61.3 210.0 L65.2 210.0 L69.2 210.0 L73.1 210.0 L77.0 210.0 L80.9 210.0 L84.8 210.0 L88.8 210.0 L92.7 210.0 L96.6 210.0 L100.5 210.0 L104.4 210.0 L108.3 210.0 L112.2 210.0 L116.2 210.0 L120.1 210.0 L124.0 210.0 L127.9 210.0 L131.8 210.0 L135.8 210.0 L139.7 210.0 L143.6 210.0 L147.5 210.0 L151.4 210.0 L155.3 210.0 L159.2 210.0 L163.2 210.0 L167.1 210.0 L171.0 209.9 L174.9 209.9 L178.8 209.8 L182.8 209.7 L186.7 209.6 L190.6 209.3 L194.5 209.0 L198.4 208.6 L202.3 208.1 L206.2 207.4 L210.2 206.5 L214.1 205.5 L218.0 204.3 L221.9 203.0 L225.8 201.7 L229.8 200.3 L233.7 199.0 L237.6 197.9 L241.5 197.0 L245.4 196.4 L249.3 196.2 L253.2 196.3 L257.2 196.8 L261.1 197.6 L265.0 198.6 L268.9 199.9 L272.8 201.2 L276.8 202.6 L280.7 203.9 L284.6 205.1 L288.5 206.2 L292.4 207.1 L296.3 207.8 L300.2 208.4 L304.2 208.9 L308.1 209.3 L312.0 209.5 L315.9 209.7 L319.8 209.8 L323.8 209.9 L327.7 209.9 L331.6 210.0 L335.5 210.0 L339.4 210.0 L343.3 210.0 L347.2 210.0 L351.2 210.0 L355.1 210.0 L359.0 210.0 L362.9 210.0 L366.8 210.0 L370.8 210.0 L374.7 210.0 L378.6 210.0 L382.5 210.0 L386.4 210.0 L390.3 210.0 L394.2 210.0 L398.2 210.0 L402.1 210.0 L406.0 210.0 L409.9 210.0 L413.8 210.0 L417.8 210.0 L421.7 210.0 L425.6 210.0 L429.5 210.0 L433.4 210.0 L437.3 210.0 L441.2 210.0 L445.2 210.0 L449.1 210.0 L453.0 210.0 L456.9 210.0 L460.8 210.0 L464.8 210.0 L468.7 210.0 L472.6 210.0 L476.5 210.0 L480.4 210.0 L484.3 210.0 L488.2 210.0 L492.2 210.0 L496.1 210.0 L500.0 210.0 L500 210 Z"/>
+<path id="p3a" class="s-share1" fill="none" stroke-width="2.4" d="M30.0 210.0 L33.9 210.0 L37.8 210.0 L41.8 210.0 L45.7 210.0 L49.6 210.0 L53.5 210.0 L57.4 210.0 L61.3 210.0 L65.2 210.0 L69.2 209.9 L73.1 209.9 L77.0 209.8 L80.9 209.7 L84.8 209.6 L88.8 209.4 L92.7 209.2 L96.6 208.8 L100.5 208.3 L104.4 207.7 L108.3 206.8 L112.2 205.7 L116.2 204.3 L120.1 202.4 L124.0 200.1 L127.9 197.3 L131.8 193.9 L135.8 189.9 L139.7 185.1 L143.6 179.7 L147.5 173.6 L151.4 166.8 L155.3 159.4 L159.2 151.5 L163.2 143.3 L167.1 134.9 L171.0 126.6 L174.9 118.6 L178.8 111.1 L182.8 104.5 L186.7 98.9 L190.6 94.5 L194.5 91.6 L198.4 90.1 L202.3 90.3 L206.2 92.0 L210.2 95.2 L214.1 99.9 L218.0 105.7 L221.9 112.5 L225.8 120.1 L229.8 128.2 L233.7 136.5 L237.6 144.9 L241.5 153.0 L245.4 160.8 L249.3 168.1 L253.2 174.8 L257.2 180.8 L261.1 186.1 L265.0 190.7 L268.9 194.6 L272.8 197.9 L276.8 200.6 L280.7 202.8 L284.6 204.6 L288.5 205.9 L292.4 207.0 L296.3 207.8 L300.2 208.4 L304.2 208.9 L308.1 209.2 L312.0 209.5 L315.9 209.6 L319.8 209.8 L323.8 209.8 L327.7 209.9 L331.6 209.9 L335.5 210.0 L339.4 210.0 L343.3 210.0 L347.2 210.0 L351.2 210.0 L355.1 210.0 L359.0 210.0 L362.9 210.0 L366.8 210.0 L370.8 210.0 L374.7 210.0 L378.6 210.0 L382.5 210.0 L386.4 210.0 L390.3 210.0 L394.2 210.0 L398.2 210.0 L402.1 210.0 L406.0 210.0 L409.9 210.0 L413.8 210.0 L417.8 210.0 L421.7 210.0 L425.6 210.0 L429.5 210.0 L433.4 210.0 L437.3 210.0 L441.2 210.0 L445.2 210.0 L449.1 210.0 L453.0 210.0 L456.9 210.0 L460.8 210.0 L464.8 210.0 L468.7 210.0 L472.6 210.0 L476.5 210.0 L480.4 210.0 L484.3 210.0 L488.2 210.0 L492.2 210.0 L496.1 210.0 L500.0 210.0"/>
+<path id="p3b" class="s-share2" fill="none" stroke-width="2.4" d="M30.0 210.0 L33.9 210.0 L37.8 210.0 L41.8 210.0 L45.7 210.0 L49.6 210.0 L53.5 210.0 L57.4 210.0 L61.3 210.0 L65.2 210.0 L69.2 210.0 L73.1 210.0 L77.0 210.0 L80.9 210.0 L84.8 210.0 L88.8 210.0 L92.7 210.0 L96.6 210.0 L100.5 210.0 L104.4 210.0 L108.3 210.0 L112.2 210.0 L116.2 210.0 L120.1 210.0 L124.0 210.0 L127.9 210.0 L131.8 210.0 L135.8 210.0 L139.7 210.0 L143.6 210.0 L147.5 210.0 L151.4 210.0 L155.3 210.0 L159.2 210.0 L163.2 210.0 L167.1 209.9 L171.0 209.9 L174.9 209.9 L178.8 209.8 L182.8 209.7 L186.7 209.5 L190.6 209.3 L194.5 209.0 L198.4 208.6 L202.3 208.1 L206.2 207.3 L210.2 206.3 L214.1 205.1 L218.0 203.5 L221.9 201.4 L225.8 198.9 L229.8 195.8 L233.7 192.1 L237.6 187.7 L241.5 182.7 L245.4 176.9 L249.3 170.5 L253.2 163.4 L257.2 155.7 L261.1 147.7 L265.0 139.4 L268.9 131.0 L272.8 122.8 L276.8 115.0 L280.7 107.9 L284.6 101.7 L288.5 96.7 L292.4 92.9 L296.3 90.7 L300.2 90.0 L304.2 90.9 L308.1 93.3 L312.0 97.2 L315.9 102.5 L319.8 108.8 L323.8 116.0 L327.7 123.8 L331.6 132.1 L335.5 140.4 L339.4 148.7 L343.3 156.7 L347.2 164.3 L351.2 171.3 L355.1 177.7 L359.0 183.4 L362.9 188.3 L366.8 192.6 L370.8 196.2 L374.7 199.2 L378.6 201.7 L382.5 203.7 L386.4 205.3 L390.3 206.5 L394.2 207.4 L398.2 208.1 L402.1 208.7 L406.0 209.1 L409.9 209.4 L413.8 209.6 L417.8 209.7 L421.7 209.8 L425.6 209.9 L429.5 209.9 L433.4 209.9 L437.3 210.0 L441.2 210.0 L445.2 210.0 L449.1 210.0 L453.0 210.0 L456.9 210.0 L460.8 210.0 L464.8 210.0 L468.7 210.0 L472.6 210.0 L476.5 210.0 L480.4 210.0 L484.3 210.0 L488.2 210.0 L492.2 210.0 L496.1 210.0 L500.0 210.0"/>
+<text class="t-l" x="40" y="236">places in M3,1</text>
+<text class="t-l" id="p3la" x="200" y="72" text-anchor="middle">ψ_A</text>
+<text class="t-l" id="p3lb" x="300" y="72" text-anchor="middle">ψ_B</text>
+<path class="ax" d="M540 210 L740 210"/>
+<rect id="p3bar1" class="f-share1" x="555" width="44" y="192.7" height="17.3" opacity=".75"/>
+<rect class="f-share3" x="620" width="44" y="105.0" height="105.0" opacity=".75"/>
+<rect id="p3bar3" class="f-acc" x="685" width="44" y="197.9" height="12.1" opacity=".75"/>
+<g class="t-s" text-anchor="middle">
+<text x="577" y="228">M3,1</text><text x="577" y="242">factor</text>
+<text x="642" y="228">internal</text><text x="642" y="242">pairing</text>
+<text x="707" y="228">overlap</text><text x="707" y="242">on K_a</text>
+</g>
+<text class="t-h" x="642" y="40" text-anchor="middle">⟨ψ_A, ψ_B⟩ · ⟨u_A, u_B⟩</text>
+</svg>
+<figcaption id="fig4c">Picture 4 (no claim; the slider moves profile B). Two wholes, each a profile on M3,1 times a wave on one internal space. The overlap on that space is the M3,1 factor ⟨ψ<sub>A</sub>, ψ<sub>B</sub>⟩ times the internal pairing ⟨u<sub>A</sub>, u<sub>B</sub>⟩ (c2, 3.7). Moving B changes only the first factor. The bars are drawn for these two drawn bumps only; no result on this page says how the M3,1 factor depends on the distance between two wholes. The author's word on it is a HINT, The author (4 December 2026): "Objects further apart have less overlap."</figcaption>
+</figure>
+
+<p><b>Where the shares of one particle are.</b> On the construction on file a whole has one history in M3,1 and its shares share it, so every share has the whole's centre and no distance lies between them. A distance would need each share to have a history of its own in M3,1, which no file constructs. Which holds for the quarks is the author's question A2; the strong and weak documents carry both answers.</p>
+
+<figure id="fig5">
+<p class="figtitle">Picture 5 · question A2, with the author: is there a distance between the shares of one whole?</p>
+<svg viewBox="0 0 760 250" role="img" aria-labelledby="fig5t fig5d">
+<title id="fig5t">Two answers side by side</title>
+<desc id="fig5d">Left: three shares as scaled copies of one profile, with one centre. Right: three shares with different centres and the distances between them marked.</desc>
+<rect x="10" y="10" width="360" height="230" rx="6" fill="none" stroke="var(--line)"/>
+<rect x="390" y="10" width="360" height="230" rx="6" fill="none" stroke="var(--line)"/>
+<text class="t-h" x="190" y="34" text-anchor="middle">one history per whole (ONE-SUPPORT)</text>
+<text class="t-h" x="570" y="34" text-anchor="middle">a history per share</text>
+<path class="ax" d="M30 190 L350 190"/><path class="ax" d="M410 190 L730 190"/>
+<path class="wave-d" d="M110 190 C 150 190, 166 70, 190 70 C 214 70, 230 190, 270 190"/>
+<path class="s-share1" fill="none" stroke-width="2.2" d="M110 190 C 150 190, 166 130, 190 130 C 214 130, 230 190, 270 190"/>
+<path class="s-share2" fill="none" stroke-width="2.2" d="M110 190 C 150 190, 166 154, 190 154 C 214 154, 230 190, 270 190"/>
+<path class="s-share3" fill="none" stroke-width="2.2" d="M110 190 C 150 190, 166 168, 190 168 C 214 168, 230 190, 270 190"/>
+<path d="M190 60 L190 196" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3"/>
+<circle class="node" cx="190" cy="190" r="5"/>
+<text class="t-s" x="190" y="214" text-anchor="middle">every share's centre is the whole's centre (c1)</text>
+<text class="t-s" x="190" y="230" text-anchor="middle">the distance between them is zero</text>
+<path class="s-share1" fill="none" stroke-width="2.2" d="M430 190 C 460 190, 472 110, 490 110 C 508 110, 520 190, 550 190"/>
+<path class="s-share2" fill="none" stroke-width="2.2" d="M500 190 C 530 190, 542 130, 560 130 C 578 130, 590 190, 620 190"/>
+<path class="s-share3" fill="none" stroke-width="2.2" d="M570 190 C 600 190, 612 120, 630 120 C 648 120, 660 190, 690 190"/>
+<circle class="node" cx="490" cy="190" r="4"/><circle class="node" cx="560" cy="190" r="4"/><circle class="node" cx="630" cy="190" r="4"/>
+<path d="M490 70 L560 70 M560 70 L630 70" stroke="currentColor" stroke-width="1.4"/>
+<text class="t-s" x="560" y="62" text-anchor="middle">X_k − X_l, a quantity of the wave</text>
+<text class="t-s" x="570" y="214" text-anchor="middle">no file constructs a share's own history</text>
+<text class="t-s" x="570" y="230" text-anchor="middle">(GEO-M3-4 MISSING)</text>
+</svg>
+<figcaption>Picture 5 (no claim). The two answers to A2, side by side, marked as with the author. Left: on one history per whole (ONE-SUPPORT, UNTRACED), every share has the whole's centre and the distance between shares is zero (c1, 3.8 (i)). Right: with a history per share, the distance is the difference of their centres, a quantity of the wave, and no file constructs a share's own history (3.8 (ii)). The strong and weak documents carry both; nothing on this page waits on the answer.</figcaption>
+</figure>
+
+<p><b>How a tilt between two spaces would be decided.</b> The angle between two spaces is not yet defined. The page says what a pairing between two spaces needs and which observation would decide it, and makes no decision.</p>
+<p class="qa">The author (2 December 2026): "We need to "know how to make the decision". We don't need to make the decision."</p>
+</section>
+
+<section id="s2">
+<h2 class="art-h"><span class="sn">2</span>What this document explains and claims</h2>
+<p class="art-lb"><b>Not load bearing.</b> The points in prose. Point 2.k is carried by 3.k, described in Lean by 4.k and linked with its status in 5.k.</p>
+
+<div class="pt" id="p2-1"><div class="k">2.1</div><div><h3>Where and when</h3>
+<p>An event is a place and a time in M3,1. Every reading belongs to the observer who makes it: a clock at a place runs at the rate f there, and the lengths between places come from the integral of f · dr. A whole's place at a moment is its centre on M3,1 in one named observer's units, and its history runs over past, present and future inside the causal boundary of the frame of the calculation. Every change acts at once.</p></div></div>
+
+<div class="pt" id="p2-2"><div class="k">2.2</div><div><h3>What</h3>
+<p>Above every event sits each attribute's own internal space, and the wave on it says what the thing is. The spaces stand side by side ("+": no product, no shared metric, no coupling). An internal space has no size in M3,1: no internal length is a distance between places. A reading of one space does not change with the coordinate of another space, at fixed external histories. Curvature is of M3,1 only.</p>
+<p class="qa">The author (30 November 2026): "I don't thibk so, because curvature is a function of m3,1 not m3,m1,&lt;internal spaces&gt;"</p></div></div>
+
+<div class="pt" id="p2-3"><div class="k">2.3</div><div><h3>When, for the internal waves</h3>
+<p>Each internal wave keeps time on the clock at its place in M3,1. The parts of a whole run on one clock exactly when the integral of f · dr along a path between their places is zero; parts at one place are the case the author named, and the general statement is stronger, never narrower.</p>
+<p class="qa">The author (30 November 2026): "Every part of a particles standing wave runs on the same clock because they're all at the same location in m3,1"</p></div></div>
+
+<div class="pt" id="p2-4"><div class="k">2.4</div><div><h3>One particle</h3>
+<p>One particle is one standing wave over M3,1 and every internal space that passes Granularity's test at every moment of its history: every value allowed, every registered cycle a whole turn, every reading admitted, and the turn test. An outcome of the Collapse is one particle, or two or more particles, each pair between particles.</p>
+<p class="qa">The author (26 November 2026): "all internal spaces subatomic particles form one complex standing wave"</p></div></div>
+
+<div class="pt" id="p2-5"><div class="k">2.5</div><div><h3>Inside one particle</h3>
+<p>Two parts are inside one particle when they are shares of one whole: their sum passes the test, and neither has to pass on its own. A separated share can fail its own test while the whole passes.</p>
+<p class="qa">The author (1 December 2026): "Quarks would be standing waves, and the particles would be because of overlaps between the quarks."</p></div></div>
+
+<div class="pt" id="p2-6"><div class="k">2.6</div><div><h3>Between particles, and the separation comparison</h3>
+<p>Two parts are between particles when each passes the test on its own and the two are apart. Which comparison "apart" is stays an argument; what the mathematics carries is that under each of the four candidates the specification lists (disjoint supports, distinct centres, centres at least a positive length apart, and own histories), two wholes that are apart have their own histories on M3,1: their densities are not positive multiples of each other (for disjoint supports, unless both densities vanish at every event). So two daughters on one support are never two particles of one outcome; their content is an outcome only as one whole. Disjoint supports is excluded by the observed decays on named premises. Own histories is the same relation for every observer whose conversion factor is real and not zero. Whether the comparison is exactly own histories is not yet shown.</p>
+<p class="qa">The author (5 December 2026): "every particle has an overlap with every other particle within the causal boundary (this includes in the past and future)."</p></div></div>
+
+<div class="pt" id="p2-7"><div class="k">2.7</div><div><h3>One overlap for both</h3>
+<p>On every internal space whose reading is quadratic in the wave, the reading of a sum is the sum of the readings plus cross terms; the overlap is those cross terms, inside one particle and between particles alike: the decomposition differs, the algebra does not. Where each wave is a profile on M3,1 times a wave on the internal space, the overlap on that space is the overlap of the two profiles times the pairing of the two internal waves. Inside one particle the profile is one and only the internal pairing is left; between particles the M3,1 factor carries every dependence on where they are.</p></div></div>
+
+<div class="pt" id="p2-8"><div class="k">2.8</div><div><h3>Where the parts of one particle are</h3>
+<p>On the construction on file a whole has one history in M3,1 and its shares share it, so every share has the whole's centre and no distance lies between them, for every observer. A distance needs each share to have a history of its own in M3,1, which no file constructs. Which holds for the quarks is question A2, with the author; the strong and weak documents carry both.</p></div></div>
+
+<div class="pt" id="p2-9"><div class="k">2.9</div><div><h3>How a tilt between two spaces would be decided</h3>
+<p>The angle between two spaces is not yet defined. The document says what a pairing between two spaces needs and which observation decides it, and makes no decision.</p></div></div>
+
+<div class="pt" id="p2-10"><div class="k">2.10</div><div><h3>Not yet understood</h3>
+<p>Whether the separation comparison is exactly own histories; which density a whole's density on M3,1 is; the overlap's data outside the class of 2.7; the pairing between two spaces; whether an internal space's Form changes from place to place beyond the selections on file; whether the shares of one whole have histories of their own.</p></div></div>
+</section>
+
+<section id="s3">
+<h2 class="art-h"><span class="sn">3</span>The mathematics of each point</h2>
+<p class="art-lb"><b>Load bearing.</b> Each statement carries its labels (DERIVED, OBSERVED, EXPLANATION, HINT, IMPORT, UNTRACED; DEFINITION, AXIOM and MATHEMATICS as the files give them) and its carrier. Class of every statement: every whole of any number of shares; N wholes in any arrangement; any finite set of internal spaces; any number of distance coordinates, three the case the author allows; every observer, on a platform or in motion; every moment, past, present and future. There is no difference between inside and outside L.</p>
+
+<div class="blk" id="p3-1"><h3><span class="k">3.1</span>Where and when (on file; nothing new)</h3>
+<ol class="steps">
+<li><b>Events.</b> x = (t, <b>x</b>) ∈ ℝ × ℝⁿ, in the units of A, the observer at infinite distance; n = 3 the case the author allows (A1; GEO-M3-1, GEO-T-1, DEFINED; c5, frozen: M = ℝ × ℝⁿ, every t ∈ ℝ). M3,1's topology, smooth structure and orientation, and what "3,1" carries beyond one event, are NOT FIXED (GEO-0; rows M3-b to M3-d, 1-b).</li>
+<li><b>Readings.</b> An energy E read at a place comes to f · E in the units of A, with f the clock rate there (A3.2, AXIOM); dτ = f dt (SA-4, DEFINITION; GEO-T-2). In c5 the clock rate is f : M → ℂ, with no sign, reality or value imposed (FREEZE-GEO-DEFS, correction C6), and the rulers h are a separate slot.</li>
+<li><b>The clock rate along any path.</b> For every real normed space of places, every clock rate f, every g that holds an observer on a platform, and every path γ that goes out to infinite distance: with the clock step ∇f = g/C² at the places of the path, f &gt; 0 there, g(γ)(γ′)/(C²f(γ)) continuous and f → 1 at infinite distance, the integral of f · dr along the path has a limit I, and f(γ(a)) = exp(−I) (<code>clock_eq_exp_neg_fdr_integral_path</code>, DERIVED, PROVED, reviewed).</li>
+<li><b>The rulers between any two places.</b> Between any places P and Q, Γ = exp(−W/C²), with W the integral of f · dr between them, is the ratio of the clock rates and of the amounts read, and for an observer in free motion the factor γ<sub>P</sub>·Γ of its rulers along the relative motion and none across it (<code>bridge_between_two_places</code>, DERIVED, reviewed). For any arrangement, the integral of f · dr taken step by step, with the arrangement modelled as point amounts whose setup changes at each step (THEORY_COMMON 2a).</li>
+<li><b>The place of a whole.</b> Its centre on M3,1's block in one named observer's units: place(ν, e) = centre(ν, ρ<sub>e</sub>), the centre of the density read from the whole's own external block, for a measure ν of the calculation (c5, frozen; <code>collapse-velocity</code> 3.2's x<sub>a</sub>; <code>momentum</code>'s centre of energy; DEFINITION). Which density, ‖ψ‖² or the energy density of the centre of energy, is NOT FIXED. The moment shared by separated bodies is MISSING (COL-10, TM-3): every "at one moment" below is on one named observer's clock.</li>
+<li><b>The history.</b> Over past, present and future (<code>collapse-velocity</code> 3.1, COL-11); its domain is <code>object-collapse</code> 3.7's, its holder: 𝒟<sub>P</sub> over past, present and future inside the causal boundary of the frame of the calculation (<code>own_length_surface_of_every_observer</code>, reviewed; queue O2).</li>
+<li><b>At once.</b> Every change acts at once (A3.4, AXIOM; <code>gr-doc5-at-once</code>).</li>
+</ol>
+</div>
+
+<div class="blk" id="p3-2"><h3><span class="k">3.2</span>What</h3>
+<ol class="steps">
+<li><b>Fibres.</b> K<sub>a,x</sub> = π<sub>a</sub>⁻¹(x) for every attribute a and event x (GEO-X-3; GEO-P01, UNTRACED), each given by (K<sub>a,x</sub>, g<sub>a</sub>, dμ<sub>a</sub>, V<sub>a</sub>, 𝓑<sub>a</sub>), with a wave φ<sub>a,x</sub> : K<sub>a,x</sub> → V<sub>a</sub> and a reading R<sub>a</sub> (GEO-X-4, a schema; UNTRACED as physics). In c5 (frozen): for each attribute a and event x, an internal Form 𝔉<sub>a,x</sub> on (𝕜<sub>a</sub>, K<sub>a</sub>, V<sub>a</sub>), any finite set of attributes, the seven an instance; no slot takes two attributes.</li>
+<li><b>The approved line,</b> word for word:
+<div class="approved"><p class="tag">Approved by the author, 2 December 2026</p>
+<p class="eq" style="margin:4px 0 8px">Geometry = M³ + M¹ + K_Q + K_S + K_C + K_F + K_I + K_G + K_E</p>
+<p style="margin:0 0 6px">"+" says the Geometry has both terms, each as its own space. It claims no product of spaces, no shared metric and no coupling.</p>
+<p class="qa" style="margin:0">The author (2 December 2026), to the compact line: "Yes, that's good."</p></div>
+DEFINITION. Its table of dimensions stays at its home (<code>object-geometry</code>, Layer 1).</li>
+<li><b>No size in M3,1.</b> Dπ<sub>a</sub>(v) = 0 on internal tangents, so the metric the base induces on K<sub>a,x</sub> is zero (GEO.noExternalSize, MATHEMATICS on GEO-P01): no internal length is a distance between places. A distance in M3,1 between internal points needs a placement ι (GEO-M3-4, MISSING; M3-h, NOT FIXED). The published Bridge/Geometry page's sentence "Internal overlap or a spectral gap alone does not assign a distance without the corresponding spatial relation and units." is this statement (its prose UNTRACED).</li>
+<li><b>Separate laws on the free domain.</b> At fixed external histories, a reading R<sub>s</sub> that depends on its own space's coordinate x<sub>s</sub> has ∂<sub>x<sub>t</sub></sub>R<sub>s</sub> = 0 for every t ≠ s (GEO.separate; <code>zero_mixed_derivative</code>, MATHEMATICS, GENERAL over every index set).</li>
+<li><b>Curvature is of M3,1 only</b> (the mathematical definition of curvature on M3,1; COMMON_RULES; the author's word of 3 December 2026; his word of 30 November 2026, a HINT, quoted at 2.2). GEO-X-14 is DEFINED TWICE on file; the later word leads. c5 holds no curvature as a slot.</li>
+<li><b>The measure on an internal space.</b> The measure dμ<sub>a</sub> on each fibre is <code>unify-strong</code> a5's input. Whether a space's Form changes with the event is row X-m, NOT FIXED. On the seven selections on file, the Form's measure is the same over every event, and K_G's Form changes through F<sub>G</sub>, its size, not its measure (FREEZE-GEO-DEFS 3.3 and section 5, D3); each selection is UNTRACED (GEO-X-5). <code>InternalIndependent</code> (Ownership.lean, the formal reading of the author's word of 30 November 2026 that the internal spaces are largely unaffected, a HINT) is the hypothesis under which an internal metric and curvature do not change with the place.</li>
+</ol>
+</div>
+
+<div class="blk" id="p3-3"><h3><span class="k">3.3</span>When, for the internal waves; one clock for the parts</h3>
+<ol class="steps">
+<li><b>The clock of an internal wave.</b> An internal wave at x keeps time on the clock of the observer on a platform at x (QVET_1 SC-b5, answered on file at one place); a whole in motion has the clock rate f/γ (<code>moving_observer_reads</code>, DERIVED, PROVED, review pending; DT-5). c5 names this target for a whole on a platform (<code>ClockOnPlatform</code>) and holds no clock rate per event for the wholes there: at one event a whole on a platform and a whole in motion run at different rates, and one clock rate per event is general relativity's premise, which no definition here builds in (FREEZE-GEO-DEFS, correction C3).</li>
+<li><b>One clock for the parts, exactly when.</b> For every whole and every pair of its parts at places P and Q, along any path between them on which the clock step f′ = g/C² holds, the clock rate is positive and g/(C²f) is continuous: <span class="eq">f(P) = f(Q) ⟺ ∫<sub>P</sub><sup>Q</sup> g/(C²f) ds = 0</span>, the integral of f · dr along the path (<code>same_clock_iff_fdr_integral_zero</code>, DERIVED, PROVED, reviewed; with ln(f(Q)/f(P)) equal to that integral, and <code>clock_eq_exp_neg_fdr_integral_path</code>). GENERAL. P = Q is the case the author named on 30 November 2026 (quoted at 2.3); the general statement is stronger, never narrower. No new proof (G2).</li>
+<li><b>The second clock on file.</b> On <code>pathRate</code>, a clock on a supplied external metric (EXT-CLOCK, UNTRACED; GEO-T-2 DEFINED TWICE, <code>object-geometry</code>'s to settle): every part at the whole's place (CO-LOCATION) has the centre's rate on CURV-M31 (HINT, the formal reading of the author's word of 30 November 2026 quoted at 2.2) (<code>one_clock</code>); the same for every reading that is a function of the external metric along the path (<code>one_clock_any_reading</code>); and replacing the internal block keeps every projected clock (<code>internal_change_preserves_clock</code>). GENERAL in their class (any index of stores, any internal blocks).</li>
+<li><b>Stub.</b> <code>warped_countermodel</code> and <code>warped_example</code> are SPECIFIC (one metric, two stores, C = 1): they leave this page; their place is 2 above, whose two directions already carry the general counterexample (the gate audit, a6).</li>
+</ol>
+</div>
+
+<div class="blk" id="p3-4"><h3><span class="k">3.4</span>One particle</h3>
+<ol class="steps">
+<li><b>Whole</b> (c3, DEFINITION, frozen). Whole(g, test, z) :⟺ Complete(g, test, z): at every frame f, every block's value allowed and every registered cycle of it a whole turn of its unit, every reading admitted, and the turn test Turns(g, test, slice z f). Frozen over any finite set of attributes (<code>GranularityOver</code>); on the seven, <code>Decay.Complete</code> itself (<code>decay_complete_iff</code>, both directions). The domain test is D-SPACE (<code>perSpace</code>) or D-JOINT (<code>joint</code>); which is physical is not yet understood (EP-12); every statement here holds for either.</li>
+<li><b>The whole turn.</b> WholeTurn(s, J) :⟺ exp(2πiJ/s) = 1, that is J = m·s for an integer m when s ≠ 0 (<code>wholeTurn_iff</code>); on TRIP-PHASE (UNTRACED), the wave a turn leaves exists exactly when the whole-turn test passes (<code>wave_exists_iff_wholeTurn</code>, PROVED; its premises ROUTE-TURN and EXIST-READING UNTRACED, ANCHOR-EXT OBSERVED).</li>
+<li><b>One particle</b> is a whole. The predicate is held here (SERIES-ALIGN-6, queue PS1); the restriction of one history to each space (GEO-X-11) and X-g are <code>particle-standing-waves</code>' 3.1 and 3.3.</li>
+<li><b>One or several.</b> For every event, granularity, test, comparison b, time T, history z and family y: CanProduce(ev, g, test, b, T, z, y) ⟹ <code>y.count</code> = 1 ∨ (2 ≤ <code>y.count</code> ∧ ∀ i ≠ j, b.apart(y<sub>i</sub>, y<sub>j</sub>)) (<code>one_or_several</code>, GENERAL). Every daughter of a candidate is a whole (<code>Candidate.whole</code>), so every pair is Between: an outcome is one particle, or two or more particles, each pair between particles (FREEZE-GEO-DEFS, check K5).</li>
+</ol>
+</div>
+
+<div class="blk" id="p3-5"><h3><span class="k">3.5</span>Inside one particle</h3>
+<ol class="steps">
+<li><b>Parts</b> (c3, DEFINITION, frozen). Parts(z; (z<sub>k</sub>)<sub>k∈K</sub>) :⟺ K finite ∧ z<sub>i</sub>(f) = Σ<sub>k</sub> z<sub>k,i</sub>(f) for every block i and frame f (PARTS-ADD: block values add; the vector spaces of the dimension table, real, and complex on K_S, are where they live).</li>
+<li><b>Inside</b> (c3, DEFINITION, frozen). Inside(z; z<sub>k</sub>, z<sub>l</sub>) :⟺ k ≠ l ∧ Parts(z; (z<sub>j</sub>)<sub>j</sub>) ∧ Whole(z). No test on a share alone.</li>
+<li><b>Why no test on a share.</b> A separated share with ¬3 ∣ u + d fails its own test (<code>separated_electric</code>: SPECIFIC by the number test, the seven slots, the thirds, s = 1; an INSTANCE of D-SPACE over every finite set of spaces, <code>attr-standing-waves</code> C3's first equivalence, once that stands; the one verdict of SERIES-ALIGN-3 item B1; the result itself, for every u, d, x, is unchanged). The shares of a hadron as such parts: The author (30 November 2026), to the question whether the quarks are thirds of one whole wave: "Let's go with what the math supports". Their Fourier reading, a HINT, The author (16 November 2026): "you might see the patterns if you take the fourier transform"</li>
+<li><b>The finding, both readings; nothing chosen.</b> (a) Read "the parts of a whole share its history in M3,1" for every whole: then the nucleons of a nucleus, one complex standing wave (QVET_1 SC-b4), sit at one place. (b) Read it for the parts that do not pass on their own, which is what the author's word of 30 November 2026 (quoted at 2.3) says of "Every part of a particles standing wave": then every whole keeps a history of its own. The test of the definitions draws exactly that line: what passes alone is a whole.</li>
+<li><b>Inside and between.</b> Inside does not read the separation comparison. Under each of the four candidates of 3.6, two wholes on one support whose sum passes are inside one particle and never between particles; two wholes on one support whose sum fails are neither, and their content is no outcome; two wholes with their own histories whose sum passes are both inside one particle, as shares of the sum, and between particles, under own histories (and under distinct or distant centres when the added condition holds too): two different outputs, and the odds decide. Inside and Between exclude each other for every pair of wholes if every whole's parts share one support (reading (a)), and not otherwise (DERIVE-APART 3.3). Which reading the files carry is a1's (owed) and A2's (with the author).</li>
+</ol>
+</div>
+
+<div class="blk" id="p3-6"><h3><span class="k">3.6</span>Between particles, and the separation comparison</h3>
+<p class="lbl">Carrier: <a href="derive/DERIVE-APART.md">DERIVE-APART</a> as fixed after its independent check (<a href="reviews/CHECK-DERIVE-APART.md">CHECK-DERIVE-APART</a>: statements 1 and 6 AGREE; 2, 3, 4, 5, 7 and 8 AGREE AFTER CORRECTION; 25 corrections applied), at the fixed strength; its cards frozen in round 3 (6 December 2026, 06:38 PST).</p>
+<ol class="steps" type="a">
+<li id="p3-6a"><b>Between</b> (c3, DEFINITION, frozen). Between(y, y′) :⟺ Whole(y) ∧ Whole(y′) ∧ apart(y, y′), with apart the separation comparison <code>Decay.Boundary.apart</code>, a relation on two whole histories over every frame, past, present and future, and an argument. It is the relation <code>Candidate.separated</code> asks of every pair of daughters, and the only place any statement reads it: it decides which families of two or more daughters can be candidates, and nothing else.</li>
+<li id="p3-6b"><b>The four candidates, and the order among them</b> (AP-1, GENERAL; frozen; proved in the derivation's scratch Lean, 41 declarations on the three standard axioms only). On the density ρ<sub>y</sub> of each whole on M3,1 (c5's slot read along its history; which density NOT FIXED), with X<sub>O</sub>(y) = (∫u<sub>O</sub>ρ<sub>y</sub> dν)⁻¹ ∫u<sub>O</sub>ρ<sub>y</sub>ψ<sub>O</sub> dν the centre for an observer O with factor u<sub>O</sub> and map of places ψ<sub>O</sub>:
+<ul class="plain">
+<li>(i) disjoint supports: ρ<sub>y</sub>(e)·ρ<sub>y′</sub>(e) = 0 at every event; (ii) distinct centres: X<sub>O</sub>(y) ≠ X<sub>O</sub>(y′), at some or at every moment of O's clock; (iii) centres at least ℓ apart: ‖X<sub>O</sub>(y) − X<sub>O</sub>(y′)‖ ≥ ℓ &gt; 0; (iv) own histories: ¬∃ c &gt; 0 with ρ<sub>y′</sub>(e) = c·ρ<sub>y</sub>(e) at every event.</li>
+<li>(i) ⟹ (iv) unless both densities are zero at every event (<code>disjoint_own_either</code>; the exception is real); (ii) ⟹ (iv) for every measure, factor and map of places (<code>distinct_own</code>, through centre(cρ) = centre(ρ) for every c ≠ 0); (iii) ⟹ (ii) (<code>far_distinct</code>).</li>
+<li>WITHIN-OWN on wholes: Whole(y) ∧ Whole(y′) ∧ b.apart(y, y′) ⟹ (iv). Each of the four meets it: (i) where every whole's density is not zero at some event (<code>disjoint_withinW</code>), (ii) and (iii) over every history (<code>distinct_within</code>, <code>far_within</code>), and (iv) itself, the widest comparison that does (<code>ownBoundary_withinOwn</code>).</li>
+<li>For every comparison b with WITHIN-OWN on wholes: every candidate under b is a candidate under (iv) (<code>candidate_own_of_withinW</code>), and for i ≠ j, ONE-SUPPORT(y<sub>i</sub>, y<sub>j</sub>) ⟹ ¬Candidate(g, test, b, z, y) (<code>not_candidate_of_one_supportW</code>): two daughters on one support are never two particles of one outcome; content on one support is an outcome only as one whole.</li>
+<li>So (iii) ⊆ (ii) ⊆ (iv) and (i) ⊆ (iv). No other implication holds for every density map: general counterexample classes of densities, for every measure, factor and map of places, give (iv) without (ii), (i) without (ii), (ii) without (i) and (ii) without (iii) (checked exactly by script; the Lean ones are instances of them); whether a density of these classes is the density of a whole is not shown.</li>
+<li>A fifth separation reading on file, a pairing at most η (AUDIT_B B-6; MIN-1's P4b), does not imply (iv) with the complex pairing of the wholes' profiles and the density ‖ψ‖², and implies it with the overlap of nonnegative densities: the statements above are for the four the specification lists.</li>
+</ul></li>
+<li id="p3-6c"><b>Disjoint supports is excluded, on named premises.</b> On route 1, C2 (HINT, PROSE ONLY: "Every object's wave is nonzero everywhere in the observable universe"), or on route 2, a top frequency (K-X.13, NOT FIXED) with CB-INSIDE (UNTRACED) through Lemma B (MATHEMATICS, Paley–Wiener), and on either route with DENS-WAVE (UNTRACED: each whole's density is not zero wherever its wave is not zero), no two wholes have disjoint supports. Then, with (i) as the comparison, every produced family is one whole, and with SOUND (UNTRACED) every split share is zero. Decays are observed (OBSERVED: OC-41 [AN14]); with DECAY-READ's identification of a registered decay with one outcome of two or more wholes (UNTRACED), (i) is not the comparison on either premise set; the same holds for collisions. On neither premise set, (i) is not excluded by the observations on file. The same argument excludes (iv) under a density map that gives every whole one density up to a positive factor: (iv) holds of some pair of wholes exactly when the density map does not do so; on REG-PLACE (UNTRACED: the place a registration reads is the centre of the daughter's density) it holds of registered daughters.</li>
+<li id="p3-6d"><b>Each observer's own</b> (AP-2, GENERAL; frozen; proved in the derivation's Lean). For every density map, every real factor k not zero at any event and every bijection φ of the events: ONE-SUPPORT and disjoint supports hold for k·ρ and for ρ∘φ exactly when they hold for ρ (<code>oneSupport_factor</code>, <code>oneSupport_equiv</code>, <code>disjoint_factor</code>, <code>disjoint_equiv</code>). Its physics reading: a change of observer converts every amount read at an event by one factor common to every whole there (A3.2; the bridge; MOVING), so (i) and (iv) are one relation for every observer whose factor at every event of the two histories is a real number other than zero; c5 types f complex with no value imposed, and where the factor is zero or not real, what the relation is there is not yet understood. (ii) and (iii) are each observer's own: they need a moment (COL-10 MISSING leaves one named observer's clock) and a map of places on that observer's rulers.</li>
+<li id="p3-6e"><b>What each candidate gives.</b>
+<div class="wrap"><table class="art-t">
+<thead><tr><th></th><th>(i) disjoint</th><th>(ii) distinct centres</th><th>(iii) at least ℓ<sub>O</sub></th><th>(iv) own histories</th></tr></thead>
+<tbody>
+<tr><td><code>one_or_several</code></td><td>one whole, or several with disjoint supports pair by pair; on route 1 or 2: one whole always</td><td>one whole, or several with distinct centres for O pair by pair</td><td>one whole, or several with centres at least ℓ<sub>O</sub> apart for O</td><td>one whole, or several with their own histories pair by pair</td></tr>
+<tr><td>split share, with SOUND</td><td>Σ over T<sub>(i)</sub>; on route 1 or 2, zero at every collapse</td><td>Σ over T<sub>(ii)</sub></td><td>Σ over T<sub>(iii)</sub></td><td>Σ over T<sub>(iv)</sub>, the largest</td></tr>
+<tr><td>split share, with FILTER-SEP</td><td colspan="4">P(T<sub>k</sub>)/(P(C₁) + P(T<sub>k</sub>)), C₁ the candidate options of one daughter, the same for every k; so p<sub>(iii)</sub> ≤ p<sub>(ii)</sub> ≤ p<sub>(iv)</sub> and p<sub>(i)</sub> ≤ p<sub>(iv)</sub></td></tr>
+<tr><td>stability (<code>collapse-decay</code> D-2)</td><td colspan="4">a parent shown stable under (iv) is stable under each of the four, and under every comparison within own histories on wholes</td></tr>
+<tr><td>observer</td><td>every observer (factor real, not zero)</td><td>O's own</td><td>O's own</td><td>every observer (factor real, not zero)</td></tr>
+</tbody></table></div>
+T<sub>k</sub> is the set of options of two or more daughters related pair by pair by k; T<sub>(iii)</sub> ⊆ T<sub>(ii)</sub> ⊆ T<sub>(iv)</sub>, T<sub>(i)</sub> ⊆ T<sub>(iv)</sub>. On REG-PLACE every registered decay meets (ii) at some moment and (iv); (iii) at some moment for every registered decay whose daughters are registered farther apart than ħC/E for the amount E of one of its daughter quanta, a reading of the registrations not done here. Granularity's floor (GRN-20, MS 26), strict, which no passing step reaches, and NEAREST's least passing step of each packet are about configurations of one pattern; nothing on file derives a least distance between two daughters.</li>
+<li id="p3-6f"><b>What the mathematics carries, and what is not yet shown.</b> Carried: the separation comparison lies within own histories under each of the four candidates the specification lists (WITHIN-OWN, read on wholes), and that is what is frozen, with apart an argument. <b>Not yet shown:</b> that the comparison equals own histories, that is, that every pair of wholes with their own histories is apart. What would decide it: a derivation of apart from the three objects (Granularity's test of the daughters and the Collapse's event form), none on file. An observation can exclude each added condition, one at a time: an outcome at positive odds whose two complete daughters have their own histories and fail it (the same centre at every moment of a named observer's clock, against (ii); centres closer than the floor of that observer's class, against (iii)); none is on file. What (iv) needs of the density, none of it fixed on file: (D-a) every whole's density nonnegative and not the zero function; (D-b) a pointwise reading, or ONE-SUPPORT read almost everywhere; (D-c) REG-PLACE; (D-d) a conversion between observers that multiplies every whole's density at an event by one factor (MOVING).</li>
+<li id="p3-6g"><b>One statement on a separation, held here</b> (SERIES-ALIGN-7, queue FE2). For Q ≠ 0, on an open connected set S of positive separations, −Q·K′(r) = Q·k/r² for every r ∈ S exactly when K = k/r + b on S for some b (<code>inverse_square_iff</code>, MATHEMATICS, GENERAL); and for q<sub>A</sub>q<sub>B</sub> ≠ 0, −q<sub>A</sub>q<sub>B</sub>K′(R) = k q<sub>A</sub>q<sub>B</sub>/R² exactly when K′(R) = −k/R² (<code>radial_comparison</code>), its pointwise form. <code>force-electrostatic-overlap</code> 3.6 (i) and 3.8 (iii), <code>space-charge-coupling</code> H5 and <code>pattern-charge-coupling</code> cite it here. Its reading as a force stands on the pair-energy route (U = q<sub>A</sub>q<sub>B</sub>K(d): premise K, UNTRACED; F = −dU/dd, EP-15, IMPORT under F1), as <code>force-electrostatic-overlap</code> 3.6 labels it; held here is the mathematics only. It says nothing at a separation zero, where (iv) can still hold, and its separation is each observer's own length. The Lean of the separation statements leaves the up quark's case file for one general file (Lean task L2).</li>
+</ol>
+</div>
+
+<div class="blk" id="p3-7"><h3><span class="k">3.7</span>One overlap for both</h3>
+<ol class="steps">
+<li><b>The algebra</b> (S-3, <code>whole_reading_parts_plus_overlap</code>, MATHEMATICS, GENERAL; held by <code>force-strong-overlap</code>, stated in <code>unify-strong</code> 3.A3; to prove, Codex). For a real vector space V with a symmetric bilinear form B and Q(u) = B(u, u), and every finite family of shares: Q(Σu<sub>i</sub>) = ΣQ(u<sub>i</sub>) + Σ<sub>i≠j</sub> B(u<sub>i</sub>, u<sub>j</sub>); for n equal shares, Q(n·u) = n²Q(u).</li>
+<li><b>The overlap, both cases</b> (DEFINITION). On each internal space whose reading Q is quadratic in the wave, the overlap of two parts z<sub>k</sub>, z<sub>l</sub> is their cross term B(z<sub>k</sub>, z<sub>l</sub>). Inside one particle (Inside) and between particles (Between) are two instances of one statement: the decomposition differs, the algebra does not (no card here, G2). That these cross terms are F1's "overlap" for the strong and weak forces is what this definition says ("'The overlap' has no definition in math yet", <code>FIELDS.md</code> T-30; WHO_HOLDS_WHAT item 22: "Its mathematics is still to define"; its home the Geometry, The author (2 December 2026): "sure.").</li>
+<li><b>The data on an internal space.</b> GEO.compare's type (GEO-E08, DEFINITION): 𝒪<sub>ab</sub> = ∫<sub>D</sub> ⟨C<sub>a</sub>[s<sub>a</sub>](y), C<sub>b</sub>[s<sub>b</sub>](y)⟩<sub>y</sub> dν(y), and "No choice for these quantities or law turning the integral into a force follows from writing the expression." The data the author's words point to, for two waves A and B on space a: D = {(x, y) : x ∈ M3,1, y ∈ K<sub>a,x</sub>}; C the waves themselves; ⟨ , ⟩ the inner product of V<sub>a</sub>; dν = dV(x) dμ<sub>a</sub>(y), dV the physical volume on M3,1 in the frame of the calculation (w² = det h, GEO-X-19). A DEFINITION to write (a3, owed), tested there against what the two documents need, never picked; c5 defines no measure on M³, and where det h &lt; 0, w is not real and no measure is on file. HINTs: The author (4 December 2026): "the overlap of the particle observing, and the particle being observed in m3,1." The author (14 November 2026): "their waves overlap in the internal spaces Gravity is overlap in m3,1."</li>
+<li><b>The split</b> (c2, <code>overlap_factorizes</code>, MATHEMATICS, GENERAL; drafted, checked). For σ-finite measure spaces (X, ν), (Y, μ), 𝕜 ∈ {ℝ, ℂ}, an inner-product space V over 𝕜, profiles ψ<sub>A</sub>, ψ<sub>B</sub> ∈ L²(ν; 𝕜) and internal waves u<sub>A</sub>, u<sub>B</sub> ∈ L²(μ; V), with the waves ψ<sub>A</sub>(x)·u<sub>A</sub>(y) and ψ<sub>B</sub>(x)·u<sub>B</sub>(y) (FACTOR): the integrand is integrable on ν × μ and
+<span class="eq">∫<sub>X×Y</sub> ⟪ψ<sub>A</sub>u<sub>A</sub>, ψ<sub>B</sub>u<sub>B</sub>⟫ d(ν × μ) = (∫ conj(ψ<sub>A</sub>)ψ<sub>B</sub> dν) · (∫ ⟪u<sub>A</sub>, u<sub>B</sub>⟫ dμ)</span>; its real part is the real overlap (<code>real_overlap</code>); with ψ<sub>A</sub> = ψ<sub>B</sub> and ∫|ψ|² dν = 1 (shares on one support) it is ∫⟪u<sub>A</sub>, u<sub>B</sub>⟫ dμ, S-3's cross term (<code>overlap_one_profile</code>, an instance). On c5 (FREEZE-GEO-DEFS section 5): with the two wholes' own profiles, at each space's own scalars on every space; one exact mismatch is left, a complex profile on the six real V<sub>a</sub>, because whether a profile on M3,1 is real or complex is the overlap's data (a3). FACTOR is UNTRACED (GEO-X-11: one history P(T) per whole, OPL-0022, held by <code>particle-standing-waves</code> 3.1, queue PS1; the published page §9's spin solution, a product along one history).</li>
+<li><b>Gravity's overlap is not this one.</b> QVET_2 FG-b1 settled it as reading (i): one wave against the clock-rate deficit the others make, at every distance in M3,1 (DT-15, <code>force-gravity-overlap</code>'s); there C<sub>b</sub> is a response, not a wave. The older flavour candidate F<sub>mn</sub>[w] = ∫φ<sub>m</sub> w φ<sub>n</sub> dξ/L<sub>F</sub> (II-forces §II-wF, HINT): whether it is an instance is a3's.</li>
+</ol>
+</div>
+
+<div class="blk" id="p3-8"><h3><span class="k">3.8</span>Where the parts of one particle are</h3>
+<ol class="steps">
+<li><b>On one support, one centre</b> (c1, <code>share_centre_eq_whole_centre</code>, MATHEMATICS, GENERAL; drafted, checked). For every real Banach space E with any measurable structure, every measure ν, every nonnegative measurable ρ with 0 &lt; ∫ρ dν &lt; ∞ and a finite first moment, every finite index K and every c : K → [0, ∞) with shares ρ<sub>k</sub> = c<sub>k</sub>ρ (ONE-SUPPORT): centre(ρ<sub>k</sub>) = centre(ρ) for every c<sub>k</sub> &gt; 0, so centre<sub>k</sub> − centre<sub>l</sub> = 0 for every two such shares; its third conjunct names the exact condition under which the centre is the first moment over the total. On c5: place(ν, share k) = place(ν, whole) for every c<sub>k</sub> &gt; 0 (FREEZE-GEO-DEFS, check K6). With a factor u of an observer's units and a map of places ψ, centre(cρ) = centre(ρ) for every c ≠ 0 (<code>centre_smul</code> in the derivation's Lean, used by <code>distinct_own</code>): the distance between the shares is zero for every observer's units and map of places; the widening of c1 to this form is owed (Codex).</li>
+<li><b>Without one support.</b> The distance is X<sub>k</sub> − X<sub>l</sub>, a quantity of the wave, and no file constructs a share's own history (GEO-M3-4 MISSING; PROJ-1's stop D1: how an internal wave depends on place in M3,1). ONE-SUPPORT is UNTRACED (GEO-X-11, held by <code>particle-standing-waves</code> 3.1, queue PS1; The Seven Spaces §3.1: "It is one history of one whole on one external support, with a reading on each space."), with HINTs beside it: the author's word of 30 November 2026 (quoted at 2.3); the session's sentence of 27 November 2026, "each has the same chance of landing the spaces far enough apart to make two particles", to which the author answered, The author (27 November 2026): "Correct."; and The author (1 December 2026): "Some of the probabilities for the collapse of the internl space put the internal spaces sufficiently apart so that the particle is separated."</li>
+<li><b>Which holds for the quarks</b> of one hadron is A2, with the author. What each answer gives the strong document is <code>unify-strong</code> B.3 and B.5 (cited). The observation that could decide is a4's (owed).</li>
+</ol>
+</div>
+
+<div class="blk" id="p3-9"><h3><span class="k">3.9</span>How a tilt between two spaces would be decided</h3>
+<p>Everything stands at its home, <code>objects-framework</code> 3.4 (ii): the pairing between two spaces is GEO-X-17, MISSING; for a ≠ b it is a pairing of GEO.compare's type; a zero pairing on every admitted pair, or a value not zero (a tilt), is decided by full-wave registrations on one identified preparation (GEO-X-9). The published page's Step 3 adds one candidate form (UNTRACED): cos θ<sub>ab</sub> = Re⟨s<sub>a</sub>, T<sub>b→a</sub>s<sub>b</sub>⟩<sub>a</sub> / (‖s<sub>a</sub>‖<sub>a</sub> ‖T<sub>b→a</sub>s<sub>b</sub>‖<sub>a</sub>), which needs a comparison T<sub>b→a</sub> with its domain, units and law of change, and a projection that loses no energy the complete amount holds (A3.1) merely because a state stands at a right angle to a chosen direction. c5 holds no pairing of two terms. Needed here only by <code>unify-weak</code> W-4 (an overlap joining K_S and M3,1). The angle between two spaces is not yet defined (The author (2 December 2026), to that sentence: "This one is correct.."), and the decision is set aside (d3).</p>
+</div>
+
+<div class="blk" id="p3-10"><h3><span class="k">3.10</span>Not yet understood</h3>
+<p>Each is an exact statement with where it stops; the plan for each is in <a href="#s7-6">7.6</a>.</p>
+<ul class="plain">
+<li>Whether the separation comparison equals own histories (3.6 (f)): no derivation on file gives or excludes an added condition.</li>
+<li>Which density c5's slot is (‖ψ‖², or the energy density of the centre of energy), and with it whether DENS-WAVE and REG-PLACE hold and how ONE-SUPPORT is read (3.6 (f), (D-a) to (D-d)).</li>
+<li>The overlap's data outside the class FACTOR, and whether a profile on M3,1 is real or complex (3.7, a3).</li>
+<li>The pairing between two spaces (3.9; GEO-X-17 MISSING).</li>
+<li>Whether an internal space's Form changes from place to place beyond the seven selections on file (X-m, NOT FIXED; 3.2 (vi)).</li>
+<li>Whether the shares of one whole have histories of their own (A2; GEO-M3-4 MISSING; 3.8).</li>
+<li>What disjoint supports and own histories are for an observer whose conversion factor is zero or not real at some event (3.6 (d)).</li>
+<li>How a registration tells two complete particles that never separate from one whole with two shares; no registration on file does it (3.6 (f)).</li>
+</ul>
+</div>
+</section>
+
+<section id="s4">
+<h2 class="art-h"><span class="sn">4</span>The Lean proof chain</h2>
+<p class="art-lb"><b>Load bearing.</b> For each point: the Lean it calls and the cards it adds, short (inputs, output, pseudo code). The full cards, with the frozen Lean statements, are in <a href="#appxC">Appendix C</a>. Links and status: <a href="#s5">Section 5</a>.</p>
+
+<div class="pt" id="p4-1"><div class="k">4.1</div><div><h3>Where and when: called, no new proof</h3>
+<p><code>clock_eq_exp_neg_fdr_integral_path</code> (the clock rate along any path), <code>bridge_between_two_places</code> (the rulers and amounts between any places), <code>own_length_surface_of_every_observer</code> (the domain's causal boundary, each observer's own). The events, readings and the place of a whole are c5's frozen definitions (<code>object-geometry</code>).</p></div></div>
+
+<div class="pt" id="p4-2"><div class="k">4.2</div><div><h3>What: called, no new proof</h3>
+<p><code>zero_mixed_derivative</code>: inputs an index type with decidable equality, a reading R : ℝ → ℝ, coordinates s ≠ t, a point x; output: the derivative of R(x<sub>s</sub>) in the direction of x<sub>t</sub> is 0. The fibres and Forms are c5's (frozen).</p></div></div>
+
+<div class="pt" id="p4-3"><div class="k">4.3</div><div><h3>When: called, no new proof</h3>
+<div class="card"><h3><code>same_clock_iff_fdr_integral_zero</code></h3>
+<dl class="io"><dt>Inputs</dt><dd>f, g : ℝ → ℝ along the path, C, a, b; the clock step f′ = g/C² on [a, b]; f &gt; 0 on [a, b]; g/(C²f) continuous on [a, b].</dd>
+<dt>Output</dt><dd>f(a) = f(b) ⟺ ∫ₐᵇ g/(C²f) ds = 0.</dd>
+<dt>Pseudo code</dt><dd><ol class="pc"><li>ln(f(b)/f(a)) = ∫ₐᵇ g/(C²f) ds <span class="cm">-- the log-ratio form, by the clock step</span></li><li>f(a) = f(b) ⟺ ln(f(b)/f(a)) = 0 <span class="cm">-- f &gt; 0 at both ends</span></li></ol></dd></dl></div>
+<p>With it, <code>Ownership.one_clock</code>, <code>one_clock_any_reading</code>, <code>internal_change_preserves_clock</code> on the second clock on file. Stub: <code>warped_countermodel</code>, <code>warped_example</code> (SPECIFIC) to the card above.</p></div></div>
+
+<div class="pt" id="p4-4"><div class="k">4.4</div><div><h3>One particle: c3 <code>Whole</code> (definition)</h3>
+<p><code>Whole g test z := Complete</code>'s test over any finite set of attributes (<code>GranularityOver</code>); <code>decay_complete_iff</code> shows it is <code>Decay.Complete</code> on the seven, both directions. Called: <code>one_or_several</code>, <code>wave_exists_iff_wholeTurn</code>.</p></div></div>
+
+<div class="pt" id="p4-5"><div class="k">4.5</div><div><h3>Inside one particle: c3 <code>Parts</code>, <code>Inside</code> (definitions)</h3>
+<p><code>Parts z zs := ∀ i f, z i f = ∑ k, zs k i f</code>; <code>Inside g test z zs k l := k ≠ l ∧ Parts z zs ∧ Whole g test z</code>. Called: <code>separated_electric</code> (SPECIFIC; an instance of the D-SPACE statement held by <code>attr-standing-waves</code> C3).</p></div></div>
+
+<div class="pt" id="p4-6"><div class="k">4.6</div><div><h3>Between particles: c3 <code>Between</code>, the WITHIN-OWN definitions, AP-1 and AP-2</h3>
+<p><code>Between g test b y y' := Whole g test y ∧ Whole g test y' ∧ b.apart y y'</code>, apart an argument. WITHIN-OWN: <code>OneSupport</code>, <code>OwnHistories</code>, <code>DisjointSupports</code>, <code>centre</code>, <code>DistinctCentres</code>, <code>FarCentres</code>, <code>ownBoundary</code>, <code>WithinOwn</code>, <code>WithinOwnW</code>.</p>
+<div class="card"><h3>AP-1 <code>separation_candidates_within_own</code> (nine frozen statements)</h3>
+<dl class="io"><dt>Inputs</dt><dd>a type of wholes; a type of events with a measurable structure; a density map; a measure ν; a factor u; a real normed space and a map of places ψ; ℓ &gt; 0; for (d) a granularity, a domain test and a comparison b.</dd>
+<dt>Output</dt><dd>(a) disjoint ⟹ own, unless both densities are zero at every event; (b) distinct centres ⟹ own; (c) at least ℓ ⟹ distinct; (d) with WITHIN-OWN on wholes, every candidate under b is one under own histories, and two daughters on one support make no candidate; each of the four meets WITHIN-OWN on wholes ((i) where every whole's density is not zero somewhere).</dd>
+<dt>Pseudo code</dt><dd><ol class="pc"><li>(a) at an event, c·ρ(e)² = 0 with c &gt; 0 and ρ(e) ≠ 0 is false <span class="cm">-- and the same with ONE-SUPPORT reversed</span></li><li>(b) centre(cρ) = centre(ρ) for c ≠ 0 <span class="cm">-- c1 widened, centre_smul</span></li><li>(c) equal centres are at distance 0 &lt; ℓ</li><li>(d) Candidate.whole, Candidate.separated, then WITHIN-OWN</li></ol></dd></dl></div>
+<div class="card"><h3>AP-2 <code>own_histories_every_observer</code> (four frozen statements)</h3>
+<dl class="io"><dt>Inputs</dt><dd>wholes, events, a density map; k with k(e) ≠ 0 at every event; a bijection φ of the events.</dd>
+<dt>Output</dt><dd>ONE-SUPPORT(k·ρ) ⟺ ONE-SUPPORT(ρ); ONE-SUPPORT(ρ∘φ) ⟺ ONE-SUPPORT(ρ); the same two for disjoint supports.</dd>
+<dt>Pseudo code</dt><dd><ol class="pc"><li>cancel k(e) at each event</li><li>read the equality at φ⁻¹(x)</li></ol></dd></dl></div></div></div>
+
+<div class="pt" id="p4-7"><div class="k">4.7</div><div><h3>One overlap for both: c2 and S-3</h3>
+<div class="card"><h3>c2 <code>overlap_factorizes</code></h3>
+<dl class="io"><dt>Inputs</dt><dd>σ-finite (X, ν), (Y, μ); 𝕜 ∈ {ℝ, ℂ}; V an inner-product space over 𝕜; ψ<sub>A</sub>, ψ<sub>B</sub> ∈ L²(ν; 𝕜); u<sub>A</sub>, u<sub>B</sub> ∈ L²(μ; V); the waves A(x, y) = ψ<sub>A</sub>(x)·u<sub>A</sub>(y), B(x, y) = ψ<sub>B</sub>(x)·u<sub>B</sub>(y) (FACTOR).</dd>
+<dt>Output</dt><dd>⟪A, B⟫ integrable on ν × μ, and ∫⟪A, B⟫ = (∫ conj(ψ<sub>A</sub>)ψ<sub>B</sub> dν)·(∫⟪u<sub>A</sub>, u<sub>B</sub>⟫ dμ); its real part (<code>real_overlap</code>).</dd>
+<dt>Pseudo code</dt><dd><ol class="pc"><li>⟪a·u, b·v⟫ = conj(a)·b·⟪u, v⟫ <span class="cm">-- sesquilinearity</span></li><li>integrability of each factor from L² <span class="cm">-- Hölder</span></li><li>MeasureTheory.integral_prod_mul</li></ol></dd></dl></div>
+<p>S-3 <code>whole_reading_parts_plus_overlap</code> is called at its holder (<code>force-strong-overlap</code>; card in <code>unify-strong</code>): to state, then Codex.</p></div></div>
+
+<div class="pt" id="p4-8"><div class="k">4.8</div><div><h3>Where the parts are: c1</h3>
+<div class="card"><h3>c1 <code>share_centre_eq_whole_centre</code></h3>
+<dl class="io"><dt>Inputs</dt><dd>E a real Banach space with a measurable structure; a measure ν; ρ ≥ 0 measurable, integrable, 0 &lt; ∫ρ dν, ∫‖x‖ρ dν finite; a finite index K; c : K → [0, ∞); shares with share<sub>k</sub> = c<sub>k</sub>·ρ (ONE-SUPPORT).</dd>
+<dt>Output</dt><dd>centre(share<sub>k</sub>) = centre(ρ) for c<sub>k</sub> &gt; 0; centre<sub>k</sub> − centre<sub>l</sub> = 0 for c<sub>k</sub>, c<sub>l</sub> &gt; 0; x ↦ ρ(x)·x integrable ⟺ almost everywhere strongly measurable.</dd>
+<dt>Pseudo code</dt><dd><ol class="pc"><li>centre(cρ) = (∫cρ)⁻¹ ∫cρ·x</li><li>take c out of both integrals <span class="cm">-- integral_smul</span></li><li>cancel c &gt; 0</li></ol></dd></dl></div>
+<p>Owed: the widening with a factor u and a map of places ψ, centre = (∫uρ)⁻¹ ∫(uρ)·ψ, and c ≠ 0 (the derivation's <code>centre_smul</code>; Codex).</p></div></div>
+
+<div class="pt" id="p4-9"><div class="k">4.9</div><div><h3>A tilt between two spaces: no Lean</h3>
+<p>The pairing between two spaces is GEO-X-17, MISSING; the decision is set aside (d3). No card.</p></div></div>
+
+<div class="pt" id="p4-10"><div class="k">4.10</div><div><h3>Not yet understood: no Lean</h3>
+<p>Each item of 3.10 is a derivation or a reading still owed (<a href="#s7-6">7.6</a>); none is a Lean card yet.</p></div></div>
+</section>
+
+<section id="s5">
+<h2 class="art-h"><span class="sn">5</span>The Lean proofs: links, status, gaps</h2>
+<p class="art-lb"><b>Load bearing.</b> A link goes only to a public file at its release tag, or to the working copy in this index repository. A statement that is not public says so.</p>
+<div class="wrap"><table class="art-t" id="t5">
+<thead><tr><th>5.k</th><th>Lean</th><th>Where</th><th>Status</th><th>Gap, and the plan to close it</th></tr></thead>
+<tbody>
+<tr><td>5.1</td><td><code>clock_eq_exp_neg_fdr_integral_path</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/AnyClock.lean#L138">AnyClock.lean, line 138</a></td><td><span class="pill fixed">PROVED</span> reviewed</td><td>none</td></tr>
+<tr><td>5.1</td><td><code>bridge_between_two_places</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Scale.lean#L432">General/Scale.lean, line 432</a></td><td><span class="pill fixed">PROVED</span> reviewed</td><td>none</td></tr>
+<tr><td>5.1</td><td><code>own_length_surface_of_every_observer</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CausalBoundary.lean#L678">General/CausalBoundary.lean, line 678</a></td><td><span class="pill fixed">PROVED</span> reviewed</td><td>none</td></tr>
+<tr><td>5.1, 5.4 to 5.8</td><td>c5 <code>Geometry</code>, <code>place</code>; c3 <code>Whole</code>, <code>Parts</code>, <code>Inside</code>, <code>Between</code>; <code>decay_complete_iff</code></td><td><a href="../object-geometry/derive/FreezeGeoDefs.lean">FreezeGeoDefs.lean</a> (working copy; <code>place</code> line 711, <code>Whole</code> 946, <code>Parts</code> 953, <code>Inside</code> 958, <code>Between</code> 964, <code>decay_complete_iff</code> 983)</td><td><span class="pill df">DEFINITION</span> frozen 6 December 2026, 04:01 PST; compiled, three standard axioms</td><td>to the Lean root with <code>DecayOver.lean</code> (Lean writer; a later freeze edit)</td></tr>
+<tr><td>5.2</td><td><code>zero_mixed_derivative</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L451">Patterns/Analysis/Receivers.lean, line 451</a></td><td><span class="pill fixed">PROVED</span> public</td><td>none</td></tr>
+<tr><td>5.3</td><td><code>same_clock_iff_fdr_integral_zero</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/FieldEquations/SameClock.lean#L72">FieldEquations/SameClock.lean, line 72</a></td><td><span class="pill fixed">PROVED</span> reviewed</td><td>none</td></tr>
+<tr><td>5.3</td><td><code>moving_observer_reads</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Motion.lean#L592">General/Motion.lean, line 592</a></td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>its review (the GR series)</td></tr>
+<tr><td>5.3</td><td><code>Ownership.one_clock</code>, <code>one_clock_any_reading</code>, <code>internal_change_preserves_clock</code></td><td>Ownership.lean, lines 91, 101, 116 (ROOT-L; not public)</td><td>PROVED, not public</td><td>publication with the patterns root; EXT-CLOCK is UNTRACED and GEO-T-2 is defined twice (<code>object-geometry</code>'s to settle)</td></tr>
+<tr><td>5.3</td><td><code>warped_countermodel</code>, <code>warped_example</code></td><td>Ownership.lean, lines 226, 242 (ROOT-L; not public)</td><td>SPECIFIC; leaves this page</td><td>stub to <code>same_clock_iff_fdr_integral_zero</code>, whose two directions carry the general counterexample (a6)</td></tr>
+<tr><td>5.4</td><td><code>Decay.one_or_several</code>, <code>Complete</code>, <code>Candidate</code>, <code>Boundary</code>, <code>split_chance_positive_iff</code></td><td>Decay.lean, lines 178, 64, 147, 119, 740 (ROOT-L; not public)</td><td>PROVED, not public</td><td>publication with the patterns root</td></tr>
+<tr><td>5.4</td><td><code>wave_exists_iff_wholeTurn</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219">TripsWholeTurn.lean, line 219</a></td><td><span class="pill fixed">PROVED</span> public</td><td>its premises TRIP-PHASE, ROUTE-TURN, EXIST-READING are UNTRACED (stated at 3.4)</td></tr>
+<tr><td>5.5</td><td><code>separated_electric</code></td><td>Confinement.lean, line 94 (ROOT-L; not public)</td><td>PROVED; SPECIFIC by the number test</td><td>its general form is <code>attr-standing-waves</code> C3's first equivalence (held there)</td></tr>
+<tr><td>5.6</td><td>The WITHIN-OWN definitions; AP-1 (nine statements); AP-2 (four)</td><td><a href="../../freeze_cores/Round3_ApartCore.lean">Round3_ApartCore.lean</a> (the frozen statements); the proofs in <a href="derive/scripts/DeriveApart.lean">DeriveApart.lean</a> (the derivation's scratch, 41 declarations)</td><td><span class="pill fz">FROZEN</span> 6 December 2026, 06:38 PST; proved in the scratch: exit 0, three standard axioms only</td><td>the Lean writer proves the frozen statements in ROOT-L (Codex, pure mathematics), then one review; one physics derivation each</td></tr>
+<tr><td>5.6</td><td><code>inverse_square_iff</code></td><td>ElectricDistance.lean, line 156 (ROOT-L; not public)</td><td>PROVED, not public</td><td>Lean task L2: one general file in place of the up quark's case file</td></tr>
+<tr><td>5.6</td><td><code>radial_comparison</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L414">Patterns/Analysis/Receivers.lean, line 414</a></td><td><span class="pill fixed">PROVED</span> public</td><td>none</td></tr>
+<tr><td>5.7</td><td>c2 <code>overlap_factorizes</code>, <code>real_overlap</code>; the instance <code>overlap_one_profile</code></td><td><a href="../general-batch-1/codex_draft/GeneralBatch1.lean">GeneralBatch1.lean</a> (Codex's draft, working copy; lines 561, 585, 577); copied unchanged into FreezeGeoDefs.lean and applied to c5</td><td><span class="pill dr">DRAFTED, CHECKED</span> AGREE (<code>real_overlap</code> AGREE AFTER CORRECTION, a label)</td><td>to ROOT-L (Lean writer), one review; one physics derivation</td></tr>
+<tr><td>5.7</td><td>S-3 <code>whole_reading_parts_plus_overlap</code></td><td>at its holder, <code>force-strong-overlap</code></td><td><span class="pill ow">TO COME</span> to state</td><td>freeze, then Codex (pure mathematics)</td></tr>
+<tr><td>5.8</td><td>c1 <code>share_centre_eq_whole_centre</code>; the instance <code>two_bump_centre</code>; the witness family <code>independent_centres</code></td><td><a href="../general-batch-1/codex_draft/GeneralBatch1.lean">GeneralBatch1.lean</a> (lines 504, 528, 539)</td><td><span class="pill dr">DRAFTED, CHECKED</span> AGREE</td><td>its widening with a factor and a map of places (Codex); then ROOT-L and one review</td></tr>
+<tr><td>5.9, 5.10</td><td>none</td><td></td><td></td><td>GEO-X-17 MISSING; the items of 3.10 (<a href="#s7-6">7.6</a>)</td></tr>
+</tbody></table></div>
+<p class="note">"PROVED, not public": built in the patterns root on this computer, not yet in a public repository. The checks behind the states: the scratch Lean of DERIVE-APART (compiled with <code>lake env lean</code>, exit 0, 41 declarations on <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>); <a href="../general-batch-1/reviews/CHECK-DRAFT-GENERAL-BATCH-1.md">CHECK-DRAFT-GENERAL-BATCH-1</a> section 4 (c1, c2: six declarations, five AGREE, one AGREE AFTER CORRECTION); <a href="../object-geometry/derive/FREEZE-GEO-DEFS.md">FREEZE-GEO-DEFS</a> section 5 (the copy compiled and applied to c5); <code>plan/FROZEN.json</code> (the frozen rows and their hashes).</p>
+</section>
+
+<section id="s6">
+<h2 class="art-h"><span class="sn">6</span>Definitions</h2>
+<p class="art-lb"><b>Load bearing.</b> Every object used above, with its label and its home.</p>
+<dl class="scope" id="defs">
+<dt>Event</dt><dd>x = (t, <b>x</b>) ∈ ℝ × ℝⁿ, a place and a time, in the units of A; n = 3 the case the author allows (A1; GEO-M3-1, GEO-T-1; c5). DEFINITION.</dd>
+<dt>Reading</dt><dd>What one observer reads: an energy E read at a place comes to f · E in A's units (A3.2); the clock rate f of the observer on a platform there (dτ = f dt) and its rulers h (SA-4). An observer in motion reads f/γ and every amount at γ times the reading on the platform at its place (<code>moving_observer_reads</code>). AXIOM, DEFINITION, DERIVED.</dd>
+<dt>The integral of f · dr</dt><dd>Between two places along a path, ∫ g/(C²f) ds, with g what holds the observer on a platform; W in Γ = exp(−W/C²). DERIVED (<code>clockStep_from_conservation</code>, the clock step C²∇f = f·w from A3.1 and A3.2).</dd>
+<dt>Place of a whole</dt><dd>place(ν, e) = centre(ν, ρ<sub>e</sub>): the centre of the density read from the whole's own external block, for a measure ν of the calculation, in one named observer's units, at one moment of that observer's clock (c5; COL-10 MISSING for a moment shared by separated bodies). DEFINITION; which density NOT FIXED.</dd>
+<dt>Centre for an observer</dt><dd>X<sub>O</sub>(y) = (∫u<sub>O</sub>ρ<sub>y</sub> dν)⁻¹ ∫u<sub>O</sub>ρ<sub>y</sub>ψ<sub>O</sub> dν, with u<sub>O</sub> the factor of O's units and ψ<sub>O</sub> O's map of places on its own rulers (DERIVE-APART section 2; frozen <code>centre</code>). DEFINITION.</dd>
+<dt>Fibre</dt><dd>K<sub>a,x</sub> = π<sub>a</sub>⁻¹(x), the internal space of attribute a over the event x, a copy of the model carrier K<sub>a</sub> (GEO-X-3; GEO-P01 and FIBRE-MODEL, UNTRACED), with an internal Form 𝔉<sub>a,x</sub> on (𝕜<sub>a</sub>, K<sub>a</sub>, V<sub>a</sub>) (c5). DEFINITION.</dd>
+<dt>"+"</dt><dd>The Geometry has both terms, each as its own space; no product of spaces, no shared metric and no coupling (the approved line, 3.2 (ii)). DEFINITION.</dd>
+<dt>History</dt><dd>z = (z<sub>i</sub>)<sub>i∈I</sub>, z<sub>i</sub> : F → W<sub>i</sub>, over the blocks I (the external block and the spaces) and the frames F, past, present and future (<code>Ownership.History</code>; <code>collapse-velocity</code> 3.1). DEFINITION.</dd>
+<dt>Granularity's test (the whole-turn test)</dt><dd>Complete(g, test, z): at every frame every block's value allowed and every registered cycle a whole turn of its unit, every reading admitted, and the turn test on D-SPACE or D-JOINT (<code>Decay.Complete</code>, over any finite set of attributes in c3). DEFINITION.</dd>
+<dt>Whole; one particle</dt><dd>Whole(z) :⟺ Complete(g, test, z). One particle is a whole (c3). DEFINITION.</dd>
+<dt>Part</dt><dd>Parts(z; (z<sub>k</sub>)<sub>k∈K</sub>) :⟺ K finite ∧ z<sub>i</sub>(f) = Σ<sub>k</sub> z<sub>k,i</sub>(f) for every block i and frame f (PARTS-ADD; c3). DEFINITION.</dd>
+<dt>Inside one particle</dt><dd>Inside(z; z<sub>k</sub>, z<sub>l</sub>) :⟺ k ≠ l ∧ Parts(z; (z<sub>j</sub>)<sub>j</sub>) ∧ Whole(z); no test on a share alone (c3). DEFINITION.</dd>
+<dt>Between particles</dt><dd>Between(y, y′) :⟺ Whole(y) ∧ Whole(y′) ∧ apart(y, y′) (c3). DEFINITION; apart an argument.</dd>
+<dt>The separation comparison</dt><dd><code>Decay.Boundary.apart</code>: a relation on two whole histories, read only by <code>Candidate.separated</code>. Frozen: it lies within own histories on wholes (WITHIN-OWN, <code>WithinOwnW</code>); which relation it is, is an argument; equality with own histories not yet shown (3.6). The words "apart" and "the separation comparison" are used on this page only for it; GEO's "apart" (the wave law of one space holds no state of another) is said here "separate laws" (3.2 (iv)).</dd>
+<dt>Density of a whole</dt><dd>ρ<sub>y</sub>: c5's slot <code>density</code>, read from the whole's own external block along its history, a real function on the events; which density (‖ψ‖², or the energy density of <code>momentum</code>'s centre of energy) is NOT FIXED.</dd>
+<dt>ONE-SUPPORT</dt><dd>Between two wholes: ∃ c &gt; 0 with ρ<sub>y′</sub>(e) = c·ρ<sub>y</sub>(e) at every event (<code>OneSupport</code>; read at every event, (D-b)). For the shares of one whole: ρ<sub>k</sub> = c<sub>k</sub>ρ, c<sub>k</sub> ≥ 0, 0 &lt; ∫ρ &lt; ∞ (3.8). DEFINITION as a relation; as a statement about the shares of a whole, UNTRACED (GEO-X-11).</dd>
+<dt>Own histories</dt><dd>OWN(y, y′) :⟺ ¬ONE-SUPPORT(y, y′): no positive number makes the density of one on M3,1 equal to that number times the density of the other at every event (<code>OwnHistories</code>). DEFINITION.</dd>
+<dt>The four candidates</dt><dd>(i) disjoint supports, ρ<sub>y</sub>ρ<sub>y′</sub> = 0 at every event; (ii) distinct centres for an observer O, at some or every moment of its clock; (iii) centres at least ℓ<sub>O</sub> &gt; 0 apart on O's rulers; (iv) own histories (<code>DisjointSupports</code>, <code>DistinctCentres</code>, <code>FarCentres</code>, <code>OwnHistories</code>). DEFINITIONS.</dd>
+<dt>WITHIN-OWN</dt><dd>For a comparison b: ∀ y y′, Whole(y) → Whole(y′) → b.apart(y, y′) → OWN(y, y′) (<code>WithinOwnW</code>; over every history, <code>WithinOwn</code>). DEFINITION; frozen as the property of the comparison.</dd>
+<dt>The overlap</dt><dd>On an internal space whose reading Q(u) = B(u, u) is quadratic in the wave, the overlap of two parts z<sub>k</sub>, z<sub>l</sub> is the cross term B(z<sub>k</sub>, z<sub>l</sub>) of Q(Σz<sub>j</sub>), inside one particle and between particles alike (3.7). DEFINITION.</dd>
+<dt>The overlap's data</dt><dd>𝒪<sub>ab</sub> = ∫<sub>D</sub> ⟨C<sub>a</sub>[s<sub>a</sub>], C<sub>b</sub>[s<sub>b</sub>]⟩ dν (GEO-E08, DEFINITION), with D, C, ⟨ , ⟩ and dν as 3.7 (iii) writes them: a DEFINITION to write (a3).</dd>
+<dt>FACTOR</dt><dd>φ<sup>A</sup><sub>a,x</sub>(y) = ψ<sub>A</sub>(x)u<sub>A</sub>(y), the same for B, with μ<sub>a</sub> not depending on x (UNTRACED, GEO-X-11).</dd>
+<dt>Profile</dt><dd>ψ: a whole's wave on M3,1's block, read from its external block (c5's slot <code>profile</code>; real or complex NOT FIXED).</dd>
+<dt>Pairing between two spaces</dt><dd>For a ≠ b, a pairing of GEO.compare's type (GEO-X-17, MISSING). The angle between two spaces is not yet defined.</dd>
+<dt>Causal boundary</dt><dd>Each observer's own surface at a finite value of the integral of f · dr (<code>own_length_surface_of_every_observer</code>); the histories run inside the causal boundary of the frame of the calculation.</dd>
+<dt>L</dt><dd>L enters no statement here: there is no difference between inside and outside L.</dd>
+</dl>
+</section>
+
+<section id="s7">
+<h2 class="art-h"><span class="sn">7</span>Everything else</h2>
+<p class="art-lb">The working area: the derivation in outline with its carriers, what is not yet understood, the premise table, the law list, what is owed and who holds it.</p>
+
+<h3 id="s7-1">7.1 The derivation in outline, with its carriers</h3>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Point</th><th>Carried by</th><th>State of the carrier</th></tr></thead>
+<tbody>
+<tr><td>3.1, 3.3</td><td>A1, A3.2, A3.4; c5 (<a href="../object-geometry/derive/FREEZE-GEO-DEFS.md">FREEZE-GEO-DEFS</a> 3); <code>clock_eq_exp_neg_fdr_integral_path</code>, <code>same_clock_iff_fdr_integral_zero</code>, <code>bridge_between_two_places</code>, <code>moving_observer_reads</code>, <code>own_length_surface_of_every_observer</code>; <code>Ownership</code></td><td>axioms; frozen definitions; PROVED (reviewed; <code>moving_observer_reads</code> review pending); <code>Ownership</code> PROVED, not public</td></tr>
+<tr><td>3.2</td><td>GEO Layer 1 and How the spaces sit together; the approved line; c5; <code>zero_mixed_derivative</code></td><td>DEFINITION (approved); frozen; PROVED, public</td></tr>
+<tr><td>3.4, 3.5</td><td>c3 (FREEZE-GEO-DEFS 4); <code>Decay</code>; <code>separated_electric</code>; <code>wave_exists_iff_wholeTurn</code></td><td>frozen definitions; PROVED (not public, except <code>wave_exists_iff_wholeTurn</code>)</td></tr>
+<tr><td>3.6</td><td><a href="derive/DERIVE-APART.md">DERIVE-APART</a>, fixed after <a href="reviews/CHECK-DERIVE-APART.md">CHECK-DERIVE-APART</a>; its cards AP-1, AP-2 and the WITHIN-OWN definitions; <code>inverse_square_iff</code>, <code>radial_comparison</code></td><td>derived, independently checked, 25 corrections applied; frozen in round 3; proved in the scratch Lean</td></tr>
+<tr><td>3.7</td><td>S-3 (<code>unify-strong</code> 3.A3); the definition of the overlap (the specification's 3.4); GEO-E08; c2 (<a href="../general-batch-1/reviews/CHECK-DRAFT-GENERAL-BATCH-1.md">CHECK-DRAFT-GENERAL-BATCH-1</a> section 4; FREEZE-GEO-DEFS 5); QVET_2 FG-b1</td><td>S-3 to state; the definition stated, its derivation a1 owed; c2 drafted, checked</td></tr>
+<tr><td>3.8</td><td>c1 (the same check); <code>centre_smul</code> in the derivation's Lean</td><td>drafted, checked; the widening owed</td></tr>
+<tr><td>3.9</td><td><code>objects-framework</code> 3.4 (ii); GEO-X-17, GEO-X-9</td><td>MISSING; the decision set aside (d3)</td></tr>
+</tbody></table></div>
+<p class="note">The specification (<a href="SPEC.md">SPEC.md</a>) is the plan; where a carrier written after it says more or less, the carrier's words stand here: c3's definitions are frozen (no longer "to write"); the separation comparison is answered as far as DERIVE-APART carries it (WITHIN-OWN, apart an argument); c1 and c2 are drafted and checked; the measure clause of FACTOR holds for the seven selections on file (FREEZE-GEO-DEFS, D3).</p>
+
+<h3 id="s7-2">7.2 Worked examples and toy calculations</h3>
+<p>None. The author (3 December 2026): "My expectation is we will ONLY include specific toy calculations of worked examples once the thoery is completed." The pictures of Section 1 carry no claim; Picture 4's bars are drawn for two drawn bumps only. The Lean instances <code>two_bump_centre</code> and <code>overlap_one_profile</code> and the witness family <code>independent_centres</code> are tests of their cards and carry nothing alone; the specific Lean classes of DERIVE-APART 3.3 are checks of steps, instances of its general classes, not proposed.</p>
+
+<h3 id="s7-3">7.3 What is not yet understood, where it stops, and what would decide</h3>
+<ul class="plain">
+<li><b>Whether the separation comparison equals own histories.</b> Stops: no derivation on file gives or excludes an added condition. Decides: a derivation of apart from the three objects; an observation can exclude each added condition, one at a time (3.6 (f)).</li>
+<li><b>Which density a whole's density is.</b> Stops: c5 holds the slot; which density is NOT FIXED (the block's content is <code>particle-standing-waves</code> 3.1's, queue P1). With it: DENS-WAVE, REG-PLACE, and the pointwise or almost-everywhere reading of ONE-SUPPORT.</li>
+<li><b>A least distance between two daughters.</b> Stops: it would need a least step in space from the parent's centre to each daughter's (GRN-20 gives a floor on ‖x‖ + C|Δt|, which a step in time alone meets) and the centre-of-energy condition X<sub>R</sub> = X<sub>0</sub>, which nothing on file derives (<code>momentum</code> 3.6). E<sub>cap,O</sub> and η<sub>max</sub> are NOT FIXED. With both, for a family of N daughters with amounts 𝓔<sub>j</sub> in one observer's units and moves δ<sub>j</sub> from the parent's centre, each daughter's distance to the energy-scaled centre D<sub>i</sub> of all the others is ‖δ<sub>i</sub> − D<sub>i</sub>‖ ≥ s<sub>O</sub>·(Σ<sub>j</sub> 𝓔<sub>j</sub>)/(Σ<sub>j≠i</sub> 𝓔<sub>j</sub>), with s<sub>O</sub> the least step in space; it bounds the distance between two daughters only where the others are one daughter (DERIVE-APART 3.5). A least distance set without a derivation would be a law with no derivation; none is offered.</li>
+<li><b>Disjoint supports without C2 and without a top frequency.</b> Not excluded by the observations on file (3.6 (c)).</li>
+<li><b>The overlap's data outside FACTOR</b>, and whether a profile on M3,1 is real or complex (a3).</li>
+<li><b>The pairing between two spaces</b> (GEO-X-17 MISSING; the decision set aside, d3).</li>
+<li><b>Whether a space's Form changes with the place</b> beyond the seven selections on file (X-m NOT FIXED).</li>
+<li><b>Whether the shares of one whole have histories of their own</b> (A2, with the author; GEO-M3-4 MISSING; PROJ-1's stop D1).</li>
+<li><b>What disjoint supports and own histories are for an observer whose factor is zero or not real</b> at some event of the two histories (c5 types f complex).</li>
+<li><b>How a registration tells two complete particles that never separate from one whole with two shares.</b> No registration on file does it.</li>
+<li><b>The readings of (ii) and (iii) at every moment</b> need the centres of daughters at moments at and before the event that produces them (ALL-TIMES, UNTRACED).</li>
+<li><b>Which form the comparison takes on the odds</b>: SOUND (a condition on the odds) or FILTER-SEP (a filter of them); both UNTRACED.</li>
+<li><b>The length of one given curve as two observers on platforms at different values of the integral of f · dr read it.</b> A computation by THEORY_COMMON 2a's method, owed (7.6); until it is done, no stop of general relativity's one metric is placed here (E4).</li>
+</ul>
+
+<h3 id="s7-4">7.4 The premise table</h3>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Name</th><th>Statement</th><th>Where used</th><th>Label</th></tr></thead>
+<tbody>
+<tr><td>A1</td><td>events x = (t, <b>x</b>)</td><td>3.1</td><td>AXIOM (registry 1.0)</td></tr>
+<tr><td>A2</td><td>the attributes; one space per attribute (GEO-X-2)</td><td>3.2</td><td>AXIOM; one space per attribute a HINT</td></tr>
+<tr><td>A3.1, A3.2, A3.4</td><td>the complete amount; a reading belongs to its observer; momentum, every change at once</td><td>3.1, 3.3, 3.6 (d), 3.9</td><td>AXIOM</td></tr>
+<tr><td>SA-4</td><td>the readings f and h</td><td>3.1</td><td>DEFINITION</td></tr>
+<tr><td>GEO-P01, FIBRE-MODEL</td><td>a fibre over every event; the fibres of one space copies of one model carrier</td><td>3.2</td><td>UNTRACED</td></tr>
+<tr><td>GEO-X-4</td><td>the schema (K, g, dμ, V, 𝓑), wave and reading</td><td>3.2</td><td>UNTRACED as physics</td></tr>
+<tr><td>GEO-X-5</td><td>each space's selection of its Form</td><td>3.2 (vi)</td><td>UNTRACED</td></tr>
+<tr><td>c5, c3, WITHIN-OWN</td><td>the Geometry; Whole, Parts, Inside, Between; the candidates and WITHIN-OWN</td><td>3.1 to 3.8</td><td>DEFINITION (frozen)</td></tr>
+<tr><td>PARTS-ADD</td><td>block values add</td><td>3.5</td><td>DEFINITION</td></tr>
+<tr><td>D-SPACE or D-JOINT</td><td>the domain test</td><td>3.4</td><td>either; which is physical not yet understood (EP-12)</td></tr>
+<tr><td>TRIP-PHASE, ROUTE-TURN, EXIST-READING</td><td>the premises of <code>wave_exists_iff_wholeTurn</code></td><td>3.4</td><td>UNTRACED; ANCHOR-EXT OBSERVED</td></tr>
+<tr><td>EXT-CLOCK; CURV-M31; CO-LOCATION</td><td>the second clock on file; its metric independent of the internal blocks; parts at the centre's place</td><td>3.3 (iii)</td><td>UNTRACED; HINT (formal reading); DEFINITION</td></tr>
+<tr><td>ONE-SUPPORT (of shares)</td><td>the shares of a whole on one support</td><td>3.8 (i)</td><td>UNTRACED (GEO-X-11)</td></tr>
+<tr><td>FACTOR</td><td>each wave a profile times an internal wave, μ<sub>a</sub> the same over every event</td><td>3.7 (iv)</td><td>UNTRACED (GEO-X-11)</td></tr>
+<tr><td>DENS</td><td>each whole's density, c5's slot</td><td>3.6</td><td>DEFINITION; which density NOT FIXED</td></tr>
+<tr><td>C2</td><td>every object's wave nonzero everywhere in the observable universe</td><td>3.6 (c), route 1</td><td>HINT (PROSE ONLY)</td></tr>
+<tr><td>TOP-FREQ; CB-INSIDE; Lemma B</td><td>a top frequency; every wavenumber inside the causal boundary; analyticity</td><td>3.6 (c), route 2</td><td>NOT FIXED; UNTRACED; MATHEMATICS</td></tr>
+<tr><td>DENS-WAVE</td><td>each whole's density not zero wherever its wave is not zero</td><td>3.6 (c)</td><td>UNTRACED</td></tr>
+<tr><td>DECAY-READ</td><td>a registered decay is one outcome of two or more wholes</td><td>3.6 (c)</td><td>the word DEFINITION (COL-22); the identification UNTRACED</td></tr>
+<tr><td>DECAYS-OCCUR; SCATTER-OCCURS</td><td>decays and collisions with particles coming out apart are registered</td><td>3.6 (c)</td><td>OBSERVED (OC-41 [AN14]; OC-37 and the NN row)</td></tr>
+<tr><td>REG-PLACE</td><td>the place a registration reads is the centre of the daughter's density</td><td>3.6 (c), (e)</td><td>UNTRACED</td></tr>
+<tr><td>SOUND; EVERY-FRAME; FILTER-SEP</td><td>positive odds only for candidates; in every observer's readings; the comparison as a filter</td><td>3.6 (c), (e)</td><td>UNTRACED</td></tr>
+<tr><td>MOVING</td><td>an observer in motion reads every amount at γ times the platform's reading</td><td>3.6 (d)</td><td>DERIVED (review pending)</td></tr>
+<tr><td>BRIDGE</td><td>Γ = exp(−W/C²) between any places</td><td>3.1, 3.6 (d)</td><td>DERIVED (reviewed)</td></tr>
+<tr><td>GRN-20, NEAREST</td><td>Granularity's floor; the least passing step of a packet</td><td>3.6 (e)</td><td>DERIVED on MS A1 to A7 (conditional); NEAREST an AXIOM in the author's words</td></tr>
+<tr><td>COL-10; GEO-M3-4; GEO-X-17</td><td>a moment shared by separated bodies; a placement of internal points; a pairing of two spaces</td><td>3.1, 3.8, 3.9</td><td>MISSING</td></tr>
+<tr><td>K (pair energy); EP-15</td><td>U = q<sub>A</sub>q<sub>B</sub>K(d); F = −dU/dd</td><td>3.6 (g), its reading as a force only</td><td>UNTRACED; IMPORT under F1</td></tr>
+<tr><td>MATHEMATICS</td><td>integrals of a constant multiple; product integration; sesquilinearity; polarization of a quadratic form</td><td>3.6 to 3.8</td><td>mathematics (Mathlib)</td></tr>
+</tbody></table></div>
+
+<h3 id="s7-5">7.5 The law list, and the unreviewed laws and imports each result rests on</h3>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Law or law-like premise</th><th>Label</th><th>What rests on it</th></tr></thead>
+<tbody>
+<tr><td>SOUND</td><td>UNTRACED</td><td>every split share of 3.6 (c), (e)</td></tr>
+<tr><td>EVERY-FRAME</td><td>UNTRACED</td><td>"every observer's comparison" for (ii), (iii) only</td></tr>
+<tr><td>FILTER-SEP</td><td>UNTRACED</td><td>the second form of the split share only</td></tr>
+<tr><td>C2</td><td>HINT</td><td>route 1 of 3.6 (c); route 2 holds without it</td></tr>
+<tr><td>CB-INSIDE; TOP-FREQ</td><td>UNTRACED; NOT FIXED</td><td>route 2 of 3.6 (c)</td></tr>
+<tr><td>DENS-WAVE; DECAY-READ's identification; REG-PLACE</td><td>UNTRACED</td><td>3.6 (c); 3.6 (e)</td></tr>
+<tr><td>ONE-SUPPORT of shares; FACTOR</td><td>UNTRACED</td><td>3.8 (i) as a statement about quarks; 3.7 (iv) as a statement about waves</td></tr>
+<tr><td>MOVING</td><td>DERIVED, review pending</td><td>the physics reading of AP-2 (3.6 (d))</td></tr>
+<tr><td>K and F = −dU/dd</td><td>UNTRACED; IMPORT</td><td>the reading of 3.6 (g) as a force; held here is the mathematics only</td></tr>
+<tr><td>The established-physics premises of E1 to E7</td><td>IMPORT</td><td>nothing; the block above only</td></tr>
+</tbody></table></div>
+<p><b>Unreviewed laws and imports, result by result.</b> 3.1, 3.2, 3.3 (ii), 3.4, 3.5's definitions, AP-1, AP-2 as mathematics, c1 and c2 as mathematics: none. 3.3 (iii): EXT-CLOCK, CURV-M31. 3.6 (c): SOUND (for the split share), C2 or TOP-FREQ with CB-INSIDE, DENS-WAVE, DECAY-READ's identification. 3.6 (d) as physics: MOVING. 3.6 (e): REG-PLACE, SOUND, FILTER-SEP. 3.7 (iv) and 3.8 (i) as statements about waves and quarks: FACTOR and ONE-SUPPORT (UNTRACED). 3.6 (g) as a force: K, EP-15.</p>
+
+<h3 id="s7-6">7.6 What is owed, and who holds it (the plan to close each gap)</h3>
+<ol class="owed">
+<li><b>a1 DERIVE-WWW</b> (Claude, then its independent check): the definitions of 3.4 to 3.6 in the general case on <code>Decay</code>'s types; <code>Candidate</code> and <code>one_or_several</code> read with them; S-3 giving the overlap inside and between; the finding of 3.5 (4) with what the mathematics gives under each reading, and which reading the files carry. Holder: this document.</li>
+<li><b>a3 DERIVE-OVERLAP-DATA</b> (one task with <code>unify-weak</code>'s a3): the overlap's data (3.7 (iii)) in the general case, tested against the strong and weak documents; whether the older flavour candidate F<sub>mn</sub> is an instance; then the zero pairing of M-10 compared with it; whether a profile is real or complex. Holder: this document.</li>
+<li><b>a4 The observation for A2</b> (Codex reads the sources, Claude states): the elastic electric form factors of the neutron and of the proton and the neutron–electron scattering length, every printed digit with its uncertainty, each reduction's imports labelled; then what each branch of 3.8 gives. Holder: this document.</li>
+<li><b>c1, c2 to the Lean root</b>: c1's widening with a factor and a map of places (Codex); both into ROOT-L by the Lean writer; one review; one physics derivation each (a5). Holder: this document; the Lean writer of the patterns root.</li>
+<li><b>AP-1, AP-2 and the WITHIN-OWN definitions</b>: the Lean writer proves the frozen statements in ROOT-L (Codex, pure mathematics); one review; one physics derivation each. Holder: this document.</li>
+<li><b>a6 The gate audit</b> of every Lean name of the older page, with the stub for <code>warped_countermodel</code> and <code>warped_example</code>. Holder: this document.</li>
+<li><b>S-3</b>: freeze, then Codex. Holder: <code>force-strong-overlap</code> (stated in <code>unify-strong</code>).</li>
+<li><b>Whether the comparison equals own histories</b>: a derivation of apart from the three objects (none on file). Holder: this document (the separation comparison is held here).</li>
+<li><b>Which density; ONE-SUPPORT and FACTOR</b>: the external block's content and one history per whole. Holder: <code>particle-standing-waves</code> 3.1 (queues P1, PS1).</li>
+<li><b>The length of one given curve for two observers on platforms</b>: the integral of f · dr taken step by step (THEORY_COMMON 2a), a derivation task. Holder: this document (DERIVE-APART section 7, item 9).</li>
+<li><b>Lean task L2</b>: one general file for the separation statements in place of the up quark's case file. Holder: this document (listed).</li>
+<li><b>The review of <code>moving_observer_reads</code></b>. Holder: the relativity series.</li>
+<li><b>GEO-X-17, GEO-M3-4, X-m, COL-10</b>: <code>object-geometry</code> 3.6 and 3.2, <code>object-collapse</code> 3.6.</li>
+<li><b>A2</b>, with the author; <b>B9</b> (the older Bridge page's fate), with the author.</li>
+</ol>
+
+<h3 id="s7-7">7.7 Set aside by the author's word</h3>
+<ul class="plain">
+<li>d1 How the collapse works. The author (1 December 2026): "We might want to put a note saying "How collapse works is out of scope of this document"." How the collapse works is out of scope of this document.</li>
+<li>d2 Worked examples (7.2).</li>
+<li>d3 The decision on the pairing between spaces. The author (2 December 2026): "We need to "know how to make the decision". We don't need to make the decision."</li>
+<li>d4 Combining internal spaces. The author (26 November 2026): "I disagree with your premise of combining internal spaces. We tried that and it didn't work."</li>
+<li>d5 A change of basis, after the work. The author (1 December 2026): "after we finish, we can investigate a change of basis set"</li>
+<li>d6 The 26-dimension Geometry. The author (2 December 2026): "We'll treat the 26D version as an earlier version which might provide hints." It is used for hints only, never merged.</li>
+<li>d7 The first paper: never opened or cited.</li>
+</ul>
+
+<h3 id="s7-8">7.8 An alarm, listed (it decides nothing)</h3>
+<p>Read as a least distance inside the comparison, three phrases on file are carried by no derivation; read as a statement of which options Granularity passes and with what odds, they are about the odds and the filter, which own histories leaves to Granularity, and there is no conflict. The words, by source: the author's typed words, The author (27 November 2026): "This is almost certainly collapse happening on each internal space. At some point, the internal spaces will collapse far enough away to that they will become two particles." The session's sentence of the same day, "Collapses happen again and again; each has the same chance of landing the spaces far enough apart to make two particles.", is not his; his answer to it is his, The author (27 November 2026): "Correct." And the author's typed words, The author (1 December 2026): "Some of the probabilities for the collapse of the internl space put the internal spaces sufficiently apart so that the particle is separated." WITHIN-OWN takes neither reading; freezing the comparison as own histories itself would take the second, and that is why it is not frozen so. No step cites a HINT as a reason, and the result reads the same without his words.</p>
+
+<h3 id="s7-9">7.9 The older page (what carries over, what is rebuilt, what is retired)</h3>
+<p>The published Bridge/Geometry page (27 and 28 November 2026) is the older form: §9 "Where, when and what", §10, §11, Steps 0 to 7. Carried word for word: the compact line and its "+" sentence (3.2 (ii)); no other prose of that page is approved on file. Rebuilt: §9 as 3.1 to 3.3, in the readings of an observer on a platform; Step 4's demand answered by 3.4 to 3.7; Step 7's separated locations go to <code>collapse-decay</code>, with the separation comparison here (3.6). Retired from this page: the three older words that the plan tallies there (the old name of the causal boundary, the old word for an observation, and the word the Collapse replaces), its packets and frames kept at a place (here: an observer on a platform), its finite worked examples (d2), D-9 and D-10, Step 3's tilt as the route of gravity and electric coupling (3.9; the routes are <code>force-gravity-overlap</code>'s and <code>force-electrostatic-overlap</code>'s), and every sentence there that gives two spaces a right angle. The page's own fate is B9, with the author. Secondary documents: that page, as a moved older page or as history; GEOMETRY_TERMS_EXPANDED, the reader's glossary of the line; Appendix E of the earlier manuscript (JointMetric), a hint for d3 only.</p>
+
+<h3 id="s7-10">7.10 This page's numbers against the specification's</h3>
+<div class="wrap"><table class="art-t map">
+<thead><tr><th>This page</th><th>SPEC Part T</th></tr></thead>
+<tbody>
+<tr><td>3.1, 3.2, 3.3</td><td>3.1, 3.2, 3.3</td></tr>
+<tr><td>3.4, 3.5, 3.6 (a)</td><td>3.4 (Whole; Parts and Inside; Between), with the finding</td></tr>
+<tr><td>3.6 (b) to (f)</td><td>a2, answered as far as DERIVE-APART carries it</td></tr>
+<tr><td>3.6 (g)</td><td>3.4's last paragraph (the statement held here)</td></tr>
+<tr><td>3.7</td><td>3.4 (the overlap, both cases) and 3.5</td></tr>
+<tr><td>3.8</td><td>3.6</td></tr>
+<tr><td>3.9</td><td>3.7</td></tr>
+<tr><td>3.10</td><td>F.4 2.10</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="appxA">
+<h2 class="art-h"><span class="sn">A</span>Objections, each with the place that answers it</h2>
+<p class="art-lb">For every reviewer: the list of unfounded objections, each with the place on this page that answers it.</p>
+<ol class="steps">
+<li>"The internal spaces are at right angles to each other and to space and time." Not said anywhere here: the angle between two spaces is not yet defined (3.9; the author's standing word of 2 December 2026).</li>
+<li>"An internal space is a small extra dimension somewhere in space." No: Dπ<sub>a</sub> = 0 on internal tangents, so no internal length is a distance between places (3.2 (iii)).</li>
+<li>"Curvature acts on the internal spaces too." Curvature is of M3,1 only; GEO-X-14 is defined twice on file and the later word leads (3.2 (v)).</li>
+<li>"Every part of a body runs on one clock." Exactly when the integral of f · dr between their places is zero, and at different rates otherwise (3.3 (ii)); one place is one case.</li>
+<li>"A share that fails its own test cannot be part of a particle." Inside asks the test of the whole only (3.5); a separated share can fail alone (<code>separated_electric</code>).</li>
+<li>"Two particles must be some distance apart; own histories lets two wholes with one centre be two particles." The distance is the added condition of (ii) or (iii), which no derivation on file carries for two daughters, and which is each observer's own (3.6 (d), (e)); the observation that would separate them is named (3.6 (f)).</li>
+<li>"Disjoint supports is the standard meaning of separate." On C2, or on a top frequency with CB-INSIDE, it is excluded by the observed decays (3.6 (c)); its standard origin is an IMPORT (E7).</li>
+<li>"Granularity's least step is the threshold." Granularity's floor is strict, no passing step reaches it, it is about configurations of one pattern, it bounds ‖x‖ + C|Δt| (met by a step in time alone), and its value is each observer's own (3.6 (e)).</li>
+<li>"The number of particles is the same for every observer, so the comparison must be the textbook's." Not used: own histories is the same relation for every observer whose factor is real and not zero, from A3.2, the bridge and MOVING (3.6 (d)).</li>
+<li>"Distinct wholes never have proportional densities, so own histories says nothing." Pairs of densities on one support exist; the comparison has to say what happens on one support, and AP-1 (d) does (3.6 (b)); whether such pairs are wholes is not assumed either way.</li>
+<li>"Choosing own histories is a law." Founded in part, and so not done: equality with own histories adds the converse, which is not yet shown; what is frozen is WITHIN-OWN (3.6 (f)).</li>
+<li>"General relativity gives one distance, so (iii) is one statement." General relativity's premise is one metric; own histories uses no length; what this page's mathematics bears on is the conversion of an energy density (E4, E5).</li>
+<li>"Own histories is empty for some density." Founded for a density map that gives all wholes one density up to a positive factor; answered by REG-PLACE and the conditions (D-a) to (D-d) (3.6 (c), (f)).</li>
+<li>"The exclusion of disjoint supports rests on a hint." Route 2 needs no C2; with neither premise set it is not excluded, as 3.6 (c) says.</li>
+<li>"The counterexamples use symmetric arrangements." The general classes are for every measure, factor and map of places; the symmetric ones are instances (3.6 (b)).</li>
+<li>"A registered decay could be one whole registered at two places." Answered by DECAY-READ's identification, named and labelled UNTRACED (3.6 (c)).</li>
+<li>"MOVING's review is pending, so AP-2 fails." As mathematics AP-2 holds for every real factor not zero at any event; its physics reading rests on MOVING, named (3.6 (d)).</li>
+<li>"The overlap is undefined." It is the cross terms of a reading quadratic in the wave, one definition for both cases (3.7 (ii)); its data on a space is a DEFINITION to write, a3 (3.7 (iii)).</li>
+<li>"The split of the overlap is general." It holds on FACTOR (UNTRACED), with the internal measure the same over every event; outside that class the data are a3's (3.7 (iv)).</li>
+<li>"Gravity is this overlap too." Gravity's overlap is reading (i) of QVET_2 FG-b1, a wave against the clock-rate deficit the others make (3.7 (v)).</li>
+</ol>
+</section>
+
+<section id="appxB">
+<h2 class="art-h"><span class="sn">B</span>What is shown, and what is not yet shown</h2>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Statement</th><th>Shown by</th><th>Not yet shown</th></tr></thead>
+<tbody>
+<tr><td>The clock rates of two places agree exactly when the integral of f · dr between them is zero</td><td><code>same_clock_iff_fdr_integral_zero</code> (reviewed)</td><td>—</td></tr>
+<tr><td>No internal length is a distance in M3,1</td><td>GEO.noExternalSize (mathematics on GEO-P01)</td><td>a placement ι (GEO-M3-4)</td></tr>
+<tr><td>Separate laws on the free domain</td><td><code>zero_mixed_derivative</code></td><td>—</td></tr>
+<tr><td>One particle, inside, between</td><td>c3, frozen definitions</td><td>a1's derivation with them</td></tr>
+<tr><td>An outcome is one particle, or several, each pair between particles</td><td><code>one_or_several</code>; check K5</td><td>—</td></tr>
+<tr><td>Under each of the four candidates, two wholes apart have their own histories; two daughters on one support are never a candidate</td><td>AP-1 (frozen; proved in the scratch Lean; checked)</td><td>the Lean root and its review</td></tr>
+<tr><td>Own histories and disjoint supports are the same for every real factor not zero at any event</td><td>AP-2 (frozen; proved in the scratch)</td><td>the observer whose factor is zero or not real</td></tr>
+<tr><td>Disjoint supports is not the comparison</td><td>on C2 or TOP-FREQ with CB-INSIDE, DENS-WAVE, DECAY-READ, and the observed decays</td><td>without those premises</td></tr>
+<tr><td>The comparison is exactly own histories</td><td>—</td><td>a derivation of apart from the three objects</td></tr>
+<tr><td>The overlap is the cross terms of one reading, in both cases</td><td>DEFINITION; S-3's algebra</td><td>S-3 in Lean</td></tr>
+<tr><td>On FACTOR the overlap splits</td><td>c2 (drafted, checked)</td><td>the data outside FACTOR (a3)</td></tr>
+<tr><td>On one support every share has the whole's centre</td><td>c1 (drafted, checked); <code>centre_smul</code></td><td>whether the quarks of a hadron are on one support (A2)</td></tr>
+<tr><td>The angle between two spaces</td><td>—</td><td>GEO-X-17; the decision set aside</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="appxC">
+<h2 class="art-h"><span class="sn">C</span>The function cards in full</h2>
+<p class="art-lb">The frozen Lean statements are copied from <code>plan/FROZEN.json</code> and the working copies named; nothing is reworded.</p>
+
+<div class="card" id="cc-c3"><h3>c3 <code>WhereWhenWhat.Defs</code> (definitions; frozen in FreezeGeoDefs.lean)</h3>
+<p class="gl">Lines 946 to 967 of the working copy. <code>Whole g test z</code>: <code>Decay.Complete</code>'s test over any finite set of attributes A (<code>GranularityOver W A Rd</code>). <code>Parts z zs</code>: <code>∀ i f, z i f = ∑ k, zs k i f</code>, K finite. <code>Inside g test z zs k l</code>: <code>k ≠ l ∧ Parts z zs ∧ Whole g test z</code>. <code>Between g test b y y'</code>: <code>Whole g test y ∧ Whole g test y' ∧ b.apart y y'</code>. <code>decay_complete_iff</code> (line 983): <code>Decay.Complete g test z ↔ Whole (ofDecay g e) test z</code> for every bijection e of the seven spaces with the seven slots. General in the block index, the block values, the frames and the attributes. What c3 leaves open: apart; the domain test; ONE-SUPPORT and FACTOR (hypotheses of c1 and c2, not parts of c3); the finding of 3.5 (4).</p></div>
+
+<div class="card" id="cc-within"><h3>WITHIN-OWN (definitions; frozen, Round3_ApartCore.lean)</h3>
+<pre class="src"><code>def OneSupport (y y' : Y) : Prop := ∃ c : ℝ, 0 &lt; c ∧ dens y' = fun e =&gt; c * dens y e
+def OwnHistories (y y' : Y) : Prop := ¬ OneSupport dens y y'
+def DisjointSupports (y y' : Y) : Prop := ∀ e, dens y e * dens y' e = 0
+noncomputable def centre (u : E → ℝ) (ψ : E → E') (ρ : E → ℝ) : E' :=
+  (∫ e, u e * ρ e ∂ν)⁻¹ • ∫ e, (u e * ρ e) • ψ e ∂ν
+def DistinctCentres (u : E → ℝ) (ψ : E → E') (y y' : Y) : Prop :=
+  centre ν u ψ (dens y) ≠ centre ν u ψ (dens y')
+def FarCentres (u : E → ℝ) (ψ : E → E') (ℓ : ℝ) (y y' : Y) : Prop :=
+  ℓ ≤ ‖centre ν u ψ (dens y) - centre ν u ψ (dens y')‖</code></pre>
+<p class="gl"><code>ownBoundary dens succ</code> (the comparison own histories with a successor relation), <code>WithinOwn b dens</code> (over every history) and <code>WithinOwnW g test b dens</code> (∀ y y′, Complete y → Complete y′ → b.apart y y′ → OwnHistories y y′) are in the same file, lines 147, 152 and 199. <code>apart := OwnHistories dens</code> is not frozen: it would add the converse.</p></div>
+
+<div class="card" id="cc-ap1"><h3>AP-1 (nine frozen statements; proofs in DeriveApart.lean)</h3>
+<pre class="src"><code>theorem disjoint_own_either {y y' : Y}
+    (hy : (∃ e, dens y e ≠ 0) ∨ (∃ e, dens y' e ≠ 0)) (h : DisjointSupports dens y y') :
+    OwnHistories dens y y'
+theorem distinct_own (u : E → ℝ) (ψ : E → E') {y y' : Y}
+    (h : DistinctCentres ν dens u ψ y y') : OwnHistories dens y y'
+theorem far_distinct (u : E → ℝ) (ψ : E → E') {ℓ : ℝ} (hℓ : 0 &lt; ℓ) {y y' : Y}
+    (h : FarCentres ν dens u ψ ℓ y y') : DistinctCentres ν dens u ψ y y'
+theorem candidate_own_of_withinW {g : Granularity W} {test : DomainTest} {b : Boundary W F}
+    {dens : History W F → X → ℝ} (hb : WithinOwnW g test b dens) {z : History W F}
+    {y : Family W F} (h : Candidate g test b z y) :
+    Candidate g test (ownBoundary dens b.successor) z y
+theorem not_candidate_of_one_supportW {g : Granularity W} {test : DomainTest}
+    {b : Boundary W F} {dens : History W F → X → ℝ} (hb : WithinOwnW g test b dens)
+    {z : History W F} {y : Family W F} {i j : Fin y.count} (hij : i ≠ j)
+    (hone : OneSupport dens (y.daughter i) (y.daughter j)) : ¬ Candidate g test b z y
+theorem disjoint_withinW (g : Granularity W) (test : DomainTest) (dens : History W F → X → ℝ)
+    (hnz : ∀ y, Complete g test y → ∃ e, dens y e ≠ 0)
+    (succ : History W F → Family W F → Prop) :
+    WithinOwnW g test (⟨fun y y' =&gt; DisjointSupports dens y y', succ⟩ : Boundary W F) dens
+theorem distinct_within {E' : Type*} [MeasurableSpace X] [NormedAddCommGroup E']
+    [NormedSpace ℝ E'] (ν : Measure X) (dens : History W F → X → ℝ) (u : X → ℝ) (ψ : X → E')
+    (succ : History W F → Family W F → Prop) :
+    WithinOwn (⟨fun y y' =&gt; DistinctCentres ν dens u ψ y y', succ⟩ : Boundary W F) dens
+theorem far_within {E' : Type*} [MeasurableSpace X] [NormedAddCommGroup E']
+    [NormedSpace ℝ E'] (ν : Measure X) (dens : History W F → X → ℝ) (u : X → ℝ) (ψ : X → E')
+    {ℓ : ℝ} (hℓ : 0 &lt; ℓ) (succ : History W F → Family W F → Prop) :
+    WithinOwn (⟨fun y y' =&gt; FarCentres ν dens u ψ ℓ y y', succ⟩ : Boundary W F) dens
+theorem ownBoundary_withinOwn (dens : History W F → X → ℝ)
+    (succ : History W F → Family W F → Prop) : WithinOwn (ownBoundary dens succ) dens</code></pre>
+<p class="gl"><b>Gate:</b> G1 3.6 (b); G2 searched (the catalog by meaning and by Lean type: nothing on file orders comparisons or states them on densities); G3 GENERAL; G4 no place; G7 carries 3.6 (b) and the frozen property. Negative controls in the scratch: the exception of (a) is real; why (d) reads wholes. <b>Test:</b> all compile in the scratch, exit 0. Codex, after the freeze.</p></div>
+
+<div class="card" id="cc-ap2"><h3>AP-2 (four frozen statements)</h3>
+<pre class="src"><code>theorem oneSupport_factor (k : E → ℝ) (hk : ∀ e, k e ≠ 0) (y y' : Y) :
+    OneSupport (fun y e =&gt; k e * dens y e) y y' ↔ OneSupport dens y y'
+theorem oneSupport_equiv (φ : E ≃ E) (y y' : Y) :
+    OneSupport (fun y e =&gt; dens y (φ e)) y y' ↔ OneSupport dens y y'
+theorem disjoint_factor (k : E → ℝ) (hk : ∀ e, k e ≠ 0) (y y' : Y) :
+    DisjointSupports (fun y e =&gt; k e * dens y e) y y' ↔ DisjointSupports dens y y'
+theorem disjoint_equiv (φ : E ≃ E) (y y' : Y) :
+    DisjointSupports (fun y e =&gt; dens y (φ e)) y y' ↔ DisjointSupports dens y y'</code></pre>
+<p class="gl"><b>Gate:</b> G1 3.6 (d); G2 nothing on file states it; G3 GENERAL in every real factor not zero at any event and every bijection; G7 carries 3.6 (d). A factor that is zero at some event can make two supports disjoint (the negative control). Codex.</p></div>
+
+<div class="card" id="cc-c2"><h3>c2 <code>overlap_factorizes</code> (Codex's draft, checked)</h3>
+<pre class="src"><code>theorem overlap_factorizes
+    (a b : Lp 𝕜 2 ν) (u v : Lp V 2 μ) (A B : X × Y → V)
+    (hA : ∀ z, A z = a z.1 • u z.2) (hB : ∀ z, B z = b z.1 • v z.2) :
+    Integrable (fun z =&gt; inner 𝕜 (A z) (B z)) (ν.prod μ) ∧
+    (∫ z, inner 𝕜 (A z) (B z) ∂ν.prod μ) =
+      (∫ x, conj (a x) * b x ∂ν) * ∫ y, inner 𝕜 (u y) (v y) ∂μ</code></pre>
+<p class="gl">With σ-finite ν and μ, 𝕜 either ℝ or ℂ (<code>RCLike</code>) and V an inner-product space over it (lines 553 to 573 of the draft). <b>Gate:</b> G1 3.7 (iv); G2 searched (<code>integral_prod_mul</code> carries step 3); G3 GENERAL; G7 carries 3.7 (iv). <b>Test:</b> one profile of unit squared norm gives ∫⟪u<sub>A</sub>, u<sub>B</sub>⟫ dμ (<code>overlap_one_profile</code>); only the three standard axioms.</p></div>
+
+<div class="card" id="cc-c1"><h3>c1 <code>share_centre_eq_whole_centre</code> (Codex's draft, checked)</h3>
+<pre class="src"><code>theorem share_centre_eq_whole_centre {E K : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [CompleteSpace E] [MeasurableSpace E] [Fintype K]
+    (ν : Measure E) (ρ : E → ℝ) (_hMeas : Measurable ρ) (hPos : ∀ x, 0 ≤ ρ x)
+    (_hFinite : Integrable ρ ν) (hMass : 0 &lt; ∫ x, ρ x ∂ν)
+    (hMoment : Integrable (fun x =&gt; ‖x‖ * ρ x) ν)
+    (c : K → ℝ≥0) (share : K → E → ℝ) (hShare : ∀ k x, share k x = (c k : ℝ) * ρ x) :
+    (∀ k, 0 &lt; c k → centre ν (share k) = centre ν ρ) ∧
+    (∀ k l, 0 &lt; c k → 0 &lt; c l → centre ν (share k) - centre ν (share l) = 0) ∧
+    (Integrable (fun x =&gt; ρ x • x) ν ↔ AEStronglyMeasurable (fun x =&gt; ρ x • x) ν)</code></pre>
+<p class="gl">(Lines 504 to 512 of the draft; the hypothesis name <code>hMass</code> is the draft's, a Lean label.) <b>Gate:</b> G1 3.8 (i), and <code>force-strong-overlap</code> 2.5 by substitution; G2 searched (<code>Finset.centerMass</code> is for finite sums); G3 GENERAL; G4 no place; G7 carries 3.8 (i). <b>Owed:</b> the widening with a factor u and a map of places ψ, centre = (∫uρ)⁻¹ ∫(uρ)·ψ, and c ≠ 0, the derivation's <code>centre_smul</code> (line 128 of DeriveApart.lean); wider, not weaker: u = 1 and ψ = id give the card as written.</p></div>
+</section>
+
+<footer>
+<p>Working page of the index repository, built 6 December 2026 (build wave 1) from <a href="SPEC.md">its specification</a>, <a href="derive/DERIVE-APART.md">DERIVE-APART</a> with <a href="reviews/CHECK-DERIVE-APART.md">its independent check</a>, the frozen definitions of <a href="../object-geometry/derive/FREEZE-GEO-DEFS.md">FREEZE-GEO-DEFS</a>, and <a href="../general-batch-1/reviews/CHECK-DRAFT-GENERAL-BATCH-1.md">the check of Codex's draft</a> of c1 and c2. It derives nothing new. The build's report: <a href="reviews/BUILD-geometry-where-when-what_HANDBACK.md">BUILD-geometry-where-when-what_HANDBACK.md</a>.</p>
+</footer>
+</main>
+<script>
+(function(){
+  // Picture 4: the drawing of two bumps; it computes nothing that any statement uses.
+  var s = document.getElementById('p3d');
+  if (!s) return;
+  var A0 = 200, SIG = 34, H = 120, Y0 = 210, BH = 150, PAIR = 0.7;
+  function bump(c){ var d = 'M'; for (var i = 0; i <= 120; i++){ var x = 30 + i*470/120; var y = Y0 - H*Math.exp(-(x-c)*(x-c)/(2*SIG*SIG)); d += (i ? ' L' : '') + x.toFixed(1) + ' ' + y.toFixed(1); } return d; }
+  function prod(c1, c2){ var d = 'M30 ' + Y0; for (var i = 0; i <= 120; i++){ var x = 30 + i*470/120; var y = Y0 - H*Math.exp(-(x-c1)*(x-c1)/(2*SIG*SIG))*Math.exp(-(x-c2)*(x-c2)/(2*SIG*SIG)); d += ' L' + x.toFixed(1) + ' ' + y.toFixed(1); } return d + ' L500 ' + Y0 + ' Z'; }
+  function draw(){
+    var dd = +s.value, cB = A0 + dd;
+    var f = Math.exp(-dd*dd/(4*SIG*SIG));
+    document.getElementById('p3a').setAttribute('d', bump(A0));
+    document.getElementById('p3b').setAttribute('d', bump(cB));
+    document.getElementById('p3prod').setAttribute('d', prod(A0, cB));
+    document.getElementById('p3lb').setAttribute('x', cB.toFixed(1));
+    var b1 = document.getElementById('p3bar1'), b3 = document.getElementById('p3bar3');
+    b1.setAttribute('height', (BH*f).toFixed(1)); b1.setAttribute('y', (210 - BH*f).toFixed(1));
+    b3.setAttribute('height', (BH*f*PAIR).toFixed(1)); b3.setAttribute('y', (210 - BH*f*PAIR).toFixed(1));
+  }
+  s.addEventListener('input', draw);
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>force-strong-overlap · The Strong Force Read as Gravity Is Read (working document, first pass)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#77756f;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#c9d2db;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --stop:#9a3a2a; --stop-bg:#f7e5e1;
+  --s1:#2f5d8a; --s2:#b0412e; --s3:#2e6b3f; --cross:#c08a1e; --whole:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --stop:#ee9481; --stop-bg:#3a221d;
+    --s1:#8db6dd; --s2:#ee9481; --s3:#8fd0a0; --cross:#e6b86a; --whole:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --stop:#ee9481; --stop-bg:#3a221d;
+  --s1:#8db6dd; --s2:#ee9481; --s3:#8fd0a0; --cross:#e6b86a; --whole:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:28px;line-height:1.25;margin:0 0 10px}
+.sub{color:var(--ink2);margin:0 0 10px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:14px 0 24px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px;display:flex;gap:10px;align-items:baseline}
+h2 .n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:14px}
+h3{font:600 16px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:24px 0 8px;color:var(--ink)}
+h4{font:600 14.5px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:16px 0 6px;color:var(--ink2)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:24px}
+li{margin:0 0 6px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);border-radius:3px;padding:0 3px;word-break:break-word}
+.m{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+.eq{font:18px/1.6 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:0 0 14px;overflow-x:auto}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim h2{margin-top:0}
+.claim .words{font-size:18px}
+.claim .lb{font:600 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+dl.hdr{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;margin:0 0 18px;font-size:15.5px}
+dl.hdr dt{font:600 13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+dl.hdr dd{margin:0;color:var(--ink2)}
+.e{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:0 0 14px}
+.e h3{margin-top:0}
+.e dl{margin:0;display:grid;grid-template-columns:170px 1fr;gap:6px 14px;font-size:15.5px}
+.e dt{font:600 13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted)}
+.e dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 14px 10px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:15px;color:var(--ink2);margin-top:8px}
+figcaption b{color:var(--ink)}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink)}
+svg .mut{fill:var(--muted)}
+svg .axis{stroke:var(--ink2);stroke-width:1.5;fill:none}
+svg .plane{fill:var(--plane);stroke:var(--plane-line)}
+svg .whole{fill:none;stroke:var(--whole);stroke-width:2;stroke-dasharray:5 4}
+svg .sh1{fill:none;stroke:var(--s1);stroke-width:2.4}
+svg .sh2{fill:none;stroke:var(--s2);stroke-width:2.4}
+svg .sh3{fill:none;stroke:var(--s3);stroke-width:2.4}
+svg .crossf{fill:var(--cross);opacity:.35}
+svg .wline{fill:none;stroke:var(--accent);stroke-width:2}
+svg .gap{fill:none;stroke:var(--stop);stroke-width:2;stroke-dasharray:6 5}
+svg .box{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+svg .boxok{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.5}
+svg .boxstop{fill:var(--stop-bg);stroke:var(--stop);stroke-width:1.5;stroke-dasharray:6 4}
+svg .arr{fill:none;stroke:var(--ink2);stroke-width:1.6}
+svg .arrok{fill:none;stroke:var(--fixed);stroke-width:1.8}
+svg .dotw{fill:var(--whole)}
+svg .dotc{fill:var(--accent)}
+svg .offs{fill:none;stroke:var(--accent);stroke-width:2.4}
+svg .rng{fill:none;stroke:var(--open);stroke-width:2.4}
+svg .ink{fill:var(--ink)}
+table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:14.5px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--plane)}
+.tw{overflow-x:auto}
+.blk{border-top:1px solid var(--line);padding-top:6px;margin-top:22px}
+.pill{display:inline-block;font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;border-radius:10px;padding:0 8px;margin:0 2px;white-space:nowrap}
+.ok{background:var(--fixed-bg);color:var(--fixed)}
+.op{background:var(--open-bg);color:var(--open)}
+.st{background:var(--stop-bg);color:var(--stop)}
+.lab{font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);letter-spacing:.03em}
+.au{border-left:3px solid var(--cross);padding:2px 0 2px 12px;margin:0 0 12px;color:var(--ink2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:0 0 12px;font-size:15.5px}
+.card h4{margin-top:0;color:var(--ink)}
+.card dl{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:0}
+.card dt{font:600 12.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted)}
+.card dd{margin:0}
+.note{font-size:15px;color:var(--ink2)}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:0 0 20px}
+nav.toc ol{margin:4px 0 0}
+.obj{font-style:italic}
+@media (max-width:640px){dl.hdr,.e dl,.card dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h2 id="against"><span class="n">!</span>Exactly where this goes against established physics</h2>
+<p class="note">Each meeting point is written as the bridge, then the extension. Agreement with established physics is never a result here, and nothing on this page is called established because it is standard. The observations named below are owed at their sources (7.3): none is cited with a value on this page.</p>
+
+<div class="e" id="E1">
+<h3>E1 · The strong force as an exchange with a potential rising with distance</h3>
+<dl>
+<dt>1. The premise</dt><dd>IMPORT (the textbook's account; not read at a printed source in this build): the strong force is carried by the exchange of the gluons of an SU(3) colour group, with a static potential between quarks that rises with their distance; confinement is its dynamical consequence.</dd>
+<dt>2. The bridge</dt><dd>In the measured scenarios the textbook's account holds: hadrons are colour-neutral wholes with whole charges, and no free fractional charge is found. Here a separated share whose electric reading is not whole has zero odds on D-SPACE (3.4), so the wholes that pass are the whole-charge combinations (<code>unify-strong</code>'s bridge, cited).</dd>
+<dt>3. The extension</dt><dd>The force is the offset in M3,1 of the centre of the Collapse's odds, acting at once, with no energy released or stored and no carrier needed (3.1, 3.8). On one support no offset acts between the shares for any local factor (3.5), so in that branch a potential between the shares that rises with their distance has no counterpart; confinement comes from Granularity's options, not from a force (3.4). The colour group and its account stay IMPORT until derived (<code>space-colour</code> c6; the number of independent colour exchanges, <code>unify-strong</code> B-6).</dd>
+<dt>4. The burden</dt><dd>It is on the premise that what acts between constituents is the gradient of a pair energy. A gradient of a pair energy is an IMPORT here: a force is the offset of the centre of the density (the author's definition, 3.1), and energy is never released or stored. On ONE-SUPPORT the mathematics gives every share the whole's centre (3.5).</dd>
+<dt>5. What would decide</dt><dd>A found fractional whole whose opposite phase another space carries (EP-12); deep inelastic scattering (not on disk: <code>unify-strong</code> E4). Both owed at their sources.</dd>
+</dl>
+</div>
+
+<div class="e" id="E2">
+<h3>E2 · The quarks at separate places inside a hadron</h3>
+<dl>
+<dt>1. The premise</dt><dd>IMPORT: the quarks are constituents at separate places inside a hadron.</dd>
+<dt>2. The bridge</dt><dd>The measured hadrons are wholes, and their structure is read in scattering (the form factors and scattering lengths that <code>geometry-where-when-what</code> a4 is reading; owed).</dd>
+<dt>3. The extension</dt><dd>On the construction on file the shares share the whole's history on M3,1 (ONE-SUPPORT, UNTRACED), and so its centre and its offset, for every local factor (3.5). Distinct centres need each share to have a history of its own (frozen <code>distinct_own</code>); with that, each share has its own offset (3.7). Which holds for the quarks is the author's question A2 (7.6).</dd>
+<dt>4. The burden</dt><dd>On the premise of separate places: no file constructs a share's own history in M3,1 (GEO-M3-4 MISSING).</dd>
+<dt>5. What would decide</dt><dd>The form factors and scattering lengths (<code>geometry-where-when-what</code> a4), owed.</dd>
+</dl>
+</div>
+
+<div class="e" id="E3">
+<h3>E3 · The residual strong force holds nuclei</h3>
+<dl>
+<dt>1. The premise</dt><dd>IMPORT, as a name: a residual of the strong force binds the nucleons of a nucleus.</dd>
+<dt>2. The bridge</dt><dd>Nuclei are bound (observed; owed at its source).</dd>
+<dt>3. The extension</dt><dd>The statement "what holds a nucleus" is held by <code>force-weak-overlap</code>, where the author's words put it. The author (30 November 2026): "<span class="aq">(a) particle - strong nuclear force, and (b) nucleus - weak nuclear force</span>". The author (1 December 2026): "<span class="aq">The overlap between particles causes the weak nuclear force. Isn't the weak nuclear force a force that keeps the nucleus together?</span>" Which phenomenon the name "the weak nuclear force" names is his question A1, unchanged. What this document brings to it: colour wholes prepared apart do zero free separation work (3.4 (iv)).</dd>
+<dt>4. The burden</dt><dd>On the name: it is a question to the author, not a result here.</dd>
+<dt>5. What would decide</dt><dd>At its holder, <code>force-weak-overlap</code>.</dd>
+</dl>
+</div>
+
+<div class="e" id="E4">
+<h3>E4 · The premise of general relativity this touches</h3>
+<dl>
+<dt>1. The premise</dt><dd>General relativity (the comparison side): the source of the curvature is the energy and momentum at each event; it reads no internal space.</dd>
+<dt>2. The bridge</dt><dd>Route R1 (3.6) adds nothing to the source but one more entry: the overlap's energy enters the complete amount once (A3.1, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Source.lean#L130"><code>complete_amount</code></a>), as every form of energy enters a source of curvature; law (T) is the conservation laws' law (Document 6, 3.2 (iii)).</dd>
+<dt>3. The extension</dt><dd>Each amount is read by each observer through the clock rate at its place (A3.2, A3.3). One fixed number is the amount in every observer's law exactly when the integral of f · dr between every two observers is zero (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Circumstances.lean#L419"><code>fixed_amount_conserved_iff_fdr_zero</code></a>, reviewed). Where R1 stops: the overlap's energy as a function of the overlap (OVERLAP-ENERGY, no route on file) and where its rest-energy equivalent sits (d3, set aside by the author's word).</dd>
+<dt>4. The burden</dt><dd>On the premise of one fixed number in every observer's law, outside the circumstances in which the integral of f · dr between every two observers is zero (Document 3's criterion). This document adds no new result there.</dd>
+<dt>5. What would decide</dt><dd>No observation that separates the two for the strong force is named yet. Not touched here: the step by which general relativity merges the frames' values into one causal boundary.</dd>
+</dl>
+</div>
+
+
+</main></body></html>

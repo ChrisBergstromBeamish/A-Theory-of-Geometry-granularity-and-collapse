@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>force-strong-overlap · The Strong Force Read as Gravity Is Read (working document, first pass)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#77756f;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#c9d2db;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --stop:#9a3a2a; --stop-bg:#f7e5e1;
+  --s1:#2f5d8a; --s2:#b0412e; --s3:#2e6b3f; --cross:#c08a1e; --whole:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --stop:#ee9481; --stop-bg:#3a221d;
+    --s1:#8db6dd; --s2:#ee9481; --s3:#8fd0a0; --cross:#e6b86a; --whole:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --stop:#ee9481; --stop-bg:#3a221d;
+  --s1:#8db6dd; --s2:#ee9481; --s3:#8fd0a0; --cross:#e6b86a; --whole:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:28px;line-height:1.25;margin:0 0 10px}
+.sub{color:var(--ink2);margin:0 0 10px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:14px 0 24px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px;display:flex;gap:10px;align-items:baseline}
+h2 .n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:14px}
+h3{font:600 16px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:24px 0 8px;color:var(--ink)}
+h4{font:600 14.5px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:16px 0 6px;color:var(--ink2)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:24px}
+li{margin:0 0 6px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);border-radius:3px;padding:0 3px;word-break:break-word}
+.m{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+.eq{font:18px/1.6 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:0 0 14px;overflow-x:auto}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim h2{margin-top:0}
+.claim .words{font-size:18px}
+.claim .lb{font:600 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+dl.hdr{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;margin:0 0 18px;font-size:15.5px}
+dl.hdr dt{font:600 13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+dl.hdr dd{margin:0;color:var(--ink2)}
+.e{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:0 0 14px}
+.e h3{margin-top:0}
+.e dl{margin:0;display:grid;grid-template-columns:170px 1fr;gap:6px 14px;font-size:15.5px}
+.e dt{font:600 13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted)}
+.e dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 14px 10px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:15px;color:var(--ink2);margin-top:8px}
+figcaption b{color:var(--ink)}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink)}
+svg .mut{fill:var(--muted)}
+svg .axis{stroke:var(--ink2);stroke-width:1.5;fill:none}
+svg .plane{fill:var(--plane);stroke:var(--plane-line)}
+svg .whole{fill:none;stroke:var(--whole);stroke-width:2;stroke-dasharray:5 4}
+svg .sh1{fill:none;stroke:var(--s1);stroke-width:2.4}
+svg .sh2{fill:none;stroke:var(--s2);stroke-width:2.4}
+svg .sh3{fill:none;stroke:var(--s3);stroke-width:2.4}
+svg .crossf{fill:var(--cross);opacity:.35}
+svg .wline{fill:none;stroke:var(--accent);stroke-width:2}
+svg .gap{fill:none;stroke:var(--stop);stroke-width:2;stroke-dasharray:6 5}
+svg .box{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+svg .boxok{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.5}
+svg .boxstop{fill:var(--stop-bg);stroke:var(--stop);stroke-width:1.5;stroke-dasharray:6 4}
+svg .arr{fill:none;stroke:var(--ink2);stroke-width:1.6}
+svg .arrok{fill:none;stroke:var(--fixed);stroke-width:1.8}
+svg .dotw{fill:var(--whole)}
+svg .dotc{fill:var(--accent)}
+svg .offs{fill:none;stroke:var(--accent);stroke-width:2.4}
+svg .rng{fill:none;stroke:var(--open);stroke-width:2.4}
+svg .ink{fill:var(--ink)}
+table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:14.5px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--plane)}
+.tw{overflow-x:auto}
+.blk{border-top:1px solid var(--line);padding-top:6px;margin-top:22px}
+.pill{display:inline-block;font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;border-radius:10px;padding:0 8px;margin:0 2px;white-space:nowrap}
+.ok{background:var(--fixed-bg);color:var(--fixed)}
+.op{background:var(--open-bg);color:var(--open)}
+.st{background:var(--stop-bg);color:var(--stop)}
+.lab{font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);letter-spacing:.03em}
+.au{border-left:3px solid var(--cross);padding:2px 0 2px 12px;margin:0 0 12px;color:var(--ink2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:0 0 12px;font-size:15.5px}
+.card h4{margin-top:0;color:var(--ink)}
+.card dl{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:0}
+.card dt{font:600 12.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted)}
+.card dd{margin:0}
+.note{font-size:15px;color:var(--ink2)}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:0 0 20px}
+nav.toc ol{margin:4px 0 0}
+.obj{font-style:italic}
+@media (max-width:640px){dl.hdr,.e dl,.card dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">Part II · the forces as overlaps · index id <code>force-strong-overlap</code> · working document, in progress</p>
+<h1>The Strong Force Read as Gravity Is Read: the Offset in M3,1 of the Centre of the Collapse's Odds, With a Local Factor That the Overlap in the Internal Dimensions Sets; on One Support Every Share of a Whole Has the Whole's Centre for Every Local Factor, So No Offset Acts Between the Shares; a Separated Share Whose Electric Reading Is Not Whole Has Zero Odds on D-SPACE; and How the Overlap Sets the Local Factor Is Not Yet Understood</h1>
+<p class="sub">The index entry, in the author's words (his title stays his): "How the strong nuclear force flows naturally from the overlap in the internal dimensions."</p>
+<div class="state" id="state"><b>State:</b> first pass, built Sunday 6 December 2026, 7:10 PST from what is on file (the specification <a href="SPEC.md">SPEC.md</a>, its carriers, the checked derivations it names). Nothing new is derived or proved on this page: every result is cited from its carrier, at the carrier's strength. Where a derivation is owed, the page says what is not yet understood, names the owed item and its holder, and goes on (7.3). No independent review and no edit round yet.</div>
+
+<div class="claim" id="claim">
+<h2><span class="n">◆</span>The claim</h2>
+<p class="lb">In words (not load bearing)</p>
+<p class="words">The strong force is read here as gravity is read. The Collapse's odds are a wave's share times a local factor, and a force is the offset, in M3,1, of the centre of those odds from the wave's own centre. For the strong force the factor is the one that the overlap in the internal dimensions sets at M3,1's places. Three results are carried today. Where the shares of a whole share its density on M3,1 up to a positive factor (the condition ONE-SUPPORT), every share's odds have the whole's centre for every local factor: every share has the whole's offset, and no offset acts between the shares. A separated share whose electric reading is not a whole turn has zero odds on D-SPACE: it is excluded by Granularity's test, with no force. Colour wholes prepared apart do zero free separation work (on the C-loop premise, UNTRACED). How an overlap in the internal dimensions sets the local factor at M3,1's places is not yet understood; the routes on file, and exactly where each stops, are given.</p>
+<p class="lb">In mathematics (load bearing; each line is stated with its hypotheses in Section 3)</p>
+<div class="eq">(1) centre(p, w) − c = Cov<sub>p</sub>(x, w) / E<sub>p</sub>[w] &nbsp; for every finite set of options, p ≥ 0 with Σp &gt; 0, w ≥ 0 with Σp w &gt; 0, places x in M3,1's block &nbsp; (3.1)</div>
+<div class="eq">(2) centre<sub>u,ψ</sub>(c·ρ) = centre<sub>u,ψ</sub>(ρ) for every factor u, map of places ψ, measure ν, density ρ and c ≠ 0; so on ONE-SUPPORT (ρ<sub>k</sub> = c<sub>k</sub>ρ, c<sub>k</sub> &gt; 0): centre<sub>w</sub>(ρ<sub>k</sub>) = centre<sub>w</sub>(ρ) and centre<sub>1</sub>(ρ<sub>k</sub>) = centre<sub>1</sub>(ρ), so offset<sub>k</sub> = offset of the whole and offset<sub>k</sub> − offset<sub>l</sub> = 0 for every local factor w &nbsp; (3.5)</div>
+<div class="eq">(3) ¬(3 ∣ u + d) ⟹ ¬DSpace(x) ⟹ odds = 0, with passes := DSpace, for every u, d ∈ ℤ and every x : Fin 7 → ℝ with x<sub>0</sub> = (2u − d)/3; on the seven spaces and the electric thirds this is SPECIFIC by the number test, an instance of D-SPACE over every finite set of spaces once that card stands &nbsp; (3.4)</div>
+<div class="eq">(4) Target, not yet understood: w(x) at M3,1's places as a function of the overlap 𝒪 on the internal spaces; then (1) &nbsp; (3.6)</div>
+</div>
+
+<dl class="hdr" id="header">
+<dt>Requires</dt>
+<dd><code>wf-born-rule</code> (one odds; settled, THEORY_COMMON 2a; its checked derivation <a href="../wf-born-rule/derive/ODDS_GENERAL.md">ODDS_GENERAL</a>); <code>force-gravity-overlap</code> (F-2, the offset for every wave; C2, the factor 1/f; F-6, the one holder of the local factor an overlap sets; F-4, only in the distance branch); <code>geometry-where-when-what</code> (3.1; 3.2 (v), (vi); 3.4; 3.5; 3.6 with card c1; its checked derivation <a href="../geometry-where-when-what/derive/DERIVE-APART.md">DERIVE-APART</a>); <code>unify-weak</code> (W-2); <code>space-colour</code>; <code>attr-standing-waves</code> (C3); <code>quark-attributes</code> (triality); <code>force-carrying-excitation</code> (3.3, 3.4, X-2, R1, n1, n4); <code>force-electrostatic-overlap</code> (its checked derivation <a href="../force-electrostatic-overlap/derive/DERIVE-LOCAL-FACTOR.md">DERIVE-LOCAL-FACTOR</a>, LF-0 and LF-9); <code>gr-field-equations</code> (<a href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html">Document 6</a>: the complete amount, law (T), the bridge); <code>gr-doc5-at-once</code> (<a href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_5_Conservation_Requires_That_Changes_Are_Instantaneous.html">Document 5</a>).</dd>
+<dt>Already proved (called)</dt>
+<dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L119"><code>odds_eq_share_of_physical_volume</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L198"><code>odds_gt_flat_iff</code></a> (CurvedOdds); <code>filtered_mean</code>; the frozen statements <a class="lf" href="../../freeze_cores/Round3_ApartCore.lean"><code>distinct_own</code></a> (frozen, line 91), <a class="lf" href="../../freeze_cores/Round3_ApartCore.lean"><code>oneSupport_factor</code></a> (frozen, line 106), <a class="lf" href="../../freeze_cores/Round3_ApartCore.lean"><code>not_candidate_of_one_supportW</code></a> (frozen, line 212) with the checked <code>centre_smul</code>; <code>separated_electric</code>, <code>seven_returns</code>, <code>joint_support</code>, <code>spin_third</code>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainReadings.lean#L68"><code>dSpace_imp_dJoint</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean#L190"><code>electric_colour_joint_only</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean#L176"><code>colour_line_sign</code></a>, <code>positive_odds_iff</code>, <code>surviving_odds_sum_one</code>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L240"><code>eps_add</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1139"><code>complete_cancellation</code></a>, <code>free_colour</code>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L438"><code>free_separation_work</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1435"><code>free_separation_closed</code></a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Source.lean#L130"><code>complete_amount</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Circumstances.lean#L419"><code>fixed_amount_conserved_iff_fdr_zero</code></a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L484"><code>at_once_from_energy</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L595"><code>delayed_law_breaks_energy</code></a>. Status of each: Section 5.</dd>
+<dt>Proves here</dt>
+<dd>Nothing new for its own points 2.1 to 2.8: each is carried by a card held elsewhere, or by substitution into one (gate test G2). Held here with Part A of <code>unify-strong</code>: card S-3 and card S-1 (to state; their statements can be frozen now) and card S-5 (cannot be frozen). Gate report (G8): new general proofs N = 2 now and 1 later; specific proofs S = 0; worked examples W = 0; toy calculations T = 0.</dd>
+<dt>Exports</dt>
+<dd>3.5 and the restated target of 3.6 to <code>unify-strong</code> (its B.3, B.5); 3.5 to <code>force-weak-overlap</code> (its decomposition between particles has no shared support); the inside instance of the local-factor link to its one holder, <code>force-gravity-overlap</code> F-6.</dd>
+</dl>
+
+
+</main></body></html>

@@ -1,0 +1,94 @@
+
+<section id="s4">
+<h2 class="art-h"><span class="sn">4</span>The Lean proof chain</h2>
+<p class="art-lb">Each proof introduced: its inputs, its output, its pseudo code. Short cards here; every Lean statement in full in <a href="#appxC">Appendix C</a>.</p>
+
+<p class="lbl">The main logic flow, in order:</p>
+<ol class="pc">
+<li>define <code>christoffel</code>, <code>riemann</code>, <code>ricci</code>, <code>scalarCurv</code> of every metric <span class="cm">— 3.1</span></li>
+<li>define the metric of the clock rate and the rulers, <code>arrangementMetric C f h</code> = −C²f²dT² + h, and the class <code>StillArrangement C f h V</code> <span class="cm">— 3.1, 3.2</span></li>
+<li>prove <code>still_metric_curvature</code>, then <code>clock_curv</code>, <code>clock_curv_sum</code>, <code>space_curv_across</code> <span class="cm">— 3.2</span></li>
+<li>prove <code>clock_along_straightest_path</code>, then <code>clock_curv_from_factor</code>; call <code>bridge_between_two_places</code> (0) <span class="cm">— 3.3</span></li>
+<li>to come: <code>curvature_read_by_waves</code> (W1) <span class="cm">— 3.4</span></li>
+<li>call <code>clock_curv_sum</code>, <code>laplacian_divergence_form</code>, <code>conserved_iff_clock_curvature_totals</code> <span class="cm">— 3.5</span></li>
+</ol>
+
+<div class="blk" id="p4-1"><h3><span class="k">4.1</span>The definition</h3>
+<dl class="io">
+<dt>Name</dt><dd>{{G:christoffel}}, {{G:riemann}}, {{G:ricci}}, {{G:scalarCurv}}, with {{G:metricInv}} and {{G:pd}}; {{G:arrangementMetric}}</dd>
+<dt>Inputs</dt><dd>every metric g, a matrix-valued function of the four coordinates; for <code>arrangementMetric</code>: C, f, h</dd>
+<dt>Output</dt><dd>the Christoffel symbols, the Riemann tensor, the Ricci tensor and the scalar curvature of g, by their formulas; the metric −C²f²dT² + h</dd>
+<dt>In a sentence</dt><dd>The mathematical definition of curvature, and the metric it is applied to.</dd>
+</dl>
+</div>
+
+<div class="blk" id="p4-2"><h3><span class="k">4.2</span>Every component</h3>
+<dl class="io">
+<dt>Name</dt><dd>{{GS:still_metric_curvature}}; {{GS:clock_curv}}, {{GS:clock_curv_sum}}, {{GS:space_curv_across}}</dd>
+<dt>Inputs</dt><dd><code>D : StillArrangement C f h V</code> (mathematics: C ≠ 0, V open, f &gt; 0 and h symmetric positive definite with three continuous derivatives on V); a point x whose place lies in V; distance indices; for <code>clock_curv</code> a distance vector n; for the sum an orthonormal triple of h; for <code>space_curv_across</code> an orthonormal triple u, a, b of h</dd>
+<dt>Output</dt><dd>the conjuncts of 3.2: every component of the Riemann and Ricci tensors and the scalar curvature through f and h; C_n = (1/f)∇ₙ∇ₙf; Σₙ C_n = Δ_h f/f = R₀₀/(C²f²); R(a, b, a, b) = −G_h(u, u)</dd>
+<dt>In a sentence</dt><dd>The curvature of every clock rate and every rulers of the class.</dd>
+</dl>
+<ol class="pc">
+<li>from D: f ≠ 0 and det h ≠ 0 at the place; the same rulers with the clock rate 1 are a member of the class too</li>
+<li>the inverse metric in blocks: ĝ⁰⁰ = −1/(C²f²), ĝ⁰ⁱ = 0, the spatial block h⁻¹</li>
+<li>the Christoffel symbols in blocks: Γ⁰₀ⱼ = ∂ⱼf/f, Γⁱ₀₀ = C²f·hⁱʲ∂ⱼf, the spatial ones those of h <span class="cm">— christoffel_blocks</span></li>
+<li>∇ᵢ∇ⱼ of f on ĝ, in the distance indices, is the covariant second derivative of f on h <span class="cm">— covHess_spatial</span></li>
+<li>insert the blocks in the definition of riemann: R₀ᵢ₀ⱼ, R⁰ᵢⱼₖ = 0, Rᵏᵢⱼ₀ = 0, the spatial components those of the unit-clock metric; contract: R₀₀ <span class="cm">— ricci_00</span>, Rᵢⱼ, R</li>
+<li>contract with e₀ and n: C_n <span class="cm">— clock_curv</span>; sum over an orthonormal triple, Σₐ nₐⁱnₐʲ = (h⁻¹)ⁱʲ <span class="cm">— clock_curv_sum</span>; the spatial curvature form with the two antisymmetries <span class="cm">— space_curv_across</span></li>
+</ol>
+</div>
+
+<div class="blk" id="p4-3"><h3><span class="k">4.3</span>Between places</h3>
+<dl class="io">
+<dt>Name</dt><dd>{{GS:clock_along_straightest_path}}, {{GS:clock_curv_from_factor}}; called: {{GS:bridge_between_two_places}}, conjunct (0)</dd>
+<dt>Inputs</dt><dd>D as in 4.2; a moment t; a path γ with velocity γ′ and acceleration γ″ on [a, b], in V, straightest for h (mathematics: the path is chosen); for the factor, a point s₀ of [a, b]; for (0), the clock step on a path, f &gt; 0, a continuous integrand, f·m = 𝓜 at its ends</dd>
+<dt>Output</dt><dd>(f∘γ)″ = C_γ′·(f∘γ) and the integral form; the second derivative at s₀ of 1/Γ(γ(s₀), γ(s)) is C_γ′(s₀); Γ = exp(−W/C²)</dd>
+<dt>In a sentence</dt><dd>The curvature between places is the bridge's factor.</dd>
+</dl>
+<ol class="pc">
+<li>along the path, the Christoffel symbols of the unit-clock metric are the rulers' <span class="cm">— christoffel_blocks</span></li>
+<li>(f∘γ)′ = df(γ′) <span class="cm">— the derivative of a composite function</span></li>
+<li>(f∘γ)″ = Σ γ″ⁱ∂ᵢf + γ′ⁱγ′ʲ∂ᵢ∂ⱼf; with γ″ᵏ = −Γᵏᵢⱼγ′ⁱγ′ʲ this is γ′ⁱγ′ʲ∇ᵢ∇ⱼf = C_γ′·f <span class="cm">— covHess_spatial, clock_curv</span></li>
+<li>the integral form: the fundamental theorem of calculus for f∘γ + (b − s)(f∘γ)′</li>
+<li>1/Γ(γ(s₀), γ(s)) = f(γ(s))/f(γ(s₀)); divide step 3 by the constant f(γ(s₀)) <span class="cm">— clock_curv_from_factor</span></li>
+<li>ln(f_Q/f_P) = W/C² along the path, so Γ = exp(−W/C²) <span class="cm">— bridge_between_two_places (0)</span></li>
+</ol>
+</div>
+
+<div class="blk" id="p4-4"><h3><span class="k">4.4</span>The wave reading: card W1 (to come)</h3>
+<dl class="io">
+<dt>Name</dt><dd><code>curvature_read_by_waves</code> (name proposed) <span class="pill open">TO COME</span>: a new general file of the Part I Lean root, importing the curvature module and Mathlib only, written after that root's current Lean writer has finished</dd>
+<dt>Inputs</dt><dd><code>D : StillArrangement C f h V</code>; the own time of each observer on a platform, dτ = f dT (A3.2, <span class="label">DEFINITION</span>); HW-1 and HW-2 as named hypotheses (<span class="label">UNTRACED</span>, stated in the theorem); n(n + 1)/2 phase gradients per place with independent squares (mathematics; the readings are chosen)</dd>
+<dt>Output</dt><dd>(i) X = f on V at every moment; (ii) h(z) fixed by the readings at every z in V; (iii) the metric −C²X²dT² + h_read is <code>arrangementMetric C f h</code>, and every conjunct of the six theorems of 4.2 and 4.3 holds with f := X; C_n = (1/ω)∇ₙ∇ₙω</dd>
+<dt>In a sentence</dt><dd>The wave function's rate of oscillation and its crests read the clock rate and the rulers, so the curvature is read by the waves.</dd>
+</dl>
+<ol class="pc">
+<li>include D; A3.2 for durations</li>
+<li>HW-1: α = α₀(z) − ω₀τ; the derivative of a composite function gives −∂_Tα = ω₀f <span class="cm">— (i)</span></li>
+<li>HW-2: the readings give linear equations in the entries of h⁻¹; independence gives one answer <span class="cm">— (ii)</span></li>
+<li>rewrite the metric; call still_metric_curvature, clock_curv, clock_curv_sum, space_curv_across, clock_along_straightest_path, clock_curv_from_factor at f := X <span class="cm">— (iii)</span></li>
+<li>ω = ω₀X with ω₀ constant, so ∇∇ω/ω = ∇∇X/X</li>
+<li>GAP: whether HW-1 and HW-2 follow from the Geometry, Granularity and the Collapse for a named class of waves; until the derivation decides it, they stay hypotheses in the statement</li>
+</ol>
+<p class="lbl"><b>Test case.</b> Possible: steps 1 to 5 are calculus, linear algebra and calls of reviewed theorems; nothing in it waits on which rulers a given distribution has, since every conclusion holds for every h of the class. It works when the statement carries no round, one-body, chosen-place or chosen-number hypothesis; the older reading for a still, round arrangement comes out by substitution; Lean's list of axioms for it is propext, Classical.choice and Quot.sound only.</p>
+<p class="lbl"><b>Gate</b> (the ten tests of the requirements of the proofs). G1 the claim: point 2.4. G2 searched: no proof on file for every member of the class (3.4). G3 GENERAL: every member of the class. G4 no place singled out; there is no difference between inside and outside L. G5 not an answer to an objection. G6 at least the round reading. G7 needed: without it 2.4 is not proved. G8 one new general proof. G9 one physics derivation, beside it. G10 the review's brief carries G1 to G9.</p>
+</div>
+
+<div class="blk" id="p4-5"><h3><span class="k">4.5</span>What the time–time curvature carries (called)</h3>
+<dl class="io">
+<dt>Name</dt><dd>{{GS:clock_curv_sum}}; {{GS:laplacian_divergence_form}}; {{GS:conserved_iff_clock_curvature_totals}}</dd>
+<dt>Inputs</dt><dd>D as in 4.2; for law (T): a finite signed measure M of the totals, G ≠ 0, every box of labels in V, every moment, every clock rate f_p &gt; 0 of an observer on a platform</dd>
+<dt>Output</dt><dd>Σₙ C_n = Δ_h f/f; the divergence form equals h^ab∇_a∇_b f; the boundary form, the curvature-total form, the amount each observer reads minus the amount inside, and conservation through every box exactly when the curvature totals equal the amount totals, and on every bounded measurable set whose closure lies in V</dd>
+<dt>In a sentence</dt><dd>The conservation laws, as a condition on the time–time curvature, region by region.</dd>
+</dl>
+<ol class="pc">
+<li>the divergence form: Jacobi's formula for the derivative of the determinant, with Σₘ Γᵐₘᵢ = ∂ᵢ ln √(det h) and the derivative of h⁻¹ <span class="cm">— laplacian_divergence_form</span></li>
+<li>the divergence theorem on boxes: the readings on the faces equal C²∫_B √(det h)·Δ_h f d³x</li>
+<li>with R₀₀ = C²f·Δ_h f: the same total is ∫_B (R₀₀/f)√(det h) d³x <span class="cm">— ricci_00</span></li>
+<li>the amount each observer reads through the faces, minus M(B), is that total over 4πG minus M(B), the same for every observer</li>
+<li>conservation through every box ⟺ the totals are equal on every box ⟺ on every bounded measurable set with closure in V (uniqueness of measures on boxes)</li>
+</ol>
+<p class="lbl">Proved in Document 6 and called here; this document adds no proof to it.</p>
+</div>
+</section>

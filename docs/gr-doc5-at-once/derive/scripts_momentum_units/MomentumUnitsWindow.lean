@@ -58,3 +58,48 @@ theorem window_any_rate {n : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpac
 end DeriveMomentumUnitsWindow
 
 #print axioms DeriveMomentumUnitsWindow.window_any_rate
+
+/-! ## CHECK-DERIVE-MOMENTUM-UNITS: the checker's additions to the window file (scratch). -/
+
+namespace CheckMomentumUnitsWindow
+
+/-- Witness: the hypotheses of `window_any_rate` can all be met with momenta that change and rates
+that differ between the two histories (two parts, both parts of `l`). -/
+example : ∃ (Pα Pβ Gα Gβ : Fin 2 → ℝ → ℝ),
+    (∀ a, ∀ T ∈ Set.Ioo (0 : ℝ) (0 + 1),
+      HasDerivAt (Pα a) (Gα a T) T ∧ HasDerivAt (Pβ a) (Gβ a T) T) ∧
+    (∀ T T' : ℝ, ∑ a, Pα a T = ∑ a, Pα a T') ∧
+    (∀ T T' : ℝ, ∑ a, Pβ a T = ∑ a, Pβ a T') ∧
+    (∃ T₁, ∀ a, Pβ a T₁ = Pα a T₁) ∧
+    (∀ a ∉ (Finset.univ : Finset (Fin 2)), ∀ T ∈ Set.Ioo (0 : ℝ) (0 + 1), Pβ a T = Pα a T) ∧
+    (∃ a, ∃ T ∈ Set.Ioo (0 : ℝ) (0 + 1), Gβ a T ≠ Gα a T) := by
+  refine ⟨fun a T => if a = 0 then T else -T, fun a T => 2 * (if a = 0 then T else -T),
+    fun a _ => if a = 0 then 1 else -1, fun a _ => 2 * (if a = 0 then 1 else -1),
+    ?_, ?_, ?_, ⟨0, fun a => by simp⟩, fun a ha => absurd (Finset.mem_univ a) ha, ?_⟩
+  · intro a T _
+    by_cases ha : a = 0
+    · simp only [if_pos ha]
+      exact ⟨hasDerivAt_id' T, (hasDerivAt_id' T).const_mul (2 : ℝ)⟩
+    · simp only [if_neg ha]
+      exact ⟨hasDerivAt_neg' T, (hasDerivAt_neg' T).const_mul (2 : ℝ)⟩
+  · intro T T'
+    simp [Fin.sum_univ_two]
+  · intro T T'
+    simp [Fin.sum_univ_two]
+  · refine ⟨0, (1 : ℝ) / 2, ⟨by norm_num, by norm_num⟩, ?_⟩
+    norm_num
+
+/-- MU-3 (ii) in the class where it is used (a real normed space of momenta, continuous linear
+maps, finitely many places) is an instance of `delayed_law_breaks_momentum` conjunct (c) with
+every factor `ρ_a = 1`: a call of the library, not a new statement (G2). -/
+theorem balance_kept_iff_one_map_from_Bprime_c {n : ℕ} {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (L : Finset (Fin n)) (A : Fin n → E →L[ℝ] E) :
+    (∀ u : Fin n → E, (∀ c ∉ L, u c = 0) → ∑ a ∈ L, u a = 0 → ∑ a ∈ L, A a (u a) = 0) ↔
+      ∃ Γ : E →L[ℝ] E, ∀ a ∈ L, A a = Γ := by
+  have hc := (Proofs.General.AtOnce.delayed_law_breaks_momentum (n := n) (E := E)).2.2.1 L
+    (fun _ => 1) A (fun _ _ => one_ne_zero)
+  simpa using hc
+
+end CheckMomentumUnitsWindow
+
+#print axioms CheckMomentumUnitsWindow.balance_kept_iff_one_map_from_Bprime_c

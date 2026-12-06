@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>force-strong-overlap · The Strong Force Read as Gravity Is Read (working document, first pass)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#77756f;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#c9d2db;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --stop:#9a3a2a; --stop-bg:#f7e5e1;
+  --s1:#2f5d8a; --s2:#b0412e; --s3:#2e6b3f; --cross:#c08a1e; --whole:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --stop:#ee9481; --stop-bg:#3a221d;
+    --s1:#8db6dd; --s2:#ee9481; --s3:#8fd0a0; --cross:#e6b86a; --whole:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --stop:#ee9481; --stop-bg:#3a221d;
+  --s1:#8db6dd; --s2:#ee9481; --s3:#8fd0a0; --cross:#e6b86a; --whole:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:28px;line-height:1.25;margin:0 0 10px}
+.sub{color:var(--ink2);margin:0 0 10px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:14px 0 24px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px;display:flex;gap:10px;align-items:baseline}
+h2 .n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:14px}
+h3{font:600 16px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:24px 0 8px;color:var(--ink)}
+h4{font:600 14.5px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:16px 0 6px;color:var(--ink2)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:24px}
+li{margin:0 0 6px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);border-radius:3px;padding:0 3px;word-break:break-word}
+.m{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+.eq{font:18px/1.6 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:0 0 14px;overflow-x:auto}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim h2{margin-top:0}
+.claim .words{font-size:18px}
+.claim .lb{font:600 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+dl.hdr{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;margin:0 0 18px;font-size:15.5px}
+dl.hdr dt{font:600 13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+dl.hdr dd{margin:0;color:var(--ink2)}
+.e{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:0 0 14px}
+.e h3{margin-top:0}
+.e dl{margin:0;display:grid;grid-template-columns:170px 1fr;gap:6px 14px;font-size:15.5px}
+.e dt{font:600 13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted)}
+.e dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 14px 10px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:15px;color:var(--ink2);margin-top:8px}
+figcaption b{color:var(--ink)}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink)}
+svg .mut{fill:var(--muted)}
+svg .axis{stroke:var(--ink2);stroke-width:1.5;fill:none}
+svg .plane{fill:var(--plane);stroke:var(--plane-line)}
+svg .whole{fill:none;stroke:var(--whole);stroke-width:2;stroke-dasharray:5 4}
+svg .sh1{fill:none;stroke:var(--s1);stroke-width:2.4}
+svg .sh2{fill:none;stroke:var(--s2);stroke-width:2.4}
+svg .sh3{fill:none;stroke:var(--s3);stroke-width:2.4}
+svg .crossf{fill:var(--cross);opacity:.35}
+svg .wline{fill:none;stroke:var(--accent);stroke-width:2}
+svg .gap{fill:none;stroke:var(--stop);stroke-width:2;stroke-dasharray:6 5}
+svg .box{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+svg .boxok{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.5}
+svg .boxstop{fill:var(--stop-bg);stroke:var(--stop);stroke-width:1.5;stroke-dasharray:6 4}
+svg .arr{fill:none;stroke:var(--ink2);stroke-width:1.6}
+svg .arrok{fill:none;stroke:var(--fixed);stroke-width:1.8}
+svg .dotw{fill:var(--whole)}
+svg .dotc{fill:var(--accent)}
+svg .offs{fill:none;stroke:var(--accent);stroke-width:2.4}
+svg .rng{fill:none;stroke:var(--open);stroke-width:2.4}
+svg .ink{fill:var(--ink)}
+table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:14.5px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--plane)}
+.tw{overflow-x:auto}
+.blk{border-top:1px solid var(--line);padding-top:6px;margin-top:22px}
+.pill{display:inline-block;font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;border-radius:10px;padding:0 8px;margin:0 2px;white-space:nowrap}
+.ok{background:var(--fixed-bg);color:var(--fixed)}
+.op{background:var(--open-bg);color:var(--open)}
+.st{background:var(--stop-bg);color:var(--stop)}
+.lab{font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);letter-spacing:.03em}
+.au{border-left:3px solid var(--cross);padding:2px 0 2px 12px;margin:0 0 12px;color:var(--ink2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:0 0 12px;font-size:15.5px}
+.card h4{margin-top:0;color:var(--ink)}
+.card dl{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:0}
+.card dt{font:600 12.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted)}
+.card dd{margin:0}
+.note{font-size:15px;color:var(--ink2)}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:0 0 20px}
+nav.toc ol{margin:4px 0 0}
+.obj{font-style:italic}
+@media (max-width:640px){dl.hdr,.e dl,.card dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Part II · the forces as overlaps · index id <code>force-strong-overlap</code> · working document, in progress</p>
+<h1>The Strong Force Read as Gravity Is Read: the Offset in M3,1 of the Centre of the Collapse's Odds, With a Local Factor That the Overlap in the Internal Dimensions Sets; on One Support Every Share of a Whole Has the Whole's Centre for Every Local Factor, So No Offset Acts Between the Shares; a Separated Share Whose Electric Reading Is Not Whole Has Zero Odds on D-SPACE; and How the Overlap Sets the Local Factor Is Not Yet Understood</h1>
+<p class="sub">The index entry, in the author's words (his title stays his): "How the strong nuclear force flows naturally from the overlap in the internal dimensions."</p>
+<div class="state" id="state"><b>State:</b> first pass, built Sunday 6 December 2026, 7:10 PST from what is on file (the specification <a href="SPEC.md">SPEC.md</a>, its carriers, the checked derivations it names). Nothing new is derived or proved on this page: every result is cited from its carrier, at the carrier's strength. Where a derivation is owed, the page says what is not yet understood, names the owed item and its holder, and goes on (7.3). No independent review and no edit round yet.</div>
+
+<div class="claim" id="claim">
+<h2><span class="n">◆</span>The claim</h2>
+<p class="lb">In words (not load bearing)</p>
+<p class="words">The strong force is read here as gravity is read. The Collapse's odds are a wave's share times a local factor, and a force is the offset, in M3,1, of the centre of those odds from the wave's own centre. For the strong force the factor is the one that the overlap in the internal dimensions sets at M3,1's places. Three results are carried today. Where the shares of a whole share its density on M3,1 up to a positive factor (the condition ONE-SUPPORT), every share's odds have the whole's centre for every local factor: every share has the whole's offset, and no offset acts between the shares. A separated share whose electric reading is not a whole turn has zero odds on D-SPACE: it is excluded by Granularity's test, with no force. Colour wholes prepared apart do zero free separation work (on the C-loop premise, UNTRACED). How an overlap in the internal dimensions sets the local factor at M3,1's places is not yet understood; the routes on file, and exactly where each stops, are given.</p>
+<p class="lb">In mathematics (load bearing; each line is stated with its hypotheses in Section 3)</p>
+<div class="eq">(1) centre(p, w) − c = Cov<sub>p</sub>(x, w) / E<sub>p</sub>[w] &nbsp; for every finite set of options, p ≥ 0 with Σp &gt; 0, w ≥ 0 with Σp w &gt; 0, places x in M3,1's block &nbsp; (3.1)</div>
+<div class="eq">(2) centre<sub>u,ψ</sub>(c·ρ) = centre<sub>u,ψ</sub>(ρ) for every factor u, map of places ψ, measure ν, density ρ and c ≠ 0; so on ONE-SUPPORT (ρ<sub>k</sub> = c<sub>k</sub>ρ, c<sub>k</sub> &gt; 0): centre<sub>w</sub>(ρ<sub>k</sub>) = centre<sub>w</sub>(ρ) and centre<sub>1</sub>(ρ<sub>k</sub>) = centre<sub>1</sub>(ρ), so offset<sub>k</sub> = offset of the whole and offset<sub>k</sub> − offset<sub>l</sub> = 0 for every local factor w &nbsp; (3.5)</div>
+<div class="eq">(3) ¬(3 ∣ u + d) ⟹ ¬DSpace(x) ⟹ odds = 0, with passes := DSpace, for every u, d ∈ ℤ and every x : Fin 7 → ℝ with x<sub>0</sub> = (2u − d)/3; on the seven spaces and the electric thirds this is SPECIFIC by the number test, an instance of D-SPACE over every finite set of spaces once that card stands &nbsp; (3.4)</div>
+<div class="eq">(4) Target, not yet understood: w(x) at M3,1's places as a function of the overlap 𝒪 on the internal spaces; then (1) &nbsp; (3.6)</div>
+</div>
+
+<dl class="hdr" id="header">
+<dt>Requires</dt>
+<dd><code>wf-born-rule</code> (one odds; settled, THEORY_COMMON 2a; its checked derivation <a href="../wf-born-rule/derive/ODDS_GENERAL.md">ODDS_GENERAL</a>); <code>force-gravity-overlap</code> (F-2, the offset for every wave; C2, the factor 1/f; F-6, the one holder of the local factor an overlap sets; F-4, only in the distance branch); <code>geometry-where-when-what</code> (3.1; 3.2 (v), (vi); 3.4; 3.5; 3.6 with card c1; its checked derivation <a href="../geometry-where-when-what/derive/DERIVE-APART.md">DERIVE-APART</a>); <code>unify-weak</code> (W-2); <code>space-colour</code>; <code>attr-standing-waves</code> (C3); <code>quark-attributes</code> (triality); <code>force-carrying-excitation</code> (3.3, 3.4, X-2, R1, n1, n4); <code>force-electrostatic-overlap</code> (its checked derivation <a href="../force-electrostatic-overlap/derive/DERIVE-LOCAL-FACTOR.md">DERIVE-LOCAL-FACTOR</a>, LF-0 and LF-9); <code>gr-field-equations</code> (<a href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html">Document 6</a>: the complete amount, law (T), the bridge); <code>gr-doc5-at-once</code> (<a href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_5_Conservation_Requires_That_Changes_Are_Instantaneous.html">Document 5</a>).</dd>
+<dt>Already proved (called)</dt>
+<dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L119"><code>odds_eq_share_of_physical_volume</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L198"><code>odds_gt_flat_iff</code></a> (CurvedOdds); <code>filtered_mean</code>; the frozen statements <a class="lf" href="../../freeze_cores/Round3_ApartCore.lean"><code>distinct_own</code></a> (frozen, line 91), <a class="lf" href="../../freeze_cores/Round3_ApartCore.lean"><code>oneSupport_factor</code></a> (frozen, line 106), <a class="lf" href="../../freeze_cores/Round3_ApartCore.lean"><code>not_candidate_of_one_supportW</code></a> (frozen, line 212) with the checked <code>centre_smul</code>; <code>separated_electric</code>, <code>seven_returns</code>, <code>joint_support</code>, <code>spin_third</code>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainReadings.lean#L68"><code>dSpace_imp_dJoint</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean#L190"><code>electric_colour_joint_only</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean#L176"><code>colour_line_sign</code></a>, <code>positive_odds_iff</code>, <code>surviving_odds_sum_one</code>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L240"><code>eps_add</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1139"><code>complete_cancellation</code></a>, <code>free_colour</code>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L438"><code>free_separation_work</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1435"><code>free_separation_closed</code></a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Source.lean#L130"><code>complete_amount</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Circumstances.lean#L419"><code>fixed_amount_conserved_iff_fdr_zero</code></a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L484"><code>at_once_from_energy</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L595"><code>delayed_law_breaks_energy</code></a>. Status of each: Section 5.</dd>
+<dt>Proves here</dt>
+<dd>Nothing new for its own points 2.1 to 2.8: each is carried by a card held elsewhere, or by substitution into one (gate test G2). Held here with Part A of <code>unify-strong</code>: card S-3 and card S-1 (to state; their statements can be frozen now) and card S-5 (cannot be frozen). Gate report (G8): new general proofs N = 2 now and 1 later; specific proofs S = 0; worked examples W = 0; toy calculations T = 0.</dd>
+<dt>Exports</dt>
+<dd>3.5 and the restated target of 3.6 to <code>unify-strong</code> (its B.3, B.5); 3.5 to <code>force-weak-overlap</code> (its decomposition between particles has no shared support); the inside instance of the local-factor link to its one holder, <code>force-gravity-overlap</code> F-6.</dd>
+</dl>
+
+<h2 id="against"><span class="n">!</span>Exactly where this goes against established physics</h2>
+<p class="note">Each meeting point is written as the bridge, then the extension. Agreement with established physics is never a result here, and nothing on this page is called established because it is standard. The observations named below are owed at their sources (7.3): none is cited with a value on this page.</p>
+
+<div class="e" id="E1">
+<h3>E1 · The strong force as an exchange with a potential rising with distance</h3>
+<dl>
+<dt>1. The premise</dt><dd>IMPORT (the textbook's account; not read at a printed source in this build): the strong force is carried by the exchange of the gluons of an SU(3) colour group, with a static potential between quarks that rises with their distance; confinement is its dynamical consequence.</dd>
+<dt>2. The bridge</dt><dd>In the measured scenarios the textbook's account holds: hadrons are colour-neutral wholes with whole charges, and no free fractional charge is found. Here a separated share whose electric reading is not whole has zero odds on D-SPACE (3.4), so the wholes that pass are the whole-charge combinations (<code>unify-strong</code>'s bridge, cited).</dd>
+<dt>3. The extension</dt><dd>The force is the offset in M3,1 of the centre of the Collapse's odds, acting at once, with no energy released or stored and no carrier needed (3.1, 3.8). On one support no offset acts between the shares for any local factor (3.5), so in that branch a potential between the shares that rises with their distance has no counterpart; confinement comes from Granularity's options, not from a force (3.4). The colour group and its account stay IMPORT until derived (<code>space-colour</code> c6; the number of independent colour exchanges, <code>unify-strong</code> B-6).</dd>
+<dt>4. The burden</dt><dd>It is on the premise that what acts between constituents is the gradient of a pair energy. A gradient of a pair energy is an IMPORT here: a force is the offset of the centre of the density (the author's definition, 3.1), and energy is never released or stored. On ONE-SUPPORT the mathematics gives every share the whole's centre (3.5).</dd>
+<dt>5. What would decide</dt><dd>A found fractional whole whose opposite phase another space carries (EP-12); deep inelastic scattering (not on disk: <code>unify-strong</code> E4). Both owed at their sources.</dd>
+</dl>
+</div>
+
+<div class="e" id="E2">
+<h3>E2 · The quarks at separate places inside a hadron</h3>
+<dl>
+<dt>1. The premise</dt><dd>IMPORT: the quarks are constituents at separate places inside a hadron.</dd>
+<dt>2. The bridge</dt><dd>The measured hadrons are wholes, and their structure is read in scattering (the form factors and scattering lengths that <code>geometry-where-when-what</code> a4 is reading; owed).</dd>
+<dt>3. The extension</dt><dd>On the construction on file the shares share the whole's history on M3,1 (ONE-SUPPORT, UNTRACED), and so its centre and its offset, for every local factor (3.5). Distinct centres need each share to have a history of its own (frozen <code>distinct_own</code>); with that, each share has its own offset (3.7). Which holds for the quarks is the author's question A2 (7.6).</dd>
+<dt>4. The burden</dt><dd>On the premise of separate places: no file constructs a share's own history in M3,1 (GEO-M3-4 MISSING).</dd>
+<dt>5. What would decide</dt><dd>The form factors and scattering lengths (<code>geometry-where-when-what</code> a4), owed.</dd>
+</dl>
+</div>
+
+<div class="e" id="E3">
+<h3>E3 · The residual strong force holds nuclei</h3>
+<dl>
+<dt>1. The premise</dt><dd>IMPORT, as a name: a residual of the strong force binds the nucleons of a nucleus.</dd>
+<dt>2. The bridge</dt><dd>Nuclei are bound (observed; owed at its source).</dd>
+<dt>3. The extension</dt><dd>The statement "what holds a nucleus" is held by <code>force-weak-overlap</code>, where the author's words put it. The author (30 November 2026): "<span class="aq">(a) particle - strong nuclear force, and (b) nucleus - weak nuclear force</span>". The author (1 December 2026): "<span class="aq">The overlap between particles causes the weak nuclear force. Isn't the weak nuclear force a force that keeps the nucleus together?</span>" Which phenomenon the name "the weak nuclear force" names is his question A1, unchanged. What this document brings to it: colour wholes prepared apart do zero free separation work (3.4 (iv)).</dd>
+<dt>4. The burden</dt><dd>On the name: it is a question to the author, not a result here.</dd>
+<dt>5. What would decide</dt><dd>At its holder, <code>force-weak-overlap</code>.</dd>
+</dl>
+</div>
+
+<div class="e" id="E4">
+<h3>E4 · The premise of general relativity this touches</h3>
+<dl>
+<dt>1. The premise</dt><dd>General relativity (the comparison side): the source of the curvature is the energy and momentum at each event; it reads no internal space.</dd>
+<dt>2. The bridge</dt><dd>Route R1 (3.6) adds nothing to the source but one more entry: the overlap's energy enters the complete amount once (A3.1, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Source.lean#L130"><code>complete_amount</code></a>), as every form of energy enters a source of curvature; law (T) is the conservation laws' law (Document 6, 3.2 (iii)).</dd>
+<dt>3. The extension</dt><dd>Each amount is read by each observer through the clock rate at its place (A3.2, A3.3). One fixed number is the amount in every observer's law exactly when the integral of f · dr between every two observers is zero (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Circumstances.lean#L419"><code>fixed_amount_conserved_iff_fdr_zero</code></a>, reviewed). Where R1 stops: the overlap's energy as a function of the overlap (OVERLAP-ENERGY, no route on file) and where its rest-energy equivalent sits (d3, set aside by the author's word).</dd>
+<dt>4. The burden</dt><dd>On the premise of one fixed number in every observer's law, outside the circumstances in which the integral of f · dr between every two observers is zero (Document 3's criterion). This document adds no new result there.</dd>
+<dt>5. What would decide</dt><dd>No observation that separates the two for the strong force is named yet. Not touched here: the step by which general relativity merges the frames' values into one causal boundary.</dd>
+</dl>
+</div>
+
+<nav class="toc" id="toc"><b>Contents</b>
+<ol>
+<li><a href="#s1">The introduction, with pictures</a></li>
+<li><a href="#s2">The points, in prose</a></li>
+<li><a href="#s3">The mathematics of each point</a></li>
+<li><a href="#s4">The Lean proof chain</a></li>
+<li><a href="#s5">The Lean proofs: links and status</a></li>
+<li><a href="#s6">Definitions</a></li>
+<li><a href="#s7">Everything else: the derivation in outline, the common specific cases, what is not yet understood, the premise table, the law list, the questions with the author</a></li>
+</ol>
+Appendices: <a href="#appxA">A, objections</a> · <a href="#appxB">B, what is shown and what is not yet shown</a> · <a href="#appxC">C, the function cards in full</a></nav>
+<section id="s1">
+<h2><span class="n">1</span>The introduction</h2>
+
+<p><b>One mechanism for every force.</b> The author's premise for every force is short. The author (1 December 2026): "<span class="aq">for all forces, it's the same mechanism... Here's the top level premise: It's just the probabilities from collapse.</span>" The Collapse picks one outcome among the options that Granularity allows. Its odds for an option are the wave's share there times a local factor: the physical volume per unit of grid volume at that place, into which every curvature enters (settled: THEORY_COMMON 2a). Where the factor is the same across a wave, the centre of the odds is the wave's own centre. Where it is uneven, the centre of the odds sits off the wave's own centre. That offset is what the author calls a force. The author (30 November 2026): "<span class="aq">Forces are just the center of mass of a probability density function not in the same place as the center of mass.</span>"</p>
+
+<p><b>Gravity, and then the strong force.</b> For gravity the local factor is 1/f, the inverse of the clock rate, which the amounts of energy set through law (T) of <a href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html">Document 6</a>. For the strong force the author's words put the overlap in the internal spaces and the centre in M3,1. The author (14 November 2026): "<span class="aq">their waves overlap in the internal spaces Gravity is overlap in m3,1.</span>" The author (13 November 2026): "<span class="aq">The center is in m3,1</span>". The author (4 December 2026, the outline of the index): "<span class="aq">the strong nuclear force naturally flows from the overlap from internal dimensions</span>". So the strong force is read here as an offset in M3,1, whose local factor an overlap in the internal spaces sets. Picture 1 shows where each part sits.</p>
+
+<figure id="fig1">
+<svg viewBox="0 0 800 330" role="img" aria-labelledby="f1-t f1-d">
+<title id="f1-t">Picture 1: a whole over a place of M3,1, with its internal spaces</title>
+<desc id="f1-d">A tilted plane stands for M3,1, with the whole's density drawn as a bump and its centre marked. Above the centre, a column of internal spaces; in each, the shares' waves and the cross terms between them, shaded. Dashed arrows from the cross terms down to M3,1 are marked as not yet written.</desc>
+<polygon class="plane" points="40,300 600,300 740,236 180,236"/>
+<text x="56" y="290" font-size="15">M3,1</text>
+<path class="whole" style="stroke-dasharray:none" d="M 170 272 C 240 272, 270 206, 320 206 C 370 206, 400 272, 470 272"/>
+<circle class="dotw" cx="320" cy="272" r="5"/>
+<text x="196" y="322" font-size="13" class="mut">the whole's density on M3,1; its centre is in M3,1</text>
+<line class="arr" x1="320" y1="200" x2="320" y2="40"/>
+<rect class="box" x="400" y="18" width="330" height="52" rx="5"/>
+<text x="410" y="36" font-size="13">K_Q</text>
+<path class="sh1" d="M 450 46 q 15 -14 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0"/>
+<path class="sh2" d="M 450 46 q 15 14 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0"/>
+<rect class="crossf" x="540" y="30" width="90" height="32"/>
+<rect class="box" x="400" y="78" width="330" height="52" rx="5"/>
+<text x="410" y="96" font-size="13">K_S</text>
+<path class="sh1" d="M 450 106 q 20 -12 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0"/>
+<path class="sh3" d="M 450 106 q 20 9 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0"/>
+<rect class="crossf" x="560" y="90" width="80" height="32"/>
+<rect class="box" x="400" y="138" width="330" height="60" rx="5"/>
+<text x="410" y="156" font-size="13">K_C</text>
+<path class="sh1" d="M 450 170 q 18 -16 36 0 t 36 0 t 36 0 t 36 0 t 36 0 t 36 0 t 36 0"/>
+<path class="sh2" d="M 450 170 q 18 16 36 0 t 36 0 t 36 0 t 36 0 t 36 0 t 36 0 t 36 0"/>
+<path class="sh3" d="M 450 170 q 18 -8 36 0 t 36 0 t 36 0 t 36 0 t 36 0 t 36 0 t 36 0"/>
+<rect class="crossf" x="520" y="148" width="110" height="44"/>
+<text x="640" y="188" font-size="11.5" class="mut">cross terms</text>
+<text x="400" y="216" font-size="12" class="mut">… and K_F, K_I, K_G, K_E: the internal spaces at this place</text>
+<line class="arr" x1="320" y1="40" x2="400" y2="40"/>
+<path class="gap" d="M 400 184 C 380 210, 366 232, 350 250"/>
+<path class="gap" d="M 400 112 C 372 160, 352 210, 334 248"/>
+<text x="500" y="258" font-size="12.5" style="fill:var(--stop)">how the overlap sets the local factor</text>
+<text x="500" y="275" font-size="12.5" style="fill:var(--stop)">at M3,1's places: not yet written (3.6)</text>
+</svg>
+<figcaption><b>Picture 1.</b> Where each part sits (2.2, 2.3, 2.6). The centre of the odds, and so the offset, is in M3,1. The overlap is the cross terms of the shares' readings on the internal spaces (3.3). The dashed arrows are the link that is not yet written: how an overlap in the internal dimensions sets the local factor at M3,1's places (3.6). The angle between any two spaces is not yet defined, and the drawing claims none. The picture adds no claim.</figcaption>
+</figure>
+
+<p><b>What is carried today.</b> Three results stand on file. First, inside a particle whose shares share the whole's density on M3,1 up to a positive factor, every share's odds have the whole's centre, whatever the local factor is: every share has the whole's offset, and no offset acts between the shares (3.5; Picture 2). The mathematics is short: a constant factor comes out of both integrals of a centre and cancels. Second, a share alone whose electric reading is not a whole turn fails its own test on D-SPACE and has zero odds there (3.4): it is excluded by Granularity's options, with no force. Third, colour wholes prepared apart do zero free separation work (3.4 (iv)).</p>
+
+<figure id="fig2">
+<svg viewBox="0 0 800 300" role="img" aria-labelledby="f2-t f2-d">
+<title id="f2-t">Picture 2: the shares' odds centres on one support, as the local factor changes</title>
+<desc id="f2-d">Three shares' densities, each a scaled copy of the whole's, over a line of places in M3,1. A local factor rising to the right tilts back and forth. The centres of the shares' odds move together and stay at the whole's odds centre; the offset is common to all, and none lies between them.</desc>
+<line class="axis" x1="40" y1="250" x2="760" y2="250"/>
+<text x="742" y="270" font-size="13" class="mut">x in M3,1</text>
+<path class="whole" d="M 110 250 C 200 250, 250 130, 330 130 C 410 130, 460 250, 550 250"/>
+<path class="sh1" d="M 110 250 C 200 250, 250 190, 330 190 C 410 190, 460 250, 550 250"/>
+<path class="sh2" d="M 110 250 C 200 250, 250 214, 330 214 C 410 214, 460 250, 550 250"/>
+<path class="sh3" d="M 110 250 C 200 250, 250 226, 330 226 C 410 226, 460 250, 550 250"/>
+<line class="wline" x1="80" y1="70" x2="720" y2="70">
+<animate attributeName="y1" values="70;110;70" dur="6s" repeatCount="indefinite"/>
+<animate attributeName="y2" values="70;30;70" dur="6s" repeatCount="indefinite"/>
+</line>
+<text x="560" y="24" font-size="13" style="fill:var(--accent)">local factor w (its tilt changes)</text>
+<circle class="dotw" cx="330" cy="262" r="5"/>
+<text x="250" y="292" font-size="12.5" class="mut">own centre: the whole's, and every share's</text>
+<line class="offs" x1="330" y1="262" x2="330" y2="262">
+<animate attributeName="x2" values="330;390;330" dur="6s" repeatCount="indefinite"/>
+</line>
+<g>
+<animateTransform attributeName="transform" type="translate" values="0 0;60 0;0 0" dur="6s" repeatCount="indefinite"/>
+<circle class="dotc" cx="330" cy="262" r="6"/>
+<line x1="330" y1="130" x2="330" y2="250" style="stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 3"/>
+<circle cx="330" cy="190" r="4" style="fill:var(--s1)"/>
+<circle cx="330" cy="214" r="4" style="fill:var(--s2)"/>
+<circle cx="330" cy="226" r="4" style="fill:var(--s3)"/>
+</g>
+<text x="590" y="160" font-size="13">odds centres of every share</text>
+<text x="590" y="178" font-size="13">and of the whole: the same point</text>
+<text x="590" y="204" font-size="13">one common offset;</text>
+<text x="590" y="222" font-size="13">none between the shares</text>
+</svg>
+<figcaption><b>Picture 2</b> (animated: the idea is that the factor changes and the shares' centres do not part). Three shares on one support, each a scaled copy of the whole's density (dashed). As the local factor tilts, the centre of the odds moves off the own centre; every share's odds centre moves with the whole's and stays on it (3.5). The drawing is an illustration of the general statement 3.5, for every density, every local factor and every observer; it carries nothing of its own.</figcaption>
+</figure>
+
+<p><b>What is not yet understood.</b> How an overlap in the internal dimensions sets the local factor at M3,1's places. Two routes are on file. Route R1 goes through the amount of energy: the overlap's energy, as an entry of the complete amount, curves M3,1 through law (T), and the factor is 1/f. It stops at the overlap's energy as a function of the overlap, for which no route is on file, and at where its rest-energy equivalent sits, which the author has set aside. Route R2 goes through a measure on the internal space that changes along M3,1. Every Form on file has a measure that is the same at every place, and there R2 gives no factor that differs from place to place (on the premises named in 3.6); whether the measure changes along M3,1 is fixed for no space. On one support neither route moves one share against another (3.5). Picture 4 sets gravity's chain beside this one.</p>
+
+<figure id="fig4">
+<svg viewBox="0 0 800 250" role="img" aria-labelledby="f4-t f4-d">
+<title id="f4-t">Picture 4: gravity's chain beside the strong force's chain</title>
+<desc id="f4-d">Two rows of boxes joined by arrows. Gravity: the amounts of energy, law (T) giving the clock rate, the local factor 1/f, the offset. The strong force: the overlap on the internal spaces, a dashed box marked not yet understood, the local factor at M3,1's places, the offset.</desc>
+<text x="20" y="30" font-size="14" font-weight="600">Gravity</text>
+<rect class="box" x="20" y="44" width="170" height="62" rx="6"/>
+<text x="32" y="68" font-size="12.5">every amount of energy</text>
+<text x="32" y="86" font-size="12.5">(overlap in M3,1)</text>
+<rect class="box" x="220" y="44" width="170" height="62" rx="6"/>
+<text x="232" y="68" font-size="12.5">law (T): the clock rate f</text>
+<text x="232" y="86" font-size="12" class="mut">Document 6</text>
+<rect class="box" x="420" y="44" width="170" height="62" rx="6"/>
+<text x="432" y="68" font-size="12.5">w = 1/f</text>
+<text x="432" y="86" font-size="12" class="mut">card C2</text>
+<rect class="box" x="620" y="44" width="160" height="62" rx="6"/>
+<text x="632" y="68" font-size="12.5">the offset</text>
+<text x="632" y="86" font-size="12" class="mut">3.1, card F-2</text>
+<path class="arr" d="M 190 75 L 216 75 M 210 70 L 216 75 L 210 80"/>
+<path class="arr" d="M 390 75 L 416 75 M 410 70 L 416 75 L 410 80"/>
+<path class="arr" d="M 590 75 L 616 75 M 610 70 L 616 75 L 610 80"/>
+<text x="20" y="146" font-size="14" font-weight="600">The strong force</text>
+<rect class="box" x="20" y="160" width="170" height="70" rx="6"/>
+<text x="32" y="184" font-size="12.5">the overlap on the</text>
+<text x="32" y="202" font-size="12.5">internal spaces (3.3)</text>
+<rect class="boxstop" x="220" y="160" width="170" height="70" rx="6"/>
+<text x="232" y="182" font-size="12.5" style="fill:var(--stop)">not yet understood</text>
+<text x="232" y="200" font-size="11.5" class="mut">R1: its energy (no route)</text>
+<text x="232" y="216" font-size="11.5" class="mut">R2: a measure along M3,1</text>
+<rect class="box" x="420" y="160" width="170" height="70" rx="6"/>
+<text x="432" y="184" font-size="12.5">the local factor w</text>
+<text x="432" y="202" font-size="12.5">at M3,1's places</text>
+<rect class="box" x="620" y="160" width="160" height="70" rx="6"/>
+<text x="632" y="184" font-size="12.5">the offset</text>
+<text x="632" y="202" font-size="12" class="mut">3.1, card F-2</text>
+<path class="gap" d="M 190 195 L 216 195"/>
+<path class="gap" d="M 390 195 L 416 195"/>
+<path class="arr" d="M 590 195 L 616 195 M 610 190 L 616 195 L 610 200"/>
+</svg>
+<figcaption><b>Picture 4.</b> The same mechanism with two different sources of the local factor (2.6). Gravity's factor is made by the amounts of energy through law (T); the strong force's factor would be made by an overlap on the internal spaces, and that step (dashed) is not yet understood. The picture adds no claim.</figcaption>
+</figure>
+
+<p><b>The question with the author.</b> Is there a distance in M3,1 between the quarks inside a particle? The page carries both answers and waits on neither. With no distance (the construction on file), every share has the whole's centre and the whole's offset: inside a particle the overlap then acts through Granularity's options and through the whole as one. With a distance, each share has its own centre and its own offset, and the force gains a range, which is a length (Picture 3).</p>
+
+<figure id="fig3">
+<svg viewBox="0 0 800 250" role="img" aria-labelledby="f3-t f3-d">
+<title id="f3-t">Picture 3: the two answers of the author's question A2</title>
+<desc id="f3-d">Left: three shares on one support, scaled copies of a bump, sharing the whole's odds centre and the whole's offset. Right: three shares with their own histories, at different places, each with its own centre and its own offset arrow; a bar between the outer centres is marked as a range, which is a length.</desc>
+<text x="20" y="24" font-size="14" font-weight="600">No distance (ONE-SUPPORT)</text>
+<line class="axis" x1="20" y1="200" x2="380" y2="200"/>
+<path class="sh1" d="M 60 200 C 120 200, 150 90, 200 90 C 250 90, 280 200, 340 200"/>
+<path class="sh2" d="M 60 200 C 120 200, 150 130, 200 130 C 250 130, 280 200, 340 200"/>
+<path class="sh3" d="M 60 200 C 120 200, 150 160, 200 160 C 250 160, 280 200, 340 200"/>
+<circle class="dotw" cx="200" cy="212" r="5"/>
+<line class="offs" x1="200" y1="212" x2="236" y2="212"/>
+<circle class="dotc" cx="236" cy="212" r="5"/>
+<text x="40" y="240" font-size="12.5" class="mut">the whole's offset for every share; none between them</text>
+<text x="420" y="24" font-size="14" font-weight="600">Own histories (each share its own)</text>
+<line class="axis" x1="420" y1="200" x2="780" y2="200"/>
+<path class="sh1" d="M 430 200 C 460 200, 475 110, 500 110 C 525 110, 540 200, 570 200"/>
+<path class="sh2" d="M 540 200 C 570 200, 585 130, 610 130 C 635 130, 650 200, 680 200"/>
+<path class="sh3" d="M 640 200 C 670 200, 685 150, 710 150 C 735 150, 750 200, 780 200"/>
+<line class="offs" x1="500" y1="212" x2="514" y2="212"/>
+<line class="offs" x1="610" y1="212" x2="632" y2="212"/>
+<line class="offs" x1="710" y1="212" x2="736" y2="212"/>
+<circle class="dotw" cx="500" cy="212" r="4"/>
+<circle class="dotw" cx="610" cy="212" r="4"/>
+<circle class="dotw" cx="710" cy="212" r="4"/>
+<line class="rng" x1="500" y1="60" x2="710" y2="60"/>
+<line class="rng" x1="500" y1="52" x2="500" y2="68"/>
+<line class="rng" x1="710" y1="52" x2="710" y2="68"/>
+<text x="520" y="48" font-size="12.5" style="fill:var(--open)">a range: a length (question A7)</text>
+<text x="440" y="240" font-size="12.5" class="mut">each share its own centre and its own offset</text>
+</svg>
+<figcaption><b>Picture 3.</b> The two answers of the author's question A2 (2.7). Left: the construction on file, where the shares share the whole's support (3.5). Right: shares with histories of their own, each with its own offset (3.7); a range needs a length, and so the author's question A7. The picture adds no claim.</figcaption>
+</figure>
+
+<p><b>Every change acts at once.</b> Each offset acts at once (A3.4; <a href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_5_Conservation_Requires_That_Changes_Are_Instantaneous.html">Document 5</a>), and a force needs no carrier. Whether the colour overlaps emit any whole is a separate question, held by <code>particle-gluon</code> (3.8).</p>
+</section>
+<section id="s2">
+<h2><span class="n">2</span>The points, in prose (not load bearing)</h2>
+<p class="note">Each point 2.k is carried by 3.k, its card in Section 4 and its status in Section 5.</p>
+
+<div id="p2-1"><h3>2.1 One odds, one offset</h3>
+<p>The Collapse's odds are the wave's share times the local factor. Their centre lies off the wave's own centre by the covariance, under the wave's shares, of the place with the factor, divided by the mean factor. A force is this offset. The author (30 November 2026): "<span class="aq">Forces are just the center of mass of a probability density function not in the same place as the center of mass.</span>"</p></div>
+
+<div id="p2-2"><h3>2.2 The centre is in M3,1; the overlap is in the internal spaces</h3>
+<p>The author (13 November 2026): "<span class="aq">The center is in m3,1</span>". The author (14 November 2026): "<span class="aq">their waves overlap in the internal spaces Gravity is overlap in m3,1.</span>" The author (4 December 2026): "<span class="aq">the strong nuclear force naturally flows from the overlap from internal dimensions</span>". The Collapse also acts on every internal space. The author (13 November 2026): "<span class="aq">Collapse has to happen on the internal dimensions as well as just m3,1</span>". The author (30 November 2026): "<span class="aq">collapse operates on every dimension, not just m3,1</span>". There it chooses among Granularity's options. The author (30 November 2026): "<span class="aq">collapse can only choose between options that granularity provides</span>". On an internal space the Collapse selects, and no centre is offset. So the strong force is an offset in M3,1 whose local factor an internal overlap sets.</p></div>
+
+<div id="p2-3"><h3>2.3 The overlap inside a whole</h3>
+<p>The overlap is the cross terms of the shares' readings on each internal space whose reading is quadratic in the wave. On the colour space they are the cross term of the theorem on complete cancellation; on the electric space, the cross terms of coincident coherent contributions; on the spin space, the cross terms of a wave's thirds.</p></div>
+
+<div id="p2-4"><h3>2.4 Confinement without a force</h3>
+<p>A share alone whose electric reading is not a whole turn fails its own whole-turn test, and has zero odds on D-SPACE. Colour wholes prepared apart do zero free separation work. Neither needs a force.</p></div>
+
+<div id="p2-5"><h3>2.5 One support, the whole's centre</h3>
+<p>Where the shares of a whole share its density on M3,1 up to a positive factor, every share's odds have the whole's centre, for every local factor. So every share has the same offset as the whole, and no offset acts between the shares, for every observer.</p></div>
+
+<div id="p2-6"><h3>2.6 The link not yet written</h3>
+<p>How an overlap in the internal dimensions sets the local factor at places of M3,1 is not yet understood. Two routes are on file: through the amount of energy (the overlap's energy as an entry of the complete amount, its curvature of M3,1, the factor by the bridge), and through a measure on the internal space that changes along M3,1. By 2.5 neither moves one share against another on one support.</p></div>
+
+<div id="p2-7"><h3>2.7 The two answers of the author's question A2</h3>
+<p>With no distance between the shares, the strong force has no offset between them, and inside a particle the overlap acts through Granularity's options (2.4) and through the whole as one. With a distance, each share has its own centre and its own offset, and the force gains a range, which is a length (the author's question A7).</p></div>
+
+<div id="p2-8"><h3>2.8 At once; no carrier needed</h3>
+<p>Every offset acts at once (A3.4; Document 5). An excitation that the colour overlaps emit, if any, is accounted across its emission, flight and taking up by the card X-2 of <code>force-carrying-excitation</code>.</p></div>
+</section>
+<section id="s3">
+<h2><span class="n">3</span>The mathematics of each point (load bearing)</h2>
+<p class="note"><b>The class of every statement</b> (the proof gate, G3 and G4): every whole of any finite number of shares, every decomposition, every internal space of the approved line (K_C is the instance on which the textbook reads the strong force: an IMPORT association), every finite wave, every local factor, every observer on a platform (amounts in the units of a named observer, A3.2). No number of shares, no space and no place is singled out; there is no difference between inside and outside L; every step is exact. The strong force is an instance of the one mechanism (3.1) at the decomposition inside a particle, never a general result of its own. Labels: DERIVED, OBSERVED, EXPLANATION, HINT, IMPORT, UNTRACED; DEFINITION and mathematics as the Lean files have them.</p>
+
+<div class="blk" id="p3-1"><h3>3.1 One odds, one offset (called)</h3>
+<p>For every finite set of options ι, shares p : ι → ℝ with p ≥ 0 and Σp &gt; 0, every local factor w : ι → ℝ with w ≥ 0 and Σ p w &gt; 0, and every map of places x : ι → E (E the block of distance coordinates of M3,1, in the units of a named observer):</p>
+<div class="eq">odds<sub>i</sub> = p<sub>i</sub> w<sub>i</sub> / Σ<sub>j</sub> p<sub>j</sub> w<sub>j</sub>, &nbsp; c = Σ p x / Σ p, &nbsp; centre(p, w) = Σ<sub>i</sub> odds<sub>i</sub> x<sub>i</sub></div>
+<div class="eq">(i) centre(p, w) − c = Cov<sub>p</sub>(x, w) / E<sub>p</sub>[w], &nbsp; E<sub>p</sub>[w] = Σ p w / Σ p, &nbsp; Cov<sub>p</sub>(x, w) = E<sub>p</sub>[w x] − E<sub>p</sub>[w] E<sub>p</sub>[x]</div>
+<p>(ii) If w is constant on {p &gt; 0}, the offset is zero. (iii) For every direction n: if n·x<sub>i</sub> ≤ n·x<sub>j</sub> implies w<sub>i</sub> ≤ w<sub>j</sub> on {p &gt; 0}, then n·offset ≥ 0, strictly when some i, j with p<sub>i</sub>, p<sub>j</sub> &gt; 0 have n·x<sub>i</sub> ≠ n·x<sub>j</sub> and w<sub>i</sub> ≠ w<sub>j</sub>. (iv) The centre lies in the convex hull of {x<sub>i</sub> : p<sub>i</sub> w<sub>i</sub> &gt; 0}.</p>
+<p><b>Carried by:</b> (i) <code>filtered_mean</code> (CollapseFromObservation, Momentum; proved, review pending; not public) by substitution g := w, P₀ := p/Σp; the odds' form, ODDS-1, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L119"><code>odds_eq_share_of_physical_volume</code></a>. (ii) to (iv): card F-2 <code>odds_centre_offset_every_wave</code> of <code>force-gravity-overlap</code> (its statement fixed there for every factor w ≥ 0 with Σ p w &gt; 0; to state in Lean). Gravity's factor w &gt; 0 is an instance.</p>
+<div class="tw"><table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>the odds are p·w normalised (ODDS-1)</td><td>settled (THEORY_COMMON 2a); its premises P-AA-SAMPLE, P-WAVE-KEPT UNTRACED, tasks of <code>wf-born-rule</code></td><td>(i) to (iv)</td><td>no odds to take a centre of</td></tr>
+<tr><td>a force is this offset</td><td>DEFINITION, on the author's words (HINT, 30 November 2026)</td><td>3.1 is the force for every wave</td><td>3.1 stays mathematics; no force is named</td></tr>
+<tr><td>the places are M3,1's</td><td>DEFINITION of the class (3.2)</td><td>the offset is a displacement in M3,1</td><td>3.1 holds for any real vector space of places, which carries no force by 3.2</td></tr>
+</table></div></div>
+
+<div class="blk" id="p3-2"><h3>3.2 Where the centre is, where the overlap is</h3>
+<p><b>Statement (DEFINITION of the class).</b> The places x of 3.1 are places of M3,1's block. An option of the Collapse on an internal space (a value that Granularity admits) carries no place, and the odds on it are not offset: there is no centre on an internal space. The overlap is on the internal spaces (3.3). So the strong force, here, is 3.1's offset at M3,1's places, with a local factor w that an internal overlap sets (3.6). The Collapse's action on every internal space, among Granularity's options, stands beside it (<code>object-collapse</code> 3.5; registry 2.2): the two hold together, the Collapse acting on every dimension and the force, the offset of the centre, read in M3,1.</p>
+<p><b>Labels.</b> DEFINITION of the class, on the author's words (HINT): 13 November 2026, "The center is in m3,1"; 14 November 2026; 4 December 2026. That no draw and no centre inside an internal dimension is carried as the author's model: RL-893 (1). The Collapse on every space among Granularity's options: HINT (13 November, 30 November 2026; registry 2.2). No later word on file moves the centre (the searches are in the specification). The earlier placement of the force's places on an internal space's options, in <code>unify-strong</code>, rested on no derivation (UNTRACED) and now follows the author's word, with this said there.</p>
+</div>
+
+<div class="blk" id="p3-3"><h3>3.3 The overlap inside a whole (called)</h3>
+<p>For every real vector space V with a symmetric bilinear form B, Q(u) = B(u, u), and every finite family of shares u : ι → V:</p>
+<div class="eq">Q(Σ<sub>i</sub> u<sub>i</sub>) = Σ<sub>i</sub> Q(u<sub>i</sub>) + Σ<sub>i≠j</sub> B(u<sub>i</sub>, u<sub>j</sub>); &nbsp; for N equal shares, Q(N·u) = N² Q(u)</div>
+<p>so each of N equal shares carries Q(u) = Q(N·u)/N² of the whole's reading, and the cross terms carry (N² − N)/N² of it. <b>Carried by:</b> card S-3 <code>whole_reading_parts_plus_overlap</code> (held here; to state; its statement can be frozen now; pure mathematics). <b>Instances (I), each by substitution:</b> <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L240"><code>eps_add</code></a> (the electric space K_Q, coincident coherent contributions; reviewed); <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1139"><code>complete_cancellation</code></a> (the colour space K_C: E[a + c] = E[a] + E[c] + 2 Σ<sub>m</sub> M(νm)² Re(a<sub>m</sub> c̄<sub>m</sub>), and E[a + (−a)] = 0); <code>spin_third</code> (the spin space K_S, the thirds of a spin wave: u + u + u = b, a third's action is a ninth of the whole's; SPECIFIC by the number test, the thirds; an instance of the N-equal-shares line).</p>
+<p>On the class FACTOR with one support (ψ<sub>A</sub> = ψ<sub>B</sub>, ‖ψ‖ = 1), the overlap on a space is the internal pairing alone, ⟨u<sub>A</sub>, u<sub>B</sub>⟩, with no dependence on place (<code>geometry-where-when-what</code> 3.5, card c2; to state). That these cross terms are "the overlap": HINT; its definition is <code>geometry-where-when-what</code> 3.4's "the overlap, both cases" (a DEFINITION to write: inside a particle and between particles are two instances of one statement; the decomposition differs, the algebra does not). On file, "the overlap" has no definition in mathematics yet (<code>FIELDS.md</code> T-30).</p>
+<div class="tw"><table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>the reading on the space is quadratic in the wave</td><td>DEFINITION per space (the Forms, UNTRACED, selected)</td><td>the cross terms exist and add as stated</td><td>no cross term is defined on that space</td></tr>
+<tr><td>the shares add blockwise (PARTS-ADD)</td><td>DEFINITION</td><td>Σ u<sub>i</sub> is the whole</td><td>no decomposition to read</td></tr>
+<tr><td>FACTOR with one support</td><td>UNTRACED (GEO-X-11)</td><td>the overlap is ⟨u<sub>A</sub>, u<sub>B</sub>⟩, the same at every place</td><td>the overlap is GEO.compare's integral over M3,1 and the space</td></tr>
+</table></div></div>
+
+<div class="blk" id="p3-4"><h3>3.4 Confinement without a force (called)</h3>
+<p>(i) For every u, d ∈ ℤ and every x : Fin 7 → ℝ with x 0 = (2u − d)/3: the trip waves exist exactly when 3 ∣ u + d, and DSpace(turnFactor ∘ x) ⟺ 3 ∣ u + d and the other six turn factors equal one (<code>separated_electric</code>; proved; not public). Verdict under the proof gate: SPECIFIC by the number test (Fin 7, the thirds, s = 1), and an INSTANCE of D-SPACE over every finite set of spaces, <code>attr-standing-waves</code> card C3's first equivalence, once that card stands; the result itself, for every u, d, x, is unchanged.</p>
+<p>(ii) DSpace ⟹ DJoint (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainReadings.lean#L68"><code>dSpace_imp_dJoint</code></a>); DJoint ∧ ¬DSpace ⟺ Σx ∈ ℤ and some x<sub>i</sub> ∉ ℤ (<code>seven_returns</code>); for ¬(3 ∣ n) the pair (n/3, −n/3, 0, …) is DJoint and not DSpace (<code>joint_support</code>); with a negative electric return, precisely the half-integer colour lines restore joint closure (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean#L190"><code>electric_colour_joint_only</code></a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean#L176"><code>colour_line_sign</code></a>: turnFactor m equals −1 exactly when m ∈ ℤ + 1/2).</p>
+<p>(iii) For a finite set of options with a pass test, share b ≥ 0 and odds as the Collapse's own: 0 &lt; odds(o) ⟺ passes o ∧ b o ≠ 0, and the odds over the passing options add to one (<code>positive_odds_iff</code>, <code>surviving_odds_sum_one</code>; proved; not public). With passes := DSpace, a separated share with ¬(3 ∣ u + d) has zero odds: card S-1 <code>lone_share_odds_zero</code> (held here; to state; its statement can be frozen now), whose two steps are the proved theorems above.</p>
+<p>(iv) For colour wholes S, T prepared apart on disjoint supports, the sum of their colour energies has derivative zero in the separation (<code>free_colour</code>; proved; not public), and the free separation work over every interval is zero (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L438"><code>free_separation_work</code></a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1435"><code>free_separation_closed</code></a>). The proofs are <code>simp</code> and a constant's derivative: they state what the premise gives.</p>
+<p><b>Which space carries the strong-force reading is not yet understood</b> (UNI-37: "derive which space carries the strong-force reading"). On file the lone third is excluded by its own <b>electric</b> whole turn (K_Q); K_C enters only through D-JOINT and through complete cancellation. Which domain is physical, D-SPACE or D-JOINT, is not yet understood (<code>PRINCIPLES_DRAFT_v0.6.md</code>, F1 level 2; EP-12). The triality 3 ∣ u + d is held by <code>quark-attributes</code> c2.</p>
+<div class="tw"><table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>the whole-turn test (Q = n s*)</td><td>DERIVED on G1 and the standing-wave axiom; s* anchored (registry 3.1)</td><td>(i), (ii)</td><td>no test to fail</td></tr>
+<tr><td>DSpace, DJoint</td><td>DEFINITION</td><td>(ii), (iii)</td><td>—</td></tr>
+<tr><td>PRODUCT-RETURN</td><td>UNTRACED as physics</td><td>(ii)</td><td>DJoint is not tied to the spaces' returns</td></tr>
+<tr><td>the shares' charges in thirds</td><td>OBSERVED inputs (SA-8: the nucleons and the Δ quartet)</td><td>x 0 = (2u − d)/3</td><td>(i) holds for every u, d, x; only the reading as quarks needs it</td></tr>
+<tr><td>the chance premises of the Collapse's own odds (merge, non-negative, certain)</td><td>UNTRACED (THEORY_COMMON 2a)</td><td>(iii)</td><td>the odds are not fixed as shares</td></tr>
+<tr><td>passes := DSpace</td><td>which domain is physical: not yet understood</td><td>(iii): zero odds</td><td>with passes := DJoint, a third whose opposite phase another space carries passes ((ii), <code>joint_support</code>)</td></tr>
+<tr><td>the C-loop premise (CC-P01 to CC-P03)</td><td>UNTRACED</td><td>(iv)</td><td>(iv) is not carried</td></tr>
+</table></div></div>
+
+<div class="blk" id="p3-5"><h3>3.5 One support, the whole's centre</h3>
+<p><b>Statement.</b> For every real normed space of places E′, every measure ν, every factor u, every map of places ψ, every density ρ and every c ≠ 0, with centre<sub>u,ψ</sub>(ρ) = (∫ uρ dν)⁻¹ ∫ (uρ) ψ dν:</p>
+<div class="eq">centre<sub>u,ψ</sub>(c·ρ) = centre<sub>u,ψ</sub>(ρ)</div>
+<p>Hence, for every whole with density ρ ≥ 0 on M3,1's block, every decomposition with ONE-SUPPORT (ρ<sub>k</sub> = c<sub>k</sub>ρ, c<sub>k</sub> ≥ 0), every local factor w and every observer whose readings convert by a real factor: for every k with c<sub>k</sub> &gt; 0, with u := w (times the observer's factor), centre<sub>w</sub>(ρ<sub>k</sub>) = centre<sub>w</sub>(ρ): the share's odds centre is the whole's; with u := 1, its own centre is the whole's. So every share's offset equals the whole's, and the offset between any two shares is zero, for every local factor. The finite options of 3.1 are the case ν = Σ δ<sub>x<sub>i</sub></sub>. The identity holds with no further hypothesis; its reading as a centre needs 0 &lt; ∫ρw dν &lt; ∞ and ∫‖x‖ρw dν &lt; ∞.</p>
+<p><b>Carried by:</b> <code>centre_smul</code> (<code>geometry-where-when-what</code>'s checked derivation <a href="../geometry-where-when-what/derive/DERIVE-APART.md">DERIVE-APART</a>, 3.3 (b): "centre(cρ) = centre(ρ) for every c ≠ 0, every factor and every map of places, which is c1 <code>share_centre_eq_whole_centre</code> with a factor and a map of places"; compiled in that derivation's scratch, checked AGREE in <a href="../geometry-where-when-what/reviews/CHECK-DERIVE-APART.md">CHECK-DERIVE-APART</a>; not public). Frozen in its contrapositive form: <a class="lf" href="../../freeze_cores/Round3_ApartCore.lean"><code>distinct_own</code></a> (frozen, line 91) (AP-1 (b): distinct centres, for every factor and every map of places, imply own histories). Card c1 widened (with a factor and a map of places) is the Lean to write; not a new proof (G2). That one support is the same relation for every observer whose factor is real and not zero at every event: <a class="lf" href="../../freeze_cores/Round3_ApartCore.lean"><code>oneSupport_factor</code></a> (frozen, line 106) (AP-2).</p>
+<div class="tw"><table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>ONE-SUPPORT: the shares share the whole's density on M3,1 up to a positive factor</td><td>UNTRACED (<code>geometry-where-when-what</code> 3.6 (i), GEO-X-11), with the author's words beside it (HINT, 30 November 2026)</td><td>every share's offset is the whole's; none between the shares</td><td>each share's offset is 3.1 at its own density (3.7)</td></tr>
+<tr><td>ρ·w is the odds density</td><td>ODDS-1, settled</td><td>the centre with u := w is the odds centre</td><td>the identity stays mathematics</td></tr>
+<tr><td>0 &lt; ∫ρw dν &lt; ∞, ∫‖x‖ρw dν &lt; ∞</td><td>mathematics (for the reading as a centre)</td><td>the centres are points of M3,1</td><td>the identity still holds, by the convention of the integral</td></tr>
+</table></div></div>
+
+<div class="blk" id="p3-6"><h3>3.6 Target and stop</h3>
+<p><b>Target.</b> For every arrangement of wholes and shares, the local factor w(x) at every place of their supports, as a function of the overlap 𝒪 (<code>geometry-where-when-what</code> 3.5: 𝒪<sub>ab</sub> = ∫<sub>D</sub> ⟨C<sub>a</sub>, C<sub>b</sub>⟩ dν, D the places of M3,1 with the space's fibre over each) on every internal space; then 3.1's offset.</p>
+<p><b>Route R1, through the amount of energy.</b> 𝒪 → its energy E<sub>𝒪</sub> (GAP OVERLAP-ENERGY: no route on file) → its rest-energy equivalent as an entry of the complete amount (A3.1, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Source.lean#L130"><code>complete_amount</code></a>; where it sits: d3, set aside by the author's word) → law (T) gives f (Document 6, 3.2 (iii); DERIVED on L1, HINT, and L5, OBSERVED) → w = 1/f (card C2 of <code>force-gravity-overlap</code>; the bridge, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a>) → 3.1. This is W-2's chain (<code>unify-weak</code>), written there for the waves of N particles; inside a whole it is the same statement at the decomposition inside a particle. In form, R1 is an instance of F-2 with C2 by substitution, with no card of its own, and "The instance is the same for every force whose entries enter law (T)" (<a href="../force-electrostatic-overlap/derive/DERIVE-LOCAL-FACTOR.md">DERIVE-LOCAL-FACTOR</a>, LF-0, checked and fixed, written there for the electric entries). What the instance does not carry: the overlap's energy as a function of the arrangement, and where its rest-energy equivalent sits.</p>
+<p class="au">The author's words beside R1 (HINT). The author (1 December 2026): "<span class="aq">Overlaps cause higher curvature. So, we NEED an overlap.</span>" The author (1 December 2026): "<span class="aq">It means that we've reduced the problem of the strong and weak nuclear forces to finding a curvature that overlaps.</span>" The author (3 December 2026): "<span class="aq">we just know that the curvature is determined by the potential energy's rest-energy equivalent</span>" The author (16 November 2026, for charge): "<span class="aq">When you separate it, the particles start having a  projection into an internal space that is effected by gravity (m3,1).</span>"</p>
+<p><b>Route R2, through a measure on the internal space that changes along M3,1.</b> dμ<sub>a</sub> depending on x (X-m NOT FIXED; <code>geometry-where-when-what</code> 3.2 (vi)). Under <code>InternalIndependent</code> (Ownership.lean, line 73; the formal reading of the author's word of 30 November 2026, HINT) it does not, and R2 gives no factor that differs from place to place. On file, written for K_Q and K_E (DERIVE-LOCAL-FACTOR, LF-9, checked and fixed): on FACTOR with SEPARATE (both UNTRACED) the odds over places and internal outcomes have the M3,1 marginal |ψ(x)|²·∫‖χ‖² dμ<sub>a</sub>(x), a common factor wherever the internal measure is the same at every place, and every Form on file has a measure that is the same over every event (FREEZE-GEO-DEFS D3); under INT-VOL (UNTRACED: the odds on an internal space read its physical size at the place), K_G's size would give a factor that depends on the place. Its colour instance is task a3's.</p>
+<p class="au">The author's words beside R2 (HINT). The author (27 November 2026): "<span class="aq">Show how the strong and weak nuclear force arise form the overlap (curvature in the internal dimensions).</span>" The author (30 November 2026): "<span class="aq">curvature is a function of m3,1 not m3,m1,&lt;internal spaces&gt;</span>" The author (3 December 2026): "<span class="aq">It's just the mathematical definition of curvature on m3,1.</span>" The author (30 November 2026): "<span class="aq">I think the internal dimensions are largely uneffected by GR.</span>" The later words lead where the mathematics does not reach (<code>geometry-where-when-what</code> 3.2 (v)).</p>
+<p><b>On one support,</b> 3.5 gives no offset between the shares under either route, whatever factor the route makes.</p>
+<p><b>Not yet understood.</b> The local factor that an internal overlap sets at M3,1's places (<code>force-carrying-excitation</code> n1, for every force; <code>FIELDS.md</code> T-30); which internal space or spaces carry it (3.4). Its one holder: card F-6 <code>overlap_gives_clock_rate</code> of <code>force-gravity-overlap</code> (the clock-rate case, where the factor is defined; cannot be frozen). Its inside instance: card S-5 <code>strong_overlap_local_factor</code> (held here; cannot be frozen). "the exact data will be provided with the output of lean proof strong_overlap_local_factor."</p>
+</div>
+
+<div class="blk" id="p3-7"><h3>3.7 The distance branch (the other answer of A2; cited)</h3>
+<p>A distance between the centres of two shares, for any factor and any map of places, needs each to have a history of its own on M3,1, that is, no positive number c makes the density of one equal to c times the density of the other at every event (<a class="lf" href="../../freeze_cores/Round3_ApartCore.lean"><code>distinct_own</code></a> (frozen, line 91)). A history of its own does not give a distance: for every measure, factor and map of places, every density has partner densities with their own histories and the same centre (DERIVE-APART 3.3, class (β), checked exactly; whether these are densities of shares is not shown). No file constructs a share's own history (<code>geometry-where-when-what</code> 3.6 (ii); GEO-M3-4 MISSING).</p>
+<p>With histories of their own, each share's offset is 3.1 at its own share's options, with 3.6's factor, and in general it differs from share to share. An offset per collapse becomes an acceleration only through card F-4 <code>acceleration_from_offset</code> of <code>force-gravity-overlap</code> (not yet understood there: its b2). A range is a length, and needs "what small is" (the author's question A7).</p>
+<p>The separation comparison for wholes (<code>geometry-where-when-what</code> a2) is derived and checked: under each of the four candidates that specification lists, the comparison lies within own histories on M3,1, and a family with two distinct daughters on one support is never a candidate (<a class="lf" href="../../freeze_cores/Round3_ApartCore.lean"><code>not_candidate_of_one_supportW</code></a> (frozen, line 212)); whether the comparison equals own histories is not yet shown (DERIVE-APART, items 2 and 7).</p>
+</div>
+
+<div class="blk" id="p3-8"><h3>3.8 At once; no carrier needed (called)</h3>
+<p>Each offset acts at once (A3.4). What acts just after a change is fixed by the arrangement at that moment (Document 5, Theorem A and Corollary A1, on its hypotheses H1 to H4; <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L484"><code>at_once_from_energy</code></a>, reviewed). Every delayed law breaks the amount of energy after a change the earlier state does not fix, wherever that change alters, by more than one common acceleration, what the present arrangement gives the parts of another body (Theorem B; <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L595"><code>delayed_law_breaks_energy</code></a>, reviewed); its main hypothesis H1, that only the bodies and light hold energy with the potential energy a function of the places at that moment, is a HYPOTHESIS. A force needs no carrier (<code>FIELDS.md</code> F-9: "None needed").</p>
+<p>Whether the colour overlaps emit any whole is <code>particle-gluon</code> g1, the colour instance of <code>force-carrying-excitation</code> n4. If one is emitted and taken up, card X-2 <code>holders_inventory_across_collapses</code> of that document accounts for it across emission, flight and taking up (on HOLD, a HYPOTHESIS). The author's "<span class="aq">Agreed.</span>" of 13 November 2026, to the sentence put to him "A force needs a force-carrying particle, and that particle has to be an admissible standing wave. A force that cannot make one does nothing, and is not observed.", reads two ways (<code>force-carrying-excitation</code> R1). The author (13 November 2026): "<span class="aq">Maybe these forces can't exist because they can't form a force carrying particle and granularity removes them in collapse.</span>" Reading (i), the force made by an excitation in flight, is excluded wherever Theorem B's condition holds. Reading (ii), that every force goes with wholes its overlaps can emit and take up, is n4: not yet understood. The number of independent colour exchanges: <code>unify-strong</code> B-6.</p>
+</div>
+</section>
+<section id="s4">
+<h2><span class="n">4</span>The Lean proof chain</h2>
+<p class="note">The function cards, short: inputs (what Lean takes as hypotheses), output (what is proved), pseudo code (each line an include, a call of a named function, or a gap). The cards held here are given in full in <a href="#appxC">Appendix C</a>. The numbering runs in step with Sections 2 and 3: 4.k serves point k. In the order of writing: F-2, c1 widened, S-3, S-1; then the cards that stop (W-2, F-6, S-5); F-4 for the distance branch only.</p>
+
+<div class="card" id="c4-1"><h4>4.1 · F-2 <code>odds_centre_offset_every_wave</code> (called; held by <code>force-gravity-overlap</code>) · for 3.1</h4>
+<dl><dt>Inputs</dt><dd>ι finite; p ≥ 0 with Σp &gt; 0; w ≥ 0 with Σ p w &gt; 0; x : ι → E, E a real vector space.</dd>
+<dt>Output</dt><dd>3.1 (i) to (iv); (iv) with the hull over {x<sub>i</sub> : p<sub>i</sub> w<sub>i</sub> &gt; 0}.</dd>
+<dt>Pseudo code</dt><dd>1 include the odds definition. 2 (i): the algebra of <code>filtered_mean</code> (proved), restated in its root. 3 (ii): the covariance is zero. 4 (iii): Σ<sub>i</sub>Σ<sub>j</sub> p<sub>i</sub>p<sub>j</sub>(n·x<sub>i</sub> − n·x<sub>j</sub>)(w<sub>i</sub> − w<sub>j</sub>) ≥ 0. 5 (iv): <code>Finset.centerMass_mem_convexHull</code>.</dd>
+<dt>Status</dt><dd><span class="pill op">to state</span> its statement can be frozen now; (i) is carried today by <code>filtered_mean</code>.</dd></dl></div>
+
+<div class="card" id="c4-2"><h4>4.2 · No card · for 3.2</h4>
+<p>3.2 is a DEFINITION of the class (the places of 3.1 are M3,1's), on the author's words; no Lean proof carries it and none is needed.</p></div>
+
+<div class="card" id="c4-3"><h4>4.3 · S-3 <code>whole_reading_parts_plus_overlap</code> (held here) · for 3.3</h4>
+<dl><dt>Inputs</dt><dd>V a real vector space; B symmetric bilinear; Q(u) = B(u, u); u : ι → V, ι finite.</dd>
+<dt>Output</dt><dd>Q(Σu<sub>i</sub>) = ΣQ(u<sub>i</sub>) + Σ<sub>i≠j</sub>B(u<sub>i</sub>, u<sub>j</sub>); for N equal shares Q(N·u) = N²Q(u).</dd>
+<dt>Pseudo code</dt><dd>1 search Mathlib for a sum lemma on quadratic maps first (a call chain is expected). 2 else bilinearity, <code>Finset.sum_mul_sum</code>, split the diagonal. 3 N equal shares by substitution.</dd>
+<dt>Status</dt><dd><span class="pill op">to state</span> pure mathematics; its statement can be frozen now. Instances on file: <code>eps_add</code>, <code>complete_cancellation</code>, <code>spin_third</code>.</dd></dl></div>
+
+<div class="card" id="c4-4"><h4>4.4 · S-1 <code>lone_share_odds_zero</code> (held here) · for 3.4 (iii)</h4>
+<dl><dt>Inputs</dt><dd>u d : ℤ with ¬(3 ∣ u + d); x : Fin 7 → ℝ with x 0 = (2u − d)/3; an option set with passes := DSpace; b ≥ 0; the chance premises.</dd>
+<dt>Output</dt><dd>the odds of that option are zero.</dd>
+<dt>Pseudo code</dt><dd>1 <code>separated_electric</code> gives ¬DSpace x. 2 <code>positive_odds_iff</code> with passes := DSpace gives ¬(0 &lt; odds). 3 odds ≥ 0, so odds = 0.</dd>
+<dt>Status</dt><dd><span class="pill op">to state</span> its statement can be frozen now (it names D-SPACE in its hypothesis); its two steps are proved. It reads against textbook physics (confinement from Granularity's options, not from a force).</dd></dl></div>
+
+<div class="card" id="c4-5"><h4>4.5 · c1 widened: <code>centre_smul</code>, frozen as <code>distinct_own</code> (called; held by <code>geometry-where-when-what</code>) · for 3.5</h4>
+<dl><dt>Inputs</dt><dd>a measurable space of events with a measure ν; a factor u; a map of places ψ into a real normed space; a density ρ; c ≠ 0.</dd>
+<dt>Output</dt><dd>centre<sub>u,ψ</sub>(c·ρ) = centre<sub>u,ψ</sub>(ρ); frozen in the form: distinct centres for (u, ψ) imply own histories (no positive c with ρ′ = cρ).</dd>
+<dt>Pseudo code</dt><dd>1 unfold the centre: (∫ uρ dν)⁻¹ • ∫ (uρ)•ψ dν. 2 take c out of both integrals. 3 cancel c ≠ 0 (the case ∫uρ = 0 included).</dd>
+<dt>Status</dt><dd><span class="pill ok">checked derivation</span> <span class="pill ok">frozen</span> <code>centre_smul</code> compiled in DERIVE-APART's scratch and checked; <code>distinct_own</code> frozen; the library card c1 widened is to write.</dd></dl></div>
+
+<div class="card" id="c4-6"><h4>4.6 · The stop: W-2 <code>factor_from_internal_overlap</code> → F-6 <code>overlap_gives_clock_rate</code> → S-5 <code>strong_overlap_local_factor</code> · for 3.6</h4>
+<dl><dt>Inputs</dt><dd>the waves on M3,1 and every internal space; the overlap 𝒪 (a DEFINITION to write); its energy's rest-energy equivalent at each place as an entry of the complete amount; law (T).</dd>
+<dt>Output</dt><dd>the local factor w at every place where the waves overlap, as a function of 𝒪; then 3.1's offset there.</dd>
+<dt>Pseudo code</dt><dd>1 write 𝒪 on M3,1 and on each internal space. 2 its energy E<sub>𝒪</sub> as a function of 𝒪: GAP OVERLAP-ENERGY (no route on file). 3 law (T) with E<sub>𝒪</sub>/C² among the amounts gives f (Document 6's superposition; its Lean to come). 4 w = 1/f (card C2).</dd>
+<dt>Status</dt><dd><span class="pill st">cannot be frozen</span> F-6 is the one holder (<code>force-gravity-overlap</code>); W-2 (<code>unify-weak</code>) and S-5 (held here) cite it. "the exact data will be provided with the output of lean proof strong_overlap_local_factor."</dd></dl></div>
+
+<div class="card" id="c4-7"><h4>4.7 · F-4 <code>acceleration_from_offset</code> (called; held by <code>force-gravity-overlap</code>; the distance branch only) · for 3.7</h4>
+<dl><dt>Inputs</dt><dd>the centres per collapse; the offset of F-2; the tick; the width of the wave.</dd>
+<dt>Output</dt><dd>the acceleration an offset per collapse gives.</dd>
+<dt>Pseudo code</dt><dd>its GAP lines are held there (<code>P-TICK2</code>, <code>P-SPREAD-TICK</code>, <code>P-LOCAL-READ</code>).</dd>
+<dt>Status</dt><dd><span class="pill st">cannot be frozen</span> "the exact data will be provided with the output of lean proof acceleration_from_offset."</dd></dl></div>
+
+<div class="card" id="c4-8"><h4>4.8 · At once, and the inventory across collapses (called) · for 3.8</h4>
+<dl><dt>Inputs</dt><dd>Document 5's hypotheses H1 to H4 (Theorem A); H1 and U (Theorem B).</dd>
+<dt>Output</dt><dd>what acts just after a change is fixed by the arrangement at that moment; every delayed law breaks the amount of energy, under Theorem B's condition.</dd>
+<dt>Pseudo code</dt><dd>calls: <code>at_once_from_energy</code>, <code>delayed_law_breaks_energy</code>; card X-2 <code>holders_inventory_across_collapses</code> of <code>force-carrying-excitation</code> (to state) for an excitation, if any.</dd>
+<dt>Status</dt><dd><span class="pill ok">reviewed</span> (AtOnce.lean, REV-11); X-2 <span class="pill op">to state</span>.</dd></dl></div>
+</section>
+<section id="s5">
+<h2><span class="n">5</span>The Lean proofs: links and status</h2>
+<p class="note">Links open the public files at their release tags (lean-proofs at <code>gr-site-v2.26.0</code>; particle-reconstruction-lean-proofs at <code>v1.2.0</code>) or the index repository's working copy of a frozen statement. A statement that is not public says so; no link is made up. Status words: PROVED (with its review, where one is done), FROZEN (the statement fixed before it is proved), CHECKED (in a derivation's independent check), TO STATE, CANNOT BE FROZEN (it waits on a gap).</p>
+<div class="tw"><table id="t5">
+<tr><th>Point</th><th>Lean</th><th>Status</th><th>Gap, and the plan to close it</th></tr>
+<tr><td>5.1</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L119"><code>odds_eq_share_of_physical_volume</code></a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L198"><code>odds_gt_flat_iff</code></a></td><td><span class="pill ok">PROVED</span> review pending</td><td>an independent review (<code>force-gravity-overlap</code> a8)</td></tr>
+<tr><td>5.1</td><td><code>filtered_mean</code> (CollapseFromObservation, Momentum.lean, line 161)</td><td><span class="pill ok">PROVED</span> review pending; not public</td><td>a review; public with the library's next release</td></tr>
+<tr><td>5.1</td><td>F-2 <code>odds_centre_offset_every_wave</code></td><td><span class="pill op">TO STATE</span></td><td>freeze, then the Lean writer of its root (<code>force-gravity-overlap</code> a2)</td></tr>
+<tr><td>5.2</td><td>none (a DEFINITION of the class)</td><td>—</td><td>—</td></tr>
+<tr><td>5.3</td><td>S-3 <code>whole_reading_parts_plus_overlap</code></td><td><span class="pill op">TO STATE</span> held here</td><td>freeze now; pure mathematics; then a check (task a10)</td></tr>
+<tr><td>5.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L240"><code>eps_add</code></a></td><td><span class="pill ok">PROVED</span> reviewed</td><td>—</td></tr>
+<tr><td>5.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1139"><code>complete_cancellation</code></a></td><td><span class="pill ok">PROVED</span></td><td>an independent review</td></tr>
+<tr><td>5.3</td><td><code>spin_third</code> (ParticlePatterns, Confinement.lean, line 150)</td><td><span class="pill ok">PROVED</span> not public; SPECIFIC (thirds)</td><td>its general form is S-3's line for N equal shares</td></tr>
+<tr><td>5.4</td><td><code>separated_electric</code> (Confinement.lean, line 94); <code>seven_returns</code> (line 235); <code>joint_support</code> (line 250)</td><td><span class="pill ok">PROVED</span> not public; SPECIFIC (Fin 7, thirds)</td><td>the general form is <code>attr-standing-waves</code> card C3 <code>domain_tests_general</code> (to state)</td></tr>
+<tr><td>5.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainReadings.lean#L68"><code>dSpace_imp_dJoint</code></a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean#L190"><code>electric_colour_joint_only</code></a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean#L176"><code>colour_line_sign</code></a></td><td><span class="pill ok">PROVED</span></td><td>an independent review</td></tr>
+<tr><td>5.4</td><td><code>positive_odds_iff</code>, <code>surviving_odds_sum_one</code> (CollapseFromObservation, DefinedOptions.lean, lines 216, 221)</td><td><span class="pill ok">PROVED</span> not public</td><td>the chance premises are <code>wf-born-rule</code>'s tasks</td></tr>
+<tr><td>5.4</td><td>S-1 <code>lone_share_odds_zero</code></td><td><span class="pill op">TO STATE</span> held here</td><td>freeze now; first check that one Lean package sees both files it imports (task a9)</td></tr>
+<tr><td>5.4</td><td><code>free_colour</code> (Forces, ElectricDistance.lean, line 470)</td><td><span class="pill ok">PROVED</span> not public</td><td>on the C-loop premise (UNTRACED)</td></tr>
+<tr><td>5.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L438"><code>free_separation_work</code></a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L1435"><code>free_separation_closed</code></a></td><td><span class="pill ok">PROVED</span></td><td>on the C-loop premise (UNTRACED)</td></tr>
+<tr><td>5.5</td><td><code>centre_smul</code> (DERIVE-APART's scratch)</td><td><span class="pill ok">CHECKED</span> not public</td><td>card c1 widened, to write (<code>geometry-where-when-what</code>)</td></tr>
+<tr><td>5.5</td><td><a class="lf" href="../../freeze_cores/Round3_ApartCore.lean"><code>distinct_own</code></a> (frozen, line 91); <a class="lf" href="../../freeze_cores/Round3_ApartCore.lean"><code>oneSupport_factor</code></a> (frozen, line 106)</td><td><span class="pill ok">FROZEN</span></td><td>to prove as frozen</td></tr>
+<tr><td>5.6</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Source.lean#L130"><code>complete_amount</code></a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a></td><td><span class="pill ok">PROVED</span> reviewed</td><td>—</td></tr>
+<tr><td>5.6</td><td>C2 <code>local_factor_is_inverse_clock</code> (<code>force-gravity-overlap</code>)</td><td><span class="pill op">TO STATE</span> a call chain</td><td>freeze now (<code>force-gravity-overlap</code> a3)</td></tr>
+<tr><td>5.6</td><td>W-2 <code>factor_from_internal_overlap</code>; F-6 <code>overlap_gives_clock_rate</code>; S-5 <code>strong_overlap_local_factor</code></td><td><span class="pill st">CANNOT BE FROZEN</span></td><td>waits on OVERLAP-QUANTITY and OVERLAP-ENERGY (no route on file), and on task a3 here; F-6 also on <code>force-gravity-overlap</code>'s b1 and b3</td></tr>
+<tr><td>5.7</td><td><a class="lf" href="../../freeze_cores/Round3_ApartCore.lean"><code>not_candidate_of_one_supportW</code></a> (frozen, line 212)</td><td><span class="pill ok">FROZEN</span></td><td>to prove as frozen</td></tr>
+<tr><td>5.7</td><td>F-4 <code>acceleration_from_offset</code></td><td><span class="pill st">CANNOT BE FROZEN</span></td><td>waits on <code>force-gravity-overlap</code> b2 and a5; here only if A2's answer is a distance</td></tr>
+<tr><td>5.8</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L484"><code>at_once_from_energy</code></a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L595"><code>delayed_law_breaks_energy</code></a></td><td><span class="pill ok">PROVED</span> reviewed (REV-11)</td><td>—</td></tr>
+<tr><td>5.8</td><td>X-2 <code>holders_inventory_across_collapses</code> (<code>force-carrying-excitation</code>)</td><td><span class="pill op">TO STATE</span></td><td>freeze now, at its holder</td></tr>
+<tr><td>E4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Circumstances.lean#L419"><code>fixed_amount_conserved_iff_fdr_zero</code></a></td><td><span class="pill ok">PROVED</span> reviewed (REV-11B)</td><td>—</td></tr>
+</table></div>
+<p class="note">The stub <code>Proofs/General/ForceFromOdds.lean</code> ("to state") is held by <code>force-gravity-overlap</code>: its offset part is F-2 and its acceleration part is F-4. It is cited, not imported: the two Lean roots do not share definitions.</p>
+</section>
+<section id="s6">
+<h2><span class="n">6</span>Definitions</h2>
+<dl class="hdr" id="defs">
+<dt>The Geometry</dt><dd>The approved line, word for word: <b>Geometry = M³ + M¹ + K_Q + K_S + K_C + K_F + K_I + K_G + K_E</b> (DEFINITION). The author (2 December 2026): "<span class="aq">Yes, that's good.</span>" The "+" claims no product of spaces, no shared metric and no coupling. The angle between any two spaces is not yet defined (GEO-X-17 MISSING). The base gives an internal space no size in M3,1: the metric it induces on a fibre is zero (GEO-X-3).</dd>
+<dt>M3,1 and its block</dt><dd>Events x = (t, <b>x</b>) ∈ ℝ × ℝ³ (A1; GEO-M3-1, GEO-T-1). E: the block of distance coordinates, in the units of a named observer (A3.2). The moment shared by separated bodies is MISSING (COL-10), so "at one moment" is on the clock of a named observer.</dd>
+<dt>Clock rate f</dt><dd>The rate of the clock of the observer on a platform at a place, in the units of the observer at infinite distance; an energy E read at a place comes to f·E in those units (A3.2).</dd>
+<dt>Granularity's options</dt><dd>The values that Granularity admits on each space. The Collapse chooses only among them (registry 2.2).</dd>
+<dt>Odds (ODDS-1)</dt><dd>odds<sub>i</sub> = p<sub>i</sub>w<sub>i</sub> / Σ<sub>j</sub> p<sub>j</sub>w<sub>j</sub>: the share of physical volume (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L119"><code>odds_eq_share_of_physical_volume</code></a>). The Collapse's own odds on a set of options with a pass test: <code>DefinedOptions</code>, with its chance premises.</dd>
+<dt>Local factor w</dt><dd>The physical volume per unit of grid volume at a place (w = √det h, GEO-X-19), into which every curvature enters. For gravity, where the family carrying A's factor shares a time with the observers on platforms: w = 1/f (card C2).</dd>
+<dt>Centre, own centre, offset</dt><dd>c = Σp x / Σp (the wave's own centre); centre(p, w) = Σ odds<sub>i</sub> x<sub>i</sub> (the centre of the odds); offset = centre(p, w) − c. For a density with a measure: centre<sub>u,ψ</sub>(ρ) = (∫uρ dν)⁻¹ ∫(uρ)ψ dν, with u a factor and ψ a map of places.</dd>
+<dt>E<sub>p</sub>, Cov<sub>p</sub></dt><dd>E<sub>p</sub>[g] = Σ p g / Σ p; Cov<sub>p</sub>(x, w) = E<sub>p</sub>[w x] − E<sub>p</sub>[w] E<sub>p</sub>[x].</dd>
+<dt>A force</dt><dd>The offset of the centre of the odds from the wave's own centre (DEFINITION, on the author's words of 30 November 2026). Never energy released or stored; a gradient of a pair energy is an IMPORT.</dd>
+<dt>Whole</dt><dd>Whole g test z ⟺ Complete g test z (<code>Decay.lean</code>, line 64: at every frame every value allowed, every registered cycle a whole turn, every reading admitted, and the turn test).</dd>
+<dt>Shares, decomposition</dt><dd>z = Σ<sub>k</sub> z<sub>k</sub> blockwise over a finite index, each block's values in a real vector space (PARTS-ADD: DEFINITION).</dd>
+<dt>Inside a particle; between particles</dt><dd>Inside(z; z<sub>k</sub>, z<sub>l</sub>) ⟺ k ≠ l, z = Σ z<sub>j</sub> and Whole z. Between(y<sub>i</sub>, y<sub>j</sub>) ⟺ Whole y<sub>i</sub> ∧ Whole y<sub>j</sub> ∧ apart(y<sub>i</sub>, y<sub>j</sub>), apart the Geometry's separation comparison. Both are DEFINITIONS to write at <code>geometry-where-when-what</code> 3.4.</dd>
+<dt>ONE-SUPPORT</dt><dd>The density of one is a positive multiple of the density of the other at every event: ∃ c &gt; 0, ρ′ = cρ (<code>OneSupport</code>, frozen definitions of DERIVE-APART 3.9). For a whole and its shares: ρ<sub>k</sub> = c<sub>k</sub>ρ. As physics: UNTRACED.</dd>
+<dt>Own histories</dt><dd>The complement of ONE-SUPPORT: no positive number c makes the density of one equal to c times the density of the other at every event (<code>OwnHistories</code>).</dd>
+<dt>The overlap</dt><dd>On each internal space whose reading Q is quadratic in the wave: the cross terms B(z<sub>k</sub>, z<sub>l</sub>) of S-3 (a DEFINITION to write at <code>geometry-where-when-what</code> 3.4). Its data on a space a: 𝒪<sub>ab</sub> = ∫<sub>D</sub> ⟨C<sub>a</sub>[s<sub>a</sub>](y), C<sub>b</sub>[s<sub>b</sub>](y)⟩<sub>y</sub> dν(y) (GEO.compare's type, GEO-E08), with D the places of M3,1 and the fibre over each, dν = dV(x) dμ<sub>a</sub>(y) (a DEFINITION to write).</dd>
+<dt>FACTOR; SEPARATE; InternalIndependent</dt><dd>FACTOR: a whole's wave on space a over M3,1 is a product ψ(x)u(y), with μ<sub>a</sub> not depending on x (UNTRACED; <code>geometry-where-when-what</code> 3.5, c2). SEPARATE: one map on M3,1 and one on each space (UNTRACED; the hidden choice named at <code>object-collapse</code> 3.5). <code>InternalIndependent</code> (Ownership.lean, line 73): at every internal point the internal metric and the internal curvature are the same at every place of M3,1 (the internal half of the formal reading of the author's word of 30 November 2026, HINT).</dd>
+<dt>Turn factor; D-SPACE; D-JOINT</dt><dd>turnFactor x = exp(2πix). DSpace u: every space's return is one. DJoint U: the joint return of the whole is one. PRODUCT-RETURN: the joint return is the product of the spaces' returns (UNTRACED as physics). The whole-turn test: a reading is a whole multiple of the anchored unit (DERIVED on G1 and the standing-wave axiom).</dd>
+<dt>The complete amount (A3.1)</dt><dd>Every form of energy added in once, every potential energy included; the total is the same at every moment (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Source.lean#L130"><code>complete_amount</code></a>).</dd>
+<dt>A3.2 to A3.4</dt><dd>A3.2: a reading belongs to the observer who makes it. A3.3: each observer's law of gravity holds the amount as that observer reads it, f·m = 𝓜. A3.4: momentum is conserved at every moment, and every change acts at once.</dd>
+<dt>Law (T)</dt><dd>K(V) = G·𝓜<sub>inside</sub>(V) for every bounded region V at a moment (Document 6, 3.2 (iii)); it fixes the clock rate f from the amounts.</dd>
+<dt>The bridge</dt><dd>Between any places P and Q: Γ = exp(−W/C²), W the integral of f · dr between them, is the ratio of the clock rates and of the amounts read, and the factor of the rulers along the relative motion (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a>).</dd>
+<dt>Observers on a platform</dt><dd>Observers held at a place, each with its own clock rate and its own rulers; every amount on this page is named with the observer who reads it.</dd>
+</dl>
+</section>
+<section id="s7">
+<h2><span class="n">7</span>Everything else</h2>
+
+<h3 id="s7-1">7.1 The derivation in outline, each step with its carrier</h3>
+<ol>
+<li>The odds of the Collapse are the share of physical volume (ODDS-1; settled) — <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L119"><code>odds_eq_share_of_physical_volume</code></a>.</li>
+<li>For every finite wave and every local factor, the centre of the odds lies off the own centre by Cov<sub>p</sub>(x, w)/E<sub>p</sub>[w] (3.1 (i)) — <code>filtered_mean</code> by substitution; (ii) to (iv) card F-2.</li>
+<li>The places are M3,1's; on an internal space the Collapse selects among Granularity's options with no centre (3.2) — DEFINITION of the class, on the author's words.</li>
+<li>The overlap inside a whole is the cross terms of the shares' readings (3.3) — S-3 (to state) and its instances on file.</li>
+<li>A separated share with ¬(3 ∣ u + d) fails D-SPACE and has zero odds (3.4 (i), (iii)) — <code>separated_electric</code>, <code>positive_odds_iff</code>; card S-1.</li>
+<li>Colour wholes prepared apart do zero free separation work (3.4 (iv)) — <code>free_colour</code>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L438"><code>free_separation_work</code></a>, on the C-loop premise.</li>
+<li>On ONE-SUPPORT every share's odds centre and own centre are the whole's, for every factor (3.5) — <code>centre_smul</code> at u := w and u := 1; frozen as <a class="lf" href="../../freeze_cores/Round3_ApartCore.lean"><code>distinct_own</code></a> (frozen, line 91).</li>
+<li>The local factor an internal overlap sets at M3,1's places: target and stop (3.6) — R1 in form an instance of F-2 with C2 (LF-0); R2 gives no varying factor on the Forms on file (LF-9 for K_Q, K_E); F-6, W-2, S-5 cannot be frozen.</li>
+<li>Without ONE-SUPPORT: each share's own offset; distinct centres need own histories (3.7) — <a class="lf" href="../../freeze_cores/Round3_ApartCore.lean"><code>distinct_own</code></a> (frozen, line 91); F-4 for an acceleration.</li>
+<li>Every offset acts at once; no carrier is needed (3.8) — <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L484"><code>at_once_from_energy</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L595"><code>delayed_law_breaks_energy</code></a>.</li>
+</ol>
+
+<h3 id="s7-2">7.2 Worked examples, and the common specific cases</h3>
+<p>Worked examples: none (W = 0). Toy calculations: none (T = 0). The author (3 December 2026): "<span class="aq">My expectation is we will ONLY include specific toy calculations of worked examples once the thoery is completed.</span>"</p>
+<p>The common specific cases, each solved by a general result already above. The author (3 December 2026): "<span class="aq">We can create a list of common, specific cases. Each item on the list can have a one sentence explanation of how this specific case has been solved by the general case.</span>"</p>
+<ul id="cases">
+<li><b>The three shares of a baryon, on one support:</b> by 3.5 each share's odds have the whole's centre for every local factor, so each has the whole's offset and none acts between them.</li>
+<li><b>A share and its opposite, on one support:</b> by 3.5 the same holds, and on the colour space the cross term of a wave and its complete negative is minus its energy, so the sum holds none (3.3, <code>complete_cancellation</code>).</li>
+<li><b>A share alone whose electric reading is not whole:</b> by 3.4 (iii) (card S-1) it has zero odds on D-SPACE.</li>
+<li><b>Colour wholes prepared apart:</b> by 3.4 (iv) the free separation work is zero, on the C-loop premise.</li>
+<li><b>Shares at a separation:</b> by 3.7 each needs a history of its own, and then its offset is 3.1 at its own options.</li>
+</ul>
+
+<h3 id="s7-3">7.3 What is not yet understood, and the owed items with their holders</h3>
+<p><b>Not yet understood</b> (no law is offered to close any of them):</p>
+<ul>
+<li id="nu-1">NU-1 · The local factor that an internal overlap sets at M3,1's places. Holder: <code>force-gravity-overlap</code> F-6 (for every force; <code>force-carrying-excitation</code> n1); its inside instance S-5, held here.</li>
+<li id="nu-2">NU-2 · The overlap's energy as a function of the overlap (GAP OVERLAP-ENERGY), and the overlap as a quantity (OVERLAP-QUANTITY). Holders: <code>unify-weak</code> W-2 steps 1 and 2; <code>geometry-where-when-what</code> 3.4, 3.5.</li>
+<li id="nu-3">NU-3 · Which internal space or spaces carry the strong-force reading (UNI-37). Holder: task a3 here.</li>
+<li id="nu-4">NU-4 · Which domain is physical, D-SPACE or D-JOINT (<code>PRINCIPLES_DRAFT_v0.6.md</code>, F1 level 2; EP-12). Holder: <code>attr-standing-waves</code>.</li>
+<li id="nu-5">NU-5 · Whether the shares of a whole have histories of their own in M3,1 (no file constructs one; GEO-M3-4 MISSING). The author's question A2 (7.6).</li>
+<li id="nu-6">NU-6 · What small is (registry 3.3, not yet registered); bears only on the distance branch. The author's question A7 (7.6).</li>
+<li id="nu-7">NU-7 · How an offset per collapse becomes an acceleration (F-4). Holder: <code>force-gravity-overlap</code> b2.</li>
+<li id="nu-8">NU-8 · Whether a force whose overlaps admit no whole acts at all (n4), and whether the colour overlaps emit any whole (g1). Holders: <code>force-carrying-excitation</code>, <code>particle-gluon</code>.</li>
+<li id="nu-9">NU-9 · Whether the comparison that says when wholes are apart equals own histories (DERIVE-APART 3.9). Holder: <code>geometry-where-when-what</code>.</li>
+</ul>
+<p><b>Set aside by the author's word</b> (not "not yet understood"): where the rest energy sits. The author (3 December 2026): "<span class="aq">For now, we don't know how the universe encodes the rest energy.</span>"</p>
+<p><b>Owed items</b> (the specification's list (a) and this build):</p>
+<div class="tw"><table id="owed">
+<tr><th>Item</th><th>What is owed</th><th>Holder</th></tr>
+<tr><td>a2 DERIVE-CENTRE-M31</td><td>3.2 in the general case; the call of c1 widened at u := w with its hypotheses checked; without ONE-SUPPORT, each share's offset from 3.1. Its core, 3.5, is carried now by <code>centre_smul</code> and <code>distinct_own</code>.</td><td>this document</td></tr>
+<tr><td>a3 DERIVE-STRONG-FACTOR</td><td>R1 on W-2's chain at the decomposition inside a particle; R2 with and without <code>InternalIndependent</code>; which space or spaces carry the overlap; the force as the constraint (The author (1 December 2026): "<span class="aq">Treat the force as a constraint. What overlaps could cause the force.</span>"), in both answers of A2, as far as the mathematics goes</td><td>this document (S-5); the factor's one holder is <code>force-gravity-overlap</code> F-6</td></tr>
+<tr><td>a4</td><td>the call-chain check of 3.5 against c1 widened, once frozen</td><td>this document; c1 at <code>geometry-where-when-what</code></td></tr>
+<tr><td>a9 DERIVE-CONF</td><td>the derivation for S-1, then its independent check</td><td>this document</td></tr>
+<tr><td>a10</td><td>S-3 in Lean, then its check</td><td>this document</td></tr>
+<tr><td>a11</td><td>the forces README's D7 for colour restated as an offset target; D07's tube labelled IMPORT</td><td>this document</td></tr>
+<tr><td>observations</td><td>each observation the bridge names, read at its source: no free fractional charge (the entry OC-6 is on file); the hadron catalogue; the planar three-jet events; deep inelastic scattering; the form factors and scattering lengths</td><td>E1, E2 here; <code>geometry-where-when-what</code> a4</td></tr>
+<tr><td>reviews</td><td>independent reviews of the called Lean that is PROVED with no review yet (CurvedOdds, <code>filtered_mean</code>, <code>complete_cancellation</code>, DomainWaves, DomainReadings)</td><td>each file's holder</td></tr>
+<tr><td>this page</td><td>one independent review and one round of editing</td><td>the next steps of the build</td></tr>
+</table></div>
+
+<h3 id="s7-4">7.4 The premise table</h3>
+<div class="tw"><table id="premises">
+<tr><th>Premise</th><th>Label</th><th>Where used</th></tr>
+<tr><td>A3.1 to A3.4 (the complete amount; readings belong to the observer; each observer's law holds the amount as read; momentum, and every change at once)</td><td>AXIOM (the conservation laws' definition)</td><td>3.6 R1, 3.8, E4</td></tr>
+<tr><td>The odds are the share of physical volume (ODDS-1)</td><td>settled (THEORY_COMMON 2a); P-AA-SAMPLE, P-WAVE-KEPT UNTRACED</td><td>3.1, 3.5</td></tr>
+<tr><td>A force is the offset of the odds' centre</td><td>DEFINITION, on a HINT (30 November 2026)</td><td>3.1, 3.5, 3.7</td></tr>
+<tr><td>The centre is in M3,1; no centre on an internal space</td><td>DEFINITION of the class, on HINTs (13 November, 14 November 2026, 4 December 2026); RL-893 (1)</td><td>3.2</td></tr>
+<tr><td>The Collapse acts on every space, among Granularity's options</td><td>HINT (registry 2.2)</td><td>3.2, 3.4</td></tr>
+<tr><td>The cross terms are "the overlap"</td><td>HINT; DEFINITION to write (<code>geometry-where-when-what</code> 3.4)</td><td>3.3, 3.6</td></tr>
+<tr><td>The readings are quadratic on each space; PARTS-ADD</td><td>DEFINITION (the Forms UNTRACED, selected)</td><td>3.3</td></tr>
+<tr><td>The whole-turn test</td><td>DERIVED on G1 and the standing-wave axiom</td><td>3.4</td></tr>
+<tr><td>DSpace, DJoint</td><td>DEFINITION</td><td>3.4</td></tr>
+<tr><td>PRODUCT-RETURN</td><td>UNTRACED</td><td>3.4 (ii)</td></tr>
+<tr><td>The shares' charges in thirds</td><td>OBSERVED inputs (SA-8)</td><td>3.4 (i)</td></tr>
+<tr><td>The chance premises of the Collapse's own odds</td><td>UNTRACED</td><td>3.4 (iii)</td></tr>
+<tr><td>The C-loop premise; the colour Form C0</td><td>UNTRACED</td><td>3.4 (iv)</td></tr>
+<tr><td>ONE-SUPPORT</td><td>UNTRACED</td><td>3.5</td></tr>
+<tr><td>Law (T)</td><td>DERIVED (Document 6) on L1 (HINT) and L5 (OBSERVED)</td><td>3.6 R1</td></tr>
+<tr><td>w = 1/f (C2): the bridge with the class <code>hw</code>; the reading as the platforms' rulers</td><td>the bridge DERIVED; the reading: HINT, with special relativity at a place IMPORT, reduced</td><td>3.6 R1</td></tr>
+<tr><td>FACTOR, SEPARATE, INT-VOL, <code>InternalIndependent</code></td><td>UNTRACED; HINT for the last</td><td>3.3, 3.6 R2</td></tr>
+<tr><td>Theorem B's H1 (only the bodies and light hold energy)</td><td>HYPOTHESIS</td><td>3.8</td></tr>
+<tr><td>X-2's HOLD</td><td>HYPOTHESIS (on HOLD)</td><td>3.8</td></tr>
+<tr><td>The textbook's colour group and gluon exchange; the residual strong force</td><td>IMPORT (comparison only; not load bearing)</td><td>E1, E3</td></tr>
+</table></div>
+
+<h3 id="s7-5">7.5 The law list</h3>
+<p>Every law is a red flag. Each law this page names, where it comes from, and what rests on it:</p>
+<ul id="laws">
+<li><b>"A force is the offset of the centre of the density"</b>: not a law added; the definition of the word, on the author's words. Rests on it: the reading of 3.1, 3.5 and 3.7 as forces.</li>
+<li><b>ODDS-1</b>: settled entry; its premises P-AA-SAMPLE and P-WAVE-KEPT are <code>wf-born-rule</code>'s derivation tasks (UNTRACED). Rests on it: 3.1, 3.5.</li>
+<li><b>Law (T)</b>: derived in Document 6 on H-P (L1, HINT) and the law of gravity at infinite distance (L5, OBSERVED). Rests on it: route R1 only.</li>
+<li><b>The whole-turn test</b>: derived on G1 and the standing-wave axiom. Rests on it: 3.4.</li>
+<li><b>PRODUCT-RETURN, the chance premises, the C-loop premise, ONE-SUPPORT, FACTOR, SEPARATE, INT-VOL</b>: UNTRACED, each named where it is used; each result says what holds with it and without it.</li>
+<li><b>The pair-energy gradient as a force; the tube or string energy of D07; the gluon exchange as what makes the force</b>: IMPORT; none is used, and each is retired here.</li>
+</ul>
+<p><b>Unreviewed laws and imports the results rest on:</b> 3.1: P-AA-SAMPLE, P-WAVE-KEPT. 3.4: PRODUCT-RETURN, the chance premises, the C-loop premise (for (iv)). 3.5: ONE-SUPPORT. 3.6: L1 (through law (T)), FACTOR, SEPARATE, INT-VOL; special relativity at a place (IMPORT, reduced) in C2's reading. 3.8: H1 (HYPOTHESIS). E1 to E3: IMPORT, comparison only.</p>
+
+<h3 id="s7-6">7.6 The questions with the author</h3>
+<p><b>A2 (asked 1 December 2026; not yet answered; entered once).</b> Is there a distance in M3,1 between the quarks inside a particle? What this document adds: on the construction on file (the whole's support shared), every quark's odds have the whole's centre for every local factor, so no offset, and so no force as the author defines it, acts between the quarks; inside a particle the overlap then acts through Granularity's options (a lone quark whose electric reading is not whole has zero odds on D-SPACE) and through the whole as one. With a distance, each quark has its own centre and its own offset, and the force gains a range, which is a length. The author (30 November 2026): "<span class="aq">Every part of a particles standing wave runs on the same clock because they're all at the same location in m3,1</span>" The author (1 December 2026): "<span class="aq">the strong nuclear force acts on a particle. So, logic follows that it has act on the overlap in a particle.</span>" The derivation states what the mathematics gives either way; nothing here waits on the answer.</p>
+<p><b>A7 (entered once).</b> Should one vibration be registered now as "what small is" (registry entry 3.3), or should every length stay a ratio for now? For the strong force it matters only if A2's answer is a distance: a range is a length. The author (30 November 2026): "<span class="aq">There's nothing fundamental about what small is.</span>" The author (2 December 2026): "<span class="aq">Distance needs a fundamental anchor. I think we used something like planks constant, and/or the wavelengh in an internal dimension.</span>"</p>
+
+<h3 id="s7-7">7.7 Where this document sits</h3>
+<p><b>The line with <code>unify-strong</code>.</b> The index holds two rows: this one, and "The complete quantum theory of the strong nuclear force". The part of <code>unify-strong</code>'s specification written for this row (its Part A: A.1 to A.7, cards S-1, S-3, S-5) is held here; <code>unify-strong</code> cites it. Its statements 3.A1 to 3.A7 are this page's: 3.A1 is 3.4 (iii); 3.A2 is 3.1; 3.A3 is 3.3; 3.A4 is 3.4 (i) to (iii); 3.A5 is 3.4 (iv); 3.A6 is 3.6; 3.A7 is 3.8. The line falls at the force: how the overlap gives the Collapse's odds an offset, and where that stops, is here; what needs a census of wholes, a collision, an exchange or a strength is <code>unify-strong</code>'s.</p>
+<p><b>What holds a nucleus</b> is held by <code>force-weak-overlap</code> (E3).</p>
+<p><b>Meeting points.</b> <code>force-electrostatic-overlap</code>: the overlap inside a whole on K_Q (<code>eps_add</code>) is this page's instance of S-3, the overlap between separated charges is theirs; the local factor an overlap sets is one derivation for every force, held by <code>force-gravity-overlap</code> F-6. <code>force-weak-overlap</code> and <code>unify-weak</code>: inside a particle here, between particles there; 3.5 has no counterpart between particles, where the supports differ. <code>force-gravity-overlap</code>: F-2, C2, F-4 called; gravity's local factor is made by the amounts of energy in M3,1, this one by an overlap in the internal spaces (Picture 4).</p>
+
+<h3 id="s7-8">7.8 Set aside by the author's word</h3>
+<ul>
+<li>How the Collapse works is out of scope. The author (1 December 2026): "<span class="aq">How collapse works is out of scope of this document</span>"</li>
+<li>Worked examples wait for the completed theory (7.2).</li>
+<li>Where the rest energy sits (7.3).</li>
+<li>Decays are not a force. The author (1 December 2026): "<span class="aq">This is just a natural result of the collapse acting on each dimension independently</span>"</li>
+<li>The earlier 26-dimension Geometry gives hints only; its colour-group invariants are HINT.</li>
+<li>Energy is never released. The author (30 November 2026): "<span class="aq">Energy is always conserved. It can't be released.</span>"</li>
+<li>The first paper is never opened or cited.</li>
+</ul>
+</section>
+<section id="appxA">
+<h2><span class="n">A</span>Appendix A · Objections, each with the place that answers it</h2>
+<p class="note">Each objection is written as an objector would put it; the answer names the place on this page that carries it. None of them is answered by a new proof (gate test G5).</p>
+<div class="card" id="A1"><h4>A1 · "An offset of odds cannot confine; confinement needs a potential that rises with distance."</h4><p>Confinement here is not made by a force: a share alone whose electric reading is not whole fails Granularity's test and has zero odds on D-SPACE (3.4 (iii)). A gradient of a pair energy is an IMPORT (E1, part 4). Which domain is physical is stated as not yet understood (NU-4).</p></div>
+<div class="card" id="A2"><h4>A2 · "The quarks sit at separate places in a hadron, so their centres differ."</h4><p>On ONE-SUPPORT every share has the whole's centre for every factor (3.5). Distinct centres need histories of their own (<a class="lf" href="../../freeze_cores/Round3_ApartCore.lean"><code>distinct_own</code></a> (frozen, line 91)), which no file constructs (3.7). The premise of separate places is an IMPORT (E2), and A2 is with the author (7.6).</p></div>
+<div class="card" id="A3"><h4>A3 · "The strong force is colour; the page excludes the lone third by its electric turn."</h4><p>Said exactly, not hidden: on file the lone third is excluded by its own electric whole turn, and K_C enters only through D-JOINT and complete cancellation (3.4). Which space carries the strong-force reading is not yet understood (NU-3).</p></div>
+<div class="card" id="A4"><h4>A4 · "Without an exchanged gluon there is no strong force."</h4><p>Every offset acts at once, and a force needs no carrier (3.8: Theorem A; Theorem B under its condition). Whether the colour overlaps emit any whole is <code>particle-gluon</code> g1 (NU-8).</p></div>
+<div class="card" id="A5"><h4>A5 · "The strong force comes from the curvature of the internal spaces."</h4><p>The author's later words put curvature on M3,1 (3.6, R2). Route R2 needs a measure on the internal space that changes along M3,1; every Form on file has a measure that is the same over every event (3.6). No derivation on file carries an internal curvature as the source of the factor.</p></div>
+<div class="card" id="A6"><h4>A6 · "If the overlap's energy enters law (T), the strong force is gravity under another name."</h4><p>Route R1 is in form an instance of F-2 with C2 (3.6, LF-0); the page does not call it the route. What it does not carry is the overlap's energy as a function of the overlap and where its rest-energy equivalent sits (NU-2; set aside). On one support no factor of any route moves one share against another (3.5).</p></div>
+<div class="card" id="A7"><h4>A7 · "3.5 is too simple to be a result."</h4><p>It is general (every factor, every map of places, every measure, every density) and checked; what it carries rests on its condition, ONE-SUPPORT, and on the definition of a force as the offset (3.5, 3.1). Being short is not an objection to a result.</p></div>
+<div class="card" id="A8"><h4>A8 · "The page leans on specific numbers: seven spaces, thirds."</h4><p>Those statements carry their verdict where they stand: SPECIFIC by the number test, with the general statement that covers them named (3.4: <code>attr-standing-waves</code> C3; 3.3: S-3). 3.1, 3.3 and 3.5 are general.</p></div>
+<div class="card" id="A9"><h4>A9 · "Nothing on an internal space can set a factor at M3,1's places."</h4><p>That is stated on this page as not yet understood (NU-1), not as excluded: the routes on file are R1 and R2 (3.6). The angle between any two spaces is not yet defined (Section 6), and the page claims none; a factor read from an angle alone is route (d) of <code>force-electrostatic-overlap</code> (LF-8), where it is shown what such a reading would have to read.</p></div>
+</section>
+
+<section id="appxB">
+<h2><span class="n">B</span>Appendix B · What is shown, and what is not yet shown</h2>
+<div class="tw"><table>
+<tr><th>Statement</th><th>Shown?</th><th>Carrier, or the item that is owed</th></tr>
+<tr><td>The offset of the odds' centre for every finite wave and every factor (3.1 (i))</td><td>shown</td><td><code>filtered_mean</code> (proved; review pending)</td></tr>
+<tr><td>3.1 (ii) to (iv)</td><td>stated; Lean to write</td><td>F-2 (to state)</td></tr>
+<tr><td>The centre in M3,1; no centre on an internal space (3.2)</td><td>a DEFINITION of the class</td><td>the author's words (HINT)</td></tr>
+<tr><td>The cross terms of the shares' readings (3.3)</td><td>shown at its instances; the general identity is to state</td><td><code>eps_add</code>, <code>complete_cancellation</code>, <code>spin_third</code>; S-3</td></tr>
+<tr><td>A separated share with ¬(3 ∣ u + d) has zero odds on D-SPACE (3.4 (iii))</td><td>shown in its two steps; the joined card is to state</td><td><code>separated_electric</code>, <code>positive_odds_iff</code>; S-1</td></tr>
+<tr><td>Zero free separation work for colour wholes prepared apart (3.4 (iv))</td><td>shown, on the C-loop premise</td><td><code>free_colour</code>, <code>free_separation_work</code></td></tr>
+<tr><td>On ONE-SUPPORT every share has the whole's odds centre and offset, for every factor (3.5)</td><td>shown (checked derivation; frozen)</td><td><code>centre_smul</code>; <code>distinct_own</code></td></tr>
+<tr><td>The local factor an internal overlap sets at M3,1's places (3.6)</td><td>not yet shown</td><td>NU-1, NU-2; F-6, W-2, S-5</td></tr>
+<tr><td>Whether the shares have histories of their own (3.7)</td><td>not yet shown</td><td>A2; GEO-M3-4</td></tr>
+<tr><td>Distinct centres need own histories (3.7)</td><td>shown</td><td><code>distinct_own</code> (frozen; checked)</td></tr>
+<tr><td>Every offset at once; no carrier needed (3.8)</td><td>shown, on Document 5's hypotheses</td><td><code>at_once_from_energy</code>, <code>delayed_law_breaks_energy</code></td></tr>
+<tr><td>Whether the colour overlaps emit a whole (3.8)</td><td>not yet shown</td><td>g1, n4</td></tr>
+</table></div>
+</section>
+
+<section id="appxC">
+<h2><span class="n">C</span>Appendix C · The function cards in full</h2>
+<div class="card" id="C-S1"><h4>S-1 <code>lone_share_odds_zero</code> (name proposed; held here)</h4>
+<dl><dt>Root</dt><dd>the patterns root: a short file importing <code>ParticlePatterns.Confinement</code> and <code>CollapseFromObservation.DefinedOptions</code> (check the package dependency first).</dd>
+<dt>Inputs</dt><dd>u d : ℤ with ¬(3 ∣ u + d) (DEFINITION; the observed thirds an instance, SA-8); x : Fin 7 → ℝ with x 0 = (2u − d)/3; an option set with passes := DSpace; b ≥ 0; the chance premises (3.4 (iii)).</dd>
+<dt>Output</dt><dd>odds = 0 at that option.</dd>
+<dt>Pseudo code</dt><dd>1 <code>separated_electric</code> gives ¬DSpace x. 2 <code>positive_odds_iff</code> with passes := DSpace gives ¬(0 &lt; odds). 3 odds ≥ 0, so odds = 0.</dd>
+<dt>Test</dt><dd>negative control: with 3 ∣ u + d, the other six factors one and b ≠ 0, the odds are positive; only the three standard axioms.</dd>
+<dt>Gate</dt><dd>G1 3.4 (iii); G2 searched (<code>QMC.lone_share_iff</code> reads the share, not the odds); G3 its class is every u, d, x on the seven spaces (D-SPACE over every finite set of spaces is C3's); G4 no place. Freeze now; the statement names D-SPACE in its hypothesis. It reads against textbook physics.</dd></dl></div>
+<div class="card" id="C-S3"><h4>S-3 <code>whole_reading_parts_plus_overlap</code> (held here)</h4>
+<dl><dt>Root</dt><dd>the patterns root, <code>Patterns.Finite</code>.</dd>
+<dt>Inputs</dt><dd>V a real vector space; B symmetric bilinear; Q(u) = B(u, u); u : ι → V, ι finite.</dd>
+<dt>Output</dt><dd>3.3, with the line for N equal shares.</dd>
+<dt>Pseudo code</dt><dd>1 search Mathlib for a sum lemma on quadratic maps first (a call chain is expected). 2 else bilinearity, <code>Finset.sum_mul_sum</code>, split the diagonal. 3 N equal shares by substitution.</dd>
+<dt>Test</dt><dd><code>eps_add</code>, <code>complete_cancellation</code> and <code>spin_third</code>'s last two conjuncts come out by substitution.</dd>
+<dt>Gate</dt><dd>G1 3.3; G3 GENERAL; G7 needed. Pure mathematics. Freeze now.</dd></dl></div>
+<div class="card" id="C-S5"><h4>S-5 <code>strong_overlap_local_factor</code> (held here; cannot be frozen)</h4>
+<dl><dt>Sketch</dt><dd>Inputs: the whole's wave on the internal spaces at its place in M3,1, and its shares. Output: the local factor the overlap sets at M3,1's places, then 3.1's offset there. Waits on task a3 and on the author's question A2. The one holder of the local factor an overlap sets is <code>force-gravity-overlap</code> F-6 (the clock-rate case, where the factor is defined), cited. "the exact data will be provided with the output of lean proof strong_overlap_local_factor."</dd></dl></div>
+<div class="card" id="C-c1"><h4>c1 <code>share_centre_eq_whole_centre</code>, widened (held by <code>geometry-where-when-what</code>; called)</h4>
+<dl><dt>Inputs</dt><dd>a space of events with a measure ν; a factor u; a map of places ψ into a real normed space; ρ a density; c ≠ 0 (wider than the card's c &gt; 0).</dd>
+<dt>Output</dt><dd>centre<sub>u,ψ</sub>(cρ) = centre<sub>u,ψ</sub>(ρ); so centre<sub>k</sub> − centre<sub>l</sub> = 0 for all shares with c<sub>k</sub>, c<sub>l</sub> &gt; 0 on ONE-SUPPORT.</dd>
+<dt>Pseudo code</dt><dd>1 centre(cρ) = (∫u·cρ dν)⁻¹ ∫(u·cρ)ψ dν. 2 take c out of both integrals (<code>integral_smul</code>). 3 cancel c ≠ 0, the case ∫uρ = 0 included.</dd>
+<dt>State</dt><dd>scratch <code>centre_smul</code> compiled and checked (DERIVE-APART 3.3 (b); CHECK-DERIVE-APART); its contrapositive frozen as <code>distinct_own</code>. Gate: G1 3.5 here and <code>geometry-where-when-what</code> 3.6 (i); G2 no new proof; G3 GENERAL; G4 no place.</dd></dl></div>
+<div class="card" id="C-F2"><h4>F-2 <code>odds_centre_offset_every_wave</code> (held by <code>force-gravity-overlap</code>; called)</h4>
+<dl><dt>Inputs</dt><dd>ι finite; p ≥ 0, Σp &gt; 0; w ≥ 0 with Σ p w &gt; 0; x : ι → E.</dd>
+<dt>Output</dt><dd>3.1 (i) to (iv), (iv) with the hull over {x<sub>i</sub> : p<sub>i</sub>w<sub>i</sub> &gt; 0}.</dd>
+<dt>Pseudo code</dt><dd>1 include the definitions. 2 (i): the algebra of <code>filtered_mean</code>, restated in this root. 3 (ii): Cov = 0. 4 (iii): Σ<sub>i</sub>Σ<sub>j</sub> p<sub>i</sub>p<sub>j</sub>(n·x<sub>i</sub> − n·x<sub>j</sub>)(w<sub>i</sub> − w<sub>j</sub>) ≥ 0. 5 (iv): <code>Finset.centerMass_mem_convexHull</code>.</dd>
+<dt>Gate</dt><dd>G1 its 2.2; G2 searched (<code>filtered_mean</code> has (i) only, in another root); G3 GENERAL; G4 no place; G7 needed. Freeze now.</dd></dl></div>
+</section>
+
+<p class="note" id="foot">Working document of the index repository, in progress; first pass, built Sunday 6 December 2026, 7:10 PST. Its specification: <a href="SPEC.md">SPEC.md</a>. The programs that build and check it: <a href="tools/readme.txt">tools/readme.txt</a>.</p>
+</main>
+</body>
+</html>

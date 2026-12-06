@@ -246,3 +246,122 @@ end DeriveMomentumUnits
 #print axioms DeriveMomentumUnits.relations_iff_linear
 #print axioms DeriveMomentumUnits.energy_part_iff_affine
 #print axioms DeriveMomentumUnits.energy_part_iff_same
+
+/-! ## CHECK-DERIVE-MOMENTUM-UNITS: the checker's additions (scratch; appended to a copy of the
+deriver's file so that its statements can be called; nothing here is a library file). -/
+
+namespace CheckMomentumUnits
+
+open DeriveMomentumUnits
+
+/-- Witness: the hypotheses of `momentum_factor_one` can all be met (a nonzero push, a nonzero
+clock rate). -/
+example : ∃ (c : ℝ → ℝ) (p : ℝ → ℝ) (T₀ f c' F : ℝ), p T₀ = 0 ∧ HasDerivAt p (f • F) T₀ ∧
+    HasDerivAt c c' T₀ ∧ HasDerivAt (fun T => c T • p T) (f • F) T₀ ∧ f ≠ 0 ∧ F ≠ 0 := by
+  refine ⟨fun _ => 1, fun T => T, 0, 1, 0, 1, rfl, ?_, hasDerivAt_const _ _, ?_, one_ne_zero,
+    one_ne_zero⟩
+  · simpa using hasDerivAt_id' (0 : ℝ)
+  · simpa using hasDerivAt_id' (0 : ℝ)
+
+/-- **Route 1 with no ansatz on the form of the conversion** (the checker's general form of
+C-MU1). For every two real normed spaces `V` (the platform's momentum readings) and `W` (the
+momentum in A's units), every conversion `M T : V →L W` that has a derivative at `T₀`, every map
+`B : V →L W` by which a force read on the platform enters A's units (`F_A = f • B F`), and every push
+`F` that acts on a part the platform reads at zero momentum at `T₀`: A4 on the platform with RATE
+(`p' = f • F`) and A4 in A's units (`(M p)' = f • B F`) give `M T₀ F = B F`. -/
+theorem momentum_map_from_push {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (M : ℝ → V →L[ℝ] W) (M' : V →L[ℝ] W) (B : V →L[ℝ] W) (p : ℝ → V) (T₀ f : ℝ) (F : V)
+    (hp0 : p T₀ = 0) (hp : HasDerivAt p (f • F) T₀) (hM : HasDerivAt M M' T₀)
+    (hA : HasDerivAt (fun T => M T (p T)) (f • B F) T₀) (hf : f ≠ 0) :
+    M T₀ F = B F := by
+  have h := hM.clm_apply hp
+  have e := h.unique hA
+  simp only [hp0, map_zero, zero_add, map_smul] at e
+  exact smul_right_injective W hf e
+
+/-- With pushes in every direction at `T₀`, the conversion is `B` itself: the form and the
+factor at once. -/
+theorem momentum_map_eq {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (M : ℝ → V →L[ℝ] W) (M' : V →L[ℝ] W) (B : V →L[ℝ] W) (T₀ f : ℝ) (hf : f ≠ 0)
+    (hM : HasDerivAt M M' T₀)
+    (hpush : ∀ F : V, ∃ p : ℝ → V, p T₀ = 0 ∧ HasDerivAt p (f • F) T₀ ∧
+      HasDerivAt (fun T => M T (p T)) (f • B F) T₀) :
+    M T₀ = B := by
+  ext F
+  obtain ⟨p, h0, hp, hA⟩ := hpush F
+  exact momentum_map_from_push M M' B p T₀ f F h0 hp hM hA hf
+
+/-- The deriver's `momentum_factor_one` is the instance `M T = c T • 1`, `B = 1` of
+`momentum_map_from_push`, with one step (a nonzero vector). -/
+example {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (c : ℝ → ℝ) (p : ℝ → V) (T₀ f c' : ℝ) (F : V)
+    (hp0 : p T₀ = 0) (hp : HasDerivAt p (f • F) T₀) (hc : HasDerivAt c c' T₀)
+    (hA : HasDerivAt (fun T => c T • p T) (f • F) T₀) (hf : f ≠ 0) (hF : F ≠ 0) :
+    c T₀ = 1 := by
+  have hM : HasDerivAt (fun T => c T • ContinuousLinearMap.id ℝ V)
+      (c' • ContinuousLinearMap.id ℝ V) T₀ := by
+    convert hc.smul_const (ContinuousLinearMap.id ℝ V) using 1
+  have hA' : HasDerivAt (fun T => (c T • ContinuousLinearMap.id ℝ V) (p T))
+      (f • ContinuousLinearMap.id ℝ V F) T₀ := by simpa using hA
+  have h := momentum_map_from_push (fun T => c T • ContinuousLinearMap.id ℝ V) _
+    (ContinuousLinearMap.id ℝ V) p T₀ f F hp0 hp hM hA' hf
+  simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.id_apply] at h
+  have h0 : (c T₀ - 1) • F = 0 := by rw [sub_smul, h, one_smul, sub_self]
+  rcases smul_eq_zero.mp h0 with h1 | h1
+  · exact sub_eq_zero.mp h1
+  · exact absurd h1 hF
+
+/-- The general form has no ansatz and needs pushes in every direction: with one push, a map
+other than `B` meets A4 (`B + a ⊗ b`, `b F = 0`); here on `ℝ × ℝ`. -/
+example : ∃ (N : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)), N ≠ 0 ∧ N (1, 0) = 0 := by
+  refine ⟨ContinuousLinearMap.inr ℝ ℝ ℝ ∘L ContinuousLinearMap.snd ℝ ℝ ℝ, ?_, by simp⟩
+  intro h
+  have := congrArg (fun L : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ) => (L (0, 1)).2) h
+  simp at this
+
+/-- `energy_part_iff_same` got from `energy_part_iff_affine` by substitution (every `q_a`
+the same; here zero), with one step: so it needs no proof of its own (proof gate, point 1). -/
+theorem energy_part_iff_same_from_affine {ι V : Type*} [Fintype ι] [DecidableEq ι]
+    [AddCommGroup V] [Module ℝ V] (g : ι → V) :
+    (∀ δ : ι → ℝ, ∑ i, δ i = 0 → ∑ i, δ i • g i = 0) ↔ ∀ i j, g i = g j := by
+  have key := energy_part_iff_affine (ι := ι) (V := V) (fun _ => (0 : V)) g
+  constructor
+  · intro h
+    obtain ⟨Γ₀, Λ, hg⟩ := key.mp (fun δ h1 _ => h δ h1)
+    intro i j
+    rw [hg i, hg j]
+  · intro h δ hδ
+    have hex : ∃ (Γ₀ : V) (Λ : V →ₗ[ℝ] V), ∀ i, g i = Γ₀ + Λ ((fun _ => (0 : V)) i) := by
+      by_cases hι : Nonempty ι
+      · obtain ⟨i₀⟩ := hι
+        exact ⟨g i₀, 0, fun i => by simp [h i i₀]⟩
+      · exact ⟨0, 0, fun i => absurd ⟨i⟩ hι⟩
+    exact key.mpr hex δ hδ (by simp)
+
+/-- Witness that the right side of `energy_part_iff_affine` can fail: three parts, `q = (0, 1, 2)`,
+`g = (0, 1, 0)` on `ℝ`; the redistribution `δ = (1, −2, 1)` keeps the energy and the momentum and
+gives `Σ δ g = −2`. So the class "g not affine in q" is not empty. -/
+example : ¬ ∃ (Γ₀ : ℝ) (Λ : ℝ →ₗ[ℝ] ℝ), ∀ i : Fin 3,
+    (![0, 1, 0] : Fin 3 → ℝ) i = Γ₀ + Λ ((![0, 1, 2] : Fin 3 → ℝ) i) := by
+  intro h
+  have key := (energy_part_iff_affine (![0, 1, 2] : Fin 3 → ℝ) ![0, 1, 0]).mpr h ![1, -2, 1]
+    (by norm_num [Fin.sum_univ_three]) (by norm_num [Fin.sum_univ_three])
+  norm_num [Fin.sum_univ_three] at key
+
+/-- Witness that the right side of `regridding_keeps_balance_iff` (ii) can fail: two places with the
+maps `1` and `2 • 1` on `ℝ`; the balanced family `(1, −1)` goes to `−1`. -/
+example : ¬ (∀ P : Fin 2 → ℝ, ∑ a ∈ (Finset.univ : Finset (Fin 2)), P a = 0 →
+    ∑ a ∈ (Finset.univ : Finset (Fin 2)),
+      (![LinearMap.id, (2 : ℝ) • LinearMap.id] : Fin 2 → ℝ →ₗ[ℝ] ℝ) a (P a) = 0) := by
+  intro h
+  have := h ![1, -1] (by simp [Fin.sum_univ_two])
+  simp [Fin.sum_univ_two] at this
+  norm_num at this
+
+end CheckMomentumUnits
+
+#print axioms CheckMomentumUnits.momentum_map_from_push
+#print axioms CheckMomentumUnits.momentum_map_eq
+#print axioms CheckMomentumUnits.energy_part_iff_same_from_affine

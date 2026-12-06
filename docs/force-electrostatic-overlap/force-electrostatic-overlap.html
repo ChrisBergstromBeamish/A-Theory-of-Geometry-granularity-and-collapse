@@ -1,0 +1,1143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the electrostatic force flows naturally from the overlap (force-electrostatic-overlap, first pass)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#77756f;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#c9d2db;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf;
+  --plus:#2f5d8a; --minus:#b0412e; --zero:#6f6d67; --owed:#8a5a12;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+    --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a; --owed:#e6b86a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+  --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a; --owed:#e6b86a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+p{margin:0 0 14px}
+.art-top{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.art-index{font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin:0 0 10px}
+.art-title{font-size:27px;line-height:1.25;margin:0 0 14px;font-weight:700}
+.sub{color:var(--ink2);margin:0 0 22px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--open);background:var(--open-bg);border-radius:6px;padding:8px 12px;margin:0 0 22px}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:18px 22px 12px;font-size:17px;margin:0 0 14px}
+.claim p{margin:0 0 10px}
+ol.arg{margin:0 0 10px;padding-left:24px}
+ol.arg li{margin:0 0 8px}
+.m{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.scope{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:14px 0 6px;font-size:15px;color:var(--ink2)}
+dl.scope dt{font:600 12.5px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+dl.scope dd{margin:0}
+nav.art-toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px;font-size:15.5px;margin:28px 0 34px}
+nav.art-toc ol{margin:6px 0 0;padding-left:22px}
+nav.art-toc li{margin:2px 0}
+h2.art-h{display:block;font:700 25px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;color:var(--ink);border-top:3px solid var(--accent);padding-top:16px;margin:60px 0 6px}
+h2.art-h .sn{color:var(--accent);margin-right:10px}
+.art-lb{font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+h3{font:600 16.5px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:22px 0 8px;color:var(--ink)}
+.pt{display:grid;grid-template-columns:50px 1fr;gap:4px 12px;margin:0 0 16px}
+.pt .k{font:700 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent)}
+.pt h3{margin:0 0 4px}
+.pt p{margin:0 0 8px}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px 8px;margin:0 0 20px}
+.blk>h3{margin:0 0 10px;font-size:17px}
+.blk>h3 .k{color:var(--accent);margin-right:8px}
+.lbl{font-size:15px;color:var(--ink2);margin:0 0 10px}
+.label{font:600 11.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 5px;white-space:nowrap}
+.owed{color:var(--owed);font-weight:600}
+h2.dep{font:700 22px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;color:var(--ink);display:block;margin:34px 0 6px;border-top:3px solid var(--minus);padding-top:14px}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 16px 4px;margin:0 0 14px}
+.e>h3{margin:0 0 8px;font-size:16.5px}
+.e>h3 .k{color:var(--minus);margin-right:8px}
+dl.e5{display:grid;grid-template-columns:170px 1fr;gap:6px 14px;margin:0 0 8px;font-size:15.5px}
+dl.e5 dt{font:600 12.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted)}
+dl.e5 dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0 0 18px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:600 12px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+.wrap{overflow-x:auto}
+.io{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;margin:0 0 10px;font-size:15.5px}
+.io>dt{font:600 12.5px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.io>dd{margin:0;min-width:0}
+ol.pc{font:14px/1.55 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px 10px 38px;margin:4px 0 14px;overflow-x:auto}
+ol.pc li{margin:0 0 3px}
+code{font:13.5px ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;overflow-wrap:anywhere}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px 6px;min-width:0;margin:0 0 16px}
+.card h3{margin:0 0 6px;overflow-wrap:anywhere;font:600 14.5px/1.4 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+.card .gl{font-size:14.5px;color:var(--ink2);margin:0 0 6px}
+.card .cp{margin:0 0 8px;font-size:14.5px;overflow-wrap:anywhere}
+pre.src{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 6px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font:12.5px/1.45 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+ul.plain{padding-left:20px;margin:0 0 14px}
+ul.plain li{margin:0 0 8px}
+ol.steps{padding-left:28px;margin:0 0 14px}
+ol.steps li{margin:0 0 8px}
+p.obj{font-style:italic;margin:0 0 4px}
+.ans{margin:0 0 16px;font-size:15.5px}
+.pill{display:inline-block;font:600 11.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.pill.fixed{color:var(--fixed);background:var(--fixed-bg)}
+.pill.open{color:var(--open);background:var(--open-bg)}
+.note{font-size:15px;color:var(--ink2)}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+/* drawing classes */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:11.5px;opacity:.85}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1;fill:none}
+.ink{stroke:var(--ink);fill:none;stroke-width:1.4}
+.thin{stroke:var(--ink);fill:none;stroke-width:1}
+.dash{stroke:var(--owed);fill:none;stroke-width:1.6;stroke-dasharray:6 5}
+.box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.2}
+.boxo{fill:var(--open-bg);stroke:var(--owed);stroke-width:1.4;stroke-dasharray:6 4}
+.boxc{fill:var(--bg);stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3}
+.wp{fill:var(--plus);fill-opacity:.16;stroke:var(--plus);stroke-width:1.4}
+.wm{fill:var(--minus);fill-opacity:.16;stroke:var(--minus);stroke-width:1.4}
+.wr{fill:var(--accent);fill-opacity:.10;stroke:var(--accent);stroke-width:1.8}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-acc{fill:var(--accent)} .f-ink{fill:var(--ink)} .f-owed{fill:var(--owed)}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-acc{stroke:var(--accent)}
+.arr{stroke:var(--accent);stroke-width:2.4;fill:none;stroke-linecap:round}
+.arrp{stroke:var(--plus);stroke-width:2.4;fill:none;stroke-linecap:round}
+.arrm{stroke:var(--minus);stroke-width:2.4;fill:none;stroke-linecap:round}
+.arrk{stroke:var(--ink);stroke-width:2.6;fill:none;stroke-linecap:round}
+.band{fill:var(--fixed);fill-opacity:.14;stroke:var(--fixed);stroke-width:1;stroke-dasharray:4 3}
+.dot{fill:var(--accent)}
+.hollow{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.still{display:none}
+@media (prefers-reduced-motion: reduce){ .anim{display:none} .still{display:inline} }
+@media (max-width:640px){
+  .art-title{font-size:23px}
+  dl.scope,dl.e5,.io{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main>
+
+<p class="art-top">Part II · the link between the wave function, curvature, general relativity and the forces (overlaps) · <code>force-electrostatic-overlap</code></p>
+<p class="art-index">Index entry: <b>How the electrostatic force flows naturally from the overlap.</b></p>
+<h1 class="art-title" id="title">The Electric Force Between N Charges as the Offset of the Collapse's Odds: Like Charges Repelling and Opposite Charges Attracting Holds Exactly When the Part of the Offset Odd in Both Signs Exceeds Four Signed Sums of the Other Parts; for a Factor That Is a Function of Place, No Offset for Any Share in a Region Exactly When the Factor Is the Same Throughout It; Circular Electric Waves of Opposite Sense Add With No Cross Term at Any Phase; Every Offset Bounded at Every Separation</h1>
+<p class="sub">A force is the offset of the centre of the Collapse's odds from the wave's own centre. This page holds what that gives the electric force between N charges, each result at the strength of the proof that carries it: the exact sign table the observations ask of any local factor, the null inside a charged shell read as a statement about the factor, and the cancellation of opposite charges on the electric space. Which local factor the overlap of the charges' waves sets (card E-3) is not yet derived: each route on file is followed to the input at which it stops.</p>
+<p class="state" id="state">Working document, first pass, Sunday 6 December 2026. Built from the specification and from two derivations, each independently checked and corrected (<a href="SPEC.md">SPEC.md</a>, <a href="derive/DERIVE-LOCAL-FACTOR.md">DERIVE-LOCAL-FACTOR</a>, <a href="derive/DERIVE-ROUTE-A.md">DERIVE-ROUTE-A</a>). No review of this page and no edit round yet.</p>
+
+<div class="claim" id="claim">
+<p><b>The claim</b> (in words; not load bearing). A force is the offset of the centre of the Collapse's odds from the wave's own centre. For the electric force between N charges, four things follow exactly from what is on file, and one thing is owed. (1) That like charges repel and opposite charges attract is exactly a statement about the part of a charge's offset that reverses when either charge reverses: that part must exceed each of four signed sums of the other parts. (2) The null observed inside a charged shell is exactly the statement that the local factor, wherever it is a function of place, takes the same value everywhere inside; through the bridge, that the integral of f · dr between any places inside is zero. (3) On the electric space, circular waves of opposite sense add with no cross term in charge or in energy at any phase: the charges cancel and the energy is all there. (4) Every offset is bounded by the wave's own reach at every separation, coincidence included. <span class="owed">Owed:</span> which local factor the overlap of the charges' waves sets on M3,1 (card E-3). Every route on file is followed as far as the mathematics goes; what makes the observed sign table come out is not yet understood, and that is never a conflict with the observation.</p>
+<p><b>Exactly</b> (load bearing):</p>
+<ol class="arg">
+<li><a href="#p3-2">3.2</a> (called) For every receiver a among N charged waves, every finite set of its options with places x<sub>i</sub>, every share p ≥ 0 with Σp &gt; 0 and every local factor w ≥ 0 with Σpw &gt; 0: <span class="m">offset<sub>a</sub> = centre(p, w) − c<sub>a</sub> = Cov<sub>p</sub>(x, w)/E<sub>p</sub>[w]</span>, with c<sub>a</sub> = Σpx/Σp. A factor that is the same at every occupied option gives no offset, and the centre of the odds lies in the convex hull of the occupied places, so <span class="m">|offset<sub>a</sub>| ≤ max |x<sub>i</sub> − c<sub>a</sub>|</span> over the occupied places at every separation, coincidence included.</li>
+<li><a href="#p3-3">3.3</a> (called) No interaction of the charge-coupling family U = J<sub>Q</sub>Ω(z, λ) (Ω of class C¹, with no argument of the centre) moves a centre: its derivative in the centre's place and velocity is zero. On file, a force on a charged centre has one route: the offset of item 1, with the electric local factor w<sub>a</sub>.</li>
+<li><a href="#p3-5">3.5</a> (DERIVED; frozen) For a receiver a and a source b ≠ a, every other charge's sign held at any value, write O(s<sub>a</sub>, s<sub>b</sub>) for n·offset<sub>a</sub>, n the direction from c<sub>a</sub> to c<sub>b</sub>. Exactly, <span class="m">O = O<sub>ee</sub> + s<sub>a</sub>O<sub>oe</sub> + s<sub>b</sub>O<sub>eo</sub> + s<sub>a</sub>s<sub>b</sub>O<sub>oo</sub></span>. The observation O(+,+) &lt; 0, O(−,−) &lt; 0, O(+,−) &gt; 0, O(−,+) &gt; 0 holds exactly when −O<sub>oo</sub> exceeds each of O<sub>ee</sub> + O<sub>oe</sub> + O<sub>eo</sub>, O<sub>ee</sub> − O<sub>oe</sub> − O<sub>eo</sub>, −O<sub>ee</sub> − O<sub>oe</sub> + O<sub>eo</sub> and −O<sub>ee</sub> + O<sub>oe</sub> − O<sub>eo</sub>. The offsets have equal sizes in the pattern O(+,+) = O(−,−) = −O(+,−) = −O(−,+) exactly when O<sub>ee</sub> = O<sub>oe</sub> = O<sub>eo</sub> = 0, and have the observed signs besides exactly when also O<sub>oo</sub> &lt; 0.</li>
+<li><a href="#p3-5">3.5 (iii)</a> (DERIVED; frozen) For every real vector space of places and every factor w that is a function of place and positive on a region V: every share on every finite set of places in V has its centre of odds at its own centre exactly when w(y) = w(z) for all y, z in V. The null observed inside a charged shell is so read: such a factor is the same everywhere inside; on route (a), where w = 1/f, the integral of f · dr between any places inside is zero.</li>
+<li><a href="#p3-4">3.4 (b)</a> (DERIVED; frozen) On a mode of the electric space K<sub>Q</sub>, for every state m, every μ, ω &gt; 0, amplitudes a, b and relative phase φ: <span class="m">J(am + bS<sub>φ</sub>m) = (a² + b² + 2ab cos φ)J(m)</span>, with the same factor for the energy E; <span class="m">J(am + bMS<sub>φ</sub>m) = (a² − b²)J(m) + 2abμK(m) sin φ</span> and <span class="m">E(am + bMS<sub>φ</sub>m) = (a² + b²)E(m) + abμQ(m) cos φ</span>; and K(m) = Q(m) = 0 exactly on the circular states. So circular waves of opposite sense add with no cross term in charge or energy at any phase and amplitude (on the Form of K<sub>Q</sub> and on CIRC, both UNTRACED).</li>
+<li><a href="#p3-6">3.6</a> (DERIVED; frozen in its nondecreasing form) For every finite share p and every function u of the options, t ↦ E<sub>p</sub>[u e<sup>tu</sup>]/E<sub>p</sub>[e<sup>tu</sup>] does not decrease. Where the clock-rate gradient a<sub>f</sub> = −C²∇ln f is the same vector across the receiver's places, the offset per collapse along it is a function Φ<sub>p</sub>(|a<sub>f</sub>|) that rises strictly, is bounded by the receiver's reach and is linear on no interval: an inverse-square gradient never gives an inverse-square offset per collapse.</li>
+<li><a href="#p3-4">3.4</a> (<span class="owed">owed: card E-3</span>) The local factor w<sub>a</sub> that the overlap of the charges' waves sets at wave a's places on M3,1 is not yet derived. Route (a), through M3,1's clock rates, is an instance of item 1 with w = 1/f and needs no card of its own; of the entries of its source that depend on the charges and are derived or selected on file, none has a part odd in both signs whose sign the charges fix: that part is zero, or its sign is set by the state of the charge-coupling space or by a relative phase. Routes (b) to (e) and Granularity's filter each stop at a named input (<a href="#p7-3">7.3</a>).</li>
+</ol>
+<p>The class of every statement: N charged waves in any arrangement, every finite wave, every observer, each with its own clock; no number of charges fixed and no place singled out. No region named by L enters any hypothesis: there is no difference between inside and outside L.</p>
+<p><b>In plain words</b> (not load bearing). Each time the Collapse picks where a charged particle is found, the odds lean toward places where the local factor is larger, and the lean is the force. We do not yet know which local factor the overlapping waves of the charges set, so we cannot yet say why the force is electric. What we can say exactly is what that factor has to do: the part of the lean that flips when either charge flips has to beat the rest, and inside a charged shell the factor has to be flat. We also know that a charge and its opposite, as circling waves on the electric space, do not interfere at all: their charges cancel and their energy adds. And the lean can never take the centre outside the particle's own wave.</p>
+</div>
+
+<dl class="scope" id="header">
+<dt>Requires</dt><dd><code>wf-born-rule</code> (the Collapse's one odds); <code>force-gravity-overlap</code> (the offset, card F-2; the step to an acceleration, card F-4); <code>momentum</code>; <code>space-charge</code>, <code>unit-electric-charge</code>, <code>pattern-charge</code>; <code>space-charge-coupling</code> (card e1, the family U = J<sub>Q</sub>Ω); <code>object-collapse</code> (3.5, the Collapse on every dimension; card OC-1); <code>object-granularity</code> (the whole-turn test; its two readings at an overlapped option); <code>gr-doc5-at-once</code>; <code>geometry-where-when-what</code> (the overlap's data on an internal space); Document 6 (law (T), the clock step, the bridge).</dd>
+<dt>Already proved</dt><dd>Called, never restated: <code>offset_eq</code>, <code>odds_eq_share_of_physical_volume</code>, <code>odds_gt_flat_iff</code>, <code>bridge_between_two_places</code>, <code>same_clock_iff_fdr_integral_zero</code>, <code>clock_eq_exp_neg_fdr_integral_path</code>, <code>clockStep_from_conservation</code>, <code>delayed_law_breaks_energy</code> (public); <code>filtered_mean</code>, <code>receiver_centre_fixed_controls</code>, <code>interior_null_forces_inverse</code>, <code>bounded_overlap_excludes_inverse</code>, <code>square_marginal</code>, <code>coherent_overlap</code>, <code>scaled_mode</code>, the separation statements of <a href="#p3-8">3.8</a> (patterns root, not public). Statuses in <a href="#s5">Section 5</a>.</dd>
+<dt>Proves here</dt><dd>Six general statements, frozen and proved in the derivations' scratch Lean: LF-2, LF-4, RA-1, RA-2, RA-3, RA-4 (<a href="#s4">Section 4</a>). To come: E-5 and E-4's structure (freeze now), E-1 (a call chain, with F-2), E-3, E-4's selection, E-6.</dd>
+<dt>Exports</dt><dd>The static offset and its sign table to <code>unify-electrostatics</code>, <code>attr-magnetism</code>, <code>space-charge-coupling</code> and <code>pattern-charge-coupling</code>; E-3, once derived, as the electric case of the one derivation of the local factor an overlap sets (<code>force-carrying-excitation</code>); RA-1 and LF-2 as the carriers of E-4's targets (i) and (iii); LF-2 to E-6's restatement of the shell results.</dd>
+<dt>Gate report</dt><dd>New proofs, general: N = 6 frozen and proved in scratch, with 5 and a call chain to come; specific: S = 0; worked examples W = 0; toy calculations T = 0.</dd>
+</dl>
+
+<nav class="art-toc" aria-label="Contents">
+<b>Contents</b>
+<ol start="0">
+<li><a href="#against">Exactly where this goes against established physics</a></li>
+<li><a href="#s1">Introduction, with pictures</a></li>
+<li><a href="#s2">The points, in prose</a></li>
+<li><a href="#s3">The mathematics of each point</a></li>
+<li><a href="#s4">The Lean proof chain</a></li>
+<li><a href="#s5">The Lean proofs: links, status, gaps and plans</a></li>
+<li><a href="#s6">Definitions</a></li>
+<li><a href="#s7">Everything else: the derivation in outline, what is not yet understood, premises and laws</a></li>
+</ol>
+<p>Appendices: <a href="#appxA">A. Objections, each with the place that answers it</a> · <a href="#appxB">B. What is shown and what is not yet shown</a> · <a href="#appxC">C. The frozen statements, in Lean</a></p>
+</nav>
+
+<h2 class="dep" id="against">Exactly where this goes against established physics</h2>
+<p class="lbl">Each entry states a premise of established physics or of general relativity as they hold it, labelled <span class="label">IMPORT</span>: taken as theirs, never assumed here. Part 3 is load bearing. Agreement is never a result here; where the two differ, the burden is on the premise, and the observation that could decide is named. Six premises, E1 to E6.</p>
+
+<div class="e" id="E1"><h3><span class="k">E1</span>The point source, continued inward to coincidence</h3>
+<dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> Coulomb (1785; on file from memory, to be read at the source): the force between charges held still lies along the line between them, is proportional to the product of the charges and falls as the inverse square of the separation, F = q<sub>a</sub>q<sub>b</sub>/(4πε₀d²). For a charge it treats as a point (the electron), the textbook continues this to every separation, however small. General relativity's charged point solution carries the charge at a point (the comparison side).</dd>
+<dt>2. This document says</dt><dd>Every offset is bounded by the receiver's own reach at every separation, coincidence included. The inverse square, where it is observed, is of the acceleration, at laboratory separations, beyond the waves' reach.</dd>
+<dt>3. Our mathematics</dt><dd>The centre of the odds lies in the convex hull of the occupied places (F-2 (iv); <a href="#p3-2">3.2</a>), so |offset<sub>a</sub>| ≤ max |x<sub>i</sub> − c<sub>a</sub>| at every separation (card E-5; <a href="#p3-6">3.6</a>). No finite-norm wave's overlap with its translate equals k/r + b, k ≠ 0, at every r &gt; 0 (<code>bounded_overlap_excludes_inverse</code>, a general counter-statement). Where the clock-rate gradient is the same vector across the receiver, the offset per collapse saturates at the receiver's reach as that gradient grows (RA-4).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The premise continues a point source into the separations where waves overlap. There, every offset of a finite wave is bounded, whatever the local factor; an inverse square at every separation belongs to a point, and every wave of this document's class is a finite wave.</dd>
+<dt>5. What would decide</dt><dd>Readings at the shortest separations reached for the wholes the textbook treats as points: electron–electron and electron–positron scattering at the highest energies reached, with the limits they set on a size of the electron (OBSERVED through models of quantum electrodynamics, <span class="label">IMPORT</span>), to be read at their sources. The proton's charge radius does not separate the two descriptions: the textbook itself does not continue a point source inside the proton.</dd>
+</dl></div>
+
+<div class="e" id="E2"><h3><span class="k">E2</span>The force as minus the gradient of an energy held between the charges</h3>
+<dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> The textbook: the energy of charges held still sits at every place of the space around them, with a density at every place; the pair's cross term has, in total, the sign of q<sub>a</sub>q<sub>b</sub>; the force on a charge is minus the gradient of the pair's energy. General relativity (Einstein–Maxwell, the comparison side): electromagnetic energy is a source of curvature, placed where the electromagnetic quantities are, and charge enters gravity's source only through it.</dd>
+<dt>2. This document says</dt><dd>The force is the offset of the Collapse's odds, and no energy enters it. Every energy is added in once (A3.1). Where the rest-energy equivalents of the electric entries sit is not yet understood; the author has set it aside.</dd>
+<dt>3. Our mathematics</dt><dd>(a) F-2 (i) contains no energy (<a href="#p3-2">3.2</a>). (b) On the electric space, circular charges of opposite sense hold no interference energy at any phase, and a like pair holds 2ab cos φ·E(m), whose sign the relative phase sets (LF-4; <a href="#p3-4">3.4 (b)</a>; on the Form of K<sub>Q</sub> and CIRC, UNTRACED): on these premises the pair's interference energy does not have the sign of the product of the charges. (c) On route (a), the sign of the like row is set by where the entries odd in both signs sit and with what sign (RA-2 (iii), on PAIR-ONLY; <a href="#p3-4">3.4 (a)</a>).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The premise places an energy between the charges with the sign of their product and reads the force from it. Here the force holds no energy, and the electric space's interference energy, on the premises named, has no sign set by the charges. Where the two differ, the burden is on the premise; the signs and sizes of the motion are carried here as E-4's targets, and the observation in part 5 bears on where the electric entries sit.</dd>
+<dt>5. What would decide</dt><dd>How the clock rate, or the free fall of a probe, near a charged arrangement compares with an uncharged arrangement of the same complete amount (where the electric entries sit): the active gravity of materials that differ in the electric energy of their nuclei (Kreuzer 1968), to be read at its source.</dd>
+</dl></div>
+
+<div class="e" id="E3"><h3><span class="k">E3</span>The product q<sub>a</sub>q<sub>b</sub> for any charges, and forces that add</h3>
+<dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> The textbook: the force between any charges is proportional to q<sub>a</sub>q<sub>b</sub>, and the forces from several sources add. General relativity (comparison side): Einstein–Maxwell's source is quadratic in the electromagnetic quantities, which are linear in the charges, so a pair's cross term is proportional to q<sub>a</sub>q<sub>b</sub>.</dd>
+<dt>2. This document says</dt><dd>The observed signs are carried by the part of the offset odd in both signs (RA-1). The product is one function with that parity; sign(q<sub>a</sub>q<sub>b</sub>)·√|q<sub>a</sub>q<sub>b</sub>| is another. No route on file fixes which.</dd>
+<dt>3. Our mathematics</dt><dd>RA-1 holds for every function of the signs, and adds no forces (<a href="#p3-5">3.5</a>). The waves adding (route (b)) and Granularity's filter give √|q<sub>a</sub>q<sub>b</sub>| at fixed profiles (LF-5, LF-6); route (c)'s form carries the product (EQP4, UNTRACED). At a fixed removed share, the filter's push does not change with |q<sub>a</sub>| or |q<sub>b</sub>| (<a href="#p3-4">3.4</a>, the filter).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The mathematics here does not show where this premise stops holding: no route on file fixes a dependence on the sizes. Nothing on file derives the product either; it stays a premise of the comparison side, and the observation decides.</dd>
+<dt>5. What would decide</dt><dd>DO-11: ions of charge e and 2e of one species at one source and separation give a force ratio of 2 against √2. It is performable, and observations of its kind exist (electric ion traps and filters, which separate the ions of a species by charge state), not yet on file. Also Coulomb's halving of a sphere's charge by contact (1785), and the spectra of one-electron ions against hydrogen, which bear on it only through a model of the bound state (<span class="label">IMPORT</span>). Each to be read at its source.</dd>
+</dl></div>
+
+<div class="e" id="E4"><h3><span class="k">E4</span>A change acts on another charge only after the time light takes</h3>
+<dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> The textbook (the retarded form, after Maxwell): a change of a charge's place or charge acts on another charge only after the time light takes between them. General relativity (GR4): the same for the metric and the electromagnetic quantities on M3,1.</dd>
+<dt>2. This document says</dt><dd>Every offset acts at once (A3.4; Document 5). On route (a) the clock rate at a moment is fixed by the arrangement at that moment; a receiver's odds change at the moment the factor across its options changes (OC-1, under P-WAVE-KEPT).</dd>
+<dt>3. Our mathematics</dt><dd>Theorem B (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L595">delayed_law_breaks_energy</a>, reviewed): for every law in which a change of a body acts on the others only after the time light takes, the amount of energy is not the same at every moment after a change that the earlier state does not fix, wherever the change alters, by more than one common acceleration, what the present arrangement gives the parts of another body. Its hypothesis: only the bodies and light hold energy, the potential energy a function of the places at that moment. That is a hypothesis, never written as settled.</dd>
+<dt>4. Why the burden is on the premise</dt><dd>Under its hypothesis, every delayed law breaks the amount of energy wherever a change alters what acts on another body; the premise of a finite speed has to carry that cost. For an arrangement that does not change, nothing changes during the time light takes, and the two descriptions give the same thing.</dd>
+<dt>5. What would decide</dt><dd>Clocked onsets at separated sites: in the swapped-site comparison a retarded onset gives the lag 2d/C, a common update none (DO-4; <code>unify-electrostatics</code> Q-7). None on file.</dd>
+</dl></div>
+
+<div class="e" id="E5"><h3><span class="k">E5</span>Every clock at a place runs at the same rate, whatever it is made of</h3>
+<dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> General relativity's GR3, as on file: "every clock at one place runs at one rate, whatever it is made of". Here it is ONE-RATE, <span class="label">UNTRACED</span>, a premise under examination.</dd>
+<dt>2. This document says</dt><dd>Under ONE-RATE, route (a) gives a charge and its reverse the same offset from every part of f that the reversal leaves unchanged, and wholes whose options lie where 1/f is monotone along n are offset with the same sign whatever their charges (LF-3 (i)). Without it, route (a) has a channel more: each make reads its own holding work per unit rest amount and length (LF-3 (ii)).</dd>
+<dt>3. Our mathematics</dt><dd>From A3.1 with A3.2, each make k has its own clock rate f<sub>k</sub> = f·ρ<sub>k</sub> and C²∇f<sub>k</sub> = f<sub>k</sub>w<sub>k</sub> (DERIVE-UNITS-A2, item 3, checked), so w<sub>k</sub> − w = C²∇ln ρ<sub>k</sub>; a receiver whose own rest amount, read in its own units, has a part ΔR that changes with place reads, exactly, ∇(ΔR·C²)/(μ⁰ + ΔR) more (<a href="#p3-4">3.4 (a)</a>).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The mathematics here does not show that GR3 stops holding; it shows exactly what route (a) gives with it and without it. Where the two differ, the burden is on GR3, which no derivation on file carries.</dd>
+<dt>5. What would decide</dt><dd>An ion clock beside a neutral clock, held at different electric potentials: whether an ion's own clock rate changes with the electric potential energy it holds, as f<sub>k</sub> = f·ρ<sub>k</sub> would read it. And charged and neutral wholes side by side in the same arrangement (charged and neutral drops, Millikan 1913; ions drifting through neutral gas; ions and neutral atoms in one trap): if these read as the textbook reports, then under ONE-RATE, with every receiver reading every entry, route (a) meets them only where 1/f is not monotone along n across the places of the charged and the neutral whole together (<a href="#p7-3">7.3</a>). Performable; none on file.</dd>
+</dl></div>
+
+<div class="e" id="E6"><h3><span class="k">E6</span>Free fall: every free probe takes the holding acceleration of its place</h3>
+<dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> General relativity: a free probe's acceleration relative to the observer on a platform is the holding acceleration there, the same for every probe (straightest paths of the metric; its equivalence principle), with F = ma as a law (cited from <code>force-gravity-overlap</code>).</dd>
+<dt>2. This document says</dt><dd>A fall is the offset per collapse carried to an acceleration; that step is card F-4, not yet understood. The offset per collapse depends on the probe's own share.</dd>
+<dt>3. Our mathematics</dt><dd>RA-4 (<a href="#p3-6">3.6</a>): where the clock-rate gradient a<sub>f</sub> is the same vector across the probe's places, the offset per collapse is Φ<sub>p</sub>(|a<sub>f</sub>|), fixed by the probe's own share and linear in |a<sub>f</sub>| on no interval. So on P-TICK2 (acceleration = offset/τ², <span class="label">UNTRACED</span>), the acceleration per collapse, Φ<sub>p</sub>(|a<sub>f</sub>|)/τ², depends on the probe's share and equals |a<sub>f</sub>| on no interval.</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The premise sets the acceleration equal for every probe; the offset that this description calls the force depends on the probe's own share. What reaches the acceleration is F-4: that is the computation to do, and the burden stays on the premise until it is done.</dd>
+<dt>5. What would decide</dt><dd>The free fall of probes of different makes and widths at a place (torsion balances; tests in orbit), to be read at their sources.</dd>
+</dl></div>
+
+<p class="note">The step by which general relativity merges the different values of the frames into one causal boundary is not touched here: no clock is compared between places except through the bridge, which keeps each observer's own reading.</p>
+
+<h2 class="art-h" id="s1"><span class="sn">1</span>Introduction</h2>
+<p class="art-lb"><b>Not load bearing.</b> The idea in plain words, the formula, the Geometry and how the charge is carried, with pictures.</p>
+
+<p><b>The idea.</b> The author (30 November 2026): "Energy is always conserved. It can't be released. Forces are just the center of mass of a probability density function not in the same place as the center of mass." Each time the Collapse settles where a particle is found, its odds at each place are the wave's share there times a local factor, over the total (<code>wf-born-rule</code>). Where the local factor is uneven across the wave, the centre of the odds sits off the wave's own centre. That offset is the force. For gravity the local factor is the inverse of the clock rate, 1/f, read through the integral of f · dr (<code>force-gravity-overlap</code>). For the electric force the local factor is the one that the overlap of the charges' waves sets, and this document follows every route on file toward it.</p>
+
+<p>The author gave the route in his words, each a hint that says where to look. The author (27 November 2026): "Show how the overap causes the square low for gravity, and the electrostatic force - this is a consequence from the internal space for each". The author (14 November 2026): "their waves overlap in the internal spaces Gravity is overlap in m3,1." The author (1 December 2026): "Treat the force as a constraint." And on the overlap itself, as a quantity, the author (4 December 2026): "the overlap of the particle observing, and the particle being observed in m3,1."</p>
+
+<p><b>The formula.</b> For a wave with shares p<sub>i</sub> at places x<sub>i</sub> and a local factor w<sub>i</sub>, the centre of the odds lies off the wave's own centre by</p>
+<p class="m" style="text-align:center;font-size:20px">offset = Cov<sub>p</sub>(x, w) / E<sub>p</sub>[w],</p>
+<p>the covariance of place and factor under the wave's share, divided by the mean factor. A factor that is the same everywhere on the wave gives no offset, and the centre of the odds never leaves the wave's own places.</p>
+
+<p><b>The Geometry, and how the charge is carried.</b> The charge lives on the internal space K<sub>Q</sub>: in each mode the wave turns in a value plane, its charge J<sub>Q</sub> is the turning, in whole steps of ħ and of either sign, and q = κ<sub>Q</sub>J<sub>Q</sub> (<code>space-charge</code>, <code>unit-electric-charge</code>). A charge's reverse is the mirror of that plane. The charge-coupling space K<sub>E</sub> responds to other charges through the family U = J<sub>Q</sub>Ω(z, λ), and no member of that family moves a centre (<code>space-charge-coupling</code>). So on file a charged centre moves only through the offset, and what this document needs is the electric local factor on M3,1. Curvature is the mathematical definition of curvature on M3,1; the author (3 December 2026): "It's just the mathematical definition of curvature on m3,1." An internal space reaches the force only through what it does to the odds at the places of M3,1.</p>
+
+<p><b>What the pictures show.</b> Figure 1: N charges, one receiver's odds and its offset, and the sign table the observations ask for. Figure 2: the offset stays inside the receiver's reach at every separation, and what a clock-rate gradient gives the offset per collapse. Figure 3: the null inside a charged shell, read as a flat factor. Figure 4: the chain from the overlap to an acceleration, with the links that are owed drawn dashed. Figure 5: a charge and its opposite on the electric space, circling in opposite senses: the charges cancel and the energy adds, at every phase.</p>
+
+<figure id="fig1">
+<p class="figtitle">Figure 1 · N charges, a receiver's odds and its offset; the sign table the observations ask for (not load bearing)</p>
+<svg viewBox="0 0 780 400" role="img" aria-labelledby="f1-t f1-d">
+<title id="f1-t">N charges, a receiver's odds and its offset, and the sign table</title>
+<desc id="f1-d">Left: a plane standing for M3 with the waves of several charges drawn as soft ovals: a receiver a, a source b, another charge c, and a note that there are N of them. Inside the receiver, dots of different sizes mark its options and their shares; a cross marks its own centre and a filled dot marks the centre of its odds; an arrow between them is the offset. A dashed outline across the receiver and the source is labelled as the local factor set by the overlap, card E-3, owed. Right: a grid of the four sign settings of the receiver and the source, like pairs apart and opposite pairs together, with the parity parts of the offset below.</desc>
+<rect class="plane" x="10" y="28" width="470" height="350" rx="6"/>
+<path class="grid" d="M10 98 H480 M10 168 H480 M10 238 H480 M10 308 H480 M104 28 V378 M198 28 V378 M292 28 V378 M386 28 V378"/>
+<text class="t-s" x="18" y="46">M3 (a slice of M3,1)</text>
+<path class="dash" d="M96 214 C90 150 150 104 236 112 C300 70 446 74 446 146 C446 212 352 226 300 262 C250 300 104 290 96 214 Z"/>
+<text class="t-l f-owed" x="200" y="68">local factor w<tspan baseline-shift="sub" font-size="75%">a</tspan>(x): set by the overlap</text>
+<text class="t-s f-owed" x="200" y="84">card E-3, owed</text>
+<ellipse class="wr" cx="190" cy="212" rx="92" ry="68"/>
+<ellipse class="wp" cx="378" cy="150" rx="58" ry="44"/>
+<ellipse class="wm" cx="372" cy="314" rx="46" ry="34"/>
+<text class="t-h" x="370" y="154">q<tspan baseline-shift="sub" font-size="75%">b</tspan></text>
+<text class="t-h" x="364" y="318">q<tspan baseline-shift="sub" font-size="75%">c</tspan></text>
+<text class="t-l" x="430" y="362">… q<tspan baseline-shift="sub" font-size="75%">N</tspan></text>
+<text class="t-h" x="112" y="160">q<tspan baseline-shift="sub" font-size="75%">a</tspan>, the receiver</text>
+<circle class="dot" cx="132" cy="196" r="3"/>
+<circle class="dot" cx="158" cy="242" r="5"/>
+<circle class="dot" cx="186" cy="178" r="4"/>
+<circle class="dot" cx="214" cy="228" r="6"/>
+<circle class="dot" cx="246" cy="196" r="5"/>
+<circle class="dot" cx="176" cy="262" r="3"/>
+<circle class="dot" cx="232" cy="168" r="4"/>
+<circle class="dot" cx="140" cy="226" r="4"/>
+<path class="thin" d="M184 206 l10 10 M194 206 l-10 10"/>
+<text class="t-s" x="150" y="304">x marks its own centre c<tspan baseline-shift="sub" font-size="75%">a</tspan></text>
+<path class="arrk" d="M189 211 L215 198"/>
+<path class="f-ink" d="M221 195 l-9 0 l3 8 z"/>
+<circle class="hollow" cx="221" cy="195" r="4"/>
+<text class="t-s" x="226" y="190">centre of the odds</text>
+<text class="t-l" x="66" y="350">offset<tspan baseline-shift="sub" font-size="75%">a</tspan> = Cov<tspan baseline-shift="sub" font-size="75%">p</tspan>(x, w<tspan baseline-shift="sub" font-size="75%">a</tspan>) / E<tspan baseline-shift="sub" font-size="75%">p</tspan>[w<tspan baseline-shift="sub" font-size="75%">a</tspan>]</text>
+<!-- the sign table -->
+<text class="t-h" x="500" y="46">What the observations ask (E-4 (i))</text>
+<text class="t-s" x="500" y="64">O(s<tspan baseline-shift="sub" font-size="75%">a</tspan>, s<tspan baseline-shift="sub" font-size="75%">b</tspan>) = n·offset<tspan baseline-shift="sub" font-size="75%">a</tspan>, n from a toward b</text>
+<rect class="box" x="580" y="80" width="90" height="26"/><text class="t-l" x="604" y="98">s<tspan baseline-shift="sub" font-size="75%">b</tspan> = +</text>
+<rect class="box" x="672" y="80" width="90" height="26"/><text class="t-l" x="696" y="98">s<tspan baseline-shift="sub" font-size="75%">b</tspan> = −</text>
+<rect class="box" x="500" y="108" width="78" height="54"/><text class="t-l" x="514" y="140">s<tspan baseline-shift="sub" font-size="75%">a</tspan> = +</text>
+<rect class="box" x="500" y="164" width="78" height="54"/><text class="t-l" x="514" y="196">s<tspan baseline-shift="sub" font-size="75%">a</tspan> = −</text>
+<rect class="wp" x="580" y="108" width="90" height="54"/><text class="t-l" x="590" y="130">like: apart</text><text class="t-l" x="590" y="150">O &lt; 0</text>
+<rect class="wm" x="672" y="108" width="90" height="54"/><text class="t-l" x="680" y="130">opposite:</text><text class="t-l" x="680" y="150">together, O &gt; 0</text>
+<rect class="wm" x="580" y="164" width="90" height="54"/><text class="t-l" x="588" y="186">opposite:</text><text class="t-l" x="588" y="206">together, O &gt; 0</text>
+<rect class="wp" x="672" y="164" width="90" height="54"/><text class="t-l" x="682" y="186">like: apart</text><text class="t-l" x="682" y="206">O &lt; 0</text>
+<text class="t-s" x="500" y="244">exactly, O = O<tspan baseline-shift="sub" font-size="75%">ee</tspan> + s<tspan baseline-shift="sub" font-size="75%">a</tspan>O<tspan baseline-shift="sub" font-size="75%">oe</tspan> + s<tspan baseline-shift="sub" font-size="75%">b</tspan>O<tspan baseline-shift="sub" font-size="75%">eo</tspan> + s<tspan baseline-shift="sub" font-size="75%">a</tspan>s<tspan baseline-shift="sub" font-size="75%">b</tspan>O<tspan baseline-shift="sub" font-size="75%">oo</tspan></text>
+<text class="t-s" x="500" y="264">the grid holds exactly when −O<tspan baseline-shift="sub" font-size="75%">oo</tspan> exceeds each of</text>
+<text class="t-s" x="500" y="282">O<tspan baseline-shift="sub" font-size="75%">ee</tspan> + O<tspan baseline-shift="sub" font-size="75%">oe</tspan> + O<tspan baseline-shift="sub" font-size="75%">eo</tspan>,  O<tspan baseline-shift="sub" font-size="75%">ee</tspan> − O<tspan baseline-shift="sub" font-size="75%">oe</tspan> − O<tspan baseline-shift="sub" font-size="75%">eo</tspan>,</text>
+<text class="t-s" x="500" y="300">−O<tspan baseline-shift="sub" font-size="75%">ee</tspan> − O<tspan baseline-shift="sub" font-size="75%">oe</tspan> + O<tspan baseline-shift="sub" font-size="75%">eo</tspan>,  −O<tspan baseline-shift="sub" font-size="75%">ee</tspan> + O<tspan baseline-shift="sub" font-size="75%">oe</tspan> − O<tspan baseline-shift="sub" font-size="75%">eo</tspan>   (RA-1)</text>
+<text class="t-s" x="500" y="330">every other charge's sign held at any value</text>
+</svg>
+<figcaption>The receiver's options are the dots, sized by its share; the cross is its own centre and the ring the centre of its odds. The local factor that leans the odds is the one the overlap of the waves sets: card E-3, owed, so the outline is dashed and no particular factor is drawn. The grid on the right is the observation, like charges apart and opposite charges together, written as signs of the offset toward the source; below it, the exact condition on the offset's parts (<a href="#p3-5">3.5</a>).</figcaption>
+</figure>
+
+<figure id="fig2">
+<p class="figtitle">Figure 2 · Bounded at every separation; what a clock-rate gradient gives the offset per collapse (not load bearing)</p>
+<svg viewBox="0 0 780 330" role="img" aria-labelledby="f2-t f2-d">
+<title id="f2-t">The offset stays inside the receiver's reach at every separation; the tilted mean</title>
+<desc id="f2-d">Left: a receiver wave with a shaded band of radius equal to its reach around its own centre. A source wave moves in from the right to coincidence with the receiver and back out; a line marks the separation between the centres. The band does not change: the centre of the odds stays inside it at every separation. Right: a schematic curve of the offset per collapse against the size of the clock-rate gradient across the receiver, rising from zero, bending, and levelling off under a dashed line at the receiver's reach; a dashed straight line through the origin is labelled as what the curve is on no interval. A dot runs along the curve.</desc>
+<rect class="plane" x="10" y="20" width="460" height="290" rx="6"/>
+<text class="t-s" x="18" y="38">the separation d between the centres, from coincidence outward</text>
+<circle class="band" cx="120" cy="170" r="62"/>
+<ellipse class="wr" cx="120" cy="170" rx="62" ry="46"/>
+<path class="thin" d="M114 164 l12 12 M126 164 l-12 12"/>
+<text class="t-h" x="80" y="104">q<tspan baseline-shift="sub" font-size="75%">a</tspan></text>
+<text class="t-s" x="40" y="258">the band: |offset<tspan baseline-shift="sub" font-size="75%">a</tspan>| ≤ max |x<tspan baseline-shift="sub" font-size="75%">i</tspan> − c<tspan baseline-shift="sub" font-size="75%">a</tspan>|</text>
+<text class="t-s" x="40" y="276">at every separation, coincidence included (F-2 (iv); E-5)</text>
+<g class="anim">
+<g>
+<ellipse class="wp" cx="120" cy="170" rx="48" ry="36"/>
+<text class="t-h" x="112" y="175">q<tspan baseline-shift="sub" font-size="75%">b</tspan></text>
+<animateTransform attributeName="transform" type="translate" values="300 0;0 0;300 0" keyTimes="0;.5;1" dur="10s" repeatCount="indefinite"/>
+</g>
+<line class="thin" x1="120" y1="226" x2="420" y2="226"><animate attributeName="x2" values="420;120;420" keyTimes="0;.5;1" dur="10s" repeatCount="indefinite"/></line>
+</g>
+<g class="still">
+<ellipse class="wp" cx="330" cy="170" rx="48" ry="36"/>
+<text class="t-h" x="322" y="175">q<tspan baseline-shift="sub" font-size="75%">b</tspan></text>
+<line class="thin" x1="120" y1="226" x2="330" y2="226"/>
+</g>
+<text class="t-l" x="250" y="244">d</text>
+<!-- the tilted mean -->
+<rect class="plane" x="490" y="20" width="280" height="290" rx="6"/>
+<path class="thin" d="M520 270 H760 M520 270 V40"/>
+<text class="t-s" x="590" y="292">|a<tspan baseline-shift="sub" font-size="75%">f</tspan>| across the receiver</text>
+<text class="t-s" x="500" y="34">offset per collapse along a<tspan baseline-shift="sub" font-size="75%">f</tspan></text>
+<path class="band" d="M520 78 H760"/>
+<text class="t-s" x="600" y="70">the receiver's reach</text>
+<path class="dash" d="M520 270 L640 90"/>
+<text class="t-s" x="556" y="128">a straight line:</text>
+<text class="t-s" x="556" y="142">Φ<tspan baseline-shift="sub" font-size="75%">p</tspan> is this on no interval</text>
+<path class="arr" d="M520 270 C560 196 610 128 680 100 C710 90 740 85 760 84"/>
+<text class="t-h" x="690" y="120">Φ<tspan baseline-shift="sub" font-size="75%">p</tspan></text>
+<g class="anim"><circle class="f-acc" r="5"><animateMotion dur="7s" repeatCount="indefinite" path="M520 270 C560 196 610 128 680 100 C710 90 740 85 760 84"/></circle></g>
+<text class="t-s" x="530" y="240">schematic: every Φ<tspan baseline-shift="sub" font-size="75%">p</tspan> rises strictly,</text>
+<text class="t-s" x="530" y="256">stays under the reach, and is linear on no interval (RA-4)</text>
+</svg>
+<figcaption>Left: whatever the separation, the centre of the odds stays inside the receiver's own reach, so no offset grows without end as the waves come together. No curve of the offset against the separation is drawn: none is derived. Right: where the clock-rate gradient a<sub>f</sub> = −C²∇ln f is the same vector across the receiver, the offset per collapse is a function Φ<sub>p</sub> of its size fixed by the receiver's own share; it is a straight line on no interval, so an inverse-square gradient never gives an inverse-square offset per collapse (<a href="#p3-6">3.6</a>). The observed inverse square is of the acceleration, and the step from an offset to an acceleration is card F-4.</figcaption>
+</figure>
+
+<figure id="fig3">
+<p class="figtitle">Figure 3 · The null inside a charged shell, read as a flat factor (not load bearing)</p>
+<svg viewBox="0 0 780 330" role="img" aria-labelledby="f3-t f3-d">
+<title id="f3-t">The null inside a charged shell, read as a flat local factor</title>
+<desc id="f3-d">Left: a ring of charge marks drawn around a disc standing for the inside of a charged shell. Inside, dots of different sizes mark the places a share can hold. The places y and z are marked, with a dashed line between them. Right: the statement that no share inside has an offset exactly when the factor is the same at every place inside, the lean of a share split between y and z when the factor differs, and the reading on the clock route: the integral of f dot dr is zero between any places inside.</desc>
+<circle class="plane" cx="180" cy="168" r="138"/>
+<circle class="ink" cx="180" cy="168" r="128"/>
+<g class="t-h f-plus">
+<text x="176" y="44">+</text><text x="238" y="60">+</text><text x="282" y="104">+</text><text x="300" y="172">+</text><text x="282" y="238">+</text><text x="238" y="282">+</text>
+<text x="176" y="300">+</text><text x="114" y="282">+</text><text x="70" y="238">+</text><text x="52" y="172">+</text><text x="70" y="104">+</text><text x="114" y="60">+</text>
+</g>
+<text class="t-l" x="150" y="98">V: the inside</text>
+<circle class="dot" cx="128" cy="150" r="5"/><text class="t-h" x="110" y="146">y</text>
+<circle class="dot" cx="236" cy="206" r="5"/><text class="t-h" x="246" y="210">z</text>
+<path class="dash" d="M128 150 L236 206"/>
+<circle class="dot" cx="170" cy="230" r="3"/><circle class="dot" cx="214" cy="136" r="4"/><circle class="dot" cx="150" cy="196" r="3"/><circle class="dot" cx="196" cy="168" r="3"/><circle class="dot" cx="110" cy="200" r="2.5"/><circle class="dot" cx="236" cy="150" r="2.5"/>
+<text class="t-h" x="350" y="52">For a factor w that is a function of place (LF-2):</text>
+<text class="t-l" x="350" y="76">no offset for any share on any finite set of places in V</text>
+<text class="t-l" x="350" y="96">⟺ w(y) = w(z) for all y, z in V</text>
+<text class="t-h" x="350" y="136">Why: a share split between y and z, with w(y) ≠ w(z),</text>
+<text class="t-l" x="350" y="158">leans toward the larger factor by</text>
+<text class="t-l" x="350" y="180">p<tspan baseline-shift="sub" font-size="75%">y</tspan>p<tspan baseline-shift="sub" font-size="75%">z</tspan>(w(y) − w(z))(y − z) / ((p<tspan baseline-shift="sub" font-size="75%">y</tspan> + p<tspan baseline-shift="sub" font-size="75%">z</tspan>)(p<tspan baseline-shift="sub" font-size="75%">y</tspan>w(y) + p<tspan baseline-shift="sub" font-size="75%">z</tspan>w(z)))</text>
+<text class="t-h" x="350" y="222">On route (a), w = 1/f, by the bridge:</text>
+<text class="t-l" x="350" y="244">the integral of f · dr between any places inside is zero</text>
+<text class="t-s" x="350" y="282">observed at laboratory radii (Williams, Faller and Hill 1971),</text>
+<text class="t-s" x="350" y="298">read through the textbook's reduction (IMPORT)</text>
+</svg>
+<figcaption>The observation is that a charged shell gives nothing inside it. Read in the offset's terms, it says that a factor which depends on the place alone is flat inside: by LF-2 this holds for every region, and the round shell is one instance of it (<a href="#p3-5">3.5 (iii)</a>). Where the receiver's own entries enter the factor, the factor depends on its share and LF-2 does not apply.</figcaption>
+</figure>
+
+<figure id="fig4">
+<p class="figtitle">Figure 4 · From the overlap to an acceleration: what is carried and what is owed (not load bearing)</p>
+<svg viewBox="0 0 780 330" role="img" aria-labelledby="f4-t f4-d">
+<title id="f4-t">The chain from the overlap to an acceleration</title>
+<desc id="f4-d">A row of five boxes joined by arrows: the overlap of the charges' waves; the local factor on M3,1, drawn dashed because card E-3 is owed; the odds; the offset; the acceleration, drawn dashed because card F-4 is not yet understood. Under the dashed factor box, the routes on file toward it, each with where it stops. At the bottom, a separate comparison row: a supplied separation dependence, and minus its gradient, labelled as the gradient of a pair energy, an import kept as a comparison.</desc>
+<rect class="box" x="8" y="30" width="136" height="64" rx="6"/>
+<text class="t-h" x="16" y="52">the overlap of the</text><text class="t-h" x="16" y="68">charges' waves</text><text class="t-s" x="16" y="86">no mathematics yet</text>
+<path class="thin" d="M144 62 H160"/><path class="f-ink" d="M166 62 l-7 -4 l0 8 z"/>
+<rect class="boxo" x="166" y="30" width="140" height="64" rx="6"/>
+<text class="t-h f-owed" x="174" y="52">local factor w<tspan baseline-shift="sub" font-size="75%">a</tspan></text><text class="t-h f-owed" x="174" y="68">on M3,1</text><text class="t-s f-owed" x="174" y="86">card E-3, owed</text>
+<path class="thin" d="M306 62 H322"/><path class="f-ink" d="M328 62 l-7 -4 l0 8 z"/>
+<rect class="box" x="328" y="30" width="136" height="64" rx="6"/>
+<text class="t-h" x="336" y="52">the odds</text><text class="t-l" x="336" y="70">p̃w / Σp̃w</text><text class="t-s" x="336" y="86">the Collapse's odds</text>
+<path class="thin" d="M464 62 H480"/><path class="f-ink" d="M486 62 l-7 -4 l0 8 z"/>
+<rect class="box" x="486" y="30" width="136" height="64" rx="6"/>
+<text class="t-h" x="494" y="52">the offset</text><text class="t-l" x="494" y="70">Cov<tspan baseline-shift="sub" font-size="75%">p</tspan>(x, w)/E<tspan baseline-shift="sub" font-size="75%">p</tspan>[w]</text><text class="t-s" x="494" y="86">F-2: the force</text>
+<path class="thin" d="M622 62 H638"/><path class="f-ink" d="M644 62 l-7 -4 l0 8 z"/>
+<rect class="boxo" x="644" y="30" width="128" height="64" rx="6"/>
+<text class="t-h f-owed" x="652" y="52">an acceleration</text><text class="t-s f-owed" x="652" y="70">card F-4, not yet</text><text class="t-s f-owed" x="652" y="86">understood</text>
+<path class="dash" d="M236 94 V118"/>
+<text class="t-h" x="20" y="136">The routes on file toward the factor, and where each stops (3.4):</text>
+<text class="t-s" x="20" y="158">(a) M3,1's clock rates, w = 1/f: an instance of F-2 with C2; stops at the amounts of the entries odd in the charges and where they sit</text>
+<text class="t-s" x="20" y="176">(b) the waves add: moves the share, not the factor; circular charges of opposite sense give no cross term at all</text>
+<text class="t-s" x="20" y="194">(c) the charge-coupling space: a common factor; needs a dependence on place (Ω₀, or a K<tspan baseline-shift="sub" font-size="75%">E</tspan> Form that changes with place)</text>
+<text class="t-s" x="20" y="212">(d) a tilt between spaces: the angle is not defined, and an angle alone cannot carry the charge's sense</text>
+<text class="t-s" x="20" y="230">(e) the marginal over internal outcomes: a common factor on every Form on file</text>
+<text class="t-s" x="20" y="248">the filter of Granularity: pushes like pairs apart and leaves opposite pairs alone; what draws opposite pairs together is not yet understood</text>
+<rect class="boxc" x="8" y="266" width="764" height="56" rx="6"/>
+<text class="t-h" x="18" y="288">The comparison side:</text>
+<text class="t-l" x="160" y="288">Ω₀(d; q<tspan baseline-shift="sub" font-size="75%">s</tspan>), supplied, not derived</text>
+<path class="thin" d="M380 284 H400"/><path class="f-ink" d="M406 284 l-7 -4 l0 8 z"/>
+<text class="t-l" x="412" y="288">−J<tspan baseline-shift="sub" font-size="75%">Q</tspan>∂<tspan baseline-shift="sub" font-size="75%">d</tspan>Ω₀: the gradient of a pair energy</text>
+<text class="t-s" x="160" y="310">IMPORT, kept as a comparison; never this document's force (3.8)</text>
+</svg>
+<figcaption>Solid boxes are carried; dashed boxes are owed. The routes listed under the factor are the five on file and Granularity's filter; each is followed in <a href="#p3-4">3.4</a> to the input at which it stops. The bottom row is the comparison chain, kept apart.</figcaption>
+</figure>
+
+<figure id="fig5">
+<p class="figtitle">Figure 5 · A charge and its opposite on the electric space: the charges cancel and the energy adds, at every phase (not load bearing)</p>
+<svg viewBox="0 0 780 300" role="img" aria-labelledby="f5-t f5-d">
+<title id="f5-t">Circular waves of opposite sense on a mode of the electric space</title>
+<desc id="f5-d">Left: the value plane of a mode of the electric space K_Q, with a dashed circle. One arrow turns counterclockwise around the circle, a circling charge; a second arrow turns clockwise, its opposite. A third, darker arrow, their sum, moves back and forth along a straight line through the centre and never turns. Right: the charge of the sum, a squared minus b squared times the charge of one, zero at equal amplitudes; and the energy of the sum, a squared plus b squared times the energy of one, with no cross term at any phase.</desc>
+<rect class="plane" x="10" y="10" width="330" height="280" rx="6"/>
+<path class="thin" d="M30 150 H320 M170 20 V280"/>
+<circle class="grid" cx="170" cy="150" r="70" style="stroke-dasharray:4 4"/>
+<text class="t-s" x="18" y="28">the value plane of a mode of K<tspan baseline-shift="sub" font-size="75%">Q</tspan></text>
+<g class="anim">
+<g><line class="arrp" x1="170" y1="150" x2="240" y2="150"/><circle class="f-plus" cx="240" cy="150" r="4"/><animateTransform attributeName="transform" type="rotate" from="0 170 150" to="-360 170 150" dur="6s" repeatCount="indefinite"/></g>
+<g><line class="arrm" x1="170" y1="150" x2="240" y2="150"/><circle class="f-minus" cx="240" cy="150" r="4"/><animateTransform attributeName="transform" type="rotate" from="0 170 150" to="360 170 150" dur="6s" repeatCount="indefinite"/></g>
+<line class="arrk" x1="170" y1="150" x2="310" y2="150"><animate attributeName="x2" values="310.0;305.2;291.2;269.0;240.0;206.2;170.0;133.8;100.0;71.0;48.8;34.8;30.0;34.8;48.8;71.0;100.0;133.8;170.0;206.2;240.0;269.0;291.2;305.2;310.0" dur="6s" repeatCount="indefinite"/></line>
+</g>
+<g class="still">
+<line class="arrp" x1="170" y1="150" x2="224" y2="105"/><circle class="f-plus" cx="224" cy="105" r="4"/>
+<line class="arrm" x1="170" y1="150" x2="224" y2="195"/><circle class="f-minus" cx="224" cy="195" r="4"/>
+<line class="arrk" x1="170" y1="150" x2="278" y2="150"/>
+</g>
+<text class="t-s f-plus" x="30" y="58">a circling charge</text>
+<text class="t-s f-minus" x="30" y="252">its opposite, circling the other way</text>
+<text class="t-s" x="186" y="272">the sum: back and forth on a line</text>
+<text class="t-h" x="360" y="50">Joined, at every relative phase φ (LF-4):</text>
+<text class="t-l" x="360" y="80">charge of the sum = (a² − b²) J(m)</text>
+<text class="t-s" x="380" y="98">zero at equal amplitudes: the charges cancel</text>
+<text class="t-l" x="360" y="130">energy of the sum = (a² + b²) E(m)</text>
+<text class="t-s" x="380" y="148">no cross term: the energy is all there</text>
+<text class="t-l" x="360" y="186">a like charge joined a phase φ later instead:</text>
+<text class="t-l" x="360" y="206">both scale by a² + b² + 2ab cos φ</text>
+<text class="t-s" x="380" y="224">the cross term's sign is set by the phase, not by the charges</text>
+<text class="t-s" x="360" y="262">on circular states (CIRC) of the Form of K<tspan baseline-shift="sub" font-size="75%">Q</tspan>, both UNTRACED</text>
+</svg>
+<figcaption>Each arrow is the value of a circular wave on a mode of the electric space; its charge is the turning. Turning in opposite senses, the two add to a motion that only goes back and forth: no turning, so no charge, while the energy of the sum is the sum of the energies at every moment and every phase. The author (30 November 2026): "We showed that the two charges cancel, and it's incredibly elegant how they cancel." The mathematics is LF-4 (<a href="#p3-4">3.4 (b)</a>).</figcaption>
+</figure>
+
+<h2 class="art-h" id="s2"><span class="sn">2</span>The points, in prose</h2>
+<p class="art-lb"><b>Not load bearing.</b> Point 2.k is carried by 3.k.</p>
+
+<div class="pt" id="p2-1"><span class="k">2.1</span><div><h3>One odds, on M3,1 (called)</h3>
+<p>The Collapse's odds at each place are the wave's share there times the local factor, over their total (<code>wf-born-rule</code>). The Collapse acts on every dimension, not on M3,1 alone (<code>object-collapse</code> 3.5). The author (13 November 2026): "Collapse has to happen on the internal dimensions as well as just m3,1." A force is the offset of the centre on M3,1, so an internal space reaches the force only through what it does to the odds at the places of M3,1. That step is card E-3.</p></div></div>
+
+<div class="pt" id="p2-2"><span class="k">2.2</span><div><h3>The offset, for every wave (called)</h3>
+<p>The centre of the odds lies off the wave's own centre by the covariance of place and local factor under the wave's share, divided by the mean factor. A factor that is the same everywhere on the wave gives no offset, and the centre never leaves the wave's own places (<code>force-gravity-overlap</code>, card F-2).</p></div></div>
+
+<div class="pt" id="p2-3"><span class="k">2.3</span><div><h3>The charge each wave carries, and what the charge coupling does not do (called)</h3>
+<p>Each wave's charge is q = κ<sub>Q</sub>J<sub>Q</sub>, with J<sub>Q</sub> in whole steps of ħ and of either sign, the same on every clock; the unit κ<sub>Q</sub>ħ is the same for every family. No interaction of the charge-coupling family U = J<sub>Q</sub>Ω moves a centre: it turns the electric wave and drives the receiver's internal amount. So on file a charged centre moves through one route only, the offset.</p></div></div>
+
+<div class="pt" id="p2-4"><span class="k">2.4</span><div><h3>The electric local factor (owed: card E-3), and how far each route goes</h3>
+<p>The factor that the overlap of the charges' waves sets at each wave's places on M3,1, for N charges, is not yet derived. The author (1 December 2026) handed the derivation over: "Please use my ideas to work thru this and put a workabout approach in the card which you have verified will work." And: "Overlaps cause higher curvature. So, we NEED an overlap." Every route on file has been followed as far as the mathematics goes.</p>
+<p><b>Route (a), through M3,1's clock rates.</b> The factor is 1/f, as for gravity, with the electric entries among the sources of the clock rate. This is the gravity offset by substitution and needs no card of its own; what it does not carry is which entries depend on the charges, how large they are, and where their rest-energy equivalents sit. The author (3 December 2026): "For now, we don't know how the universe encodes the rest energy." On route (a) the reversal of a charge changes 1/f at the receiver's places by an exact ratio, and whether that reverses the offset has an exact condition. Of the entries on file that depend on the charges, none has a part odd in both signs whose sign the charges fix.</p>
+<p><b>Route (b), the waves add.</b> Adding the waves moves the share, not the factor. On the electric space, a circling charge and its opposite add with no cross term at any phase: their charges cancel and their energy is all there. So the waves adding gives an opposite pair nothing. A like pair's cross term takes its sign from the relative phase, not from the charges.</p>
+<p><b>Granularity's filter.</b> On the electric space's whole-turn test, a like pair's joined wave passes on almost no phases and an opposite pair's at every phase. So the filter pushes like pairs apart and leaves opposite pairs alone: the difference has the observed sign, and what draws opposite pairs together is not yet understood.</p>
+<p><b>Routes (c), (d), (e).</b> The charge-coupling space gives a factor that is the same at every option, so it needs a dependence on place it does not have on file. A tilt between spaces needs an angle that is not yet defined, and an angle alone cannot tell a charge from its reverse. The marginal over internal outcomes gives a common factor on every Form on file.</p></div></div>
+
+<div class="pt" id="p2-5"><span class="k">2.5</span><div><h3>What the factor must give (card E-4)</h3>
+<p>Like charges repel and opposite charges attract. The author (1 December 2026): "Treat the force as a constraint." That observation is exactly a statement about the part of the offset that reverses when either charge reverses: it has to exceed each of four signed sums of the other parts, and like and opposite pairs have equal sizes exactly when it is the only part. The null inside a charged shell is exactly the statement that a factor depending on the place alone is flat inside. A measured strength fixes or tests the factor's coefficient. How the force depends on the sizes of the charges, the product or the square root of the product, is decided by an observation not yet on file.</p></div></div>
+
+<div class="pt" id="p2-6"><span class="k">2.6</span><div><h3>Bounded at every separation</h3>
+<p>The centre of the odds never leaves the wave's places, so the offset is bounded at every separation, coincidence included. Where the clock-rate gradient is the same across the receiver, the offset per collapse is a rising, bounded function of its size that is straight on no stretch, so an inverse-square gradient never gives an inverse-square offset per collapse. The observed inverse square is of the acceleration, beyond the waves' reach, and the step to an acceleration is card F-4.</p></div></div>
+
+<div class="pt" id="p2-7"><span class="k">2.7</span><div><h3>At once; from the offset to an acceleration (called)</h3>
+<p>Each offset acts at once (A3.4; Document 5): no electric force waits for light. How an offset per collapse becomes an acceleration is <code>force-gravity-overlap</code>'s card F-4, not yet understood; this document adds no premise to it. Momentum comes from <code>momentum</code>, never as a law.</p></div></div>
+
+<div class="pt" id="p2-8"><span class="k">2.8</span><div><h3>The separation statements and Ω₀ (held here)</h3>
+<p>For a separation dependence Ω₀(d; q<sub>s</sub>) of the charge coupling, supplied from outside, the mathematics on file gives equal and opposite derivatives at the source's centre and the receiver's, and an inverse square exactly when Ω₀ goes as 1/d. Nothing on file fixes Ω₀. Read as a force, −J<sub>Q</sub>∂<sub>d</sub>Ω₀ is the gradient of a pair energy: a comparison, never this document's force.</p></div></div>
+
+<h2 class="art-h" id="s3"><span class="sn">3</span>The mathematics of each point</h2>
+<p class="art-lb"><b>Load bearing.</b> Labels: DERIVED, OBSERVED, EXPLANATION, HINT, IMPORT, UNTRACED; AXIOM, DEFINITION and mathematics as the files have them. (G) marks a statement over its whole class. Class of every statement: N charged waves in any arrangement, every finite wave, every observer on a platform with its own clock (amounts read by A3.2, and by γ/f for a wave in motion); no number of charges fixed; no place singled out.</p>
+
+<div class="blk" id="p3-1"><h3><span class="k">3.1</span>(G) One odds (called)</h3>
+<p>On every finite set of places, <span class="m">odds<sub>i</sub> = p<sub>i</sub>w<sub>i</sub> / Σ<sub>j</sub> p<sub>j</sub>w<sub>j</sub></span>, w the physical volume per unit of grid volume, into which every curvature enters. Hypotheses: P-AA-SAMPLE and P-WAVE-KEPT (<span class="label">UNTRACED</span>), with <code>wf-born-rule</code>'s derivation tasks. Under MEASURE-KEPT (<span class="label">IMPORT</span>; a line of the second paper, a hint until rebuilt) the other waves' factor cancels from the odds at the moment of the collapse, so every electric offset that acts through the factor rests on P-WAVE-KEPT; question A4, in <code>wf-born-rule</code>'s list (b), decides which reading holds. Under P-WAVE-KEPT, a change of the arrangement changes a wave's odds at once exactly when it changes the local factors at that wave's occupied options by more than a common factor (OC-1, <code>object-collapse</code>; <code>collapse_changes_overlapped_odds</code>, placed). The Collapse acts on every dimension (<span class="label">HINT</span>, held by <code>object-collapse</code> 3.5). Carried: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L119">odds_eq_share_of_physical_volume</a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L198">odds_gt_flat_iff</a>.</p></div>
+
+<div class="blk" id="p3-2"><h3><span class="k">3.2</span>(G) The offset (called from <code>force-gravity-overlap</code>, card F-2)</h3>
+<p>For every finite ι, every p ≥ 0 with Σp &gt; 0, every w ≥ 0 with Σpw &gt; 0 and places x : ι → E (a real vector space), with c = Σpx/Σp:</p>
+<ol class="steps" type="i">
+<li><span class="m">centre(p, w) − c = Cov<sub>p</sub>(x, w)/E<sub>p</sub>[w]</span>;</li>
+<li>w the same at every occupied option ⟹ offset 0;</li>
+<li>for every direction n, if n·x<sub>i</sub> ≤ n·x<sub>j</sub> implies w<sub>i</sub> ≤ w<sub>j</sub> on the occupied options, then n·offset ≥ 0;</li>
+<li>the centre of the odds lies in the convex hull of {x<sub>i</sub> : p<sub>i</sub>w<sub>i</sub> &gt; 0}.</li>
+</ol>
+<p>Mathematics. Carried: (i) by <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L306">offset_eq</a> and by <code>filtered_mean</code> (patterns root); (ii) to (iv) by card F-2, <code>odds_centre_offset_every_wave</code>, frozen as a card with the factor ≥ 0 and still to be stated in Lean. Its two-place and mirror-symmetric forms are instances.</p></div>
+
+<div class="blk" id="p3-3"><h3><span class="k">3.3</span>(G) The charge, and what the charge coupling does not do (cited)</h3>
+<p>For each wave a: J<sub>Q,a</sub> ∈ ħℤ (the standing-wave axiom, <span class="label">AXIOM</span>; <code>space-charge</code>); q<sub>a</sub> = κ<sub>Q</sub>J<sub>Q,a</sub> (<span class="label">DEFINITION</span>), with the unit κ<sub>Q</sub>ħ for every family (<code>unit-electric-charge</code>); either sign (the mirror of the value plane reverses J<sub>Q</sub> and keeps the energy: <code>mirror_modal</code>); q′ = q for every positive clock rate; the admitted charges as <code>pattern-charge</code> holds them. For every interaction U = J<sub>Q</sub>Ω(z, λ) with Ω of class C¹ and no argument of the centre (EQP4 one member; EQP2 to EQP4 <span class="label">UNTRACED</span>, selected): the derivative of U in the centre's place and velocity is zero, and F<sub>z</sub>(J<sub>Q</sub>) = J<sub>Q</sub>·F<sub>z</sub>(1) at fixed (Ω, z, λ) (<code>space-charge-coupling</code> e1 (v), (vi); today <code>receiver_centre_fixed_controls</code>, mathematics, its physics the hypothesis). So 3.2 is the only route on file to a force on a centre.</p></div>
+
+<div class="blk" id="p3-4"><h3><span class="k">3.4</span>(G) The electric local factor: the target, every route on file, and where each stops (card E-3, owed)</h3>
+<p><b>Target.</b> For N waves, each with a share p<sub>a</sub> on M3,1 and an electric wave χ<sub>a</sub> on K<sub>Q</sub>, a factor w<sub>a</sub>(x) &gt; 0 at wave a's places, set by its overlaps with every wave b ≠ a, so that 3.2 gives wave a's offset. <b>Inputs on file</b>, each with its label: the author's words of 2.4 (<span class="label">HINT</span>); for gravity, the overlap read as one wave against the clock-rate deficit the others make; the overlap as a quantity, still without mathematics (<code>geometry-where-when-what</code>; FACTOR <span class="label">UNTRACED</span>); curvature is that of M3,1 only; the angle between two spaces, not yet defined; the charge coupling (EQP1 to EQP5 <span class="label">UNTRACED</span>; its constants not fixed).</p>
+
+<h3 id="p3-4a">(a) Through M3,1, read as its clock rates</h3>
+<p><b>The instance</b> (LF-0, a call chain; <span class="label">DERIVED</span>). F-2's inputs filled for the electric case: ι the receiver's options, x<sub>i</sub> their places, p the receiver's share after Granularity's filter, p̃; w<sub>i</sub> = √det h(x<sub>i</sub>) = 1/f(x<sub>i</sub>) (card C2, <code>local_factor_is_inverse_clock</code>, where its condition holds; with no grid, BRIDGE E7 with CARRIER-VOL, <span class="label">UNTRACED</span>); f the solution of law (T), <span class="m">∂<sub>i</sub>(K<sub>ij</sub>∂<sub>j</sub>f) = κρ̃, κ = 4πG/C²</span> (Document 6, <span class="label">DERIVED</span> on its hypotheses), whose read density ρ̃ holds every entry once (A3.1): each whole's rest amount, its electric wave's energy, the charge-coupling entries, and whatever amount the electric overlap holds. By the bridge, 1/f(x) = (1/f(c<sub>a</sub>))·e<sup>W(c<sub>a</sub>→x)/C²</sup>, W the integral of f · dr, and the reference cancels:</p>
+<p class="m" style="text-align:center">offset<sub>a</sub> = Cov<sub>p</sub>(x, e<sup>W(c<sub>a</sub>→x)/C²</sup>) / E<sub>p</sub>[e<sup>W(c<sub>a</sub>→x)/C²</sup>].</p>
+<p>So route (a) is F-2 with C2 by substitution and needs no card. What the instance does not carry is its electric content: the amounts of the entries that depend on the charges, as functions of the arrangement (OVERLAP-ENERGY: not on file), and where their rest-energy equivalents sit (set aside by the author's word, list (d) d1). Card E-3 stays owed.</p>
+<p><b>Under ONE-RATE</b> (LF-3 (i); ONE-RATE <span class="label">UNTRACED</span>, a premise under examination). 1/f is the same function of place for every reader. Any wholes with the same share on the same places then have the same offset whatever their charges, and wherever 1/f is monotone along n across the occupied options of several wholes their offsets along n have the same sign (F-2 (i), (iii)). The receiver's reversal changes f only through the entries odd in its charge: with f = g + e at the receiver's options for one sign and g − e for the other, w<sup>+</sup>/w<sup>−</sup> = (g − e)/(g + e), which is a common factor across the options exactly when e/g takes the same value at every option (<code>reversal_ratio_common_iff</code>: (g₁ − e₁)/(g₁ + e₁) = (g₂ − e₂)/(g₂ + e₂) ⟺ e₁g₂ = e₂g₁; for every finite set of options it follows option by option through this transitive step). g carries the other wholes' entries, so this changes with their places.</p>
+<p><b>Without ONE-RATE</b> (LF-3 (ii); <span class="label">DERIVED</span> on DERIVE-UNITS-A2's premises). Each make k has its own clock rate f<sub>k</sub> = f·ρ<sub>k</sub> and C²∇f<sub>k</sub> = f<sub>k</sub>w<sub>k</sub>, so <span class="m">w<sub>k</sub> − w = C²∇ln ρ<sub>k</sub></span>. A receiver whose own rest amount, read in its own units, has a part ΔR that changes with place reads, exactly, the added holding work per unit rest amount and length <span class="m">C²∇ln(1 + ΔR/μ⁰) = ∇(ΔR·C²)/(μ⁰ + ΔR)</span>. Whether a pair's potential energy rides in the receiver's own rest amount is d1, and is not assumed. <b>The coefficient</b> (LF-3 (iii)): κ = 4πG/C², with no free coefficient, so the measured strength α tests route (a) and fixes nothing.</p>
+<p><b>The receiver's reversal</b> (RA-2 (i); <span class="label">DERIVED</span>, frozen). With u<sub>i</sub> = n·x<sub>i</sub>, ū = Σpu/Σp and S(v) = Σ<sub>i</sub> p<sub>i</sub>(u<sub>i</sub> − ū)v<sub>i</sub>, for every finite share and every g, e with g + e &gt; 0 and g − e &gt; 0 at every option:</p>
+<p class="m" style="text-align:center">(n·offset under 1/(g + e)) · (n·offset under 1/(g − e)) &lt; 0 &nbsp;⟺&nbsp; |S(g/(g² − e²))| &lt; |S(e/(g² − e²))|.</p>
+<p>Both sides of the equivalence are met in its class. Here g = (f⁺ + f⁻)/2 and e = (f⁺ − f⁻)/2 are the parts of f even and odd in the receiver's sign, exactly, for every f.</p>
+<p><b>The source's reversal</b> (RA-2 (ii); <span class="label">DERIVED</span>). At the receiver's options write f = G + s<sub>a</sub>X<sub>a</sub> + s<sub>b</sub>X<sub>b</sub> + s<sub>a</sub>s<sub>b</sub>Y, exactly. Then g = G + s<sub>b</sub>X<sub>b</sub> and e = X<sub>a</sub> + s<sub>b</sub>Y: e reverses with the source's charge exactly when X<sub>a</sub> = 0, and the source's reversal gives f the receiver's values at every setting exactly when X<sub>a</sub> = X<sub>b</sub> = 0 (<code>source_as_receiver_iff</code>). Whether the receiver's offset reverses with the source's charge has the exact condition of RA-2 (i) read with the parts of f even and odd in s<sub>b</sub>. With Y = 0, the part of 1/f odd in both signs is 2GX<sub>a</sub>X<sub>b</sub>/((G² − (X<sub>a</sub> + X<sub>b</sub>)²)(G² − (X<sub>a</sub> − X<sub>b</sub>)²)), of the sign of X<sub>a</sub>X<sub>b</sub> wherever f is positive at all four sign settings (<code>mixed_part_sign</code>).</p>
+<p><b>Product only</b> (RA-2 (iii); <span class="label">DERIVED</span>, applied on PAIR-ONLY, <span class="label">UNTRACED</span>). If every entry of law (T)'s read density depends on the two signs only through s<sub>a</sub>s<sub>b</sub>, then so do f, w and the offset, whatever the solution operator of law (T). Then O<sub>oe</sub> = O<sub>eo</sub> = 0, either reversal exchanges like and opposite, and with f<sub>L</sub> = G + Y, f<sub>O</sub> = G − Y the observation E-4 (i) on route (a) is exactly</p>
+<p class="m" style="text-align:center">S(Y/(f<sub>L</sub>f<sub>O</sub>)) &gt; |S(G/(f<sub>L</sub>f<sub>O</sub>))|, &nbsp; that is, &nbsp; Cov<sub>p</sub>(n·x, e<sup>W<sub>L</sub>(c→x)/C²</sup>) &lt; 0 &lt; Cov<sub>p</sub>(n·x, e<sup>W<sub>O</sub>(c→x)/C²</sup>),</p>
+<p>W<sub>L</sub>, W<sub>O</sub> the integrals of f · dr in the like and in the opposite arrangement. PAIR-ONLY is the condition that no whole other than a and b has an entry that depends on the charges and involves the sign of a or of b. Where a third charged whole has such entries, f has parts odd in one sign alone, O<sub>oe</sub> and O<sub>eo</sub> are not zero in general (the class where they are not zero is not empty: a member of law (T)'s class for given rulers shows it), and E-4 (i) is RA-1 (ii) on the four offsets; read on what changes when b's sign reverses, it is −O<sub>oo</sub> &gt; |O<sub>eo</sub>|.</p>
+<p><b>The entries on file that depend on the charges, and their parity</b> (<span class="label">DERIVED</span> on the premises named):</p>
+<div class="wrap"><table>
+<tr><th>Entry</th><th>Parity in the signs of its own pair</th><th>The part odd in both signs</th></tr>
+<tr><td>the electric wave's own energy</td><td>even (the mirror keeps it; REFL)</td><td>none</td></tr>
+<tr><td>the charge-coupling receiver's energy</td><td>even, at a fixed K<sub>E</sub> state (FIXED-KE) or at the stationary state (STAT)</td><td>none</td></tr>
+<tr><td>the interaction U on EQP4, at a fixed K<sub>E</sub> state</td><td>odd in both: U ∝ q q<sub>s</sub></td><td>its sign is set by sin(ηz)λC, the coupling space's state, not by the charges</td></tr>
+<tr><td>U at the stationary state (RA-3)</td><td>even in q and in q<sub>s</sub>; U* &lt; 0 wherever B₁λ ≠ 0</td><td>none: like and opposite pairs of the same |q q<sub>s</sub>| hold the same U*</td></tr>
+<tr><td>the interference energy on K<sub>Q</sub> (circular states, a mode, JOINT-PLACE)</td><td>product only: like 2ab cos φ·E(m), opposite 0</td><td>ab cos φ·E(m): its sign is set by the relative phase, and on M3,1 by Re(conj ψ<sub>a</sub>ψ<sub>b</sub>)</td></tr>
+<tr><td>the pair entries beyond these</td><td colspan="2">not on file (OVERLAP-ENERGY); where they sit is d1</td></tr>
+<tr><td>a supplied Ω₀(d; q<sub>s</sub>)</td><td colspan="2">not derived; its dependence on q<sub>s</sub> is fixed by nothing on file</td></tr>
+</table></div>
+<p>The textbook's pair energy and U = q<sub>A</sub>q<sub>B</sub>K(d) carry a part odd in both signs with a sign their form fixes; they are comparisons (<span class="label">IMPORT</span>), not entries here. So of the entries derived or selected on file, none has a part odd in both signs whose sign the charges fix, and on route (a) neither row of the sign table is given by them. What makes the sign table come out as observed is not yet understood; it is never a conflict with the observation.</p>
+<p><b>The stationary point</b> (RA-3; <span class="label">DERIVED</span>, frozen). For every member Ω of the family with Ω(−z) = 2Ω(0) − Ω(z), and every set I closed under z ↦ −z on which the stationary point of k z²/2 + JΩ(z) is unique: the stationary point is odd in J, U* = JΩ(z*) changes by −2JΩ(0) when J reverses, and the source's reversal gives the same equation. EQP4 (U = B₁λ sin(ηz), B₁ = g q q<sub>s</sub>C) is a member on |ηz| &lt; π/2, where the stationary point is unique for every B₁λ, and U* = B₁λ sin(ηz*) &lt; 0 wherever B₁λ ≠ 0, even in q and in q<sub>s</sub>; the second member on file, ½ sin(2ηz), is one on |ηz| &lt; π/4. The branch and the interval are part of the reading (STAT, <span class="label">UNTRACED</span>).</p>
+<p><b>Where route (a) stops.</b> The amounts of the entries odd in the charges, as functions of the arrangement (OVERLAP-ENERGY), and where their rest-energy equivalents sit (d1, set aside by the author's word), with ONE-RATE deciding which form LF-3 takes, and which K<sub>E</sub> state a whole holds (STAT or FIXED-KE: not fixed on file). Route (a) is open, not closed.</p>
+
+<h3 id="p3-4b">(b) The waves add</h3>
+<p><b>The cancellation, in general</b> (LF-4; <span class="label">DERIVED</span>, mathematics on the Form; frozen). On a mode of K<sub>Q</sub> with angular frequency ω &gt; 0 and constant μ &gt; 0, a state m = (A, B) moves freely as X(t) = A cos ωt + (B/ω) sin ωt; J = μ ε(X, V), E = (μ/2)(|V|² + ω²|X|²); S<sub>φ</sub>m is the state a phase φ later and M the mirror. With K(m) = ωA₁A₂ + B₁B₂/ω and Q(m) = B₁² − B₂² + ω²(A₁² − A₂²), for every m, a, b, φ and at every moment:</p>
+<ol class="steps" type="i">
+<li>like: J(am + bS<sub>φ</sub>m) = (a² + b² + 2ab cos φ)J(m), and E(am + bS<sub>φ</sub>m) = (a² + b² + 2ab cos φ)E(m);</li>
+<li>opposite: J(am + bMS<sub>φ</sub>m) = (a² − b²)J(m) + 2abμK(m) sin φ, and E(am + bMS<sub>φ</sub>m) = (a² + b²)E(m) + abμQ(m) cos φ;</li>
+<li>K(m) = Q(m) = 0 exactly when m is circular, B = ±ω(−A₂, A₁), and there ω|J| = E;</li>
+<li>so for every circular state, every a, b and every φ: J(am + bMS<sub>φ</sub>m) = (a² − b²)J(m) and E(am + bMS<sub>φ</sub>m) = (a² + b²)E(m), with no cross term at all.</li>
+</ol>
+<p>For several modes, J<sub>Q</sub> and the energy are sums over the modes, so (i) to (iv) hold mode by mode. With a = b, (iv) gives charge zero and energy 2E(m): the charges cancel and the energy is all there. Two circular states of opposite sense, at any amplitudes and phases, add with no cross term whatever operation makes the reverse, so the circular clauses need CIRC and not REFL. A like pair cancels completely, charge and energy, exactly when a + b e<sup>iφ</sup> = 0. Premises: the Form of K<sub>Q</sub> (P1 to P4, P6, <span class="label">UNTRACED</span>); CIRC (<span class="label">UNTRACED</span>) for (iii) and (iv) as statements about charges; REFL (<span class="label">UNTRACED</span>) only for (ii) read as a statement about charges.</p>
+<p><b>Route (b)</b> (LF-5; <span class="label">DERIVED</span>). With each whole's wave on FACTOR, the waves adding changes the share, not the factor, so by F-2 (ii) it gives no offset by itself. The M3,1 marginal of the joined wave is |ψ<sub>a</sub>|²⟨χ<sub>a</sub>, χ<sub>a</sub>⟩ + |ψ<sub>b</sub>|²⟨χ<sub>b</sub>, χ<sub>b</sub>⟩ + 2 Re(conj(ψ<sub>a</sub>)ψ<sub>b</sub>)⟨χ<sub>a</sub>, χ<sub>b</sub>⟩ (<code>coherent_overlap</code>). On PAIR-ACTION (<span class="label">UNTRACED</span>) the internal pairing is zero for circular charges of opposite sense at every phase and every separation, and ab cos φ·E(m)/ω per mode for like charges. So the waves adding gives an opposite circular pair nothing, through the share, the factor or the energy; a like pair's change takes its sign from the relative phases, not from the charges, and goes as √|q<sub>a</sub>q<sub>b</sub>| at fixed profiles (<code>scaled_mode</code>).</p>
+
+<h3 id="p3-4f">Granularity's filter</h3>
+<p>(LF-6; <span class="label">DERIVED</span> on <code>momentum</code>'s M-1 and M-2.) On K<sub>Q</sub>'s whole-turn test (own return ⟺ J<sub>Q</sub> ∈ ħℤ; <code>wave_exists_iff_wholeTurn</code>), for every finite set of circular wholes on a mode where their waves sit together, with charges ±n<sub>k</sub>ħ: the joined charge is ħ(|Σ<sub>one sense</sub> √n<sub>k</sub> e<sup>iφ<sub>k</sub></sup>|² − |Σ<sub>the other</sub> √n<sub>k</sub> e<sup>iφ<sub>k</sub></sup>|²). It is the same at every phase exactly when each sense holds at most one whole; otherwise the joined wave passes on a set of phases of measure zero. So a like pair's joined wave passes on a null set of phases and an opposite pair's at every phase (on M-1's reading of OPT-JOINT, with ONE-MODE and PHASE-UNIFORM, <span class="label">UNTRACED</span>). With M-2 (removing a share ρ whose centre is m moves the centre by −(ρ/(1 − ρ))(m − x̄)), like charges skew away from where they overlap and opposite charges take no skew. The difference has E-4 (i)'s sign; the attraction of an opposite pair is not given by this route alone.</p>
+<p><b>The parts add</b> (LF-C1, widened; an instance of RA-1). Along n toward the other whole, the filter's push R = (ρ/(1 − ρ))·n·(m − x̄) and the factor's parts Φ<sub>L</sub>, Φ<sub>O</sub> on the filtered shares give a like total −R + Φ<sub>L</sub> and an opposite total Φ<sub>O</sub>; E-4 (i) holds exactly when 0 &lt; n·Φ<sub>O</sub> and n·Φ<sub>L</sub> &lt; R, and equal sizes exactly when n·Φ<sub>L</sub> + n·Φ<sub>O</sub> = R (<code>lfc1_signs_one_size_iff</code>). With Φ<sub>L</sub> = Φ<sub>O</sub> = A this is 0 &lt; A &lt; R, with equal sizes at A = R/2. At a fixed removed share ρ and centre m, R does not change with |q<sub>a</sub>| or |q<sub>b</sub>| (on PHASE-UNIFORM). OPT-JOINT's two readings are on file: each whole tested on its own (then the push R vanishes), or the assembled wave tested (then the like joint is removed on all but a null set of phases); which holds is not yet understood. Whether 0 &lt; A &lt; R: not derived.</p>
+
+<h3 id="p3-4c">(c) The receiver's charge-coupling space</h3>
+<p>(LF-7; <span class="label">DERIVED</span>.) No member of the family U = J<sub>Q</sub>Ω(z, λ) has an argument of place, so whatever factor the receiver's K<sub>E</sub> state gives is common to all its options: no offset, for every arrangement (F-2 (ii); OC-1). The family does reverse with the receiver's charge, U(−J) = −U(J) at fixed (Ω, z, λ). It needs a dependence on place: a member with Ω₀(x − x<sub>b</sub>; q<sub>b</sub>), outside the family and not derived, or a Form of K<sub>E</sub> that changes with the place through the other charges, as K<sub>G</sub>'s Form changes with the place through the tide (the one Form on file that does). This answers the author's question of 1 December 2026 whether there is a gravity coupling internal space: yes, K<sub>G</sub>. <b>Conditionally, exactly:</b> if w<sub>a</sub>(x) = Φ(J<sub>a</sub>·Σ<sub>b</sub>Ω₀(|x − x<sub>b</sub>|; q<sub>b</sub>)) with Φ positive and strictly monotone, then the null inside round shells of every radius gives, by LF-2 and <code>interior_null_forces_inverse</code>, Ω₀(s) = c + k/s, the inverse distance in the factor's argument with no pair energy; the observation covers laboratory radii only. Where it stops: Ω₀ or a K<sub>E</sub> Form that changes with the place, and the map from K<sub>E</sub>'s state to a factor on M3,1 (KE-FACTOR, not on file).</p>
+
+<h3 id="p3-4d">(d) A tilt between K<sub>Q</sub> and another space</h3>
+<p>(LF-8; <span class="label">DERIVED</span>.) The angle between two spaces is not defined. Whatever it is, a factor read from a state's angle alone is the same for (X, V) and (X, −V), whose charges are opposite, and for (X, V) and (λX, λV), whose charges stand in the ratio λ² (<code>unit-electric-charge</code> C-U2); a factor read from the spaces alone is the same for a charge and its reverse. By LF-1 (3.5), E-4 (i) then fails for one of each such couple of states. A reading that carries the electric force must read the state's sense and size, its J<sub>Q</sub>. Where it stops: the angle between two spaces, and a reading of it that carries J<sub>Q</sub>.</p>
+
+<h3 id="p3-4e">(e) The marginal on M3,1 over places and internal outcomes</h3>
+<p>(LF-9; <span class="label">DERIVED</span>.) On FACTOR with SEPARATE (<span class="label">UNTRACED</span>), the odds over place and internal outcome have the M3,1 marginal |ψ(x)|²·∫‖χ‖² dμ<sub>a</sub>(x) (<code>square_marginal</code>); where the internal measure is the same at every place, which every Form on file has, the internal factor is common and gives no offset. The joined wave of several wholes lies outside FACTOR, and its marginal is route (b)'s. Where it stops: an internal measure or size on K<sub>Q</sub> or K<sub>E</sub> that changes with the place through the other charges.</p>
+
+<h3 id="p3-4r">Under each reading of A4</h3>
+<p>Under P-WAVE-KEPT, routes (a), (c), (d) and (e) act through the factor at once (OC-1); none is shown to give the attraction of opposite charges and none is shown not to; each stops at its named input. Under MEASURE-KEPT (<span class="label">IMPORT</span>), the other wholes' factor cancels from the odds at the moment of a collapse, so the routes through the factor give no electric offset at that moment; between collapses each wave's shares move beside the other bodies, and nothing on file carries that motion. Route (b) and the filter remain; on CIRC with PAIR-ACTION, and on CIRC with ONE-MODE, PHASE-UNIFORM and M-1's reading of OPT-JOINT, neither gives an opposite pair an attraction by itself. So under MEASURE-KEPT, at the moment of a collapse, on those premises, no candidate on file gives the observed attraction by itself. The attraction is observed; what gives it is not yet understood. This rests on an import and on untraced premises, drops no route, and is never a conflict with the observation.</p>
+
+<h3 id="p3-4s">The stop, exactly</h3>
+<p>Not yet understood: an entry of law (T)'s read density, with its amount as a function of the arrangement and the place of its rest-energy equivalent, whose part odd in both signs has a sign fixed by the charges and lies so that, across the receiver's places, S(Y/(f<sub>L</sub>f<sub>O</sub>)) &gt; |S(G/(f<sub>L</sub>f<sub>O</sub>))| on PAIR-ONLY, or RA-1 (ii) on the four offsets with other charged wholes acting; or, with Granularity's filter, the removed share and its centre that OPT-JOINT sets, with the factor's parts on the filtered shares meeting 0 &lt; n·Φ<sub>O</sub> and n·Φ<sub>L</sub> &lt; R and E-4 (ii)'s dependence on |q<sub>a</sub>q<sub>b</sub>|. Beside it, each with its holder (<a href="#p7-3">7.3</a>). No law is offered to close any of them.</p></div>
+
+<div class="blk" id="p3-5"><h3><span class="k">3.5</span>(G) What the factor must give (card E-4), in the offset's terms</h3>
+<p><b>The targets</b>, for every receiver a and every source b ≠ a separated beyond both waves' reach, n = (c<sub>b</sub> − c<sub>a</sub>)/|c<sub>b</sub> − c<sub>a</sub>|:</p>
+<ol class="steps" type="i">
+<li>sign(n·offset<sub>a</sub>) = −sign(q<sub>a</sub>q<sub>b</sub>) (<span class="label">OBSERVED</span>: like charges repel, opposite charges attract; DEF Q6a; Coulomb 1785 and every later measurement, to be read at the sources), for a pair on which no other charged whole acts; with others acting, read on what changes when b's sign reverses;</li>
+<li>the dependence on q<sub>a</sub> and q<sub>b</sub>: the product (Coulomb's, <span class="label">IMPORT</span>, on file only from memory) or √|q<sub>a</sub>q<sub>b</sub>|; DO-11, not yet on file, decides (a force ratio of 2 against √2 for ions of charge e and 2e of one species at one source and separation); both readings stay until it is read;</li>
+<li>the inverse square of the acceleration beyond the waves' reach at laboratory separations (<span class="label">OBSERVED</span>: the null inside a charged shell, Williams, Faller and Hill 1971, read through the textbook's reduction, <span class="label">IMPORT</span>); the step from the offset to the acceleration is F-4;</li>
+<li>bounded at every separation (3.6);</li>
+<li>the strength: α (<span class="label">OBSERVED</span>) fixes an unfixed coefficient of a candidate, and another separation or another couple of charges then tests it; for a candidate with no unfixed coefficient (route (a)), α is a test.</li>
+</ol>
+<p><b>The sign table, exactly</b> (RA-1; <span class="label">DERIVED</span>, mathematics; frozen). For every function O of the two signs, four reals O(+,+), O(−,−), O(+,−), O(−,+), with O<sub>ee</sub> = (O(+,+) + O(−,−) + O(+,−) + O(−,+))/4, O<sub>oe</sub> = (O(+,+) − O(−,−) + O(+,−) − O(−,+))/4, O<sub>eo</sub> = (O(+,+) − O(−,−) − O(+,−) + O(−,+))/4 and O<sub>oo</sub> = (O(+,+) + O(−,−) − O(+,−) − O(−,+))/4:</p>
+<ol class="steps" type="i">
+<li>O(s<sub>a</sub>, s<sub>b</sub>) = O<sub>ee</sub> + s<sub>a</sub>O<sub>oe</sub> + s<sub>b</sub>O<sub>eo</sub> + s<sub>a</sub>s<sub>b</sub>O<sub>oo</sub> at each of the four settings (<code>parity_decomposition</code>);</li>
+<li>O(+,+) &lt; 0, O(−,−) &lt; 0, 0 &lt; O(+,−), 0 &lt; O(−,+) exactly when −O<sub>oo</sub> exceeds each of O<sub>ee</sub> + O<sub>oe</sub> + O<sub>eo</sub>, O<sub>ee</sub> − O<sub>oe</sub> − O<sub>eo</sub>, −O<sub>ee</sub> − O<sub>oe</sub> + O<sub>eo</sub>, −O<sub>ee</sub> + O<sub>oe</sub> − O<sub>eo</sub> (<code>e4i_iff_parity</code>);</li>
+<li>necessary: |O<sub>ee</sub>|, |O<sub>oe</sub>|, |O<sub>eo</sub>| &lt; −O<sub>oo</sub>, which is not sufficient; sufficient: |O<sub>ee</sub>| + |O<sub>oe</sub>| + |O<sub>eo</sub>| &lt; −O<sub>oo</sub>, which is not necessary (<code>e4i_parity_necessary</code>, <code>e4i_parity_sufficient</code>);</li>
+<li>O(+,+) = O(−,−) = −O(+,−) = −O(−,+) exactly when O<sub>ee</sub> = O<sub>oe</sub> = O<sub>eo</sub> = 0 (<code>equal_sizes_iff_parity</code>); the observed signs besides exactly when also O<sub>oo</sub> &lt; 0.</li>
+</ol>
+<p>For N wholes this is the restriction, to a receiver a and a source b with every other sign held, of the expansion of any function on {±1}<sup>N</sup> into the products of the signs; it adds no forces. With other charged wholes acting on the pair, the pair's content of E-4 (i) is read on the change when b's sign reverses: O(s<sub>a</sub>, s<sub>b</sub>) − O(s<sub>a</sub>, −s<sub>b</sub>) = 2s<sub>b</sub>(O<sub>eo</sub> + s<sub>a</sub>O<sub>oo</sub>), which has the sign of −s<sub>a</sub>s<sub>b</sub> for both signs of a and of b exactly when −O<sub>oo</sub> &gt; |O<sub>eo</sub>| (an instance of (i) by substitution). Both readings of E-4 (ii) give like and opposite pairs of the same |q<sub>a</sub>q<sub>b</sub>| equal sizes; by (iv), for a pair on which no other charged whole acts, the observation asks for an offset purely odd in both signs.</p>
+<p><b>The receiver's reversal</b> (LF-1; <span class="label">DERIVED</span> from F-2 (i) and OC-1; an instance of RA-1). On every route that leaves the receiver's filtered share the same for both of its signs (routes (a), (c), (d), (e)): n·offset = Cov<sub>p</sub>(n·x, w)/E<sub>p</sub>[w], so E-4 (i) holds for q<sub>a</sub> and for −q<sub>a</sub>, the source held, exactly when Cov<sub>p</sub>(n·x, w<sup>+</sup>) and Cov<sub>p</sub>(n·x, w<sup>−</sup>) are nonzero and of opposite signs, the first with the sign −sign(q<sub>a</sub>q<sub>b</sub>). A factor whose ratio across the receiver's occupied options is unchanged by the reversal gives both the same offset, and fails E-4 (i) for one of them. For route (b) and the filter, which change the share with the sign, E-4 (i) is a statement on the total shift from the receiver's own unfiltered centre.</p>
+<p><b>The shell null, in the offset's terms</b> (LF-2; <span class="label">DERIVED</span>, mathematics; frozen). For every real vector space E of places, every factor w : E → ℝ that is a function of place and positive on a region V:</p>
+<p class="m" style="text-align:center">(for every finite ι, every p ≥ 0 with Σp &gt; 0 and every x : ι → V: centre(p, w ∘ x) = c) &nbsp;⟺&nbsp; w(y) = w(z) for all y, z ∈ V.</p>
+<p><i>Proof.</i> (⇐) the factor is the same value k &gt; 0 on the share's places, so it cancels (F-2 (ii)). (⇒) for any places y, z of V, split a share equally between them; then 2(w(y)y + w(z)z) = (w(y) + w(z))(y + z), so (w(y) − w(z))(y − z) = 0 and w(y) = w(z), which holds already if y = z. ∎ <b>Its reading.</b> "No electric offset for any receiver whose options lie inside the shell" is, by LF-2, exactly "a factor that is a function of place alone takes the same value at every place inside", for every region and every arrangement; the round shell is an instance. On route (a), with w = 1/f, it is exactly that the integral of f · dr between any places inside is zero (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/FieldEquations/SameClock.lean#L72">same_clock_iff_fdr_integral_zero</a>). Where the receiver's own entries enter f, the factor depends on the receiver's share, LF-2's (⇒) does not apply, and the null for every share gives only Cov<sub>p</sub>(x, 1/f<sub>p</sub>) = 0 for each share p; such factors need not be flat. That the null holds for every share on every finite set of places inside is a reading (OPT-PLACE <span class="label">UNTRACED</span>; COL-13 <span class="label">HINT</span>).</p></div>
+
+<div class="blk" id="p3-6"><h3><span class="k">3.6</span>(G) Bounded at every separation; the shell results on file; the tilted mean</h3>
+<ol class="steps" type="i">
+<li><b>Bounded</b> (card E-5; F-2 (iv)). For every route through F-2, every arrangement and every separation, coincidence included: |offset<sub>a</sub>| ≤ max over wave a's occupied places of |x<sub>i</sub> − c<sub>a</sub>|. No finite-norm wave's overlap with its translate equals k/r + b, k ≠ 0, at every r &gt; 0 (<code>bounded_overlap_excludes_inverse</code>, a general counter-statement). So the inverse square, observed beyond the waves' reach, does not continue to every separation (EP-14).</li>
+<li><b>The exact form at every separation.</b> offset<sub>a</sub>(d) = Cov<sub>p<sub>a</sub></sub>(x, w<sub>d</sub>)/E<sub>p<sub>a</sub></sub>[w<sub>d</sub>], w<sub>d</sub> the factor of the arrangement at separation d; with the share kept and a factor differentiable in d, d/dd (centre of the odds) = Cov<sub>odds</sub>(x, ∂<sub>d</sub> ln w<sub>d</sub>), exactly; on route (a), Cov<sub>odds</sub>(x, ∂<sub>d</sub>W<sub>d</sub>)/C². The separation enters only through the integrals of f · dr across the receiver's own places. No expansion in d is used.</li>
+<li><b>The tilted mean</b> (RA-4; <span class="label">DERIVED</span>, mathematics; frozen in its nondecreasing form). For every finite share p and every function u of the options, T(t) = Σpu e<sup>tu</sup>/Σp e<sup>tu</sup> does not decrease (<code>tilted_mean_mono</code>). It increases strictly when u takes different values at some occupied options; T′(t) is the variance of u under the tilted share; T stays between the least and the largest u on the occupied options; and T is linear on no interval (prose and script, checked independently). <b>Its reading.</b> The clock-rate gradient a<sub>f</sub> := −C²∇ln f is, by the clock step (A3.1, A3.2; <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Clock.lean#L330">clockStep_from_conservation</a>), minus the holding work per unit rest amount and unit length that the observers on platforms read; it is <span class="label">DERIVED</span> here and it is not a force: the force is the offset. Where a<sub>f</sub> is the same vector across the receiver's places, the offset along it is Φ<sub>p</sub>(|a<sub>f</sub>|) := T(|a<sub>f</sub>|/C²) − ū with u = â<sub>f</sub>·x: zero at a<sub>f</sub> = 0, strictly increasing, saturating at the receiver's reach, linear in |a<sub>f</sub>| on no interval. So an inverse-square gradient never gives an inverse-square offset per collapse, on any range of separations; and the reverse, |a<sub>f</sub>| = Φ<sub>p</sub><sup>−1</sup>(c/d²), gives the offset c/d² exactly. Where a<sub>f</sub> is not the same vector across the receiver's places, Φ<sub>p</sub> is not defined and RA-4 says nothing.</li>
+<li><b>The shell results on file</b> (forces Lean, DIST-1; mathematics; proved, one review, no gate check). <code>interior_null_forces_inverse</code>: for a continuous kernel K, interior readings equal to the centre value on round shells of every radius force K = c + k/s; with <code>inverse_square_iff</code>, for Q ≠ 0, −QK′ = Qk/r² on an open connected set of positive separations exactly when K = k/r + b there. Both stand on the pair-energy route (U = q<sub>A</sub>q<sub>B</sub>K(d): premise K <span class="label">UNTRACED</span>; F = −dU/dd, EP-15, <span class="label">IMPORT</span>); card E-6 restates them in the offset's terms, and LF-2 is the carrier it can call. The null is OBSERVED at laboratory radii only; its reading as a departure ε = (2.7 ± 3.1) × 10⁻¹⁶ from the inverse square goes through the textbook's form of such a departure (<span class="label">IMPORT</span>), quoted from the project's extract and not yet read at the source.</li>
+<li><b>No inverse square is put in.</b> No route on file carries a force that falls as the inverse square beyond the reach: the factor gives an offset per collapse, and the step to an acceleration is F-4. Retired from the chain: <code>inverse_square_from_inverse_distance</code> (two halves, a condition on the separation), and the direct Gaussian pairing, which observation excludes as the pair energy at every width.</li>
+</ol></div>
+
+<div class="blk" id="p3-7"><h3><span class="k">3.7</span>(G) At once; from the offset to an acceleration (called)</h3>
+<p>The target is <code>force-gravity-overlap</code>'s step from an offset per collapse to an acceleration (card F-4, <code>acceleration_from_offset</code>, DT-16); P-TICK2 (<span class="label">UNTRACED</span>) is held by <code>object-collapse</code> and the tick's size by <code>object-granularity</code>; the step waits on the Collapse file's M-6 and TM-5, not fixed. This document adds no premise. Each offset acts at once (A3.4; Document 5, Theorem A on its H1 to H4): no electric force waits for light; what acts on every holder, excitations in flight included, is <code>force-carrying-excitation</code> 3.3, cited.</p></div>
+
+<div class="blk" id="p3-8"><h3><span class="k">3.8</span>(G) The separation statements and Ω₀ (held here)</h3>
+<ol class="steps" type="i">
+<li><code>Quarks.Up.ChargeCoupling.Lemma.separation_reciprocal</code>: for every Ω₀ : ℝ → ℝ differentiable at x − x<sub>s</sub> and every J, the derivative of y ↦ J·Ω₀(y − x<sub>s</sub>) at x is J·Ω₀′, and that of y ↦ J·Ω₀(x − y) at x<sub>s</sub> is its negative (mathematics; GENERAL).</li>
+<li><code>Leaf.separation_comparison</code>: the predicate that a comparison Ω₀(·; q<sub>s</sub>) has been supplied with a derivative at every positive separation (<span class="label">DEFINITION</span>; it certifies nothing of the comparison's source).</li>
+<li><code>Patterns.Analysis.Receivers.radial_comparison</code>: for q<sub>A</sub>q<sub>B</sub> ≠ 0, −q<sub>A</sub>q<sub>B</sub>K′(R) = kq<sub>A</sub>q<sub>B</sub>/R² exactly when K′(R) = −k/R² (mathematics; GENERAL; the pointwise form of <code>inverse_square_iff</code>, the one statement in its two forms held by <code>geometry-where-when-what</code>).</li>
+<li><code>Pilot.Unfixed.SeparationP8.force</code>: for every comparison with a force derivative at every separation, another gives a different force at every separation (GENERAL): nothing on file fixes Ω₀.</li>
+<li>Labels: Ω₀(d; q<sub>s</sub>) is not derived; its reading as a force, F<sub>centre</sub> = −J<sub>Q</sub>∂<sub>d</sub>Ω₀ d̂ with the source's equal and opposite recoil, is the gradient of a pair energy (EP-15; <span class="label">IMPORT</span>): a comparison. A member with Ω₀ lies outside the family of 3.3: it has an argument of the centre.</li>
+</ol></div>
+
+<h2 class="art-h" id="s4"><span class="sn">4</span>The Lean proof chain</h2>
+<p class="art-lb"><b>Load bearing.</b> The function cards, short: inputs, outputs, pseudo code. Each line of pseudo code is a premise or a call. The full Lean statements of the frozen cards are in <a href="#appxC">Appendix C</a>; statuses and links in <a href="#s5">Section 5</a>.</p>
+
+<p><b>Called, no card here:</b> 4.1 the odds (<code>odds_eq_share_of_physical_volume</code>; OC-1 <code>collapse_changes_overlapped_odds</code>); 4.2's F-2 <code>odds_centre_offset_every_wave</code> (<code>force-gravity-overlap</code>); 4.3 card e1 (<code>space-charge-coupling</code>; <code>receiver_centre_fixed_controls</code>); 4.7 card F-4 <code>acceleration_from_offset</code> (<code>force-gravity-overlap</code>); 4.8 the separation statements of 3.8.</p>
+
+<div class="card" id="c-E1"><h3>4.2 · E-1 <code>electric_offset_every_wave</code> (a call chain)</h3>
+<dl class="io"><dt>Inputs</dt><dd>F-2's: ι finite; p ≥ 0 with Σp &gt; 0; w ≥ 0 with Σpw &gt; 0; x : ι → E; with w := w<sub>a</sub>, E-3's factor, as an input.</dd>
+<dt>Output</dt><dd>3.2 (i) to (iv) for the electric factor, for each of N waves.</dd></dl>
+<ol class="pc"><li>include F-2</li><li>call <code>odds_centre_offset_every_wave</code> with w := w<sub>a</sub></li></ol>
+<p class="note">Test: elaborates with w abstract; the three standard axioms; no new lemma. Freeze: with F-2, in F-2's root.</p></div>
+
+<div class="card" id="c-E3"><h3>4.4 · E-3 <code>electric_local_factor</code> (<span class="owed">owed</span>)</h3>
+<dl class="io"><dt>Inputs</dt><dd>3.4's list, each with its label.</dd>
+<dt>Output</dt><dd>w<sub>a</sub>(x) for N waves, with 3.5 and 3.6 read for it.</dd></dl>
+<ol class="pc"><li>include E-1 and the K<sub>Q</sub> definitions (<code>Patterns.Spaces.Charge</code>)</li><li><span class="cm">GAP:</span> the overlap as a quantity (<code>geometry-where-when-what</code>)</li><li><span class="cm">GAP:</span> the route's missing input: (a) the amounts and places of the entries odd in the charges (OVERLAP-ENERGY; d1); (c) Ω₀ or a K<sub>E</sub> Form that changes with place, with KE-FACTOR; (d) the angle between two spaces, read with J<sub>Q</sub>; (e) a place-dependent internal measure; the filter: OPT-JOINT's ρ and m</li><li>call E-4's selection on each candidate</li></ol>
+<p class="note">Test: possible only as far as steps 2 and 3 go; it has worked when exactly one candidate meets every target of E-4 and the others are shown not to. Route (a) is an instance of F-2 with C2 and adds no card (LF-0), but it does not carry the electric content, so E-3 stays owed. Cannot be frozen.</p></div>
+
+<div class="card" id="c-RA2"><h3>4.4 (a) · RA-2 <code>route_a_reversal_iff</code> (frozen)</h3>
+<dl class="io"><dt>Inputs</dt><dd>ι finite; p, u, g, e : ι → ℝ; p ≥ 0, Σp &gt; 0; g + e &gt; 0 and g − e &gt; 0 at every option.</dd>
+<dt>Output</dt><dd>offsetAlong p (1/(g + e)) u · offsetAlong p (1/(g − e)) u &lt; 0 ⟺ |S p u (g/(g² − e²))| &lt; |S p u (e/(g² − e²))|.</dd></dl>
+<ol class="pc"><li><code>offsetAlong_eq</code> (F-2 (i) along n)</li><li>at each option 1/(g ± e) = g/D ∓ e/D, D = g² − e² &gt; 0</li><li>S is linear (<code>S_sub</code>, <code>S_add</code>)</li><li>the sign of each offset is the sign of S(w<sup>±</sup>) (<code>sum_pos_of</code>)</li><li>(A − B)(A + B) &lt; 0 ⟺ A² &lt; B² (<code>sq_lt_sq</code>)</li></ol>
+<p class="note">Steps carried with it: <code>source_as_receiver_iff</code> (the source's reversal acts as the receiver's on f exactly when X<sub>a</sub> = X<sub>b</sub> = 0). Reading: g, e the parts of 1/w even and odd in the receiver's sign; RA-2 (iii) on PAIR-ONLY.</p></div>
+
+<div class="card" id="c-RA3"><h3>4.4 (a) · RA-3 <code>stationary_odd</code>, <code>stationary_interaction_even</code>, <code>source_reversal_same_equation</code> (frozen)</h3>
+<dl class="io"><dt>Inputs</dt><dd>k : ℝ; Ω, dΩ : ℝ → ℝ with Ω differentiable everywhere, derivative dΩ; Ω(−z) = 2Ω(0) − Ω(z); I closed under z ↦ −z; zs J the stationary point (k·zs J + J·dΩ(zs J) = 0), unique in I.</dd>
+<dt>Output</dt><dd>zs(−J) = −zs J; (−J)Ω(zs(−J)) = JΩ(zs J) − 2JΩ(0); the source's reversal gives the receiver's equation.</dd></dl>
+<ol class="pc"><li>the derivative of z ↦ Ω(−z) two ways gives dΩ even</li><li>−zs J is stationary for −J</li><li>uniqueness in I</li><li>ring</li></ol>
+<p class="note">EQP4 and the second member on file are instances (prose and script, 60 digits).</p></div>
+
+<div class="card" id="c-LF4"><h3>4.4 (b) · LF-4 <code>like_pair</code>, <code>mirror_pair</code>, <code>circular_iff_no_mirror_cross</code>, <code>circular_floor</code>, <code>circular_mirror_no_interference</code> (frozen), with the steps <code>phase_keeps</code>, <code>mirror_reverses</code></h3>
+<dl class="io"><dt>Inputs</dt><dd>u₁ u₂ B₁ B₂ a b φ : ℝ (u = ωA), on the definitions Jn = ωJ/μ, En = 2E/μ, Kc = ωK, Qc = Q.</dd>
+<dt>Outputs</dt><dd>the like joint: Jn and En times a² + b² + 2ab cos φ; the opposite joint: (a² − b²)Jn + 2ab Kc sin φ and (a² + b²)En + 2ab Qc cos φ; Kc = Qc = 0 ⟺ circular; on circular states no cross term at any phase; the free motion keeps Jn and En; the mirror reverses Jn and keeps En.</dd></dl>
+<ol class="pc"><li>unfold</li><li><code>linear_combination</code> with sin²φ + cos²φ = 1</li><li>for the equivalence: the product of two sums of squares equals Qc² + 4Kc²</li></ol>
+<p class="note">Reading: the Form (P1 to P4, P6) and CIRC, UNTRACED; REFL only for the opposite joint read as charges. Instances: <code>reflected_pair</code> (φ = 0), <code>destructive_pair</code>, <code>modal_reversals</code>, <code>internal_cancellation</code>.</p></div>
+
+<div class="card" id="c-E4"><h3>4.5 · E-4 <code>ElectricForceTargets</code> and <code>select_local_factor_electric</code> (structure: freeze now; selection: after E-3)</h3>
+<dl class="io"><dt>Inputs</dt><dd>the targets 3.5 (i) to (v) with their labels; (ii) a GAP line until DO-11 is on file, both readings kept.</dd>
+<dt>Output</dt><dd>a candidate factor meets the targets ⟺ its offsets satisfy (i) to (v).</dd></dl>
+<ol class="pc"><li>include E-1 and E-5</li><li>the structure, after <code>FormTargets</code> and <code>formTargets_of_spectrum</code> (<code>space-charge</code>); target (i) as RA-1 (ii) for both signs, target (iii) as LF-2's right side</li><li>the equivalence by unfolding</li></ol>
+<p class="note">Test: elaborates, and a factor that is the same everywhere does not meet (i) (3.2 (ii)).</p></div>
+
+<div class="card" id="c-RA1"><h3>4.5 · RA-1 <code>parity_decomposition</code>, <code>e4i_iff_parity</code>, <code>e4i_parity_necessary</code>, <code>e4i_parity_sufficient</code>, <code>equal_sizes_iff_parity</code> (frozen)</h3>
+<dl class="io"><dt>Inputs</dt><dd>L₁ L₂ P₁ P₂ : ℝ, the offsets O(+,+), O(−,−), O(+,−), O(−,+); the parts Oee, Ooe, Oeo, Ooo.</dd>
+<dt>Outputs</dt><dd>3.5's sign table (i) to (iv).</dd></dl>
+<ol class="pc"><li>unfold; <code>ring</code> for (i)</li><li><code>linarith</code> for (ii) and (iv)</li><li><code>abs_lt</code> with <code>linarith</code> for the necessary condition; <code>le_abs_self</code>, <code>neg_abs_le</code> with (i) for the sufficient one</li></ol>
+<p class="note">Instances, each with no proof of its own: LF-1, LF-7's common factor, LF-8, LF-C1 (<code>lfc1_signs_one_size_iff</code>), and the change form −O<sub>oo</sub> &gt; |O<sub>eo</sub>|.</p></div>
+
+<div class="card" id="c-LF2"><h3>4.5 (iii) · LF-2 <code>offset_zero_on_region_iff_factor_const</code> (frozen)</h3>
+<dl class="io"><dt>Inputs</dt><dd>E a real vector space; w : E → ℝ; V : Set E; w &gt; 0 on V.</dd>
+<dt>Output</dt><dd>(every share on every finite set of places in V has oddsCentre = ownCentre) ⟺ w is the same at all places of V.</dd></dl>
+<ol class="pc"><li>(⇐) the same value k ≠ 0 cancels (<code>oddsCentre_eq_ownCentre_of_const</code>)</li><li>(⇒) the share split equally between y and z; clear the inverses</li><li>(w y − w z) • (y − z) = 0; <code>smul_eq_zero</code></li></ol>
+<p class="note">Reading: w a function of place alone; where the receiver's own entries enter f, the card does not apply. Tests: the factor 1 meets the left side; 1 + y² on ℝ does not.</p></div>
+
+<div class="card" id="c-E5"><h3>4.6 · E-5 <code>offset_bounded_every_separation</code> (freeze now)</h3>
+<dl class="io"><dt>Inputs</dt><dd>a wave's shares p on a finite set of places in ℝ³; a factor w &gt; 0; any separation between the wave's centre and any other wave's centre, coincidence included.</dd>
+<dt>Output</dt><dd>|offset| ≤ max over the wave's places of |x<sub>i</sub> − c|, at every separation.</dd></dl>
+<ol class="pc"><li>call F-2 (iv)</li><li><code>Finset.centerMass_mem_convexHull</code></li><li>the norm bound on the convex hull</li></ol>
+<p class="note">Test: the two halves of <code>inverse_square_from_inverse_distance</code> come out as an instance, with no condition on the separation.</p></div>
+
+<div class="card" id="c-RA4"><h3>4.6 · RA-4 <code>tilted_mean_mono</code> (frozen)</h3>
+<dl class="io"><dt>Inputs</dt><dd>ι finite; p, u : ι → ℝ; p ≥ 0, Σp &gt; 0; a ≤ b.</dd>
+<dt>Output</dt><dd>tiltedMean p u a ≤ tiltedMean p u b, tiltedMean p u t = Σpu e<sup>tu</sup>/Σp e<sup>tu</sup>.</dd></dl>
+<ol class="pc"><li>cross-multiply (<code>div_le_div_iff₀</code>)</li><li>expand the products of sums (<code>Finset.sum_mul_sum</code>)</li><li>symmetrise by exchanging i and j (<code>Finset.sum_comm</code>)</li><li>each pair term ≥ 0 by <code>exp_le_exp</code></li></ol>
+<p class="note">The strict form, the derivative and the bound are carried in prose and by script; the Lean writer can add the strict form from the same pair sum.</p></div>
+
+<div class="card" id="c-E6"><h3>4.6 · E-6 <code>electric_results_in_offset_frame</code> (after the gate audit a6)</h3>
+<dl class="io"><dt>Inputs</dt><dd>the eleven DIST-1 and PROJ-1 results that use −dU/dd (named one by one at a6); E-1; E-3's factor as an input; LF-2.</dd>
+<dt>Output</dt><dd>each result restated with the force as the offset and no pair-energy gradient, or a GAP line.</dd></dl>
+<ol class="pc"><li>include</li><li>the restated statement</li><li>call the old proof's mathematics where it survives, otherwise GAP</li></ol>
+<p class="note">Test: none of <code>port_pair_energy</code>, <code>reciprocal_pair</code>, <code>separation_work</code>, <code>doubling_work</code>, <code>carried_increment</code>, <code>projected_increment</code>, <code>separation_reciprocal</code> in any new chain of dependencies.</p></div>
+
+<h2 class="art-h" id="s5"><span class="sn">5</span>The Lean proofs: links, status, gaps and plans</h2>
+<p class="art-lb"><b>Load bearing.</b> Links go to the public library at its release tag <code>gr-site-v2.26.0</code>, or to the working copies in this index repository. A statement in the patterns root is not public, and its status says so.</p>
+
+<p><b>The frozen cards of this document</b> (sixteen statements, frozen in round 3 on Sunday 6 December 2026 at 06:38 PST). Each is PROVED in its derivation's scratch Lean, compiled with exit 0, no <code>sorry</code>, on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code> only (<a href="derive/scripts_lf/compile_fix.log">compile log, LF</a>; <a href="derive/scripts_route_a/compile_fix.log">compile log, RA</a>), with one independent check and its corrections applied (<a href="reviews/CHECK-DERIVE-LOCAL-FACTOR.md">CHECK-DERIVE-LOCAL-FACTOR</a>, <a href="reviews/CHECK-DERIVE-ROUTE-A.md">CHECK-DERIVE-ROUTE-A</a>). Not yet written into a Lean root; no kernel replay; no review of placed Lean; not public. The physics derivation of each (one per Lean proof, not load bearing) is section 20 of its derivation.</p>
+<div class="wrap"><table id="t5-frozen">
+<tr><th>Point</th><th>Card</th><th>Statement (frozen core)</th><th>Proof (scratch)</th><th>Class</th></tr>
+<tr><td>3.5 (iii)</td><td>LF-2</td><td><a class="lw" href="../../freeze_cores/Round3_LocalFactorCore.lean" data-name="offset_zero_on_region_iff_factor_const">Round3_LocalFactorCore.lean, line 62</a></td><td><a class="lw" href="derive/scripts_lf/DeriveLocalFactor.lean" data-name="offset_zero_on_region_iff_factor_const">DeriveLocalFactor.lean, line 69</a></td><td>GENERAL: every real vector space of places, every region, every factor</td></tr>
+<tr><td>3.4 (b)</td><td>LF-4</td><td><a class="lw" href="../../freeze_cores/Round3_LocalFactorCore.lean" data-name="like_pair">Round3_LocalFactorCore.lean, line 104</a><br><a class="lw" href="../../freeze_cores/Round3_LocalFactorCore.lean" data-name="mirror_pair">Round3_LocalFactorCore.lean, line 116</a><br><a class="lw" href="../../freeze_cores/Round3_LocalFactorCore.lean" data-name="circular_iff_no_mirror_cross">Round3_LocalFactorCore.lean, line 127</a><br><a class="lw" href="../../freeze_cores/Round3_LocalFactorCore.lean" data-name="circular_floor">Round3_LocalFactorCore.lean, line 133</a><br><a class="lw" href="../../freeze_cores/Round3_LocalFactorCore.lean" data-name="circular_mirror_no_interference">Round3_LocalFactorCore.lean, line 140</a></td><td><a class="lw" href="derive/scripts_lf/DeriveLocalFactor.lean" data-name="like_pair">DeriveLocalFactor.lean, line 150</a><br><a class="lw" href="derive/scripts_lf/DeriveLocalFactor.lean" data-name="mirror_pair">DeriveLocalFactor.lean, line 165</a><br><a class="lw" href="derive/scripts_lf/DeriveLocalFactor.lean" data-name="circular_iff_no_mirror_cross">DeriveLocalFactor.lean, line 179</a><br><a class="lw" href="derive/scripts_lf/DeriveLocalFactor.lean" data-name="circular_floor">DeriveLocalFactor.lean, line 205</a><br><a class="lw" href="derive/scripts_lf/DeriveLocalFactor.lean" data-name="circular_mirror_no_interference">DeriveLocalFactor.lean, line 212</a></td><td>GENERAL: every state of a mode of K<sub>Q</sub>, every amplitude and phase</td></tr>
+<tr><td>3.5</td><td>RA-1</td><td><a class="lw" href="../../freeze_cores/Round3_RouteACore.lean" data-name="parity_decomposition">Round3_RouteACore.lean, line 66</a><br><a class="lw" href="../../freeze_cores/Round3_RouteACore.lean" data-name="e4i_iff_parity">Round3_RouteACore.lean, line 76</a><br><a class="lw" href="../../freeze_cores/Round3_RouteACore.lean" data-name="e4i_parity_necessary">Round3_RouteACore.lean, line 86</a><br><a class="lw" href="../../freeze_cores/Round3_RouteACore.lean" data-name="e4i_parity_sufficient">Round3_RouteACore.lean, line 93</a><br><a class="lw" href="../../freeze_cores/Round3_RouteACore.lean" data-name="equal_sizes_iff_parity">Round3_RouteACore.lean, line 102</a></td><td><a class="lw" href="derive/scripts_route_a/DeriveRouteA.lean" data-name="parity_decomposition">DeriveRouteA.lean, line 56</a><br><a class="lw" href="derive/scripts_route_a/DeriveRouteA.lean" data-name="e4i_iff_parity">DeriveRouteA.lean, line 67</a><br><a class="lw" href="derive/scripts_route_a/DeriveRouteA.lean" data-name="e4i_parity_necessary">DeriveRouteA.lean, line 82</a><br><a class="lw" href="derive/scripts_route_a/DeriveRouteA.lean" data-name="e4i_parity_sufficient">DeriveRouteA.lean, line 91</a><br><a class="lw" href="derive/scripts_route_a/DeriveRouteA.lean" data-name="equal_sizes_iff_parity">DeriveRouteA.lean, line 107</a></td><td>GENERAL: every function of the signs; every receiver and source of N wholes, the others held</td></tr>
+<tr><td>3.4 (a)</td><td>RA-2</td><td><a class="lw" href="../../freeze_cores/Round3_RouteACore.lean" data-name="route_a_reversal_iff">Round3_RouteACore.lean, line 129</a></td><td><a class="lw" href="derive/scripts_route_a/DeriveRouteA.lean" data-name="route_a_reversal_iff">DeriveRouteA.lean, line 188</a></td><td>GENERAL: every finite share, every positive g ± e; its product clause on PAIR-ONLY</td></tr>
+<tr><td>3.4 (a)</td><td>RA-3</td><td><a class="lw" href="../../freeze_cores/Round3_RouteACore.lean" data-name="stationary_odd">Round3_RouteACore.lean, line 145</a><br><a class="lw" href="../../freeze_cores/Round3_RouteACore.lean" data-name="stationary_interaction_even">Round3_RouteACore.lean, line 154</a><br><a class="lw" href="../../freeze_cores/Round3_RouteACore.lean" data-name="source_reversal_same_equation">Round3_RouteACore.lean, line 164</a></td><td><a class="lw" href="derive/scripts_route_a/DeriveRouteA.lean" data-name="stationary_odd">DeriveRouteA.lean, line 253</a><br><a class="lw" href="derive/scripts_route_a/DeriveRouteA.lean" data-name="stationary_interaction_even">DeriveRouteA.lean, line 276</a><br><a class="lw" href="derive/scripts_route_a/DeriveRouteA.lean" data-name="source_reversal_same_equation">DeriveRouteA.lean, line 287</a></td><td>GENERAL in the family's class with the symmetry</td></tr>
+<tr><td>3.6 (iii)</td><td>RA-4</td><td><a class="lw" href="../../freeze_cores/Round3_RouteACore.lean" data-name="tilted_mean_mono">Round3_RouteACore.lean, line 181</a></td><td><a class="lw" href="derive/scripts_route_a/DeriveRouteA.lean" data-name="tilted_mean_mono">DeriveRouteA.lean, line 311</a></td><td>GENERAL: every finite share, every u, every a ≤ b (the strict form is not yet in Lean)</td></tr>
+</table></div>
+<p class="note">Steps carried with them in the scratch, each general in its class and not a card: <code>reversal_ratio_common_iff</code>, <code>mixed_part_sign</code> (LF scratch); <code>offsetAlong_eq</code>, <code>S_sub</code>, <code>S_add</code>, <code>sum_pos_of</code>, <code>source_as_receiver_iff</code>, <code>lfc1_signs_one_size_iff</code> (RA scratch). The working Lean of the derivations: <a href="derive/scripts_lf/DeriveLocalFactor.lean">DeriveLocalFactor.lean</a>, <a href="derive/scripts_route_a/DeriveRouteA.lean">DeriveRouteA.lean</a>.</p>
+
+<p><b>The cards still to come</b>:</p>
+<div class="wrap"><table id="t5-tocome">
+<tr><th>Point</th><th>Card</th><th>Status</th><th>The gap, and the plan to close it</th></tr>
+<tr><td>3.2</td><td>F-2 <code>odds_centre_offset_every_wave</code> (<code>force-gravity-overlap</code>)</td><td>card frozen with the factor ≥ 0; Lean to state</td><td>its derivation and check there, then the Lean writer of its root; (i) is carried today by <code>offset_eq</code> and <code>filtered_mean</code></td></tr>
+<tr><td>3.2</td><td>E-1 <code>electric_offset_every_wave</code></td><td>to state (a call chain)</td><td>once F-2 is in Lean, in F-2's root</td></tr>
+<tr><td>3.4</td><td>E-3 <code>electric_local_factor</code></td><td><span class="owed">owed; cannot be frozen</span></td><td>each route's stop (<a href="#p3-4s">3.4, the stop</a>) with its holder (<a href="#p7-3">7.3</a>); a question goes to the author only after every holder has been searched</td></tr>
+<tr><td>3.5</td><td>E-4 <code>ElectricForceTargets</code></td><td>structure: freeze now</td><td>written after <code>FormTargets</code>; target (i) as RA-1 (ii), target (iii) as LF-2's right side; then the Lean writer of the patterns root</td></tr>
+<tr><td>3.5</td><td>E-4 <code>select_local_factor_electric</code></td><td>after E-3</td><td>reads each candidate of E-3 against the structure</td></tr>
+<tr><td>3.6</td><td>E-5 <code>offset_bounded_every_separation</code></td><td>freeze now</td><td>a derivation and its check, then the Lean writer; it calls F-2 (iv)</td></tr>
+<tr><td>3.6</td><td>E-6 <code>electric_results_in_offset_frame</code></td><td>after a6</td><td>the gate audit of the forces Lean (77 theorems: G1 to G10 by declaration, kernel replay, guard audit), the eleven results named one by one, then E-6 calling LF-2</td></tr>
+<tr><td>3.7</td><td>F-4 <code>acceleration_from_offset</code> (<code>force-gravity-overlap</code>)</td><td>to state; not yet understood</td><td>held there; it waits on P-TICK2, the tick's size and the Collapse file's M-6 and TM-5</td></tr>
+</table></div>
+
+<p><b>Called from other documents</b>:</p>
+<div class="wrap"><table id="t5-called">
+<tr><th>Point</th><th>Lean</th><th>Where</th><th>Status</th></tr>
+<tr><td>3.1</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L119">odds_eq_share_of_physical_volume</a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L198">odds_gt_flat_iff</a></td><td>public</td><td>PROVED; not yet through the proof gate</td></tr>
+<tr><td>3.1</td><td><code>collapse_changes_overlapped_odds</code> (OC-1)</td><td><code>object-collapse</code></td><td>frozen and placed (6 December 2026)</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L306">offset_eq</a></td><td>public</td><td>PROVED; not yet through the proof gate</td></tr>
+<tr><td>3.2</td><td><code>filtered_mean</code></td><td>patterns root, <code>CollapseFromObservation/Momentum.lean</code>, line 161; not public</td><td>PROVED</td></tr>
+<tr><td>3.3</td><td><code>receiver_centre_fixed_controls</code></td><td>patterns root, <code>Patterns/Analysis/Receivers.lean</code>, line 350; not public</td><td>PROVED</td></tr>
+<tr><td>3.3</td><td><code>mirror_modal</code></td><td>patterns root, <code>Patterns/Spaces/Charge.lean</code>, line 69; not public</td><td>as <code>space-charge</code> holds it</td></tr>
+<tr><td>3.4 (b)</td><td><code>coherent_overlap</code>; <code>square_marginal</code>, <code>scaled_mode</code></td><td>patterns root, <code>forces/Forces/ElectricDistance.lean</code>, line 86; <code>Projection.lean</code>, lines 63 and 81; not public</td><td>PROVED, one review; no gate check, kernel replay or guard audit</td></tr>
+<tr><td>3.4</td><td><code>wave_exists_iff_wholeTurn</code></td><td>patterns root, <code>CollapseFromObservation/TripsWholeTurn.lean</code>, line 219; not public</td><td>PROVED</td></tr>
+<tr><td>3.4, 3.6</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Scale.lean#L432">bridge_between_two_places</a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/AnyClock.lean#L138">clock_eq_exp_neg_fdr_integral_path</a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Clock.lean#L330">clockStep_from_conservation</a></td><td>public</td><td>PROVED, reviewed; GENERAL</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/FieldEquations/SameClock.lean#L72">same_clock_iff_fdr_integral_zero</a></td><td>public</td><td>PROVED; GENERAL</td></tr>
+<tr><td>3.6</td><td><code>interior_null_forces_inverse</code>, <code>inverse_square_iff</code></td><td>patterns root, <code>forces/Forces/ElectricDistance.lean</code>, lines 369 and 156; not public</td><td>PROVED, one review; no gate check, kernel replay or guard audit; on the pair-energy route, a comparison</td></tr>
+<tr><td>3.6</td><td><code>bounded_overlap_excludes_inverse</code></td><td>patterns root, <code>forces/Forces/Projection.lean</code>, line 251; not public</td><td>PROVED, one review; no gate check, kernel replay or guard audit</td></tr>
+<tr><td>3.7</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L595">delayed_law_breaks_energy</a></td><td>public</td><td>PROVED, reviewed; GENERAL on its hypothesis</td></tr>
+<tr><td>3.8</td><td><code>separation_reciprocal</code>, <code>separation_comparison</code></td><td>patterns root, <code>quarks/Quarks/Up/ChargeCoupling.lean</code>, lines 342 and 360; not public</td><td>PROVED (mathematics; a definition); to move into one general file (Lean task L2)</td></tr>
+<tr><td>3.8</td><td><code>radial_comparison</code>; <code>Pilot.Unfixed.SeparationP8.force</code></td><td>patterns root, <code>Patterns/Analysis/Receivers.lean</code>, line 414; <code>Pilot/P/ManualLeaves.lean</code>, line 548; not public</td><td>PROVED; not yet through the proof gate</td></tr>
+</table></div>
+
+<p><b>Leaving the document</b> (specific or class-limited Lean, each with its general form): <code>inverse_square_from_inverse_distance</code> (two halves; general form E-5); <code>gaussian_overlap</code>, <code>electric_gaussian_pair</code>, <code>point_pair</code> (one profile); <code>round_pair</code>, <code>radialOverlap</code>, <code>radial_shell_average</code>, <code>round_overlap_slope</code> (round bodies and an expansion); <code>annular_minimum</code>, <code>annular_response</code> (a comparison); <code>neutral_pair_force</code> (four placements); <code>one_reading_two_laws</code>, <code>projection_freedom</code> (instances of what <code>SeparationP8.force</code> states in general); <code>twice_sum</code> (a mirror-symmetric wave). The instances of F-2 (<code>two_point_offset</code> and its kin) are called as instances only.</p>
+
+<h2 class="art-h" id="s6"><span class="sn">6</span>Definitions</h2>
+<p class="art-lb"><b>Load bearing.</b> Every object used above. <span class="label">DEFINITION</span> unless another label is given.</p>
+<div class="wrap"><table id="t6">
+<tr><th>Object</th><th>Definition</th></tr>
+<tr id="d-wholes"><td>The wholes</td><td>N charged wholes a = 1, …, N, N any number. Whole a has a share p<sub>a</sub> ≥ 0 on a finite set ι<sub>a</sub> of options with places x<sub>i</sub> on the chart of the observer of the calculation (OPT-PLACE, <span class="label">UNTRACED</span>), its own centre c<sub>a</sub> = Σpx/Σp, a charge q<sub>a</sub> = κ<sub>Q</sub>J<sub>Q,a</sub> with sign s<sub>a</sub> ∈ {+1, −1}, an electric wave χ<sub>a</sub> on K<sub>Q</sub> and a state (z<sub>a</sub>, λ<sub>a</sub>) on K<sub>E</sub>. Each place has its observer on a platform and that observer's clock rate f. p̃ is the share after Granularity's filter.</td></tr>
+<tr id="d-factor"><td>The local factor w</td><td>The physical volume per unit of grid volume at each option, into which every curvature enters (THEORY_COMMON 2a). w<sup>+</sup>, w<sup>−</sup>: the receiver's factor with its charge q<sub>a</sub> and with its reverse −q<sub>a</sub>, all else the same. The electric local factor w<sub>a</sub> is the one the overlap of the charges' waves sets (card E-3, owed).</td></tr>
+<tr id="d-odds"><td>The odds; the centre of the odds</td><td>odds<sub>i</sub> = p<sub>i</sub>w<sub>i</sub>/Σp<sub>j</sub>w<sub>j</sub>; centre(p, w) = Σp<sub>i</sub>w<sub>i</sub>x<sub>i</sub>/Σp<sub>j</sub>w<sub>j</sub> (<code>oddsCentre</code>); the own centre Σp<sub>i</sub>x<sub>i</sub>/Σp<sub>j</sub> (<code>ownCentre</code>).</td></tr>
+<tr id="d-offset"><td>The offset; the force</td><td>offset<sub>a</sub> = centre(p<sub>a</sub>, w<sub>a</sub>) − c<sub>a</sub>. The force is this offset, and the word names nothing else here. The author (30 November 2026): "Forces are just the center of mass of a probability density function not in the same place as the center of mass." How an offset per collapse becomes an acceleration is card F-4.</td></tr>
+<tr id="d-like"><td>Like, opposite</td><td>Charges a and b are like when q<sub>a</sub>q<sub>b</sub> &gt; 0 and opposite when q<sub>a</sub>q<sub>b</sub> &lt; 0. The settings (+,+), (−,−) are like; (+,−), (−,+) are opposite.</td></tr>
+<tr id="d-along"><td>Along n; S</td><td>n = (c<sub>b</sub> − c<sub>a</sub>)/|c<sub>b</sub> − c<sub>a</sub>|; u<sub>i</sub> = n·x<sub>i</sub>; ū = Σpu/Σp; S(v) = Σ<sub>i</sub>p<sub>i</sub>(u<sub>i</sub> − ū)v<sub>i</sub>; n·offset = S(w)/Σpw (<code>offsetAlong</code>, <code>offsetAlong_eq</code>).</td></tr>
+<tr id="d-parity"><td>The parity parts of the offset</td><td>For a receiver a and a source b, every other sign held: O(s<sub>a</sub>, s<sub>b</sub>) = n·offset<sub>a</sub>, with O<sub>ee</sub>, O<sub>oe</sub>, O<sub>eo</sub>, O<sub>oo</sub> as in 3.5 (<code>Oee</code>, <code>Ooe</code>, <code>Oeo</code>, <code>Ooo</code>). For N wholes: the expansion of a function on {±1}<sup>N</sup> into products of the signs, restricted to the pair.</td></tr>
+<tr id="d-fparts"><td>The parity parts of f</td><td>At the receiver's options, f = G + s<sub>a</sub>X<sub>a</sub> + s<sub>b</sub>X<sub>b</sub> + s<sub>a</sub>s<sub>b</sub>Y, exactly; g = (f<sup>+</sup> + f<sup>−</sup>)/2 and e = (f<sup>+</sup> − f<sup>−</sup>)/2 the parts even and odd in the receiver's sign; f<sub>L</sub> = G + Y, f<sub>O</sub> = G − Y on PAIR-ONLY.</td></tr>
+<tr id="d-clock"><td>f, W, law (T), κ</td><td>f: the clock rate of the observer on a platform at a place, read against A at infinite distance. W(P→Q): the integral of f · dr from P to Q; the bridge f(Q)/f(P) = exp(−W/C²) (<span class="label">DERIVED</span>). Law (T): ∂<sub>i</sub>(K<sub>ij</sub>∂<sub>j</sub>f) = κρ̃, κ = 4πG/C², f &gt; 0, rulers positive and bounded (<span class="label">DERIVED</span>, Document 6).</td></tr>
+<tr id="d-af"><td>The clock-rate gradient a<sub>f</sub></td><td>a<sub>f</sub> := −C²∇ln f: by the clock step (A3.1, A3.2), minus the holding work per unit rest amount and unit length that the observers on platforms read (<span class="label">DERIVED</span>). It is not a force.</td></tr>
+<tr id="d-mode"><td>A mode of K<sub>Q</sub></td><td>At a spatial mode of angular frequency ω &gt; 0, with constant μ &gt; 0: the state m = (A, B) ∈ ℝ² × ℝ²; X(t) = A cos ωt + (B/ω) sin ωt, V(t) = B cos ωt − ωA sin ωt; J = μ ε(X, V) with ε(x, y) = x₁y₂ − x₂y₁; E = (μ/2)(|V|² + ω²|X|²); S<sub>φ</sub>m the state a phase φ later; M m = ((A₁, −A₂), (B₁, −B₂)), the mirror; K(m) = ωA₁A₂ + B₁B₂/ω; Q(m) = B₁² − B₂² + ω²(A₁² − A₂²). Circular: B = ±ω(−A₂, A₁), the states with ω|J| = E. In the Lean, u = ωA, Jn = ωJ/μ, En = 2E/μ, Kc = ωK, Qc = Q.</td></tr>
+<tr id="d-family"><td>The charge-coupling family</td><td>U = J<sub>Q</sub>Ω(z, λ), Ω of class C¹ with no argument of the centre (<code>space-charge-coupling</code>, <span class="label">UNTRACED</span>, selected). EQP4: U = B₁λ sin(ηz), B₁ = g q q<sub>s</sub>C. The stationary point z*: the zero of the derivative of κ<sub>E</sub>ω²z²/2 + U in z; U* = U at z*.</td></tr>
+<tr id="d-omega0"><td>Ω₀(d; q<sub>s</sub>)</td><td>The charge coupling's separation dependence: a function of the separation, supplied from outside; not derived (3.8).</td></tr>
+<tr id="d-overlap"><td>The overlap</td><td>In the author's words (4 December 2026): "the overlap of the particle observing, and the particle being observed in m3,1." No mathematics of it is on file yet (<code>geometry-where-when-what</code>).</td></tr>
+<tr id="d-tilt"><td>The tilted mean; Φ<sub>p</sub></td><td>T(t) = Σp<sub>i</sub>u<sub>i</sub>e<sup>tu<sub>i</sub></sup>/Σp<sub>i</sub>e<sup>tu<sub>i</sub></sup> (<code>tiltedMean</code>). Where a<sub>f</sub> is the same vector across the receiver's places, Φ<sub>p</sub>(|a<sub>f</sub>|) = T(|a<sub>f</sub>|/C²) − ū with u = â<sub>f</sub>·x.</td></tr>
+<tr id="d-filter"><td>R, ρ, m; Φ<sub>L</sub>, Φ<sub>O</sub></td><td>ρ: the receiver's share at the options the whole-turn test removes for a like joint, 0 &lt; ρ &lt; 1; m: their centre; R = (ρ/(1 − ρ))·n·(m − x̄), the filter's push along n. Φ<sub>L</sub>, Φ<sub>O</sub>: the factor's part of the offset on the filtered share of a like and of an opposite pair.</td></tr>
+<tr id="d-constants"><td>Constants</td><td>C = 299 792 458 m s⁻¹, exact (a defining constant); h = 6.626 070 15 × 10⁻³⁴ J s, exact, and ħ = h/(2π); G as CODATA 2022 prints it, 6.674 30(15) × 10⁻¹¹ m³ kg⁻¹ s⁻², which enters only κ = 4πG/C², symbolically. No measured value enters a general statement here; α and the shell's printed figures are read at their sources (a7).</td></tr>
+</table></div>
+
+<h2 class="art-h" id="s7"><span class="sn">7</span>Everything else</h2>
+<p class="art-lb">The derivation in outline with its carriers; worked examples; what is not yet understood; the premise table and the law list; what is set aside; the secondary documents; the gate.</p>
+
+<h3 id="p7-1">7.1 The derivation in outline, with its carriers</h3>
+<ol class="steps">
+<li><b>The odds and the offset</b> (3.1, 3.2): called from <code>wf-born-rule</code>, <code>object-collapse</code> (OC-1) and <code>force-gravity-overlap</code> (F-2).</li>
+<li><b>One route to a force on a charged centre</b> (3.3): <code>space-charge-coupling</code> e1 (v), (vi).</li>
+<li><b>The targets in the offset's terms</b> (3.5): RA-1, the sign table for every route (<a href="derive/DERIVE-ROUTE-A.md">DERIVE-ROUTE-A</a>, section 5); LF-1, the receiver's reversal; LF-2, the shell null (<a href="derive/DERIVE-LOCAL-FACTOR.md">DERIVE-LOCAL-FACTOR</a>, section 5).</li>
+<li><b>Route (a)</b> (3.4 (a)): LF-0 and LF-3 (DERIVE-LOCAL-FACTOR, section 6); RA-2, the parity of the entries on file and RA-3 (DERIVE-ROUTE-A, sections 6, 7 and 13).</li>
+<li><b>Route (b) and the cancellation</b> (3.4 (b)): LF-4 and LF-5 (DERIVE-LOCAL-FACTOR, sections 7 and 8).</li>
+<li><b>Granularity's filter</b>: LF-6 (DERIVE-LOCAL-FACTOR, section 9) and LF-C1 widened (DERIVE-ROUTE-A, section 9).</li>
+<li><b>Routes (c), (d), (e)</b>: LF-7, LF-8, LF-9 (DERIVE-LOCAL-FACTOR, sections 10 to 12).</li>
+<li><b>The dependence on separation</b> (3.6): LF-10 (DERIVE-LOCAL-FACTOR, section 14); RA-4 and the exact form (DERIVE-ROUTE-A, section 10).</li>
+<li><b>Under each reading of A4</b>: DERIVE-LOCAL-FACTOR, section 15.</li>
+<li><b>The stop</b>: DERIVE-LOCAL-FACTOR, section 16; DERIVE-ROUTE-A, section 11.</li>
+</ol>
+<p>Each derivation was independently checked: <a href="reviews/CHECK-DERIVE-LOCAL-FACTOR.md">CHECK-DERIVE-LOCAL-FACTOR</a> (17 verdicts: agree 2, agree after correction 15, does not agree 0; 22 corrections) and <a href="reviews/CHECK-DERIVE-ROUTE-A.md">CHECK-DERIVE-ROUTE-A</a> (16 verdicts: agree 6, agree after correction 9, does not agree 1, the product clause for every number of wholes, now stated on PAIR-ONLY; 15 corrections). Every correction is applied in the derivation, and this page states each result as corrected.</p>
+
+<h3 id="p7-2">7.2 Worked examples</h3>
+<p>None (W = 0, T = 0). The author (3 December 2026): "My expectation is we will ONLY include specific toy calculations of worked examples once the thoery is completed." The members used in the Lean and in the scripts show that each class is not empty, or that its complement is not; they carry no result and are not repeated here.</p>
+
+<h3 id="p7-3">7.3 What is not yet understood, each with its holder</h3>
+<ol class="steps">
+<li><b>What makes the sign table come out as observed</b>, like charges apart and opposite charges together. Either an entry of law (T)'s read density whose part odd in both signs has a sign fixed by the charges and lies as 3.4's stop says; or, with Granularity's filter, the removed share and its centre with the factor's parts meeting 0 &lt; n·Φ<sub>O</sub> and n·Φ<sub>L</sub> &lt; R and E-4 (ii)'s dependence on the sizes. Holder: this document, card E-3. That opposite charges attract is observed; that what gives it is not yet derived is never a conflict with the observation.</li>
+<li><b>Where the rest-energy equivalents of the entries odd in the charges sit</b> (U's and the pair entries'), and the pair entries' amounts as functions of the arrangement (OVERLAP-ENERGY). Set aside by the author's word (list (d) d1); the author (3 December 2026): "For now, we don't know how the universe encodes the rest energy."</li>
+<li><b>OPT-JOINT</b>: at an option where several wholes' waves overlap, whether the outcome leaves each whole to be tested on its own or one assembled wave. Holder: <code>object-granularity</code>.</li>
+<li><b>Which K<sub>E</sub> state a whole holds</b>, a fixed state or the stationary state. Holder: <code>space-charge-coupling</code> (not fixed there).</li>
+<li><b>A dependence of K<sub>E</sub> on the place</b> (Ω₀, or a Form that changes with the place through the other charges) and the map from K<sub>E</sub>'s state to a factor on M3,1. Holders: <code>space-charge-coupling</code>, <code>geometry-where-when-what</code>.</li>
+<li><b>The angle between two spaces</b>, and a reading of it that carries J<sub>Q</sub>. Holder: the Geometry (GEO-X-17).</li>
+<li><b>An internal measure or size that changes with the place</b> through the other charges. Holder: <code>geometry-where-when-what</code>.</li>
+<li><b>The overlap as a quantity on an internal space.</b> Holder: <code>geometry-where-when-what</code>.</li>
+<li><b>The step from an offset per collapse to an acceleration</b> (F-4), and with it what RA-4 gives the free fall. Holder: <code>force-gravity-overlap</code>.</li>
+<li><b>Which reading of the odds holds</b>, P-WAVE-KEPT or MEASURE-KEPT (A4), and under MEASURE-KEPT how a wave's shares move beside the other bodies between collapses. Holder: <code>wf-born-rule</code>, with the author.</li>
+<li><b>How the force depends on the sizes of the charges</b>: DO-11, an observation to be read at its source.</li>
+<li><b>Whether 0 &lt; A &lt; R</b>, and A = R/2, in LF-C1's form. Holders: OPT-JOINT and d1.</li>
+</ol>
+<p>Sources to be read at their sources, with every printed digit and its uncertainty (list (a) a7): Coulomb 1785; DO-11 and DO-18; Williams, Faller and Hill 1971; Kreuzer 1968; Millikan 1913 and the other observations of charged and neutral wholes side by side; the scattering limits on a size of the electron; α. Nothing is offered to close any item above, and no law is proposed.</p>
+
+<h3 id="p7-4">7.4 The premise table</h3>
+<div class="wrap"><table id="t-premises">
+<tr><th>Premise</th><th>Statement</th><th>Label</th><th>Where used</th></tr>
+<tr><td>A3.1</td><td>every form of energy is added in once, every potential energy included; the complete amount is the same at every moment</td><td>AXIOM</td><td>law (T)'s read density; the clock step</td></tr>
+<tr><td>A3.2</td><td>a reading belongs to the observer who makes it; an energy E at a place is f·E in A's units</td><td>AXIOM</td><td>C2, the bridge, the clock step</td></tr>
+<tr><td>A3.4</td><td>momentum is conserved at every moment, and every change acts at once</td><td>AXIOM</td><td>3.1, 3.7; every offset at once</td></tr>
+<tr><td>The standing-wave axiom</td><td>attributes are standing waves in whole units; on K<sub>Q</sub>, own return ⟺ J<sub>Q</sub> ∈ ħℤ</td><td>AXIOM</td><td>3.3; the filter</td></tr>
+<tr><td>Registry 2.1</td><td>the Collapse obeys conservation; its workings are out of scope</td><td>REGISTRY (just is)</td><td>scope</td></tr>
+<tr><td>q = κ<sub>Q</sub>J<sub>Q</sub></td><td>the charge from the turning, with the unit κ<sub>Q</sub>ħ</td><td>DEFINITION</td><td>3.3</td></tr>
+<tr><td>The odds' form</td><td>P(o) = p̃<sub>o</sub>w<sub>o</sub>/Σp̃w</td><td>UNTRACED (P-AA-SAMPLE, or REGION-ACTION with the chance premises)</td><td>every result through the odds</td></tr>
+<tr><td>P-WAVE-KEPT</td><td>a wave's own share is kept between collapses; other bodies change the rulers</td><td>UNTRACED; A4 decides</td><td>routes (a), (c), (d), (e)</td></tr>
+<tr><td>MEASURE-KEPT</td><td>a wave's physical volume of each cell is kept</td><td>IMPORT</td><td>3.4, under A4 only</td></tr>
+<tr><td>Card C2</td><td>w = √det h = 1/f where its condition holds</td><td>DERIVED (a call chain on reviewed Lean)</td><td>route (a)</td></tr>
+<tr><td>CARRIER-VOL</td><td>with no grid, the unit of grid volume is the carrier's own volume (with BRIDGE E7, DERIVED)</td><td>UNTRACED</td><td>route (a) where C2's condition fails</td></tr>
+<tr><td>Law (T); the bridge; the clock step</td><td>as in Section 6</td><td>DERIVED (Document 6, on its hypotheses: L1 HINT, L5 OBSERVED)</td><td>route (a); LF-2's reading; RA-4's reading</td></tr>
+<tr><td>OC-1</td><td>the odds are unchanged exactly when the factor changes by a common factor across the occupied options</td><td>mathematics on the odds' form</td><td>LF-1, LF-7, 3.1</td></tr>
+<tr><td>ONE-RATE</td><td>every make's rest amount, read in its own units, is the same at every place (general relativity's GR3 on the comparison side, IMPORT)</td><td>UNTRACED, a premise under examination</td><td>LF-3 (i); E5</td></tr>
+<tr><td>Each make's clock step</td><td>f<sub>k</sub> = f·ρ<sub>k</sub>, C²∇f<sub>k</sub> = f<sub>k</sub>w<sub>k</sub></td><td>DERIVED (DERIVE-UNITS-A2 item 3, checked)</td><td>LF-3 (ii)</td></tr>
+<tr><td>The Form of K<sub>Q</sub></td><td>K<sub>Q</sub> = [0, L<sub>Q</sub>], u ∈ ℝ², J<sub>Q</sub> = Σμ ε(X<sub>m</sub>, V<sub>m</sub>), the energy the sum of the modal energies</td><td>UNTRACED (P1 to P4, P6), selected</td><td>LF-4 to LF-6</td></tr>
+<tr><td>REFL</td><td>the reverse of a charge is the mirror of K<sub>Q</sub>'s value plane</td><td>UNTRACED</td><td>LF-1; LF-4 (ii) read as charges; the parity of the electric wave's energy</td></tr>
+<tr><td>CIRC</td><td>the charges' modal states are circular</td><td>UNTRACED</td><td>the circular clauses of LF-4 to LF-6</td></tr>
+<tr><td>FACTOR, SEPARATE</td><td>each whole's wave is ψ(x)·χ(y); a map on M3,1 and a map on each space</td><td>UNTRACED</td><td>LF-5, LF-9</td></tr>
+<tr><td>PAIR-ACTION</td><td>the internal pairing the share's normalisation reads on K<sub>Q</sub> is the action, energy over ω per mode</td><td>UNTRACED</td><td>LF-5</td></tr>
+<tr><td>ONE-MODE, PHASE-UNIFORM</td><td>the waves add on a mode where they sit together; the relative phases are uniformly distributed</td><td>UNTRACED (<code>momentum</code> M-1)</td><td>LF-6; R's independence of the sizes</td></tr>
+<tr><td>OPT-JOINT, FIBRE-ASSEMBLY</td><td>what the whole-turn test reads at an overlapped option: each whole, or the assembled wave</td><td>two readings on file (FIBRE-ASSEMBLY UNTRACED); which holds is not yet understood</td><td>LF-6; LF-C1</td></tr>
+<tr><td>COL-13</td><td>every wave is nonzero at every place of the observable universe</td><td>HINT (settled)</td><td>LF-2's reading; the filter</td></tr>
+<tr><td>OPT-PLACE</td><td>each option has a place where the observer on a platform reads w</td><td>UNTRACED</td><td>every result through options</td></tr>
+<tr><td>EQP1 to EQP5</td><td>K<sub>E</sub>'s Form and the family U = J<sub>Q</sub>Ω</td><td>UNTRACED, selected</td><td>3.3; LF-7; RA-3; the entries' parity</td></tr>
+<tr><td>STAT, FIXED-KE</td><td>each whole's K<sub>E</sub> state is the stationary point of its static form; or the reverse of a charge keeps the K<sub>E</sub> state</td><td>UNTRACED</td><td>RA-3's reading; the entries' parity</td></tr>
+<tr><td>JOINT-PLACE</td><td>the joined wave's K<sub>Q</sub> energy sits on M3,1 where the joined marginal is</td><td>UNTRACED (a reading inside d1)</td><td>the entries' parity</td></tr>
+<tr><td>INT-VOL</td><td>the odds on an internal space read its physical size at the place</td><td>UNTRACED</td><td>LF-9</td></tr>
+<tr><td>PAIR-ONLY</td><td>no whole other than a and b has an entry that depends on the charges and involves the sign of a or of b</td><td>UNTRACED as a statement about any arrangement</td><td>RA-2 (iii) applied to the entries on file</td></tr>
+<tr><td>READ-ONE, SELF-EXCL</td><td>a receiver's factor reads every entry, or every entry but its own</td><td>UNTRACED</td><td>E5's reading of charged and neutral wholes</td></tr>
+<tr><td>P-TICK2</td><td>acceleration = offset/τ²</td><td>UNTRACED</td><td>E6's reading only</td></tr>
+<tr><td>E-4 (i)</td><td>like charges repel, opposite charges attract</td><td>OBSERVED (DEF Q6a; to be read at the sources)</td><td>3.5</td></tr>
+<tr><td>E-4 (iii)</td><td>the null inside a charged shell, at laboratory radii</td><td>OBSERVED (Williams, Faller and Hill 1971), through the textbook's reduction, IMPORT</td><td>3.5, LF-2's reading</td></tr>
+<tr><td>E-4 (v)</td><td>the strength α</td><td>OBSERVED (to be read at its source)</td><td>3.5</td></tr>
+<tr><td>The author's words</td><td>as quoted, with their dates</td><td>HINT</td><td>where to look; never a step</td></tr>
+<tr><td>Mathematics</td><td>linearity; covariance over mean; the convex hull; the parity expansion on {±1}<sup>N</sup>; sin² + cos² = 1; the pair sum of the tilted mean; uniqueness of a stationary point on an interval</td><td>mathematics</td><td>throughout</td></tr>
+</table></div>
+
+<h3 id="p7-5">7.5 The law list</h3>
+<div class="wrap"><table id="t-laws">
+<tr><th>Law met or used</th><th>Label</th><th>What rests on it</th><th>Criterion</th></tr>
+<tr><td>Law (T)</td><td>DERIVED (Document 6)</td><td>route (a)</td><td>derived from A3.1 and A3.2</td></tr>
+<tr><td>Card C2, w = 1/f</td><td>DERIVED where its condition holds</td><td>route (a)</td><td>derived on its class; elsewhere the f · dr method, a derivation task</td></tr>
+<tr><td>ONE-RATE (GR3)</td><td>UNTRACED, under examination</td><td>LF-3 (i)</td><td>neither; every sentence that uses it says so</td></tr>
+<tr><td>Coulomb's law, F = q<sub>a</sub>q<sub>b</sub>/(4πε₀d²)</td><td>IMPORT (on file from memory)</td><td>nothing</td><td>neither: a law to investigate; used as no step; E-4's targets carry the observations</td></tr>
+<tr><td>The force as minus the gradient of a pair energy (EP-15)</td><td>IMPORT</td><td>nothing; −J<sub>Q</sub>∂<sub>d</sub>Ω₀ stays the comparison side</td><td>neither: the force is the offset</td></tr>
+<tr><td>Forces from several sources add</td><td>IMPORT</td><td>nothing: RA-1 is exact for every function of the signs</td><td>neither</td></tr>
+<tr><td>The retarded form (Maxwell; GR4)</td><td>IMPORT, comparison side</td><td>nothing</td><td>neither: every change acts at once (A3.4)</td></tr>
+<tr><td>The textbook's placement of the pair energy</td><td>IMPORT, comparison side</td><td>nothing; one reading in E2</td><td>neither</td></tr>
+<tr><td>F = ma as a law</td><td>IMPORT (retired here)</td><td>nothing: the step to an acceleration is F-4</td><td>neither</td></tr>
+<tr><td>REFL; the family U = J<sub>Q</sub>Ω and EQP4</td><td>UNTRACED (selected)</td><td>as in the premise table</td><td>neither: carried as named</td></tr>
+<tr><td>P-WAVE-KEPT</td><td>UNTRACED</td><td>routes (a), (c), (d), (e)</td><td>neither: A4</td></tr>
+<tr><td>MEASURE-KEPT</td><td>IMPORT</td><td>the statement under it in 3.4</td><td>nothing is concluded on it alone</td></tr>
+</table></div>
+<p><b>Unreviewed laws and imports the results rest on:</b> ONE-RATE (under examination); P-WAVE-KEPT, the odds' form, CARRIER-VOL, REFL, CIRC, the Form of K<sub>Q</sub>, FACTOR, SEPARATE, PAIR-ACTION, ONE-MODE, PHASE-UNIFORM, FIBRE-ASSEMBLY, OPT-PLACE, EQP1 to EQP5, STAT, FIXED-KE, JOINT-PLACE, INT-VOL, PAIR-ONLY, READ-ONE, SELF-EXCL, P-TICK2 (UNTRACED); MEASURE-KEPT and the textbook's reduction of the shell null (IMPORT). LF-2, LF-4, RA-1 and RA-4 rest on mathematics alone; their readings, and RA-2 and RA-3's, rest on the premises named with them.</p>
+
+<h3 id="p7-6">7.6 Set aside by the author's word</h3>
+<ul class="plain">
+<li>d1 Where a potential energy keeps its rest-energy equivalent, the pair's and U's: the author (3 December 2026): "For now, we don't know how the universe encodes the rest energy."</li>
+<li>d2 Worked examples, until the theory is complete (7.2).</li>
+<li>d3 How the Collapse works: out of scope (registry 2.1; the author's word of 1 December 2026).</li>
+<li>d4 Why gravity is weaker than the electric force: set aside by the author's word of 13 November 2026.</li>
+<li>d5 The first paper: never opened or cited.</li>
+</ul>
+
+<h3 id="p7-7">7.7 Secondary documents, and the line with <code>unify-electrostatics</code></h3>
+<p>This document holds the electric force read as the offset of the Collapse's odds, for N charges and every wave: the offset, the electric local factor and what it must give, the bound at every separation, the forces Lean restated through the offset, and the separation statements with Ω₀. <code>unify-electrostatics</code> ("The complete quantum theory of electrostatics") holds the strength, bound levels, moving charges and magnetism, light, its timing and the bridge to quantum electrodynamics; they are cited from it, never restated. Secondary documents, each to come: the table of the force mechanisms (the Part II introduction, shared with the other force documents); the forces Lean of DIST-1 and PROJ-1 as older Lean (hints for routes); the taken-down page on forces as overlaps, as a moved page; the pages of EQP4 and of magnetism, their prose listed for the author and never changed; the comparison chain (Ω₀, <code>separation_reciprocal</code>, <code>radial_comparison</code>) as a comparison page.</p>
+
+<h3 id="p7-8">7.8 The gate</h3>
+<div class="wrap"><table id="t-gate">
+<tr><th>Proof</th><th>G1 claim</th><th>G2 not already proved</th><th>G3 class</th><th>G4</th><th>G6 not weaker</th><th>G7 needed</th></tr>
+<tr><td>LF-2</td><td>3.5 (iii)</td><td><code>two_point_offset</code> and the symmetric results give parts; the equivalence on a region is not on file</td><td>every vector space, region, factor</td><td>no place</td><td>—</td><td>E-4 (iii) and E-6 have no carrier without it</td></tr>
+<tr><td>LF-4</td><td>3.4 (b)</td><td><code>reflected_pair</code>, <code>destructive_pair</code>, <code>modal_reversals</code> are instances; the phase-general cross terms are not on file</td><td>every state, μ, ω, a, b, φ; every finite set of modes</td><td>no place</td><td>shows all they show, at every phase</td><td>routes (b), (e) and the filter rest on it</td></tr>
+<tr><td>RA-1</td><td>3.5 (i), (ii)</td><td>LF-1 is an instance; the four-part statement is not on file</td><td>every function of the signs; every receiver and source of N wholes</td><td>no place</td><td>shows all LF-1 shows, and the source's reversal</td><td>the sign table and E-4's structure have no carrier without it</td></tr>
+<tr><td>RA-2</td><td>3.4 (a)</td><td><code>reversal_ratio_common_iff</code> is a step beside it; the sign condition is not on file</td><td>every finite share, every positive g ± e; the product clause on PAIR-ONLY</td><td>no place</td><td>it says when the offset reverses, not only when the odds stay</td><td>3.4 (a) has no exact answer without it</td></tr>
+<tr><td>RA-3</td><td>3.4 (a), 3.3</td><td>the stationary point's parity is not on file</td><td>every member with the symmetry, every symmetric interval with uniqueness</td><td>no place</td><td>—</td><td>the stationary column of 3.4 (a)</td></tr>
+<tr><td>RA-4</td><td>3.6</td><td>monotonicity in the tilt is not on file</td><td>every finite share, every u, every t</td><td>no place</td><td>—</td><td>3.6 (iii) and E6</td></tr>
+</table></div>
+<p>G5: no proof answers a single objection; each objection of Appendix A is an instance of a general statement. G8: N = 6 general proofs frozen here, with 5 and a call chain to come; S = 0, W = 0, T = 0. G9: one physics derivation for each, in section 20 of its derivation. G10: each independent check carried G1 to G9 and gave GENERAL for each of the six. No region named by L enters; there is no difference between inside and outside L.</p>
+
+<h2 class="art-h" id="appxA"><span class="sn">A</span>Objections, each with the place that answers it</h2>
+<p class="art-lb">Unfounded objections, from the two derivations and their checks; each is answered by a place on this page. No objection gets a proof of its own (G5).</p>
+
+<div id="A1"><p class="obj">Route (a) is an instance of F-2 with C2, so the electric local factor is done and needs no card.</p>
+<p class="ans">The instance carries the form, not the electric content: the amounts of the entries odd in the charges and where they sit are not on file, so E-3 stays owed (<a href="#p3-4a">3.4 (a)</a>).</p></div>
+<div id="A2"><p class="obj">Use Coulomb's potential and take its gradient.</p>
+<p class="ans">A gradient of a pair energy is an import; F-2 contains no energy; Coulomb's law is on the law list as a law to investigate and is used as no step (<a href="#E2">E2</a>, <a href="#p7-5">7.5</a>).</p></div>
+<div id="A3"><p class="obj">Opposite charges cancel by destructive interference, so they attract.</p>
+<p class="ans">On circular states, opposite charges do not interfere at any phase: the charge cancels and the energy is all there. Cancelling says nothing about an offset, and the waves adding gives an opposite pair nothing (<a href="#p3-4b">3.4 (b)</a>).</p></div>
+<div id="A4"><p class="obj">The cancellation rests on the mirror as the reverse of a charge, which is untraced, so it says nothing about real opposite charges.</p>
+<p class="ans">Any two circular states of opposite sense add with no cross term, whatever operation makes the reverse; the circular clauses need CIRC, not REFL (<a href="#p3-4b">3.4 (b)</a>).</p></div>
+<div id="A5"><p class="obj">The interference of a circling charge and its reverse vanishes only on average over the phase.</p>
+<p class="ans">For circular states the cross charge and the cross energy are zero at every phase, identically (LF-4 (iii), (iv); <a href="#p3-4b">3.4 (b)</a>).</p></div>
+<div id="A6"><p class="obj">Route (a) cannot give a repulsion, because gravity only attracts.</p>
+<p class="ans">On route (a) the electric part lies in the entries odd in the receiver's charge, and without ONE-RATE also in the receiver's own rest amount changing with place; either can carry either sign. The stop is where those entries sit, not the sign of gravity (<a href="#p3-4a">3.4 (a)</a>).</p></div>
+<div id="A7"><p class="obj">Route (a) is closed because the charge-coupling interaction has no argument of place.</p>
+<p class="ans">Wherever its rest-energy equivalent puts a part of f at the receiver's options, the reversal changes the factor's ratio across them by (g − e)/(g + e); route (a) is open and stops at where that equivalent sits (<a href="#p3-4a">3.4 (a)</a>).</p></div>
+<div id="A8"><p class="obj">The reversal changes 1/f by (g − e)/(g + e), so route (a) gives the observed signs.</p>
+<p class="ans">It reverses the offset exactly when |S(e/(g² − e²))| &gt; |S(g/(g² − e²))|, and the observation needs a sign fixed by the charges, which no entry derived or selected on file gives (<a href="#p3-4a">3.4 (a)</a>).</p></div>
+<div id="A9"><p class="obj">At a fixed state of the coupling space the like and opposite rows already differ, so route (a) is done.</p>
+<p class="ans">They differ, but which of them repels is set by sin(ηz)λC, not by the charges, and which K<sub>E</sub> state a whole holds is not fixed on file (<a href="#p3-4a">3.4 (a)</a>, the table).</p></div>
+<div id="A10"><p class="obj">Put in the inverse square beyond the waves' reach.</p>
+<p class="ans">No route on file carries a force that falls as the inverse square; the step to an acceleration is F-4; nothing is put in (<a href="#p3-6">3.6 (v)</a>).</p></div>
+<div id="A11"><p class="obj">The shell null proves the inverse square.</p>
+<p class="ans">In the offset's terms it gives a flat factor inside, for a factor that is a function of place alone; the inverse distance follows only in route (c)'s argument, conditionally and at every radius; the force's dependence on separation waits on F-4 (<a href="#p3-5">3.5</a>, <a href="#p3-4c">3.4 (c)</a>).</p></div>
+<div id="A12"><p class="obj">The shell null needs a round shell, so LF-2 is a specific case.</p>
+<p class="ans">LF-2 holds for every region of every real vector space; the round shell is an instance (<a href="#p3-5">3.5</a>).</p></div>
+<div id="A13"><p class="obj">RA-4 shows that the electric force cannot be an inverse square.</p>
+<p class="ans">RA-4 compares the offset with the clock-rate gradient, both of this description, where the gradient is the same vector across the receiver; the observed inverse square is of an acceleration, and that step is F-4 (<a href="#p3-6">3.6 (iii)</a>).</p></div>
+<div id="A14"><p class="obj">The clock-rate gradient is general relativity's acceleration of gravity, so RA-4 imports general relativity.</p>
+<p class="ans">a<sub>f</sub> = −C²∇ln f is defined by the clock step from A3.1 and A3.2; no mathematics of general relativity enters it (<a href="#d-af">Section 6</a>).</p></div>
+<div id="A15"><p class="obj">RA-4 makes the offset proportional to the gradient when the gradient is small, so an inverse square passes.</p>
+<p class="ans">Where the gradient is the same vector across the receiver, the offset is linear in its size on no interval, and no expansion is used anywhere (<a href="#p3-6">3.6 (iii)</a>).</p></div>
+<div id="A16"><p class="obj">Route (c) is excluded because no member of the coupling family moves a centre.</p>
+<p class="ans">The family gives a common factor, so no offset; a member with Ω₀, or a K<sub>E</sub> Form that changes with the place, is not excluded, and that is where route (c) stops (<a href="#p3-4c">3.4 (c)</a>).</p></div>
+<div id="A17"><p class="obj">A tilt between K<sub>Q</sub> and M3,1 gives the sign of the force.</p>
+<p class="ans">An angle alone gives the same value to states with opposite charges, so it fails the observed signs for one of them (<a href="#p3-4d">3.4 (d)</a>).</p></div>
+<div id="A18"><p class="obj">Granularity's filter proves that like charges repel.</p>
+<p class="ans">It is carried on M-1 and M-2 with untraced premises and one of OPT-JOINT's two readings; it gives no attraction for opposite pairs; it is a candidate part, not a result (<a href="#p3-4f">3.4, the filter</a>).</p></div>
+<div id="A19"><p class="obj">The filter's push does not grow with the sizes of the charges, so the filter cannot carry the force.</p>
+<p class="ans">At a fixed removed share it does not; the removed share is set by OPT-JOINT, not on file in a form that gives it, and in the widened form the growth can come through the factor's parts (<a href="#p3-4f">3.4, the filter</a>).</p></div>
+<div id="A20"><p class="obj">No candidate gives the attraction of opposite charges, so the description fails the observation.</p>
+<p class="ans">The attraction is observed; what gives it is not yet understood. Under MEASURE-KEPT the stop is at the moment of a collapse and on named premises; under P-WAVE-KEPT four routes stand open at named inputs; candidates add; no route is dropped (<a href="#p3-4r">3.4, A4</a>, <a href="#p7-3">7.3</a>).</p></div>
+<div id="A21"><p class="obj">The results are about a receiver and a source, a specific case.</p>
+<p class="ans">Every statement is over N wholes: the observation is a statement about every receiver and every source, the parity table is the expansion over {±1}<sup>N</sup> with the others held, and the filter's result holds for every finite set of wholes (<a href="#p3-5">3.5</a>, <a href="#p3-4f">3.4, the filter</a>).</p></div>
+<div id="A22"><p class="obj">With a third charge, the product clause fails, so route (a) cannot give the sign table.</p>
+<p class="ans">RA-1 holds for every function of the signs; with other charged wholes acting, the pair's content of the observation is −O<sub>oo</sub> &gt; |O<sub>eo</sub>|, with the third wholes' parts free (<a href="#p3-5">3.5</a>).</p></div>
+<div id="A23"><p class="obj">The parity table assumes that forces add.</p>
+<p class="ans">It is exact for every function of the signs; no forces from different sources are added (<a href="#p3-5">3.5</a>).</p></div>
+<div id="A24"><p class="obj">The electric force must wait for the time light takes.</p>
+<p class="ans">Every offset acts at once (A3.4); the burden is on the premise of a finite speed, whose cost Theorem B states; the deciding observation is named (<a href="#E4">E4</a>).</p></div>
+<div id="A25"><p class="obj">At laboratory separations the textbook agrees with a route, so that route is right.</p>
+<p class="ans">Agreement is never a result; E-4's targets are targets (<a href="#against">the block on established physics</a>).</p></div>
+<div id="A26"><p class="obj">P-WAVE-KEPT is untraced, so the route (a) results say nothing.</p>
+<p class="ans">Every result is stated on P-WAVE-KEPT and says so; under MEASURE-KEPT the routes through the factor give no offset at the moment of a collapse; A4 decides (<a href="#p3-1">3.1</a>, <a href="#p3-4r">3.4, A4</a>).</p></div>
+
+<h2 class="art-h" id="appxB"><span class="sn">B</span>What is shown and what is not yet shown</h2>
+<p><b>Shown, each in its class:</b></p>
+<ul class="plain">
+<li>The sign table of every route through F-2, exactly, for both signs (RA-1): the observation is carried by the part of the offset odd in both signs; equal sizes for like and opposite pairs is exactly an offset purely odd in both signs, and the observed signs besides need that part negative.</li>
+<li>The observation for the receiver's reversal in the offset's terms, on every route that leaves the receiver's filtered share the same for both signs (LF-1); the shell null in the offset's terms, for every factor that is a function of place alone (LF-2).</li>
+<li>Route (a) is an instance of F-2 with C2 (LF-0); under ONE-RATE a charge and its reverse take the same offset from every part of f the reversal does not change, and without ONE-RATE each make reads its own holding work (LF-3); exactly when the receiver's reversal reverses its offset, and when the source's reversal acts as the receiver's (RA-2); on PAIR-ONLY, the observation on route (a) in the clock rates and in the integrals of f · dr.</li>
+<li>Every entry on file that depends on the charges is product only in its own pair, and none derived or selected has a part odd in both signs whose sign the charges fix; at the stationary state, EQP4's interaction is negative and the same for like and opposite pairs (RA-3).</li>
+<li>Circular charges of opposite sense on K<sub>Q</sub> do not interfere at any phase or amplitude, whatever makes the reverse; like charges interfere as cos φ and cancel completely exactly when a + b e<sup>iφ</sup> = 0 (LF-4). The waves adding gives opposite circular pairs nothing (LF-5).</li>
+<li>Granularity's filter separates like from opposite pairs on K<sub>Q</sub>, for every finite set of wholes on a mode, and gives opposite pairs no offset; its like-minus-opposite difference has the observed sign; at a fixed removed share its push does not change with the sizes (LF-6, LF-C1 widened).</li>
+<li>The coupling family gives a common factor; on file K<sub>G</sub> is the one space whose Form changes with the place (LF-7). An angle alone carries neither the sense nor the size of a charge (LF-8). On the Forms on file, the marginal over internal outcomes gives a common factor (LF-9).</li>
+<li>Every offset is bounded at every separation; where the clock-rate gradient is the same vector across the receiver, the offset per collapse is a strictly rising, bounded function of its size, linear on no interval (E-5 by F-2 (iv); RA-4).</li>
+</ul>
+<p><b>Not yet shown:</b> the electric local factor (E-3); which route, if any, meets E-4; the amounts and places of the entries odd in the charges (OVERLAP-ENERGY; d1); Ω₀ or a K<sub>E</sub> Form that changes with the place; the angle between spaces; a place-dependent internal measure; which reading of OPT-JOINT holds, and with it ρ and m; whether 0 &lt; A &lt; R; which K<sub>E</sub> state a whole holds; F-4; DO-11; A4; whether charged and neutral wholes side by side read as the textbook reports.</p>
+<p><b>The observation.</b> Like charges repel and opposite charges attract. What makes the sign table come out as observed is not yet understood. That is never a conflict with the observation, and no route is dropped for it.</p>
+<h2 class="art-h" id="appxC"><span class="sn">C</span>The frozen statements, in Lean</h2>
+<p class="art-lb">Copied by program from <code>plan/FROZEN.json</code>, character for character; each statement with its line in the frozen core and in the scratch proof. Frozen in round 3, Sunday 6 December 2026. Not yet in a Lean root; not public.</p>
+<h3 id="appxC-defs">The definitions the statements use</h3>
+<pre class="src" data-def="oddsCentre">noncomputable def oddsCentre {ι : Type*} [Fintype ι] (p v : ι → ℝ) (x : ι → E) : E :=
+  (∑ i, p i * v i)⁻¹ • ∑ i, (p i * v i) • x i</pre>
+<pre class="src" data-def="ownCentre">noncomputable def ownCentre {ι : Type*} [Fintype ι] (p : ι → ℝ) (x : ι → E) : E :=
+  (∑ i, p i)⁻¹ • ∑ i, p i • x i</pre>
+<pre class="src" data-def="Jn">def Jn (u1 u2 B1 B2 : ℝ) : ℝ := u1 * B2 - u2 * B1</pre>
+<pre class="src" data-def="En">def En (u1 u2 B1 B2 : ℝ) : ℝ := B1 ^ 2 + B2 ^ 2 + u1 ^ 2 + u2 ^ 2</pre>
+<pre class="src" data-def="Kc">def Kc (u1 u2 B1 B2 : ℝ) : ℝ := u1 * u2 + B1 * B2</pre>
+<pre class="src" data-def="Qc">def Qc (u1 u2 B1 B2 : ℝ) : ℝ := B1 ^ 2 - B2 ^ 2 + u1 ^ 2 - u2 ^ 2</pre>
+<pre class="src" data-def="Oee">noncomputable def Oee (L₁ L₂ P₁ P₂ : ℝ) : ℝ := (L₁ + L₂ + P₁ + P₂) / 4
+/-- The part odd in the receiver&#x27;s sign, even in the source&#x27;s. -/
+noncomputable def Ooe (L₁ L₂ P₁ P₂ : ℝ) : ℝ := (L₁ - L₂ + P₁ - P₂) / 4
+/-- The part even in the receiver&#x27;s sign, odd in the source&#x27;s. -/
+noncomputable def Oeo (L₁ L₂ P₁ P₂ : ℝ) : ℝ := (L₁ - L₂ - P₁ + P₂) / 4
+/-- The part odd in both signs (it depends on the signs through their product). -/
+noncomputable def Ooo (L₁ L₂ P₁ P₂ : ℝ) : ℝ := (L₁ + L₂ - P₁ - P₂) / 4</pre>
+<pre class="src" data-def="Ooe">noncomputable def Ooe (L₁ L₂ P₁ P₂ : ℝ) : ℝ := (L₁ - L₂ + P₁ - P₂) / 4
+/-- The part even in the receiver&#x27;s sign, odd in the source&#x27;s. -/
+noncomputable def Oeo (L₁ L₂ P₁ P₂ : ℝ) : ℝ := (L₁ - L₂ - P₁ + P₂) / 4
+/-- The part odd in both signs (it depends on the signs through their product). -/
+noncomputable def Ooo (L₁ L₂ P₁ P₂ : ℝ) : ℝ := (L₁ + L₂ - P₁ - P₂) / 4</pre>
+<pre class="src" data-def="Oeo">noncomputable def Oeo (L₁ L₂ P₁ P₂ : ℝ) : ℝ := (L₁ - L₂ - P₁ + P₂) / 4
+/-- The part odd in both signs (it depends on the signs through their product). -/
+noncomputable def Ooo (L₁ L₂ P₁ P₂ : ℝ) : ℝ := (L₁ + L₂ - P₁ - P₂) / 4</pre>
+<pre class="src" data-def="Ooo">noncomputable def Ooo (L₁ L₂ P₁ P₂ : ℝ) : ℝ := (L₁ + L₂ - P₁ - P₂) / 4</pre>
+<pre class="src" data-def="S">noncomputable def S (p u v : ι → ℝ) : ℝ :=
+  ∑ i, p i * (u i - (∑ j, p j * u j) / (∑ j, p j)) * v i</pre>
+<pre class="src" data-def="offsetAlong">noncomputable def offsetAlong (p w u : ι → ℝ) : ℝ :=
+  (∑ i, p i * w i * u i) / (∑ i, p i * w i) - (∑ i, p i * u i) / (∑ i, p i)</pre>
+<pre class="src" data-def="tiltedMean">noncomputable def tiltedMean (p u : ι → ℝ) (t : ℝ) : ℝ :=
+  (∑ i, p i * u i * exp (t * u i)) / (∑ i, p i * exp (t * u i))</pre>
+<h3 id="appxC-LF-2">LF-2</h3>
+<div class="card" id="cg-offset_zero_on_region_iff_factor_const">
+<h3><code>offset_zero_on_region_iff_factor_const</code></h3>
+<p class="gl">LF-2 offset_zero_on_region_iff_factor_const (restated; its reading: a factor that is a function of place alone, correction 2) · GENERAL (every real vector space of places, every region, every factor w) · frozen, 2026-12-06 06:38 PST</p>
+<pre class="src" data-frozen="offset_zero_on_region_iff_factor_const">theorem offset_zero_on_region_iff_factor_const (w : E → ℝ) (V : Set E)
+    (hpos : ∀ y ∈ V, 0 &lt; w y) :
+    (∀ (ι : Type) [Fintype ι] (p : ι → ℝ) (x : ι → E),
+        (∀ i, 0 ≤ p i) → (∀ i, x i ∈ V) → 0 &lt; ∑ i, p i →
+        oddsCentre p (fun i =&gt; w (x i)) x = ownCentre p x) ↔
+      ∀ y ∈ V, ∀ z ∈ V, w y = w z</pre>
+<p class="cp">Statement: <a class="lw" href="../../freeze_cores/Round3_LocalFactorCore.lean" data-name="offset_zero_on_region_iff_factor_const">Round3_LocalFactorCore.lean, line 62</a>. Proof: <a class="lw" href="derive/scripts_lf/DeriveLocalFactor.lean" data-name="offset_zero_on_region_iff_factor_const">DeriveLocalFactor.lean, line 69</a>.</p>
+</div>
+<h3 id="appxC-LF-4">LF-4</h3>
+<div class="card" id="cg-like_pair">
+<h3><code>like_pair</code></h3>
+<p class="gl">LF-4 (the cancellation of 30 November 2026, in general): like_pair (one of the seven declarations named by correction 21) · GENERAL (every state of one mode of K_Q, every amplitude and phase) · frozen, 2026-12-06 06:38 PST</p>
+<pre class="src" data-frozen="like_pair">theorem like_pair (u1 u2 B1 B2 a b φ : ℝ) :
+    Jn (a * u1 + b * (u1 * cos φ + B1 * sin φ)) (a * u2 + b * (u2 * cos φ + B2 * sin φ))
+        (a * B1 + b * (B1 * cos φ - u1 * sin φ)) (a * B2 + b * (B2 * cos φ - u2 * sin φ))
+      = (a ^ 2 + b ^ 2 + 2 * a * b * cos φ) * Jn u1 u2 B1 B2 ∧
+    En (a * u1 + b * (u1 * cos φ + B1 * sin φ)) (a * u2 + b * (u2 * cos φ + B2 * sin φ))
+        (a * B1 + b * (B1 * cos φ - u1 * sin φ)) (a * B2 + b * (B2 * cos φ - u2 * sin φ))
+      = (a ^ 2 + b ^ 2 + 2 * a * b * cos φ) * En u1 u2 B1 B2</pre>
+<p class="cp">Statement: <a class="lw" href="../../freeze_cores/Round3_LocalFactorCore.lean" data-name="like_pair">Round3_LocalFactorCore.lean, line 104</a>. Proof: <a class="lw" href="derive/scripts_lf/DeriveLocalFactor.lean" data-name="like_pair">DeriveLocalFactor.lean, line 150</a>.</p>
+</div>
+<div class="card" id="cg-mirror_pair">
+<h3><code>mirror_pair</code></h3>
+<p class="gl">LF-4 (the cancellation of 30 November 2026, in general): mirror_pair (one of the seven declarations named by correction 21) · GENERAL (every state of one mode of K_Q, every amplitude and phase) · frozen, 2026-12-06 06:38 PST</p>
+<pre class="src" data-frozen="mirror_pair">theorem mirror_pair (u1 u2 B1 B2 a b φ : ℝ) :
+    Jn (a * u1 + b * (u1 * cos φ + B1 * sin φ)) (a * u2 + b * (-(u2 * cos φ + B2 * sin φ)))
+        (a * B1 + b * (B1 * cos φ - u1 * sin φ)) (a * B2 + b * (-(B2 * cos φ - u2 * sin φ)))
+      = (a ^ 2 - b ^ 2) * Jn u1 u2 B1 B2 + 2 * a * b * Kc u1 u2 B1 B2 * sin φ ∧
+    En (a * u1 + b * (u1 * cos φ + B1 * sin φ)) (a * u2 + b * (-(u2 * cos φ + B2 * sin φ)))
+        (a * B1 + b * (B1 * cos φ - u1 * sin φ)) (a * B2 + b * (-(B2 * cos φ - u2 * sin φ)))
+      = (a ^ 2 + b ^ 2) * En u1 u2 B1 B2 + 2 * a * b * Qc u1 u2 B1 B2 * cos φ</pre>
+<p class="cp">Statement: <a class="lw" href="../../freeze_cores/Round3_LocalFactorCore.lean" data-name="mirror_pair">Round3_LocalFactorCore.lean, line 116</a>. Proof: <a class="lw" href="derive/scripts_lf/DeriveLocalFactor.lean" data-name="mirror_pair">DeriveLocalFactor.lean, line 165</a>.</p>
+</div>
+<div class="card" id="cg-circular_iff_no_mirror_cross">
+<h3><code>circular_iff_no_mirror_cross</code></h3>
+<p class="gl">LF-4 (the cancellation of 30 November 2026, in general): circular_iff_no_mirror_cross (one of the seven declarations named by correction 21) · GENERAL (every state of one mode of K_Q, every amplitude and phase) · frozen, 2026-12-06 06:38 PST</p>
+<pre class="src" data-frozen="circular_iff_no_mirror_cross">theorem circular_iff_no_mirror_cross (u1 u2 B1 B2 : ℝ) :
+    (Kc u1 u2 B1 B2 = 0 ∧ Qc u1 u2 B1 B2 = 0) ↔
+      ((B1 = -u2 ∧ B2 = u1) ∨ (B1 = u2 ∧ B2 = -u1))</pre>
+<p class="cp">Statement: <a class="lw" href="../../freeze_cores/Round3_LocalFactorCore.lean" data-name="circular_iff_no_mirror_cross">Round3_LocalFactorCore.lean, line 127</a>. Proof: <a class="lw" href="derive/scripts_lf/DeriveLocalFactor.lean" data-name="circular_iff_no_mirror_cross">DeriveLocalFactor.lean, line 179</a>.</p>
+</div>
+<div class="card" id="cg-circular_floor">
+<h3><code>circular_floor</code></h3>
+<p class="gl">LF-4 (the cancellation of 30 November 2026, in general): circular_floor (one of the seven declarations named by correction 21) · GENERAL (every state of one mode of K_Q, every amplitude and phase) · frozen, 2026-12-06 06:38 PST</p>
+<pre class="src" data-frozen="circular_floor">theorem circular_floor (u1 u2 : ℝ) :
+    2 * Jn u1 u2 (-u2) u1 = En u1 u2 (-u2) u1 ∧ 2 * Jn u1 u2 u2 (-u1) = -En u1 u2 u2 (-u1)</pre>
+<p class="cp">Statement: <a class="lw" href="../../freeze_cores/Round3_LocalFactorCore.lean" data-name="circular_floor">Round3_LocalFactorCore.lean, line 133</a>. Proof: <a class="lw" href="derive/scripts_lf/DeriveLocalFactor.lean" data-name="circular_floor">DeriveLocalFactor.lean, line 205</a>.</p>
+</div>
+<div class="card" id="cg-circular_mirror_no_interference">
+<h3><code>circular_mirror_no_interference</code></h3>
+<p class="gl">LF-4 (the cancellation of 30 November 2026, in general): circular_mirror_no_interference (one of the seven declarations named by correction 21) · GENERAL (every state of one mode of K_Q, every amplitude and phase) · frozen, 2026-12-06 06:38 PST</p>
+<pre class="src" data-frozen="circular_mirror_no_interference">theorem circular_mirror_no_interference (u1 u2 B1 B2 a b φ : ℝ)
+    (hc : (B1 = -u2 ∧ B2 = u1) ∨ (B1 = u2 ∧ B2 = -u1)) :
+    Jn (a * u1 + b * (u1 * cos φ + B1 * sin φ)) (a * u2 + b * (-(u2 * cos φ + B2 * sin φ)))
+        (a * B1 + b * (B1 * cos φ - u1 * sin φ)) (a * B2 + b * (-(B2 * cos φ - u2 * sin φ)))
+      = (a ^ 2 - b ^ 2) * Jn u1 u2 B1 B2 ∧
+    En (a * u1 + b * (u1 * cos φ + B1 * sin φ)) (a * u2 + b * (-(u2 * cos φ + B2 * sin φ)))
+        (a * B1 + b * (B1 * cos φ - u1 * sin φ)) (a * B2 + b * (-(B2 * cos φ - u2 * sin φ)))
+      = (a ^ 2 + b ^ 2) * En u1 u2 B1 B2</pre>
+<p class="cp">Statement: <a class="lw" href="../../freeze_cores/Round3_LocalFactorCore.lean" data-name="circular_mirror_no_interference">Round3_LocalFactorCore.lean, line 140</a>. Proof: <a class="lw" href="derive/scripts_lf/DeriveLocalFactor.lean" data-name="circular_mirror_no_interference">DeriveLocalFactor.lean, line 212</a>.</p>
+</div>
+<h3 id="appxC-RA-1">RA-1</h3>
+<div class="card" id="cg-parity_decomposition">
+<h3><code>parity_decomposition</code></h3>
+<p class="gl">RA-1 (the sign table of every route): parity_decomposition · GENERAL (every function of two signs; every pair of N wholes with the others held) · frozen, 2026-12-06 06:38 PST</p>
+<pre class="src" data-frozen="parity_decomposition">theorem parity_decomposition (L₁ L₂ P₁ P₂ : ℝ) :
+    L₁ = Oee L₁ L₂ P₁ P₂ + Ooe L₁ L₂ P₁ P₂ + Oeo L₁ L₂ P₁ P₂ + Ooo L₁ L₂ P₁ P₂ ∧
+    L₂ = Oee L₁ L₂ P₁ P₂ - Ooe L₁ L₂ P₁ P₂ - Oeo L₁ L₂ P₁ P₂ + Ooo L₁ L₂ P₁ P₂ ∧
+    P₁ = Oee L₁ L₂ P₁ P₂ + Ooe L₁ L₂ P₁ P₂ - Oeo L₁ L₂ P₁ P₂ - Ooo L₁ L₂ P₁ P₂ ∧
+    P₂ = Oee L₁ L₂ P₁ P₂ - Ooe L₁ L₂ P₁ P₂ + Oeo L₁ L₂ P₁ P₂ - Ooo L₁ L₂ P₁ P₂</pre>
+<p class="cp">Statement: <a class="lw" href="../../freeze_cores/Round3_RouteACore.lean" data-name="parity_decomposition">Round3_RouteACore.lean, line 66</a>. Proof: <a class="lw" href="derive/scripts_route_a/DeriveRouteA.lean" data-name="parity_decomposition">DeriveRouteA.lean, line 56</a>.</p>
+</div>
+<div class="card" id="cg-e4i_iff_parity">
+<h3><code>e4i_iff_parity</code></h3>
+<p class="gl">RA-1 (the sign table of every route): e4i_iff_parity · GENERAL (every function of two signs; every pair of N wholes with the others held) · frozen, 2026-12-06 06:38 PST</p>
+<pre class="src" data-frozen="e4i_iff_parity">theorem e4i_iff_parity (L₁ L₂ P₁ P₂ : ℝ) :
+    (L₁ &lt; 0 ∧ L₂ &lt; 0 ∧ 0 &lt; P₁ ∧ 0 &lt; P₂) ↔
+      (Oee L₁ L₂ P₁ P₂ + Ooe L₁ L₂ P₁ P₂ + Oeo L₁ L₂ P₁ P₂ &lt; -Ooo L₁ L₂ P₁ P₂ ∧
+       Oee L₁ L₂ P₁ P₂ - Ooe L₁ L₂ P₁ P₂ - Oeo L₁ L₂ P₁ P₂ &lt; -Ooo L₁ L₂ P₁ P₂ ∧
+       -Oee L₁ L₂ P₁ P₂ - Ooe L₁ L₂ P₁ P₂ + Oeo L₁ L₂ P₁ P₂ &lt; -Ooo L₁ L₂ P₁ P₂ ∧
+       -Oee L₁ L₂ P₁ P₂ + Ooe L₁ L₂ P₁ P₂ - Oeo L₁ L₂ P₁ P₂ &lt; -Ooo L₁ L₂ P₁ P₂)</pre>
+<p class="cp">Statement: <a class="lw" href="../../freeze_cores/Round3_RouteACore.lean" data-name="e4i_iff_parity">Round3_RouteACore.lean, line 76</a>. Proof: <a class="lw" href="derive/scripts_route_a/DeriveRouteA.lean" data-name="e4i_iff_parity">DeriveRouteA.lean, line 67</a>.</p>
+</div>
+<div class="card" id="cg-e4i_parity_necessary">
+<h3><code>e4i_parity_necessary</code></h3>
+<p class="gl">RA-1 (the sign table of every route): e4i_parity_necessary · GENERAL (every function of two signs; every pair of N wholes with the others held) · frozen, 2026-12-06 06:38 PST</p>
+<pre class="src" data-frozen="e4i_parity_necessary">theorem e4i_parity_necessary (L₁ L₂ P₁ P₂ : ℝ) (h : L₁ &lt; 0 ∧ L₂ &lt; 0 ∧ 0 &lt; P₁ ∧ 0 &lt; P₂) :
+    |Oee L₁ L₂ P₁ P₂| &lt; -Ooo L₁ L₂ P₁ P₂ ∧ |Ooe L₁ L₂ P₁ P₂| &lt; -Ooo L₁ L₂ P₁ P₂ ∧
+      |Oeo L₁ L₂ P₁ P₂| &lt; -Ooo L₁ L₂ P₁ P₂</pre>
+<p class="cp">Statement: <a class="lw" href="../../freeze_cores/Round3_RouteACore.lean" data-name="e4i_parity_necessary">Round3_RouteACore.lean, line 86</a>. Proof: <a class="lw" href="derive/scripts_route_a/DeriveRouteA.lean" data-name="e4i_parity_necessary">DeriveRouteA.lean, line 82</a>.</p>
+</div>
+<div class="card" id="cg-e4i_parity_sufficient">
+<h3><code>e4i_parity_sufficient</code></h3>
+<p class="gl">RA-1 (the sign table of every route): e4i_parity_sufficient · GENERAL (every function of two signs; every pair of N wholes with the others held) · frozen, 2026-12-06 06:38 PST</p>
+<pre class="src" data-frozen="e4i_parity_sufficient">theorem e4i_parity_sufficient (L₁ L₂ P₁ P₂ : ℝ)
+    (h : |Oee L₁ L₂ P₁ P₂| + |Ooe L₁ L₂ P₁ P₂| + |Oeo L₁ L₂ P₁ P₂| &lt; -Ooo L₁ L₂ P₁ P₂) :
+    L₁ &lt; 0 ∧ L₂ &lt; 0 ∧ 0 &lt; P₁ ∧ 0 &lt; P₂</pre>
+<p class="cp">Statement: <a class="lw" href="../../freeze_cores/Round3_RouteACore.lean" data-name="e4i_parity_sufficient">Round3_RouteACore.lean, line 93</a>. Proof: <a class="lw" href="derive/scripts_route_a/DeriveRouteA.lean" data-name="e4i_parity_sufficient">DeriveRouteA.lean, line 91</a>.</p>
+</div>
+<div class="card" id="cg-equal_sizes_iff_parity">
+<h3><code>equal_sizes_iff_parity</code></h3>
+<p class="gl">RA-1 (the sign table of every route): equal_sizes_iff_parity · GENERAL (every function of two signs; every pair of N wholes with the others held) · frozen, 2026-12-06 06:38 PST</p>
+<pre class="src" data-frozen="equal_sizes_iff_parity">theorem equal_sizes_iff_parity (L₁ L₂ P₁ P₂ : ℝ) :
+    (L₁ = L₂ ∧ L₂ = -P₁ ∧ P₁ = P₂) ↔
+      (Oee L₁ L₂ P₁ P₂ = 0 ∧ Ooe L₁ L₂ P₁ P₂ = 0 ∧ Oeo L₁ L₂ P₁ P₂ = 0)</pre>
+<p class="cp">Statement: <a class="lw" href="../../freeze_cores/Round3_RouteACore.lean" data-name="equal_sizes_iff_parity">Round3_RouteACore.lean, line 102</a>. Proof: <a class="lw" href="derive/scripts_route_a/DeriveRouteA.lean" data-name="equal_sizes_iff_parity">DeriveRouteA.lean, line 107</a>.</p>
+</div>
+<h3 id="appxC-RA-2">RA-2</h3>
+<div class="card" id="cg-route_a_reversal_iff">
+<h3><code>route_a_reversal_iff</code></h3>
+<p class="gl">RA-2 route_a_reversal_iff (with offsetAlong_eq, S_sub, S_add, sum_pos_of and the check&#x27;s source_as_receiver_iff as steps) · GENERAL (every finite share, every positive g + e and g - e) · frozen, 2026-12-06 06:38 PST</p>
+<pre class="src" data-frozen="route_a_reversal_iff">theorem route_a_reversal_iff (p u g e : ι → ℝ) (hp : ∀ i, 0 ≤ p i) (hP : 0 &lt; ∑ i, p i)
+    (hplus : ∀ i, 0 &lt; g i + e i) (hminus : ∀ i, 0 &lt; g i - e i) :
+    offsetAlong p (fun i =&gt; 1 / (g i + e i)) u * offsetAlong p (fun i =&gt; 1 / (g i - e i)) u &lt; 0 ↔
+      |S p u (fun i =&gt; g i / (g i ^ 2 - e i ^ 2))| &lt;
+        |S p u (fun i =&gt; e i / (g i ^ 2 - e i ^ 2))|</pre>
+<p class="cp">Statement: <a class="lw" href="../../freeze_cores/Round3_RouteACore.lean" data-name="route_a_reversal_iff">Round3_RouteACore.lean, line 129</a>. Proof: <a class="lw" href="derive/scripts_route_a/DeriveRouteA.lean" data-name="route_a_reversal_iff">DeriveRouteA.lean, line 188</a>.</p>
+</div>
+<h3 id="appxC-RA-3">RA-3</h3>
+<div class="card" id="cg-stationary_odd">
+<h3><code>stationary_odd</code></h3>
+<p class="gl">RA-3 (the stationary point): stationary_odd · GENERAL in the family&#x27;s class with the symmetry · frozen, 2026-12-06 06:38 PST</p>
+<pre class="src" data-frozen="stationary_odd">theorem stationary_odd (k : ℝ) (Ω dΩ : ℝ → ℝ) (hder : ∀ z, HasDerivAt Ω (dΩ z) z)
+    (hodd : ∀ z, Ω (-z) = 2 * Ω 0 - Ω z) (I : Set ℝ) (hI : ∀ z ∈ I, -z ∈ I) (zs : ℝ → ℝ)
+    (hzs : ∀ J, zs J ∈ I ∧ k * zs J + J * dΩ (zs J) = 0)
+    (huniq : ∀ J z, z ∈ I → k * z + J * dΩ z = 0 → z = zs J) (J : ℝ) :
+    zs (-J) = -zs J</pre>
+<p class="cp">Statement: <a class="lw" href="../../freeze_cores/Round3_RouteACore.lean" data-name="stationary_odd">Round3_RouteACore.lean, line 145</a>. Proof: <a class="lw" href="derive/scripts_route_a/DeriveRouteA.lean" data-name="stationary_odd">DeriveRouteA.lean, line 253</a>.</p>
+</div>
+<div class="card" id="cg-stationary_interaction_even">
+<h3><code>stationary_interaction_even</code></h3>
+<p class="gl">RA-3 (the stationary point): stationary_interaction_even · GENERAL in the family&#x27;s class with the symmetry · frozen, 2026-12-06 06:38 PST</p>
+<pre class="src" data-frozen="stationary_interaction_even">theorem stationary_interaction_even (k : ℝ) (Ω dΩ : ℝ → ℝ) (hder : ∀ z, HasDerivAt Ω (dΩ z) z)
+    (hodd : ∀ z, Ω (-z) = 2 * Ω 0 - Ω z) (I : Set ℝ) (hI : ∀ z ∈ I, -z ∈ I) (zs : ℝ → ℝ)
+    (hzs : ∀ J, zs J ∈ I ∧ k * zs J + J * dΩ (zs J) = 0)
+    (huniq : ∀ J z, z ∈ I → k * z + J * dΩ z = 0 → z = zs J) (J : ℝ) :
+    (-J) * Ω (zs (-J)) = J * Ω (zs J) - 2 * J * Ω 0</pre>
+<p class="cp">Statement: <a class="lw" href="../../freeze_cores/Round3_RouteACore.lean" data-name="stationary_interaction_even">Round3_RouteACore.lean, line 154</a>. Proof: <a class="lw" href="derive/scripts_route_a/DeriveRouteA.lean" data-name="stationary_interaction_even">DeriveRouteA.lean, line 276</a>.</p>
+</div>
+<div class="card" id="cg-source_reversal_same_equation">
+<h3><code>source_reversal_same_equation</code></h3>
+<p class="gl">RA-3 (the stationary point): source_reversal_same_equation · GENERAL in the family&#x27;s class with the symmetry · frozen, 2026-12-06 06:38 PST</p>
+<pre class="src" data-frozen="source_reversal_same_equation">theorem source_reversal_same_equation (k J z d : ℝ) : k * z + J * (-d) = k * z + (-J) * d</pre>
+<p class="cp">Statement: <a class="lw" href="../../freeze_cores/Round3_RouteACore.lean" data-name="source_reversal_same_equation">Round3_RouteACore.lean, line 164</a>. Proof: <a class="lw" href="derive/scripts_route_a/DeriveRouteA.lean" data-name="source_reversal_same_equation">DeriveRouteA.lean, line 287</a>.</p>
+</div>
+<h3 id="appxC-RA-4">RA-4</h3>
+<div class="card" id="cg-tilted_mean_mono">
+<h3><code>tilted_mean_mono</code></h3>
+<p class="gl">RA-4 tilted_mean_mono (statement unchanged) · GENERAL (every finite share, every u, every a &lt;= b) · frozen, 2026-12-06 06:38 PST</p>
+<pre class="src" data-frozen="tilted_mean_mono">theorem tilted_mean_mono (p u : ι → ℝ) (hp : ∀ i, 0 ≤ p i) (hP : 0 &lt; ∑ i, p i) {a b : ℝ}
+    (hab : a ≤ b) : tiltedMean p u a ≤ tiltedMean p u b</pre>
+<p class="cp">Statement: <a class="lw" href="../../freeze_cores/Round3_RouteACore.lean" data-name="tilted_mean_mono">Round3_RouteACore.lean, line 181</a>. Proof: <a class="lw" href="derive/scripts_route_a/DeriveRouteA.lean" data-name="tilted_mean_mono">DeriveRouteA.lean, line 311</a>.</p>
+</div>
+
+<footer id="foot">
+<p>Working files of this document: <a href="SPEC.md">the specification</a>; the derivations <a href="derive/DERIVE-LOCAL-FACTOR.md">DERIVE-LOCAL-FACTOR</a> and <a href="derive/DERIVE-ROUTE-A.md">DERIVE-ROUTE-A</a>; their checks <a href="reviews/CHECK-DERIVE-LOCAL-FACTOR.md">CHECK-DERIVE-LOCAL-FACTOR</a> and <a href="reviews/CHECK-DERIVE-ROUTE-A.md">CHECK-DERIVE-ROUTE-A</a>; the list of the proofs this page waits on, <a href="OPEN_PROOFS.json">OPEN_PROOFS.json</a>. The public Lean library: <a href="https://github.com/ChrisBergstromBeamish/lean-proofs">lean-proofs</a>; its physics proofs: <a href="https://github.com/ChrisBergstromBeamish/physics-proofs">physics-proofs</a>.</p>
+<p>First pass, built Sunday 6 December 2026. A working document in progress: no review of this page and no edit round yet.</p>
+</footer>
+</main>
+</body>
+</html>

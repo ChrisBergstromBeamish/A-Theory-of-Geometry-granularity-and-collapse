@@ -1,0 +1,81 @@
+
+<section id="s4">
+<h2 class="art-h"><span class="sn">4</span>The Lean proof chain</h2>
+<p class="art-lb">Load bearing · one entry for each point: the function card, short (inputs, output, pseudo code); the statements themselves are in Appendix C</p>
+<p class="lbl">Each card is split as the derivation's 9.1 splits it: a pure-mathematics core, with no physical word, frozen first and proved, and the physics statement that calls it and adds only the physical reading. Inputs are what the Lean takes as hypotheses; the output is what it proves. Every line of pseudo code is a step that calls a named function or names a gap.</p>
+
+<div class="card" id="s4-1"><h3>4.1 · C7 square_from_dispersion (3.1), with C8 and C4</h3>
+<dl class="io">
+<dt>Inputs</dt><dd>1 ≤ d; G measurable, G ≥ 0; REG0: G(y)/y → V as y → 0⁺; a motion U with NORM and DISP on a class 𝒜 that holds every normalized radial smooth wave of compact support; LT-P17b: G(|U_tφ|²) integrable at every t, its total positive at the start and the same at every t. (LT-P17a is the form G(|·|²) itself.)</dd>
+<dt>Output</dt><dd>0 &lt; V ∧ ∀ y ≥ 0, G y = V · y.</dd>
+<dt>Lean</dt><dd>core {{L:linear_of_norm_keeping_spreading}} (for every d ≥ 1); lemmas {{L:integral_comp_near_of_small}}, {{L:cubic_leading_coeff_eq}}; the physics statement {{N:square_from_dispersion}} reads the core as J = V|ψ|²; its instances {{N:schrodinger_norm_disp}}, {{N:b24_norm_disp}}.</dd>
+</dl>
+<ol class="pc">
+<li>G 0 = 0: an admitted wave of compact support; the complement of a compact set has infinite volume</li>
+<li>every admitted total is V: integral_comp_near_of_small with DISP, NORM and REG0; then the constant total</li>
+<li>every admitted profile: scaling of the wave (the integral under a change of scale)</li>
+<li>waves with a flat top of every height and radius: G(b) = V b</li>
+<li>V &gt; 0 from the positive total</li>
+</ol>
+<p class="note">C8, the counterexample without REG0: inputs d, a &gt; 1, g periodic with period d ln a, an intensity n0, k; output: the total of n g(ln n) is the same for n0 and its dilation by a^k ({{L:integral_dilation_mul_periodic_log}}; {{L:total_kept_by_dilation}}). Pseudo code: ln((a^k)^(−d) y) = ln y − k d ln a, so g takes the same value; the factor comes out of the integral; the change of variables gives it back. C4, the route E1 to E9 for Schrödinger's motion without REG0: inputs LT-P16, LT-P17a, LT-P17b as named hypotheses; output ∃ V &gt; 0, ∀ n ≥ 0, G n = V n; pseudo code E2 (every width visited, {{L:AA_2_2}}), one V across widths, E3, E4 to E6 (G = Vn almost everywhere), finiteness (G 0 = 0), E7, E8, E9 ({{L:AA_2_10}}'s algebra); <span class="pill open">TO COME</span>.</p>
+</div>
+
+<div class="card" id="s4-2"><h3>4.2 · C2 odds_from_local_rulers (3.2)</h3>
+<dl class="io">
+<dt>Inputs</dt><dd>finite ι; d; for each i, γ_i and h_i (d × d) with det h_i &gt; 0; V &gt; 0; P-AA-SAMPLE (<code>UniformPhysVolSampling P vol</code>); vol_i = √det γ_i · v0_i; OWN-ON-RULERS: √det(h_i⁻¹γ_i) · v0_i = V p_i.</dd>
+<dt>Output</dt><dd>∀ i, P_i = odds p (√det h) i.</dd>
+<dt>Lean</dt><dd>{{L:odds_from_local_rulers}}; {{L:vol_split}}; core {{L:sqrt_det_eq_sqrt_det_inv_mul_mul}}, {{L:sqrt_det_inv_mul_sq_smul}}; calls {{L:odds_eq_share_of_physical_volume}}.</dd>
+</dl>
+<ol class="pc">
+<li>vol_split: the determinant is multiplicative, so vol_i = (own_i · v0_i) · w_i = V p_i w_i</li>
+<li>PhysVolOfOption V p w vol</li>
+<li>odds_eq_share_of_physical_volume</li>
+</ol>
+</div>
+
+<div class="card" id="s4-3"><h3>4.3 · C3 odds_join_iff_filtered, with C6 (3.3)</h3>
+<dl class="io">
+<dt>Inputs</dt><dd>the chance premises; any filter <code>passes</code>; <code>PhysVolOfOption V p w vol</code>; 0 &lt; survivingAction passes b; 0 &lt; Σ_j p̃_j w_j.</dd>
+<dt>Output</dt><dd>(∀ i, odds passes b h i = volumeOdds p̃ w i) ⟺ ∃ c &gt; 0, ∀ i, passes i → action (b i) = c · vol i.</dd>
+<dt>Lean</dt><dd>{{L:odds_join_iff_filtered}}; core {{L:div_sum_eq_div_sum_iff}}; C6 {{L:regionAction_of_oneReading}} with its instance {{L:regionAction_of_actionAtPlace}}; the action half {{L:action_of_restriction}} (core {{L:tsum_sq_norm_repr}}) and {{L:option_regions_iff_volume_half}}.</dd>
+</dl>
+<ol class="pc">
+<li>odds_eq_share: the Collapse's odds are the share of the surviving action</li>
+<li>volumeOdds_eq_vol_share on p̃: the share of physical volume over the passing options</li>
+<li>share_eq_share_iff on the passing set: equal shares ⟺ proportional families</li>
+<li>rejected_odds_zero at the options that do not pass</li>
+<li>C6: substitute action(b_i) = a_i and vol_i = V a_i; c = 1/V</li>
+<li>the action half: Parseval, then the restriction step ‖1_B ψ‖² = ∫_B |ψ|² dν</li>
+</ol>
+</div>
+
+<div class="card" id="s4-4"><h3>4.4 · C1 share_lt_share_iff (3.4)</h3>
+<dl class="io">
+<dt>Inputs</dt><dd>finite ι; two families a, a′; an option i with a_i &gt; 0; 0 &lt; Σ_j a_j; 0 &lt; Σ_j a′_j.</dd>
+<dt>Output</dt><dd>a_i/Σa &lt; a′_i/Σa′ ⟺ Σa′/Σa &lt; a′_i/a_i.</dd>
+<dt>Lean</dt><dd>{{L:share_lt_share_iff}}; core {{L:div_sum_lt_div_sum_iff}}, {{L:div_sum_sub_div_sum}}, {{L:mul_div_sum_const_mul}}; instances {{L:odds_lt_odds_iff}}, {{L:odds_strictMono_general}}, {{L:flat_instance}}; {{L:volumeOdds_const_mul}}.</dd>
+</dl>
+<ol class="pc">
+<li>div_lt_div_iff₀ twice (the totals and a_i are positive)</li>
+<li>the two forms multiplied across are the same inequality</li>
+</ol>
+</div>
+
+<div class="card" id="s4-5"><h3>4.5 · C5 chance_eq_share_of_sumOne (3.5)</h3>
+<dl class="io">
+<dt>Inputs</dt><dd>SumOneWaves h; ChanceNonneg h.</dd>
+<dt>Output</dt><dd>ChanceMerge h ∧ ChanceCertain h ∧ h 0 = 0 ∧ ∀ p, 0 ≤ p → p ≤ 1 → h p = p; and SumOneWaves h ⟺ ChanceMerge h ∧ ChanceCertain h.</dd>
+<dt>Lean</dt><dd>{{L:chance_eq_share_of_sumOne}}, {{L:sumOneWaves_iff}}; core {{L:sumOneOnPartitions_iff}}, {{L:addUnit_family}}, {{L:addUnit_nonneg_eq_id}}; on file {{L:additive_unit_interval_linear}}.</dd>
+</dl>
+<ol class="pc">
+<li>sumOne_of_waves: waves with one component √s_l</li>
+<li>one part: h 1 = 1</li>
+<li>three parts and two parts: ChanceMerge (the transitive argument needs exactly these)</li>
+<li>additive_unit_interval_linear</li>
+</ol>
+</div>
+
+<div class="card" id="s4-6"><h3>4.6 · the chain (3.6)</h3>
+<p class="note">The chain has no Lean statement of its own: it is the composition of 4.1 to 4.5, link by link, with each premise at its label (the table of 3.6). Its one export, "the odds of <code>wf-born-rule</code>, 3.3", is the definition {{L:odds}}, stated twice today ({{L:odds_form}}).</p>
+</div>
+</section>

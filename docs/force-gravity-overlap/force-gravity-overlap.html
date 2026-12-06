@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Gravity Flows Naturally From the Overlap</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-bar{fill:var(--plane-line);opacity:.75}
+.sv-odds{fill:none;stroke:var(--accent);stroke-width:1.6}
+.sv-curve{fill:none;stroke:var(--accent);stroke-width:2.2}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-b{font-weight:700}
+.sv-c0{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 4}
+.sv-c1{stroke:var(--accent);stroke-width:2}
+.sv-arrow{stroke:var(--minus);stroke-width:2.4}
+.sv-head{fill:var(--minus)}
+.sv-contour{fill:none;stroke:var(--plane-line);stroke-width:1.1}
+.sv-body{fill:var(--ink2)}
+.sv-wave{fill:var(--accent);opacity:.16}
+.sv-wave-c{fill:var(--ink2)}
+.sv-dot{fill:var(--minus)}
+.sv-bell{fill:none;stroke:var(--accent);stroke-width:2}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box2.sv-open{fill:var(--open-bg);stroke:var(--open);stroke-dasharray:6 4}
+.sv-box3{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.sv-link{stroke:var(--ink2);stroke-width:1.6}
+.sv-link.sv-dash{stroke:var(--open);stroke-dasharray:6 5}
+#fig3 .sv-head{fill:var(--ink2)}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+.quote{font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Part II · Overlaps: the link between the wave function, curvature, general relativity and the forces · id <code>force-gravity-overlap</code></p>
+<h1>How Gravity Flows Naturally From the Overlap</h1>
+<p class="sub" id="worktitle">Working title, the strongest statement its carriers hold: The Collapse's Odds Lean Toward the Slower Clock: For Every Wave the Centre of the Odds Lies Cov(x, 1/f)/E[1/f] From the Wave's Own Centre, and How That Offset Becomes Document 6's Acceleration</p>
+<div class="state" id="state"><b>State:</b> working page, first pass, built Sunday 6 December 2026 from what is on file that day. It derives nothing new and proves nothing new: every result below is cited from its carrier, at the carrier's strength, and every step not yet on file is named with its holder. No independent review and no round of editing yet. The title above the working title is the author's; the working title says what the carriers hold today.</div>
+
+<div class="claim" id="claim">
+<p class="lab">The claim in words (not load bearing)</p>
+<p class="words">The Collapse's odds at a place are the wave's own share there times the local factor: the physical volume per unit volume of the flat reference of the calculation. For every wave, the centre of these odds lies off the wave's own centre by an exact amount, the covariance of place and local factor under the wave's share, divided by the wave's mean local factor. For gravity the local factor is 1/f, the inverse of the clock rate, so the odds lean toward the slower clock. In the author's words a force is this offset. Gravity acts here only through clocks and rulers.</p>
+<p class="words">Document 6 has already derived from the conservation laws the acceleration −a of a body let go at rest relative to a platform, and the inverse square on every surface of equal clock rate. This page gives the Collapse's route to the same acceleration and says exactly where that route stops: how an offset per collapse becomes an acceleration, and which quantity "the overlap" is, are not yet understood.</p>
+<p class="lab">The claim in mathematics (load bearing)</p>
+<p><b>(C1)</b> For every finite set ι of options, shares p ≥ 0 with Σp &gt; 0, local factors w ≥ 0 with Σ p<sub>j</sub>w<sub>j</sub> &gt; 0, and places x : ι → E in a real vector space E:</p>
+<span class="eq">odds<sub>i</sub> = p<sub>i</sub>w<sub>i</sub> / Σ<sub>j</sub> p<sub>j</sub>w<sub>j</sub>,  centre(p, w) − c(p) = Cov<sub>p</sub>(x, w) / E<sub>p</sub>[w],</span>
+<p>with c(p) = Σp<sub>i</sub>x<sub>i</sub>/Σp<sub>i</sub>, E<sub>p</sub>[w] = Σp<sub>i</sub>w<sub>i</sub>/Σp<sub>i</sub> and Cov<sub>p</sub>(x, w) = E<sub>p</sub>[w x] − E<sub>p</sub>[w]·c(p). The odds formula rests on the premises of <a href="#p3-1">3.1</a>; the offset is mathematics (<a href="#p3-2">3.2 (i)</a>).</p>
+<p><b>(C2)</b> Wherever the family carrying the energy factor of the observer A at infinite distance shares a time with the observers on platforms (condition <code>hw</code> of <code>Scale.lean</code>), their rulers are h = 1 + (Γ² − 1) n⊗n with Γ = 1/f, and w = √det h = 1/f; so the offset is</p>
+<span class="eq">centre(p, 1/f) − c(p) = Cov<sub>p</sub>(x, 1/f) / E<sub>p</sub>[1/f]   (<a href="#p3-3">3.3</a>).</span>
+<p><b>(C3)</b> Target, Document 6 3.5 (ii), DERIVED: a body let go at rest relative to the platform at its place has the acceleration −a there, a = C²∇ln f. On file for the offset route: on the premises P-TICK2, P-SPREAD-TICK and P-LOCAL-READ (each UNTRACED), its acceleration along the line through the wave's centre tends to −C²f′ as the spread goes to zero, the same for every finite wave. How an offset per collapse becomes an acceleration is not yet understood (<a href="#p3-4">3.4</a>; b2).</p>
+<p><b>(C4)</b> On every surface S(θ) of equal clock rate, ā(θ)·4πr(θ)² = 4πG·m(θ), m(θ) = 𝓜<sub>inside</sub>/θ (Document 6, law (T)). This page adds only the identification of 3.4's acceleration with a, which waits on b2 (<a href="#p3-5">3.5</a>).</p>
+<p><b>(C5)</b> On Document 6's class (f &gt; 0 with two continuous derivatives on an open set), a = C²∇ln f is continuous and is zero at every local minimum of f; the centre of the odds lies in the convex hull of the places the wave reaches, so |centre(p, w) − c(p)| ≤ max |x<sub>i</sub> − c(p)| over the places with p<sub>i</sub>w<sub>i</sub> &gt; 0 (<a href="#p3-6">3.6</a>, <a href="#p3-2">3.2 (iv)</a>).</p>
+<p class="small">Class of every statement: an arbitrary distribution of energy (N bodies of arbitrary arrangement are an instance), every observer on a platform, every finite wave. No statement fixes a number of bodies or singles out a place; there is no difference between inside and outside L.</p>
+</div>
+
+<dl class="dep" id="header">
+<dt>Requires</dt>
+<dd><a class="wc" href="../wf-born-rule/SPEC.md"><code>wf-born-rule</code></a> (the one odds of the Collapse, settled: THEORY_COMMON 2a); <a class="wc" href="../gr-field-equations/SPEC.md"><code>gr-field-equations</code></a>, that is <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html">Document 6, "The Conservation Laws Give the Field Equations"</a>: <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r61-i">3.1 (i), the clock step</a>, <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#p3-2">3.2, law (T)</a>, <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r63-i">3.3 (i), the bridge</a>, <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r63-ii">3.3 (ii), the carrier at a place</a>, <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r63-viii">3.3 (viii), the joined rulers</a>, <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-ii">3.5 (ii), the force and the path</a>; <a class="wc" href="../wf-curvature/SPEC.md"><code>wf-curvature</code></a> (the curvature read by waves).</dd>
+<dt>Already proved (called)</dt>
+<dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L119"><code>odds_eq_share_of_physical_volume</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L198"><code>odds_gt_flat_iff</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L306"><code>offset_eq</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L139"><code>held_volume_factor</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <code class="np">filtered_mean</code> <span class="pill np">PROVED, NOT PUBLIC</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330"><code>clockStep_from_conservation</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L387"><code>law_from_point_amount</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L654"><code>conserved_iff_clock_curvature_totals</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L747"><code>carrier_at_place</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L716"><code>joined_rods_from_bridge</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>force_on_every_carrier</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1007"><code>free_path</code></a> <span class="pill fixed">PROVED</span>; with the general forms of the odds from <code>wf-born-rule</code>, <a class="wc" href="../../freeze_cores/proved/OddsCore_codex.lean"><code>div_sum_lt_div_sum_iff</code></a> <span class="pill vr">VERIFIED, NOT REVIEWED</span> and <a class="wc" href="../../freeze_cores/proved/OddsCore_codex.lean"><code>sqrt_det_eq_sqrt_det_inv_mul_mul</code></a> <span class="pill vr">VERIFIED, NOT REVIEWED</span>; and, frozen by <code>force-electrostatic-overlap</code>, <a class="wc" href="../../freeze_cores/Round3_LocalFactorCore.lean"><code>offset_zero_on_region_iff_factor_const</code></a> <span class="pill fz">FROZEN</span>.</dd>
+<dt>Proves here</dt>
+<dd><a class="tcl" href="#card-F-2"><code>odds_centre_offset_every_wave</code></a> <span class="pill tc">TO COME</span> (F-2) and <a class="tcl" href="#card-F-5"><code>acceleration_zero_where_clock_least</code></a> <span class="pill tc">TO COME</span> (F-5), statements that can be frozen now; the call chain <a class="tcl" href="#card-C2"><code>local_factor_is_inverse_clock</code></a> <span class="pill tc">TO COME</span> (C2); <a class="tcl" href="#card-F-4"><code>acceleration_from_offset</code></a> <span class="pill tc">TO COME</span> (F-4) and <a class="tcl" href="#card-F-6"><code>overlap_gives_clock_rate</code></a> <span class="pill tc">TO COME</span> (F-6), which wait on b2 and on b1, b3. None is written yet (<a href="#s5">Section 5</a>).</dd>
+<dt>Exports</dt>
+<dd>The offset (2.2) to <a class="wc" href="../force-electrostatic-overlap/SPEC.md"><code>force-electrostatic-overlap</code></a>, <a class="wc" href="../force-weak-overlap/SPEC.md"><code>force-weak-overlap</code></a> and <a class="wc" href="../force-strong-overlap/SPEC.md"><code>force-strong-overlap</code></a>; the step from offset to acceleration (2.4) once it is proved; the whole route to <a class="wc" href="../unify-gravity/SPEC.md"><code>unify-gravity</code></a> (the line between the two is drawn in <a href="#s7-7">7.7</a>).</dd>
+</dl>
+<h2 id="against">Exactly where this goes against established physics</h2>
+<p>Each entry states a premise of established physics as that physics holds it, labelled as a premise; what the mathematics here shows about it; why the burden is on the premise; and the observation that could decide. Agreement with general relativity is never a result here, and being standard proves nothing.</p>
+
+<div class="e" id="E1">
+<h3>E1 · How free bodies fall</h3>
+<dl>
+<dt>1. The premise of general relativity</dt>
+<dd><span class="label">IMPORT</span> A freely falling body moves on a straightest path (a geodesic) of the metric, taken as a postulate, and every body falls alike at a place whatever it is made of, taken as given (Document 6 names the first as its <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#E6">E6</a>).</dd>
+<dt>2. This document says</dt>
+<dd>The fall is reached by two routes that are named and labelled. Document 6 derives the force on every carrier from the conservation laws. Here the Collapse's offset gives, on three named premises, an acceleration that tends to −C²f′ as the spread goes to zero, the same for every finite wave; at a finite spread the exact form holds the wave's own shares.</dd>
+<dt>3. Our mathematics</dt>
+<dd>Document 6, <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-ii">3.5 (ii)</a>: a body let go at rest relative to the platform has −a, a = C²∇ln f, with no reversal premise (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>force_on_every_carrier</code></a> <span class="pill fixed">PROVED</span>), and the holding force per unit rest amount is the same for every body (<a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r61-ii">3.1 (ii)</a>). The offset route: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L649"><code>acceleration_candidate_held</code></a> (the limit contains neither the shares p nor the places u); at a finite spread, on P-TICK2, the acceleration is Cov<sub>p</sub>(x, 1/f)/(τ²E<sub>p</sub>[1/f]) by <a href="#p3-2">3.2 (i)</a>, which depends on p (<a href="#p3-4">3.4</a>).</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>The postulate takes as given both the path and the equality of fall, which Document 6 derives from the conservation laws with each premise named, and which the offset route reaches only in a limit and on premises that are named here as UNTRACED. A premise that assumes what is derived elsewhere, and leaves unnamed what is named here, carries the burden.</dd>
+<dt>5. What would decide</dt>
+<dd>The fall of bodies of different spread and different make at a place, compared at the precision that separates a share-dependent term from none; antihydrogen falling beside hydrogen (ALPHA-g, 2023) is such an observation, named here and not yet read in.</dd>
+</dl>
+</div>
+
+<div class="e" id="E2">
+<h3>E2 · The point source continued to zero distance</h3>
+<dl>
+<dt>1. The premise of general relativity</dt>
+<dd><span class="label">IMPORT</span> A source of gravity of a given amount acts as a point source, with strength k/d² at every distance d down to zero distance; general relativity's solution around a point source is continued to zero radius (the established-physics entry EP-14 of <code>SECONDARY_AXIOMS_v0.6.md</code>).</dd>
+<dt>2. This document says</dt>
+<dd>The offset never leaves the places the wave reaches, so it is bounded at every separation, coincidence included; and the acceleration a = C²∇ln f is finite at every place of Document 6's class and zero where the clock rate is least.</dd>
+<dt>3. Our mathematics</dt>
+<dd><a href="#p3-2">3.2 (iv)</a> (the centre of the odds is a convex combination of the places reached; derived and checked in <a class="wc" href="../force-electrostatic-overlap/derive/DERIVE-LOCAL-FACTOR.md">DERIVE-LOCAL-FACTOR</a>, LF-10); <a href="#p3-6">3.6</a> (<code class="ml">IsLocalMin.fderiv_eq_zero</code>); and no finite-norm wave's overlap with its translate equals k/r + b, k ≠ 0, on all r &gt; 0 (<code class="np">bounded_overlap_excludes_inverse</code> <span class="pill np">PROVED, NOT PUBLIC</span>).</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>Continuing a point source to zero distance places the whole amount at a point, which no finite wave does; the general statements above hold for every finite wave and every factor. Where the two differ, the premise has to show the observation that puts the amount at a point.</dd>
+<dt>5. What would decide</dt>
+<dd>No observation at coincidence of the sources is named yet; the burden stays on the premise.</dd>
+</dl>
+</div>
+
+<div class="e" id="E3">
+<h3>E3 · A force as the slope of a pair energy</h3>
+<dl>
+<dt>1. The premise of general relativity</dt>
+<dd><span class="label">IMPORT</span> In established physics, and in the Newtonian limit that general relativity is held to give, a force is minus the gradient of a potential energy held between the bodies, F = −dU/dd, with energy stored and released as the bodies move (the established-physics entry EP-15 of <code>SECONDARY_AXIOMS_v0.6.md</code>).</dd>
+<dt>2. This document says</dt>
+<dd>A force is the offset of the centre of the Collapse's odds from the wave's own centre; no energy enters the offset.</dd>
+<dt>3. Our mathematics</dt>
+<dd><a href="#p3-2">3.2 (i)</a>: the offset is Cov<sub>p</sub>(x, w)/E<sub>p</sub>[w] (<code class="np">filtered_mean</code>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L306"><code>offset_eq</code></a>); its inputs are the shares, the places and the local factor only.</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>The energy is the same at every moment (A3.1); a premise in which energy goes into the space between bodies and comes back out of it has to say where that energy is read and by which observer. The offset needs neither.</dd>
+<dt>5. What would decide</dt>
+<dd>No observation that separates the two is named yet.</dd>
+</dl>
+</div>
+
+<div class="e" id="E4">
+<h3>E4 · F = ma as a law</h3>
+<dl>
+<dt>1. The premise of general relativity</dt>
+<dd><span class="label">IMPORT</span> The motion of a body follows from a force by F = ma, taken as a law (the premise audit of 1 December 2026, AUDIT_C, item I-8).</dd>
+<dt>2. This document says</dt>
+<dd>F = ma is used nowhere on this page. The step from an offset per collapse to an acceleration is not yet understood (b2), and it is named as such.</dd>
+<dt>3. Our mathematics</dt>
+<dd><a href="#p3-4">3.4</a>: the step is the card <a class="tcl" href="#card-F-4"><code>acceleration_from_offset</code></a> <span class="pill tc">TO COME</span>, which waits on b2; the on-file limit <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L649"><code>acceleration_candidate_held</code></a> is read as an acceleration only through P-TICK2 (UNTRACED), named in its premises.</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>A law that is taken, not derived, is a red flag; here no step rests on it.</dd>
+<dt>5. What would decide</dt>
+<dd>The observation of E1.</dd>
+</dl>
+</div>
+
+<nav class="toc" id="contents">
+<b>Contents</b>
+<ol>
+<li><a href="#s1">The introduction, with pictures</a></li>
+<li><a href="#s2">What this page claims, point by point (prose)</a></li>
+<li><a href="#s3">The mathematics of each point</a></li>
+<li><a href="#s4">The Lean proof chain: the function cards</a></li>
+<li><a href="#s5">The Lean proofs: links, status, gaps and the plan to close each</a></li>
+<li><a href="#s6">Definitions</a></li>
+<li><a href="#s7">Everything else: the derivation in outline, what is not yet understood, the premises and the laws</a></li>
+</ol>
+Appendices: <a href="#appxA">A, objections</a> · <a href="#appxB">B, what is shown and what is not yet shown</a> · <a href="#appxC">C, the Lean statements cited</a>
+</nav>
+<section id="s1">
+<h2>1 · The introduction</h2>
+<p>Every body is spread out: its wave gives each place a share. When the Collapse acts, it lands at a place the wave reaches, and the odds of each place are not simply the wave's share there. Space is curved, and a curved place holds more physical volume than the flat reference of the calculation gives it. The odds of a place are its share times that local factor. The author's words, which say where to look and carry nothing by themselves:</p>
+<p class="hint">The author (4 December 2026): “The higher the curvature, the more likely the collapse.”</p>
+<p class="hint">The author (1 December 2026): “The realization is that if collapse happens on space that has uneven cuvature, there is a higher  probability it favours the higher curvature. Overlaps cause higher curvature. So, we NEED an overlap.”</p>
+<p>Average the places by their odds instead of their shares, and the centre moves. Where the local factor is the same at every place the wave reaches, the centre stays where it was. Where the factor rises in a direction across the wave, the centre of the odds lies off the wave's own centre in that direction, by an exact amount (Picture 1). The author's word for this is a force:</p>
+<p class="hint">The author (30 November 2026): “Forces are just the center of mass of a probability density function not in the same place as the center of mass.”</p>
+<figure class="fig" id="fig1" aria-labelledby="f1-t" aria-describedby="f1-d">
+<svg viewBox="0 0 720 330" role="img" aria-labelledby="f1-t f1-d">
+<title id="f1-t">The odds of a wave on a local factor that rises toward the slower clock</title>
+<desc id="f1-d">Grey bars: the wave's own shares. Outlined bars: the odds, share times local factor, over their total. The curve: the local factor 1/f, rising to the right where the clock is slower. The dashed line is the wave's own centre, the solid line the centre of the odds; the arrow between them is the offset.</desc>
+<rect class="sv-bar" x="61.01" y="261.09" width="17.98" height="0.91"/>
+<rect class="sv-bar" x="90.01" y="259.70" width="17.98" height="2.30"/>
+<rect class="sv-bar" x="119.01" y="256.73" width="17.98" height="5.27"/>
+<rect class="sv-bar" x="148.01" y="251.03" width="17.98" height="10.97"/>
+<rect class="sv-bar" x="177.01" y="241.31" width="17.98" height="20.69"/>
+<rect class="sv-bar" x="206.01" y="226.60" width="17.98" height="35.40"/>
+<rect class="sv-bar" x="235.01" y="207.06" width="17.98" height="54.94"/>
+<rect class="sv-bar" x="264.01" y="184.67" width="17.98" height="77.33"/>
+<rect class="sv-bar" x="293.01" y="163.29" width="17.98" height="98.71"/>
+<rect class="sv-bar" x="322.01" y="147.72" width="17.98" height="114.28"/>
+<rect class="sv-bar" x="351.01" y="142.00" width="17.98" height="120.00"/>
+<rect class="sv-bar" x="380.01" y="147.72" width="17.98" height="114.28"/>
+<rect class="sv-bar" x="409.01" y="163.29" width="17.98" height="98.71"/>
+<rect class="sv-bar" x="438.01" y="184.67" width="17.98" height="77.33"/>
+<rect class="sv-bar" x="467.01" y="207.06" width="17.98" height="54.94"/>
+<rect class="sv-bar" x="496.01" y="226.60" width="17.98" height="35.40"/>
+<rect class="sv-bar" x="525.01" y="241.31" width="17.98" height="20.69"/>
+<rect class="sv-bar" x="554.01" y="251.03" width="17.98" height="10.97"/>
+<rect class="sv-bar" x="583.01" y="256.73" width="17.98" height="5.27"/>
+<rect class="sv-bar" x="612.01" y="259.70" width="17.98" height="2.30"/>
+<rect class="sv-bar" x="641.01" y="261.09" width="17.98" height="0.91"/>
+<rect class="sv-odds" x="61.01" y="261.24" width="17.98" height="0.76"/>
+<rect class="sv-odds" x="90.01" y="260.04" width="17.98" height="1.96"/>
+<rect class="sv-odds" x="119.01" y="257.43" width="17.98" height="4.57"/>
+<rect class="sv-odds" x="148.01" y="252.34" width="17.98" height="9.66"/>
+<rect class="sv-odds" x="177.01" y="243.47" width="17.98" height="18.53"/>
+<rect class="sv-odds" x="206.01" y="229.75" width="17.98" height="32.25"/>
+<rect class="sv-odds" x="235.01" y="211.08" width="17.98" height="50.92"/>
+<rect class="sv-odds" x="264.01" y="189.05" width="17.98" height="72.95"/>
+<rect class="sv-odds" x="293.01" y="167.20" width="17.98" height="94.80"/>
+<rect class="sv-odds" x="322.01" y="150.22" width="17.98" height="111.78"/>
+<rect class="sv-odds" x="351.01" y="142.43" width="17.98" height="119.57"/>
+<rect class="sv-odds" x="380.01" y="145.95" width="17.98" height="116.05"/>
+<rect class="sv-odds" x="409.01" y="159.81" width="17.98" height="102.19"/>
+<rect class="sv-odds" x="438.01" y="180.36" width="17.98" height="81.64"/>
+<rect class="sv-odds" x="467.01" y="202.82" width="17.98" height="59.18"/>
+<rect class="sv-odds" x="496.01" y="223.07" width="17.98" height="38.93"/>
+<rect class="sv-odds" x="525.01" y="238.77" width="17.98" height="23.23"/>
+<rect class="sv-odds" x="554.01" y="249.42" width="17.98" height="12.58"/>
+<rect class="sv-odds" x="583.01" y="255.82" width="17.98" height="6.18"/>
+<rect class="sv-odds" x="612.01" y="259.24" width="17.98" height="2.76"/>
+<rect class="sv-odds" x="641.01" y="260.89" width="17.98" height="1.11"/>
+<line class="sv-axis" x1="50.0" y1="262.0" x2="670.0" y2="262.0"/>
+<polyline class="sv-curve" points="70.00,112.00 72.90,111.75 75.80,111.49 78.70,111.24 81.60,110.98 84.50,110.72 87.40,110.47 90.30,110.21 93.20,109.95 96.10,109.69 99.00,109.43 101.90,109.17 104.80,108.90 107.70,108.64 110.60,108.38 113.50,108.11 116.40,107.84 119.30,107.58 122.20,107.31 125.10,107.04 128.00,106.77 130.90,106.50 133.80,106.23 136.70,105.96 139.60,105.68 142.50,105.41 145.40,105.14 148.30,104.86 151.20,104.58 154.10,104.31 157.00,104.03 159.90,103.75 162.80,103.47 165.70,103.19 168.60,102.90 171.50,102.62 174.40,102.34 177.30,102.05 180.20,101.77 183.10,101.48 186.00,101.19 188.90,100.90 191.80,100.61 194.70,100.32 197.60,100.03 200.50,99.74 203.40,99.44 206.30,99.15 209.20,98.85 212.10,98.56 215.00,98.26 217.90,97.96 220.80,97.66 223.70,97.36 226.60,97.06 229.50,96.75 232.40,96.45 235.30,96.14 238.20,95.84 241.10,95.53 244.00,95.22 246.90,94.91 249.80,94.60 252.70,94.29 255.60,93.98 258.50,93.66 261.40,93.35 264.30,93.03 267.20,92.71 270.10,92.40 273.00,92.08 275.90,91.76 278.80,91.43 281.70,91.11 284.60,90.79 287.50,90.46 290.40,90.14 293.30,89.81 296.20,89.48 299.10,89.15 302.00,88.82 304.90,88.49 307.80,88.15 310.70,87.82 313.60,87.48 316.50,87.15 319.40,86.81 322.30,86.47 325.20,86.13 328.10,85.79 331.00,85.44 333.90,85.10 336.80,84.75 339.70,84.40 342.60,84.06 345.50,83.71 348.40,83.35 351.30,83.00 354.20,82.65 357.10,82.29 360.00,81.94 362.90,81.58 365.80,81.22 368.70,80.86 371.60,80.50 374.50,80.14 377.40,79.77 380.30,79.41 383.20,79.04 386.10,78.67 389.00,78.30 391.90,77.93 394.80,77.55 397.70,77.18 400.60,76.80 403.50,76.43 406.40,76.05 409.30,75.67 412.20,75.29 415.10,74.90 418.00,74.52 420.90,74.13 423.80,73.75 426.70,73.36 429.60,72.97 432.50,72.57 435.40,72.18 438.30,71.78 441.20,71.39 444.10,70.99 447.00,70.59 449.90,70.19 452.80,69.78 455.70,69.38 458.60,68.97 461.50,68.57 464.40,68.16 467.30,67.74 470.20,67.33 473.10,66.92 476.00,66.50 478.90,66.08 481.80,65.66 484.70,65.24 487.60,64.82 490.50,64.39 493.40,63.97 496.30,63.54 499.20,63.11 502.10,62.68 505.00,62.24 507.90,61.81 510.80,61.37 513.70,60.93 516.60,60.49 519.50,60.05 522.40,59.60 525.30,59.15 528.20,58.71 531.10,58.26 534.00,57.80 536.90,57.35 539.80,56.89 542.70,56.43 545.60,55.97 548.50,55.51 551.40,55.05 554.30,54.58 557.20,54.11 560.10,53.64 563.00,53.17 565.90,52.70 568.80,52.22 571.70,51.74 574.60,51.26 577.50,50.78 580.40,50.30 583.30,49.81 586.20,49.32 589.10,48.83 592.00,48.34 594.90,47.84 597.80,47.35 600.70,46.85 603.60,46.34 606.50,45.84 609.40,45.33 612.30,44.83 615.20,44.31 618.10,43.80 621.00,43.29 623.90,42.77 626.80,42.25 629.70,41.73 632.60,41.20 635.50,40.67 638.40,40.14 641.30,39.61 644.20,39.08 647.10,38.54 650.00,38.00"/>
+<text class="sv-txt sv-acc" x="500.0" y="30">local factor w = 1/f</text>
+<line class="sv-c0" x1="360.00" y1="98" x2="360.00" y2="270.00"/>
+<line class="sv-c1" x1="365.54" y1="98" x2="365.54" y2="270.00"/>
+<line class="sv-arrow" x1="360.00" y1="292.0" x2="365.54" y2="292.0" marker-end="url(#p1h)"/>
+<defs><marker id="p1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="sv-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="sv-txt" x="352.0" y="314.0" text-anchor="end">own centre</text>
+<text class="sv-txt sv-acc" x="373.5" y="314.0">centre of the odds</text>
+<text class="sv-txt" x="362.8" y="284.0" text-anchor="middle">offset</text>
+<text class="sv-txt" x="60.0" y="136.0">share p</text>
+<text class="sv-txt sv-acc" x="481.8" y="196.0">odds p·w / Σ p·w</text>
+<text class="sv-txt sv-mut" x="670.0" y="314.0" text-anchor="end">clock slower this way →</text>
+</svg>
+<figcaption><b>Picture 1.</b> A wave's own shares p (grey) and its odds p·w/Σp·w (outlined), with a local factor w = 1/f that rises toward the slower clock. The centre of the odds lies off the wave's own centre by Cov<sub>p</sub>(x, w)/E<sub>p</sub>[w] (3.2). The wave and the factor are chosen; they stand for every finite wave and every factor, and the picture carries nothing.</figcaption>
+</figure>
+
+<p><b>What gravity is here.</b> Gravity is not a thing that reaches out and acts on a body. It is the clock rates and the rulers. Document 6 derives, from the conservation laws alone, how the clock rate f changes from place to place, and how the rulers of the observers on platforms read along and across the direction in which the clock rate changes. Along that direction a step of the flat reference reads 1/f times as long, and across it the same, so a cell of the flat reference holds 1/f times its volume. That is gravity's local factor: w = 1/f. The slower the clock, the larger the factor, and the more likely the collapse lands there. So among N bodies of any arrangement every wave's odds lean toward the slower clock (Picture 2).</p>
+<figure class="fig" id="fig2" aria-labelledby="f2-t" aria-describedby="f2-d">
+<svg viewBox="0 0 720 480" role="img" aria-labelledby="f2-t f2-d">
+<title id="f2-t">Waves among N bodies lean toward the slower clock</title>
+<desc id="f2-d">Filled discs: bodies of an arrangement. Thin lines: surfaces of equal clock rate. Each small cloud is a wave; its moving dot is the centre of its odds, which leans toward lower clock rate; the cloud's middle is its own centre.</desc>
+<path class="sv-contour" d="M25.7,458.9L22.6,456.3 M27.0,460.0L25.7,458.9 M682.4,460.0L683.0,459.3 M685.6,456.3L683.0,459.3 M22.6,456.3L20.0,454.1 M685.6,456.3L688.6,452.7 M688.6,452.7L688.7,452.6 M691.5,449.0L688.7,452.6 M691.5,449.0L694.3,445.3 M694.3,445.3L694.3,445.3 M694.3,445.3L697.1,441.7 M697.1,441.7L699.8,438.0 M699.8,438.0L700.0,437.7 M700.0,64.7L699.6,64.0 M699.6,64.0L697.5,60.3 M697.5,60.3L695.3,56.7 M694.3,55.1L693.1,53.0 M695.3,56.7L694.3,55.1 M693.1,53.0L690.8,49.3 M688.7,45.9L688.5,45.7 M690.8,49.3L688.7,45.9 M688.5,45.7L686.2,42.0 M686.2,42.0L683.8,38.3 M683.0,37.2L681.3,34.7 M683.8,38.3L683.0,37.2 M681.3,34.7L678.8,31.0 M677.3,28.9L676.3,27.3 M678.8,31.0L677.3,28.9 M676.3,27.3L673.7,23.7 M671.7,20.9L671.0,20.0 M673.7,23.7L671.7,20.9"/>
+<path class="sv-contour" d="M456.3,390.7L454.8,390.3 M462.0,391.7L456.3,390.7 M467.7,392.5L462.0,391.7 M473.3,393.0L467.7,392.5 M479.0,393.2L473.3,393.0 M484.7,393.3L479.0,393.2 M490.3,393.0L484.7,393.3 M496.0,392.5L490.3,393.0 M501.7,391.8L496.0,392.5 M507.3,390.7L501.7,391.8 M508.8,390.3L507.3,390.7 M445.0,388.0L440.7,386.7 M450.7,389.4L445.0,388.0 M454.8,390.3L450.7,389.4 M508.8,390.3L513.0,389.3 M518.7,387.7L513.0,389.3 M521.4,386.7L518.7,387.7 M433.7,384.3L430.1,383.0 M439.3,386.2L433.7,384.3 M440.7,386.7L439.3,386.2 M521.4,386.7L524.3,385.6 M530.0,383.3L524.3,385.6 M530.5,383.0L530.0,383.3 M422.3,379.8L421.2,379.3 M428.0,382.2L422.3,379.8 M430.1,383.0L428.0,382.2 M530.5,383.0L535.7,380.5 M537.8,379.3L535.7,380.5 M416.7,377.3L413.2,375.7 M421.2,379.3L416.7,377.3 M537.8,379.3L541.3,377.3 M543.9,375.7L541.3,377.3 M411.0,374.6L405.8,372.0 M413.2,375.7L411.0,374.6 M543.9,375.7L547.0,373.6 M549.2,372.0L547.0,373.6 M399.7,368.7L398.9,368.3 M405.3,371.7L399.7,368.7 M405.8,372.0L405.3,371.7 M549.2,372.0L552.7,369.4 M553.9,368.3L552.7,369.4 M394.0,365.7L392.1,364.7 M398.9,368.3L394.0,365.7 M553.9,368.3L558.1,364.7 M388.3,362.6L385.4,361.0 M392.1,364.7L388.3,362.6 M558.1,364.7L558.3,364.4 M561.9,361.0L558.3,364.4 M382.7,359.5L378.6,357.3 M385.4,361.0L382.7,359.5 M561.9,361.0L564.0,358.7 M565.3,357.3L564.0,358.7 M377.0,356.5L371.5,353.7 M378.6,357.3L377.0,356.5 M565.3,357.3L568.3,353.7 M365.7,350.8L363.7,350.0 M371.3,353.6L365.7,350.8 M371.5,353.7L371.3,353.6 M568.3,353.7L569.7,351.9 M571.1,350.0L569.7,351.9 M360.0,348.4L354.9,346.3 M363.7,350.0L360.0,348.4 M571.1,350.0L573.7,346.3 M348.7,344.2L343.4,342.7 M354.3,346.1L348.7,344.2 M354.9,346.3L354.3,346.1 M573.7,346.3L575.3,343.7 M576.0,342.7L575.3,343.7 M229.7,339.3L225.8,339.0 M235.3,339.6L229.7,339.3 M241.0,339.7L235.3,339.6 M246.7,339.8L241.0,339.7 M252.3,339.8L246.7,339.8 M258.0,339.7L252.3,339.8 M263.7,339.6L258.0,339.7 M269.3,339.4L263.7,339.6 M275.0,339.1L269.3,339.4 M278.1,339.0L275.0,339.1 M326.0,339.4L322.4,339.0 M331.7,340.2L326.0,339.4 M337.3,341.2L331.7,340.2 M343.0,342.6L337.3,341.2 M343.4,342.7L343.0,342.6 M576.0,342.7L578.1,339.0 M201.3,335.9L198.5,335.3 M207.0,336.9L201.3,335.9 M212.7,337.7L207.0,336.9 M218.3,338.4L212.7,337.7 M224.0,338.9L218.3,338.4 M225.8,339.0L224.0,338.9 M278.1,339.0L280.7,338.9 M286.3,338.7L280.7,338.9 M292.0,338.4L286.3,338.7 M297.7,338.3L292.0,338.4 M303.3,338.2L297.7,338.3 M309.0,338.3L303.3,338.2 M314.7,338.4L309.0,338.3 M320.3,338.8L314.7,338.4 M322.4,339.0L320.3,338.8 M578.1,339.0L580.0,335.3 M184.3,332.0L183.3,331.7 M190.0,333.5L184.3,332.0 M195.7,334.8L190.0,333.5 M198.5,335.3L195.7,334.8 M580.0,335.3L581.0,333.1 M581.7,331.7L581.0,333.1 M173.0,328.4L171.8,328.0 M178.7,330.3L173.0,328.4 M183.3,331.7L178.7,330.3 M581.7,331.7L583.2,328.0 M167.3,326.4L162.4,324.3 M171.8,328.0L167.3,326.4 M583.2,328.0L584.6,324.3 M156.0,321.5L154.4,320.7 M161.7,324.0L156.0,321.5 M162.4,324.3L161.7,324.0 M584.6,324.3L585.8,320.7 M150.3,318.6L147.3,317.0 M154.4,320.7L150.3,318.6 M585.8,320.7L586.7,317.3 M586.8,317.0L586.7,317.3 M144.7,315.5L141.0,313.3 M147.3,317.0L144.7,315.5 M586.8,317.0L587.7,313.3 M139.0,312.1L135.3,309.7 M141.0,313.3L139.0,312.1 M587.7,313.3L588.5,309.7 M133.3,308.4L130.1,306.0 M135.3,309.7L133.3,308.4 M588.5,309.7L589.1,306.0 M127.7,304.2L125.3,302.3 M130.1,306.0L127.7,304.2 M589.1,306.0L589.5,302.3 M122.0,299.7L120.8,298.7 M125.3,302.3L122.0,299.7 M589.5,302.3L589.9,298.7 M120.8,298.7L116.8,295.0 M589.9,298.7L590.1,295.0 M116.3,294.6L112.9,291.3 M116.8,295.0L116.3,294.6 M590.1,295.0L590.1,291.3 M110.7,289.0L109.4,287.7 M112.9,291.3L110.7,289.0 M590.1,291.3L590.1,287.7 M109.4,287.7L106.1,284.0 M590.1,287.7L589.9,284.0 M105.0,282.7L103.0,280.3 M106.1,284.0L105.0,282.7 M589.9,284.0L589.6,280.3 M103.0,280.3L100.1,276.7 M589.6,280.3L589.1,276.7 M99.3,275.6L97.4,273.0 M100.1,276.7L99.3,275.6 M589.1,276.7L588.6,273.0 M97.4,273.0L94.9,269.3 M588.6,273.0L587.8,269.3 M93.7,267.4L92.6,265.7 M94.9,269.3L93.7,267.4 M587.8,269.3L587.0,265.7 M92.6,265.7L90.4,262.0 M586.7,264.4L586.0,262.0 M587.0,265.7L586.7,264.4 M90.4,262.0L88.4,258.3 M586.0,262.0L585.0,258.3 M88.0,257.6L86.5,254.7 M88.4,258.3L88.0,257.6 M585.0,258.3L583.8,254.7 M86.5,254.7L84.7,251.0 M583.8,254.7L582.4,251.0 M84.7,251.0L83.1,247.3 M581.0,247.6L580.9,247.3 M582.4,251.0L581.0,247.6 M82.3,245.4L81.6,243.7 M83.1,247.3L82.3,245.4 M580.9,247.3L579.3,243.7 M81.6,243.7L80.2,240.0 M579.3,243.7L577.6,240.0 M80.2,240.0L79.0,236.3 M577.6,240.0L575.6,236.3 M79.0,236.3L77.9,232.7 M575.3,235.8L573.6,232.7 M575.6,236.3L575.3,235.8 M77.9,232.7L76.9,229.0 M573.6,232.7L571.5,229.0 M76.7,228.1L76.0,225.3 M76.9,229.0L76.7,228.1 M569.7,226.1L569.2,225.3 M571.5,229.0L569.7,226.1 M76.0,225.3L75.2,221.7 M569.2,225.3L566.7,221.7 M75.2,221.7L74.5,218.0 M566.7,221.7L564.1,218.0 M74.5,218.0L73.9,214.3 M564.0,217.8L561.4,214.3 M564.1,218.0L564.0,217.8 M73.9,214.3L73.4,210.7 M561.4,214.3L558.6,210.7 M73.4,210.7L73.1,207.0 M558.3,210.4L555.6,207.0 M558.6,210.7L558.3,210.4 M73.1,207.0L72.8,203.3 M552.7,203.5L552.6,203.3 M555.6,207.0L552.7,203.5 M72.8,203.3L72.7,199.7 M552.6,203.3L549.4,199.7 M72.7,199.7L72.6,196.0 M547.0,196.9L546.2,196.0 M549.4,199.7L547.0,196.9 M72.6,196.0L72.7,192.3 M546.2,196.0L542.9,192.3 M72.7,192.3L72.8,188.7 M541.3,190.5L539.7,188.7 M542.9,192.3L541.3,190.5 M72.8,188.7L73.1,185.0 M539.7,188.7L536.4,185.0 M73.1,185.0L73.4,181.3 M535.7,184.1L533.2,181.3 M536.4,185.0L535.7,184.1 M73.4,181.3L73.9,177.7 M533.2,181.3L530.1,177.7 M73.9,177.7L74.5,174.0 M530.0,177.6L527.0,174.0 M530.1,177.7L530.0,177.6 M74.5,174.0L75.2,170.3 M524.3,170.6L524.1,170.3 M527.0,174.0L524.3,170.6 M75.2,170.3L76.0,166.7 M524.1,170.3L521.4,166.7 M76.0,166.7L76.7,163.8 M76.9,163.0L76.7,163.8 M521.4,166.7L518.8,163.0 M76.9,163.0L77.9,159.3 M518.7,162.8L516.3,159.3 M518.8,163.0L518.7,162.8 M77.9,159.3L79.0,155.7 M516.3,159.3L514.1,155.7 M79.0,155.7L80.2,152.0 M513.0,153.9L511.9,152.0 M514.1,155.7L513.0,153.9 M80.2,152.0L81.6,148.3 M511.9,152.0L509.9,148.3 M81.6,148.3L82.3,146.5 M83.1,144.7L82.3,146.5 M509.9,148.3L508.0,144.7 M83.1,144.7L84.7,141.0 M507.3,143.3L506.3,141.0 M508.0,144.7L507.3,143.3 M84.7,141.0L86.4,137.3 M506.3,141.0L504.6,137.3 M86.4,137.3L88.0,134.3 M88.3,133.7L88.0,134.3 M504.6,137.3L502.9,133.7 M88.3,133.7L90.3,130.0 M501.7,130.9L501.3,130.0 M502.9,133.7L501.7,130.9 M90.3,130.0L92.5,126.3 M501.3,130.0L499.7,126.3 M92.5,126.3L93.7,124.6 M94.9,122.7L93.7,124.6 M499.7,126.3L498.2,122.7 M94.9,122.7L97.4,119.0 M498.2,122.7L496.5,119.0 M97.4,119.0L99.3,116.3 M100.1,115.3L99.3,116.3 M496.0,117.8L495.0,115.3 M496.5,119.0L496.0,117.8 M100.1,115.3L102.9,111.7 M495.0,115.3L493.3,111.7 M102.9,111.7L105.0,109.2 M106.0,108.0L105.0,109.2 M493.3,111.7L491.6,108.0 M106.0,108.0L109.3,104.3 M490.3,105.4L489.8,104.3 M491.6,108.0L490.3,105.4 M109.3,104.3L110.7,102.8 M112.8,100.7L110.7,102.8 M489.8,104.3L488.0,100.7 M112.8,100.7L116.3,97.2 M116.6,97.0L116.3,97.2 M488.0,100.7L486.1,97.0 M116.6,97.0L120.6,93.3 M484.7,94.5L484.0,93.3 M486.1,97.0L484.7,94.5 M120.6,93.3L122.0,92.1 M125.0,89.7L122.0,92.1 M484.0,93.3L481.9,89.7 M125.0,89.7L127.7,87.5 M129.7,86.0L127.7,87.5 M481.9,89.7L479.5,86.0 M129.7,86.0L133.3,83.4 M134.8,82.3L133.3,83.4 M479.0,85.2L477.1,82.3 M479.5,86.0L479.0,85.2 M134.8,82.3L139.0,79.6 M140.4,78.7L139.0,79.6 M477.1,82.3L474.4,78.7 M140.4,78.7L144.7,76.1 M146.6,75.0L144.7,76.1 M473.3,77.3L471.6,75.0 M474.4,78.7L473.3,77.3 M146.6,75.0L150.3,72.9 M153.5,71.3L150.3,72.9 M471.6,75.0L468.5,71.3 M153.5,71.3L156.0,70.0 M161.1,67.7L156.0,70.0 M467.7,70.4L465.2,67.7 M468.5,71.3L467.7,70.4 M161.1,67.7L161.7,67.4 M167.3,65.0L161.7,67.4 M170.0,64.0L167.3,65.0 M462.0,64.5L461.5,64.0 M465.2,67.7L462.0,64.5 M170.0,64.0L173.0,62.8 M178.7,60.9L173.0,62.8 M180.4,60.3L178.7,60.9 M461.5,64.0L457.5,60.3 M180.4,60.3L184.3,59.1 M190.0,57.5L184.3,59.1 M193.2,56.7L190.0,57.5 M456.3,59.3L453.1,56.7 M457.5,60.3L456.3,59.3 M193.2,56.7L195.7,56.0 M201.3,54.7L195.7,56.0 M207.0,53.6L201.3,54.7 M210.4,53.0L207.0,53.6 M450.7,54.8L448.2,53.0 M453.1,56.7L450.7,54.8 M210.4,53.0L212.7,52.6 M218.3,51.7L212.7,52.6 M224.0,50.9L218.3,51.7 M229.7,50.2L224.0,50.9 M235.3,49.6L229.7,50.2 M237.8,49.3L235.3,49.6 M445.0,50.8L442.6,49.3 M448.2,53.0L445.0,50.8 M237.8,49.3L241.0,49.0 M246.7,48.5L241.0,49.0 M252.3,48.0L246.7,48.5 M258.0,47.6L252.3,48.0 M263.7,47.1L258.0,47.6 M269.3,46.7L263.7,47.1 M275.0,46.2L269.3,46.7 M280.2,45.7L275.0,46.2 M439.3,47.4L436.2,45.7 M442.6,49.3L439.3,47.4 M280.2,45.7L280.7,45.6 M286.3,45.0L280.7,45.6 M292.0,44.3L286.3,45.0 M297.7,43.5L292.0,44.3 M303.3,42.7L297.7,43.5 M307.5,42.0L303.3,42.7 M433.7,44.3L428.6,42.0 M436.2,45.7L433.7,44.3 M307.5,42.0L309.0,41.8 M314.7,40.7L309.0,41.8 M320.3,39.7L314.7,40.7 M326.0,38.6L320.3,39.7 M327.6,38.3L326.0,38.6 M422.3,39.5L418.9,38.3 M428.0,41.7L422.3,39.5 M428.6,42.0L428.0,41.7 M327.6,38.3L331.7,37.6 M337.3,36.5L331.7,37.6 M343.0,35.5L337.3,36.5 M348.6,34.7L343.0,35.5 M405.3,34.7L405.0,34.7 M411.0,36.0L405.3,34.7 M416.7,37.6L411.0,36.0 M418.9,38.3L416.7,37.6 M348.6,34.7L348.7,34.7 M354.3,33.8L348.7,34.7 M360.0,33.2L354.3,33.8 M365.7,32.7L360.0,33.2 M371.3,32.3L365.7,32.7 M377.0,32.1L371.3,32.3 M382.7,32.2L377.0,32.1 M388.3,32.5L382.7,32.2 M394.0,32.9L388.3,32.5 M399.7,33.7L394.0,32.9 M405.0,34.7L399.7,33.7"/>
+<path class="sv-contour" d="M484.7,347.0L481.5,346.3 M490.3,347.6L484.7,347.0 M496.0,347.5L490.3,347.6 M501.7,346.9L496.0,347.5 M504.3,346.3L501.7,346.9 M473.3,344.1L470.0,342.7 M479.0,345.8L473.3,344.1 M481.5,346.3L479.0,345.8 M504.3,346.3L507.3,345.7 M513.0,343.8L507.3,345.7 M515.6,342.7L513.0,343.8 M467.7,341.6L463.1,339.0 M470.0,342.7L467.7,341.6 M515.6,342.7L518.7,341.2 M522.3,339.0L518.7,341.2 M462.0,338.3L457.8,335.3 M463.1,339.0L462.0,338.3 M522.3,339.0L524.3,337.7 M527.4,335.3L524.3,337.7 M456.3,334.1L453.6,331.7 M457.8,335.3L456.3,334.1 M527.4,335.3L530.0,333.0 M531.4,331.7L530.0,333.0 M450.7,328.6L450.1,328.0 M453.6,331.7L450.7,328.6 M531.4,331.7L534.6,328.0 M450.1,328.0L447.1,324.3 M534.6,328.0L535.7,326.6 M537.3,324.3L535.7,326.6 M445.0,321.1L444.7,320.7 M447.1,324.3L445.0,321.1 M537.3,324.3L539.6,320.7 M444.7,320.7L442.5,317.0 M539.6,320.7L541.3,317.0 M442.5,317.0L440.8,313.3 M541.3,317.0L541.3,317.0 M542.9,313.3L541.3,317.0 M440.8,313.3L439.4,309.7 M542.9,313.3L544.0,309.7 M439.3,309.5L438.2,306.0 M439.4,309.7L439.3,309.5 M544.0,309.7L544.9,306.0 M438.2,306.0L437.2,302.3 M544.9,306.0L545.4,302.3 M437.2,302.3L436.6,298.7 M545.4,302.3L545.7,298.7 M436.6,298.7L436.2,295.0 M545.7,298.7L545.7,295.0 M436.2,295.0L436.1,291.3 M545.7,295.0L545.5,291.3 M436.1,291.3L436.3,287.7 M545.5,291.3L544.9,287.7 M436.3,287.7L436.7,284.0 M544.9,287.7L544.1,284.0 M436.7,284.0L437.4,280.3 M544.1,284.0L543.0,280.3 M437.4,280.3L438.4,276.7 M543.0,280.3L541.6,276.7 M201.3,273.7L195.7,273.0 M207.0,274.0L201.3,273.7 M212.7,273.9L207.0,274.0 M218.3,273.5L212.7,273.9 M222.0,273.0L218.3,273.5 M438.4,276.7L439.3,273.9 M439.7,273.0L439.3,273.9 M541.3,276.2L539.9,273.0 M541.6,276.7L541.3,276.2 M184.3,270.6L180.6,269.3 M190.0,272.0L184.3,270.6 M195.7,273.0L190.0,272.0 M195.7,273.0L195.7,273.0 M222.0,273.0L224.0,272.7 M229.7,271.6L224.0,272.7 M235.3,270.1L229.7,271.6 M237.7,269.3L235.3,270.1 M439.7,273.0L441.2,269.3 M539.9,273.0L537.8,269.3 M173.0,266.4L171.5,265.7 M178.7,268.7L173.0,266.4 M180.6,269.3L178.7,268.7 M237.7,269.3L241.0,268.2 M246.7,265.9L241.0,268.2 M247.3,265.7L246.7,265.9 M441.2,269.3L443.2,265.7 M535.7,266.2L535.3,265.7 M537.8,269.3L535.7,266.2 M167.3,263.6L164.6,262.0 M171.5,265.7L167.3,263.6 M247.3,265.7L252.3,263.2 M254.5,262.0L252.3,263.2 M443.2,265.7L445.0,263.0 M445.7,262.0L445.0,263.0 M535.3,265.7L532.3,262.0 M161.7,260.2L158.9,258.3 M164.6,262.0L161.7,260.2 M254.5,262.0L258.0,260.0 M260.6,258.3L258.0,260.0 M445.7,262.0L448.6,258.3 M530.0,259.5L528.8,258.3 M532.3,262.0L530.0,259.5 M156.0,256.2L154.1,254.7 M158.9,258.3L156.0,256.2 M260.6,258.3L263.7,256.2 M265.8,254.7L263.7,256.2 M448.6,258.3L450.7,256.3 M452.4,254.7L450.7,256.3 M528.8,258.3L524.5,254.7 M150.3,251.3L150.0,251.0 M154.1,254.7L150.3,251.3 M265.8,254.7L269.3,251.8 M270.3,251.0L269.3,251.8 M452.4,254.7L456.3,251.5 M457.1,251.0L456.3,251.5 M524.3,254.5L519.2,251.0 M524.5,254.7L524.3,254.5 M150.0,251.0L146.4,247.3 M270.3,251.0L274.3,247.3 M457.1,251.0L462.0,248.0 M463.4,247.3L462.0,248.0 M513.0,247.6L512.2,247.3 M518.7,250.7L513.0,247.6 M519.2,251.0L518.7,250.7 M144.7,245.4L143.2,243.7 M146.4,247.3L144.7,245.4 M274.3,247.3L275.0,246.7 M278.0,243.7L275.0,246.7 M463.4,247.3L467.7,245.4 M473.3,243.7L467.7,245.4 M473.4,243.7L473.3,243.7 M501.7,243.7L501.6,243.7 M507.3,245.3L501.7,243.7 M512.2,247.3L507.3,245.3 M143.2,243.7L140.4,240.0 M278.0,243.7L280.7,240.5 M281.2,240.0L280.7,240.5 M473.4,243.7L479.0,242.5 M484.7,242.0L479.0,242.5 M490.3,242.0L484.7,242.0 M496.0,242.5L490.3,242.0 M501.6,243.7L496.0,242.5 M139.0,238.0L137.9,236.3 M140.4,240.0L139.0,238.0 M281.2,240.0L284.1,236.3 M137.9,236.3L135.7,232.7 M284.1,236.3L286.3,233.1 M286.7,232.7L286.3,233.1 M135.7,232.7L133.8,229.0 M286.7,232.7L289.1,229.0 M133.3,228.1L132.1,225.3 M133.8,229.0L133.3,228.1 M289.1,229.0L291.2,225.3 M132.1,225.3L130.6,221.7 M291.2,225.3L292.0,223.7 M293.1,221.7L292.0,223.7 M130.6,221.7L129.3,218.0 M293.1,221.7L294.9,218.0 M129.3,218.0L128.3,214.3 M294.9,218.0L296.3,214.3 M127.7,211.3L127.5,210.7 M128.3,214.3L127.7,211.3 M296.3,214.3L297.6,210.7 M127.5,210.7L126.8,207.0 M297.6,210.7L297.7,210.3 M298.8,207.0L297.7,210.3 M126.8,207.0L126.4,203.3 M298.8,207.0L299.7,203.3 M126.4,203.3L126.1,199.7 M299.7,203.3L300.5,199.7 M126.1,199.7L126.0,196.0 M300.5,199.7L301.1,196.0 M126.0,196.0L126.1,192.3 M301.1,196.0L301.5,192.3 M126.1,192.3L126.4,188.7 M301.5,192.3L301.7,188.7 M126.4,188.7L126.8,185.0 M301.7,188.7L301.7,185.0 M126.8,185.0L127.5,181.3 M301.7,185.0L301.5,181.3 M127.5,181.3L127.7,180.5 M128.3,177.7L127.7,180.5 M301.5,181.3L301.1,177.7 M128.3,177.7L129.3,174.0 M301.1,177.7L300.4,174.0 M129.3,174.0L130.5,170.3 M300.4,174.0L299.4,170.3 M130.5,170.3L132.0,166.7 M299.4,170.3L298.1,166.7 M132.0,166.7L133.3,163.8 M133.7,163.0L133.3,163.8 M297.7,165.8L296.5,163.0 M298.1,166.7L297.7,165.8 M382.7,163.7L379.7,163.0 M388.3,164.3L382.7,163.7 M394.0,164.4L388.3,164.3 M399.7,163.7L394.0,164.4 M402.5,163.0L399.7,163.7 M133.7,163.0L135.6,159.3 M296.5,163.0L294.5,159.3 M371.3,160.4L369.1,159.3 M377.0,162.4L371.3,160.4 M379.7,163.0L377.0,162.4 M402.5,163.0L405.3,162.4 M411.0,160.2L405.3,162.4 M412.7,159.3L411.0,160.2 M135.6,159.3L137.7,155.7 M294.5,159.3L292.0,155.7 M365.7,157.5L362.7,155.7 M369.1,159.3L365.7,157.5 M412.7,159.3L416.7,157.2 M418.7,155.7L416.7,157.2 M137.7,155.7L139.0,153.8 M140.2,152.0L139.0,153.8 M292.0,155.6L289.3,152.0 M292.0,155.7L292.0,155.6 M360.0,153.5L358.2,152.0 M362.7,155.7L360.0,153.5 M418.7,155.7L422.3,152.9 M423.2,152.0L422.3,152.9 M140.2,152.0L143.0,148.3 M286.3,148.7L286.0,148.3 M289.3,152.0L286.3,148.7 M358.2,152.0L354.9,148.3 M423.2,152.0L426.7,148.3 M143.0,148.3L144.7,146.4 M146.1,144.7L144.7,146.4 M286.0,148.3L282.3,144.7 M354.3,147.6L352.2,144.7 M354.9,148.3L354.3,147.6 M426.7,148.3L428.0,146.8 M429.5,144.7L428.0,146.8 M146.1,144.7L149.7,141.0 M280.7,143.3L278.1,141.0 M282.3,144.7L280.7,143.3 M352.2,144.7L350.3,141.0 M429.5,144.7L431.8,141.0 M149.7,141.0L150.3,140.4 M153.8,137.3L150.3,140.4 M275.0,138.7L273.3,137.3 M278.1,141.0L275.0,138.7 M350.3,141.0L349.0,137.3 M431.8,141.0L433.5,137.3 M153.8,137.3L156.0,135.5 M158.5,133.7L156.0,135.5 M269.3,134.7L267.8,133.7 M273.3,137.3L269.3,134.7 M348.7,135.7L348.1,133.7 M349.0,137.3L348.7,135.7 M433.5,137.3L433.7,137.0 M435.0,133.7L433.7,137.0 M158.5,133.7L161.7,131.4 M164.0,130.0L161.7,131.4 M263.7,131.2L261.4,130.0 M267.8,133.7L263.7,131.2 M348.1,133.7L347.6,130.0 M435.0,133.7L436.1,130.0 M164.0,130.0L167.3,128.0 M170.7,126.3L167.3,128.0 M258.0,128.2L253.9,126.3 M261.4,130.0L258.0,128.2 M347.6,130.0L347.4,126.3 M436.1,130.0L436.8,126.3 M170.7,126.3L173.0,125.2 M178.7,122.8L173.0,125.2 M179.2,122.7L178.7,122.8 M246.7,123.4L244.5,122.7 M252.3,125.6L246.7,123.4 M253.9,126.3L252.3,125.6 M347.4,126.3L347.7,122.7 M436.8,126.3L437.1,122.7 M179.2,122.7L184.3,120.9 M190.0,119.4L184.3,120.9 M192.1,119.0L190.0,119.4 M235.3,120.0L230.9,119.0 M241.0,121.5L235.3,120.0 M244.5,122.7L241.0,121.5 M347.7,122.7L348.2,119.0 M437.1,122.7L437.2,119.0 M192.1,119.0L195.7,118.3 M201.3,117.5L195.7,118.3 M207.0,117.1L201.3,117.5 M212.7,117.0L207.0,117.1 M218.3,117.3L212.7,117.0 M224.0,117.8L218.3,117.3 M229.7,118.7L224.0,117.8 M230.9,119.0L229.7,118.7 M348.2,119.0L348.7,117.3 M349.1,115.3L348.7,117.3 M437.2,119.0L436.9,115.3 M349.1,115.3L350.1,111.7 M436.9,115.3L436.3,111.7 M350.1,111.7L351.6,108.0 M436.3,111.7L435.3,108.0 M351.6,108.0L353.5,104.3 M435.3,108.0L433.9,104.3 M353.5,104.3L354.3,103.0 M355.7,100.7L354.3,103.0 M433.7,103.8L432.2,100.7 M433.9,104.3L433.7,103.8 M355.7,100.7L358.3,97.0 M432.2,100.7L430.0,97.0 M358.3,97.0L360.0,95.2 M361.6,93.3L360.0,95.2 M428.0,94.4L427.1,93.3 M430.0,97.0L428.0,94.4 M361.6,93.3L365.7,89.7 M365.7,89.7L365.7,89.7 M427.1,93.3L423.5,89.7 M365.7,89.7L370.8,86.0 M422.3,88.7L418.7,86.0 M423.5,89.7L422.3,88.7 M370.8,86.0L371.3,85.7 M377.0,82.7L371.3,85.7 M378.0,82.3L377.0,82.7 M416.7,84.7L411.9,82.3 M418.7,86.0L416.7,84.7 M378.0,82.3L382.7,80.7 M388.3,79.4L382.7,80.7 M394.0,78.9L388.3,79.4 M399.7,79.2L394.0,78.9 M405.3,80.1L399.7,79.2 M411.0,81.9L405.3,80.1 M411.9,82.3L411.0,81.9"/>
+<path class="sv-contour" d="M484.7,325.0L483.2,324.3 M490.3,326.4L484.7,325.0 M496.0,326.7L490.3,326.4 M501.7,326.0L496.0,326.7 M506.6,324.3L501.7,326.0 M479.0,322.3L476.6,320.7 M483.2,324.3L479.0,322.3 M506.6,324.3L507.3,324.1 M513.0,320.8L507.3,324.1 M513.1,320.7L513.0,320.8 M473.3,317.9L472.4,317.0 M476.6,320.7L473.3,317.9 M513.1,320.7L517.2,317.0 M472.4,317.0L469.5,313.3 M517.2,317.0L518.7,315.2 M520.0,313.3L518.7,315.2 M467.7,310.1L467.4,309.7 M469.5,313.3L467.7,310.1 M520.0,313.3L522.1,309.7 M467.4,309.7L465.9,306.0 M522.1,309.7L523.5,306.0 M465.9,306.0L464.9,302.3 M523.5,306.0L524.3,302.3 M464.9,302.3L464.5,298.7 M524.3,302.3L524.3,301.8 M524.6,298.7L524.3,301.8 M464.5,298.7L464.6,295.0 M524.6,298.7L524.5,295.0 M464.6,295.0L465.1,291.3 M524.3,294.1L523.9,291.3 M524.5,295.0L524.3,294.1 M465.1,291.3L466.2,287.7 M523.9,291.3L522.8,287.7 M466.2,287.7L467.7,284.4 M467.9,284.0L467.7,284.4 M522.8,287.7L521.0,284.0 M467.9,284.0L470.2,280.3 M518.7,280.4L518.6,280.3 M521.0,284.0L518.7,280.4 M470.2,280.3L473.3,276.8 M473.4,276.7L473.3,276.8 M518.6,280.3L515.2,276.7 M473.4,276.7L478.2,273.0 M513.0,274.8L510.2,273.0 M515.2,276.7L513.0,274.8 M478.2,273.0L479.0,272.5 M484.7,270.0L479.0,272.5 M487.5,269.3L484.7,270.0 M501.7,269.4L501.3,269.3 M507.3,271.3L501.7,269.4 M510.2,273.0L507.3,271.3 M487.5,269.3L490.3,268.7 M496.0,268.5L490.3,268.7 M501.3,269.3L496.0,268.5 M195.7,244.6L191.4,243.7 M201.3,245.2L195.7,244.6 M207.0,245.2L201.3,245.2 M212.7,244.6L207.0,245.2 M216.7,243.7L212.7,244.6 M184.3,241.5L181.1,240.0 M190.0,243.4L184.3,241.5 M191.4,243.7L190.0,243.4 M216.7,243.7L218.3,243.3 M224.0,241.4L218.3,243.3 M227.1,240.0L224.0,241.4 M178.7,238.9L174.6,236.3 M181.1,240.0L178.7,238.9 M227.1,240.0L229.7,238.8 M233.7,236.3L229.7,238.8 M173.0,235.3L169.7,232.7 M174.6,236.3L173.0,235.3 M233.7,236.3L235.3,235.2 M238.6,232.7L235.3,235.2 M167.3,230.5L165.9,229.0 M169.7,232.7L167.3,230.5 M238.6,232.7L241.0,230.5 M242.5,229.0L241.0,230.5 M165.9,229.0L162.7,225.3 M242.5,229.0L245.7,225.3 M161.7,223.9L160.1,221.7 M162.7,225.3L161.7,223.9 M245.7,225.3L246.7,224.1 M248.4,221.7L246.7,224.1 M160.1,221.7L158.0,218.0 M248.4,221.7L250.6,218.0 M158.0,218.0L156.3,214.3 M250.6,218.0L252.3,214.4 M252.3,214.3L252.3,214.4 M156.0,213.4L154.9,210.7 M156.3,214.3L156.0,213.4 M252.3,214.3L253.8,210.7 M154.9,210.7L153.9,207.0 M253.8,210.7L255.0,207.0 M153.9,207.0L153.1,203.3 M255.0,207.0L255.8,203.3 M153.1,203.3L152.7,199.7 M255.8,203.3L256.3,199.7 M152.7,199.7L152.6,196.0 M256.3,199.7L256.5,196.0 M152.6,196.0L152.7,192.3 M256.5,196.0L256.4,192.3 M152.7,192.3L153.1,188.7 M256.4,192.3L256.0,188.7 M153.1,188.7L153.9,185.0 M256.0,188.7L255.3,185.0 M153.9,185.0L154.9,181.3 M255.3,185.0L254.3,181.3 M154.9,181.3L156.0,178.4 M156.3,177.7L156.0,178.4 M254.3,181.3L253.0,177.7 M156.3,177.7L157.9,174.0 M252.3,176.3L251.3,174.0 M253.0,177.7L252.3,176.3 M157.9,174.0L160.1,170.3 M251.3,174.0L249.2,170.3 M160.1,170.3L161.7,168.0 M162.6,166.7L161.7,168.0 M246.7,166.8L246.6,166.7 M249.2,170.3L246.7,166.8 M162.6,166.7L165.7,163.0 M246.6,166.7L243.5,163.0 M165.7,163.0L167.3,161.4 M169.5,159.3L167.3,161.4 M241.0,160.5L239.7,159.3 M243.5,163.0L241.0,160.5 M169.5,159.3L173.0,156.5 M174.3,155.7L173.0,156.5 M235.3,156.0L234.9,155.7 M239.7,159.3L235.3,156.0 M174.3,155.7L178.7,152.9 M180.6,152.0L178.7,152.9 M229.7,152.5L228.6,152.0 M234.9,155.7L229.7,152.5 M180.6,152.0L184.3,150.2 M190.0,148.4L184.3,150.2 M190.1,148.3L190.0,148.4 M224.0,150.0L218.9,148.3 M228.6,152.0L224.0,150.0 M190.1,148.3L195.7,147.1 M201.3,146.5L195.7,147.1 M207.0,146.4L201.3,146.5 M212.7,147.0L207.0,146.4 M218.3,148.2L212.7,147.0 M218.9,148.3L218.3,148.2 M394.0,135.0L389.6,133.7 M399.7,135.0L394.0,135.0 M404.0,133.7L399.7,135.0 M388.3,133.3L383.6,130.0 M389.6,133.7L388.3,133.3 M404.0,133.7L405.3,133.2 M410.0,130.0L405.3,133.2 M382.7,129.1L380.5,126.3 M383.6,130.0L382.7,129.1 M410.0,130.0L411.0,129.1 M413.1,126.3L411.0,129.1 M380.5,126.3L378.7,122.7 M413.1,126.3L415.0,122.7 M378.7,122.7L377.8,119.0 M415.0,122.7L415.9,119.0 M377.8,119.0L377.7,115.3 M415.9,119.0L416.0,115.3 M377.7,115.3L378.4,111.7 M416.0,115.3L415.4,111.7 M378.4,111.7L379.9,108.0 M415.4,111.7L414.0,108.0 M379.9,108.0L382.5,104.3 M414.0,108.0L411.4,104.3 M382.5,104.3L382.7,104.2 M387.2,100.7L382.7,104.2 M411.0,103.9L406.7,100.7 M411.4,104.3L411.0,103.9 M387.2,100.7L388.3,100.0 M394.0,98.2L388.3,100.0 M399.7,98.1L394.0,98.2 M405.3,99.8L399.7,98.1 M406.7,100.7L405.3,99.8"/>
+<path class="sv-contour" d="M490.3,311.0L488.0,309.7 M496.0,311.9L490.3,311.0 M501.7,310.6L496.0,311.9 M503.1,309.7L501.7,310.6 M484.7,307.1L483.8,306.0 M488.0,309.7L484.7,307.1 M503.1,309.7L507.1,306.0 M483.8,306.0L482.0,302.3 M507.1,306.0L507.3,305.7 M508.9,302.3L507.3,305.7 M482.0,302.3L481.3,298.7 M508.9,302.3L509.5,298.7 M481.3,298.7L481.7,295.0 M509.5,298.7L509.1,295.0 M481.7,295.0L483.2,291.3 M509.1,295.0L507.6,291.3 M483.2,291.3L484.7,289.3 M486.6,287.7L484.7,289.3 M507.3,290.9L504.1,287.7 M507.6,291.3L507.3,290.9 M486.6,287.7L490.3,285.4 M496.0,284.5L490.3,285.4 M501.7,285.9L496.0,284.5 M504.1,287.7L501.7,285.9 M195.7,226.7L191.2,225.3 M201.3,227.4L195.7,226.7 M207.0,227.1L201.3,227.4 M212.7,225.9L207.0,227.1 M214.0,225.3L212.7,225.9 M184.3,222.0L183.9,221.7 M190.0,225.0L184.3,222.0 M191.2,225.3L190.0,225.0 M214.0,225.3L218.3,223.5 M221.3,221.7L218.3,223.5 M183.9,221.7L179.4,218.0 M221.3,221.7L224.0,219.7 M225.9,218.0L224.0,219.7 M178.7,217.3L176.2,214.3 M179.4,218.0L178.7,217.3 M225.9,218.0L229.1,214.3 M176.2,214.3L173.8,210.7 M229.1,214.3L229.7,213.5 M231.5,210.7L229.7,213.5 M173.0,209.0L172.1,207.0 M173.8,210.7L173.0,209.0 M231.5,210.7L233.3,207.0 M172.1,207.0L170.9,203.3 M233.3,207.0L234.4,203.3 M170.9,203.3L170.2,199.7 M234.4,203.3L235.1,199.7 M170.2,199.7L170.0,196.0 M235.1,199.7L235.3,196.5 M235.4,196.0L235.3,196.5 M170.0,196.0L170.2,192.3 M235.3,195.3L235.2,192.3 M235.4,196.0L235.3,195.3 M170.2,192.3L170.9,188.7 M235.2,192.3L234.5,188.7 M170.9,188.7L172.0,185.0 M234.5,188.7L233.4,185.0 M172.0,185.0L173.0,182.9 M173.7,181.3L173.0,182.9 M233.4,185.0L231.7,181.3 M173.7,181.3L176.1,177.7 M229.7,178.1L229.4,177.7 M231.7,181.3L229.7,178.1 M176.1,177.7L178.7,174.6 M179.3,174.0L178.7,174.6 M229.4,177.7L226.2,174.0 M179.3,174.0L183.7,170.3 M224.0,172.0L221.7,170.3 M226.2,174.0L224.0,172.0 M183.7,170.3L184.3,169.9 M190.0,166.9L184.3,169.9 M190.8,166.7L190.0,166.9 M218.3,168.2L214.6,166.7 M221.7,170.3L218.3,168.2 M190.8,166.7L195.7,165.2 M201.3,164.4L195.7,165.2 M207.0,164.7L201.3,164.4 M212.7,165.9L207.0,164.7 M214.6,166.7L212.7,165.9"/>
+<path class="sv-contour" d="M195.7,211.5L194.2,210.7 M201.3,212.6L195.7,211.5 M207.0,211.9L201.3,212.6 M209.8,210.7L207.0,211.9 M190.0,207.9L189.1,207.0 M194.2,210.7L190.0,207.9 M209.8,210.7L212.7,209.0 M214.8,207.0L212.7,209.0 M189.1,207.0L186.7,203.3 M214.8,207.0L217.5,203.3 M186.7,203.3L185.3,199.7 M217.5,203.3L218.3,201.2 M218.9,199.7L218.3,201.2 M185.3,199.7L184.8,196.0 M218.9,199.7L219.3,196.0 M184.8,196.0L185.2,192.3 M219.3,196.0L218.9,192.3 M185.2,192.3L186.6,188.7 M218.3,190.6L217.5,188.7 M218.9,192.3L218.3,190.6 M186.6,188.7L189.1,185.0 M217.5,188.7L214.9,185.0 M189.1,185.0L190.0,184.0 M194.0,181.3L190.0,184.0 M212.7,182.8L210.0,181.3 M214.9,185.0L212.7,182.8 M194.0,181.3L195.7,180.4 M201.3,179.3L195.7,180.4 M207.0,180.0L201.3,179.3 M210.0,181.3L207.0,180.0"/>
+<circle class="sv-body" cx="201.3" cy="196.0" r="26.0"/>
+<circle class="sv-body" cx="496.0" cy="298.7" r="19.6"/>
+<circle class="sv-body" cx="397.8" cy="115.3" r="15.6"/>
+<circle class="sv-wave" cx="88.0" cy="372.0" r="30.0"/>
+<circle class="sv-wave-c" cx="88.0" cy="372.0" r="3"/>
+<circle class="sv-dot anim p2d0" cx="88.0" cy="372.0" r="5"/>
+<circle class="sv-wave" cx="616.9" cy="144.7" r="30.0"/>
+<circle class="sv-wave-c" cx="616.9" cy="144.7" r="3"/>
+<circle class="sv-dot anim p2d1" cx="616.9" cy="144.7" r="5"/>
+<circle class="sv-wave" cx="337.3" cy="276.7" r="30.0"/>
+<circle class="sv-wave-c" cx="337.3" cy="276.7" r="3"/>
+<circle class="sv-dot anim p2d2" cx="337.3" cy="276.7" r="5"/>
+<circle class="sv-wave" cx="571.6" cy="408.7" r="30.0"/>
+<circle class="sv-wave-c" cx="571.6" cy="408.7" r="3"/>
+<circle class="sv-dot anim p2d3" cx="571.6" cy="408.7" r="5"/>
+<circle class="sv-wave" cx="261.8" cy="78.7" r="30.0"/>
+<circle class="sv-wave-c" cx="261.8" cy="78.7" r="3"/>
+<circle class="sv-dot anim p2d4" cx="261.8" cy="78.7" r="5"/>
+<circle class="sv-wave" cx="375.1" cy="207.0" r="30.0"/>
+<circle class="sv-wave-c" cx="375.1" cy="207.0" r="3"/>
+<circle class="sv-dot anim p2d5" cx="375.1" cy="207.0" r="5"/>
+<text class="sv-txt sv-mut" x="30" y="470">thin lines: surfaces of equal clock rate · moving dot: the centre of each wave's odds (its lean drawn enlarged)</text>
+</svg>
+<style>@keyframes p2k0{0%,15%{transform:translate(0,0)}55%,85%{transform:translate(1.1px,-1.3px)}100%{transform:translate(0,0)}}.p2d0{animation:p2k0 4.2s ease-in-out infinite}@keyframes p2k1{0%,15%{transform:translate(0,0)}55%,85%{transform:translate(-1.5px,0.8px)}100%{transform:translate(0,0)}}.p2d1{animation:p2k1 4.2s ease-in-out infinite}@keyframes p2k2{0%,15%{transform:translate(0,0)}55%,85%{transform:translate(-0.4px,-1.8px)}100%{transform:translate(0,0)}}.p2d2{animation:p2k2 4.2s ease-in-out infinite}@keyframes p2k3{0%,15%{transform:translate(0,0)}55%,85%{transform:translate(-1.6px,-2.1px)}100%{transform:translate(0,0)}}.p2d3{animation:p2k3 4.2s ease-in-out infinite}@keyframes p2k4{0%,15%{transform:translate(0,0)}55%,85%{transform:translate(-0.1px,3.7px)}100%{transform:translate(0,0)}}.p2d4{animation:p2k4 4.2s ease-in-out infinite}@keyframes p2k5{0%,15%{transform:translate(0,0)}55%,85%{transform:translate(-0.2px,-1.6px)}100%{transform:translate(0,0)}}.p2d5{animation:p2k5 4.2s ease-in-out infinite}</style>
+<figcaption><b>Picture 2 (animated).</b> An arrangement of N bodies, its surfaces of equal clock rate, and several waves. The centre of each wave's odds leans toward lower clock rate. The arrangement, the clock rates and the waves are chosen; they stand for every arrangement of Document 6's class and every finite wave, and the picture carries nothing. Each lean is drawn enlarged by one common factor; its direction is computed exactly from the wave and the factor drawn.</figcaption>
+</figure>
+
+<p><b>Two routes to one acceleration.</b> Document 6 has already derived the acceleration of a body let go at rest relative to a platform, −a with a = C²∇ln f, and the inverse square on every surface of equal clock rate. This page builds the second route, through the Collapse: waves, odds, offset, acceleration (Picture 3). The first three steps are carried. The last one, how an offset at each collapse becomes an acceleration, is not yet understood, and neither is which quantity "the overlap" is; the page says exactly where each stops and what is on file.</p>
+<figure class="fig" id="fig3" aria-labelledby="f3-t" aria-describedby="f3-d">
+<svg viewBox="0 0 720 510" role="img" aria-labelledby="f3-t f3-d">
+<title id="f3-t">Two routes to the same acceleration</title>
+<desc id="f3-d">Left column, Document 6's route from the conservation laws to the force. Right column, this page's route through the Collapse's odds. They meet at the acceleration of a body let go at rest. Dashed arrows are the steps not yet understood.</desc>
+<defs><marker id="p3h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="sv-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<text class="sv-txt sv-b" x="180" y="34" text-anchor="middle">Document 6 (derived)</text>
+<text class="sv-txt sv-b" x="540" y="34" text-anchor="middle">this page (through the Collapse)</text>
+<rect class="sv-box" x="30" y="50" width="300" height="50" rx="8"/>
+<text class="sv-txt" x="180" y="72" text-anchor="middle">A3.1, A3.2: the clock step</text>
+<text class="sv-txt" x="180" y="90" text-anchor="middle">C²∇f = f·w</text>
+<rect class="sv-box" x="30" y="130" width="300" height="50" rx="8"/>
+<text class="sv-txt" x="180" y="152" text-anchor="middle">law (T) on every region</text>
+<text class="sv-txt" x="180" y="170" text-anchor="middle">(L1 HINT, L5 OBSERVED)</text>
+<rect class="sv-box" x="30" y="210" width="300" height="50" rx="8"/>
+<text class="sv-txt" x="180" y="232" text-anchor="middle">the bridge Γ = exp(−W/C²);</text>
+<text class="sv-txt" x="180" y="250" text-anchor="middle">rulers h = 1 + (Γ² − 1) n⊗n</text>
+<rect class="sv-box" x="30" y="290" width="300" height="50" rx="8"/>
+<text class="sv-txt" x="180" y="312" text-anchor="middle">the force on every carrier:</text>
+<text class="sv-txt" x="180" y="330" text-anchor="middle">let go at rest, −a, a = C²∇ln f</text>
+<rect class="sv-box2" x="390" y="50" width="300" height="50" rx="8"/>
+<text class="sv-txt" x="540" y="72" text-anchor="middle">a wave's shares p on the</text>
+<text class="sv-txt" x="540" y="90" text-anchor="middle">flat reference of the calculation</text>
+<rect class="sv-box2" x="390" y="130" width="300" height="50" rx="8"/>
+<text class="sv-txt" x="540" y="152" text-anchor="middle">the Collapse's odds</text>
+<text class="sv-txt" x="540" y="170" text-anchor="middle">p·w / Σ p·w (one odds)</text>
+<rect class="sv-box2" x="390" y="210" width="300" height="50" rx="8"/>
+<text class="sv-txt" x="540" y="232" text-anchor="middle">the offset Cov_p(x, w)/E_p[w],</text>
+<text class="sv-txt" x="540" y="250" text-anchor="middle">with w = 1/f</text>
+<rect class="sv-box2 sv-open" x="390" y="290" width="300" height="50" rx="8"/>
+<text class="sv-txt" x="540" y="312" text-anchor="middle">an acceleration per collapse?</text>
+<text class="sv-txt" x="540" y="330" text-anchor="middle">(not yet understood: b2)</text>
+<rect class="sv-box3" x="210" y="380" width="300" height="44" rx="8"/>
+<text class="sv-txt" x="360" y="402" text-anchor="middle">−a: the acceleration of a body let go at rest</text>
+<rect class="sv-box2 sv-open" x="390" y="452" width="300" height="44" rx="8"/>
+<text class="sv-txt" x="540" y="474" text-anchor="middle">the overlap (no definition in mathematics yet)</text>
+<line class="sv-link" x1="180" y1="100" x2="180" y2="128" marker-end="url(#p3h)"/>
+<line class="sv-link" x1="180" y1="180" x2="180" y2="208" marker-end="url(#p3h)"/>
+<line class="sv-link" x1="180" y1="260" x2="180" y2="288" marker-end="url(#p3h)"/>
+<line class="sv-link" x1="540" y1="100" x2="540" y2="128" marker-end="url(#p3h)"/>
+<line class="sv-link" x1="540" y1="180" x2="540" y2="208" marker-end="url(#p3h)"/>
+<line class="sv-link sv-dash" x1="540" y1="260" x2="540" y2="288" marker-end="url(#p3h)"/>
+<line class="sv-link" x1="180" y1="340" x2="300" y2="378" marker-end="url(#p3h)"/>
+<line class="sv-link sv-dash" x1="540" y1="340" x2="420" y2="378" marker-end="url(#p3h)"/>
+<line class="sv-link" x1="330" y1="235" x2="388" y2="235" marker-end="url(#p3h)"/>
+<line class="sv-link sv-dash" x1="540" y1="452" x2="540" y2="262" marker-end="url(#p3h)"/>
+<text class="sv-txt sv-mut" x="352" y="228" text-anchor="middle">w</text>
+</svg>
+<figcaption><b>Picture 3.</b> Document 6's chain (left) and this page's chain (right), meeting at −a. Solid arrows are carried (3.1 to 3.3, and Document 6); dashed arrows are not yet understood: how an offset per collapse becomes an acceleration (b2), and which quantity the overlap is and whether it sets the clock rate (b1, b3). The picture carries nothing.</figcaption>
+</figure>
+
+<p><b>No point source.</b> The offset never leaves the places the wave reaches, and the acceleration a = C²∇ln f is finite everywhere in Document 6's class and zero where the clock rate is least (Picture 4). Nothing is continued to zero distance.</p>
+<figure class="fig" id="fig4" aria-labelledby="f4-t" aria-describedby="f4-d">
+<svg viewBox="0 0 720 340" role="img" aria-labelledby="f4-t f4-d">
+<title id="f4-t">A wave crossing the place where the clock rate is least</title>
+<desc id="f4-d">Top: the clock rate along a line, least in the middle. Bottom: a wave moving along the line; the arrow is the offset of the centre of its odds, toward lower clock rate. It shrinks to nothing where the clock rate is least and turns over past it.</desc>
+<defs><marker id="p4h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="sv-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<polyline class="sv-curve" points="60.00,40.43 62.00,40.46 64.00,40.49 66.00,40.53 68.00,40.57 70.00,40.61 72.00,40.66 74.00,40.71 76.00,40.76 78.00,40.81 80.00,40.87 82.00,40.93 84.00,41.00 86.00,41.07 88.00,41.14 90.00,41.22 92.00,41.31 94.00,41.39 96.00,41.49 98.00,41.59 100.00,41.69 102.00,41.81 104.00,41.93 106.00,42.05 108.00,42.18 110.00,42.32 112.00,42.47 114.00,42.62 116.00,42.79 118.00,42.96 120.00,43.14 122.00,43.33 124.00,43.53 126.00,43.75 128.00,43.97 130.00,44.20 132.00,44.44 134.00,44.70 136.00,44.97 138.00,45.25 140.00,45.54 142.00,45.85 144.00,46.17 146.00,46.51 148.00,46.86 150.00,47.23 152.00,47.61 154.00,48.01 156.00,48.43 158.00,48.86 160.00,49.31 162.00,49.78 164.00,50.27 166.00,50.78 168.00,51.30 170.00,51.85 172.00,52.41 174.00,53.00 176.00,53.61 178.00,54.24 180.00,54.89 182.00,55.56 184.00,56.25 186.00,56.97 188.00,57.71 190.00,58.48 192.00,59.26 194.00,60.08 196.00,60.91 198.00,61.77 200.00,62.65 202.00,63.56 204.00,64.49 206.00,65.45 208.00,66.42 210.00,67.43 212.00,68.46 214.00,69.51 216.00,70.58 218.00,71.68 220.00,72.81 222.00,73.95 224.00,75.12 226.00,76.31 228.00,77.52 230.00,78.76 232.00,80.01 234.00,81.28 236.00,82.58 238.00,83.89 240.00,85.22 242.00,86.57 244.00,87.94 246.00,89.32 248.00,90.71 250.00,92.12 252.00,93.54 254.00,94.98 256.00,96.42 258.00,97.87 260.00,99.33 262.00,100.80 264.00,102.28 266.00,103.76 268.00,105.24 270.00,106.72 272.00,108.20 274.00,109.68 276.00,111.16 278.00,112.63 280.00,114.10 282.00,115.56 284.00,117.01 286.00,118.45 288.00,119.88 290.00,121.29 292.00,122.69 294.00,124.07 296.00,125.43 298.00,126.76 300.00,128.08 302.00,129.37 304.00,130.64 306.00,131.88 308.00,133.09 310.00,134.27 312.00,135.42 314.00,136.53 316.00,137.61 318.00,138.65 320.00,139.66 322.00,140.62 324.00,141.54 326.00,142.42 328.00,143.26 330.00,144.06 332.00,144.80 334.00,145.50 336.00,146.16 338.00,146.76 340.00,147.32 342.00,147.82 344.00,148.28 346.00,148.68 348.00,149.03 350.00,149.32 352.00,149.57 354.00,149.76 356.00,149.89 358.00,149.97 360.00,150.00 362.00,149.97 364.00,149.89 366.00,149.76 368.00,149.57 370.00,149.32 372.00,149.03 374.00,148.68 376.00,148.28 378.00,147.82 380.00,147.32 382.00,146.76 384.00,146.16 386.00,145.50 388.00,144.80 390.00,144.06 392.00,143.26 394.00,142.42 396.00,141.54 398.00,140.62 400.00,139.66 402.00,138.65 404.00,137.61 406.00,136.53 408.00,135.42 410.00,134.27 412.00,133.09 414.00,131.88 416.00,130.64 418.00,129.37 420.00,128.08 422.00,126.76 424.00,125.43 426.00,124.07 428.00,122.69 430.00,121.29 432.00,119.88 434.00,118.45 436.00,117.01 438.00,115.56 440.00,114.10 442.00,112.63 444.00,111.16 446.00,109.68 448.00,108.20 450.00,106.72 452.00,105.24 454.00,103.76 456.00,102.28 458.00,100.80 460.00,99.33 462.00,97.87 464.00,96.42 466.00,94.98 468.00,93.54 470.00,92.12 472.00,90.71 474.00,89.32 476.00,87.94 478.00,86.57 480.00,85.22 482.00,83.89 484.00,82.58 486.00,81.28 488.00,80.01 490.00,78.76 492.00,77.52 494.00,76.31 496.00,75.12 498.00,73.95 500.00,72.81 502.00,71.68 504.00,70.58 506.00,69.51 508.00,68.46 510.00,67.43 512.00,66.42 514.00,65.45 516.00,64.49 518.00,63.56 520.00,62.65 522.00,61.77 524.00,60.91 526.00,60.08 528.00,59.26 530.00,58.48 532.00,57.71 534.00,56.97 536.00,56.25 538.00,55.56 540.00,54.89 542.00,54.24 544.00,53.61 546.00,53.00 548.00,52.41 550.00,51.85 552.00,51.30 554.00,50.78 556.00,50.27 558.00,49.78 560.00,49.31 562.00,48.86 564.00,48.43 566.00,48.01 568.00,47.61 570.00,47.23 572.00,46.86 574.00,46.51 576.00,46.17 578.00,45.85 580.00,45.54 582.00,45.25 584.00,44.97 586.00,44.70 588.00,44.44 590.00,44.20 592.00,43.97 594.00,43.75 596.00,43.53 598.00,43.33 600.00,43.14 602.00,42.96 604.00,42.79 606.00,42.62 608.00,42.47 610.00,42.32 612.00,42.18 614.00,42.05 616.00,41.93 618.00,41.81 620.00,41.69 622.00,41.59 624.00,41.49 626.00,41.39 628.00,41.31 630.00,41.22 632.00,41.14 634.00,41.07 636.00,41.00 638.00,40.93 640.00,40.87 642.00,40.81 644.00,40.76 646.00,40.71 648.00,40.66 650.00,40.61 652.00,40.57 654.00,40.53 656.00,40.49 658.00,40.46 660.00,40.43"/>
+<text class="sv-txt sv-acc" x="60.0" y="28">clock rate f along the line (lower is slower)</text>
+<line class="sv-c0" x1="360.0" y1="156.0" x2="360.0" y2="290.0"/>
+<text class="sv-txt sv-mut" x="360.0" y="330.0" text-anchor="middle">least clock rate: offset zero</text>
+<line class="sv-axis" x1="60.0" y1="280.0" x2="660.0" y2="280.0"/>
+<g class="anim p4w"><polyline class="sv-bell" points="-156.00,279.98 -152.10,279.97 -148.20,279.95 -144.30,279.93 -140.40,279.89 -136.50,279.85 -132.60,279.78 -128.70,279.70 -124.80,279.58 -120.90,279.43 -117.00,279.22 -113.10,278.96 -109.20,278.61 -105.30,278.17 -101.40,277.62 -97.50,276.92 -93.60,276.07 -89.70,275.03 -85.80,273.78 -81.90,272.28 -78.00,270.53 -74.10,268.49 -70.20,266.15 -66.30,263.50 -62.40,260.54 -58.50,257.27 -54.60,253.73 -50.70,249.93 -46.80,245.93 -42.90,241.77 -39.00,237.54 -35.10,233.31 -31.20,229.17 -27.30,225.21 -23.40,221.53 -19.50,218.23 -15.60,215.38 -11.70,213.08 -7.80,211.39 -3.90,210.35 0.00,210.00 3.90,210.35 7.80,211.39 11.70,213.08 15.60,215.38 19.50,218.23 23.40,221.53 27.30,225.21 31.20,229.17 35.10,233.31 39.00,237.54 42.90,241.77 46.80,245.93 50.70,249.93 54.60,253.73 58.50,257.27 62.40,260.54 66.30,263.50 70.20,266.15 74.10,268.49 78.00,270.53 81.90,272.28 85.80,273.78 89.70,275.03 93.60,276.07 97.50,276.92 101.40,277.62 105.30,278.17 109.20,278.61 113.10,278.96 117.00,279.22 120.90,279.43 124.80,279.58 128.70,279.70 132.60,279.78 136.50,279.85 140.40,279.89 144.30,279.93 148.20,279.95 152.10,279.97 156.00,279.98"/></g>
+<g class="anim p4a"><line class="sv-arrow" x1="0" y1="302.0" x2="100" y2="302.0" marker-end="url(#p4h)"/></g>
+</svg>
+<style>@keyframes p4w{0.0%{transform:translate(120.00px,0)}2.5%{transform:translate(144.00px,0)}5.0%{transform:translate(168.00px,0)}7.5%{transform:translate(192.00px,0)}10.0%{transform:translate(216.00px,0)}12.5%{transform:translate(240.00px,0)}15.0%{transform:translate(264.00px,0)}17.5%{transform:translate(288.00px,0)}20.0%{transform:translate(312.00px,0)}22.5%{transform:translate(336.00px,0)}25.0%{transform:translate(360.00px,0)}27.5%{transform:translate(384.00px,0)}30.0%{transform:translate(408.00px,0)}32.5%{transform:translate(432.00px,0)}35.0%{transform:translate(456.00px,0)}37.5%{transform:translate(480.00px,0)}40.0%{transform:translate(504.00px,0)}42.5%{transform:translate(528.00px,0)}45.0%{transform:translate(552.00px,0)}47.5%{transform:translate(576.00px,0)}50.0%{transform:translate(600.00px,0)}52.5%{transform:translate(576.00px,0)}55.0%{transform:translate(552.00px,0)}57.5%{transform:translate(528.00px,0)}60.0%{transform:translate(504.00px,0)}62.5%{transform:translate(480.00px,0)}65.0%{transform:translate(456.00px,0)}67.5%{transform:translate(432.00px,0)}70.0%{transform:translate(408.00px,0)}72.5%{transform:translate(384.00px,0)}75.0%{transform:translate(360.00px,0)}77.5%{transform:translate(336.00px,0)}80.0%{transform:translate(312.00px,0)}82.5%{transform:translate(288.00px,0)}85.0%{transform:translate(264.00px,0)}87.5%{transform:translate(240.00px,0)}90.0%{transform:translate(216.00px,0)}92.5%{transform:translate(192.00px,0)}95.0%{transform:translate(168.00px,0)}97.5%{transform:translate(144.00px,0)}100.0%{transform:translate(120.00px,0)}}@keyframes p4a{0.0%{transform:translate(120.00px,0) scale(0.3508,1)}2.5%{transform:translate(144.00px,0) scale(0.5693,1)}5.0%{transform:translate(168.00px,0) scale(0.8637,1)}7.5%{transform:translate(192.00px,0) scale(1.2194,1)}10.0%{transform:translate(216.00px,0) scale(1.5911,1)}12.5%{transform:translate(240.00px,0) scale(1.8989,1)}15.0%{transform:translate(264.00px,0) scale(2.0413,1)}17.5%{transform:translate(288.00px,0) scale(1.9266,1)}20.0%{transform:translate(312.00px,0) scale(1.5125,1)}22.5%{transform:translate(336.00px,0) scale(0.8338,1)}25.0%{transform:translate(360.00px,0) scale(-0.0000,1)}27.5%{transform:translate(384.00px,0) scale(-0.8338,1)}30.0%{transform:translate(408.00px,0) scale(-1.5125,1)}32.5%{transform:translate(432.00px,0) scale(-1.9266,1)}35.0%{transform:translate(456.00px,0) scale(-2.0413,1)}37.5%{transform:translate(480.00px,0) scale(-1.8989,1)}40.0%{transform:translate(504.00px,0) scale(-1.5911,1)}42.5%{transform:translate(528.00px,0) scale(-1.2194,1)}45.0%{transform:translate(552.00px,0) scale(-0.8637,1)}47.5%{transform:translate(576.00px,0) scale(-0.5693,1)}50.0%{transform:translate(600.00px,0) scale(-0.3508,1)}52.5%{transform:translate(576.00px,0) scale(-0.5693,1)}55.0%{transform:translate(552.00px,0) scale(-0.8637,1)}57.5%{transform:translate(528.00px,0) scale(-1.2194,1)}60.0%{transform:translate(504.00px,0) scale(-1.5911,1)}62.5%{transform:translate(480.00px,0) scale(-1.8989,1)}65.0%{transform:translate(456.00px,0) scale(-2.0413,1)}67.5%{transform:translate(432.00px,0) scale(-1.9266,1)}70.0%{transform:translate(408.00px,0) scale(-1.5125,1)}72.5%{transform:translate(384.00px,0) scale(-0.8338,1)}75.0%{transform:translate(360.00px,0) scale(-0.0000,1)}77.5%{transform:translate(336.00px,0) scale(0.8338,1)}80.0%{transform:translate(312.00px,0) scale(1.5125,1)}82.5%{transform:translate(288.00px,0) scale(1.9266,1)}85.0%{transform:translate(264.00px,0) scale(2.0413,1)}87.5%{transform:translate(240.00px,0) scale(1.8989,1)}90.0%{transform:translate(216.00px,0) scale(1.5911,1)}92.5%{transform:translate(192.00px,0) scale(1.2194,1)}95.0%{transform:translate(168.00px,0) scale(0.8637,1)}97.5%{transform:translate(144.00px,0) scale(0.5693,1)}100.0%{transform:translate(120.00px,0) scale(0.3508,1)}}.p4w{animation:p4w 9s linear infinite}.p4a{animation:p4a 9s linear infinite}</style>
+<figcaption><b>Picture 4 (animated).</b> A wave crossing the place where the clock rate is least. The arrow is the offset of the centre of its odds (3.2 with w = 1/f), computed exactly for the wave drawn and drawn enlarged: it points toward lower clock rate, shrinks to nothing where the clock rate is least, and turns over past it. The offset never leaves the wave's places (3.2 (iv)), and the acceleration a = C²∇ln f is zero there (3.6). The profile and the wave are chosen; the picture carries nothing.</figcaption>
+</figure>
+
+<p><b>What is out of scope.</b> How the Collapse works inside is not derived here; the page derives odds and offsets, never the workings.</p>
+<p class="hint">The author (1 December 2026): “We might want to put a note saying "How collapse works is out of scope of this document".”</p>
+</section>
+<section id="s2">
+<h2>2 · What this page claims, point by point</h2>
+<p class="small">Prose, not load bearing. Point 2.k is carried by 3.k.</p>
+
+<div id="p2-1">
+<h3>2.1 One odds on curved space (called, settled)</h3>
+<p>The Collapse's odds at each option are the wave's own share times the local factor, the physical volume per unit volume of the flat reference, over their total. An option's odds exceed its flat odds exactly when its factor exceeds the wave's mean factor: the higher the curvature, the more likely the collapse. This is the one odds that <code>wf-born-rule</code> fixes; this page calls it and does not state it again.</p>
+</div>
+
+<div id="p2-2">
+<h3>2.2 The offset, for every wave</h3>
+<p>The centre of the odds lies off the wave's own centre by the covariance of place and local factor under the wave's share, divided by the mean factor. With the same factor at every place the wave reaches, there is no offset. Where the factor rises along a direction across the wave, the offset points that way. The centre of the odds never reaches past the wave's own places. A force is this offset (the author's words, a HINT, and principle F1 of the library).</p>
+</div>
+
+<div id="p2-3">
+<h3>2.3 Gravity's local factor is 1/f</h3>
+<p>By Document 6's bridge, the rulers of the observers on platforms, read against the observer at infinite distance, are longer by 1/f along the direction in which the clock rate changes and unchanged across it; so the physical volume per unit volume of the reference is 1/f at each place, and the odds lean toward the slower clock. That the overlap of the waves is what makes this factor is not yet written (b1, b3).</p>
+</div>
+
+<div id="p2-4">
+<h3>2.4 From the offset to an acceleration</h3>
+<p>Document 6 derives that a body let go at rest relative to a platform has the acceleration −a, a = C²∇ln f. On file for the offset route: on three named premises its acceleration tends to −C²f′ as the spread goes to zero, for every finite wave, which with Document 6's clock step is −g, g = f·w. Whether that is Document 6's −a read on the platform's own rulers is a check still owed (a4). How an offset at each collapse becomes an acceleration is not yet understood (b2).</p>
+</div>
+
+<div id="p2-5">
+<h3>2.5 The inverse square on every surface of equal clock rate</h3>
+<p>Where 2.4 holds, the acceleration is Document 6's, and its mean over every surface of equal clock rate, times the surface's area, is 4πG times the amount of energy inside, in that surface's units. It holds at every distance, with nothing dropped and nothing said only "beyond the waves' spread".</p>
+</div>
+
+<div id="p2-6">
+<h3>2.6 Defined everywhere; zero where the clock is slowest</h3>
+<p>In Document 6's class the acceleration is finite at every place and zero where the clock rate has a local minimum, and the offset never exceeds the wave's reach. The premise this touches is the point source continued to zero distance (E2).</p>
+</div>
+<p class="small">The older page's point "at an overlap the odds skew away" moves to the momentum document (<code>momentum</code>); it is not a point of this page.</p>
+</section>
+<section id="s3">
+<h2>3 · The mathematics of each point</h2>
+<p class="small">Load bearing. Labels: DERIVED (shown step by step, in Lean where a Lean statement is linked, otherwise in the derivation named), OBSERVED (a raw observation), HINT (the author's words; they carry nothing), IMPORT (taken from established physics as it stands, named where used), UNTRACED (its origin is not traced; nothing rests on it alone), DEFINITION, and mathematics. Class of every statement: an arbitrary distribution of energy, every observer on a platform, every finite wave; no number of bodies, no place singled out; there is no difference between inside and outside L. Status words: <span class="pill fixed">PROVED</span> with its independent review; <span class="pill rp">PROVED, REVIEW PENDING</span> (public, no independent review yet); <span class="pill np">PROVED, NOT PUBLIC</span> (a local Lean root); <span class="pill vr">VERIFIED, NOT REVIEWED</span> (an index-repository working copy, compiled against its frozen statement); <span class="pill fz">FROZEN</span> (statement fixed, Lean proof to come); <span class="pill tc">TO COME</span> (this page's own card, not yet written); <span class="pill ml">MATHLIB</span>.</p>
+
+<div class="blk" id="p3-1">
+<h3>3.1 One odds on curved space (G)</h3>
+<p>For every finite set ι of options, shares p ≥ 0 with Σp &gt; 0 and local factors w &gt; 0:</p>
+<span class="eq">odds<sub>i</sub> = p<sub>i</sub>w<sub>i</sub> / Σ<sub>j</sub> p<sub>j</sub>w<sub>j</sub>,   p<sub>i</sub>/Σp &lt; odds<sub>i</sub> ⟺ w<sub>i</sub> &gt; Σ<sub>j</sub>p<sub>j</sub>w<sub>j</sub> / Σ<sub>j</sub>p<sub>j</sub>  (p<sub>i</sub> &gt; 0).</span>
+<p>Its general form, for any arrangement of curvature compared with any other, with a<sub>j</sub>, a′<sub>j</sub> ≥ 0 the physical volumes of the options before and after, a<sub>i</sub> &gt; 0 and positive totals: a<sub>i</sub>/Σa &lt; a′<sub>i</sub>/Σa′ ⟺ Σa′/Σa &lt; a′<sub>i</sub>/a<sub>i</sub>: an option becomes more likely exactly when its physical volume grows by a larger ratio than the total. The physical volume is the wave's own factor times the local factor for every metric γ and every rulers h: √det γ = √det(h⁻¹γ)·√det h.</p>
+<p class="carried">Carried by: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L119"><code>odds_eq_share_of_physical_volume</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span> (on P-AA-SAMPLE, written as its hypothesis); <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L198"><code>odds_gt_flat_iff</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>; the general forms <a class="wc" href="../../freeze_cores/proved/OddsCore_codex.lean"><code>div_sum_lt_div_sum_iff</code></a> <span class="pill vr">VERIFIED, NOT REVIEWED</span> and <a class="wc" href="../../freeze_cores/proved/OddsCore_codex.lean"><code>sqrt_det_eq_sqrt_det_inv_mul_mul</code></a> <span class="pill vr">VERIFIED, NOT REVIEWED</span>, the cores of <code>wf-born-rule</code>'s cards C1 and C2, derived in <a class="wc" href="../wf-born-rule/derive/ODDS_GENERAL.md">DERIVE-ODDS</a> (2.2, 2.3), checked by <a class="wc" href="../wf-born-rule/reviews/CHECK-ODDS.md">CHECK-ODDS</a> and corrected in its round of editing. Definition <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L106"><code>odds</code></a>. Library: <code>PRINCIPLES_DRAFT_v0.6.md</code>, C3 and F1; GEO-X-19; COL-7. This page cites that one definition of the odds and states it nowhere else.</p>
+<table class="hyp">
+<tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>P-AA-SAMPLE: the chance of an option is its share of the physical volume</td><td>UNTRACED; a derivation task of <code>wf-born-rule</code> (THEORY_COMMON 2a: "tasks, not questions")</td><td>the odds are p·w/Σp·w</td><td>no formula for the Collapse's odds from the physical volume; the mathematics of 3.2 still holds for every factor w, but it is then not read as the Collapse's odds</td></tr>
+<tr><td>or REGION-ACTION with the three chance premises</td><td>UNTRACED; P-AA-SAMPLE follows by <code>c3_odds_eq_f1_odds_iff</code> (patterns root, not public) and <code>wf-born-rule</code>'s C5, C6</td><td>P-AA-SAMPLE is a theorem</td><td>as the row above</td></tr>
+<tr><td>P-WAVE-KEPT: the share p is the wave's own; the other bodies change the local rulers (in readings: OWN-ON-RULERS)</td><td>UNTRACED</td><td>the odds are p·w, and every other body enters through w</td><td>under the other reading, MEASURE-KEPT, the other bodies' factor cancels from the odds at the moment of the collapse (DERIVE-ODDS 2.4, 2.5): no offset from other bodies at that moment</td></tr>
+<tr><td>w &gt; 0 at every option</td><td>DEFINITION (physical volume per unit volume of the reference)</td><td>the comparison with the mean factor</td><td>3.2 takes w ≥ 0 with Σpw &gt; 0</td></tr>
+</table>
+<p class="small">Instances, no proof of their own: <code>curved_odds_gt_flat</code>, <code>curved_odds_strictMono</code>, <code>curved_region_odds_gt_flat</code> (factor 1 off an option or off a set of options), each a substitution into the general form (DERIVE-ODDS 2.3, its table of instances).</p>
+</div>
+
+<div class="blk" id="p3-2">
+<h3>3.2 The offset, for every wave (G)</h3>
+<p>For the class of 3.1 with w ≥ 0 and Σp<sub>j</sub>w<sub>j</sub> &gt; 0, and places x : ι → E in a real vector space E, with the wave's own centre c = Σp<sub>i</sub>x<sub>i</sub>/Σp<sub>i</sub> and the centre of the odds centre(p, w) = Σp<sub>i</sub>w<sub>i</sub>x<sub>i</sub>/Σp<sub>i</sub>w<sub>i</sub>:</p>
+<p><b>(i)</b> centre(p, w) − c = Cov<sub>p</sub>(x, w)/E<sub>p</sub>[w];</p>
+<p><b>(ii)</b> if w takes the same value at every option with p<sub>i</sub> &gt; 0, the offset is zero;</p>
+<p><b>(iii)</b> for every linear functional n on E: if n(x<sub>i</sub>) ≤ n(x<sub>j</sub>) implies w<sub>i</sub> ≤ w<sub>j</sub> on the options with positive shares, then n(centre(p, w) − c) ≥ 0, strictly when some options i, j with p<sub>i</sub>, p<sub>j</sub> &gt; 0 have n(x<sub>i</sub>) &lt; n(x<sub>j</sub>) and w<sub>i</sub> &lt; w<sub>j</sub>;</p>
+<p><b>(iv)</b> centre(p, w) lies in the convex hull of {x<sub>i</sub> : p<sub>i</sub>w<sub>i</sub> &gt; 0}, which is {x<sub>i</sub> : p<sub>i</sub> &gt; 0} where w &gt; 0; so |centre(p, w) − c| ≤ max |x<sub>i</sub> − c| over those places, in any norm on E.</p>
+<p class="carried">Carried by: <b>(i)</b> <code class="np">filtered_mean</code> <span class="pill np">PROVED, NOT PUBLIC</span> by substitution, g := w and P₀ := p/Σp (definitions <code class="np">mean</code>, <code class="np">cov</code>); the same identity for any odds is derived in <a class="wc" href="../momentum/derive/MOMENTUM_GENERAL.md">DERIVE-MOM</a> 3.2 (i), checked by <a class="wc" href="../momentum/reviews/CHECK-MOM.md">CHECK-MOM</a>; on places along a line, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L306"><code>offset_eq</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span> with c the wave's centre, and <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L300"><code>centre_eq_odds_mean</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span> (definition <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L297"><code>centre</code></a>). <b>(ii)</b> is (i) with Cov = 0 (card F-2, step 3); its region form, for a factor that is a function of place alone (every share on every finite set of places in a region V has its centre of odds at its own centre exactly when w takes the same value at every place of V), is frozen: <a class="wc" href="../../freeze_cores/Round3_LocalFactorCore.lean"><code>offset_zero_on_region_iff_factor_const</code></a> <span class="pill fz">FROZEN</span>, derived and checked in <a class="wc" href="../force-electrostatic-overlap/derive/DERIVE-LOCAL-FACTOR.md">DERIVE-LOCAL-FACTOR</a> (LF-2), Lean proof to come. <b>(iii)</b> is card <a class="tcl" href="#card-F-2"><code>odds_centre_offset_every_wave</code></a> <span class="pill tc">TO COME</span> (F-2), to come; its step is Σ<sub>i</sub>Σ<sub>j</sub> p<sub>i</sub>p<sub>j</sub>(n(x<sub>i</sub>) − n(x<sub>j</sub>))(w<sub>i</sub> − w<sub>j</sub>) ≥ 0, and its derivation is owed (a2, DERIVE-OFFSET). For a mirror-symmetric wave it is proved: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L371"><code>favours_higher_factor</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>. <b>(iv)</b> derived and checked, general (DERIVE-LOCAL-FACTOR, LF-10: "the centre of the odds is a convex combination of the occupied places", for every N, every arrangement, every factor, every separation, coincidence included); its Lean step is <code class="ml">Finset.centerMass_mem_convexHull</code> <span class="pill ml">MATHLIB</span>, inside F-2 (step 5), to come. Labels: mathematics.</p>
+<table class="hyp">
+<tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>p ≥ 0, Σp &gt; 0</td><td>DEFINITION (a share)</td><td>the wave's own centre c is defined</td><td>no centre</td></tr>
+<tr><td>w ≥ 0, Σpw &gt; 0</td><td>DEFINITION (a factor; frozen with w ≥ 0 by the alignment of 6 December, queue FW2)</td><td>the centre of the odds is defined</td><td>the odds are not defined</td></tr>
+<tr><td>E a real vector space</td><td>DEFINITION (the flat reference of the calculation: a label of the integral, never a reading)</td><td>centres are vectors of E; (i) holds in every dimension</td><td>—</td></tr>
+<tr><td>(iii)'s ordering: w does not decrease with n(x) on the wave's places</td><td>the condition of (iii), not a premise</td><td>n(offset) ≥ 0</td><td>(iii) says nothing; (i), (ii), (iv) hold</td></tr>
+</table>
+<p class="small">Common specific cases, each an instance of (i) to (iii), with no proof of its own (each leaves the documents with a stub to F-2, gate point 9): <code>no_overlap_no_force</code> and <code>favours_higher_weight</code> (CollapseOffset), <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L359"><code>no_curvature_no_offset</code></a> and <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L371"><code>favours_higher_factor</code></a> (a mirror-symmetric wave: (ii) and (iii) for that class), <code>two_point_offset</code> (halves at c − a and c + a: (i) written out).</p>
+</div>
+
+<div class="blk" id="p3-3">
+<h3>3.3 Gravity's local factor is 1/f (G)</h3>
+<p>At every place x where the family carrying A's energy factor shares a time with the observers on platforms (the condition <code>hw</code> of <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L716"><code>joined_rods_from_bridge</code></a>), the rulers on its flat reference are</p>
+<span class="eq">h = 1 + (Γ² − 1) n⊗n,  Γ = Γ(A, x) = f<sub>A</sub>/f(x) = 1/f(x),  so  w = √det h = 1/f(x),</span>
+<p>with n the unit direction of the family's motion (along the force for a family that moves along it, Document 6 <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r63-viii">3.3 (viii)</a>). At every place, read against the carrier passing it with A's energy factor, the rulers along the carrier's motion read 1/f times the carrier's reading and across it the same, by the bridge alone (Document 6, <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r63-vii">3.3 (vii)</a>). With 3.2:</p>
+<span class="eq">centre(p, 1/f) − c = Cov<sub>p</sub>(x, 1/f) / E<sub>p</sub>[1/f].</span>
+<p class="carried">Carried by: the bridge, DERIVED: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L747"><code>carrier_at_place</code></a> <span class="pill fixed">PROVED</span>; the joined rulers: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L716"><code>joined_rods_from_bridge</code></a> <span class="pill fixed">PROVED</span> (definition <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L660"><code>joinedRods</code></a>), with <code>hw</code> its class; the determinant: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L139"><code>held_volume_factor</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span> (√det of <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/CurvatureForm.lean#L416"><code>heldMetric</code></a>(F, n) is 1/√F for every F &gt; 0 and every unit n: mathematics). The substitution w = √det h = 1/f on <code>hw</code> is checked in DERIVE-LOCAL-FACTOR, LF-0 (item 3), and in DERIVE-ODDS 2.2, instance (I). The Lean call chain that joins the two types, card <a class="tcl" href="#card-C2"><code>local_factor_is_inverse_clock</code></a> <span class="pill tc">TO COME</span> (C2), is owed (a3).</p>
+<table class="hyp">
+<tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td><code>hw</code>: the family carrying A's energy factor shares a time with the observers on platforms</td><td>the class of <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L716"><code>joined_rods_from_bridge</code></a> (Document 6 3.3 (viii) says where it holds)</td><td>one flat reference over the wave's places, h = 1 + (Γ² − 1) n⊗n, w = 1/f</td><td>at each place, against the carrier passing it, the factor along is still 1/f and across 1 (3.3 (vii)); joining the places into one reference over the wave's support is the rulers' derivation task by the author's method (the integral of f · dr taken step by step, THEORY_COMMON 2a), carried as far as the mathematics goes</td></tr>
+<tr><td>the reading of h as the platforms' own rulers</td><td>premise 4 HINT (L6) and special relativity at a place IMPORT, reduced (L2)</td><td>h is what the observers on platforms read</td><td>h is the rulers of the family in free motion</td></tr>
+<tr><td>f &gt; 0 at every place of the wave</td><td>DEFINITION (Document 6's class)</td><td>Γ is finite</td><td>—</td></tr>
+</table>
+<p class="nyu">Not yet understood: that the overlap of the waves is what makes this factor (b1, b3; card <a class="tcl" href="#card-F-6"><code>overlap_gives_clock_rate</code></a> <span class="pill tc">TO COME</span>, F-6). Instance of the determinant, place by place: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L411"><code>held_odds_eq_clock_odds</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>. Instance: <code>offset_toward_body</code> (a round arrangement, places named by L): SPECIFIC; its general form is F-2 with C2, and there is no difference between inside and outside L.</p>
+</div>
+
+<div class="blk" id="p3-4">
+<h3>3.4 From the offset to an acceleration: the target and the stop (G)</h3>
+<p><b>Target</b> (Document 6, <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-ii">3.5 (ii)</a>, DERIVED): for every arrangement that does not change in time, every f and every h, a probe in free motion at rest relative to the platform at its place has the acceleration −a there, a = C²∇ln f, with no reversal premise; carried by <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>force_on_every_carrier</code></a> <span class="pill fixed">PROVED</span> and Document 6's physics proof, with special relativity at a place (L2, IMPORT, reduced) and, for the held box, L10 (UNTRACED); the path: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1007"><code>free_path</code></a> <span class="pill fixed">PROVED</span>.</p>
+<p><b>On file for the offset route</b>, along the line through the wave's centre c (places c + s·u<sub>i</sub> with Σp<sub>i</sub>u<sub>i</sub> = 0, spread² σ² = Σp<sub>i</sub>u<sub>i</sub>²/Σp<sub>i</sub> &gt; 0, f differentiable at c, f(c) &gt; 0):</p>
+<p>(a) on P-TICK2 (acc = offset/τ²) and P-SPREAD-TICK (spread² = C²τ²), acc = C²·offset/spread²: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L607"><code>acc_of_candidates</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>;</p>
+<p>(b) with offset and spread read on the grid, C²·offset/(s²σ²) tends to −C²f′(c)/f(c) as s → 0: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L615"><code>acceleration_candidate_grid</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>; read on the held ruler at the wave's centre (P-LOCAL-READ), it tends to −C²f′(c): <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L649"><code>acceleration_candidate_held</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>. Each limit is the same for every finite wave: it contains neither p nor u;</p>
+<p>(c) with the second paper's premise 3 as the input <code>hlog</code>, the limit is −g with g = C²f′(c): <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L666"><code>hold_of_clock_step</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L677"><code>acceleration_candidate_held_eq_hold</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>. Document 6's clock step gives the same g without premise 3: C²∇ₓf = f·w = g (<a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r61-i">3.1 (i)</a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330"><code>clockStep_from_conservation</code></a> <span class="pill fixed">PROVED</span>). The Lean statement with the clock step in place of <code>hlog</code>, and the check that −g is Document 6's −a read on the platform's own rulers, are owed (a4).</p>
+<p><b>At a finite spread</b>, on P-TICK2, the acceleration is offset/τ² with 3.2 (i): Cov<sub>p</sub>(x, 1/f)/(τ²E<sub>p</sub>[1/f]). It holds the wave's shares p, which the target does not; the exact difference from the target at a finite spread is owed (a5).</p>
+<table class="hyp">
+<tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>P-TICK2: the offset per collapse is an acceleration times the tick squared, acc = offset/τ²</td><td>UNTRACED (a5: to derive from registry 2.3 with A3.4, as far as the mathematics goes)</td><td>the offset reads as an acceleration</td><td>no acceleration; under reading (b) of b2 a steady offset gives a steady drift offset/τ, not −a</td></tr>
+<tr><td>P-SPREAD-TICK: the spread is C·τ</td><td>UNTRACED. HINT, The author (30 November 2026): “My intuition is that the wave is vibrating at a speed of C, but this is just a guess.”</td><td>the factor C² of the limit</td><td>the ratio of spread to tick is free; asking that the offset route give Document 6's −a fixes it in the limit (a5). The author (1 December 2026): “Treat the force as a constraint.”</td></tr>
+<tr><td>P-LOCAL-READ: the offset and the spread are read on the held ruler at the wave's centre</td><td>UNTRACED (a5: to derive from A3.2, a reading belongs to the observer who makes it)</td><td>limit −C²f′(c)</td><td>read on the grid, limit −C²f′(c)/f(c)</td></tr>
+<tr><td>premise 3 of the second paper, as <code>hlog</code></td><td>IMPORT (the audit's W2: a value of Einstein's side used as a step); replaced by Document 6's clock step (a4)</td><td>the limit is named −g</td><td>the limit is −C²f′(c), which Document 6's clock step writes as −g</td></tr>
+<tr><td>the spread goes to zero</td><td>the class of the on-file statements (a limit, not a value)</td><td>the same limit for every finite wave</td><td>at a finite spread the form holds p (a5)</td></tr>
+</table>
+<p class="nyu">Not yet understood: how an offset per collapse becomes an acceleration (b2). Where it stops on file: the Collapse's M-6, "the step from the offset to an acceleration", NOT FIXED, and the tick τ, TM-5, NOT FIXED (the object file of the Collapse); <code>ODDS_CurvedOdds.md</code> §6, item 1: "Nothing on file derives that successive collapses add offsets as second differences of the position per tick." Card <a class="tcl" href="#card-F-4"><code>acceleration_from_offset</code></a> <span class="pill tc">TO COME</span> (F-4) waits on b2 and a5: "the exact data will be provided with the output of lean proof acceleration_from_offset." Each offset acts at once (A3.4; <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_5_Conservation_Requires_That_Changes_Are_Instantaneous.html">Document 5</a>).</p>
+</div>
+
+<div class="blk" id="p3-5">
+<h3>3.5 The inverse square on every surface of equal clock rate (G)</h3>
+<p>On every surface S(θ) of equal clock rate θ, with ā(θ) the mean holding acceleration over the surface, r(θ) its area radius and m(θ) the complete amount inside as the observers on the surface read it:</p>
+<span class="eq">ā(θ)·4πr(θ)² = 4πG·m(θ),   m(θ) = 𝓜<sub>inside</sub>(U(θ))/θ.</span>
+<p class="carried">Carried by: Document 6, <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r61-vi">3.1 (vi)</a>, DERIVED on law (T): <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L654"><code>conserved_iff_clock_curvature_totals</code></a> <span class="pill fixed">PROVED</span> on each region U(θ), with one G for every observer, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L387"><code>law_from_point_amount</code></a> <span class="pill fixed">PROVED</span>; the integral identity <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L544"><code>point_amount_integral_identity</code></a> <span class="pill fixed">PROVED</span> (the relation ā·r² = G·m a named hypothesis there, as Document 6 says). Law (T) rests on L1 (H-P, HINT) and L5 (OBSERVED) (<a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#s7-5">Document 6, 7.5</a>). This page adds only 3.4's identification of its acceleration with a, which waits on b2.</p>
+<table class="hyp">
+<tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>law (T) on every region</td><td>DERIVED as the condition of A3.3 per region; calling it the law rests on L1, H-P, HINT</td><td>the relation on every surface</td><td>no inverse square from Document 6's route</td></tr>
+<tr><td>L5: the law of gravity at infinite distance, r²·|a| → G·𝓜</td><td>OBSERVED</td><td>the constant G</td><td>—</td></tr>
+<tr><td>the acceleration of 3.4 is a</td><td>not yet understood (b2)</td><td>the offset route gives the same inverse square</td><td>the inverse square stands on Document 6's route alone</td></tr>
+</table>
+<p class="small">Instance: a round arrangement, G𝓜/r² in A's units. Retired from the chain: <code>inverse_square_from_inverse_distance</code> (halves, the kernel 1 + s/d) and PROJ-1's kernel (an expansion carried only to its lowest term), which were not general.</p>
+</div>
+
+<div class="blk" id="p3-6">
+<h3>3.6 Defined everywhere; zero where the clock is slowest (G)</h3>
+<p>For f &gt; 0 with two continuous derivatives on an open set U (Document 6's class), a = C²∇ln f = C²∇f/f is continuous on U and is zero at every local minimum of f in U. With 3.2 (iv), |centre(p, w) − c| ≤ max |x<sub>i</sub> − c| over the wave's places.</p>
+<p class="carried">Carried by: mathematics (a quotient of continuous functions with f &gt; 0); at a local minimum the derivative is zero, <code class="ml">IsLocalMin.fderiv_eq_zero</code> <span class="pill ml">MATHLIB</span>; card <a class="tcl" href="#card-F-5"><code>acceleration_zero_where_clock_least</code></a> <span class="pill tc">TO COME</span> (F-5) states it for this page and is to come; 3.2 (iv) as carried there.</p>
+<table class="hyp">
+<tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>f in Document 6's class</td><td>the class of Document 6 3.1 (vii) (uniqueness for given rulers DERIVED there)</td><td>a continuous on U, zero at every local minimum of f</td><td>—</td></tr>
+<tr><td>x₀ a local minimum of f in U</td><td>the hypothesis of the statement</td><td>a(x₀) = 0</td><td>—</td></tr>
+<tr><td>a positive clock rate exists for every distribution of bounded density</td><td>not yet understood (<a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#nu7">Document 6, NU-7</a>)</td><td>the statement covers every such distribution</td><td>it covers the distributions whose clock rate is in the class</td></tr>
+</table>
+<p class="small">Instances: <code>bodyForce_bound</code>, <code>round_overlap_slope</code> (round arrangements, with the terms beyond the lowest power of G dropped): SPECIFIC; their general form is F-5 with 3.2 (iv). The premise this touches is E2.</p>
+</div>
+</section>
+<section id="s4">
+<h2>4 · The Lean proof chain: the function cards</h2>
+<p>The chain, in order: the odds (4.1) → the offset (4.2) → the local factor 1/f (4.3) → the step to an acceleration (4.4) → the inverse square, Document 6's (4.5) → the acceleration at the place of least clock rate (4.6). Cards marked "called" exist; cards marked "to come" are this page's own and are not written yet. Each card is short; the Lean statements themselves, copied character for character, are in <a href="#appxC">Appendix C</a>.</p>
+
+<div class="fn-card called" id="s4-1">
+<h3>4.1 The odds (called)</h3>
+<dl>
+<dt>Lean</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L119"><code>odds_eq_share_of_physical_volume</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L198"><code>odds_gt_flat_iff</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>; general forms <a class="wc" href="../../freeze_cores/proved/OddsCore_codex.lean"><code>div_sum_lt_div_sum_iff</code></a> <span class="pill vr">VERIFIED, NOT REVIEWED</span>, <a class="wc" href="../../freeze_cores/proved/OddsCore_codex.lean"><code>sqrt_det_eq_sqrt_det_inv_mul_mul</code></a> <span class="pill vr">VERIFIED, NOT REVIEWED</span>.</dd>
+<dt>Inputs</dt><dd>ι finite; P, vol, p, w : ι → ℝ; V &gt; 0; P-AA-SAMPLE as the hypothesis <code>UniformPhysVolSampling P vol</code>; vol<sub>i</sub> = V·p<sub>i</sub>·w<sub>i</sub> as <code>PhysVolOfOption</code>.</dd>
+<dt>Output</dt><dd>P<sub>i</sub> = odds p w i for every i; and p<sub>i</sub>/Σp &lt; odds<sub>i</sub> ⟺ Σpw/Σp &lt; w<sub>i</sub>.</dd>
+<dt>Pseudo code</dt><dd>1 Σvol = V·Σpw. 2 Substitute into the share. 3 Cancel V. (For the comparison: cross-multiply by the positive totals.)</dd>
+</dl>
+</div>
+
+<div class="fn-card" id="card-F-2">
+<h3>4.2 F-2 · <a class="tcl" href="#card-F-2"><code>odds_centre_offset_every_wave</code></a> <span class="pill tc">TO COME</span> (to come; the statement can be frozen now)</h3>
+<dl>
+<dt>Inputs</dt><dd>ι finite; p ≥ 0 with Σp &gt; 0; w ≥ 0 with Σpw &gt; 0; x : ι → E, E a real vector space; n a linear functional on E (for (iii)).</dd>
+<dt>Output</dt><dd>3.2 (i) to (iv), (iv) with the hull over {x<sub>i</sub> : p<sub>i</sub>w<sub>i</sub> &gt; 0}.</dd>
+<dt>Pseudo code</dt><dd>1 Include the definitions (the one odds that <code>wf-born-rule</code> fixes). 2 (i): the algebra of <code class="np">filtered_mean</code>, restated in this root. 3 (ii): Cov = 0. 4 (iii): Σ<sub>i</sub>Σ<sub>j</sub> p<sub>i</sub>p<sub>j</sub>(n(x<sub>i</sub>) − n(x<sub>j</sub>))(w<sub>i</sub> − w<sub>j</sub>) ≥ 0. 5 (iv): <code class="ml">Finset.centerMass_mem_convexHull</code>.</dd>
+<dt>Test</dt><dd>Possible. The mirror-symmetric results and the halves come out by substitution; only the three standard axioms.</dd>
+<dt>Gate</dt><dd>G1 point 2.2; G2 searched: <code>filtered_mean</code> has (i) only, in another root; the CurvedOdds results have (ii), (iii) for mirror-symmetric waves only; G3 GENERAL; G4 no place; G7 needed. Where it goes: a new general file of the gemini root, importing Mathlib and the one odds definition; held with the stub <code>Proofs/General/ForceFromOdds.lean</code> (file to come; its offset is F-2 and its acceleration F-4), which <code>force-electrostatic-overlap</code>, <code>force-weak-overlap</code>, <code>force-strong-overlap</code>, <code>unify-strong</code> and <code>lib-functions</code> cite here.</dd>
+</dl>
+</div>
+
+<div class="fn-card" id="card-C2">
+<h3>4.3 C2 · <a class="tcl" href="#card-C2"><code>local_factor_is_inverse_clock</code></a> <span class="pill tc">TO COME</span> (to come; a call chain, no new proof)</h3>
+<dl>
+<dt>Inputs</dt><dd>f &gt; 0 at the place; a unit direction n; the condition <code>hw</code> of <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L716"><code>joined_rods_from_bridge</code></a>.</dd>
+<dt>Output</dt><dd>w = √det h = 1/f, with h the joined rulers <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L660"><code>joinedRods</code></a>(1/f) n.</dd>
+<dt>Pseudo code</dt><dd>1 Call <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L716"><code>joined_rods_from_bridge</code></a> with A as the reference (Γ = 1/f). 2 Show that <code>joinedRods (1/f) n</code> is <code>heldMetric (f²) n</code> as a map (at most one lemma joining the two types, <code>E</code> and <code>E3</code>). 3 Call <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L139"><code>held_volume_factor</code></a>.</dd>
+<dt>Test</dt><dd>The determinant of 1 + (Γ² − 1) n⊗n is Γ² for every unit n; at f = 1 the factor is 1.</dd>
+<dt>Gate</dt><dd>G2: a call chain of proved statements; it is written only if the joining lemma is needed (owed: a3).</dd>
+</dl>
+</div>
+
+<div class="fn-card called" id="s4-4">
+<h3>4.4 The target and the limit on file (called)</h3>
+<dl>
+<dt>Lean</dt><dd>Target: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>force_on_every_carrier</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1007"><code>free_path</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330"><code>clockStep_from_conservation</code></a> <span class="pill fixed">PROVED</span>. Limit: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L607"><code>acc_of_candidates</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L615"><code>acceleration_candidate_grid</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L649"><code>acceleration_candidate_held</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L666"><code>hold_of_clock_step</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L677"><code>acceleration_candidate_held_eq_hold</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>.</dd>
+<dt>Inputs (the limit)</dt><dd>p, u : ι → ℝ with Σpu = 0 and Σpu² &gt; 0; f : ℝ → ℝ differentiable at c with f(c) &gt; 0; C ≠ 0; for the last, <code>hlog</code> (the second paper's premise 3, to be replaced: a4).</dd>
+<dt>Output (the limit)</dt><dd>As s → 0: C²·offset/(s²σ²) → −C²f′(c)/f(c) on the grid; → −C²f′(c) on the held ruler; = −g with <code>hlog</code>.</dd>
+<dt>Pseudo code</dt><dd>1 The slope and the value of w along the line. 2 The limit of the numerator and the denominator. 3 Divide. 4 The held reading, an identity. 5 With <code>hlog</code>, g = C²f′.</dd>
+</dl>
+</div>
+
+<div class="fn-card" id="card-F-4">
+<h3>4.4′ F-4 · <a class="tcl" href="#card-F-4"><code>acceleration_from_offset</code></a> <span class="pill tc">TO COME</span> (to come; cannot be frozen yet)</h3>
+<dl>
+<dt>Inputs</dt><dd>The centres at successive collapses (registry 2.3), the offset of F-2, the tick τ, the spread.</dd>
+<dt>Output</dt><dd>acc = offset/τ² (reading (a) of b2), whose limit is −a exactly when spread/τ → C (the algebra of the limit on file).</dd>
+<dt>Pseudo code</dt><dd>GAP lines: P-TICK2, P-SPREAD-TICK, P-LOCAL-READ. It waits on b2 and a5. "the exact data will be provided with the output of lean proof acceleration_from_offset."</dd>
+</dl>
+</div>
+
+<div class="fn-card called" id="s4-5">
+<h3>4.5 The inverse square (called; Document 6's)</h3>
+<dl>
+<dt>Lean</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L654"><code>conserved_iff_clock_curvature_totals</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L387"><code>law_from_point_amount</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L544"><code>point_amount_integral_identity</code></a> <span class="pill fixed">PROVED</span>.</dd>
+<dt>Inputs</dt><dd>Every f and h of Document 6's class; every region U(θ) bounded by a surface of equal clock rate; law (T).</dd>
+<dt>Output</dt><dd>ā(θ)·4πr(θ)² = 4πG·m(θ). This page adds no Lean here.</dd>
+</dl>
+</div>
+
+<div class="fn-card" id="card-F-5">
+<h3>4.6 F-5 · <a class="tcl" href="#card-F-5"><code>acceleration_zero_where_clock_least</code></a> <span class="pill tc">TO COME</span> (to come; the statement can be frozen now)</h3>
+<dl>
+<dt>Inputs</dt><dd>U open; f &gt; 0 differentiable on U; x₀ ∈ U a local minimum of f.</dd>
+<dt>Output</dt><dd>fderiv f x₀ = 0, so a(x₀) = 0.</dd>
+<dt>Pseudo code</dt><dd>1 <code class="ml">IsLocalMin.fderiv_eq_zero</code>.</dd>
+<dt>Test</dt><dd>The centre of <code>bodyForce_bound</code> comes out for every member of the class, not only for a round arrangement.</dd>
+</dl>
+</div>
+
+<div class="fn-card" id="card-F-6">
+<h3>F-6 · <a class="tcl" href="#card-F-6"><code>overlap_gives_clock_rate</code></a> <span class="pill tc">TO COME</span> (to come; cannot be frozen yet)</h3>
+<dl>
+<dt>What it is</dt><dd>The one holder of "the local factor an overlap sets" (the alignment of 6 December, queue FS4): the clock-rate case, where the factor is w = 1/f by C2. <code>unify-weak</code>, <code>unify-strong</code>, <code>force-carrying-excitation</code> and the electric local factor of <code>force-electrostatic-overlap</code> cite it here.</dd>
+<dt>Pseudo code</dt><dd>Under reading (i) of b1: Document 6's superposition <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r61-vii">3.1 (vii)</a> read over the wave (its uniqueness statement in Lean is to come in <code>General/Clock.lean</code>). Under reading (ii): no route on file. It waits on b1 and b3.</dd>
+</dl>
+</div>
+<p class="small">Gate report (G8): new proofs N = 4 general (F-2 and F-5 now; F-4 and F-6 later) and the call chain C2 (one more if its joining lemma is needed); specific S = 0; worked examples W = 0; toy calculations T = 0.</p>
+</section>
+<section id="s5">
+<h2>5 · The Lean proofs: links, status, gaps and the plan to close each</h2>
+<p>Public Lean links open the line in the public repository <code>lean-proofs</code> (folder <code>general-relativity</code>). Working copies link to their file in this index repository. Statements in a local Lean root that is not public are named with their file and say so; they have no link. The cited theorems, by point:</p>
+<table id="s5-table">
+<tr><th>Point</th><th>Lean</th><th>Where</th><th>Status</th><th>Review or note</th></tr>
+<tr><td>3.1</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L119"><code>odds_eq_share_of_physical_volume</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L119"><code>Proofs/Odds/CurvedOdds.lean</code>, line 119</a></td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td></td></tr>
+<tr><td>3.1</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L198"><code>odds_gt_flat_iff</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L198"><code>Proofs/Odds/CurvedOdds.lean</code>, line 198</a></td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td></td></tr>
+<tr><td>3.1</td><td><a class="wc" href="../../freeze_cores/proved/OddsCore_codex.lean"><code>div_sum_lt_div_sum_iff</code></a></td><td><a class="wc" href="../../freeze_cores/proved/OddsCore_codex.lean"><code>freeze_cores/proved/OddsCore_codex.lean</code></a>, line 28 (index repository, working copy)</td><td><span class="pill vr">VERIFIED, NOT REVIEWED</span></td><td>the core of DERIVE-ODDS&#x27;s C1-G; plan/FROZEN.json: verified 4 December 2026, 18:03 PST</td></tr>
+<tr><td>3.1</td><td><a class="wc" href="../../freeze_cores/proved/OddsCore_codex.lean"><code>sqrt_det_eq_sqrt_det_inv_mul_mul</code></a></td><td><a class="wc" href="../../freeze_cores/proved/OddsCore_codex.lean"><code>freeze_cores/proved/OddsCore_codex.lean</code></a>, line 55 (index repository, working copy)</td><td><span class="pill vr">VERIFIED, NOT REVIEWED</span></td><td>the core of DERIVE-ODDS&#x27;s VOL-SPLIT; plan/FROZEN.json: verified 4 December 2026, 18:03 PST</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L300"><code>centre_eq_odds_mean</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L300"><code>Proofs/Odds/CurvedOdds.lean</code>, line 300</a></td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td></td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L306"><code>offset_eq</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L306"><code>Proofs/Odds/CurvedOdds.lean</code>, line 306</a></td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td></td></tr>
+<tr><td>3.2</td><td><code class="np">filtered_mean</code></td><td><code>collapse/collapse-from-observation/CollapseFromObservation/Momentum.lean</code>, line 161 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>patterns root, certified module; no independent review</td></tr>
+<tr><td>3.2</td><td><a class="wc" href="../../freeze_cores/Round3_LocalFactorCore.lean"><code>offset_zero_on_region_iff_factor_const</code></a></td><td><a class="wc" href="../../freeze_cores/Round3_LocalFactorCore.lean"><code>freeze_cores/Round3_LocalFactorCore.lean</code></a>, line 62 (index repository, working copy)</td><td><span class="pill fz">FROZEN</span></td><td>force-electrostatic-overlap&#x27;s LF-2; its derivation checked and fixed; Lean proof to come</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L359"><code>no_curvature_no_offset</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L359"><code>Proofs/Odds/CurvedOdds.lean</code>, line 359</a></td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>an instance (a mirror-symmetric wave)</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L371"><code>favours_higher_factor</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L371"><code>Proofs/Odds/CurvedOdds.lean</code>, line 371</a></td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>an instance (a mirror-symmetric wave)</td></tr>
+<tr><td>3.2</td><td><code class="ml">Finset.centerMass_mem_convexHull</code></td><td>Mathlib</td><td><span class="pill ml">MATHLIB</span></td><td>Mathlib.Analysis.Convex.Combination</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>Proofs/General/Scale.lean</code>, line 432</a></td><td><span class="pill fixed">PROVED</span></td><td>REV-9, REV-10, its corrections applied</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L747"><code>carrier_at_place</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L747"><code>Proofs/General/Motion.lean</code>, line 747</a></td><td><span class="pill fixed">PROVED</span></td><td>REV-10, its corrections applied</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L716"><code>joined_rods_from_bridge</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L716"><code>Proofs/General/Scale.lean</code>, line 716</a></td><td><span class="pill fixed">PROVED</span></td><td>REV-10, its corrections applied</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L139"><code>held_volume_factor</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L139"><code>Proofs/Odds/CurvedOdds.lean</code>, line 139</a></td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td></td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L411"><code>held_odds_eq_clock_odds</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L411"><code>Proofs/Odds/CurvedOdds.lean</code>, line 411</a></td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>an instance (w = 1/f place by place)</td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330"><code>clockStep_from_conservation</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330"><code>Proofs/General/Clock.lean</code>, line 330</a></td><td><span class="pill fixed">PROVED</span></td><td>REV-10, its corrections applied</td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>force_on_every_carrier</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>Proofs/General/FieldEquations.lean</code>, line 1655</a></td><td><span class="pill fixed">PROVED</span></td><td>REV-13, its corrections applied</td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1007"><code>free_path</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1007"><code>Proofs/General/FieldEquations.lean</code>, line 1007</a></td><td><span class="pill fixed">PROVED</span></td><td>REV-10, its corrections applied</td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L607"><code>acc_of_candidates</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L607"><code>Proofs/Odds/CurvedOdds.lean</code>, line 607</a></td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td></td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L615"><code>acceleration_candidate_grid</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L615"><code>Proofs/Odds/CurvedOdds.lean</code>, line 615</a></td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td></td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L649"><code>acceleration_candidate_held</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L649"><code>Proofs/Odds/CurvedOdds.lean</code>, line 649</a></td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td></td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L666"><code>hold_of_clock_step</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L666"><code>Proofs/Odds/CurvedOdds.lean</code>, line 666</a></td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td></td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L677"><code>acceleration_candidate_held_eq_hold</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L677"><code>Proofs/Odds/CurvedOdds.lean</code>, line 677</a></td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td></td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L387"><code>law_from_point_amount</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L387"><code>Proofs/General/Source.lean</code>, line 387</a></td><td><span class="pill fixed">PROVED</span></td><td>REV-10, its corrections applied</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L654"><code>conserved_iff_clock_curvature_totals</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L654"><code>Proofs/General/FieldEquations.lean</code>, line 654</a></td><td><span class="pill fixed">PROVED</span></td><td>REV-10, its corrections applied</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L544"><code>point_amount_integral_identity</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L544"><code>Proofs/General/Clock.lean</code>, line 544</a></td><td><span class="pill fixed">PROVED</span></td><td>REV-13, its corrections applied</td></tr>
+<tr><td>3.6</td><td><code class="ml">IsLocalMin.fderiv_eq_zero</code></td><td>Mathlib</td><td><span class="pill ml">MATHLIB</span></td><td>Mathlib.Analysis.Calculus.LocalExtr.Basic</td></tr>
+<tr><td>3.6</td><td><code class="np">bounded_overlap_excludes_inverse</code></td><td><code>forces/Forces/Projection.lean</code>, line 251 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>patterns root; no independent review</td></tr>
+</table>
+<p>This page's own statements, none written yet:</p>
+<table id="s5-tocome">
+<tr><th>Card</th><th>Lean name</th><th>Status</th></tr>
+<tr><td>F-2</td><td><a class="tcl" href="#card-F-2"><code>odds_centre_offset_every_wave</code></a></td><td><span class="pill tc">TO COME</span></td></tr>
+<tr><td>C2</td><td><a class="tcl" href="#card-C2"><code>local_factor_is_inverse_clock</code></a></td><td><span class="pill tc">TO COME</span></td></tr>
+<tr><td>F-5</td><td><a class="tcl" href="#card-F-5"><code>acceleration_zero_where_clock_least</code></a></td><td><span class="pill tc">TO COME</span></td></tr>
+<tr><td>F-4</td><td><a class="tcl" href="#card-F-4"><code>acceleration_from_offset</code></a></td><td><span class="pill tc">TO COME</span></td></tr>
+<tr><td>F-6</td><td><a class="tcl" href="#card-F-6"><code>overlap_gives_clock_rate</code></a></td><td><span class="pill tc">TO COME</span></td></tr>
+</table>
+
+<h3 id="s5-gaps">The gaps, and the plan to close each</h3>
+<table>
+<tr><th>Gap</th><th>What is missing</th><th>Plan, and its holder</th></tr>
+<tr><td>a2 · F-2</td><td>The derivation of 3.2 (iii) for every wave, and the Lean of (i) to (iv) in this document's root.</td><td>DERIVE-OFFSET (template T1), then its independent check (T2), then the freeze and the Lean writer; one physics derivation each for F-2, C2, F-5. Holder: this document.</td></tr>
+<tr><td>a3 · C2</td><td>The call chain from the joined rulers to the volume factor: <code>joinedRods (1/f) n</code> as <code>heldMetric (f²) n</code>, and the types.</td><td>Check the identity of the two maps and write at most one joining lemma. Holder: this document.</td></tr>
+<tr><td>a4 · the limit on the clock step</td><td>The input <code>hlog</code> (the second paper's premise 3) in the on-file limit.</td><td>Replace it by <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330"><code>clockStep_from_conservation</code></a>, and check that g (= f·w) and the limit −g are Document 6's −a read on the platform's own rulers. Holder: this document.</td></tr>
+<tr><td>a5 · DERIVE-ACC</td><td>P-LOCAL-READ, P-SPREAD-TICK and P-TICK2, each UNTRACED; the exact difference from the target at a finite spread.</td><td>P-LOCAL-READ from A3.2 (a reading belongs to the observer who makes it); P-SPREAD-TICK as the constraint that the offset route give Document 6's −a; P-TICK2 from registry 2.3 with A3.4, as far as the mathematics goes; the difference at a finite spread stated, not hidden. Holder: this document.</td></tr>
+<tr><td>a8 · reviews</td><td>No independent review of the called Lean that is "proved, review pending" (CurvedOdds' general theorems, OddsForm, OddsJoin, <code>filtered_mean</code>), and no physics derivation of CurvedOdds.</td><td>One independent review each (template T5), and the physics derivations (T6). Holder: the project manager's queue.</td></tr>
+<tr><td>b2 · F-4</td><td>How a collapse's outcome enters the motion carried to the next.</td><td>Not yet understood (<a href="#s7-4">7.4</a>); the derivation states what the mathematics gives under each reading once the author's hint is on file.</td></tr>
+<tr><td>b1, b3 · F-6</td><td>Which quantity the overlap is; whether this document derives H-P (L1) from the waves.</td><td>Not yet understood (<a href="#s7-4">7.4</a>); under reading (i) of b1 a reading of Document 6's superposition over the wave can be written now, resting still on L1.</td></tr>
+</table>
+<p class="small">Order of the Lean to write (list (c)): F-2, then C2, then F-5 (each can be frozen now), then F-4 (after b2 and a5), then F-6 (after b1 and b3), in the gemini root, after its current Lean writer has finished.</p>
+</section>
+<section id="s6">
+<h2>6 · Definitions</h2>
+<table>
+<tr><th>Object</th><th>Definition</th><th>Where it is defined</th></tr>
+<tr><td>option i, ι</td><td>A cell of the flat reference of the calculation, a set of places labelled by the chart of the observer of the calculation; ι is a finite set of options. What an option is in general is Granularity's (GRN-OPT, "to define").</td><td>DERIVE-ODDS 2.1</td></tr>
+<tr><td>the flat reference E</td><td>The chart of the calculation: a real vector space of labels, the domain of an integral, never a reading.</td><td>DERIVE-ODDS 2.1; RC-1</td></tr>
+<tr><td>share p<sub>i</sub></td><td>The wave's own share of option i: p ≥ 0, Σp &gt; 0.</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L106"><code>odds</code></a></td></tr>
+<tr><td>local factor w<sub>i</sub></td><td>The physical volume per unit volume of the flat reference at option i, √det h<sub>i</sub> for the local rulers h<sub>i</sub>.</td><td>DERIVE-ODDS 2.1</td></tr>
+<tr><td>odds</td><td>odds<sub>i</sub> = p<sub>i</sub>w<sub>i</sub>/Σ<sub>j</sub>p<sub>j</sub>w<sub>j</sub>: the Collapse's odds on the premises of 3.1.</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L106"><code>odds</code></a>; <code>wf-born-rule</code></td></tr>
+<tr><td>own centre c(p)</td><td>Σp<sub>i</sub>x<sub>i</sub>/Σp<sub>i</sub>.</td><td><code>ownCentre</code> (<a class="wc" href="../../freeze_cores/Round3_LocalFactorCore.lean"><code>offset_zero_on_region_iff_factor_const</code></a>'s file)</td></tr>
+<tr><td>centre of the odds</td><td>centre(p, w) = Σp<sub>i</sub>w<sub>i</sub>x<sub>i</sub>/Σp<sub>i</sub>w<sub>i</sub>, the mean place under the odds.</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L297"><code>centre</code></a>; <code>oddsCentre</code></td></tr>
+<tr><td>offset</td><td>centre(p, w) − c(p). In the author's words, a force is this offset.</td><td>3.2</td></tr>
+<tr><td>E<sub>p</sub>[w], Cov<sub>p</sub>(x, w)</td><td>E<sub>p</sub>[w] = Σp<sub>i</sub>w<sub>i</sub>/Σp<sub>i</sub>; Cov<sub>p</sub>(x, w) = E<sub>p</sub>[w x] − E<sub>p</sub>[w]·c(p).</td><td><code class="np">mean</code>, <code class="np">cov</code> with P₀ = p/Σp</td></tr>
+<tr><td>clock rate f</td><td>The rate of the clock of the observer on a platform at a place, as a share of the rate of A's clock; f → 1 at infinite distance.</td><td>Document 6, 3.1</td></tr>
+<tr><td>A</td><td>The observer at infinite distance, the reference of every reading converted into A's units.</td><td>Document 6</td></tr>
+<tr><td>W, Γ</td><td>W(P → Q) = ∫ w ds from P to Q, the integral of f · dr between the places, with ln(f<sub>Q</sub>/f<sub>P</sub>) = W/C²; Γ(P, Q) = f<sub>P</sub>/f<sub>Q</sub> = exp(−W/C²), the bridge's factor.</td><td>Document 6, 3.3 (i); <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a></td></tr>
+<tr><td>a, g</td><td>a = C²∇ln f, the holding acceleration of the observer on a platform (Document 6, 3.5 (ii)); g = f·w, with C²∇ₓf = g (Document 6, 3.1 (i)).</td><td>Document 6</td></tr>
+<tr><td>joined rulers h</td><td>h = 1 + (Γ² − 1) n⊗n where the family carrying the reference's energy factor shares a time with the observers on platforms (<code>hw</code>).</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L660"><code>joinedRods</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L716"><code>joined_rods_from_bridge</code></a></td></tr>
+<tr><td>surface of equal clock rate S(θ), U(θ), ā(θ), r(θ), m(θ)</td><td>S(θ) the surface where f = θ, U(θ) the region it bounds, ā(θ) the mean holding acceleration over it, r(θ) its area radius, m(θ) = 𝓜<sub>inside</sub>(U(θ))/θ the amount inside as the observers on S(θ) read it.</td><td>Document 6, 3.1 (vi)</td></tr>
+<tr><td>𝓜</td><td>The complete amount of energy, every form added in once, every potential energy included, the same at every moment (A3.1).</td><td>Document 6; GR_PROMPT 4</td></tr>
+<tr><td>the spread, the tick τ</td><td>The spread: the wave's root-mean-square distance from its own centre, s·σ in the on-file limit. The tick τ: the time between successive collapses, NOT FIXED (the Collapse's TM-5).</td><td>CurvedOdds, ODDS-5; the object file of the Collapse</td></tr>
+<tr><td>C</td><td>The speed of light, exact by the definition of the metre.</td><td>SI</td></tr>
+<tr><td>the overlap</td><td>No definition in mathematics yet: “"The overlap" has no definition in math yet (T-30)” (<code>FIELDS.md</code>). Two readings are on file (b1, <a href="#s7-4">7.4</a>).</td><td>—</td></tr>
+</table>
+</section>
+<section id="s7">
+<h2>7 · Everything else</h2>
+
+<h3 id="s7-1">7.1 The derivation in outline, with its carriers</h3>
+<ol>
+<li><b>The odds.</b> On P-AA-SAMPLE (or REGION-ACTION with the chance premises) and P-WAVE-KEPT, the Collapse's odds are p·w/Σp·w, and the odds of an option rise exactly when its physical volume grows by a larger ratio than the total (3.1; <code>wf-born-rule</code>, DERIVE-ODDS, checked).</li>
+<li><b>The offset.</b> The centre of the odds is the mean place under p·w; its distance from the wave's own centre is Cov<sub>p</sub>(x, w)/E<sub>p</sub>[w] for every wave in every real vector space of places (3.2 (i), <code class="np">filtered_mean</code>); it is zero where the factor is the same at every place the wave reaches (3.2 (ii); LF-2, frozen) and never leaves the convex hull of those places (3.2 (iv); LF-10, checked).</li>
+<li><b>The factor.</b> From the conservation laws alone (A3.1, A3.2), Document 6 derives the clock step and the bridge; where the family carrying A's energy factor shares a time with the observers on platforms, the rulers are h = 1 + (Γ² − 1) n⊗n with Γ = 1/f, so w = √det h = 1/f (3.3). The odds lean toward the slower clock.</li>
+<li><b>The target.</b> Document 6 derives, again from the conservation laws, the acceleration −a of a probe let go at rest relative to a platform, a = C²∇ln f (3.4, target).</li>
+<li><b>The step.</b> On P-TICK2, P-SPREAD-TICK and P-LOCAL-READ, the offset route's acceleration tends to −C²f′ as the spread goes to zero, for every finite wave (on file); its identification with −a (a4) and the step itself (b2) are owed. Here the route stops.</li>
+<li><b>Past the step.</b> Where the step holds, the inverse square on every surface of equal clock rate is Document 6's law (T) (3.5), and the acceleration is finite everywhere and zero at every local minimum of f (3.6).</li>
+</ol>
+
+<h3 id="s7-2">7.2 What Document 6 already carries, and what needs the overlap</h3>
+<table>
+<tr><th>Point</th><th>Carried by Document 6's general Lean today</th><th>Needs the overlap or the odds</th></tr>
+<tr><td>2.1</td><td>no (the Collapse's odds)</td><td><code>wf-born-rule</code> (called)</td></tr>
+<tr><td>2.2</td><td>no</td><td>F-2 (mathematics; no overlap needed for the formula)</td></tr>
+<tr><td>2.3</td><td>the factor Γ = 1/f: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L747"><code>carrier_at_place</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L716"><code>joined_rods_from_bridge</code></a></td><td>that the overlap makes it: b1, b3 (F-6)</td></tr>
+<tr><td>2.4</td><td>the target −a (3.5 (ii)); the clock step that replaces premise 3 (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330"><code>clockStep_from_conservation</code></a>)</td><td>the step from offset to acceleration: b2 (F-4)</td></tr>
+<tr><td>2.5</td><td>all of it (law (T), on L1 HINT and L5 OBSERVED)</td><td>nothing, once 2.4 stands</td></tr>
+<tr><td>2.6</td><td>the class (f with two continuous derivatives)</td><td>nothing; F-5 is calculus</td></tr>
+<tr><td>equal fall</td><td>3.1 (ii): the same holding force per unit rest amount for every body (from A3.2)</td><td>the offset route's own equal fall: 3.4's limit; at a finite spread, open (a5)</td></tr>
+</table>
+<p>So Part I already gives every value of gravity's force that this page states. "From the overlap" adds a second, independent route through the Collapse (2.1 to 2.4) and, if b3 says so, a derivation of L1 (H-P) from the waves.</p>
+
+<h3 id="s7-3">7.3 Worked examples and toy calculations</h3>
+<p>None. The page carries no worked example and no toy calculation (W = 0, T = 0). The author (3 December 2026): “My expectation is we will ONLY include specific toy calculations of worked examples once the thoery is completed.” The pictures of Section 1 draw chosen cases and carry nothing. Common specific cases on file, each an instance of a general statement here, with no proof of its own:</p>
+<ul class="plain">
+<li><code>odds_greater_in_curved_space</code>: its last conjuncts are SPECIFIC (a round arrangement, places named by L, though there is no difference between inside and outside L) and class-limited (a mirror-symmetric wave); its general content is 3.1, and F-2 with C2 is the general form of the rest.</li>
+<li><code>curved_odds_gt_flat</code>, <code>curved_odds_strictMono</code>, <code>curved_region_odds_gt_flat</code>, <code>slower_clock_greater_odds</code>, <code>slower_clock_odds_rise</code>, <code>held_rulers_favour_slower_clock</code>: instances of 3.1 (factor 1 off an option or a set; w = 1/f).</li>
+<li><code>no_overlap_no_force</code>, <code>favours_higher_weight</code>, <code>no_curvature_no_offset</code>, <code>favours_higher_factor(_strict)</code>, <code>two_point_offset(_clock)</code>: instances of 3.2.</li>
+<li><code>fdrClock_le</code>, <code>fdrClock_lt</code>, <code>offset_toward_body(_strict)</code>: a round arrangement and places named by L; the general form is F-2 with C2, and there is no difference between inside and outside L.</li>
+<li><code>offset_first_order(_clock)</code>, <code>acceleration_candidate_*</code>: cited only as limits, never as a value at a finite spread; the general form is F-4.</li>
+<li><code>bodyDeficit*</code>, <code>bodyForce_bound</code>, <code>round_overlap_slope</code>, <code>radialOverlap</code>, <code>radial_shell_average</code>: round arrangements with terms in G dropped; the general form is F-5 with 3.2 (iv).</li>
+<li><code>skew_away</code>, <code>one_condition</code>: an overlap at a collapse; the momentum document's obligation, not this page's.</li>
+</ul>
+
+<h3 id="s7-4">7.4 What is not yet understood</h3>
+<div class="nyu" id="nu-b1"><b>b1 · Which quantity the overlap is.</b> “"The overlap" has no definition in math yet (T-30)” (<code>FIELDS.md</code>); the Geometry is to hold it as a quantity (WHO_HOLDS_WHAT, item 22). On file it names two different quantities. (i) The overlap of a body's wave with the clock-rate deficit the other bodies make: ∫p<sub>A</sub>(x)·u<sub>B</sub>(x) d³x, with u<sub>B</sub> body B's term in Document 6's superposition 1 − f = Σu<sub>j</sub> (<a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r61-vii">3.1 (vii)</a>); with flat rulers its kernel is 1/|x − y|, and the step from this overlap to the clock rate is Document 6's superposition read over the wave, which can be written now and still rests on L1. (ii) The share the waves have at the same places, ρ = Σp<sub>A</sub>p<sub>B</sub> (the momentum Lean's <code>overlapShare</code>), which depends only on where the waves are present together and from which no file gives a clock rate. Which of these, or (ii) at contact and (i) between separated bodies, the page's title means is not yet understood. The author (23 November 2026): “It's the curvature of the overlap, and the m3,1 between the two particle, not the particle itself.”</div>
+<div class="nyu" id="nu-b2"><b>b2 · How a collapse's outcome enters the motion carried to the next.</b> When an outcome lands off the place the carried motion predicted (the offset), whether that displacement also enters the motion carried to the collapse after next, or each collapse starts again from the carried motion alone, is not yet understood. With the first reading a steady offset adds up to a steady change of speed, acc = offset/τ² (P-TICK2), and asking for Document 6's −a fixes the ratio of the spread to the tick in the limit; with the second, a steady offset gives a steady drift offset/τ, which does not give −a for a body let go, and the two routes would then differ, which would be reported as an alarm. Where it stops on file: the Collapse's M-6 and TM-5, NOT FIXED; <code>ODDS_CurvedOdds.md</code> §6, item 1. The author (30 November 2026): “When we collapse at t, we also collapse at t+1, t-1, etc. This allows collapse to know where to use as a center of mass for t+1. Otherwise, there's no way to encode motion in the geometry.”</div>
+<div class="nyu" id="nu-b3"><b>b3 · Whether this page derives H-P from the waves.</b> Document 6 derives the law each observer writes from the conservation laws with L1 (H-P: the curvature inside a region is determined by the complete amount inside it, by one function for every arrangement and every bounded region) on its law list as a HINT. Whether the matter's waves make the curvature, so that law (T) no longer rests on a HINT, or whether this page takes law (T) as it stands and leaves that to <code>unify-gravity</code>, is not yet decided; nothing on file carries the first. The author (23 November 2026): “It might be cool to show that the wave function of the matter in m,3,1 causes the curvature.” And: “Once we have that, we can show how the force comes out of the overlaps.”</div>
+<div class="nyu" id="nu-fs"><b>The offset route at a finite spread.</b> On P-TICK2 the acceleration at a finite spread is Cov<sub>p</sub>(x, 1/f)/(τ²E<sub>p</sub>[1/f]), which holds the shares p; its exact difference from −a is owed (a5).</div>
+<div class="nyu" id="nu-7"><b>Existence of the clock rate.</b> Whether every distribution of bounded density has a positive clock rate in Document 6's class (<a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#nu7">NU-7</a>); uniqueness for given rulers is derived there.</div>
+<p><b>Derivation tasks, not questions.</b> The odds' premises P-AA-SAMPLE, P-WAVE-KEPT and the chance premises are <code>wf-born-rule</code>'s tasks (THEORY_COMMON 2a). Where <code>hw</code> fails, the lengths between the wave's places are the rulers' derivation by the author's method, the integral of f · dr taken step by step with the arrangement modelled as point amounts whose setup changes at each step, carried as far as the mathematics goes. The author (3 December 2026): “We already showed this, it's just f dot dr.”</p>
+
+<h3 id="s7-5">7.5 The premise table</h3>
+<table>
+<tr><th>Premise</th><th>Label</th><th>What rests on it here</th></tr>
+<tr><td>A3.1: every form of energy added in once, the complete amount 𝓜 the same at every moment</td><td>DEFINITION (axiom)</td><td>the clock step, law (T) (3.4, 3.5, through Document 6)</td></tr>
+<tr><td>A3.2: a reading belongs to the observer who makes it; E read at a place is f·E in A's units</td><td>DEFINITION (axiom)</td><td>the clock step, the bridge (3.3, 3.4); P-LOCAL-READ's derivation (a5)</td></tr>
+<tr><td>A3.3: each observer's law holds the amount as that observer reads it</td><td>DEFINITION (axiom)</td><td>law (T) (3.5)</td></tr>
+<tr><td>A3.4: momentum is conserved at every moment, and every change acts at once</td><td>DEFINITION (axiom)</td><td>each offset acts at once (3.4); P-TICK2's derivation (a5)</td></tr>
+<tr><td>P-AA-SAMPLE, or REGION-ACTION with the three chance premises</td><td>UNTRACED</td><td>the odds formula (3.1)</td></tr>
+<tr><td>P-WAVE-KEPT (OWN-ON-RULERS in readings)</td><td>UNTRACED</td><td>the other bodies enter the odds through w (3.1)</td></tr>
+<tr><td>a force is the offset of the centre of the odds (principle F1)</td><td>HINT (the author, 30 November 2026)</td><td>reading 3.2's offset as a force</td></tr>
+<tr><td><code>hw</code>: the shared time</td><td>the class of <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L716"><code>joined_rods_from_bridge</code></a></td><td>one reference over the wave's places, w = 1/f (3.3)</td></tr>
+<tr><td>L6, premise 4: an observer in free motion keeps the rulers of the observer who let it go</td><td>HINT</td><td>the reading of h as the platforms' rulers (3.3)</td></tr>
+<tr><td>L2, special relativity at a place</td><td>IMPORT, reduced to its anchors</td><td>the carrier's rulers (3.3), the force on a carrier (3.4)</td></tr>
+<tr><td>L10: the force of the arrangement on a body is the same whatever else acts on it</td><td>UNTRACED</td><td>the held box in the target (3.4)</td></tr>
+<tr><td>L1, H-P</td><td>HINT</td><td>calling law (T) the law (3.5)</td></tr>
+<tr><td>L5, the law of gravity at infinite distance</td><td>OBSERVED</td><td>the constant G (3.5)</td></tr>
+<tr><td>P-TICK2</td><td>UNTRACED</td><td>reading the offset as an acceleration (3.4)</td></tr>
+<tr><td>P-SPREAD-TICK</td><td>UNTRACED; HINT behind it</td><td>the factor C² in the limit (3.4)</td></tr>
+<tr><td>P-LOCAL-READ</td><td>UNTRACED</td><td>the held reading of the limit (3.4)</td></tr>
+<tr><td>premise 3 of the second paper (<code>hlog</code>)</td><td>IMPORT (the audit's W2), to be replaced (a4)</td><td>the name −g of the on-file limit (3.4)</td></tr>
+<tr><td>the moment: a named time</td><td>HINT (Document 5, Theorem T)</td><td>Document 6's statements "at every moment"; this page's statements are for arrangements that do not change in time</td></tr>
+</table>
+
+<h3 id="s7-6">7.6 The law list</h3>
+<table>
+<tr><th>Law</th><th>Label</th><th>Used here?</th></tr>
+<tr><td>law (T): K(V) = G·𝓜<sub>inside</sub>(V) on every bounded region</td><td>DERIVED as the condition of A3.3 per region; L1 HINT for calling it the law</td><td>3.5, through Document 6</td></tr>
+<tr><td>H-P (L1)</td><td>HINT</td><td>3.5, through law (T)</td></tr>
+<tr><td>special relativity at a place (L2)</td><td>IMPORT, reduced</td><td>3.3, 3.4, through Document 6</td></tr>
+<tr><td>the law of gravity at infinite distance (L5)</td><td>OBSERVED</td><td>3.5</td></tr>
+<tr><td>P-TICK2, read as a law of motion of offsets</td><td>UNTRACED</td><td>3.4, named in each place it enters</td></tr>
+<tr><td>the geodesic postulate and the equality of fall</td><td>IMPORT, comparison side only</td><td>no (E1)</td></tr>
+<tr><td>a point source with k/d² down to zero distance</td><td>IMPORT</td><td>no (E2)</td></tr>
+<tr><td>F = −dU/dd, a force as the slope of a pair energy</td><td>IMPORT</td><td>no (E3)</td></tr>
+<tr><td>F = ma</td><td>IMPORT</td><td>no (E4)</td></tr>
+</table>
+<p>The unreviewed laws and imports this page rests on: L1 (HINT), L2 (IMPORT, reduced), L6 (HINT), L10 (UNTRACED), and, in the on-file limit only, premise 3 of the second paper (IMPORT, to be replaced by Document 6's clock step, a4).</p>
+
+<h3 id="s7-7">7.7 The line with <code>unify-gravity</code></h3>
+<p>This page shows only that gravity's force flows from the Collapse's odds on the curvature (2.1 to 2.6). Left to "The complete quantum theory of gravity", by the scope on file for it: quantum states in gravity; the overlap of bodies beyond a collapse (with <code>momentum</code>); gravitational waves; causal boundaries, through Documents 10 and 11; and, unless b3 says otherwise, that the matter's waves make the curvature.</p>
+
+<h3 id="s7-8">7.8 Set aside by the author's word</h3>
+<ul class="plain">
+<li>The rulers at a body's centre. The author (3 December 2026): “You can make a note that we have a manuscript in the works to explain this. We'll release the manuscript in the next 10 days.”</li>
+<li>Worked examples with numbers (7.3).</li>
+<li>How the Collapse works (Section 1). The page derives odds and offsets, never the workings.</li>
+<li>Where a potential energy's rest-energy equivalent sits. The author (3 December 2026): “For now, we don't know how the universe encodes the rest energy.”</li>
+<li>The first paper: never opened and never cited.</li>
+</ul>
+
+<h3 id="s7-9">7.9 What this page does not carry from the older page</h3>
+<p>An older page on forces as overlaps was published on 3 December 2026 and taken down the same morning with five other pages. The author (3 December 2026): “This is unfortunate. We smuggled in Einstein's math again. We need to correct this so that it is fully carried.” This page carries none of its steps that took something from general relativity: the clock of a round arrangement outside L used as every platform's clock (here 3.3 holds for every arrangement, with no L in any hypothesis: there is no difference between inside and outside L); the second paper's premise 3 as a step (here named, labelled IMPORT and owed a replacement, a4); the sum over bodies with point amounts carried past where it was derived; expansions in G and in the spread (here 3.2, 3.3 and 3.6 are exact); a premise inside a Lean statement; the force as the slope of a pair energy (E3).</p>
+</section>
+<section id="appxA">
+<h2>Appendix A · Objections, and the place on this page that answers each</h2>
+<p class="small">Each objection is stated in its objector's words, in quotation marks; none of them is ours. Every review of this page starts from this list.</p>
+<div id="A1"><p class="obj">A1. "The acceleration a = C²∇ln f is general relativity's geodesic equation under another name."</p><p>The target is Document 6's, derived from the conservation laws (A3.1, A3.2, A3.4) with special relativity at a place (L2, IMPORT, reduced) and L10 (UNTRACED) named; no formula of general relativity is a premise (<a href="#p3-4">3.4</a>; E1).</p></div>
+<div id="A2"><p class="obj">A2. "The factor 1/f is the radial component of Schwarzschild's metric."</p><p>It is the volume factor of the joined rulers from the bridge, for every arrangement where <code>hw</code> holds, from the conservation laws; no solution of Einstein's equations enters, and no hypothesis names L: there is no difference between inside and outside L (<a href="#p3-3">3.3</a>).</p></div>
+<div id="A3"><p class="obj">A3. "The offset is only shown for symmetric waves."</p><p>3.2 (i) holds for every finite wave in every real vector space of places; the mirror-symmetric results are instances (<a href="#p3-2">3.2</a>).</p></div>
+<div id="A4"><p class="obj">A4. "The offset is only known to first order in the spread."</p><p>3.2 (i) is exact at every spread. Only 3.4's statements on file are limits, and they are cited as limits, never as a value at a finite spread; the exact form at a finite spread is written in 3.4 (<a href="#p3-4">3.4</a>, <a href="#nu-fs">7.4</a>).</p></div>
+<div id="A5"><p class="obj">A5. "A source of gravity must give an unbounded force at zero distance."</p><p>The offset never leaves the wave's places, and a is finite on Document 6's class (<a href="#p3-2">3.2 (iv)</a>, <a href="#p3-6">3.6</a>; E2).</p></div>
+<div id="A6"><p class="obj">A6. "A force has to be minus the gradient of an energy."</p><p>No energy enters 3.2; the force here is the offset (E3).</p></div>
+<div id="A7"><p class="obj">A7. "Without F = ma you cannot get an acceleration from an offset."</p><p>F = ma is used nowhere; the step is named as not yet understood (b2), and P-TICK2 is labelled UNTRACED wherever it enters (E4; <a href="#nu-b2">7.4</a>).</p></div>
+<div id="A8"><p class="obj">A8. "The odds p·w are assumed, so everything after them is assumed."</p><p>The odds' premises are named and labelled UNTRACED; they are derivation tasks of <code>wf-born-rule</code>; 3.2 holds for every factor as mathematics; and what the mathematics gives without P-WAVE-KEPT is written (<a href="#p3-1">3.1</a>).</p></div>
+<div id="A9"><p class="obj">A9. "Equal fall is assumed."</p><p>Document 6 derives the same holding force per unit rest amount for every body from A3.2; the offset route's limit is the same for every finite wave; at a finite spread the question is open and named (<a href="#s7-2">7.2</a>; E1).</p></div>
+<div id="A10"><p class="obj">A10. "The rulers of an arrangement that is not round are unknown, so w = 1/f fails there."</p><p>3.3 holds at every place where <code>hw</code> holds, for every arrangement; at every place, against the carrier passing it, the factor is 1/f along and 1 across; joining the places elsewhere is the rulers' derivation by the integral of f · dr (<a href="#p3-3">3.3</a>, <a href="#s7-4">7.4</a>).</p></div>
+</section>
+
+<section id="appxB">
+<h2>Appendix B · What is shown, and what is not yet shown</h2>
+<table>
+<tr><th>Point</th><th>Shown, with its carrier</th><th>Not yet shown</th></tr>
+<tr><td>2.1</td><td>the odds formula on its premises; the comparison with the flat share; the general comparison of any arrangement of curvature with any other (3.1)</td><td>P-AA-SAMPLE or REGION-ACTION, P-WAVE-KEPT (UNTRACED; <code>wf-born-rule</code>'s tasks)</td></tr>
+<tr><td>2.2</td><td>(i) for every wave (<code class="np">filtered_mean</code>, proved, not public); (ii) as LF-2, frozen; (iv), derived and checked (LF-10)</td><td>(iii) in general and the Lean of F-2 (a2)</td></tr>
+<tr><td>2.3</td><td>w = 1/f where <code>hw</code> holds (proved pieces; checked derivations)</td><td>the call chain C2 (a3); that the overlap makes the factor (b1, b3)</td></tr>
+<tr><td>2.4</td><td>the target −a (Document 6); the limit −C²f′ on three UNTRACED premises</td><td>the step from offset to acceleration (b2); the clock step in place of premise 3 (a4); the finite spread (a5)</td></tr>
+<tr><td>2.5</td><td>Document 6's relation on every surface of equal clock rate</td><td>its identification with the offset route (b2)</td></tr>
+<tr><td>2.6</td><td>continuity, and zero at every local minimum (mathematics; Mathlib); the bound of (iv)</td><td>F-5's Lean; existence of the clock rate for every distribution (NU-7)</td></tr>
+</table>
+</section>
+
+<section id="appxC">
+<h2>Appendix C · The Lean statements cited</h2>
+<p class="small">Every cited declaration, copied character for character from its file by the build (<code>tools/build.py</code>): a theorem from its keyword to the ":=" that opens its proof, a definition whole. Docstrings are not printed: they are the library's narrative and carry nothing. 35 declarations are listed in the build; Mathlib's are named only.</p>
+<h3 id="cg-31">Point 3.1 · One odds on curved space</h3>
+<div class="card" id="c-odds"><h4><code>odds</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L106"><code>Proofs/Odds/CurvedOdds.lean</code>, line 106</a></p><pre class="src">noncomputable def odds (p w : ι → ℝ) (i : ι) : ℝ := p i * w i / ∑ j, p j * w j</pre></div>
+<div class="card" id="c-odds_eq_share_of_physical_volume"><h4><code>odds_eq_share_of_physical_volume</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L119"><code>Proofs/Odds/CurvedOdds.lean</code>, line 119</a></p><pre class="src">theorem odds_eq_share_of_physical_volume (P vol p w : ι → ℝ) (V : ℝ) (hV : 0 &lt; V)
+    (hsample : UniformPhysVolSampling P vol) (hvol : PhysVolOfOption V p w vol) :
+    ∀ i, P i = odds p w i</pre></div>
+<div class="card" id="c-odds_gt_flat_iff"><h4><code>odds_gt_flat_iff</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L198"><code>Proofs/Odds/CurvedOdds.lean</code>, line 198</a></p><pre class="src">theorem odds_gt_flat_iff (p w : ι → ℝ) (i : ι) (hp : 0 &lt; p i) (hP : 0 &lt; ∑ j, p j)
+    (hPW : 0 &lt; ∑ j, p j * w j) :
+    p i / ∑ j, p j &lt; odds p w i ↔ (∑ j, p j * w j) / ∑ j, p j &lt; w i</pre></div>
+<div class="card" id="c-div_sum_lt_div_sum_iff"><h4><code>div_sum_lt_div_sum_iff</code></h4><p class="gl">theorem · <span class="pill vr">VERIFIED, NOT REVIEWED</span> · the core of DERIVE-ODDS&#x27;s C1-G; plan/FROZEN.json: verified 4 December 2026, 18:03 PST · <a class="wc" href="../../freeze_cores/proved/OddsCore_codex.lean"><code>freeze_cores/proved/OddsCore_codex.lean</code></a>, line 28 (index repository, working copy)</p><pre class="src">theorem div_sum_lt_div_sum_iff {ι : Type*} [Fintype ι] (a a&#x27; : ι → ℝ) (i : ι)
+    (hai : 0 &lt; a i) (hA : 0 &lt; ∑ j, a j) (hA&#x27; : 0 &lt; ∑ j, a&#x27; j) :
+    a i / ∑ j, a j &lt; a&#x27; i / ∑ j, a&#x27; j ↔ (∑ j, a&#x27; j) / (∑ j, a j) &lt; a&#x27; i / a i</pre></div>
+<div class="card" id="c-sqrt_det_eq_sqrt_det_inv_mul_mul"><h4><code>sqrt_det_eq_sqrt_det_inv_mul_mul</code></h4><p class="gl">theorem · <span class="pill vr">VERIFIED, NOT REVIEWED</span> · the core of DERIVE-ODDS&#x27;s VOL-SPLIT; plan/FROZEN.json: verified 4 December 2026, 18:03 PST · <a class="wc" href="../../freeze_cores/proved/OddsCore_codex.lean"><code>freeze_cores/proved/OddsCore_codex.lean</code></a>, line 55 (index repository, working copy)</p><pre class="src">theorem sqrt_det_eq_sqrt_det_inv_mul_mul {d : ℕ} (γ h : Matrix (Fin d) (Fin d) ℝ)
+    (hh : 0 &lt; h.det) : Real.sqrt γ.det = Real.sqrt (h⁻¹ * γ).det * Real.sqrt h.det</pre></div>
+<h3 id="cg-32">Point 3.2 · The offset, for every wave</h3>
+<div class="card" id="c-centre"><h4><code>centre</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L297"><code>Proofs/Odds/CurvedOdds.lean</code>, line 297</a></p><pre class="src">noncomputable def centre (p w x : ι → ℝ) : ℝ := (∑ i, p i * w i * x i) / ∑ i, p i * w i</pre></div>
+<div class="card" id="c-centre_eq_odds_mean"><h4><code>centre_eq_odds_mean</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L300"><code>Proofs/Odds/CurvedOdds.lean</code>, line 300</a></p><pre class="src">theorem centre_eq_odds_mean (p w x : ι → ℝ) : centre p w x = ∑ i, odds p w i * x i</pre></div>
+<div class="card" id="c-offset_eq"><h4><code>offset_eq</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L306"><code>Proofs/Odds/CurvedOdds.lean</code>, line 306</a></p><pre class="src">theorem offset_eq (p w x : ι → ℝ) (c : ℝ) (hpos : 0 &lt; ∑ i, p i * w i) :
+    centre p w x - c = (∑ i, p i * w i * (x i - c)) / ∑ i, p i * w i</pre></div>
+<div class="card" id="c-mean"><h4><code>mean</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · patterns root, local only · <code>collapse/collapse-from-observation/CollapseFromObservation/Momentum.lean</code>, line 153 (patterns root, local only, not public)</p><pre class="src">def mean {α : Type*} [Fintype α] (P : α → ℝ) (X : α → V) : V := ∑ a, P a • X a</pre></div>
+<div class="card" id="c-cov"><h4><code>cov</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · patterns root, local only · <code>collapse/collapse-from-observation/CollapseFromObservation/Momentum.lean</code>, line 156 (patterns root, local only, not public)</p><pre class="src">def cov {α : Type*} [Fintype α] (P : α → ℝ) (X : α → V) (g : α → ℝ) : V :=
+  mean P (fun a =&gt; g a • X a) - (∑ a, P a * g a) • mean P X</pre></div>
+<div class="card" id="c-filtered_mean"><h4><code>filtered_mean</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>collapse/collapse-from-observation/CollapseFromObservation/Momentum.lean</code>, line 161 (patterns root, local only, not public)</p><pre class="src">theorem filtered_mean {α : Type*} [Fintype α] {P₀ P₁ g : α → ℝ} (X : α → V)
+    (live : 0 &lt; ∑ a, P₀ a * g a)
+    (filt : ∀ a, P₁ a = P₀ a * g a / ∑ b, P₀ b * g b) :
+    mean P₁ X - mean P₀ X = (∑ a, P₀ a * g a)⁻¹ • cov P₀ X g</pre></div>
+<div class="card" id="c-offset_zero_on_region_iff_factor_const"><h4><code>offset_zero_on_region_iff_factor_const</code></h4><p class="gl">theorem · <span class="pill fz">FROZEN</span> · force-electrostatic-overlap&#x27;s LF-2; its derivation checked and fixed; Lean proof to come · <a class="wc" href="../../freeze_cores/Round3_LocalFactorCore.lean"><code>freeze_cores/Round3_LocalFactorCore.lean</code></a>, line 62 (index repository, working copy)</p><pre class="src">theorem offset_zero_on_region_iff_factor_const (w : E → ℝ) (V : Set E)
+    (hpos : ∀ y ∈ V, 0 &lt; w y) :
+    (∀ (ι : Type) [Fintype ι] (p : ι → ℝ) (x : ι → E),
+        (∀ i, 0 ≤ p i) → (∀ i, x i ∈ V) → 0 &lt; ∑ i, p i →
+        oddsCentre p (fun i =&gt; w (x i)) x = ownCentre p x) ↔
+      ∀ y ∈ V, ∀ z ∈ V, w y = w z</pre></div>
+<div class="card" id="c-no_curvature_no_offset"><h4><code>no_curvature_no_offset</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · an instance (a mirror-symmetric wave) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L359"><code>Proofs/Odds/CurvedOdds.lean</code>, line 359</a></p><pre class="src">theorem no_curvature_no_offset (p x : ι → ℝ) (c k : ℝ) (σ : Equiv.Perm ι)
+    (h : MirrorSymmetric p x c σ) (hpos : 0 &lt; ∑ i, p i * k) :
+    centre p (fun _ =&gt; k) x - c = 0</pre></div>
+<div class="card" id="c-favours_higher_factor"><h4><code>favours_higher_factor</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · an instance (a mirror-symmetric wave) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L371"><code>Proofs/Odds/CurvedOdds.lean</code>, line 371</a></p><pre class="src">theorem favours_higher_factor (p w x : ι → ℝ) (c : ℝ) (σ : Equiv.Perm ι)
+    (h : MirrorSymmetric p x c σ) (hp : ∀ i, 0 ≤ p i)
+    (hw : ∀ i j, x i ≤ x j → w i ≤ w j) (hpos : 0 &lt; ∑ i, p i * w i) :
+    0 ≤ centre p w x - c</pre></div>
+<h3 id="cg-33">Point 3.3 · Gravity&#x27;s local factor is 1/f</h3>
+<div class="card" id="c-bridge_between_two_places"><h4><code>bridge_between_two_places</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-9, REV-10, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>Proofs/General/Scale.lean</code>, line 432</a></p><pre class="src">theorem bridge_between_two_places (S : Setting) (f m : E → ℝ) (g : E → E →L[ℝ] ℝ)
+    (x x&#x27; : ℝ → E) (a b : ℝ)
+    (hx : ∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s)
+    (hstep : ∀ s ∈ Set.uIcc a b, HasFDerivAt f ((1 / S.c ^ 2) • g (x s)) (x s))
+    (hpos : ∀ s ∈ Set.uIcc a b, 0 &lt; f (x s))
+    (hk : ContinuousOn (fun s =&gt; g (x s) (x&#x27; s) / (S.c ^ 2 * f (x s))) (Set.uIcc a b))
+    (hmP : f (x a) * m (x a) = S.M) (hmQ : f (x b) * m (x b) = S.M) :
+    bridgeFactor f (x a) (x b) = Real.exp (-fdrIntegral S.c f g x x&#x27; a b) ∧
+      f (x b) / f (x a) = (bridgeFactor f (x a) (x b))⁻¹ ∧
+      m (x b) / m (x a) = bridgeFactor f (x a) (x b) ∧
+      (∀ R : E, bridgeFactor f (x a) R = bridgeFactor f (x a) (x b) * bridgeFactor f (x b) R) ∧
+      (fdrIntegral S.c f g x x&#x27; a b = 0 ↔ f (x b) = f (x a)) ∧
+      (fdrIntegral S.c f g x x&#x27; a b = 0 ↔ m (x b) = m (x a)) ∧
+      ∀ (γ : ℝ → ℝ) (vQ : E),
+        (∀ s ∈ Set.uIcc a b,
+          HasDerivAt γ (-(γ s * (g (x s) (x&#x27; s) / (S.c ^ 2 * f (x s))))) s) →
+        γ b ^ 2 * (1 - ‖vQ‖ ^ 2 / S.c ^ 2) = 1 →
+        γ b = γ a * bridgeFactor f (x a) (x b) ∧
+          ‖vQ‖ ^ 2 = S.c ^ 2 * (1 - (γ a * bridgeFactor f (x a) (x b))⁻¹ ^ 2) ∧
+          fallerH S.c vQ vQ = (γ a * bridgeFactor f (x a) (x b)) ^ 2 • vQ ∧
+          (∀ w : E, inner ℝ vQ w = 0 → fallerH S.c vQ w = w) ∧
+          (vQ = 0 ↔ (γ a * bridgeFactor f (x a) (x b)) ^ 2 = 1) ∧
+          ((∀ ξ : E, fallerH S.c vQ ξ = ξ) ↔ vQ = 0)</pre></div>
+<div class="card" id="c-carrier_at_place"><h4><code>carrier_at_place</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-10, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L747"><code>Proofs/General/Motion.lean</code>, line 747</a></p><pre class="src">theorem carrier_at_place (S : Setting) (f : ℝ × E → ℝ) (T : ℝ) (p q : E)
+    (hq : 0 &lt; f (T, q)) (hqp : f (T, q) ≤ f (T, p)) (v : E)
+    (hv : ‖v‖ ^ 2 = S.c ^ 2 * (1 - (f (T, q) / f (T, p)) ^ 2)) :
+    fallerF S.c v = (f (T, q) / f (T, p)) ^ 2 ∧
+      (Real.sqrt (fallerF S.c v))⁻¹ * f (T, q) = f (T, p) ∧
+      (∀ (τ : ℝ) (ξ : E), -(S.c ^ 2 * τ ^ 2) + ‖ξ - τ • v‖ ^ 2 =
+        -(S.c ^ 2 * fallerF S.c v * (τ + inner ℝ v ξ / (S.c ^ 2 * fallerF S.c v)) ^ 2) +
+          inner ℝ ξ (fallerH S.c v ξ)) ∧
+      fallerH S.c v v = (f (T, p) / f (T, q)) ^ 2 • v ∧
+      (∀ w : E, inner ℝ v w = 0 → fallerH S.c v w = w) ∧
+      Real.sqrt (fallerF S.c v) = f (T, q) / f (T, p) ∧
+      ∀ (g : ℝ × E → E →L[ℝ] ℝ) (x x&#x27; : ℝ → E) (a b : ℝ), x a = p → x b = q →
+        (∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s) →
+        (∀ s ∈ Set.uIcc a b,
+          HasFDerivAt (fun y =&gt; f (T, y)) ((1 / S.c ^ 2) • g (T, x s)) (x s)) →
+        (∀ s ∈ Set.uIcc a b, 0 &lt; f (T, x s)) →
+        ContinuousOn (fun s =&gt; g (T, x s) (x&#x27; s) / (S.c ^ 2 * f (T, x s))) (Set.uIcc a b) →
+        Real.sqrt (fallerF S.c v) =
+          Real.exp (∫ s in a..b, g (T, x s) (x&#x27; s) / (S.c ^ 2 * f (T, x s)))</pre></div>
+<div class="card" id="c-joinedRods"><h4><code>joinedRods</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L660"><code>Proofs/General/Scale.lean</code>, line 660</a></p><pre class="src">noncomputable def joinedRods (Γ : ℝ) (n ξ : E) : E := ξ + ((Γ ^ 2 - 1) * inner ℝ n ξ) • n</pre></div>
+<div class="card" id="c-joined_rods_from_bridge"><h4><code>joined_rods_from_bridge</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-10, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L716"><code>Proofs/General/Scale.lean</code>, line 716</a></p><pre class="src">theorem joined_rods_from_bridge {C : ℝ} (hC : C ≠ 0) (U : Set E) (f : E → ℝ) (fP : ℝ)
+    (hf : ∀ y ∈ U, 0 &lt; f y) (hfP : 0 &lt; fP) (v : E → E)
+    (hv : ∀ y ∈ U, ‖v y‖ ^ 2 = C ^ 2 * (1 - (fP / f y)⁻¹ ^ 2)) (w : E → ℝ)
+    (hw : ∀ y ∈ U, HasFDerivAt w ((C ^ 2 * fallerF C (v y))⁻¹ • innerSL ℝ (v y)) y) :
+    ∀ y ∈ U, 0 &lt; fallerF C (v y) ∧ fallerF C (v y) = (fP / f y)⁻¹ ^ 2 ∧
+      (∀ (τ : ℝ) (ξ : E), -(C ^ 2 * τ ^ 2) + ‖ξ - τ • v y‖ ^ 2 =
+        -(C ^ 2 * fallerF C (v y) * (τ + inner ℝ (v y) ξ / (C ^ 2 * fallerF C (v y))) ^ 2) +
+          inner ℝ ξ (fallerH C (v y) ξ)) ∧
+      (∀ t : ℝ, HasFDerivAt (fun p : ℝ × E =&gt; p.1 + w p.2)
+        (ContinuousLinearMap.fst ℝ ℝ E + ((C ^ 2 * fallerF C (v y))⁻¹ •
+          innerSL ℝ (v y)).comp (ContinuousLinearMap.snd ℝ ℝ E)) (t, y)) ∧
+      ‖(C ^ 2 * fallerF C (v y))⁻¹ • v y‖ ^ 2 =
+        (1 - fallerF C (v y)) / (C ^ 2 * fallerF C (v y) ^ 2) ∧
+      fallerH C (v y) (v y) = (fP / f y) ^ 2 • v y ∧
+      (∀ u : E, inner ℝ (v y) u = 0 → fallerH C (v y) u = u) ∧
+      ∀ n : E, ‖n‖ = 1 → v y = ‖v y‖ • n → ∀ ξ : E,
+        fallerH C (v y) ξ = joinedRods (fP / f y) n ξ</pre></div>
+<div class="card" id="c-heldMetric"><h4><code>heldMetric</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/CurvatureForm.lean#L416"><code>Proofs/FieldEquations/CurvatureForm.lean</code>, line 416</a></p><pre class="src">noncomputable def heldMetric (Fv : ℝ) (n : E3) : Matrix (Fin 3) (Fin 3) ℝ :=
+  1 + (1 / Fv - 1) • Matrix.vecMulVec n n</pre></div>
+<div class="card" id="c-held_volume_factor"><h4><code>held_volume_factor</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L139"><code>Proofs/Odds/CurvedOdds.lean</code>, line 139</a></p><pre class="src">theorem held_volume_factor (Fv : ℝ) (n : Proofs.FieldEquations.E3) (hF : 0 &lt; Fv)
+    (hn : ∑ j, n j ^ 2 = 1) :
+    Real.sqrt (Proofs.FieldEquations.heldMetric Fv n).det = 1 / Real.sqrt Fv</pre></div>
+<div class="card" id="c-held_odds_eq_clock_odds"><h4><code>held_odds_eq_clock_odds</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · an instance (w = 1/f place by place) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L411"><code>Proofs/Odds/CurvedOdds.lean</code>, line 411</a></p><pre class="src">theorem held_odds_eq_clock_odds (Fv : ι → ℝ) (n : ι → Proofs.FieldEquations.E3)
+    (hF : ∀ j, 0 &lt; Fv j) (hn : ∀ j, ∑ k, n j k ^ 2 = 1) :
+    (fun j =&gt; Real.sqrt (Proofs.FieldEquations.heldMetric (Fv j) (n j)).det) =
+      fun j =&gt; 1 / Real.sqrt (Fv j)</pre></div>
+<h3 id="cg-34">Point 3.4 · From the offset to an acceleration: the target and the stop</h3>
+<div class="card" id="c-clockStep_from_conservation"><h4><code>clockStep_from_conservation</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-10, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330"><code>Proofs/General/Clock.lean</code>, line 330</a></p><pre class="src">theorem clockStep_from_conservation (S : Setting) (f : ℝ × E3 → ℝ) (w : ℝ × E3 → E3 →L[ℝ] ℝ)
+    (μ : ℝ) (hμ : μ ≠ 0) (D : Set (ℝ × E3)) (hbal : BalanceOn S f w μ D) :
+    ClockStepOn S f (fun p =&gt; f p • w p) D ∧
+    ∀ (T : ℝ) (x x&#x27; : ℝ → E3) (a b : ℝ),
+      (∀ s ∈ Set.uIcc a b, ((T, x s) : ℝ × E3) ∈ D) →
+      (∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s) →
+      (∀ s ∈ Set.uIcc a b, 0 &lt; f (T, x s)) →
+      ContinuousOn (fun s =&gt; w (T, x s) (x&#x27; s) / S.c ^ 2) (Set.uIcc a b) →
+      ∫ s in a..b, w (T, x s) (x&#x27; s) / S.c ^ 2 = Real.log (f (T, x b) / f (T, x a))</pre></div>
+<div class="card" id="c-force_on_every_carrier"><h4><code>force_on_every_carrier</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-13, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>Proofs/General/FieldEquations.lean</code>, line 1655</a></p><pre class="src">theorem force_on_every_carrier (C : ℝ) (hC : C ≠ 0) (a : E) (H : E → ℝ) (F : E → E)
+    (hHeven : ∀ v, H (-v) = H v) :
+    -- (i) the energy along a free path fixes the force along the motion
+    (∀ (v : E) (Hp : ℝ → ℝ) (τ₀ : ℝ), Hp τ₀ = H v →
+      HasDerivAt Hp (-(H v / C ^ 2) * inner ℝ a v) τ₀ →
+      HasDerivAt Hp (inner ℝ v (F v)) τ₀ →
+      inner ℝ (F v) v = -(H v / C ^ 2) * inner ℝ a v ∧
+      inner ℝ (F v + (H v / C ^ 2) • a) v = 0) ∧
+    -- (ii) the held box whose contents move fixes the even part
+    (∀ (μw : ℝ) (v : E),
+      (μw + H v / C ^ 2) • a + (-(μw • a)) + (1 / 2 : ℝ) • (F v + F (-v)) = 0 →
+      F v + F (-v) = -(2 * (H v / C ^ 2)) • a) ∧
+    -- (iii) a body at rest on a platform
+    ((μw : ℝ) → (μw + H 0 / C ^ 2) • a + (-(μw • a)) + (1 / 2 : ℝ) • (F 0 + F (-0)) = 0 →
+      F 0 = -(H 0 / C ^ 2) • a) ∧
+    -- (iv) the conservation laws as used leave the part odd in the velocity open
+    (∀ k : ℝ, ∀ v : E,
+      let G : E → E := fun w =&gt; (k * inner ℝ a w * (H w / C ^ 3)) •
+        (a - (inner ℝ a w / inner ℝ w w) • w)
+      inner ℝ (-(H v / C ^ 2) • a + G v) v = -(H v / C ^ 2) * inner ℝ a v ∧
+      (-(H v / C ^ 2) • a + G v) + (-(H (-v) / C ^ 2) • a + G (-v)) =
+        -(2 * (H v / C ^ 2)) • a ∧
+      G (-v) = -G v ∧
+      (k ≠ 0 → H v ≠ 0 → inner ℝ a v ≠ 0 → a - (inner ℝ a v / inner ℝ v v) • v ≠ 0 →
+        G v ≠ 0)) ∧
+    -- (v) with R, the force for every velocity
+    ((∀ v, F (-v) = F v) → (∀ v, F v + F (-v) = -(2 * (H v / C ^ 2)) • a) →
+      ∀ v, F v = -(H v / C ^ 2) • a)</pre></div>
+<div class="card" id="c-free_path"><h4><code>free_path</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-10, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1007"><code>Proofs/General/FieldEquations.lean</code>, line 1007</a></p><pre class="src">theorem free_path {x v : ℝ → E3} {T : ℝ} {acc : E3} {E : ℝ} (hE : E ≠ 0) (hxV : x T ∈ V)
+    (hx : HasDerivAt x (v T) T) (hv : HasDerivAt v acc T) :
+    (HasDerivAt (carrierMomentum C f h E x v) (lawForce C f h E (x T) (v T)) T ↔
+      acc = straightestAcc C f h T (x T) (v T)) ∧
+    (acc = straightestAcc C f h T (x T) (v T) →
+      HasDerivAt (fun s =&gt; rulerForm h (x s) (v s) - C ^ 2 * f (x s) ^ 2)
+        (4 * (∑ l, v T l * pdS l f (x T)) / f (x T) *
+          (rulerForm h (x T) (v T) - C ^ 2 * f (x T) ^ 2)) T ∧
+      (rulerForm h (x T) (v T) &lt; C ^ 2 * f (x T) ^ 2 →
+        HasDerivAt
+          (fun s =&gt; f (x s) ^ 2 / Real.sqrt (f (x s) ^ 2 - rulerForm h (x s) (v s) / C ^ 2))
+          0 T))</pre></div>
+<div class="card" id="c-acc_of_candidates"><h4><code>acc_of_candidates</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L607"><code>Proofs/Odds/CurvedOdds.lean</code>, line 607</a></p><pre class="src">theorem acc_of_candidates (offset spread τ C acc : ℝ) (hC : C ≠ 0)
+    (htick : acc = offset / τ ^ 2) (hspread : spread ^ 2 = C ^ 2 * τ ^ 2) :
+    acc = C ^ 2 * offset / spread ^ 2</pre></div>
+<div class="card" id="c-acceleration_candidate_grid"><h4><code>acceleration_candidate_grid</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L615"><code>Proofs/Odds/CurvedOdds.lean</code>, line 615</a></p><pre class="src">theorem acceleration_candidate_grid (p u : ι → ℝ) (c f&#x27; C : ℝ) (f : ℝ → ℝ)
+    (hf : HasDerivAt f f&#x27; c) (hfc : 0 &lt; f c) (hP : 0 &lt; ∑ i, p i)
+    (hcentre : ∑ i, p i * u i = 0) (hσ : 0 &lt; ∑ i, p i * u i ^ 2) :
+    Tendsto (fun s =&gt;
+        C ^ 2 * (centre p (fun i =&gt; 1 / f (c + s * u i)) (fun i =&gt; c + s * u i) - c) /
+          (s ^ 2 * ((∑ i, p i * u i ^ 2) / ∑ i, p i)))
+      (𝓝[≠] 0) (𝓝 (-(C ^ 2 * (f&#x27; / f c))))</pre></div>
+<div class="card" id="c-acceleration_candidate_held"><h4><code>acceleration_candidate_held</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L649"><code>Proofs/Odds/CurvedOdds.lean</code>, line 649</a></p><pre class="src">theorem acceleration_candidate_held (p u : ι → ℝ) (c f&#x27; C : ℝ) (f : ℝ → ℝ)
+    (hf : HasDerivAt f f&#x27; c) (hfc : 0 &lt; f c) (hP : 0 &lt; ∑ i, p i)
+    (hcentre : ∑ i, p i * u i = 0) (hσ : 0 &lt; ∑ i, p i * u i ^ 2) :
+    Tendsto (fun s =&gt;
+        C ^ 2 * ((centre p (fun i =&gt; 1 / f (c + s * u i)) (fun i =&gt; c + s * u i) - c) / f c) /
+          (s ^ 2 * ((∑ i, p i * u i ^ 2) / ∑ i, p i) / f c ^ 2))
+      (𝓝[≠] 0) (𝓝 (-(C ^ 2 * f&#x27;)))</pre></div>
+<div class="card" id="c-hold_of_clock_step"><h4><code>hold_of_clock_step</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L666"><code>Proofs/Odds/CurvedOdds.lean</code>, line 666</a></p><pre class="src">theorem hold_of_clock_step (f : ℝ → ℝ) (c f&#x27; g C : ℝ) (hf : HasDerivAt f f&#x27; c) (hfc : 0 &lt; f c)
+    (hC : C ≠ 0) (hlog : HasDerivAt (fun x =&gt; Real.log (f x)) (g / C ^ 2 * (1 / f c)) c) :
+    g = C ^ 2 * f&#x27;</pre></div>
+<div class="card" id="c-acceleration_candidate_held_eq_hold"><h4><code>acceleration_candidate_held_eq_hold</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L677"><code>Proofs/Odds/CurvedOdds.lean</code>, line 677</a></p><pre class="src">theorem acceleration_candidate_held_eq_hold (p u : ι → ℝ) (c f&#x27; C g : ℝ) (f : ℝ → ℝ)
+    (hf : HasDerivAt f f&#x27; c) (hfc : 0 &lt; f c) (hC : C ≠ 0) (hP : 0 &lt; ∑ i, p i)
+    (hcentre : ∑ i, p i * u i = 0) (hσ : 0 &lt; ∑ i, p i * u i ^ 2)
+    (hlog : HasDerivAt (fun x =&gt; Real.log (f x)) (g / C ^ 2 * (1 / f c)) c) :
+    Tendsto (fun s =&gt;
+        C ^ 2 * ((centre p (fun i =&gt; 1 / f (c + s * u i)) (fun i =&gt; c + s * u i) - c) / f c) /
+          (s ^ 2 * ((∑ i, p i * u i ^ 2) / ∑ i, p i) / f c ^ 2))
+      (𝓝[≠] 0) (𝓝 (-g))</pre></div>
+<h3 id="cg-35">Point 3.5 · The inverse square on every surface of equal clock rate</h3>
+<div class="card" id="c-law_from_point_amount"><h4><code>law_from_point_amount</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-10, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L387"><code>Proofs/General/Source.lean</code>, line 387</a></p><pre class="src">theorem law_from_point_amount {R : Type*} (Div : R → R → R → Prop) (K M : R → ℝ) (φ : ℝ → ℝ)
+    (G ε σ : ℝ) (V₀ : R)
+    (hKadd : ∀ V V₁ V₂, Div V V₁ V₂ → K V = K V₁ + K V₂)
+    (hMadd : ∀ V V₁ V₂, Div V V₁ V₂ → M V = M V₁ + M V₂)
+    (hHP : ∀ V, K V = φ (M V))
+    (hε : 0 &lt; ε)
+    (hσ : σ = 1 ∨ σ = -1)
+    (hφ : ∃ B, ∀ y, 0 ≤ σ * y → |y| &lt; ε → |φ y| ≤ B)
+    (hreach : ∀ a b, 0 ≤ σ * a → |a| &lt; ε → 0 ≤ σ * b → |b| &lt; ε →
+      ∃ V V₁ V₂, Div V V₁ V₂ ∧ M V₁ = a ∧ M V₂ = b)
+    (hopp : ∀ b, 0 &lt; b → b &lt; ε → (∃ V, M V = -(σ * b)) →
+      ∃ W W₁ W₂, Div W W₁ W₂ ∧ M W₁ = σ * b ∧ M W₂ = -(σ * b))
+    (hV₀ : DividesSmall Div M ε V₀) (hM₀ : M V₀ ≠ 0) (hobs : K V₀ = G * M V₀) :
+    (∀ V, DividesSmall Div M ε V → K V = G * M V) ∧
+    (∀ V, DividesSmall Div M ε V → ∀ fp : ℝ, 0 &lt; fp → K V / fp = G * (M V / fp)) ∧
+    (∀ k c₁ c₂ : ℝ, 0 &lt; c₁ → 0 &lt; c₂ → c₁ ≠ c₂ → G ≠ 0 →
+      (c₁ ^ (k - 1) * G = c₂ ^ (k - 1) * G ↔ k - 1 = 0))</pre></div>
+<div class="card" id="c-conserved_iff_clock_curvature_totals"><h4><code>conserved_iff_clock_curvature_totals</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-10, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L654"><code>Proofs/General/FieldEquations.lean</code>, line 654</a></p><pre class="src">theorem conserved_iff_clock_curvature_totals {C : ℝ} {f : E3 → ℝ}
+    {h : E3 → Matrix (Fin 3) (Fin 3) ℝ} {V : Set E3} (D : StillArrangement C f h V)
+    (M : MeasureTheory.SignedMeasure E3) {G : ℝ} (hG : G ≠ 0) :
+    (∀ a b : E3, a ≤ b → Set.Icc a b ⊆ V →
+      boxReadings C f h a b =
+          ∫ x in Set.Icc a b, C ^ 2 * (Real.sqrt (h x).det * lapRulers h f x) ∧
+      (∀ t : ℝ, boxReadings C f h a b = ∫ x in Set.Icc a b,
+          ricci (arrangementMetric C f h) (Matrix.vecCons t x) 0 0 / f x * Real.sqrt (h x).det) ∧
+      (∀ t fp : ℝ, 0 &lt; fp →
+          fp * amountReadBox C f h G a b fp - M (Set.Icc a b) =
+            (∫ x in Set.Icc a b, ricci (arrangementMetric C f h) (Matrix.vecCons t x) 0 0 / f x *
+              Real.sqrt (h x).det) / (4 * π * G) - M (Set.Icc a b))) ∧
+    ((∀ a b : E3, a ≤ b → Set.Icc a b ⊆ V → ConservedThroughBox C f h G M a b) ↔
+      ∀ a b : E3, a ≤ b → Set.Icc a b ⊆ V →
+        ∫ x in Set.Icc a b, C ^ 2 / (4 * π * G) * (Real.sqrt (h x).det * lapRulers h f x) =
+          M (Set.Icc a b)) ∧
+    ((∀ a b : E3, a ≤ b → Set.Icc a b ⊆ V → ConservedThroughBox C f h G M a b) ↔
+      ∀ S : Set E3, MeasurableSet S → Bornology.IsBounded S → closure S ⊆ V →
+        ∫ x in S, C ^ 2 / (4 * π * G) * (Real.sqrt (h x).det * lapRulers h f x) = M S)</pre></div>
+<div class="card" id="c-point_amount_integral_identity"><h4><code>point_amount_integral_identity</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-13, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L544"><code>Proofs/General/Clock.lean</code>, line 544</a></p><pre class="src">theorem point_amount_integral_identity (C G fx : ℝ) (hC : C ≠ 0) (hfx : 0 &lt; fx) (hfx1 : fx &lt; 1)
+    (abar r m Min : ℝ → ℝ)
+    (hS : ∀ᵐ θ ∂volume, θ ∈ Set.Ioo fx 1 →
+      abar θ * r θ ^ 2 = G * m θ ∧ abar θ ≠ 0 ∧ r θ ≠ 0)
+    (hMin : ∀ θ, Min θ = θ * m θ) :
+    -Real.log fx = ∫ θ in fx..1, G * m θ / (C ^ 2 * r θ ^ 2) * (C ^ 2 / (θ * abar θ)) ∧
+    1 - fx = ∫ θ in fx..1, G * Min θ / (C ^ 2 * r θ ^ 2) * (C ^ 2 / (θ * abar θ))</pre></div>
+<h3 id="cg-36">Point 3.6 · Defined everywhere; zero where the clock is slowest</h3>
+<div class="card" id="c-bounded_overlap_excludes_inverse"><h4><code>bounded_overlap_excludes_inverse</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root; no independent review · <code>forces/Forces/Projection.lean</code>, line 251 (patterns root, local only, not public)</p><pre class="src">theorem bounded_overlap_excludes_inverse {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] (w : ℝ → H) (hw : ∀ r &gt; 0, ‖w r‖ = ‖w 0‖)
+    {k : ℝ} (hk : k ≠ 0) (b : ℝ) :
+    ¬ ∀ r &gt; 0, inner ℝ (w 0) (w r) = k / r + b</pre></div>
+</section>
+<p class="small" id="foot">Working page of the index repository, built by <code>tools/build.py</code> from <code>parts/</code>; its specification is <a class="wc" href="SPEC.md">SPEC.md</a>. In progress: no independent review yet.</p>
+</main>
+</body>
+</html>

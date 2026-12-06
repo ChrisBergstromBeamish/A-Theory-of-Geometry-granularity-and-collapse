@@ -1,0 +1,59 @@
+
+<footer id="foot">
+<p>A working document, in progress, of {{D:INDEX}} (<code>wf-born-rule</code>, Part II). Built {{BUILT}} from {{D:SPEC}}, {{D:DERIV}} with {{D:CHECK}}, and {{D:DERIVE-OPT}}. Every proof here is in the general case: {{D:REQS}}. The pictures carry no result; Section 3 is load bearing.</p>
+</footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function fmt(x) { return x.toFixed(2); }
+  /* Figure 2: the Gaussian intensity s^-3 exp(-r^2/s^2) widening; the marker at the width s. */
+  var prof = document.getElementById("f2-prof"), mark = document.getElementById("f2-mark");
+  function draw2(s) {
+    var d = [], k, r, n;
+    for (k = 0; k <= 120; k++) {
+      r = 5 * k / 120; n = Math.pow(s, -3) * Math.exp(-(r / s) * (r / s));
+      d.push(fmt(40 + r * 62) + "," + fmt(250 - 190 * n));
+    }
+    prof.setAttribute("d", "M" + d.join(" L"));
+    var x = 420 + (s - 1) * 150;
+    mark.setAttribute("x1", fmt(x)); mark.setAttribute("x2", fmt(x));
+  }
+  /* Figure 3: cells, the wave's own share p, the local factor w = exp(k i/(N-1)), the odds p w / sum. */
+  var N = 15, rectsO = document.querySelectorAll("#fig3 .f3o"), wpath = document.getElementById("f3-w"),
+      oc = document.getElementById("f3-oc");
+  function draw3(kk) {
+    var p = [], w = [], o = [], sp = 0, s = 0, i, xo = 0;
+    for (i = 0; i < N; i++) { p.push(Math.exp(-Math.pow((i - 7) / 3, 2))); sp += p[i]; }
+    for (i = 0; i < N; i++) { p[i] /= sp; w.push(Math.exp(kk * i / (N - 1))); s += p[i] * w[i]; }
+    var pts = [];
+    for (i = 0; i < N; i++) {
+      o.push(p[i] * w[i] / s); xo += o[i] * (60 + 45 * i);
+      var h = o[i] * 900;
+      rectsO[i].setAttribute("y", fmt(290 - h)); rectsO[i].setAttribute("height", fmt(h));
+      pts.push((60 + 45 * i).toFixed(1) + "," + fmt(95 - (w[i] - 1) * 18));
+    }
+    wpath.setAttribute("d", "M" + pts.join(" L"));
+    oc.setAttribute("x1", fmt(xo)); oc.setAttribute("x2", fmt(xo));
+  }
+  function player(btnId, draw, lo, hi, period) {
+    var btn = document.getElementById(btnId), on = false, t0 = null, raf = null;
+    function step(ts) {
+      if (t0 === null) { t0 = ts; }
+      var ph = ((ts - t0) / period) % 1, u = 0.5 - 0.5 * Math.cos(2 * Math.PI * ph);
+      draw(lo + (hi - lo) * u);
+      if (on) { raf = window.requestAnimationFrame(step); }
+    }
+    btn.addEventListener("click", function () {
+      on = !on; btn.setAttribute("aria-pressed", on ? "true" : "false"); btn.textContent = on ? "Pause" : "Play";
+      if (on) { t0 = null; raf = window.requestAnimationFrame(step); } else if (raf) { window.cancelAnimationFrame(raf); }
+    });
+  }
+  if (prof && mark) { player("f2-play", draw2, 1, 3, 9000); }
+  if (rectsO.length === N && wpath && oc) { player("f3-play", draw3, 0, 1.2, 9000); }
+  if (reduce) { /* the frames drawn by the build stay; the buttons still work on request */ }
+})();
+</script>
+</body>
+</html>

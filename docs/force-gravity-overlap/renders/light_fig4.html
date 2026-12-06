@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Gravity Flows Naturally From the Overlap</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-bar{fill:var(--plane-line);opacity:.75}
+.sv-odds{fill:none;stroke:var(--accent);stroke-width:1.6}
+.sv-curve{fill:none;stroke:var(--accent);stroke-width:2.2}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-b{font-weight:700}
+.sv-c0{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 4}
+.sv-c1{stroke:var(--accent);stroke-width:2}
+.sv-arrow{stroke:var(--minus);stroke-width:2.4}
+.sv-head{fill:var(--minus)}
+.sv-contour{fill:none;stroke:var(--plane-line);stroke-width:1.1}
+.sv-body{fill:var(--ink2)}
+.sv-wave{fill:var(--accent);opacity:.16}
+.sv-wave-c{fill:var(--ink2)}
+.sv-dot{fill:var(--minus)}
+.sv-bell{fill:none;stroke:var(--accent);stroke-width:2}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box2.sv-open{fill:var(--open-bg);stroke:var(--open);stroke-dasharray:6 4}
+.sv-box3{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.sv-link{stroke:var(--ink2);stroke-width:1.6}
+.sv-link.sv-dash{stroke:var(--open);stroke-dasharray:6 5}
+#fig3 .sv-head{fill:var(--ink2)}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+.quote{font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<figure class="fig" id="fig4" aria-labelledby="f4-t" aria-describedby="f4-d">
+<svg viewBox="0 0 720 340" role="img" aria-labelledby="f4-t f4-d">
+<title id="f4-t">A wave crossing the place where the clock rate is least</title>
+<desc id="f4-d">Top: the clock rate along a line, least in the middle. Bottom: a wave moving along the line; the arrow is the offset of the centre of its odds, toward lower clock rate. It shrinks to nothing where the clock rate is least and turns over past it.</desc>
+<defs><marker id="p4h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="sv-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<polyline class="sv-curve" points="60.00,40.43 62.00,40.46 64.00,40.49 66.00,40.53 68.00,40.57 70.00,40.61 72.00,40.66 74.00,40.71 76.00,40.76 78.00,40.81 80.00,40.87 82.00,40.93 84.00,41.00 86.00,41.07 88.00,41.14 90.00,41.22 92.00,41.31 94.00,41.39 96.00,41.49 98.00,41.59 100.00,41.69 102.00,41.81 104.00,41.93 106.00,42.05 108.00,42.18 110.00,42.32 112.00,42.47 114.00,42.62 116.00,42.79 118.00,42.96 120.00,43.14 122.00,43.33 124.00,43.53 126.00,43.75 128.00,43.97 130.00,44.20 132.00,44.44 134.00,44.70 136.00,44.97 138.00,45.25 140.00,45.54 142.00,45.85 144.00,46.17 146.00,46.51 148.00,46.86 150.00,47.23 152.00,47.61 154.00,48.01 156.00,48.43 158.00,48.86 160.00,49.31 162.00,49.78 164.00,50.27 166.00,50.78 168.00,51.30 170.00,51.85 172.00,52.41 174.00,53.00 176.00,53.61 178.00,54.24 180.00,54.89 182.00,55.56 184.00,56.25 186.00,56.97 188.00,57.71 190.00,58.48 192.00,59.26 194.00,60.08 196.00,60.91 198.00,61.77 200.00,62.65 202.00,63.56 204.00,64.49 206.00,65.45 208.00,66.42 210.00,67.43 212.00,68.46 214.00,69.51 216.00,70.58 218.00,71.68 220.00,72.81 222.00,73.95 224.00,75.12 226.00,76.31 228.00,77.52 230.00,78.76 232.00,80.01 234.00,81.28 236.00,82.58 238.00,83.89 240.00,85.22 242.00,86.57 244.00,87.94 246.00,89.32 248.00,90.71 250.00,92.12 252.00,93.54 254.00,94.98 256.00,96.42 258.00,97.87 260.00,99.33 262.00,100.80 264.00,102.28 266.00,103.76 268.00,105.24 270.00,106.72 272.00,108.20 274.00,109.68 276.00,111.16 278.00,112.63 280.00,114.10 282.00,115.56 284.00,117.01 286.00,118.45 288.00,119.88 290.00,121.29 292.00,122.69 294.00,124.07 296.00,125.43 298.00,126.76 300.00,128.08 302.00,129.37 304.00,130.64 306.00,131.88 308.00,133.09 310.00,134.27 312.00,135.42 314.00,136.53 316.00,137.61 318.00,138.65 320.00,139.66 322.00,140.62 324.00,141.54 326.00,142.42 328.00,143.26 330.00,144.06 332.00,144.80 334.00,145.50 336.00,146.16 338.00,146.76 340.00,147.32 342.00,147.82 344.00,148.28 346.00,148.68 348.00,149.03 350.00,149.32 352.00,149.57 354.00,149.76 356.00,149.89 358.00,149.97 360.00,150.00 362.00,149.97 364.00,149.89 366.00,149.76 368.00,149.57 370.00,149.32 372.00,149.03 374.00,148.68 376.00,148.28 378.00,147.82 380.00,147.32 382.00,146.76 384.00,146.16 386.00,145.50 388.00,144.80 390.00,144.06 392.00,143.26 394.00,142.42 396.00,141.54 398.00,140.62 400.00,139.66 402.00,138.65 404.00,137.61 406.00,136.53 408.00,135.42 410.00,134.27 412.00,133.09 414.00,131.88 416.00,130.64 418.00,129.37 420.00,128.08 422.00,126.76 424.00,125.43 426.00,124.07 428.00,122.69 430.00,121.29 432.00,119.88 434.00,118.45 436.00,117.01 438.00,115.56 440.00,114.10 442.00,112.63 444.00,111.16 446.00,109.68 448.00,108.20 450.00,106.72 452.00,105.24 454.00,103.76 456.00,102.28 458.00,100.80 460.00,99.33 462.00,97.87 464.00,96.42 466.00,94.98 468.00,93.54 470.00,92.12 472.00,90.71 474.00,89.32 476.00,87.94 478.00,86.57 480.00,85.22 482.00,83.89 484.00,82.58 486.00,81.28 488.00,80.01 490.00,78.76 492.00,77.52 494.00,76.31 496.00,75.12 498.00,73.95 500.00,72.81 502.00,71.68 504.00,70.58 506.00,69.51 508.00,68.46 510.00,67.43 512.00,66.42 514.00,65.45 516.00,64.49 518.00,63.56 520.00,62.65 522.00,61.77 524.00,60.91 526.00,60.08 528.00,59.26 530.00,58.48 532.00,57.71 534.00,56.97 536.00,56.25 538.00,55.56 540.00,54.89 542.00,54.24 544.00,53.61 546.00,53.00 548.00,52.41 550.00,51.85 552.00,51.30 554.00,50.78 556.00,50.27 558.00,49.78 560.00,49.31 562.00,48.86 564.00,48.43 566.00,48.01 568.00,47.61 570.00,47.23 572.00,46.86 574.00,46.51 576.00,46.17 578.00,45.85 580.00,45.54 582.00,45.25 584.00,44.97 586.00,44.70 588.00,44.44 590.00,44.20 592.00,43.97 594.00,43.75 596.00,43.53 598.00,43.33 600.00,43.14 602.00,42.96 604.00,42.79 606.00,42.62 608.00,42.47 610.00,42.32 612.00,42.18 614.00,42.05 616.00,41.93 618.00,41.81 620.00,41.69 622.00,41.59 624.00,41.49 626.00,41.39 628.00,41.31 630.00,41.22 632.00,41.14 634.00,41.07 636.00,41.00 638.00,40.93 640.00,40.87 642.00,40.81 644.00,40.76 646.00,40.71 648.00,40.66 650.00,40.61 652.00,40.57 654.00,40.53 656.00,40.49 658.00,40.46 660.00,40.43"/>
+<text class="sv-txt sv-acc" x="60.0" y="28">clock rate f along the line (lower is slower)</text>
+<line class="sv-c0" x1="360.0" y1="156.0" x2="360.0" y2="290.0"/>
+<text class="sv-txt sv-mut" x="360.0" y="330.0" text-anchor="middle">least clock rate: offset zero</text>
+<line class="sv-axis" x1="60.0" y1="280.0" x2="660.0" y2="280.0"/>
+<g class="anim p4w"><polyline class="sv-bell" points="-156.00,279.98 -152.10,279.97 -148.20,279.95 -144.30,279.93 -140.40,279.89 -136.50,279.85 -132.60,279.78 -128.70,279.70 -124.80,279.58 -120.90,279.43 -117.00,279.22 -113.10,278.96 -109.20,278.61 -105.30,278.17 -101.40,277.62 -97.50,276.92 -93.60,276.07 -89.70,275.03 -85.80,273.78 -81.90,272.28 -78.00,270.53 -74.10,268.49 -70.20,266.15 -66.30,263.50 -62.40,260.54 -58.50,257.27 -54.60,253.73 -50.70,249.93 -46.80,245.93 -42.90,241.77 -39.00,237.54 -35.10,233.31 -31.20,229.17 -27.30,225.21 -23.40,221.53 -19.50,218.23 -15.60,215.38 -11.70,213.08 -7.80,211.39 -3.90,210.35 0.00,210.00 3.90,210.35 7.80,211.39 11.70,213.08 15.60,215.38 19.50,218.23 23.40,221.53 27.30,225.21 31.20,229.17 35.10,233.31 39.00,237.54 42.90,241.77 46.80,245.93 50.70,249.93 54.60,253.73 58.50,257.27 62.40,260.54 66.30,263.50 70.20,266.15 74.10,268.49 78.00,270.53 81.90,272.28 85.80,273.78 89.70,275.03 93.60,276.07 97.50,276.92 101.40,277.62 105.30,278.17 109.20,278.61 113.10,278.96 117.00,279.22 120.90,279.43 124.80,279.58 128.70,279.70 132.60,279.78 136.50,279.85 140.40,279.89 144.30,279.93 148.20,279.95 152.10,279.97 156.00,279.98"/></g>
+<g class="anim p4a"><line class="sv-arrow" x1="0" y1="302.0" x2="100" y2="302.0" marker-end="url(#p4h)"/></g>
+</svg>
+<style>@keyframes p4w{0.0%{transform:translate(120.00px,0)}2.5%{transform:translate(144.00px,0)}5.0%{transform:translate(168.00px,0)}7.5%{transform:translate(192.00px,0)}10.0%{transform:translate(216.00px,0)}12.5%{transform:translate(240.00px,0)}15.0%{transform:translate(264.00px,0)}17.5%{transform:translate(288.00px,0)}20.0%{transform:translate(312.00px,0)}22.5%{transform:translate(336.00px,0)}25.0%{transform:translate(360.00px,0)}27.5%{transform:translate(384.00px,0)}30.0%{transform:translate(408.00px,0)}32.5%{transform:translate(432.00px,0)}35.0%{transform:translate(456.00px,0)}37.5%{transform:translate(480.00px,0)}40.0%{transform:translate(504.00px,0)}42.5%{transform:translate(528.00px,0)}45.0%{transform:translate(552.00px,0)}47.5%{transform:translate(576.00px,0)}50.0%{transform:translate(600.00px,0)}52.5%{transform:translate(576.00px,0)}55.0%{transform:translate(552.00px,0)}57.5%{transform:translate(528.00px,0)}60.0%{transform:translate(504.00px,0)}62.5%{transform:translate(480.00px,0)}65.0%{transform:translate(456.00px,0)}67.5%{transform:translate(432.00px,0)}70.0%{transform:translate(408.00px,0)}72.5%{transform:translate(384.00px,0)}75.0%{transform:translate(360.00px,0)}77.5%{transform:translate(336.00px,0)}80.0%{transform:translate(312.00px,0)}82.5%{transform:translate(288.00px,0)}85.0%{transform:translate(264.00px,0)}87.5%{transform:translate(240.00px,0)}90.0%{transform:translate(216.00px,0)}92.5%{transform:translate(192.00px,0)}95.0%{transform:translate(168.00px,0)}97.5%{transform:translate(144.00px,0)}100.0%{transform:translate(120.00px,0)}}@keyframes p4a{0.0%{transform:translate(120.00px,0) scale(0.3508,1)}2.5%{transform:translate(144.00px,0) scale(0.5693,1)}5.0%{transform:translate(168.00px,0) scale(0.8637,1)}7.5%{transform:translate(192.00px,0) scale(1.2194,1)}10.0%{transform:translate(216.00px,0) scale(1.5911,1)}12.5%{transform:translate(240.00px,0) scale(1.8989,1)}15.0%{transform:translate(264.00px,0) scale(2.0413,1)}17.5%{transform:translate(288.00px,0) scale(1.9266,1)}20.0%{transform:translate(312.00px,0) scale(1.5125,1)}22.5%{transform:translate(336.00px,0) scale(0.8338,1)}25.0%{transform:translate(360.00px,0) scale(-0.0000,1)}27.5%{transform:translate(384.00px,0) scale(-0.8338,1)}30.0%{transform:translate(408.00px,0) scale(-1.5125,1)}32.5%{transform:translate(432.00px,0) scale(-1.9266,1)}35.0%{transform:translate(456.00px,0) scale(-2.0413,1)}37.5%{transform:translate(480.00px,0) scale(-1.8989,1)}40.0%{transform:translate(504.00px,0) scale(-1.5911,1)}42.5%{transform:translate(528.00px,0) scale(-1.2194,1)}45.0%{transform:translate(552.00px,0) scale(-0.8637,1)}47.5%{transform:translate(576.00px,0) scale(-0.5693,1)}50.0%{transform:translate(600.00px,0) scale(-0.3508,1)}52.5%{transform:translate(576.00px,0) scale(-0.5693,1)}55.0%{transform:translate(552.00px,0) scale(-0.8637,1)}57.5%{transform:translate(528.00px,0) scale(-1.2194,1)}60.0%{transform:translate(504.00px,0) scale(-1.5911,1)}62.5%{transform:translate(480.00px,0) scale(-1.8989,1)}65.0%{transform:translate(456.00px,0) scale(-2.0413,1)}67.5%{transform:translate(432.00px,0) scale(-1.9266,1)}70.0%{transform:translate(408.00px,0) scale(-1.5125,1)}72.5%{transform:translate(384.00px,0) scale(-0.8338,1)}75.0%{transform:translate(360.00px,0) scale(-0.0000,1)}77.5%{transform:translate(336.00px,0) scale(0.8338,1)}80.0%{transform:translate(312.00px,0) scale(1.5125,1)}82.5%{transform:translate(288.00px,0) scale(1.9266,1)}85.0%{transform:translate(264.00px,0) scale(2.0413,1)}87.5%{transform:translate(240.00px,0) scale(1.8989,1)}90.0%{transform:translate(216.00px,0) scale(1.5911,1)}92.5%{transform:translate(192.00px,0) scale(1.2194,1)}95.0%{transform:translate(168.00px,0) scale(0.8637,1)}97.5%{transform:translate(144.00px,0) scale(0.5693,1)}100.0%{transform:translate(120.00px,0) scale(0.3508,1)}}.p4w{animation:p4w 9s linear infinite}.p4a{animation:p4a 9s linear infinite}</style>
+<figcaption><b>Picture 4 (animated).</b> A wave crossing the place where the clock rate is least. The arrow is the offset of the centre of its odds (3.2 with w = 1/f), computed exactly for the wave drawn and drawn enlarged: it points toward lower clock rate, shrinks to nothing where the clock rate is least, and turns over past it. The offset never leaves the wave's places (3.2 (iv)), and the acceleration a = C²∇ln f is zero there (3.6). The profile and the wave are chosen; the picture carries nothing.</figcaption>
+</figure>
+</main></body></html>

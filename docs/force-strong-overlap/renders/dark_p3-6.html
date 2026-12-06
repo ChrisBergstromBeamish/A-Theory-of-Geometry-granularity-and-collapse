@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>force-strong-overlap · The Strong Force Read as Gravity Is Read (working document, first pass)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#77756f;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#c9d2db;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --stop:#9a3a2a; --stop-bg:#f7e5e1;
+  --s1:#2f5d8a; --s2:#b0412e; --s3:#2e6b3f; --cross:#c08a1e; --whole:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --stop:#ee9481; --stop-bg:#3a221d;
+    --s1:#8db6dd; --s2:#ee9481; --s3:#8fd0a0; --cross:#e6b86a; --whole:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --stop:#ee9481; --stop-bg:#3a221d;
+  --s1:#8db6dd; --s2:#ee9481; --s3:#8fd0a0; --cross:#e6b86a; --whole:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:28px;line-height:1.25;margin:0 0 10px}
+.sub{color:var(--ink2);margin:0 0 10px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:14px 0 24px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px;display:flex;gap:10px;align-items:baseline}
+h2 .n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:14px}
+h3{font:600 16px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:24px 0 8px;color:var(--ink)}
+h4{font:600 14.5px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:16px 0 6px;color:var(--ink2)}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:24px}
+li{margin:0 0 6px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);border-radius:3px;padding:0 3px;word-break:break-word}
+.m{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+.eq{font:18px/1.6 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:0 0 14px;overflow-x:auto}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim h2{margin-top:0}
+.claim .words{font-size:18px}
+.claim .lb{font:600 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+dl.hdr{display:grid;grid-template-columns:150px 1fr;gap:8px 14px;margin:0 0 18px;font-size:15.5px}
+dl.hdr dt{font:600 13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+dl.hdr dd{margin:0;color:var(--ink2)}
+.e{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:0 0 14px}
+.e h3{margin-top:0}
+.e dl{margin:0;display:grid;grid-template-columns:170px 1fr;gap:6px 14px;font-size:15.5px}
+.e dt{font:600 13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted)}
+.e dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 14px 10px}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:15px;color:var(--ink2);margin-top:8px}
+figcaption b{color:var(--ink)}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink)}
+svg .mut{fill:var(--muted)}
+svg .axis{stroke:var(--ink2);stroke-width:1.5;fill:none}
+svg .plane{fill:var(--plane);stroke:var(--plane-line)}
+svg .whole{fill:none;stroke:var(--whole);stroke-width:2;stroke-dasharray:5 4}
+svg .sh1{fill:none;stroke:var(--s1);stroke-width:2.4}
+svg .sh2{fill:none;stroke:var(--s2);stroke-width:2.4}
+svg .sh3{fill:none;stroke:var(--s3);stroke-width:2.4}
+svg .crossf{fill:var(--cross);opacity:.35}
+svg .wline{fill:none;stroke:var(--accent);stroke-width:2}
+svg .gap{fill:none;stroke:var(--stop);stroke-width:2;stroke-dasharray:6 5}
+svg .box{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+svg .boxok{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.5}
+svg .boxstop{fill:var(--stop-bg);stroke:var(--stop);stroke-width:1.5;stroke-dasharray:6 4}
+svg .arr{fill:none;stroke:var(--ink2);stroke-width:1.6}
+svg .arrok{fill:none;stroke:var(--fixed);stroke-width:1.8}
+svg .dotw{fill:var(--whole)}
+svg .dotc{fill:var(--accent)}
+svg .offs{fill:none;stroke:var(--accent);stroke-width:2.4}
+svg .rng{fill:none;stroke:var(--open);stroke-width:2.4}
+svg .ink{fill:var(--ink)}
+table{border-collapse:collapse;width:100%;margin:0 0 16px;font-size:14.5px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--plane)}
+.tw{overflow-x:auto}
+.blk{border-top:1px solid var(--line);padding-top:6px;margin-top:22px}
+.pill{display:inline-block;font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;border-radius:10px;padding:0 8px;margin:0 2px;white-space:nowrap}
+.ok{background:var(--fixed-bg);color:var(--fixed)}
+.op{background:var(--open-bg);color:var(--open)}
+.st{background:var(--stop-bg);color:var(--stop)}
+.lab{font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);letter-spacing:.03em}
+.au{border-left:3px solid var(--cross);padding:2px 0 2px 12px;margin:0 0 12px;color:var(--ink2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:0 0 12px;font-size:15.5px}
+.card h4{margin-top:0;color:var(--ink)}
+.card dl{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:0}
+.card dt{font:600 12.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted)}
+.card dd{margin:0}
+.note{font-size:15px;color:var(--ink2)}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:0 0 20px}
+nav.toc ol{margin:4px 0 0}
+.obj{font-style:italic}
+@media (max-width:640px){dl.hdr,.e dl,.card dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<div class="blk" id="p3-6"><h3>3.6 Target and stop</h3>
+<p><b>Target.</b> For every arrangement of wholes and shares, the local factor w(x) at every place of their supports, as a function of the overlap 𝒪 (<code>geometry-where-when-what</code> 3.5: 𝒪<sub>ab</sub> = ∫<sub>D</sub> ⟨C<sub>a</sub>, C<sub>b</sub>⟩ dν, D the places of M3,1 with the space's fibre over each) on every internal space; then 3.1's offset.</p>
+<p><b>Route R1, through the amount of energy.</b> 𝒪 → its energy E<sub>𝒪</sub> (GAP OVERLAP-ENERGY: no route on file) → its rest-energy equivalent as an entry of the complete amount (A3.1, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Source.lean#L130"><code>complete_amount</code></a>; where it sits: d3, set aside by the author's word) → law (T) gives f (Document 6, 3.2 (iii); DERIVED on L1, HINT, and L5, OBSERVED) → w = 1/f (card C2 of <code>force-gravity-overlap</code>; the bridge, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a>) → 3.1. This is W-2's chain (<code>unify-weak</code>), written there for the waves of N particles; inside a whole it is the same statement at the decomposition inside a particle. In form, R1 is an instance of F-2 with C2 by substitution, with no card of its own, and "The instance is the same for every force whose entries enter law (T)" (<a href="../force-electrostatic-overlap/derive/DERIVE-LOCAL-FACTOR.md">DERIVE-LOCAL-FACTOR</a>, LF-0, checked and fixed, written there for the electric entries). What the instance does not carry: the overlap's energy as a function of the arrangement, and where its rest-energy equivalent sits.</p>
+<p class="au">The author's words beside R1 (HINT). The author (1 December 2026): "<span class="aq">Overlaps cause higher curvature. So, we NEED an overlap.</span>" The author (1 December 2026): "<span class="aq">It means that we've reduced the problem of the strong and weak nuclear forces to finding a curvature that overlaps.</span>" The author (3 December 2026): "<span class="aq">we just know that the curvature is determined by the potential energy's rest-energy equivalent</span>" The author (16 November 2026, for charge): "<span class="aq">When you separate it, the particles start having a  projection into an internal space that is effected by gravity (m3,1).</span>"</p>
+<p><b>Route R2, through a measure on the internal space that changes along M3,1.</b> dμ<sub>a</sub> depending on x (X-m NOT FIXED; <code>geometry-where-when-what</code> 3.2 (vi)). Under <code>InternalIndependent</code> (Ownership.lean, line 73; the formal reading of the author's word of 30 November 2026, HINT) it does not, and R2 gives no factor that differs from place to place. On file, written for K_Q and K_E (DERIVE-LOCAL-FACTOR, LF-9, checked and fixed): on FACTOR with SEPARATE (both UNTRACED) the odds over places and internal outcomes have the M3,1 marginal |ψ(x)|²·∫‖χ‖² dμ<sub>a</sub>(x), a common factor wherever the internal measure is the same at every place, and every Form on file has a measure that is the same over every event (FREEZE-GEO-DEFS D3); under INT-VOL (UNTRACED: the odds on an internal space read its physical size at the place), K_G's size would give a factor that depends on the place. Its colour instance is task a3's.</p>
+<p class="au">The author's words beside R2 (HINT). The author (27 November 2026): "<span class="aq">Show how the strong and weak nuclear force arise form the overlap (curvature in the internal dimensions).</span>" The author (30 November 2026): "<span class="aq">curvature is a function of m3,1 not m3,m1,&lt;internal spaces&gt;</span>" The author (3 December 2026): "<span class="aq">It's just the mathematical definition of curvature on m3,1.</span>" The author (30 November 2026): "<span class="aq">I think the internal dimensions are largely uneffected by GR.</span>" The later words lead where the mathematics does not reach (<code>geometry-where-when-what</code> 3.2 (v)).</p>
+<p><b>On one support,</b> 3.5 gives no offset between the shares under either route, whatever factor the route makes.</p>
+<p><b>Not yet understood.</b> The local factor that an internal overlap sets at M3,1's places (<code>force-carrying-excitation</code> n1, for every force; <code>FIELDS.md</code> T-30); which internal space or spaces carry it (3.4). Its one holder: card F-6 <code>overlap_gives_clock_rate</code> of <code>force-gravity-overlap</code> (the clock-rate case, where the factor is defined; cannot be frozen). Its inside instance: card S-5 <code>strong_overlap_local_factor</code> (held here; cannot be frozen). "the exact data will be provided with the output of lean proof strong_overlap_local_factor."</p>
+</div>
+</main></body></html>
