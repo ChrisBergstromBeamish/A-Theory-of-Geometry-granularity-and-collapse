@@ -1,0 +1,12 @@
+import ParticlePatterns.Confinement
+import CollapseFromObservation.TripsColour
+
+#print axioms ParticlePatterns.Confinement.electric_thirds
+#print axioms ParticlePatterns.Confinement.separated_electric
+#print axioms ParticlePatterns.Confinement.unit_ratio_turns
+#check @ParticlePatterns.UnifiedTargets.Confinement.electricThirds
+#print ParticlePatterns.UnifiedTargets.Confinement.electricThirds
+#print ParticlePatterns.UnifiedTargets.Confinement.separatedElectric
+#print axioms CollapseFromObservation.Trips.colour_closings
+#check @CollapseFromObservation.Trips.colour_closings
+#check @CollapseFromObservation.Trips.circuit_closing_excludes_zero

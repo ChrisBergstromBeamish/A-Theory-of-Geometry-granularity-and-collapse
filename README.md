@@ -2,6 +2,8 @@
 
 This is the index of one theory, built from three objects: the Geometry, Granularity and the Collapse. The documents are listed in the order to read them. Those already written link to their pages, and each of those links to its Lean proofs and its physics proofs. The rest are planned, and each is linked here when it is written.
 
+**Progress:** every document's specification, derivations and checks, as they stand today: [PROGRESS.md](PROGRESS.md) (working files, in progress).
+
 ---
 
 ## Part 0: Housekeeping, and how to read these documents
