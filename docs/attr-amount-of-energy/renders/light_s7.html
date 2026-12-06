@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What the amount of energy of a particle is made of</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.approved{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:16px 20px;margin:0 0 14px;font-size:17.5px}
+.approved .who{display:block;font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--fixed);margin:0 0 6px}
+.chg{background:var(--accent-soft);border:1px dashed var(--accent);border-radius:3px;padding:0 4px;font-style:normal}
+.lnote{font:700 11px/1 system-ui,-apple-system,"Segoe UI",sans-serif;vertical-align:super;text-decoration:none;color:var(--open)}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df,.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto;color:var(--ink)}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.85}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.6;fill:none}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.orbit{stroke-width:1.2;fill:none;opacity:.35}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.s-acc{stroke:var(--accent)}
+.f-acc{fill:var(--accent)}
+.mk path{stroke:none}
+.lev{stroke:var(--minus);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-curve{fill:none;stroke:var(--accent);stroke-width:2.2}
+.sv-dot2{fill:var(--minus)}
+.sv-band{stroke:var(--accent);stroke-width:7;stroke-linecap:round;opacity:.75}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box3{fill:var(--open-bg);stroke:var(--open);stroke-width:1.2;stroke-dasharray:6 4}
+.sv-link{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.sv-tick{stroke:var(--minus);stroke-width:2.2;stroke-linecap:round}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:25%}
+#s5-table th:nth-child(3){width:26%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+table.hyp{font-size:14px}
+p.obj{font-style:italic}
+.fall-g{animation:fall 3.2s cubic-bezier(.55,0,1,.45) infinite}
+@keyframes fall{0%{transform:translateY(0)}78%{transform:translateY(150px)}100%{transform:translateY(150px)}}
+@media (prefers-reduced-motion: reduce){.fall-g{animation:none;transform:translateY(75px)}}
+.clk{fill:var(--plane);stroke:var(--plane-line);stroke-width:1}
+.carrier{fill:var(--accent)}
+.carrier2{fill:var(--fixed)}
+.ray{stroke:var(--open);stroke-width:2.4;fill:none}
+.ray-d{stroke:var(--open);stroke-width:1.6;fill:none;stroke-dasharray:4 4}
+.arw{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.arw-a{stroke:var(--accent);stroke-width:2.2;fill:none}
+.arw-o{stroke:var(--open);stroke-width:2.2;fill:none}
+.arw-m{stroke:var(--minus);stroke-width:2.2;fill:none}
+.mirror{stroke:var(--ink);stroke-width:4}
+.boxw{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.empty{fill:var(--surface);stroke:var(--plane-line);stroke-width:1.2;stroke-dasharray:4 3}
+.space{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.read-box{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.carr-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.word-box{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4}
+</style>
+</head>
+<body>
+<main>
+<section id="s7">
+<h2>7 · Everything else</h2>
+
+<div class="blk" id="s7-1">
+<h3>7.1 The derivations in outline, with their carriers</h3>
+<ol>
+<li><b>C3, every store on the centre's clock</b> (<a class="wc" href="derive/DERIVE-ENERGY-C3.md">DERIVE-ENERGY-C3</a>, general class: N entries each in its own normed space, N clocks, every direction, every velocity below C, rest included, entries of any sign). Step 1: the momentum of a whole whose entries keep any clocks is −dK. Step 2: its energy is K − dK(V). Step 3: SA-5's pair holds exactly when K = E<sub>0</sub>q and dK = E<sub>0</sub>dq. Step 4: the work relation holds for every family and decides nothing. Step 5: the specification's two clocks, an instance. Step 6: every entry positive (the dichotomy, both sides, each store's own invariant). Step 7: the signed case, without NONNEG-BIND. Step 8: the general counterexample class on N clocks, with the identity (8f). Step 9: store by store, OWN-1 cited. Section 5: A3-M is not given by A3's balances at a meeting. Checked: CHECK-DERIVE-ENERGY-C3 (AGREE AFTER CORRECTION, 18 corrections) and CHECK-C3-8F (12 corrections), both applied.</li>
+<li><b>C1, the rest invariant of a sum</b> (pure mathematics): a draft of <code>general-batch-1</code>, checked AGREE on every real inner-product space and every finite family, the empty one included; its card's test as first printed ("members pointing one way give 0") was false and is corrected to the general counterexample class of equal momenta with a common H &gt; C‖p‖.</li>
+<li><b>C2, light's stores</b>: no derivation on file beyond the card's pseudo code (4.8); its steps (1) to (3) are calls of C1 and <code>inertia_zero_iff</code>; step (4) is a gap.</li>
+<li><b>The fall</b>: Document 6, 3.5 (ii), with its physics proof (Document 6, 7.1) and its Lean.</li>
+<li><b>The source</b>: Part I's LAW-1 and LAW-2, with their reviewed Lean.</li>
+<li><b>Held light</b>: by substitution of C1's rest invariant U into SA-5's energy and work relations for the closed whole, with the complete amount (the specification's 3.8); no card.</li>
+</ol>
+</div>
+
+<div class="blk" id="s7-2">
+<h3>7.2 Worked examples and toy calculations</h3>
+<p>None on this page. The specification named a toy calculation (a store on the centre's clock and a store off it, at a chosen speed, against every store on it), to stand in a box marked as not load bearing only on the author's yes by name; no such yes is on file, so it is left out, and the general statement it would illustrate is 3.3 (c). The photon enters as the class of every light preparation, with no number. The author (3 December 2026): “My expectation is we will ONLY include specific toy calculations of worked examples once the thoery is completed.”</p>
+</div>
+
+<div class="blk" id="s7-3">
+<h3>7.3 What is not yet understood (exact; nothing is offered to close it)</h3>
+<ul>
+<li><b>n1.</b> Which local energies of one whole are its distinct stores, and how binding enters (the ownership map; DEF IN1b): the Geometry of the whole pattern.</li>
+<li><b>n2.</b> Which clock each store keeps, store by store, where a positive entry and a negative entry both ride off the centre's clock: there each store's own momentum or its laboratory phase rate decides; for a store of zero energy, only its laboratory phase rate.</li>
+<li><b>n3.</b> Why each store's action is written in a time of its own at all (γ-STORE); every result of 3.3 read as physics rests on it.</li>
+<li><b>n4.</b> A3-M, the momentum P = χHV for every body (gap D-2): on the route of the store model it waits on γ-STORE and EXT-CLOCK; on the Collapse's route (the centre of the complete amount moving uniformly), on four statements not on file.</li>
+<li><b>n5.</b> Whether any whole has no negative entry, and whether an interacting light preparation can carry a negative entry among its stores (NONNEG-BIND): A3.1 makes the binding of every bound whole negative; for an unbound whole the files hold no statement either way.</li>
+<li><b>n6.</b> Whether the store model has stores of zero own energy; their clocks are read by no reading of energy and momentum.</li>
+<li><b>n7.</b> Wholes extended in M3,1 whose parts move relative to each other: the store model of 3.3 does not reach them.</li>
+<li><b>n8.</b> The fall where entries of the arrangement move (Document 6's own statement).</li>
+<li><b>n9.</b> The value of λ<sub>G</sub> (AN-9).</li>
+<li><b>n10.</b> How the universe encodes the rest energy: where a potential energy's rest-energy equivalent sits (set aside by the author, 7.9).</li>
+<li><b>n11.</b> Light's own Geometry and Granularity as a moving pattern, and the origin of E = hν (<code>particle-photon</code>).</li>
+<li><b>n12.</b> Which target stores make light's hadronic channels, their rates and their dependence on the partner: the overlap (Part II).</li>
+<li><b>n13.</b> The pairing, and the angle, between two internal spaces: not yet defined, so the tilt reading of 3.9 cannot yet be run.</li>
+</ul>
+</div>
+
+<div class="blk" id="s7-4">
+<h3>7.4 The premise table</h3>
+<table>
+<tr><th>Premise</th><th>Label</th><th>Used in</th></tr>
+<tr><td>A3.1 to A3.4, the conservation laws as each observer reads them</td><td>AXIOM (the axioms page; registry 2.1)</td><td>3.2, 3.3, 3.4, 3.5, 3.7</td></tr>
+<tr><td>SA-5, special relativity at each place, on the frame-independence axiom, A3 with A3-M, the merge and motion observations</td><td>FOLLOWS (SR-1); A3-M <span class="label">UNTRACED</span>; the observations <span class="label">OBSERVED</span>; the frame anchor <span class="label">HINT</span>, its split <span class="label">UNTRACED</span></td><td>3.2, 3.3, 3.8</td></tr>
+<tr><td>The centre's clock q; second holder, DEF I-1's IP3 (local special relativity)</td><td>FOLLOWS (SR-L8); IP3 <span class="label">IMPORT</span></td><td>3.3</td></tr>
+<tr><td>γ-STORE, each store's action in its own time</td><td><span class="label">UNTRACED</span></td><td>3.3</td></tr>
+<tr><td>VAR, the variation read as physics</td><td><span class="label">IMPORT</span></td><td>3.3</td></tr>
+<tr><td>CARRIED, one state compared at several velocities</td><td>HYPOTHESIS</td><td>3.3</td></tr>
+<tr><td>INV-STORE, each store's own invariant</td><td>HYPOTHESIS, A3-M per store <span class="label">UNTRACED</span></td><td>3.3 (f), 3.8 (c)</td></tr>
+<tr><td>NONNEG-BIND</td><td><span class="label">UNTRACED</span></td><td>3.3 (c), (d); 3.8 (c)</td></tr>
+<tr><td>BIND-ENTRY, a potential energy as one more entry at its sign</td><td><span class="label">DEFINITION</span></td><td>3.2, 3.3</td></tr>
+<tr><td>The ownership map of a whole</td><td><span class="label">UNTRACED</span></td><td>3.2</td></tr>
+<tr><td>Special relativity at a place, in Document 6</td><td><span class="label">IMPORT</span>, reduced</td><td>3.4</td></tr>
+<tr><td>L10 (Document 6)</td><td><span class="label">UNTRACED</span></td><td>3.4</td></tr>
+<tr><td>R, the reversal of free paths</td><td><span class="label">HINT</span></td><td>3.4</td></tr>
+<tr><td>H-P, the curvature inside a region determined by the complete amount inside it</td><td><span class="label">HINT</span></td><td>3.5</td></tr>
+<tr><td>G as CODATA 2022 prints it</td><td><span class="label">OBSERVED</span> (anchor)</td><td>3.5</td></tr>
+<tr><td>The curvature determined by the potential energy's rest-energy equivalent (the author, 3 December 2026)</td><td><span class="label">HINT</span></td><td>3.5</td></tr>
+<tr><td>Each space's Form (selected; selectors to come)</td><td><span class="label">UNTRACED</span></td><td>3.6, 3.8 (c)</td></tr>
+<tr><td>A phase is action over ħ; E = hν</td><td><span class="label">IMPORT</span> (comparison; ħ is the anchor AN-1)</td><td>3.6 only, as comparison; E = hν is not used</td></tr>
+<tr><td>GP2, the receiver Form of K<sub>G</sub> with λ<sub>G</sub></td><td><span class="label">UNTRACED</span></td><td>3.7</td></tr>
+<tr><td>Light's total has H = C‖P‖ (no positive rest energy of light resolved)</td><td><span class="label">OBSERVED</span>, through each experiment's conversion <span class="label">IMPORT</span></td><td>3.8</td></tr>
+<tr><td>Light's encounters with matter</td><td><span class="label">OBSERVED</span>, not yet read at their sources</td><td>3.8 (e)</td></tr>
+<tr><td>The seven spaces, one per attribute</td><td>AXIOM (A2); the approved table, a DECISION</td><td>3.9</td></tr>
+<tr><td>The author's words</td><td><span class="label">HINT</span></td><td>Section 1; 3.5; 3.9</td></tr>
+<tr><td>The list of readings</td><td><span class="label">EXPLANATION</span></td><td>3.1</td></tr>
+</table>
+</div>
+
+<div class="blk" id="s7-5">
+<h3>7.5 The law list</h3>
+<ol>
+<li id="L1"><b>A3-M</b>, P = χHV for every body (gap D-2). It carries SA-5's momentum. Criterion 1 (derived from the three objects): not met; A3's balances of energy and momentum at a meeting with the frame-independence axiom and the observations do not give it (A3M-X). Criterion 2: not met (load bearing). On the author's list already. Every result of 3.3 read as physics, and 3.8 (c), rests on it.</li>
+<li id="L2"><b>NONNEG-BIND</b>, every entry positive. Neither criterion; to the author's review list. Load bearing for 3.3 (c)'s last clause, 3.3 (d) and 3.8 (c); 3.3 (e) and (f) give what holds without it.</li>
+<li id="L3"><b>γ-STORE</b>. Neither criterion; load bearing for 3.3 (a) and (b), so for all of 3.3 read as physics.</li>
+<li id="L4"><b>VAR</b>, the variation read as physics. <span class="label">IMPORT</span>, load bearing for 3.3.</li>
+<li id="L5"><b>INV-STORE</b>, each store's own invariant. It carries A3-M for each store; load bearing for 3.3 (f) and 3.8 (c).</li>
+<li id="L6"><b>Special relativity at each place</b>, now SA-5: criterion 1 on A3 with A3-M, so it rests on L1.</li>
+<li id="L7"><b>R and L10</b>, Document 6's, listed there; load bearing for 3.4's force at every velocity and its path.</li>
+<li id="L8"><b>Every part of a particle's standing wave on the same clock</b> (the author's hint, 30 November 2026). Not used as a premise: 3.3 is its mathematics, at the strength stated there.</li>
+<li id="L9"><b>The phase identification and E = hν</b>. <span class="label">IMPORT</span>, criterion 2: only 3.6 uses the first, as a comparison; the second is not used.</li>
+<li id="L10"><b>GR1 and GR3</b>, general relativity's premises of equal fall and one proper clock for every store: comparison side only, never used.</li>
+</ol>
+<p><b>Unreviewed laws and imports the results rest on.</b> A3-M (3.3 as physics; 3.8 (c)); NONNEG-BIND (3.3 (c), (d); 3.8 (c)); γ-STORE and VAR (3.3); INV-STORE (3.3 (f); 3.8 (c)); L10 and R (3.4, through Document 6); special relativity at a place, reduced (3.4, and the observer in motion of 3.2); H-P (3.5's LAW-1); the phase identification (3.6, comparison only). The mathematics of every step stands on its own; only its reading as physics carries these labels.</p>
+</div>
+
+<div class="blk" id="s7-6">
+<h3>7.6 The earlier page against today's carriers</h3>
+<p>The earlier page of the Attributes series on the relativity site (27 November 2026) is a source of hints; nothing published changes here. Where it said more or less than today's carriers:</p>
+<table>
+<tr><th>The earlier page</th><th>Today</th><th>More or less</th></tr>
+<tr><td>Every store that moves with an isolated photon is empty on all seven spaces, under local special relativity applied to the complete moving preparation (an import there).</td><td>Each store's rest energy is zero on <code>photon_empty</code>, its hypothesis supplied by C1 (a checked draft); C2 as one statement is to come; emptiness on the spin space is a gap; the other spaces' kernels are owed. The premise is now SA-5 for each store, with A3-M <span class="label">UNTRACED</span>.</td><td>The earlier page said more than today's Lean carries.</td></tr>
+<tr><td>Every distinct increment of rest energy that moves with the body has the centre's response; the two moving assignments of two stores.</td><td>C3: the exact condition K = E<sub>0</sub>q, dK = E<sub>0</sub>dq on N clocks, each reading alone on the two clocks, and a general class on which the whole's motion does not decide the clocks.</td><td>Today says more, and names what the whole's motion cannot decide.</td></tr>
+<tr><td>An energy on its centre's clock gives (E<sub>0</sub>/C²) times the holding acceleration to the support force, and E<sub>0</sub> cancels from the fall, on the gravity paper's clocks and the store's own clock.</td><td>Document 6's force on every carrier, light included, in every arrangement that does not change in time, on A3.</td><td>Today's class is wider; the earlier route (a store's own clock, an import and an untraced premise) is retired.</td></tr>
+<tr><td>Held light: inertia U/C² at low speed.</td><td>The closed whole obeys SA-5 with E<sub>0</sub> raised by U at every speed below C, by substitution.</td><td>Today says more (every speed).</td></tr>
+<tr><td>The light-hadron ratio and its spread, as rounded numbers.</td><td>Not carried until read at the sources with every digit (list a3).</td><td>Less here, by the requirement of full precision, until read.</td></tr>
+<tr><td>A positive centre invariant of an elementary spin-zero pattern establishes an occupied inertia circle, on the constructions of 28 November.</td><td>Not carried: those Forms are replaced by today's library, whose selectors are still to come.</td><td>Less here.</td></tr>
+<tr><td>On the ray no proper time elapses, so no wave oscillates on light's own clock.</td><td>Not used as a carrier; C2 rests on the invariants of SA-5 and C1.</td><td>Less here; no Lean carries it.</td></tr>
+<tr><td>The tidal response with an expansion "+ ⋯" and an estimate at a chosen radius; the bending of light at a chosen body with a remainder term; the clock of a lone body outside a chosen radius; an expansion cut after its first terms.</td><td>3.7 is exact share by share; the others are retired (not exact, or a chosen body, or a region named by L: there is no difference between inside and outside L).</td><td>Retired.</td></tr>
+<tr><td>The numbered examples, the preparation of the Higgs, the second paper as a carrier.</td><td>Worked examples wait for the author's yes; the preparation moves to <code>particle-higgs</code>; the second paper is a hint only.</td><td>Moved or retired.</td></tr>
+</table>
+<p>Words of the earlier page retired here: those of the specification's PORT part (the bundled word and the other words of the project's list, in our own sentences; c written for C).</p>
+</div>
+
+<div class="blk" id="s7-7">
+<h3>7.7 Secondary documents</h3>
+<ul>
+<li>The earlier page, moved: <a href="https://chrisbergstrombeamish.github.io/general-relativity/Attributes/What-Mass-Is-Made-Of/">on the relativity site</a>; its observation tables and its program as background.</li>
+<li>Light and matter: the nuclear observations as constraints on the overlap (the earlier page's section 13 and its observation file, after a3), for <code>particle-photon</code> and the force-overlap documents. The share of the proton's rate is a candidate anchor only where an overlap has a constant of strength.</li>
+<li>The photon and the Higgs pages of the Attributes series: inputs to <code>particle-photon</code> and <code>particle-higgs</code>; here only for light's two directions across the ray.</li>
+<li>DEF I-1, G-1, G-2, Part 8 rows 1 and 2, and the red-flag entry of the secondary axioms: the level-3 appendix behind 3.1 to 3.4.</li>
+</ul>
+</div>
+
+<div class="blk" id="s7-8">
+<h3>7.8 The November check of the earlier page, cited, not redone</h3>
+<p>Its verdict: "AGREE AFTER THE LISTED CORRECTIONS"; "The answer stands: no attribute bundled under the word needs a new internal space."; six counterexamples tried, none needs one; 50 recomputations pass; "The inertia circle carries no inertia of its own". Its re-check: "READY AFTER THE LISTED WORDING CORRECTIONS (2)". Today's labels move the earlier page's import of special relativity for the moving preparation to SA-5, and A3-M becomes the unreviewed premise in its place. Of the photon page's check: the wave law of light there is an import, so this page uses no wave law for light.</p>
+</div>
+
+<div class="blk" id="s7-9">
+<h3>7.9 Set aside by the author</h3>
+<ul>
+<li>How the universe encodes the rest energy. The author (3 December 2026): “For now, we don't know how the universe encodes the rest energy. We can forshadow that we have a manuscript in progress to show how”</li>
+<li>Worked examples until the theory is complete (7.2).</li>
+<li>How the Collapse works, so the balance of every particle split. The author (1 December 2026): “it's not something we can or should attempt to solve as we build these papers.”</li>
+<li>Making the decision on the seven spaces. The author (2 December 2026): “We need to "know how to make the decision". We don't need to make the decision.”</li>
+<li>The 26-dimension Geometry: an earlier version, hints only.</li>
+</ul>
+</div>
+
+<div class="blk" id="s7-10">
+<h3>7.10 The proof gate, G1 to G10</h3>
+<ul>
+<li><b>G1, claim:</b> C1 and C2 carry 3.8; C3 carries 3.3 and E2; C3-T the specification's 3.3 as printed; C3-X where GR3 stops holding; A3M-X the label of A3-M (L1).</li>
+<li><b>G2, not already proved:</b> the catalog searched for each (the specification and the derivation list the searches); nothing on file states C1, C2, C3's pair condition, the dichotomy, the counterexample class or A3-M's independence.</li>
+<li><b>G3, general:</b> every class is written with its statement; "two clocks" names the specification's class as an instance; "two nonzero entries" is the least a balance needs; no approximation.</li>
+<li><b>G4, no special place:</b> every statement at an event, at a place, or region by region; there is no difference between inside and outside L.</li>
+<li><b>G5, not one objection:</b> "SA-5 holds for the whole, so every store keeps the same clock" is answered by the class C3-X, not by a case.</li>
+<li><b>G6, not weaker:</b> C3 contains the specification's C3 and adds each reading alone, every direction, the signed form and the exact scope; C1 is stronger than its card.</li>
+<li><b>G7, needed:</b> taking any of C1, C2, C3, C3-X, A3M-X away leaves a line of 3.3, 3.8 or the law list unproved.</li>
+<li><b>G8, reported:</b> N = 5 general (C1, C2, C3, C3-X, A3M-X; the specification listed three, and the derivation added C3-X and A3M-X); S = 0; W = 0; T = 0.</li>
+<li><b>G9, physics proofs:</b> one each for C1, C2, C3 and LI-1, after review (list a2).</li>
+<li><b>G10, reviewed:</b> the derivation's two checks carried G1 to G9 and found nothing SPECIFIC; the page's own review is to come.</li>
+</ul>
+</div>
+</section>
+</main></body></html>

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exclusion and the complete state of two electrons</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --g1:#2f5d8a; --g2:#2e6b3f; --g3:#8a5a12; --g4:#5b4a8a; --g5:#1f6a70; --g6:#b0412e; --g7:#6f6d67; --g8:#9a6d00;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.au{font-style:italic}
+.ap{background:var(--fixed-bg);border:1px solid var(--fixed);border-radius:6px;padding:10px 14px;margin:10px 0 14px}
+.ap .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 6px}
+.fq{font-style:italic}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ap table{background:var(--surface)}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card.scratch{border-left-color:var(--fz)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.2;fill:none}
+.sv-grid{stroke:var(--plane-line);stroke-width:1;fill:none;stroke-dasharray:3 4}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-min{fill:var(--minus)}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-s{font-size:11.5px}
+.sv-step{stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sv-step.sv-out{stroke:var(--minus)}
+.sv-dot{fill:var(--accent)}
+.sv-dot.sv-out{fill:var(--minus)}
+.sv-ring{fill:none;stroke:var(--plane-line);stroke-width:1.4;stroke-dasharray:5 4}
+.sv-turn{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.sv-sweep{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-vec{stroke:var(--accent);stroke-width:2.4}
+.sv-vec2{stroke:var(--fixed);stroke-width:2.4}
+.sv-head{fill:var(--accent)}
+.sv-head2{fill:var(--fixed)}
+.sv-headm{fill:var(--minus)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.3}
+.sv-box.sv-ext{fill:var(--plane);stroke:var(--ink2)}
+.sv-unit{fill:none;stroke:var(--ink2);stroke-width:1.4}
+.sv-ph{stroke:var(--minus);stroke-width:2.6}
+.sv-ph2{stroke:var(--fixed);stroke-width:2.6}
+.sv-cell{stroke:var(--surface);stroke-width:2}
+.sv-g1{fill:var(--g1)} .sv-g2{fill:var(--g2)} .sv-g3{fill:var(--g3)} .sv-g4{fill:var(--g4)}
+.sv-g5{fill:var(--g5)} .sv-g6{fill:var(--g6)} .sv-g7{fill:var(--g7)} .sv-g8{fill:var(--g8)}
+.sv-num{fill:var(--bg);font:700 12px system-ui,-apple-system,"Segoe UI",sans-serif}
+@keyframes swdraw{0%{stroke-dashoffset:560}70%,100%{stroke-dashoffset:0}}
+@keyframes swdraw2{0%{stroke-dashoffset:360}70%,100%{stroke-dashoffset:0}}
+.sw-in{stroke-dasharray:560;animation:swdraw 6s linear infinite}
+.sw-out{stroke-dasharray:360;animation:swdraw2 6s linear infinite}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important;stroke-dasharray:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:27%}
+#s5-table th:nth-child(3){width:25%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+.toy{background:var(--plane);border:1px dashed var(--plane-line);border-radius:6px;padding:10px 14px;margin:12px 0 16px;font-size:15px}
+.toy .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.held{background:var(--surface);border:1px dashed var(--open);border-radius:6px;padding:10px 14px;margin:12px 0 16px;font-size:15px}
+.sv-pat{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8}
+.sv-pat2{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.8}
+.sv-line{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.sv-dash{stroke:var(--muted);stroke-width:1.3;fill:none;stroke-dasharray:4 4}
+.sv-arr{stroke:var(--accent);stroke-width:2.2;fill:none}
+.sv-arr2{stroke:var(--minus);stroke-width:2.2;fill:none}
+.sv-fillm{fill:var(--minus)}
+.sv-filla{fill:var(--accent)}
+.sv-fillf{fill:var(--fixed)}
+.sv-empty{fill:var(--surface);stroke:var(--plane-line);stroke-width:1.4}
+@keyframes ex-turn{0%{transform:rotate(0deg)}60%,100%{transform:rotate(360deg)}}
+@keyframes ex-left{0%,10%{transform:translate(0,0)}55%,100%{transform:translate(180px,0)}}
+@keyframes ex-right{0%,10%{transform:translate(0,0)}55%,100%{transform:translate(-180px,0)}}
+.ex-turn{transform-box:view-box;transform-origin:470px 110px;animation:ex-turn 6s linear infinite}
+.ex-left{animation:ex-left 6s ease-in-out infinite}
+.ex-right{animation:ex-right 6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.ex-turn,.ex-left,.ex-right{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="s5">
+<h2>5 · The Lean proofs, links and status</h2>
+<h3 id="s5-1">5.1 Every declaration cited (49)</h3>
+<p class="small">Status words as in Section 3; by status: 22 DEFINITION, 11 PROVED IN SCRATCH, 10 PROVED, REVIEW PENDING, 2 PROVED, NOT PUBLIC, 2 GOAL, 1 PROVED IN SCRATCH, ONE GAP, 1 PROVED. A public link opens the line in the public repository; the cited statements of particle-reconstruction-lean-proofs are the same, line for line, as the patterns root's (the build compares them). The draft's link opens the working copy in the index repository: the draft of 5 December 2026, corrected after its independent check (corrections D1 to D13 applied; ten theorems on the three standard axioms, one with <code>sorryAx</code> in its GAP). E1 and <code>excl_iff_same_site</code> are in the patterns root, not public. Physics derivations of these statements: none on file.</p>
+<table id="s5-table"><tr><th>Point</th><th>Declaration</th><th>Where</th><th>Status</th><th>Review, or note</th></tr>
+<tr><td>3.1</td><td><a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>existing_readings_carry_iff</code></a></td><td><a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 230 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>E5; held by attr-standing-waves (its C5, row ASW04); the draft of 4 December 2026, checked AGREE; not frozen or placed</td></tr>
+<tr><td>3.1</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L462"><code>factors_on_fibres</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L462"><code>Patterns/Finite/Algebra.lean</code>, line 462</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public; no independent review on file; the total-map part of E5</td></tr>
+<tr><td>3.2</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>slot_symmetric_commutes</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 124 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C1: its last conjunct is E1 with E1&#x27;s hypothesis (D1); the first draft&#x27;s unrestricted form is false (K1)</td></tr>
+<tr><td>3.2</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>slotSum</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 111 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>A⊗I + I⊗A</td></tr>
+<tr><td>3.2</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>class_volumes_add</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 82 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C2, AGREE</td></tr>
+<tr><td>3.2</td><td><code class="np">pair_exchange</code></td><td><code>forces/Forces/Projection.lean</code>, line 222 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>E1; the Forces library (patterns root), reviewed in its review FORCES-1 (forces/reports/review.json); not public</td></tr>
+<tr><td>3.2</td><td><code class="np">pairAverage</code></td><td><code>forces/Forces/Projection.lean</code>, line 219 (patterns root, local only, not public)</td><td><span class="pill df">DEFINITION</span></td><td>the M3,1 pairing of two intensities with a kernel; not public</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L49"><code>WholeTurn</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L49"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 49</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill df">DEFINITION</span></td><td>E2: the whole-turn test</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53"><code>wholeTurn_iff</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 53</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>E2; public; its own review not read here (the SPEC)</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>invariant_pair_sign</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 376 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C3, with the representation data as hypotheses (met by SU(2), recomputed); the third-centre boundary class is not drafted (D8)</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>Weights</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 358 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>the magnetic indices 0..p of V_j, p = 2j</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>PairCoeffs</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 359 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>the coefficient matrices on V_j ⊗ V_j</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>DirectionFree</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 364 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>a pair wave unchanged by every common rotation, written on the direction sphere</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Spin.lean#L159"><code>doublet_fringe</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Spin.lean#L159"><code>Patterns/Analysis/Spin.lean</code>, line 159</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>E3; public; no independent review on file; GEO-S-5&#x27;s Lean</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Spin.lean#L112"><code>spin_highest_norm</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Spin.lean#L112"><code>Patterns/Analysis/Spin.lean</code>, line 112</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>E3; public; no independent review on file; GEO-S-5&#x27;s Lean</td></tr>
+<tr><td>3.4</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>kind_character</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 296 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C4 (correction D4 applied)</td></tr>
+<tr><td>3.4</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>block_exchange_sign</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 320 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C5, AGREE</td></tr>
+<tr><td>3.5</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>antisymmetric_repeated_zero</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 45 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C6, AGREE</td></tr>
+<tr><td>3.5</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>antisymmetricProjection</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 31 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>the signed sum over all slot permutations divided by N!</td></tr>
+<tr><td>3.5</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>antisymmetricPair</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 38 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>(I − T)/2 on the tensor square</td></tr>
+<tr><td>3.5</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>repeated_state_lift</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 178 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C7 (correction D9 applied: the one-body determinant identity is not proved in the file)</td></tr>
+<tr><td>3.5</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>productBra</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 162 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>the bra of a pure product</td></tr>
+<tr><td>3.5</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>occupation</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 167 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>Σ_i v_i v_i† on a probe</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L36"><code>transition</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L36"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 36</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill df">DEFINITION</span></td><td>E2: the chart transition e^{i(Q/s)φ}</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L39"><code>transition_circuit</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L39"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 39</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>E2; public; its own review not read here (the SPEC)</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L97"><code>wholeTurn_pos_ge</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L97"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 97</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>E2; public; its own review not read here (the SPEC)</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L29"><code>sphere_period</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L29"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 29</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>E2; public; its own review not read here (the SPEC)</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Spin.lean#L290"><code>complete_action_return</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Spin.lean#L290"><code>Patterns/Analysis/Spin.lean</code>, line 290</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>E2; public; no independent review on file; the proof register&#x27;s gate: INSTANCE</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Chances.lean#L70"><code>additive_unit_interval_linear</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Chances.lean#L70"><code>collapse/collapse-from-observation/CollapseFromObservation/Chances.lean</code>, line 70</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>E4; public; no independent review on file; its home is the wave-function document of Part II on the odds</td></tr>
+<tr><td>3.6</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/Dispersion.lean#L34"><code>Mode.factor</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/Dispersion.lean#L34"><code>internal-wave-speed/InternalWaveSpeed/Dispersion.lean</code>, line 34</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill df">DEFINITION</span></td><td>GRN-40&#x27;s Lean: the factor √(l(l + 2)) is defined for every degree; the spectrum is not derived in Lean</td></tr>
+<tr><td>3.6</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Targets.lean#L45"><code>round_character_spectrum_goal</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Targets.lean#L45"><code>Patterns/Finite/Targets.lean</code>, line 45</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill fz">GOAL</span></td><td>space-spin S1 (ii); frozen as a definition (public v1.2.0); not proved (register R275)</td></tr>
+<tr><td>3.6</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Targets.lean#L55"><code>round_character_multiplicity_goal</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Targets.lean#L55"><code>Patterns/Finite/Targets.lean</code>, line 55</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill fz">GOAL</span></td><td>space-spin S1 (iii); frozen as a definition (public v1.2.0); not proved (register R275)</td></tr>
+<tr><td>3.7</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>filled_family</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 551 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C9, on the SU(2) character fact carried as a hypothesis (pure mathematics, true; D3)</td></tr>
+<tr><td>3.7</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>pairExchangeSector</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 491 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>the eigenspace of the swap with value s</td></tr>
+<tr><td>3.7</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>channel_filling</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 855 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C10: the filling lemma for every nondecreasing spectrum; the channel with one distance coordinate (SPECIFIC, S3)</td></tr>
+<tr><td>3.7</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>ChannelMode</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 842 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>a mode (n, spin index) of the channel</td></tr>
+<tr><td>3.7</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>channelSlot</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 844 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>the modes enumerated by nondecreasing |n|</td></tr>
+<tr><td>3.7</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>channelFrequency</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 848 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>√(ω₀² + C²(2πn/L)²)</td></tr>
+<tr><td>3.8</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>release_route_stops</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 716 (index repository, working copy)</td><td><span class="pill tc">PROVED IN SCRATCH, ONE GAP</span></td><td>the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C8: (i), (iii) and the zero-mean waves of (ii) proved; the total-J clause of (ii) rests on the inner lemma coupling, true as written (recomputed), not proved</td></tr>
+<tr><td>3.8</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>SpinWeights</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 667 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>V_j as ℂ^(d+1), d = 2j</td></tr>
+<tr><td>3.8</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>raiseEntry</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 669 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>the entries √((d − k)(k + 1)) of the raising matrix</td></tr>
+<tr><td>3.8</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>spinMatrix</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 673 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>the spin-j matrices</td></tr>
+<tr><td>3.8</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>spinGenerator</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 679 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>the spin-j generators as maps</td></tr>
+<tr><td>3.8</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>coupledSpinOccurs</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 683 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>a nonzero joint eigenvector of the full exchange and the total Casimir</td></tr>
+<tr><td>3.8</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>rotationDerivative</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 692 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>the derivative along a left rotation path</td></tr>
+<tr><td>3.9</td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>two_port_share</code></a></td><td><a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 247 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C11 (correction D7 applied)</td></tr>
+<tr><td>N</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Geometric.lean#L230"><code>literal_separation</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Geometric.lean#L230"><code>minimum-scale/MinimumScale/Geometric.lean</code>, line 230</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public; no independent review on file; not a carrier here: it bounds the displacement of one profile from its own copy (GRN-21); its home is collapse-minimum-step</td></tr>
+<tr><td>N</td><td><code class="np">excl_iff_same_site</code></td><td><code>collapse/collapse-from-observation/CollapseFromObservation/DecayIsolated.lean</code>, line 101 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>exclusion in the decay&#x27;s sense (one daughter per parent identity); named only, not a carrier here</td></tr>
+<tr><td>E</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>Proofs/General/Scale.lean</code>, line 432</a> (lean-proofs)</td><td><span class="pill fixed">PROVED</span></td><td>public (lean-proofs); reviewed (CENTRAL_INSIGHTS S2)</td></tr>
+</table>
+
+<h3 id="s5-2">5.2 Named, and not carriers here</h3>
+<ul class="plain">
+<li><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Geometric.lean#L230"><code>literal_separation</code></a> (GRN-21): an earlier survey glossed it as “two identical packets cannot share one complete state”; that is not its statement. It bounds the displacement of one profile from its own copy when they do not overlap (“It bounds separation, not action”, GRN-21). Its home is <code>collapse-minimum-step</code>; nothing here rests on it.</li>
+<li><code class="np">excl_iff_same_site</code>: exclusion in the decay's sense (one daughter per parent identity); named only.</li>
+<li>The published Spin Patterns page, Appendix C “Exchange”: not Lean; received from <code>pattern-spin</code>; its derivation link resolves to no file in the site's clone.</li>
+<li>The Mathlib results the draft calls: <code>AlternatingMap.map_eq_zero_of_eq</code>, <code>Equiv.Perm.sign</code>, <code>Finset.card_powersetCard</code>, the exterior power's dimension and the determinant on the top power.</li>
+</ul>
+
+<h3 id="s5-flag">5.3 Flagged SPECIFIC, each with the general statement that replaces it</h3>
+<ul class="plain">
+<li><b>The channel of <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>channel_filling</code></a></b> has one distance coordinate (the check's S3): SPECIFIC by the number test, since the allowed specific case is one time coordinate and three distance coordinates. The general statement is 3.7 (b)'s, for every number D of distance coordinates and every lattice Λ; the draft's filling lemma already holds for every spectrum. Plan: widen the card in the batch; the one-coordinate case then leaves the page as an instance.</li>
+<li><b>The pair norm in <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>antisymmetric_repeated_zero</code></a></b>, (1 − |⟨a, b⟩|²)/2, is the pair case of det[⟨a<sub>i</sub>, a<sub>k</sub>⟩]/N! (the check's S4). The pair is used where a transposition is the object (the transitive argument), and 3.9 reads a pair; no claim needs the N-slot form. Kept, flagged.</li>
+<li>The worked examples of the specification (electrons, helium-3, helium-4, rubidium-87, the block widths, the line ratios) are held: W = 0 (<a href="#s7-3">7.3</a>).</li>
+</ul>
+
+<h3 id="s5-gaps">5.4 The gaps, and the plan to close each</h3>
+<table>
+<tr><th>Gap</th><th>What is missing</th><th>Plan, and its holder</th></tr>
+<tr><td>C1 to C11 not frozen</td><td>the draft's statements are proved (one with a GAP) and checked; no freeze, no kernel replay, no independent review of the corrected file, not placed or public</td><td>the one batch after every document's first pass: the minimum-chain audit (WRITE, ONE-LINE, ALREADY, NOT NEEDED), then freeze, check, place. Holder: this document; the patterns root's Lean writer. The author holds every proof until all waves are built.</td></tr>
+<tr><td>C8's GAP, the lemma <code>coupling</code></td><td>the decomposition of (V<sub>j</sub>⊗V<sub>j</sub>)⊗V<sub>ℓ</sub> under the total generators, with the swap's sign on each spin-S part; Mathlib has the sl₂-triple results, not the decomposition</td><td>pure mathematics, for the Lean writer: the su(2) relations of the spin matrices, a vector of top magnetic index killed by the raising generator in each spin-S part, the decomposition; the J = 0 part through 3.3 (d)</td></tr>
+<tr><td>The one-body determinant identity</td><td>N!·⟨Π<sub>−</sub>(⊗v), Σ<sub>i</sub> slot<sub>i</sub>(y x†) Π<sub>−</sub>(⊗v)⟩ = Σ<sub>i</sub>⟨x, v<sub>i</sub>⟩⟨v<sub>i</sub>, y⟩ for orthonormal v</td><td>pure mathematics, for the Lean writer (correction D9)</td></tr>
+<tr><td>The SU(2) character fact</td><td>every U(1)-valued character of SU(2) is trivial (SU(2) is perfect)</td><td>pure mathematics, for the Lean writer (correction D3); then C9 drops the hypothesis</td></tr>
+<tr><td>The third-centre boundary of 3.3</td><td>with a second orbital family about a third centre, invariant pair waves occur in both sectors</td><td>pure mathematics, for the Lean writer (correction D8); a toy calculation in 7.4 (T2)</td></tr>
+<tr><td>3.6 for every winding</td><td>the spectrum and multiplicities of the round Laplacian for every k; even k has no carrier</td><td><code>space-spin</code> S1 (ii), (iii), blocked on the round Laplacian in Mathlib (register R275); called here once it stands</td></tr>
+<tr><td>3.7's channel in D coordinates</td><td>the card for every D and every lattice</td><td>the batch (the check's S3)</td></tr>
+<tr><td>EX-P05, EX-P06, EX-P07</td><td>the wave of several patterns; one sign per kind; one admissible direction-free pair for every kind</td><td>derivation tasks, not questions: the Geometry and the Granularity of the joint pattern (<a href="#s7-2">7.2</a>); 3.9 tests EX-P06 kind by kind</td></tr>
+<tr><td>Reviews</td><td>E2's statements, E3, E4, <code>factors_on_fibres</code>, <code>literal_separation</code>: public, no independent review on file or read here; E5 checked in its own draft, not placed</td><td>the batch's review round</td></tr>
+<tr><td>Physics derivations</td><td>none on file for any statement here</td><td>one for each card of the minimum set, after the batch</td></tr>
+</table>
+</section>
+</main></body></html>

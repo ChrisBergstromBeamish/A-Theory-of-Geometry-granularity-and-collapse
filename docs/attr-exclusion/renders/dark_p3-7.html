@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exclusion and the complete state of two electrons</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --g1:#2f5d8a; --g2:#2e6b3f; --g3:#8a5a12; --g4:#5b4a8a; --g5:#1f6a70; --g6:#b0412e; --g7:#6f6d67; --g8:#9a6d00;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.au{font-style:italic}
+.ap{background:var(--fixed-bg);border:1px solid var(--fixed);border-radius:6px;padding:10px 14px;margin:10px 0 14px}
+.ap .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 6px}
+.fq{font-style:italic}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ap table{background:var(--surface)}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card.scratch{border-left-color:var(--fz)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.2;fill:none}
+.sv-grid{stroke:var(--plane-line);stroke-width:1;fill:none;stroke-dasharray:3 4}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-min{fill:var(--minus)}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-s{font-size:11.5px}
+.sv-step{stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sv-step.sv-out{stroke:var(--minus)}
+.sv-dot{fill:var(--accent)}
+.sv-dot.sv-out{fill:var(--minus)}
+.sv-ring{fill:none;stroke:var(--plane-line);stroke-width:1.4;stroke-dasharray:5 4}
+.sv-turn{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.sv-sweep{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-vec{stroke:var(--accent);stroke-width:2.4}
+.sv-vec2{stroke:var(--fixed);stroke-width:2.4}
+.sv-head{fill:var(--accent)}
+.sv-head2{fill:var(--fixed)}
+.sv-headm{fill:var(--minus)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.3}
+.sv-box.sv-ext{fill:var(--plane);stroke:var(--ink2)}
+.sv-unit{fill:none;stroke:var(--ink2);stroke-width:1.4}
+.sv-ph{stroke:var(--minus);stroke-width:2.6}
+.sv-ph2{stroke:var(--fixed);stroke-width:2.6}
+.sv-cell{stroke:var(--surface);stroke-width:2}
+.sv-g1{fill:var(--g1)} .sv-g2{fill:var(--g2)} .sv-g3{fill:var(--g3)} .sv-g4{fill:var(--g4)}
+.sv-g5{fill:var(--g5)} .sv-g6{fill:var(--g6)} .sv-g7{fill:var(--g7)} .sv-g8{fill:var(--g8)}
+.sv-num{fill:var(--bg);font:700 12px system-ui,-apple-system,"Segoe UI",sans-serif}
+@keyframes swdraw{0%{stroke-dashoffset:560}70%,100%{stroke-dashoffset:0}}
+@keyframes swdraw2{0%{stroke-dashoffset:360}70%,100%{stroke-dashoffset:0}}
+.sw-in{stroke-dasharray:560;animation:swdraw 6s linear infinite}
+.sw-out{stroke-dasharray:360;animation:swdraw2 6s linear infinite}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important;stroke-dasharray:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:27%}
+#s5-table th:nth-child(3){width:25%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+.toy{background:var(--plane);border:1px dashed var(--plane-line);border-radius:6px;padding:10px 14px;margin:12px 0 16px;font-size:15px}
+.toy .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.held{background:var(--surface);border:1px dashed var(--open);border-radius:6px;padding:10px 14px;margin:12px 0 16px;font-size:15px}
+.sv-pat{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8}
+.sv-pat2{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.8}
+.sv-line{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.sv-dash{stroke:var(--muted);stroke-width:1.3;fill:none;stroke-dasharray:4 4}
+.sv-arr{stroke:var(--accent);stroke-width:2.2;fill:none}
+.sv-arr2{stroke:var(--minus);stroke-width:2.2;fill:none}
+.sv-fillm{fill:var(--minus)}
+.sv-filla{fill:var(--accent)}
+.sv-fillf{fill:var(--fixed)}
+.sv-empty{fill:var(--surface);stroke:var(--plane-line);stroke-width:1.4}
+@keyframes ex-turn{0%{transform:rotate(0deg)}60%,100%{transform:rotate(360deg)}}
+@keyframes ex-left{0%,10%{transform:translate(0,0)}55%,100%{transform:translate(180px,0)}}
+@keyframes ex-right{0%,10%{transform:translate(0,0)}55%,100%{transform:translate(-180px,0)}}
+.ex-turn{transform-box:view-box;transform-origin:470px 110px;animation:ex-turn 6s linear infinite}
+.ex-left{animation:ex-left 6s ease-in-out infinite}
+.ex-right{animation:ex-right 6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.ex-turn,.ex-left,.ex-right{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="blk" id="p3-7">
+<h3>3.7 A filled rotation family, and the channel (G) · PROVED IN SCRATCH; the channel with one distance coordinate flagged SPECIFIC</h3>
+<p><b>(a) The filled family</b> (<a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>filled_family</code></a> <span class="pill vr">PROVED IN SCRATCH</span>; <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>pairExchangeSector</code></a>). For every finite-dimensional complex inner-product space W and every q: dim Λ<sup>q</sup>W = C(dim W, q); it is positive for q ≤ dim W, and Λ<sup>q</sup>W = 0 for q &gt; dim W; the top power is one-dimensional and every linear f acts on it by det f. Every unitary representation ρ of SU(2) on W has det ρ(g) = 1 and acts on the top power as the identity, on the SU(2) character fact: every U(1)-valued character of SU(2) is trivial. That fact is pure mathematics and true (SU(2) is perfect); Mathlib does not hold it, so the draft carries it as a hypothesis (correction D3). For spaces O and S of dimensions 2ℓ + 1 and 2j + 1, dim(O⊗S) = (2ℓ + 1)(2j + 1). On S⊗S the two swap eigenspaces are complementary, of dimensions d(d + 1)/2 and d(d − 1)/2 with d = dim S, and Λ²S has the second. A relative orbital of degree ℓ, the diagonal of a real ℓ-linear form, changes by (−1)<sup>ℓ</sup> under reversal, and (−1)<sup>ℓ</sup>·swap v = χv ⟺ v lies in the swap eigenspace χ(−1)<sup>ℓ</sup>: with full exchange sign η the spin factor's swap sign is η(−1)<sup>ℓ</sup>.</p>
+<p>So a rotation family of degree ℓ and spin j, W = V<sub>ℓ</sub>⊗V<sub>j</sub>, holds exactly (2j + 1)(2ℓ + 1) patterns of the negative sign (the top exterior power), one more has no place, and the filled family is unchanged by every common rotation: it has no direction. W is any representation; EX-P15 (the identification of an actual atomic orbital family, <span class="label">UNTRACED</span>) enters only where a named atom is read. The widths of the periodic table's blocks are a held worked example (<a href="#s7-3">7.3</a>).</p>
+<p><b>(b) The channel</b> (<a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>channel_filling</code></a> <span class="pill vr">PROVED IN SCRATCH</span>; <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>ChannelMode</code></a>, <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>channelSlot</code></a>, <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>channelFrequency</code></a>). The filling lemma: for every N and every nondecreasing ε : ℕ → ℝ, the least of Σ<sub>i</sub> ε(f(i)) over the injective f : Fin N → ℕ is Σ<sub>i&lt;N</sub> ε(i). The published channel (EX-P14, <span class="label">UNTRACED</span>: the free periodic channel of FC05 to FC10 with one distance coordinate, modes (n, σ) with n ∈ ℤ and 2j + 1 values of σ, energy s·Σ ω<sub>n</sub>(L), ω<sub>n</sub>(L) = √(ω<sub>0</sub>² + C²(2πn/L)²)): for every ω<sub>0</sub>, C, s, L &gt; 0, every j and every N,</p>
+<span class="eq">E<sub>−</sub>(L) = s Σ<sub>F<sub>N</sub></sub> ω<sub>n</sub>(L) (distinct modes),   −dE<sub>−</sub>/dL = s Σ<sub>F<sub>N</sub></sub> C²(2πn)²/(L³ω<sub>n</sub>(L)) &gt; 0 once F<sub>N</sub> holds an n ≠ 0,   E<sub>+</sub>(L) = N s ω<sub>0</sub> (modes used any number of times),</span>
+<p>with F<sub>N</sub> the first N modes in order of |n|, an order that does not depend on L.</p>
+<p><b>The general statement</b> (the specification, after its consistency pass): for every number D ≥ 1 of distance coordinates and every periodic channel ℝ<sup>D</sup>/(LΛ), Λ any lattice of rank D, with modes κ in the dual lattice Λ*, ω<sub>κ</sub>(L) = √(ω<sub>0</sub>² + C²‖2πκ‖²/L²) and 2j + 1 modes per κ: E<sub>−</sub>(L) = s Σ<sub>F<sub>N</sub></sub> ω<sub>κ</sub>(L), −dE<sub>−</sub>/dL = s Σ<sub>F<sub>N</sub></sub> C²‖2πκ‖²/(L³ω<sub>κ</sub>(L)) &gt; 0 once F<sub>N</sub> holds a κ ≠ 0, and E<sub>+</sub>(L) = N s ω<sub>0</sub> for every L. Status: the draft proves the case D = 1, Λ = ℤ (SPECIFIC by the number test: the check's S3, <a href="#s5-flag">5.3</a>), and its filling lemma holds for every spectrum; the card widened to D coordinates is owed. The cube of side L in three distance coordinates (D = 3, Λ = ℤ³) is an instance of the general statement. L is here the channel's length, not a place; there is no difference between inside and outside L. A toy calculation illustrates (b) (<a href="#s7-4">7.4</a>, T6).</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>The SU(2) character fact</td><td>mathematics, true (D3); carried as a hypothesis</td><td>det = 1: the filled family has no direction</td><td>the dimensions stand; the invariance waits on the fact's proof</td></tr>
+<tr><td>EX-P15: a named atom's orbital family</td><td>UNTRACED</td><td>the atom's family is such a W</td><td>the capacity holds for every representation; the atom's reading waits</td></tr>
+<tr><td>EX-P14: the channel's dispersion and the energy of independent modes</td><td>UNTRACED</td><td>(b)'s channel results</td><td>the filling lemma alone</td></tr>
+<tr><td>One distance coordinate (the draft's channel)</td><td>SPECIFIC by the number test, flagged</td><td>proved</td><td>the form in D coordinates is owed</td></tr>
+<tr><td>EX-P06 with the negative sector</td><td>UNTRACED</td><td>a kind's patterns use each complete mode at most once</td><td>E<sub>−</sub> is the least energy of the negative sector only</td></tr>
+</table>
+</div>
+</main></body></html>

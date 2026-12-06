@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The fundamental units of distance and velocity</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-bar{fill:var(--plane-line);opacity:.75}
+.sv-odds{fill:none;stroke:var(--accent);stroke-width:1.6}
+.sv-curve{fill:none;stroke:var(--accent);stroke-width:2.2}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-b{font-weight:700}
+.sv-c0{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 4}
+.sv-c1{stroke:var(--accent);stroke-width:2}
+.sv-arrow{stroke:var(--minus);stroke-width:2.4}
+.sv-head{fill:var(--minus)}
+.sv-contour{fill:none;stroke:var(--plane-line);stroke-width:1.1}
+.sv-body{fill:var(--ink2)}
+.sv-wave{fill:var(--accent);opacity:.16}
+.sv-wave-c{fill:var(--ink2)}
+.sv-dot{fill:var(--minus)}
+.sv-bell{fill:none;stroke:var(--accent);stroke-width:2}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box2.sv-open{fill:var(--open-bg);stroke:var(--open);stroke-dasharray:6 4}
+.sv-box3{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-link.sv-dash{stroke:var(--open);stroke-dasharray:6 5}
+.sv-hist{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.sv-hist.sv-new{stroke:var(--accent);stroke-width:2.4}
+.sv-hist.sv-gone{stroke:var(--minus);stroke-width:1.4;stroke-dasharray:4 4;opacity:.75}
+.sv-zone{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;stroke-dasharray:6 4}
+.sv-flash{fill:var(--accent);opacity:0}
+.sv-dial{fill:none;stroke:var(--plane-line);stroke-width:10;stroke-linecap:round}
+.sv-needle{stroke:var(--minus);stroke-width:3;stroke-linecap:round}
+.sv-im{fill:none;stroke:var(--open);stroke-width:2.2;stroke-dasharray:7 5}
+@keyframes cvflash{0%,30%{opacity:0}40%{opacity:.55}70%{opacity:.25}100%{opacity:0}}
+@keyframes cvswap{0%,35%{opacity:.18}55%,100%{opacity:1}}
+@keyframes cvshow{0%,35%{opacity:1}55%,100%{opacity:0}}
+@keyframes cvneedle{0%{transform:rotate(-80deg)}50%{transform:rotate(78deg)}100%{transform:rotate(-80deg)}}
+.cv-flash{animation:cvflash 4s ease-in-out infinite}
+.cv-old{animation:cvswap 6s ease-in-out infinite alternate}
+.cv-newh{animation:cvshow 6s ease-in-out infinite alternate}
+.cv-needle{transform-box:view-box;transform-origin:220px 190px;animation:cvneedle 7s ease-in-out infinite}
+.sv-ruler{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-ruler2{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.4}
+.sv-energy{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4}
+.sv-tick{stroke:var(--ink2);stroke-width:1.2}
+.sv-line{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-pick{fill:var(--minus)}
+.sv-orbit{stroke:var(--accent);stroke-width:2.2;fill:none}
+.sv-light{stroke:var(--open);stroke-width:2.4;fill:none}
+.sv-mode{fill:none;stroke:var(--accent);stroke-width:2}
+.sv-mode2{fill:none;stroke:var(--minus);stroke-width:2;stroke-dasharray:6 4}
+@keyframes udscale{0%,15%{transform:scaleX(1)}45%,60%{transform:scaleX(1.8)}90%,100%{transform:scaleX(1)}}
+@keyframes udshrink{0%,15%{transform:scaleX(1)}45%,60%{transform:scaleX(.5556)}90%,100%{transform:scaleX(1)}}
+@keyframes udgrow{0%,15%{transform:scale(1)}45%,60%{transform:scale(1.8)}90%,100%{transform:scale(1)}}
+@keyframes udfade{0%,15%{opacity:1}30%,75%{opacity:.25}90%,100%{opacity:1}}
+@keyframes udpulse{0%,100%{opacity:.25}50%{opacity:1}}
+.ud-scale{transform-box:fill-box;transform-origin:left center;animation:udscale 8s ease-in-out infinite}
+.ud-shrink{transform-box:fill-box;transform-origin:left center;animation:udshrink 8s ease-in-out infinite}
+.ud-grow{transform-box:fill-box;transform-origin:center;animation:udgrow 8s ease-in-out infinite}
+.ud-pulse{animation:udpulse 3s ease-in-out infinite}
+@keyframes udrun{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(240px)}}
+.ud-run1{animation:udrun 3s linear infinite}
+.ud-run2{animation:udrun 5s linear infinite}
+.thought{background:var(--surface);border:2px dashed var(--open);border-radius:6px;padding:12px 18px;margin:14px 0}
+.thought .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:31%}
+#s5-table th:nth-child(3){width:24%}
+#s5-table th:nth-child(4){width:20%}
+#s5-table code{font-size:12px}
+.quote{font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<h2 id="against">Exactly where this goes against established physics</h2>
+<p>Each entry states a premise of established physics as that physics holds it, labelled as a premise; what this document says, bridge first (where the established result is a case of the mathematics) and then the extension; the mathematics that carries it; why the burden is on the premise; and the observation that could decide. Agreement with general relativity is never a result here, and being standard proves nothing. No statement on this page uses the step by which general relativity merges the observers' values into one causal boundary: each observer's units are its own, converted by f, γ and the bridge.</p>
+
+<div class="e" id="E1">
+<h3>E1 · The units rest on constants fixed by convention</h3>
+<dl>
+<dt>1. The premise of established physics</dt>
+<dd><span class="label">IMPORT</span> The units of length, time and energy rest on constants whose numbers are fixed by definition: the SI of 2019 fixes Planck's constant h, the speed of light c and the caesium frequency Δν<sub>Cs</sub>; Planck's units take the gravitational constant G as the third. Which kinds of constant are enough, which are needed and which are free of the others is left to the choice of convention.</dd>
+<dt>2. This document says</dt>
+<dd><i>Bridge:</i> the SI's three are an action, a speed and one vibration read as a period: an instance of the class of <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L535"><code>three_fundamental</code></a> (<a href="#p3-3">3.3</a>); their numbers are definitions (DEFINITION, IMPORT), carried beside AN-3 wherever a unit is used. <i>Extension:</i> an action, a speed and one registered vibration are proved enough, needed and independent on every class of worlds closed under a change of units; no comparison fixes a scale (<a href="#p3-1">3.1</a>); the input that fixes a size is an observation, on SCOPE (<a href="#p3-2">3.2</a>); the third anchor here is a vibration of the particle's own internal spaces (AN-3), and G is a constant fixed by its observation, not a unit anchor.</dd>
+<dt>3. Our mathematics</dt>
+<dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L524"><code>fundamental_of_rescaling</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L535"><code>three_fundamental</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L547"><code>no_ratio_forces_unit</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L318"><code>distinguishing_input_is_observation</code></a> <span class="pill fixed">PROVED</span> (<a href="#p3-1">3.1</a> to <a href="#p3-3">3.3</a>).</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>A unit declared by convention names a unit and fixes no scale of anything prepared and measured (EXPLANATION): every comparison reads the same in a world rescaled by any factor (3.1), and what tells the two worlds apart is an underived input that changes under the rescaling, on SCOPE an observation (3.2). A premise that calls the defining values a convention carries the burden of naming the observation each of them stands for.</dd>
+<dt>5. What would decide</dt>
+<dd>None is needed between two choices of a third vibration: the theorem holds for each. Which vibration says what small is waits on AN-3's registration (A7, with the author).</dd>
+</dl>
+</div>
+
+<div class="e" id="E2">
+<h3>E2 · One speed of light for every observer, and nothing faster</h3>
+<dl>
+<dt>1. The premise of established physics</dt>
+<dd><span class="label">IMPORT</span> Special relativity's postulate, taken into general relativity as its local clause: light moves at c in every local inertial frame, the same number for every observer, and no body reaches it; with it, general relativity's premise A1, “clocks and rulers read components of one metric shared by every observer”.</dd>
+<dt>2. This document says</dt>
+<dd><i>Bridge:</i> a speed that composition leaves unchanged is C (SR-L17), read at each observer's own place on its own clock and ruler (SA-6); a body with rest energy stays below C, on SR-1's premises (<a href="#p3-5">3.5</a>). <i>Extension:</i> in A's units light moves at C·f/√h(u, u) along u (EP-1, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1111"><code>light_path</code></a>); each observer's C is the unit at its own place, converted into another's by f, γ and the bridge (<a href="#p3-6">3.6</a>); C bounds motions, and every change acts at once (axiom A3.4; <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_5_Conservation_Requires_That_Changes_Are_Instantaneous.html">Document 5</a>).</dd>
+<dt>3. Our mathematics</dt>
+<dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L697"><code>invariant_speed_only</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L177"><code>finite_energy_domain</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L199"><code>finite_speed_supremum</code></a> <span class="pill fixed">PROVED</span> (<a href="#p3-5">3.5</a>); <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1111"><code>light_path</code></a> <span class="pill fixed">PROVED</span> (<a href="#p3-4">3.4</a>).</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>The local clause gives one number at one place and is silent between places of different clock rate, where the readings of observers on platforms differ by f, which the bridge computes from the integral of f · dr (Document 6, 3.3). A premise that carries one c from every observer to every other without that conversion carries the burden.</dd>
+<dt>5. What would decide</dt>
+<dd>Light's time between platforms of different clock rate, read on A's clock: <code>gr-definition</code>'s statement <code>light_signal_time</code> (ii). Not made here; none read in.</dd>
+</dl>
+</div>
+
+<div class="e" id="E3">
+<h3>E3 · Every clock at a place runs at one rate, whatever it is made of</h3>
+<dl>
+<dt>1. The premise of established physics</dt>
+<dd><span class="label">IMPORT</span> GR3, the clock clause of the equivalence principle: “every clock at one place runs at one rate, whatever it is made of”, written by general relativity for every make of clock and carried into one metric shared by every carrier; its companion, equal fall of every body whatever its make.</dd>
+<dt>2. This document says</dt>
+<dd><i>Bridge:</i> for the make that fixes the own units the rate is one by definition; between observers in uniform relative motion at a place, clause A-2 of the anchor gives the same constants in each (H2 of 3.6). <i>Extension:</i> every make k enters A's amount as f·μ<sub>k</sub> and obeys a clock step of its own; between places two makes keep their ratio exactly where the integral of the difference of their work readings is zero; GR3 between places, in its energy form, and the equal holding force of every make per unit rest amount are one statement under A3.1 with A3.2; and A3.1 to A3.4 with the standing-wave axiom neither give it nor exclude it (<a href="#p3-6">3.6</a>). On the K<sub>G</sub> Form with λ<sub>G</sub> ≠ 0 it fails between places of different projected tide (conditional on the K<sub>G</sub> Form, UNTRACED, and on λ<sub>G</sub> and row X-m, NOT FIXED).</dd>
+<dt>3. Our mathematics</dt>
+<dd><code class="np">make_ratio_along_path</code> <span class="pill np">PLACED, NOT PUBLIC</span>, <code class="np">one_rate_iff_work_difference_integral_zero</code> <span class="pill np">PLACED, NOT PUBLIC</span>, <code class="np">same_holding_on_connected_iff</code> <span class="pill np">PLACED, NOT PUBLIC</span>, <code class="np">balance_for_every_ratio_anySpace</code> <span class="pill np">PLACED, NOT PUBLIC</span>, <code class="np">mode_ratio_same_iff</code> <span class="pill np">PLACED, NOT PUBLIC</span>; <a class="wc" href="derive/DERIVE-UNITS-A2.md">DERIVE-UNITS-A2</a>, steps 6 to 10, with its independent check <a class="wc" href="reviews/CHECK-DERIVE-UNITS-A2.md">CHECK-DERIVE-UNITS-A2</a>.</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>General relativity writes GR3 for every make. Here it holds by definition for one make, at each event between observers in relative motion, between places exactly where the work integral is zero, and for every store whose Form's constants do not depend on the place on OWN-1's premises; the conservation laws do not decide it elsewhere, and a whole class of members meets every premise while it fails. A premise that writes it for every make, at every place, carries the burden.</dd>
+<dt>5. What would decide</dt>
+<dd>Clocks of different makes side by side on platforms at places of different clock rate: their frequency ratio at each place is (n<sub>k′</sub>/n<sub>k</sub>)·ρ<sub>kk′</sub>, and the same ratio at every place is ONE-RATE for those makes; bodies of different make held at a place, whose holding forces per unit rest amount differ by C²∇ln ρ; the lines of different makes from a common source, whose shifts have the ratio exp(∫(w<sub>k</sub> − w<sub>k′</sub>) · dr/C²). None is read in on file.</dd>
+</dl>
+</div>
+
+<div class="e" id="E4">
+<h3>E4 · No wave faster than light, inside the particle</h3>
+<dl>
+<dt>1. The premise of established physics</dt>
+<dd><span class="label">IMPORT</span> Special relativity's local clause read as a statement on every wave: no wave or signal moves faster than light. Its own domain is M3,1. The author (30 November 2026): “I don't think GR specifically requires C for internal dimensions, just m3,1.”</dd>
+<dt>2. This document says</dt>
+<dd><i>Bridge:</i> the observations on file neither use nor test the clause inside the particle (<a href="#p3-7">3.7</a> (i)). <i>Extension:</i> every positive internal speed is allowed by them; one wave equation for the whole particle with one speed in every direction would force every internal speed to C (PRODUCT-ISO, UNTRACED); reading “the fastest possible speed” as a ceiling on every internal speed (CEILING) excludes every speed above C and fixes none.</dd>
+<dt>3. Our mathematics</dt>
+<dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/Identification.lean#L127"><code>speed_not_forced</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L609"><code>ledger_cannot_force_speed</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L178"><code>onFile_no_tagged_pair</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L239"><code>whole_equation_forces</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L45"><code>tagged_pair_iff</code></a> <span class="pill fixed">PROVED</span> (<a href="#p3-7">3.7</a>).</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>Read inside, the clause is applied where no observation on file reaches and where its own theory makes no statement; the burden is on the reading that carries it there.</dd>
+<dt>5. What would decide</dt>
+<dd>A size and a frequency read on one mode of one whole, on the same rulers and clock as C (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L45"><code>tagged_pair_iff</code></a>): proposed, not made.</dd>
+</dl>
+</div>
+
+<div class="e" id="E5">
+<h3>E5 · Steps as small as one likes, and one causal boundary for every observer</h3>
+<dl>
+<dt>1. The premise of established physics</dt>
+<dd><span class="label">IMPORT</span> A body's history as a continuous curve, with steps between its positions as small as one likes; and one causal boundary for every observer, the merge of the observers' values into one.</dd>
+<dt>2. This document says</dt>
+<dd>Cited, not derived here: the least step of one collapse, r + C|Δt| bounded below on MIN-1's premises, is <code>collapse-minimum-step</code>'s; <code>collapse-velocity</code>'s E1 holds the steps of a history. No statement here uses the merge: each observer's units are its own, converted by f, γ and Γ (<a href="#p3-6">3.6</a>).</dd>
+<dt>3. Our mathematics</dt>
+<dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Pairing.lean#L204"><code>ms26</code></a> <span class="pill fixed">PROVED</span> (on MIN-1's A1 to A7, A3 to A7 UNTRACED), <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Pairing.lean#L232"><code>pure_time</code></a> <span class="pill fixed">PROVED</span> (<a href="#p3-4">3.4</a>); <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a> <span class="pill fixed">PROVED</span> (<a href="#p3-6">3.6</a>).</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>The continuous curve is assumed; on MIN-1's premises successive collapse configurations of one particle have a positive least displacement, and the burden is on the picture with no least step. The merge into one boundary is not used here at all.</dd>
+<dt>5. What would decide</dt>
+<dd>Successive collapse configurations of one registered particle, their displacement read on one observer's rulers, set against the floor for its class (MIN-1). Not made; none read in.</dd>
+</dl>
+</div>
+
+
+</main></body></html>

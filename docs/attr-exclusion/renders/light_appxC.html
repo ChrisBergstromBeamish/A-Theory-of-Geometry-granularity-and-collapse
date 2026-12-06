@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exclusion and the complete state of two electrons</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --g1:#2f5d8a; --g2:#2e6b3f; --g3:#8a5a12; --g4:#5b4a8a; --g5:#1f6a70; --g6:#b0412e; --g7:#6f6d67; --g8:#9a6d00;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.au{font-style:italic}
+.ap{background:var(--fixed-bg);border:1px solid var(--fixed);border-radius:6px;padding:10px 14px;margin:10px 0 14px}
+.ap .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 6px}
+.fq{font-style:italic}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ap table{background:var(--surface)}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card.scratch{border-left-color:var(--fz)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.2;fill:none}
+.sv-grid{stroke:var(--plane-line);stroke-width:1;fill:none;stroke-dasharray:3 4}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-min{fill:var(--minus)}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-s{font-size:11.5px}
+.sv-step{stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sv-step.sv-out{stroke:var(--minus)}
+.sv-dot{fill:var(--accent)}
+.sv-dot.sv-out{fill:var(--minus)}
+.sv-ring{fill:none;stroke:var(--plane-line);stroke-width:1.4;stroke-dasharray:5 4}
+.sv-turn{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.sv-sweep{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-vec{stroke:var(--accent);stroke-width:2.4}
+.sv-vec2{stroke:var(--fixed);stroke-width:2.4}
+.sv-head{fill:var(--accent)}
+.sv-head2{fill:var(--fixed)}
+.sv-headm{fill:var(--minus)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.3}
+.sv-box.sv-ext{fill:var(--plane);stroke:var(--ink2)}
+.sv-unit{fill:none;stroke:var(--ink2);stroke-width:1.4}
+.sv-ph{stroke:var(--minus);stroke-width:2.6}
+.sv-ph2{stroke:var(--fixed);stroke-width:2.6}
+.sv-cell{stroke:var(--surface);stroke-width:2}
+.sv-g1{fill:var(--g1)} .sv-g2{fill:var(--g2)} .sv-g3{fill:var(--g3)} .sv-g4{fill:var(--g4)}
+.sv-g5{fill:var(--g5)} .sv-g6{fill:var(--g6)} .sv-g7{fill:var(--g7)} .sv-g8{fill:var(--g8)}
+.sv-num{fill:var(--bg);font:700 12px system-ui,-apple-system,"Segoe UI",sans-serif}
+@keyframes swdraw{0%{stroke-dashoffset:560}70%,100%{stroke-dashoffset:0}}
+@keyframes swdraw2{0%{stroke-dashoffset:360}70%,100%{stroke-dashoffset:0}}
+.sw-in{stroke-dasharray:560;animation:swdraw 6s linear infinite}
+.sw-out{stroke-dasharray:360;animation:swdraw2 6s linear infinite}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important;stroke-dasharray:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:27%}
+#s5-table th:nth-child(3){width:25%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+.toy{background:var(--plane);border:1px dashed var(--plane-line);border-radius:6px;padding:10px 14px;margin:12px 0 16px;font-size:15px}
+.toy .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.held{background:var(--surface);border:1px dashed var(--open);border-radius:6px;padding:10px 14px;margin:12px 0 16px;font-size:15px}
+.sv-pat{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8}
+.sv-pat2{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.8}
+.sv-line{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.sv-dash{stroke:var(--muted);stroke-width:1.3;fill:none;stroke-dasharray:4 4}
+.sv-arr{stroke:var(--accent);stroke-width:2.2;fill:none}
+.sv-arr2{stroke:var(--minus);stroke-width:2.2;fill:none}
+.sv-fillm{fill:var(--minus)}
+.sv-filla{fill:var(--accent)}
+.sv-fillf{fill:var(--fixed)}
+.sv-empty{fill:var(--surface);stroke:var(--plane-line);stroke-width:1.4}
+@keyframes ex-turn{0%{transform:rotate(0deg)}60%,100%{transform:rotate(360deg)}}
+@keyframes ex-left{0%,10%{transform:translate(0,0)}55%,100%{transform:translate(180px,0)}}
+@keyframes ex-right{0%,10%{transform:translate(0,0)}55%,100%{transform:translate(-180px,0)}}
+.ex-turn{transform-box:view-box;transform-origin:470px 110px;animation:ex-turn 6s linear infinite}
+.ex-left{animation:ex-left 6s ease-in-out infinite}
+.ex-right{animation:ex-right 6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.ex-turn,.ex-left,.ex-right{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section id="appxC">
+<h2>Appendix C · The Lean statements cited</h2>
+<p class="small">Each statement is copied by the build from its file, character for character, from its keyword to the “:=” that opens its proof (a definition whole); docstrings are not printed. The link beside each opens its line.</p>
+<h3 id="cg-31">Point 3.1 · Exclusion on copies of the arguments a pattern already has</h3>
+<div class="card" id="c-existing_readings_carry_iff"><h4><code>existing_readings_carry_iff</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · E5; held by attr-standing-waves (its C5, row ASW04); the draft of 4 December 2026, checked AGREE; not frozen or placed · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 230 (index repository, working copy)</p><pre class="src">theorem existing_readings_carry_iff {H B V : Type*} (R : H → B) (Y : H → V) :
+    ((∃ b : range R → V, Y = b ∘ rangeFactorization R) ↔ Function.FactorsThrough Y R) ∧
+    ((∃ b : B → V, Y = b ∘ R) ↔ Function.FactorsThrough Y R ∧ Nonempty (B → V)) ∧
+    (∀ _hTarget : Nonempty V, (∃ b : B → V, Y = b ∘ R) ↔ Function.FactorsThrough Y R)</pre></div>
+<div class="card" id="c-factors_on_fibres"><h4><code>factors_on_fibres</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · public; no independent review on file; the total-map part of E5 · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L462"><code>Patterns/Finite/Algebra.lean</code>, line 462</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem factors_on_fibres {X Y Z : Type*} [Nonempty Z]
+    (r : X → Y) (b : X → Z) :
+    (∃ f : Y → Z, b = f ∘ r) ↔
+    ∀ x y, r x = r y → b x = b y</pre></div>
+<h3 id="cg-32">Point 3.2 · Every one-pattern test passes both signs</h3>
+<div class="card" id="c-slot_symmetric_commutes"><h4><code>slot_symmetric_commutes</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C1: its last conjunct is E1 with E1&#x27;s hypothesis (D1); the first draft&#x27;s unrestricted form is false (K1) · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 124 (index repository, working copy)</p><pre class="src">theorem slot_symmetric_commutes (A g : Module.End ℂ V) :
+    Commute (TensorProduct.comm ℂ V V).toLinearMap (slotSum A) ∧
+    Commute (TensorProduct.comm ℂ V V).toLinearMap (map g g) ∧
+    (∀ (a b : V) (u v : ℂ) (_ha : A a = u • a) (_hb : A b = v • b) (s : ℂ),
+      slotSum A (a ⊗ₜ[ℂ] b + s • (b ⊗ₜ[ℂ] a)) =
+        (u + v) • (a ⊗ₜ[ℂ] b + s • (b ⊗ₜ[ℂ] a))) ∧
+    (∀ (s a b : ℝ) (_hs : s ≠ 0) (_ha : WholeTurn s a) (_hb : WholeTurn s b),
+      WholeTurn s (a+b)) ∧
+    (∀ (μ ν : MeasureTheory.Measure Forces.ElectricDistance.Space)
+      [MeasureTheory.SFinite μ] [MeasureTheory.SFinite ν] (K : ℝ → ℝ)
+      (d : Forces.ElectricDistance.Space),
+      MeasureTheory.Integrable (fun z : Forces.ElectricDistance.Space ×
+        Forces.ElectricDistance.Space =&gt; K ‖d + z.1 - z.2‖) (ν.prod μ) →
+      Forces.Projection.pairAverage μ ν K d = Forces.Projection.pairAverage ν μ K (-d))</pre></div>
+<div class="card" id="c-slotSum"><h4><code>slotSum</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · A⊗I + I⊗A · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 111 (index repository, working copy)</p><pre class="src">def slotSum (A : Module.End ℂ V) : Module.End ℂ (V ⊗[ℂ] V) :=
+  map A LinearMap.id + map LinearMap.id A</pre></div>
+<div class="card" id="c-class_volumes_add"><h4><code>class_volumes_add</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C2, AGREE · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 82 (index repository, working copy)</p><pre class="src">theorem class_volumes_add (T : H ≃ₗᵢ[ℂ] H) (_hT : Function.Involutive T)
+    (U : Submodule ℂ H) [U.HasOrthogonalProjection]
+    (hcomm : ∀ z, T (U.starProjection z) = U.starProjection (T z))
+    (p m : H) (hp : T p = p) (hm : T m = -m) (α : ℝ) :
+    inner ℂ p m = 0 ∧ inner ℂ (U.starProjection p) (U.starProjection m) = 0 ∧
+    ‖U.starProjection (p + Complex.exp ((α : ℂ) * Complex.I) • m)‖ ^ 2 =
+      ‖U.starProjection p‖ ^ 2 + ‖U.starProjection m‖ ^ 2</pre></div>
+<div class="card" id="c-pair_exchange"><h4><code>pair_exchange</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · E1; the Forces library (patterns root), reviewed in its review FORCES-1 (forces/reports/review.json); not public · <code>forces/Forces/Projection.lean</code>, line 222 (patterns root, local only, not public)</p><pre class="src">theorem pair_exchange (A B : Measure Space) [SFinite A] [SFinite B] (K : ℝ → ℝ)
+    (d : Space) (hi : Integrable (fun z : Space × Space =&gt; K ‖d + z.1 - z.2‖) (B.prod A)) :
+    pairAverage A B K d = pairAverage B A K (-d)</pre></div>
+<div class="card" id="c-pairAverage"><h4><code>pairAverage</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the M3,1 pairing of two intensities with a kernel; not public · <code>forces/Forces/Projection.lean</code>, line 219 (patterns root, local only, not public)</p><pre class="src">def pairAverage (A B : Measure Space) (K : ℝ → ℝ) (d : Space) : ℝ :=
+  ∫ y, ∫ x, K ‖d + y - x‖ ∂A ∂B</pre></div>
+<div class="card" id="c-WholeTurn"><h4><code>WholeTurn</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · E2: the whole-turn test · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L49"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 49</a> (particle-reconstruction-lean-proofs)</p><pre class="src">def WholeTurn (s Q : ℝ) : Prop := Complex.exp (((Q / s) * (2 * π) : ℝ) * Complex.I) = 1</pre></div>
+<div class="card" id="c-wholeTurn_iff"><h4><code>wholeTurn_iff</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · E2; public; its own review not read here (the SPEC) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 53</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem wholeTurn_iff {s Q : ℝ} (hs : s ≠ 0) : WholeTurn s Q ↔ ∃ n : ℤ, Q = n * s</pre></div>
+<h3 id="cg-33">Point 3.3 · On a pair with no direction, exchange is a turn through 2π</h3>
+<div class="card" id="c-invariant_pair_sign"><h4><code>invariant_pair_sign</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C3, with the representation data as hypotheses (met by SU(2), recomputed); the third-centre boundary class is not drafted (D8) · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 376 (index repository, working copy)</p><pre class="src">theorem invariant_pair_sign {G : Type*} [Group G] (p : ℕ)
+    (D : G →* Module.End ℂ (PairCoeffs p)) (axis : ℝ → G) (J : G)
+    (weights : ∀ t v i k, D (axis t) v i k =
+      Complex.exp ((((i.val : ℂ) + k.val - p) * t) * Complex.I) * v i k)
+    (half : ∀ v (i k : Weights p), D J v i k =
+      (-1 : ℂ) ^ (i.val+k.val) * v i.rev k.rev)
+    (diagonal : ∀ g v, (D g v).transpose = D g v.transpose) :
+    (∀ c : Weights p → ℂ, ∃! A, DirectionFree D axis A ∧ ∀ i, A 1 i i.rev = c i) ∧
+    (∀ A, DirectionFree D axis A → ∀ g, (A (g*J)).transpose = (-1 : ℂ)^p • A g) ∧
+    (∀ A, DirectionFree D axis A →
+      (∀ g, (A (g*J)).transpose = -((-1 : ℂ)^p) • A g) → A = 0) ∧
+    (∀ v, (∀ g, D g v = v) → v.transpose = (-1 : ℂ)^p • v) ∧
+    (∀ (F : (Fin p → H) →ₘₗ[ℂ] H) v, F (fun i =&gt; -v i) = (-1 : ℂ)^p • F v) ∧
+    (∀ {B : Type} (l r : B), l ≠ r → ∀ ε : ℂ, ε = 1 ∨ ε = -1 →
+      ∃ A : B → B → G → PairCoeffs p, (∀ i k, DirectionFree D axis (A i k)) ∧
+        A l r ≠ 0 ∧ ∀ i k g, (A k i (g*J)).transpose = (ε * (-1 : ℂ)^p) • A i k g)</pre></div>
+<div class="card" id="c-Weights"><h4><code>Weights</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the magnetic indices 0..p of V_j, p = 2j · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 358 (index repository, working copy)</p><pre class="src">abbrev Weights (p : ℕ) := Fin (p + 1)</pre></div>
+<div class="card" id="c-PairCoeffs"><h4><code>PairCoeffs</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the coefficient matrices on V_j ⊗ V_j · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 359 (index repository, working copy)</p><pre class="src">abbrev PairCoeffs (p : ℕ) := Matrix (Weights p) (Weights p) ℂ</pre></div>
+<div class="card" id="c-DirectionFree"><h4><code>DirectionFree</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · a pair wave unchanged by every common rotation, written on the direction sphere · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 364 (index repository, working copy)</p><pre class="src">def DirectionFree {G : Type*} [Group G] {p : ℕ} (D : G →* Module.End ℂ (PairCoeffs p))
+    (axis : ℝ → G) (A : G → PairCoeffs p) :=
+  (∀ g h, A (g*h) = D g (A h)) ∧ (∀ g t, A (g * axis t) = A g)</pre></div>
+<div class="card" id="c-doublet_fringe"><h4><code>doublet_fringe</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · E3; public; no independent review on file; GEO-S-5&#x27;s Lean · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Spin.lean#L159"><code>Patterns/Analysis/Spin.lean</code>, line 159</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem doublet_fringe (θ : ℝ) :
+    Complex.normSq ((1 + Complex.exp (-Complex.I * (θ : ℂ) / 2)) / 2) = Real.cos (θ / 4) ^ 2</pre></div>
+<div class="card" id="c-spin_highest_norm"><h4><code>spin_highest_norm</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · E3; public; no independent review on file; GEO-S-5&#x27;s Lean · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Spin.lean#L112"><code>Patterns/Analysis/Spin.lean</code>, line 112</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem spin_highest_norm (p q : ℕ) :
+    hopfIntegral (fun η α β =&gt; Complex.normSq (highestMonomial p q η α β)) = 1</pre></div>
+<h3 id="cg-34">Point 3.4 · The sign of every kind, and of bound wholes</h3>
+<div class="card" id="c-kind_character"><h4><code>kind_character</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C4 (correction D4 applied) · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 296 (index repository, working copy)</p><pre class="src">theorem kind_character {n : ℕ} (p : ℕ) (χ : Equiv.Perm (Fin n) →* ℂˣ)
+    (sample : n &lt; 2 ∨ ∃ (i k : Fin n) (v : H), i ≠ k ∧ v ≠ 0 ∧
+      (χ (Equiv.swap i k) : ℂ) • v = (-1 : ℂ) ^ p • v) :
+    (∀ σ, (χ σ : ℂ) = (((Equiv.Perm.sign σ : ℤˣ) : ℤ) : ℂ) ^ p) ∧
+    (∀ i k : Fin n, i ≠ k → ∀ x : H, (χ (Equiv.swap i k) : ℂ) • x =
+      (-1 : ℂ) ^ p • x)</pre></div>
+<div class="card" id="c-block_exchange_sign"><h4><code>block_exchange_sign</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C5, AGREE · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 320 (index repository, working copy)</p><pre class="src">theorem block_exchange_sign {n : ℕ} (p : Fin n → ℕ) (P : ℕ)
+    (ρ : (Fin n → Multiplicative (ZMod 2)) →* Module.End ℂ H) (ψ : H)
+    (actions : ∀ i, ρ (Pi.mulSingle i (Multiplicative.ofAdd (1 : ZMod 2))) ψ =
+      (-1 : ℂ) ^ p i • ψ)
+    {V : Fin n → Type*} [∀ i, AddCommGroup (V i)] [∀ i, Module ℂ (V i)] :
+    ρ (fun _ =&gt; Multiplicative.ofAdd (1 : ZMod 2)) ψ = (∏ i, (-1 : ℂ)^p i) • ψ ∧
+    (∏ i, (-1 : ℂ)^p i) = (-1 : ℂ) ^ (Finset.univ.filter fun i =&gt; Odd (p i)).card ∧
+    (∀ (F : (Π i, V i) →ₘₗ[ℂ] H) (_nonzero : ∃ v, F v ≠ 0)
+      (_central : ∀ v, F (fun i =&gt; (-1 : ℂ) ^ p i • v i) = (-1 : ℂ)^P • F v),
+      (-1 : ℂ)^P = ∏ i, (-1 : ℂ)^p i)</pre></div>
+<h3 id="cg-35">Point 3.5 · Exclusion, and repeated occupation</h3>
+<div class="card" id="c-antisymmetric_repeated_zero"><h4><code>antisymmetric_repeated_zero</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C6, AGREE · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 45 (index repository, working copy)</p><pre class="src">theorem antisymmetric_repeated_zero :
+    (∀ {n : ℕ} (v : Fin n → V) {i j : Fin n} (_hij : i ≠ j) (_heq : v i = v j),
+      antisymmetricProjection (PiTensorProduct.tprod ℂ v) = 0) ∧
+    (∀ {n : ℕ} (pureTensor : (Fin n → V) →ₘₗ[ℂ] H) (v : Fin n → V)
+      {i j : Fin n} (_hij : i ≠ j) (_heq : v i = v j) (swap : H ≃ₗᵢ[ℂ] H)
+      (_hswap : ∀ w, swap (pureTensor w) = pureTensor (w ∘ Equiv.swap i j))
+      (ψ : H) (_hψ : swap ψ = -ψ), inner ℂ ψ (pureTensor v) = 0) ∧
+    (∀ (a b : V) (_ha : ‖a‖ = 1) (_hb : ‖b‖ = 1),
+      ‖antisymmetricPair (a ⊗ₜ[ℂ] b)‖ ^ 2 = (1 - ‖inner ℂ a b‖ ^ 2) / 2)</pre></div>
+<div class="card" id="c-antisymmetricProjection"><h4><code>antisymmetricProjection</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the signed sum over all slot permutations divided by N! · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 31 (index repository, working copy)</p><pre class="src">def antisymmetricProjection {n : ℕ} :
+    Module.End ℂ (PiTensorProduct ℂ (fun _ : Fin n =&gt; V)) :=
+  PiTensorProduct.lift ((n.factorial : ℂ)⁻¹ •
+    (MultilinearMap.alternatization
+      (PiTensorProduct.tprod ℂ : (Fin n → V) →ₘₗ[ℂ] _)).toMultilinearMap)</pre></div>
+<div class="card" id="c-antisymmetricPair"><h4><code>antisymmetricPair</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · (I − T)/2 on the tensor square · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 38 (index repository, working copy)</p><pre class="src">def antisymmetricPair (x : V ⊗[ℂ] V) : V ⊗[ℂ] V :=
+  (2 : ℂ)⁻¹ • (x - TensorProduct.comm ℂ V V x)</pre></div>
+<div class="card" id="c-repeated_state_lift"><h4><code>repeated_state_lift</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C7 (correction D9 applied: the one-body determinant identity is not proved in the file) · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 178 (index repository, working copy)</p><pre class="src">theorem repeated_state_lift (n : ℕ) (u : ℝ → H) (t : ℝ) (v&#x27; : H)
+    (du : HasDerivAt u v&#x27; t) (hu : ‖u t‖ = 1) (s φ : ℝ) (hs : s ≠ 0)
+    (x y : H) :
+    HasDerivAt (fun r =&gt; productBra (fun _ : Fin n =&gt; u t)
+      (PiTensorProduct.tprod ℂ (fun _ =&gt; u r))) (n * inner ℂ (u t) v&#x27;) t ∧
+    transition s (n * s) φ = transition s s φ ^ n ∧ WholeTurn s (n * s) ∧
+    (∀ z : ℂ, PiTensorProduct.tprod ℂ (fun _ : Fin n =&gt; z • u t) =
+      z^n • PiTensorProduct.tprod ℂ (fun _ : Fin n =&gt; u t)) ∧
+    (∑ i : Fin n, productBra (fun _ : Fin n =&gt; u t) (PiTensorProduct.tprod ℂ
+      (Function.update (fun _ =&gt; u t) i (inner ℂ x (u t) • y)))) =
+        n * (inner ℂ x (u t) * inner ℂ (u t) y) ∧
+    (∀ (v : Fin n → H) (_hv : Orthonormal ℂ v), (∑ i : Fin n, (Matrix.of (fun k l =&gt; inner ℂ (v k)
+      (Function.update v i (inner ℂ x (v i) • y) l))).det) =
+        ∑ i, inner ℂ x (v i) * inner ℂ (v i) y) ∧
+    (∀ z, occupation (fun _ : Fin n =&gt; u t) z = (n : ℂ) • (inner ℂ (u t) z • u t)) ∧
+    (∀ (v : Fin n → H) (_hv : Orthonormal ℂ v) i, occupation v (v i) = v i) ∧
+    (∀ (v : Fin n → H) z (_hperp : ∀ i, inner ℂ (v i) z = 0), occupation v z = 0)</pre></div>
+<div class="card" id="c-productBra"><h4><code>productBra</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the bra of a pure product · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 162 (index repository, working copy)</p><pre class="src">def productBra {n : ℕ} (v : Fin n → H) :=
+  PiTensorProduct.lift ((MultilinearMap.mkPiAlgebra ℂ (Fin n) ℂ).compLinearMap
+    (fun i =&gt; (innerSL ℂ (v i)).toLinearMap))</pre></div>
+<div class="card" id="c-occupation"><h4><code>occupation</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · Σ_i v_i v_i† on a probe · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 167 (index repository, working copy)</p><pre class="src">def occupation {n : ℕ} (v : Fin n → H) (z : H) : H := ∑ i, inner ℂ (v i) z • v i</pre></div>
+<div class="card" id="c-transition"><h4><code>transition</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · E2: the chart transition e^{i(Q/s)φ} · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L36"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 36</a> (particle-reconstruction-lean-proofs)</p><pre class="src">noncomputable def transition (s Q φ : ℝ) : ℂ := Complex.exp (((Q / s) * φ : ℝ) * Complex.I)</pre></div>
+<div class="card" id="c-transition_circuit"><h4><code>transition_circuit</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · E2; public; its own review not read here (the SPEC) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L39"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 39</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem transition_circuit (s Q φ : ℝ) :
+    transition s Q (φ + 2 * π) =
+      transition s Q φ * Complex.exp (((Q / s) * (2 * π) : ℝ) * Complex.I)</pre></div>
+<div class="card" id="c-wholeTurn_pos_ge"><h4><code>wholeTurn_pos_ge</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · E2; public; its own review not read here (the SPEC) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L97"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 97</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem wholeTurn_pos_ge {s Q : ℝ} (hs : 0 &lt; s) (hQ : 0 &lt; Q) (h : WholeTurn s Q) : s ≤ Q</pre></div>
+<div class="card" id="c-sphere_period"><h4><code>sphere_period</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · E2; public; its own review not read here (the SPEC) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L29"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 29</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem sphere_period (Q : ℝ) :
+    (∫ _ in (0 : ℝ)..(2 * π), ∫ θ in (0 : ℝ)..π, Q / 2 * Real.sin θ) = 2 * π * Q</pre></div>
+<div class="card" id="c-complete_action_return"><h4><code>complete_action_return</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · E2; public; no independent review on file; the proof register&#x27;s gate: INSTANCE · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Spin.lean#L290"><code>Patterns/Analysis/Spin.lean</code>, line 290</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem complete_action_return (Q s : ℝ) (hs : 0 &lt; s) (hQ : 0 &lt; Q) :
+    Complex.exp (((2 * π * Q / s : ℝ) : ℂ) * Complex.I) = 1 ↔ ∃ n : ℕ, 0 &lt; n ∧ Q = n * s</pre></div>
+<div class="card" id="c-additive_unit_interval_linear"><h4><code>additive_unit_interval_linear</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · E4; public; no independent review on file; its home is the wave-function document of Part II on the odds · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Chances.lean#L70"><code>collapse/collapse-from-observation/CollapseFromObservation/Chances.lean</code>, line 70</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem additive_unit_interval_linear {h : ℝ → ℝ} (hadd : ChanceMerge h) (hnn : ChanceNonneg h)
+    (h1 : ChanceCertain h) : ∀ p, 0 ≤ p → p ≤ 1 → h p = p</pre></div>
+<h3 id="cg-36">Point 3.6 · The winding of a pattern and its spin</h3>
+<div class="card" id="c-Mode-factor"><h4><code>Mode.factor</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · GRN-40&#x27;s Lean: the factor √(l(l + 2)) is defined for every degree; the spectrum is not derived in Lean · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/Dispersion.lean#L34"><code>internal-wave-speed/InternalWaveSpeed/Dispersion.lean</code>, line 34</a> (particle-reconstruction-lean-proofs)</p><pre class="src">noncomputable def Mode.factor : Mode → ℝ
+  | .electric n | .flavour n =&gt; n * π
+  | .colour k =&gt; |(k : ℝ) + 1 / 2|
+  | .spin l =&gt; √((l : ℝ) * (l + 2))
+  | .inertia n | .chargeCoupling n =&gt; n
+  | .gravity n F =&gt; n * √F</pre></div>
+<div class="card" id="c-round_character_spectrum_goal"><h4><code>round_character_spectrum_goal</code></h4><p class="gl">definition · <span class="pill fz">GOAL</span> · space-spin S1 (ii); frozen as a definition (public v1.2.0); not proved (register R275) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Targets.lean#L45"><code>Patterns/Finite/Targets.lean</code>, line 45</a> (particle-reconstruction-lean-proofs)</p><pre class="src">def round_character_spectrum_goal (SmoothRightCharacter : ℤ → Type) [∀ k, Zero (SmoothRightCharacter k)]
+    [∀ k, SMul ℝ (SmoothRightCharacter k)]
+    (negRoundLaplacian : ∀ k, SmoothRightCharacter k → SmoothRightCharacter k) : Prop :=
+  ∀ (k : ℤ) (lam : ℝ), (∃ u : SmoothRightCharacter k, u ≠ 0 ∧ negRoundLaplacian k u = lam • u) ↔
+    ∃ h : ℕ, lam = ((k.natAbs + 2*h : ℕ) : ℝ) * (((k.natAbs + 2*h : ℕ) : ℝ) + 2)</pre></div>
+<div class="card" id="c-round_character_multiplicity_goal"><h4><code>round_character_multiplicity_goal</code></h4><p class="gl">definition · <span class="pill fz">GOAL</span> · space-spin S1 (iii); frozen as a definition (public v1.2.0); not proved (register R275) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Targets.lean#L55"><code>Patterns/Finite/Targets.lean</code>, line 55</a> (particle-reconstruction-lean-proofs)</p><pre class="src">def round_character_multiplicity_goal (roundHarmonicSpace : ℤ → ℕ → Type)
+    [∀ k l, AddCommGroup (roundHarmonicSpace k l)] [∀ k l, Module ℂ (roundHarmonicSpace k l)] : Prop :=
+  ∀ (k : ℤ) (h : ℕ), Module.finrank ℂ (roundHarmonicSpace k (k.natAbs + 2*h)) = k.natAbs + 2*h + 1</pre></div>
+<h3 id="cg-37">Point 3.7 · A filled rotation family, and the channel</h3>
+<div class="card" id="c-filled_family"><h4><code>filled_family</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C9, on the SU(2) character fact carried as a hypothesis (pure mathematics, true; D3) · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 551 (index repository, working copy)</p><pre class="src">theorem filled_family (W S O X : Type*) [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W]
+    [AddCommGroup S] [Module ℂ S] [FiniteDimensional ℂ S]
+    [AddCommGroup O] [Module ℂ O] [FiniteDimensional ℂ O] [AddCommGroup X] [Module ℝ X]
+    (L twiceSpin : ℕ) :
+    (∀ q, finrank ℂ (⋀[ℂ]^q W) = (finrank ℂ W).choose q) ∧
+    (∀ q, q ≤ finrank ℂ W → 0 &lt; finrank ℂ (⋀[ℂ]^q W)) ∧
+    (∀ q, finrank ℂ W &lt; q → ∀ v : ⋀[ℂ]^q W, v = 0) ∧
+    finrank ℂ (⋀[ℂ]^(finrank ℂ W) W) = 1 ∧
+    (∀ f : W →ₗ[ℂ] W, exteriorPower.map (finrank ℂ W) f = f.det • LinearMap.id) ∧
+    (∀ (_unitaryCharactersTrivial : ∀ χ : Matrix.specialUnitaryGroup (Fin 2) ℂ →* ℂˣ,
+        (∀ g, ‖(χ g : ℂ)‖ = 1) → χ = 1)
+      (ρ : Matrix.specialUnitaryGroup (Fin 2) ℂ →* (W ≃ₗᵢ[ℂ] W)) g,
+        (ρ g).toLinearEquiv.toLinearMap.det = 1 ∧
+        exteriorPower.map (finrank ℂ W) (ρ g).toLinearEquiv.toLinearMap = LinearMap.id) ∧
+    (∀ (_orbitalDimension : finrank ℂ O = 2 * L + 1) (_spinDimension : finrank ℂ S = twiceSpin + 1),
+      finrank ℂ (O ⊗[ℂ] S) = (2 * L + 1) * (twiceSpin + 1)) ∧
+    IsCompl (pairExchangeSector S 1) (pairExchangeSector S (-1)) ∧
+    finrank ℂ (pairExchangeSector S 1) = finrank ℂ S * (finrank ℂ S + 1) / 2 ∧
+    finrank ℂ (pairExchangeSector S (-1)) = finrank ℂ S * (finrank ℂ S - 1) / 2 ∧
+    finrank ℂ (⋀[ℂ]^2 S) = finrank ℂ (pairExchangeSector S (-1)) ∧
+    (∀ (T : MultilinearMap (.id ℝ) (fun _ : Fin L ↦ X) ℂ) (x y : X),
+      T (fun _ ↦ y - x) = (-1 : ℂ) ^ L * T (fun _ ↦ x - y)) ∧
+    (∀ (χ : ℂ) (v : S ⊗[ℂ] S), (-1 : ℂ) ^ L • TensorProduct.comm ℂ S S v = χ • v ↔
+      v ∈ pairExchangeSector S (χ * (-1) ^ L))</pre></div>
+<div class="card" id="c-pairExchangeSector"><h4><code>pairExchangeSector</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the eigenspace of the swap with value s · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 491 (index repository, working copy)</p><pre class="src">abbrev pairExchangeSector (W : Type*) [AddCommGroup W] [Module ℂ W] (s : ℂ) :=
+  Module.End.eigenspace (TensorProduct.comm ℂ W W).toLinearMap s</pre></div>
+<div class="card" id="c-channel_filling"><h4><code>channel_filling</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C10: the filling lemma for every nondecreasing spectrum; the channel with one distance coordinate (SPECIFIC, S3) · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 855 (index repository, working copy)</p><pre class="src">theorem channel_filling (twoJ N : ℕ) (e : ℕ → ℝ) (he : Monotone e)
+    (ω₀ C s L : ℝ) (hω : 0 &lt; ω₀) (hC : 0 &lt; C) (hs : 0 &lt; s) (hL : 0 &lt; L)
+    (energy : (Fin N → ChannelMode twoJ) → ℝ → ℝ)
+    (EX_P14 : ∀ f ℓ, 0 &lt; ℓ → energy f ℓ = s * ∑ i, channelFrequency ω₀ C (f i).1 ℓ) :
+    let r</pre></div>
+<div class="card" id="c-ChannelMode"><h4><code>ChannelMode</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · a mode (n, spin index) of the channel · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 842 (index repository, working copy)</p><pre class="src">abbrev ChannelMode (twoJ : ℕ) := ℤ × Fin (twoJ + 1)</pre></div>
+<div class="card" id="c-channelSlot"><h4><code>channelSlot</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the modes enumerated by nondecreasing |n| · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 844 (index repository, working copy)</p><pre class="src">def channelSlot (twoJ : ℕ) : ℕ ≃ ChannelMode twoJ :=
+  (Nat.divModEquiv (twoJ + 1)).trans
+    (Equiv.prodCongr Equiv.intEquivNat.symm (Equiv.refl _))</pre></div>
+<div class="card" id="c-channelFrequency"><h4><code>channelFrequency</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · √(ω₀² + C²(2πn/L)²) · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 848 (index repository, working copy)</p><pre class="src">def channelFrequency (ω₀ C : ℝ) (n : ℤ) (L : ℝ) : ℝ :=
+  Real.sqrt (ω₀ ^ 2 + C ^ 2 * ((2 * Real.pi * n) / L) ^ 2)</pre></div>
+<h3 id="cg-38">Point 3.8 · Where the route through one source stops</h3>
+<div class="card" id="c-release_route_stops"><h4><code>release_route_stops</code></h4><p class="gl">theorem · <span class="pill tc">PROVED IN SCRATCH, ONE GAP</span> · the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C8: (i), (iii) and the zero-mean waves of (ii) proved; the total-J clause of (ii) rests on the inner lemma coupling, true as written (recomputed), not proved · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 716 (index repository, working copy)</p><pre class="src">theorem release_route_stops {G X E : Type*} [Group G] [MulAction G X]
+    [MulAction.IsPretransitive G X] [AddCommGroup E] [Module ℂ E] :
+    (∀ (wave : X → ℂ) (x₀ : X), (∀ (g : G) x, wave (g • x) = wave x) →
+      ∀ (path : Fin 3 → ℝ → G) (Ω ω Is : ℝ), wave x₀ ≠ 0 →
+      (ω : ℂ)^2 * wave x₀ = -4 * (Ω : ℂ)^2 *
+        ∑ a, rotationDerivative (path a) (rotationDerivative (path a) wave) x₀ →
+      (∀ x, wave x = wave x₀) ∧ ω = 0 ∧ Is * ω * ‖wave x₀‖^2 = 0) ∧
+    (∀ d : ℕ, 0 &lt; d → ∀ s : ℂ, s = 1 ∨ s = -1 →
+      ∃ ψ : SpinWeights d ⊗[ℂ] SpinWeights d, ‖ψ‖ = 1 ∧
+        TensorProduct.comm ℂ _ _ ψ = s • ψ ∧
+        ∀ a, inner ℂ ψ (slotSum (spinGenerator d a) ψ) = 0) ∧
+    (∀ d : ℕ, 0 &lt; d →
+      (∀ J, 0 &lt; J → (∃ ℓ, coupledSpinOccurs d ℓ J 1) ∧
+        (∃ ℓ, coupledSpinOccurs d ℓ J (-1))) ∧
+      (∀ s, (∃ ℓ, coupledSpinOccurs d ℓ 0 s) ↔ s = (-1 : ℂ)^d)) ∧
+    (∀ (d : ℕ) (F : E →ₗ[ℂ] SpinWeights d ⊗[ℂ] SpinWeights d),
+      (∀ x, TensorProduct.map ((-1 : ℂ)^d • LinearMap.id)
+        ((-1 : ℂ)^d • LinearMap.id) (F x) = F (-x)) → F = 0)</pre></div>
+<div class="card" id="c-SpinWeights"><h4><code>SpinWeights</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · V_j as ℂ^(d+1), d = 2j · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 667 (index repository, working copy)</p><pre class="src">abbrev SpinWeights (d : ℕ) := EuclideanSpace ℂ (Fin (d + 1))</pre></div>
+<div class="card" id="c-raiseEntry"><h4><code>raiseEntry</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the entries √((d − k)(k + 1)) of the raising matrix · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 669 (index repository, working copy)</p><pre class="src">private def raiseEntry {d : ℕ} (i k : Fin (d+1)) : ℂ :=
+  if i.val = k.val + 1 then (Real.sqrt ((d - k.val : ℕ) * (k.val + 1 : ℝ)) : ℂ) else 0</pre></div>
+<div class="card" id="c-spinMatrix"><h4><code>spinMatrix</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the spin-j matrices · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 673 (index repository, working copy)</p><pre class="src">private def spinMatrix (d : ℕ) (axis : Fin 3) : Matrix (Fin (d+1)) (Fin (d+1)) ℂ :=
+  Matrix.of (fun i k : Fin (d+1) =&gt;
+    if axis = 0 then (raiseEntry i k + raiseEntry k i) / 2
+    else if axis = 1 then (raiseEntry i k - raiseEntry k i) / (2 * Complex.I)
+    else if i = k then (k.val : ℂ) - d / 2 else 0)</pre></div>
+<div class="card" id="c-spinGenerator"><h4><code>spinGenerator</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the spin-j generators as maps · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 679 (index repository, working copy)</p><pre class="src">def spinGenerator (d : ℕ) (axis : Fin 3) : Module.End ℂ (SpinWeights d) :=
+  Matrix.toEuclideanLin (spinMatrix d axis)</pre></div>
+<div class="card" id="c-coupledSpinOccurs"><h4><code>coupledSpinOccurs</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · a nonzero joint eigenvector of the full exchange and the total Casimir · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 683 (index repository, working copy)</p><pre class="src">def coupledSpinOccurs (d ℓ J : ℕ) (s : ℂ) : Prop :=
+  let generator (a : Fin 3) :=
+    TensorProduct.map (slotSum (spinGenerator d a)) LinearMap.id +
+      TensorProduct.map LinearMap.id (spinGenerator (2*ℓ) a)
+  ∃ ψ : (SpinWeights d ⊗[ℂ] SpinWeights d) ⊗[ℂ] SpinWeights (2*ℓ), ψ ≠ 0 ∧
+    (-1 : ℂ)^ℓ • TensorProduct.map (TensorProduct.comm ℂ _ _).toLinearMap LinearMap.id ψ = s • ψ ∧
+    (∑ a : Fin 3, (generator a)^2) ψ = ((J : ℂ) * (J+1)) • ψ</pre></div>
+<div class="card" id="c-rotationDerivative"><h4><code>rotationDerivative</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the derivative along a left rotation path · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 692 (index repository, working copy)</p><pre class="src">def rotationDerivative {G X : Type*} [Group G] [MulAction G X] (path : ℝ → G)
+    (wave : X → ℂ) (x : X) := deriv (fun t =&gt; wave ((path t)⁻¹ • x)) 0</pre></div>
+<h3 id="cg-39">Point 3.9 · The two-port reading</h3>
+<div class="card" id="c-two_port_share"><h4><code>two_port_share</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026 as corrected (D1 to D13 applied); checked by CHECK-DRAFT-ATTR-EXCLUSION; not frozen or placed; C11 (correction D7 applied) · <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>docs/attr-exclusion/codex_draft/AttrExclusion.lean</code></a>, line 247 (index repository, working copy)</p><pre class="src">theorem two_port_share (a b : H) (ha : ‖a‖ = 1) (hb : ‖b‖ = 1)
+    (read : ℝ → ℝ) (w : Set.Icc (0 : ℝ) 1)
+    (mixer : ∀ η : ℝ, η = 1 ∨ η = -1 → read η =
+      let c : ℂ := 1 / Real.sqrt 2
+      ‖(c * -c) • (a ⊗ₜ[ℂ] b) + ((η : ℂ) * c * c) • (b ⊗ₜ[ℂ] a)‖ ^ 2) :
+    (∀ η : ℝ, η = 1 ∨ η = -1 →
+      read η = (1 - η * ‖inner ℂ a b‖ ^ 2) / 2) ∧
+    (‖inner ℂ a b‖ = 1 → read (-1) = 1 ∧ read 1 = 0 ∧
+      w.val * read (-1) + (1 - w.val) * read 1 = w.val)</pre></div>
+<h3 id="cg-N">Named, not carriers here</h3>
+<div class="card" id="c-literal_separation"><h4><code>literal_separation</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · public; no independent review on file; not a carrier here: it bounds the displacement of one profile from its own copy (GRN-21); its home is collapse-minimum-step · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Geometric.lean#L230"><code>minimum-scale/MinimumScale/Geometric.lean</code>, line 230</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem literal_separation {f : L2} {g : Fin 4 → L2} (h : H1 f g) (hn : ‖f‖ = 1)
+    (a : X) (hP4 : overlap f a = 0) : 2 ≤ quad g a</pre></div>
+<div class="card" id="c-excl_iff_same_site"><h4><code>excl_iff_same_site</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · exclusion in the decay&#x27;s sense (one daughter per parent identity); named only, not a carrier here · <code>collapse/collapse-from-observation/CollapseFromObservation/DecayIsolated.lean</code>, line 101 (patterns root, local only, not public)</p><pre class="src">theorem excl_iff_same_site {K : Type} {n : ℕ} {occ : P → Finset (Fin n)}
+    (origin : K → P) (site : K → Fin n)
+    (trace : ∀ p j, j ∈ occ p ↔ ∃ k, origin k = p ∧ site k = j) :
+    (∀ p, (occ p).card ≤ 1) ↔ ∀ x y, origin x = origin y → site x = site y</pre></div>
+<h3 id="cg-E">The block on established physics</h3>
+<div class="card" id="c-bridge_between_two_places"><h4><code>bridge_between_two_places</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · public (lean-proofs); reviewed (CENTRAL_INSIGHTS S2) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>Proofs/General/Scale.lean</code>, line 432</a> (lean-proofs)</p><pre class="src">theorem bridge_between_two_places (S : Setting) (f m : E → ℝ) (g : E → E →L[ℝ] ℝ)
+    (x x&#x27; : ℝ → E) (a b : ℝ)
+    (hx : ∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s)
+    (hstep : ∀ s ∈ Set.uIcc a b, HasFDerivAt f ((1 / S.c ^ 2) • g (x s)) (x s))
+    (hpos : ∀ s ∈ Set.uIcc a b, 0 &lt; f (x s))
+    (hk : ContinuousOn (fun s =&gt; g (x s) (x&#x27; s) / (S.c ^ 2 * f (x s))) (Set.uIcc a b))
+    (hmP : f (x a) * m (x a) = S.M) (hmQ : f (x b) * m (x b) = S.M) :
+    bridgeFactor f (x a) (x b) = Real.exp (-fdrIntegral S.c f g x x&#x27; a b) ∧
+      f (x b) / f (x a) = (bridgeFactor f (x a) (x b))⁻¹ ∧
+      m (x b) / m (x a) = bridgeFactor f (x a) (x b) ∧
+      (∀ R : E, bridgeFactor f (x a) R = bridgeFactor f (x a) (x b) * bridgeFactor f (x b) R) ∧
+      (fdrIntegral S.c f g x x&#x27; a b = 0 ↔ f (x b) = f (x a)) ∧
+      (fdrIntegral S.c f g x x&#x27; a b = 0 ↔ m (x b) = m (x a)) ∧
+      ∀ (γ : ℝ → ℝ) (vQ : E),
+        (∀ s ∈ Set.uIcc a b,
+          HasDerivAt γ (-(γ s * (g (x s) (x&#x27; s) / (S.c ^ 2 * f (x s))))) s) →
+        γ b ^ 2 * (1 - ‖vQ‖ ^ 2 / S.c ^ 2) = 1 →
+        γ b = γ a * bridgeFactor f (x a) (x b) ∧
+          ‖vQ‖ ^ 2 = S.c ^ 2 * (1 - (γ a * bridgeFactor f (x a) (x b))⁻¹ ^ 2) ∧
+          fallerH S.c vQ vQ = (γ a * bridgeFactor f (x a) (x b)) ^ 2 • vQ ∧
+          (∀ w : E, inner ℝ vQ w = 0 → fallerH S.c vQ w = w) ∧
+          (vQ = 0 ↔ (γ a * bridgeFactor f (x a) (x b)) ^ 2 = 1) ∧
+          ((∀ ξ : E, fallerH S.c vQ ξ = ξ) ↔ vQ = 0)</pre></div>
+</section>
+</main></body></html>

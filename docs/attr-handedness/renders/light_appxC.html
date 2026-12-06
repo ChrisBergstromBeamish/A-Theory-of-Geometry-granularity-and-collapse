@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handedness in the weak interaction</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --g1:#2f5d8a; --g2:#2e6b3f; --g3:#8a5a12; --g4:#5b4a8a; --g5:#1f6a70; --g6:#b0412e; --g7:#6f6d67; --g8:#9a6d00;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.au{font-style:italic}
+.ap{background:var(--fixed-bg);border:1px solid var(--fixed);border-radius:6px;padding:10px 14px;margin:10px 0 14px}
+.ap .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 6px}
+.fq{font-style:italic}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ap table{background:var(--surface)}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card.scratch{border-left-color:var(--fz)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.2;fill:none}
+.sv-grid{stroke:var(--plane-line);stroke-width:1;fill:none;stroke-dasharray:3 4}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-min{fill:var(--minus)}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-s{font-size:11.5px}
+.sv-step{stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sv-step.sv-out{stroke:var(--minus)}
+.sv-dot{fill:var(--accent)}
+.sv-dot.sv-out{fill:var(--minus)}
+.sv-ring{fill:none;stroke:var(--plane-line);stroke-width:1.4;stroke-dasharray:5 4}
+.sv-turn{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.sv-sweep{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-vec{stroke:var(--accent);stroke-width:2.4}
+.sv-vec2{stroke:var(--fixed);stroke-width:2.4}
+.sv-head{fill:var(--accent)}
+.sv-head2{fill:var(--fixed)}
+.sv-headm{fill:var(--minus)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.3}
+.sv-box.sv-ext{fill:var(--plane);stroke:var(--ink2)}
+.sv-unit{fill:none;stroke:var(--ink2);stroke-width:1.4}
+.sv-ph{stroke:var(--minus);stroke-width:2.6}
+.sv-ph2{stroke:var(--fixed);stroke-width:2.6}
+.sv-cell{stroke:var(--surface);stroke-width:2}
+.sv-g1{fill:var(--g1)} .sv-g2{fill:var(--g2)} .sv-g3{fill:var(--g3)} .sv-g4{fill:var(--g4)}
+.sv-g5{fill:var(--g5)} .sv-g6{fill:var(--g6)} .sv-g7{fill:var(--g7)} .sv-g8{fill:var(--g8)}
+.sv-num{fill:var(--bg);font:700 12px system-ui,-apple-system,"Segoe UI",sans-serif}
+@keyframes swdraw{0%{stroke-dashoffset:560}70%,100%{stroke-dashoffset:0}}
+@keyframes swdraw2{0%{stroke-dashoffset:360}70%,100%{stroke-dashoffset:0}}
+.sw-in{stroke-dasharray:560;animation:swdraw 6s linear infinite}
+.sw-out{stroke-dasharray:360;animation:swdraw2 6s linear infinite}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important;stroke-dasharray:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:27%}
+#s5-table th:nth-child(3){width:25%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+</style>
+</head>
+<body>
+<main>
+<section id="appxC">
+<h2>Appendix C · The Lean statements cited</h2>
+<p class="small">Each statement as its file holds it, from its first keyword to the “:=” that opens its proof, character for character (copied by the build; docstrings are not printed). Its root and line are named; a statement that is not public says so.</p>
+<h3 id="cg-31">Point 3.1 · The reading: the spin&#x27;s projection on the motion</h3>
+<div class="card" id="c-handed_reading"><h4><code>handed_reading</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of the general cards (general-batch-3), edition FIX-DRAFTS-6 (the check&#x27;s corrections applied; compiled, exit 0); its first edition checked by CHECK-DRAFT-GENERAL-BATCH-3: AGREE; card C1 · <a class="wc" href="../../docs/general-batch-3/codex_draft/GeneralBatch3.lean"><code>docs/general-batch-3/codex_draft/GeneralBatch3.lean</code></a>, line 405 (index repository, working copy)</p><pre class="src">theorem handed_reading (u : Fin 2 → ℂ) (hu : star u ⬝ᵥ u = 1) (Q : ℝ) (hQ : 0 &lt; Q)
+    (S : Fin 3 → ℝ) (hP4 : ∀ i, (S i : ℂ) = (Q / 2 : ℂ) * (star u ⬝ᵥ (sigma i *ᵥ u)))
+    (p : Fin 3 → ℝ) (hp : p ≠ 0)
+    (R : Matrix (Fin 3) (Fin 3) ℝ) (hO : Rᵀ * R = 1)
+    (S&#x27; : Fin 3 → ℝ) (hP13 : S&#x27; = R.det • (R *ᵥ S)) :
+    spin (unitDir p) * spin (unitDir p) = 1 ∧ (spin (unitDir p)).IsHermitian ∧
+    (spin (unitDir p)).trace = 0 ∧
+    star u ⬝ᵥ (spin (unitDir p) *ᵥ u) = (((2 / Q) * (S ⬝ᵥ unitDir p) : ℝ) : ℂ) ∧
+    (2 / Q) * (S ⬝ᵥ unitDir p) ∈ Set.Icc (-1) 1 ∧
+    (∀ e : ℂ, e ^ 2 = 1 → ∃ v ≠ 0, spin (unitDir p) *ᵥ v = e • v) ∧
+    R *ᵥ p ≠ 0 ∧ unitDir (R *ᵥ p) = R *ᵥ unitDir p ∧
+    (2 / Q) * (S&#x27; ⬝ᵥ unitDir (R *ᵥ p)) = R.det * ((2 / Q) * (S ⬝ᵥ unitDir p))</pre></div>
+<div class="card" id="c-doublet_vector_square"><h4><code>doublet_vector_square</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · public; no independent review on file · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L601"><code>Patterns/Finite/Algebra.lean</code>, line 601</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem doublet_vector_square (Q a b c d : ℝ) (hu : a^2+b^2+c^2+d^2 = 1) :
+    (Q/2 * (2 * (a*c + b*d))) ^ 2 + (Q/2 * (2 * (a*d - b*c))) ^ 2 +
+      (Q/2 * ((a^2+b^2) - (c^2+d^2))) ^ 2 = Q^2/4</pre></div>
+<div class="card" id="c-spin_projection"><h4><code>spin_projection</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · HAND-1: built, kernel replay exit 0, one independent review (PASS WITH FINDINGS), one round of edits; patterns root, not public · <code>particle-patterns/ParticlePatterns/Handedness.lean</code>, line 43 (patterns root, local only, not public)</p><pre class="src">theorem spin_projection (s p : Fin 3 → ℝ) :
+    (∑ i, s i * (-p i)) = -(∑ i, s i * p i) ∧
+    (∑ i, (-s i) * (-p i)) = ∑ i, s i * p i</pre></div>
+<h3 id="cg-32">Point 3.2 · Both signs in one doublet, and the mirror</h3>
+<div class="card" id="c-handed_orientations"><h4><code>handed_orientations</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of the general cards (general-batch-3), edition FIX-DRAFTS-6 (the check&#x27;s corrections applied; compiled, exit 0); its first edition checked by CHECK-DRAFT-GENERAL-BATCH-3: AGREE; C1&#x27;s test, every orthogonal R · <a class="wc" href="../../docs/general-batch-3/codex_draft/GeneralBatch3.lean"><code>docs/general-batch-3/codex_draft/GeneralBatch3.lean</code></a>, line 1378 (index repository, working copy)</p><pre class="src">theorem handed_orientations (u : Fin 2 → ℂ) (hu : star u ⬝ᵥ u = 1) (Q : ℝ) (hQ : 0 &lt; Q)
+    (S : Fin 3 → ℝ) (hP4 : ∀ i, (S i : ℂ) = (Q / 2 : ℂ) * (star u ⬝ᵥ (sigma i *ᵥ u)))
+    (p : Fin 3 → ℝ) (hp : p ≠ 0) (R : Matrix (Fin 3) (Fin 3) ℝ) (hO : Rᵀ * R = 1)
+    (S&#x27; : Fin 3 → ℝ) (hP13 : S&#x27; = R.det • (R *ᵥ S)) :
+    (R.det = -1 → (2/Q)*(S&#x27; ⬝ᵥ unitDir (R *ᵥ p)) = -((2/Q)*(S ⬝ᵥ unitDir p))) ∧
+    (R.det = 1 → (2/Q)*(S&#x27; ⬝ᵥ unitDir (R *ᵥ p)) = (2/Q)*(S ⬝ᵥ unitDir p))</pre></div>
+<h3 id="cg-33">Point 3.3 · One phase on every clock</h3>
+<div class="card" id="c-one_phase_on_any_clock"><h4><code>one_phase_on_any_clock</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of the general cards (general-batch-3), edition FIX-DRAFTS-6 (the check&#x27;s corrections applied; compiled, exit 0); its first edition checked by CHECK-DRAFT-GENERAL-BATCH-3: AGREE AFTER CORRECTION (D11, the class in words); card C2 · <a class="wc" href="../../docs/general-batch-3/codex_draft/GeneralBatch3.lean"><code>docs/general-batch-3/codex_draft/GeneralBatch3.lean</code></a>, line 450 (index repository, working copy)</p><pre class="src">theorem one_phase_on_any_clock {q : ℝ → ℝ} (hq : Continuous q) (ω : ℝ) (u₀ : Fin 2 → ℂ)
+    (u : ℝ → Fin 2 → ℂ) :
+    (u 0 = u₀ ∧ ∀ t j, HasDerivAt (fun x =&gt; u x j) (-Complex.I * ω * q t * u t j) t) ↔
+      ∀ t, u t = Complex.exp (-Complex.I * ω * (∫ x in (0:ℝ)..t, q x)) • u₀</pre></div>
+<div class="card" id="c-moving_observer_reads"><h4><code>moving_observer_reads</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · public; GR_PROMPT section 2: proved, review pending · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>Proofs/General/Motion.lean</code>, line 592</a> (lean-proofs)</p><pre class="src">theorem moving_observer_reads (S : Setting) (fx mx : ℝ) (hfx : 0 &lt; fx) (hmx : fx * mx = S.M)
+    (u : E) (hu : ‖u‖ ^ 2 &lt; S.c ^ 2) :
+    1 ≤ energyFactor S.c u ∧ energyFactor S.c u ^ 2 * fallerF S.c u = 1 ∧
+      (∀ τ : ℝ, energyFactor S.c u * (τ - 1 / S.c ^ 2 * ‖u‖ * (‖u‖ * τ)) =
+        τ / energyFactor S.c u) ∧
+      0 &lt; fx / energyFactor S.c u ∧ fx / energyFactor S.c u ≤ fx ∧
+      (∀ mP : ℝ, fx / energyFactor S.c u * mP = S.M →
+        mP = energyFactor S.c u * mx ∧ lengthOf S mP = energyFactor S.c u * lengthOf S mx) ∧
+      (∀ (τ : ℝ) (ξ : E), -(S.c ^ 2 * τ ^ 2) + ‖ξ + τ • u‖ ^ 2 =
+        -(S.c ^ 2 * fallerF S.c u * (τ - inner ℝ u ξ / (S.c ^ 2 * fallerF S.c u)) ^ 2) +
+          inner ℝ ξ (fallerH S.c u ξ)) ∧
+      fallerF S.c (-u) = fallerF S.c u ∧ (∀ ξ : E, fallerH S.c (-u) ξ = fallerH S.c u ξ) ∧
+      fallerH S.c u u = energyFactor S.c u ^ 2 • u ∧
+      (∀ w : E, inner ℝ u w = 0 → fallerH S.c u w = w) ∧
+      (u = 0 ↔ fx / energyFactor S.c u = fx) ∧
+      ∀ (f₀ : E → ℝ) (g : E → E →L[ℝ] ℝ) (y y&#x27; : ℝ → E) (a b : ℝ) (I : Set ℝ)
+        (γ₀ : ℝ → ℝ) (M : ℝ → ℝ → ℝ),
+        (∀ s ∈ Set.uIcc a b, HasDerivAt y (y&#x27; s) s) →
+        (∀ s ∈ Set.uIcc a b, HasFDerivAt f₀ ((1 / S.c ^ 2) • g (y s)) (y s)) →
+        (∀ s ∈ Set.uIcc a b, 0 &lt; f₀ (y s)) →
+        ContinuousOn (fun s =&gt; g (y s) (y&#x27; s) / (S.c ^ 2 * f₀ (y s))) (Set.uIcc a b) →
+        (∀ s ∈ Set.uIcc a b, I ∈ 𝓝 s) →
+        f₀ (y b) = fx → γ₀ a = 1 →
+        (∀ t ∈ I, ∀ μ : ℝ, M t μ = M a μ) →
+        (∀ t ∈ I, HasDerivAt (M t) (γ₀ t * f₀ (y t)) 0) →
+        γ₀ b ^ 2 * (1 - ‖u‖ ^ 2 / S.c ^ 2) = 1 →
+        energyFactor S.c u = bridgeFactor f₀ (y a) (y b) ∧
+          energyFactor S.c u = Real.exp (-fdrIntegral S.c f₀ g y y&#x27; a b) ∧
+          fx / energyFactor S.c u = fx ^ 2 / f₀ (y a)</pre></div>
+<div class="card" id="c-clock_one_iff_fdr_integral_to_infinity_zero"><h4><code>clock_one_iff_fdr_integral_to_infinity_zero</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · public; reviewed (GR_PROMPT section 5) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L126"><code>Proofs/FieldEquations/SameClock.lean</code>, line 126</a> (lean-proofs)</p><pre class="src">theorem clock_one_iff_fdr_integral_to_infinity_zero (f g : ℝ → ℝ) (c a : ℝ)
+    (hstep : ∀ s, a ≤ s → HasDerivAt f (g s / c ^ 2) s)
+    (hpos : ∀ s, a ≤ s → 0 &lt; f s)
+    (hk : ContinuousOn (fun s =&gt; g s / (c ^ 2 * f s)) (Set.Ici a))
+    (hfar : Tendsto f atTop (𝓝 1)) :
+    f a = 1 ↔ Tendsto (fun b =&gt; ∫ s in a..b, g s / (c ^ 2 * f s)) atTop (𝓝 0)</pre></div>
+<div class="card" id="c-same_clock_iff_fdr_integral_zero"><h4><code>same_clock_iff_fdr_integral_zero</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · public; reviewed (GR_PROMPT section 2) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L72"><code>Proofs/FieldEquations/SameClock.lean</code>, line 72</a> (lean-proofs)</p><pre class="src">theorem same_clock_iff_fdr_integral_zero (f g : ℝ → ℝ) (c a b : ℝ)
+    (hstep : ∀ s ∈ Set.uIcc a b, HasDerivAt f (g s / c ^ 2) s)
+    (hpos : ∀ s ∈ Set.uIcc a b, 0 &lt; f s)
+    (hk : ContinuousOn (fun s =&gt; g s / (c ^ 2 * f s)) (Set.uIcc a b)) :
+    f a = f b ↔ ∫ s in a..b, g s / (c ^ 2 * f s) = 0</pre></div>
+<h3 id="cg-34">Point 3.4 · The change of observer and the two boost actions</h3>
+<div class="card" id="c-change_of_frame_every_direction"><h4><code>change_of_frame_every_direction</code></h4><p class="gl">theorem · <span class="pill vr">FROZEN, PROVED IN SCRATCH</span> · plan/FROZEN.json row 50 (index 49), statement byte for byte as frozen; proved by PROVE-ROW-50; not yet checked by a second party; card C4 · <a class="wc" href="../../docs/attr-handedness/reviews/PROVE-ROW-50_work/lean_copy/ProveRow50.lean"><code>docs/attr-handedness/reviews/PROVE-ROW-50_work/lean_copy/ProveRow50.lean</code></a>, line 795 (index repository, working copy)</p><pre class="src">theorem change_of_frame_every_direction [FiniteDimensional ℝ E] (κ : ℝ) (hκ : 0 ≤ κ)
+    (𝒞 : Set (ℝ × E →ₗ[ℝ] ℝ × E)) (e : E) (he : ‖e‖ = 1)
+    (hSR1 : ∀ v : ℝ, κ * v ^ 2 &lt; 1 → alongLine κ (v • e) ∈ 𝒞)
+    (hturn : ∀ Q : E ≃ₗᵢ[ℝ] E, turnOf Q ∈ 𝒞)
+    (hcomp : ∀ c₁ ∈ 𝒞, ∀ c₂ ∈ 𝒞, c₂ ∘ₗ c₁ ∈ 𝒞)
+    (hrest : ∀ c ∈ 𝒞, (∃ a : ℝ, c (1, 0) = (a, 0)) → ∃ Q : E ≃ₗᵢ[ℝ] E, c = turnOf Q)
+    (hvel : ∀ c ∈ 𝒞, ∃ w : E, κ * ‖w‖ ^ 2 &lt; 1 ∧ ∃ a : ℝ, 0 &lt; a ∧ c (a, a • w) = (1, 0)) :
+    (∀ c ∈ 𝒞, ∃ w : E, κ * ‖w‖ ^ 2 &lt; 1 ∧ ∃ Q : E ≃ₗᵢ[ℝ] E,
+        c = turnOf Q ∘ₗ alongLine κ w ∧
+        ∀ (w&#x27; : E) (Q&#x27; : E ≃ₗᵢ[ℝ] E), κ * ‖w&#x27;‖ ^ 2 &lt; 1 → c = turnOf Q&#x27; ∘ₗ alongLine κ w&#x27; →
+          w&#x27; = w ∧ Q&#x27; = Q) ∧
+    (∀ c ∈ 𝒞, (∀ X, formK κ (c X) = formK κ X) ∧ 0 &lt; (c (1, 0)).1) ∧
+    (∀ u : E, κ * ‖u‖ ^ 2 &lt; 1 → alongLine κ u ∈ 𝒞) ∧
+    (∀ u₁ u₂ : E, κ * ‖u₁‖ ^ 2 &lt; 1 → κ * ‖u₂‖ ^ 2 &lt; 1 →
+      κ * ‖addVel κ u₁ u₂‖ ^ 2 &lt; 1 ∧
+      ∃ Q : E ≃ₗᵢ[ℝ] E,
+        alongLine κ u₂ ∘ₗ alongLine κ u₁ = turnOf Q ∘ₗ alongLine κ (addVel κ u₁ u₂) ∧
+        gam κ ‖addVel κ u₁ u₂‖ = gam κ ‖u₁‖ * gam κ ‖u₂‖ * (1 + κ * inner ℝ u₁ u₂) ∧
+        (∀ z, inner ℝ u₁ z = 0 → inner ℝ u₂ z = 0 → Q z = z) ∧
+        LinearMap.det Q.toLinearMap = 1 ∧
+        (0 &lt; κ → (Q = LinearIsometryEquiv.refl ℝ E ↔ ∃ r : ℝ, u₂ = r • u₁ ∨ u₁ = r • u₂))) ∧
+    (0 &lt; κ → ∀ c : ℝ × E →ₗ[ℝ] ℝ × E,
+      c ∈ 𝒞 ↔ ((∀ X, formK κ (c X) = formK κ X) ∧ 0 &lt; (c (1, 0)).1))</pre></div>
+<div class="card" id="c-det_alongLine"><h4><code>det_alongLine</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · a step inside row 50&#x27;s proof (PROVE-ROW-50) · <a class="wc" href="../../docs/attr-handedness/reviews/PROVE-ROW-50_work/lean_copy/ProveRow50.lean"><code>docs/attr-handedness/reviews/PROVE-ROW-50_work/lean_copy/ProveRow50.lean</code></a>, line 736 (index repository, working copy)</p><pre class="src">theorem det_alongLine [FiniteDimensional ℝ E] {κ : ℝ} {u : E} (h : κ * ‖u‖ ^ 2 &lt; 1) :
+    LinearMap.det (alongLine κ u) = 1</pre></div>
+<div class="card" id="c-addVel_line"><h4><code>addVel_line</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · plan/FROZEN.json row 51; a step inside row 50&#x27;s proof (gate point 7; the project manager&#x27;s decision of 6 December 2026) · <a class="wc" href="../../docs/attr-handedness/reviews/PROVE-ROW-50_work/lean_copy/ProveRow50.lean"><code>docs/attr-handedness/reviews/PROVE-ROW-50_work/lean_copy/ProveRow50.lean</code></a>, line 469 (index repository, working copy)</p><pre class="src">theorem addVel_line (κ : ℝ) (hκ : 0 ≤ κ) (e : E) (he : ‖e‖ = 1) (v₁ v₂ : ℝ)
+    (h₁ : κ * v₁ ^ 2 &lt; 1) (h₂ : κ * v₂ ^ 2 &lt; 1) :
+    addVel κ (v₁ • e) (v₂ • e) = ((v₁ + v₂) / (1 + κ * v₁ * v₂)) • e ∧
+      alongLine κ (v₂ • e) ∘ₗ alongLine κ (v₁ • e) =
+        alongLine κ (((v₁ + v₂) / (1 + κ * v₁ * v₂)) • e)</pre></div>
+<div class="card" id="c-c4_hypotheses_met_every_kappa"><h4><code>c4_hypotheses_met_every_kappa</code></h4><p class="gl">theorem · <span class="pill np">PLACED, NOT PUBLIC</span> · plan/FROZEN.json row 52; placed by LEAN-WRITER-2 (lake build and leanchecker exit 0); no independent review on file · <code>Patterns/Round2/AttrHandedness.lean</code>, line 400 (patterns root, local only, not public)</p><pre class="src">theorem c4_hypotheses_met_every_kappa [FiniteDimensional ℝ E] (κ : ℝ) (hκ : 0 ≤ κ) (e : E)
+    (he : ‖e‖ = 1) :
+    let 𝒞 : Set (ℝ × E →ₗ[ℝ] ℝ × E) :=
+      {c | ∃ w : E, κ * ‖w‖ ^ 2 &lt; 1 ∧ ∃ Q : E ≃ₗᵢ[ℝ] E, c = turnOf Q ∘ₗ alongLine κ w}
+    (∀ v : ℝ, κ * v ^ 2 &lt; 1 → alongLine κ (v • e) ∈ 𝒞) ∧
+    (∀ Q : E ≃ₗᵢ[ℝ] E, turnOf Q ∈ 𝒞) ∧
+    (∀ c₁ ∈ 𝒞, ∀ c₂ ∈ 𝒞, c₂ ∘ₗ c₁ ∈ 𝒞) ∧
+    (∀ c ∈ 𝒞, (∃ a : ℝ, c (1, 0) = (a, 0)) → ∃ Q : E ≃ₗᵢ[ℝ] E, c = turnOf Q) ∧
+    (∀ c ∈ 𝒞, ∃ w : E, κ * ‖w‖ ^ 2 &lt; 1 ∧ ∃ a : ℝ, 0 &lt; a ∧ c (a, a • w) = (1, 0))</pre></div>
+<div class="card" id="c-row50_witness"><h4><code>row50_witness</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · an instance of the guard at three distance coordinates, every κ ≥ 0 · <a class="wc" href="../../docs/attr-handedness/reviews/PROVE-ROW-50_work/lean_copy/ProveRow50.lean"><code>docs/attr-handedness/reviews/PROVE-ROW-50_work/lean_copy/ProveRow50.lean</code></a>, line 1029 (index repository, working copy)</p><pre class="src">theorem row50_witness (κ : ℝ) (hκ : 0 ≤ κ) :
+    ∃ (e : EuclideanSpace ℝ (Fin 3))
+      (𝒞 : Set (ℝ × EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℝ × EuclideanSpace ℝ (Fin 3))),
+      ‖e‖ = 1 ∧ 𝒞.Nonempty ∧
+      (∀ v : ℝ, κ * v ^ 2 &lt; 1 → alongLine κ (v • e) ∈ 𝒞) ∧
+      (∀ Q : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3), turnOf Q ∈ 𝒞) ∧
+      (∀ c₁ ∈ 𝒞, ∀ c₂ ∈ 𝒞, c₂ ∘ₗ c₁ ∈ 𝒞) ∧
+      (∀ c ∈ 𝒞, (∃ a : ℝ, c (1, 0) = (a, 0)) →
+        ∃ Q : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3), c = turnOf Q) ∧
+      (∀ c ∈ 𝒞, ∃ w : EuclideanSpace ℝ (Fin 3), κ * ‖w‖ ^ 2 &lt; 1 ∧
+        ∃ a : ℝ, 0 &lt; a ∧ c (a, a • w) = (1, 0))</pre></div>
+<div class="card" id="c-rest_vel_iff_inside"><h4><code>rest_vel_iff_inside</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · CHECK-DERIVE-HAND-C4: given hSR1, hturn and hcomp, hrest ∧ hvel ⟺ every member is a turn after a change along a line · <a class="wc" href="../../docs/attr-handedness/reviews/check_derive_hand_c4_scripts/C4Proofs.lean"><code>docs/attr-handedness/reviews/check_derive_hand_c4_scripts/C4Proofs.lean</code></a>, line 774 (index repository, working copy)</p><pre class="src">theorem rest_vel_iff_inside [FiniteDimensional ℝ E] (κ : ℝ) (hκ : 0 ≤ κ)
+    (𝒞 : Set (ℝ × E →ₗ[ℝ] ℝ × E)) (e : E) (he : ‖e‖ = 1)
+    (hSR1 : ∀ v : ℝ, κ * v ^ 2 &lt; 1 → alongLine κ (v • e) ∈ 𝒞)
+    (hturn : ∀ Q : E ≃ₗᵢ[ℝ] E, turnOf Q ∈ 𝒞)
+    (hcomp : ∀ c₁ ∈ 𝒞, ∀ c₂ ∈ 𝒞, c₂ ∘ₗ c₁ ∈ 𝒞) :
+    ((∀ c ∈ 𝒞, (∃ a : ℝ, c (1, 0) = (a, 0)) → ∃ Q : E ≃ₗᵢ[ℝ] E, c = turnOf Q) ∧
+      (∀ c ∈ 𝒞, ∃ w : E, κ * ‖w‖ ^ 2 &lt; 1 ∧ ∃ a : ℝ, 0 &lt; a ∧ c (a, a • w) = (1, 0))) ↔
+    (∀ c ∈ 𝒞, ∃ w : E, κ * ‖w‖ ^ 2 &lt; 1 ∧ ∃ Q : E ≃ₗᵢ[ℝ] E, c = turnOf Q ∘ₗ alongLine κ w)</pre></div>
+<div class="card" id="c-turn_angle_every_direction"><h4><code>turn_angle_every_direction</code></h4><p class="gl">theorem · <span class="pill fz">PROPOSAL, PROVED IN SCRATCH</span> · the angle (2.4) with its sense: frozen in words only (row 50&#x27;s obligation_in_words); this Lean text is PROVE-ROW-50&#x27;s proposal for the next freeze round · <a class="wc" href="../../docs/attr-handedness/reviews/PROVE-ROW-50_work/lean_copy/Row50Angle.lean"><code>docs/attr-handedness/reviews/PROVE-ROW-50_work/lean_copy/Row50Angle.lean</code></a>, line 1139 (index repository, working copy)</p><pre class="src">theorem turn_angle_every_direction (κ : ℝ) (hκ : 0 &lt; κ) (u₁ u₂ : E)
+    (h₁ : κ * ‖u₁‖ ^ 2 &lt; 1) (h₂ : κ * ‖u₂‖ ^ 2 &lt; 1) (hind : LinearIndependent ℝ ![u₁, u₂])
+    (Q : E ≃ₗᵢ[ℝ] E)
+    (hQ : alongLine κ u₂ ∘ₗ alongLine κ u₁ = turnOf Q ∘ₗ alongLine κ (addVel κ u₁ u₂)) :
+    (0 &lt; InnerProductGeometry.angle u₁ u₂ ∧ InnerProductGeometry.angle u₁ u₂ &lt; Real.pi) ∧
+    (∃! θ : ℝ, 0 ≤ θ ∧ θ &lt; Real.pi ∧
+      Real.tan (θ / 2) =
+        (Real.sqrt κ * gam κ ‖u₁‖ * ‖u₁‖ / (1 + gam κ ‖u₁‖)) *
+          (Real.sqrt κ * gam κ ‖u₂‖ * ‖u₂‖ / (1 + gam κ ‖u₂‖)) *
+            Real.sin (InnerProductGeometry.angle u₁ u₂) /
+        (1 + (Real.sqrt κ * gam κ ‖u₁‖ * ‖u₁‖ / (1 + gam κ ‖u₁‖)) *
+          (Real.sqrt κ * gam κ ‖u₂‖ * ‖u₂‖ / (1 + gam κ ‖u₂‖)) *
+            Real.cos (InnerProductGeometry.angle u₁ u₂))) ∧
+    (∀ θ : ℝ, 0 ≤ θ → θ &lt; Real.pi →
+      Real.tan (θ / 2) =
+        (Real.sqrt κ * gam κ ‖u₁‖ * ‖u₁‖ / (1 + gam κ ‖u₁‖)) *
+          (Real.sqrt κ * gam κ ‖u₂‖ * ‖u₂‖ / (1 + gam κ ‖u₂‖)) *
+            Real.sin (InnerProductGeometry.angle u₁ u₂) /
+        (1 + (Real.sqrt κ * gam κ ‖u₁‖ * ‖u₁‖ / (1 + gam κ ‖u₁‖)) *
+          (Real.sqrt κ * gam κ ‖u₂‖ * ‖u₂‖ / (1 + gam κ ‖u₂‖)) *
+            Real.cos (InnerProductGeometry.angle u₁ u₂)) →
+      inner ℝ (Q (‖u₁‖⁻¹ • u₁)) (‖u₁‖⁻¹ • u₁) = Real.cos θ ∧
+      inner ℝ (Q (‖u₁‖⁻¹ • u₁)) (‖u₂‖⁻¹ • u₂) =
+        Real.cos θ * Real.cos (InnerProductGeometry.angle u₁ u₂) +
+          Real.sin θ * Real.sin (InnerProductGeometry.angle u₁ u₂))</pre></div>
+<div class="card" id="c-two_boost_actions"><h4><code>two_boost_actions</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of the general cards (general-batch-3), edition FIX-DRAFTS-6 (the check&#x27;s corrections applied; compiled, exit 0); its first edition checked by CHECK-DRAFT-GENERAL-BATCH-3: AGREE AFTER CORRECTION (D3, D4); card C3 · <a class="wc" href="../../docs/general-batch-3/codex_draft/GeneralBatch3.lean"><code>docs/general-batch-3/codex_draft/GeneralBatch3.lean</code></a>, line 665 (index repository, working copy)</p><pre class="src">theorem two_boost_actions :
+    (∀ K : Fin 3 → M,
+      ((∀ i j, bracket (J i) (K j) = Complex.I • epsilonAction K i j) ∧
+        (∀ i j, bracket (K i) (K j) = -Complex.I • epsilonAction J i j)) ↔
+      ∃ s : ℂ, (s = 1 ∨ s = -1) ∧ ∀ i, K i = (s * (Complex.I / 2)) • sigma i) ∧
+    (∀ (n : Fin 3 → ℝ), n 0^2 + n 1^2 + n 2^2 = 1 → ∀ H E k : ℝ, 0 &lt; E → 0 &lt; H →
+      (hP6det : (momentumMatrix H E k (spin n)).det = 1) →
+      Real.cosh (Real.arsinh (k/E)) = H/E ∧ Real.sinh (Real.arsinh (k/E)) = k/E ∧
+      Real.tanh (Real.arsinh (k/E)) = k/H ∧
+      (momentumMatrix H E k (spin n)).PosDef ∧
+      momentumMatrix H E k (spin n) = axisExp (spin n) (Real.arsinh (k/E)) ∧
+      CFC.sqrt (momentumMatrix H E k (spin n)) = axisExp (spin n) (Real.arsinh (k/E) / 2) ∧
+      (∀ A P&#x27; : M, A.det = 1 → (hP6 : P&#x27; = push A (momentumMatrix H E k (spin n))) →
+        W A (momentumMatrix H E k (spin n)) ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ ∧
+        ∀ B : M, W (B * A) (momentumMatrix H E k (spin n)) =
+          W B P&#x27; * W A (momentumMatrix H E k (spin n))) ∧
+      ∀ r : ℝ, W (axisExp (spin n) (r/2)) (momentumMatrix H E k (spin n)) = 1)</pre></div>
+<div class="card" id="c-exp_involution"><h4><code>exp_involution</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of the general cards (general-batch-3), edition FIX-DRAFTS-6 (the check&#x27;s corrections applied; compiled, exit 0); its first edition checked by CHECK-DRAFT-GENERAL-BATCH-3: AGREE; card C5a · <a class="wc" href="../../docs/general-batch-3/codex_draft/GeneralBatch3.lean"><code>docs/general-batch-3/codex_draft/GeneralBatch3.lean</code></a>, line 273 (index repository, working copy)</p><pre class="src">theorem exp_involution {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
+    (N : A) (hN : N ^ 2 = 1) (z : ℂ) :
+    NormedSpace.exp (z • N) = Complex.cosh z • (1 : A) + Complex.sinh z • N</pre></div>
+<div class="card" id="c-K2_overtake_reverses"><h4><code>K2_overtake_reverses</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the checker&#x27;s own statement (CHECK-DRAFT-GENERAL-BATCH-3, section 7), proved in its local scratch; not in the index repository, not public; the SPEC&#x27;s C3 (iii), queue B3-3 · <code>check_general_batch_3/k_block.lean</code>, line 69 (a check's local scratch, not public)</p><pre class="src">theorem K2_overtake_reverses (n : Fin 3 → ℝ) (hn : n 0 ^ 2 + n 1 ^ 2 + n 2 ^ 2 = 1)
+    (H E k : ℝ) (hE : 0 &lt; E) (hH : 0 &lt; H)
+    (hdet : (HandBoost.momentumMatrix H E k (spin n)).det = 1) (r : ℝ)
+    (hr : Real.arsinh (k / E) + r &lt; 0) (u : Fin 2 → ℂ) :
+    HandBoost.push (HandBoost.axisExp (spin n) (r / 2)) (HandBoost.momentumMatrix H E k (spin n)) =
+      HandBoost.momentumMatrix (E * Real.cosh (Real.arsinh (k / E) + r)) E
+        (-(E * Real.sinh (Real.arsinh (k / E) + r))) (spin (-n)) ∧
+    0 &lt; -(E * Real.sinh (Real.arsinh (k / E) + r)) ∧
+    HandBoost.W (HandBoost.axisExp (spin n) (r / 2)) (HandBoost.momentumMatrix H E k (spin n)) = 1 ∧
+    star u ⬝ᵥ (spin (-n) *ᵥ u) = -(star u ⬝ᵥ (spin n *ᵥ u))</pre></div>
+<div class="card" id="c-compose_inside"><h4><code>compose_inside</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · SR-1, certified 1 December 2026 (49 theorems); its review not read here · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L323"><code>Proofs/SR/FromConservation.lean</code>, line 323</a> (lean-proofs)</p><pre class="src">theorem compose_inside (κ v₁ v₂ : ℝ) (hκ : 0 ≤ κ) (h₁ : κ * v₁ ^ 2 &lt; 1) (h₂ : κ * v₂ ^ 2 &lt; 1) :
+    0 &lt; 1 + κ * v₁ * v₂ ∧ κ * ((v₁ + v₂) / (1 + κ * v₁ * v₂)) ^ 2 &lt; 1</pre></div>
+<div class="card" id="c-gam_compose"><h4><code>gam_compose</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · SR-1, certified 1 December 2026 (49 theorems); its review not read here · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L341"><code>Proofs/SR/FromConservation.lean</code>, line 341</a> (lean-proofs)</p><pre class="src">theorem gam_compose (κ u v : ℝ) (hκ : 0 ≤ κ) (hu : κ * u ^ 2 &lt; 1) (hv : κ * v ^ 2 &lt; 1) :
+    gam κ ((u + v) / (1 + κ * u * v)) = gam κ u * gam κ v * (1 + κ * u * v)</pre></div>
+<div class="card" id="c-no_negative_kappa"><h4><code>no_negative_kappa</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · SR-1, certified 1 December 2026 (49 theorems); its review not read here · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L292"><code>Proofs/SR/FromConservation.lean</code>, line 292</a> (lean-proofs)</p><pre class="src">theorem no_negative_kappa (κ V₀ : ℝ) (hκ : κ &lt; 0) (hV : 0 &lt; V₀) :
+    ¬ (∀ v₁ v₂ : ℝ, |v₁| &lt; V₀ → |v₂| &lt; V₀ →
+        0 &lt; 1 + κ * v₁ * v₂ ∧ |(v₁ + v₂) / (1 + κ * v₁ * v₂)| &lt; V₀)</pre></div>
+<div class="card" id="c-galilean_excluded"><h4><code>galilean_excluded</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · SR-1, certified 1 December 2026 (49 theorems); its review not read here · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L468"><code>Proofs/SR/FromConservation.lean</code>, line 468</a> (lean-proofs)</p><pre class="src">theorem galilean_excluded (χ : ℝ) (hχ : χ ≠ 0) (H : ℝ → ℝ) (Hb : ℝ → ℝ → ℝ)
+    (hE : ∀ u v : ℝ, H (u + v) + H (v - u) = Hb u v)
+    (hP : ∀ u v : ℝ, χ * H (u + v) * (u + v) + χ * H (v - u) * (v - u) = χ * Hb u v * v)
+    (hmotion : ∃ w : ℝ, H w ≠ H 0) : False</pre></div>
+<h3 id="cg-35">Point 3.5 · The shares, at every speed</h3>
+<div class="card" id="c-boosted_norm_eigen"><h4><code>boosted_norm_eigen</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the checker&#x27;s own statement, word for word, added to the draft by FIX-DRAFTS-6 (compiled, exit 0); proved first in the check&#x27;s scratch (its K1b); the strongest form of C5 (i) (the SPEC, queue B3-2) · <a class="wc" href="../../docs/general-batch-3/codex_draft/GeneralBatch3.lean"><code>docs/general-batch-3/codex_draft/GeneralBatch3.lean</code></a>, line 1097 (index repository, working copy)</p><pre class="src">theorem boosted_norm_eigen {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [CompleteSpace E] (N : E →L[ℂ] E) (l : ℝ) (u : E) (hu : N u = (l : ℂ) • u) (s η : ℝ) :
+    ‖NormedSpace.exp (((s * η / 2 : ℝ) : ℂ) • N) u‖ ^ 2 = Real.exp (s * l * η) * ‖u‖ ^ 2</pre></div>
+<div class="card" id="c-boosted_norm_first_form_iff_unit"><h4><code>boosted_norm_first_form_iff_unit</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the checker&#x27;s own statement, word for word, added to the draft by FIX-DRAFTS-6 (compiled, exit 0); proved first in the check&#x27;s scratch (its K1c): the first wording holds exactly at unit eigenvectors · <a class="wc" href="../../docs/general-batch-3/codex_draft/GeneralBatch3.lean"><code>docs/general-batch-3/codex_draft/GeneralBatch3.lean</code></a>, line 1111 (index repository, working copy)</p><pre class="src">theorem boosted_norm_first_form_iff_unit {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [CompleteSpace E] (N : E →L[ℂ] E) (l : ℝ) (u : E) (hu : N u = (l : ℂ) • u) (s η : ℝ) :
+    ‖NormedSpace.exp (((s * η / 2 : ℝ) : ℂ) • N) u‖ ^ 2 = Real.exp (s * l * η) ↔ ‖u‖ = 1</pre></div>
+<div class="card" id="c-boost_norm"><h4><code>boost_norm</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of the general cards (general-batch-3), edition FIX-DRAFTS-6 (the check&#x27;s corrections applied; compiled, exit 0); its first edition checked by CHECK-DRAFT-GENERAL-BATCH-3: AGREE; C5 (i) for every involution and eigenvector · <a class="wc" href="../../docs/general-batch-3/codex_draft/GeneralBatch3.lean"><code>docs/general-batch-3/codex_draft/GeneralBatch3.lean</code></a>, line 757 (index repository, working copy)</p><pre class="src">lemma boost_norm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [CompleteSpace E] (N : E →L[ℂ] E) (hN : N^2 = 1) (u : E) (l : ℝ)
+    (hl : l = 1 ∨ l = -1) (hEig : N u = (l:ℂ) • u) (t : ℝ) :
+    ‖NormedSpace.exp ((t:ℂ) • N) u‖^2 = Real.exp (2*l*t)*‖u‖^2</pre></div>
+<div class="card" id="c-boosted_shares"><h4><code>boosted_shares</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of the general cards (general-batch-3), edition FIX-DRAFTS-6 (the check&#x27;s corrections applied; compiled, exit 0); its first edition checked by CHECK-DRAFT-GENERAL-BATCH-3: AGREE AFTER CORRECTION (D1: clause (i) holds alone for every involution); card C5 · <a class="wc" href="../../docs/general-batch-3/codex_draft/GeneralBatch3.lean"><code>docs/general-batch-3/codex_draft/GeneralBatch3.lean</code></a>, line 978 (index repository, working copy)</p><pre class="src">theorem boosted_shares {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
+    (N : E →L[ℂ] E) (hN : N ^ 2 = 1) (s η : ℝ) (hs : s = 1 ∨ s = -1)
+    (u : E) (l : ℝ) (hl : l = 1 ∨ l = -1) (hEig : N u = (l : ℂ) • u)
+    (up um : E) (hup : N up = up) (hum : N um = -um) (hnp : ‖up‖ = 1) (hnm : ‖um‖ = 1)
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (vm vp : V)
+    (hv : 0 &lt; strength vm vp) (lo hi : ℝ) (hlo : 0 ≤ lo) (hhi : hi ≤ 1) (hlh : lo &lt; hi)
+    (F ap am : ℂ) (ε : ℝ) (hε : ε ∈ Set.Ioc 0 1) :
+    ‖NormedSpace.exp (((s * η / 2 : ℝ) : ℂ) • N) u‖ ^ 2 = Real.exp (s * l * η) * ‖u‖ ^ 2 ∧
+    ‖NormedSpace.exp (((s * η / 2 : ℝ) : ℂ) • N) up‖ ^ 2 /
+        (‖NormedSpace.exp (((s * η / 2 : ℝ) : ℂ) • N) up‖ ^ 2 +
+          ‖NormedSpace.exp (((s * η / 2 : ℝ) : ℂ) • N) um‖ ^ 2) = (1 + s * Real.tanh η) / 2 ∧
+    ‖NormedSpace.exp (((s * η / 2 : ℝ) : ℂ) • N) um‖ ^ 2 /
+        (‖NormedSpace.exp (((s * η / 2 : ℝ) : ℂ) • N) up‖ ^ 2 +
+          ‖NormedSpace.exp (((s * η / 2 : ℝ) : ℂ) • N) um‖ ^ 2) = (1 - s * Real.tanh η) / 2 ∧
+    (∀ t, Ppar vm vp t = response (gain vm vp) (overlap vm vp) (Real.tanh t)) ∧
+    gain vm vp ^ 2 + overlap vm vp ^ 2 ≤ 1 ∧
+    ((∀ t, Real.tanh t ∈ Set.Ioo lo hi → Ppar vm vp t = -Real.tanh t) ↔
+      gain vm vp = -1 ∧ overlap vm vp = 0) ∧
+    ‖(F • (ap • ((1/2 : ℂ) • (1 + N)) + am • ((1/2 : ℂ) • (1 - N)))) up‖ ^ 2 =
+      ‖F‖ ^ 2 * ‖ap‖ ^ 2 ∧
+    ‖(F • (ap • ((1/2 : ℂ) • (1 + N)) + am • ((1/2 : ℂ) • (1 - N)))) um‖ ^ 2 =
+      ‖F‖ ^ 2 * ‖am‖ ^ 2 ∧
+    (‖ap‖ = ‖am‖ →
+      ‖(F • (ap • ((1/2 : ℂ) • (1 + N)) + am • ((1/2 : ℂ) • (1 - N)))) up‖ ^ 2 -
+      ‖(F • (ap • ((1/2 : ℂ) • (1 + N)) + am • ((1/2 : ℂ) • (1 - N)))) um‖ ^ 2 = 0) ∧
+    (1 - √(1 - ε^2)) / 2 = ε^2 / (2 * (1 + √(1 - ε^2))) ∧ 0 &lt; (1 - √(1 - ε^2)) / 2</pre></div>
+<div class="card" id="c-boosted_norm_false_at_zero"><h4><code>boosted_norm_false_at_zero</code></h4><p class="gl">theorem · <span class="pill tc">FALSE AS FIRST WRITTEN</span> · the draft of the general cards (general-batch-3), edition FIX-DRAFTS-6 (the check&#x27;s corrections applied; compiled, exit 0); its first edition checked by CHECK-DRAFT-GENERAL-BATCH-3: proves that C5 (i) as first written fails (at u = 0; K1c: at every eigenvector of norm other than 1) · <a class="wc" href="../../docs/general-batch-3/codex_draft/GeneralBatch3.lean"><code>docs/general-batch-3/codex_draft/GeneralBatch3.lean</code></a>, line 1052 (index repository, working copy)</p><pre class="src">theorem boosted_norm_false_at_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [CompleteSpace E] (N : E →L[ℂ] E) (s l η : ℝ) :
+    ¬ ∀ u : E, N u = (l : ℂ) • u →
+      ‖NormedSpace.exp (((s * η / 2 : ℝ) : ℂ) • N) u‖ ^ 2 = Real.exp (s * l * η)</pre></div>
+<div class="card" id="c-family_rigidity"><h4><code>family_rigidity</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of the general cards (general-batch-3), edition FIX-DRAFTS-6 (the check&#x27;s corrections applied; compiled, exit 0); its first edition checked by CHECK-DRAFT-GENERAL-BATCH-3: AGREE; C5 (ii) · <a class="wc" href="../../docs/general-batch-3/codex_draft/GeneralBatch3.lean"><code>docs/general-batch-3/codex_draft/GeneralBatch3.lean</code></a>, line 939 (index repository, working copy)</p><pre class="src">theorem family_rigidity (u v : E) (hs : 0 &lt; strength u v) (lo hi : ℝ) (hlo : 0 ≤ lo)
+    (hhi : hi ≤ 1) (hlh : lo &lt; hi) :
+    (∀ t, Real.tanh t ∈ Set.Ioo lo hi → Ppar u v t = -Real.tanh t) ↔
+      gain u v = -1 ∧ overlap u v = 0</pre></div>
+<div class="card" id="c-wu_from_polarization"><h4><code>wu_from_polarization</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of the general cards (general-batch-3), edition FIX-DRAFTS-6 (the check&#x27;s corrections applied; compiled, exit 0); its first edition checked by CHECK-DRAFT-GENERAL-BATCH-3: AGREE AFTER CORRECTION (D8: the abstract multiplet rests on an identification not yet formalized); card C9 · <a class="wc" href="../../docs/general-batch-3/codex_draft/GeneralBatch3.lean"><code>docs/general-batch-3/codex_draft/GeneralBatch3.lean</code></a>, line 1270 (index repository, working copy)</p><pre class="src">theorem wu_from_polarization {n : ℕ} (e l : Fin n) (hel : e ≠ l)
+    (ρ : Matrix (Cfg n) (Cfg n) ℂ)
+    (hP14b : ∀ (p : Equiv.Perm (Fin n)) x y, ρ (x ∘ p) (y ∘ p) = ρ x y)
+    (O : Fin 3 → Matrix Bool Bool ℂ) (Ppar : ℂ) (reading : (Fin 3 → ℝ) → ℂ)
+    (hRead : ∀ d, reading d = 1 + Ppar * ∑ a, (d a : ℂ) * expect ρ (slotOp e (O a))) :
+    2 ≤ n ∧
+    (∀ a, expect ρ ((1/2 : ℂ) • (slotOp e (O a) + slotOp l (O a))) =
+      expect ρ ((1/2 : ℂ) • ∑ i, slotOp i (O a)) / ((n : ℂ) / 2)) ∧
+    (∀ a, expect ρ (slotOp e (O a)) =
+      expect ρ ((1/2 : ℂ) • ∑ i, slotOp i (O a)) / ((n : ℂ) / 2)) ∧
+    ((n : ℂ) / 2 * ((n : ℂ) / 2 + 1) + 2 - ((n : ℂ) / 2 - 1) * ((n : ℂ) / 2 - 1 + 1)) /
+      (2 * ((n : ℂ) / 2 * ((n : ℂ) / 2 + 1))) = 1 / ((n : ℂ) / 2) ∧
+    (∀ d, reading d = 1 + Ppar * ∑ a, (d a : ℂ) *
+      (expect ρ ((1/2 : ℂ) • ∑ i, slotOp i (O a)) / ((n : ℂ) / 2))) ∧
+    (∀ b : ℂ, (∃ d : Fin 3 → ℝ, ∑ a, (d a : ℂ) *
+        (expect ρ ((1/2 : ℂ) • ∑ i, slotOp i (O a)) / ((n : ℂ) / 2)) ≠ 0) →
+      (∀ d, reading d = 1 + b * ∑ a, (d a : ℂ) *
+        (expect ρ ((1/2 : ℂ) • ∑ i, slotOp i (O a)) / ((n : ℂ) / 2))) → b = Ppar)</pre></div>
+<div class="card" id="c-wu_abstract_multiplet"><h4><code>wu_abstract_multiplet</code></h4><p class="gl">theorem · <span class="pill tc">GAP</span> · C9 on the abstract J multiplet: a named GAP of FIX-DRAFTS-6 (sorry; no theorem uses it); tested numerically on 220 random matrices there · <a class="wc" href="../../docs/general-batch-3/codex_draft/GeneralBatch3.lean"><code>docs/general-batch-3/codex_draft/GeneralBatch3.lean</code></a>, line 1342 (index repository, working copy)</p><pre class="src">theorem wu_abstract_multiplet {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ]
+    [DecidableEq κ] (J : ℝ) (hJ : 1 ≤ J) (F : Fin 3 → Matrix ι ι ℂ)
+    (hF : F 0 * F 1 - F 1 * F 0 = Complex.I • F 2 ∧ F 1 * F 2 - F 2 * F 1 = Complex.I • F 0 ∧
+      F 2 * F 0 - F 0 * F 2 = Complex.I • F 1)
+    (hFf : F 0 * F 0 + F 1 * F 1 + F 2 * F 2 = (((J - 1) * J : ℝ) : ℂ) • (1 : Matrix ι ι ℂ))
+    (T : Fin 3 → Matrix κ κ ℂ)
+    (hT : T 0 * T 1 - T 1 * T 0 = Complex.I • T 2 ∧ T 1 * T 2 - T 2 * T 1 = Complex.I • T 0 ∧
+      T 2 * T 0 - T 0 * T 2 = Complex.I • T 1)
+    (hTt : T 0 * T 0 + T 1 * T 1 + T 2 * T 2 = (2 : ℂ) • (1 : Matrix κ κ ℂ))
+    (ρ : Matrix (ι × κ) (ι × κ) ℂ)
+    (hP14b :
+      (∑ a, (Matrix.kronecker (F a) (1 : Matrix κ κ ℂ) +
+          Matrix.kronecker (1 : Matrix ι ι ℂ) (T a)) *
+        (Matrix.kronecker (F a) (1 : Matrix κ κ ℂ) +
+          Matrix.kronecker (1 : Matrix ι ι ℂ) (T a))) * ρ = ((J * (J + 1) : ℝ) : ℂ) • ρ ∧
+      ρ * (∑ a, (Matrix.kronecker (F a) (1 : Matrix κ κ ℂ) +
+          Matrix.kronecker (1 : Matrix ι ι ℂ) (T a)) *
+        (Matrix.kronecker (F a) (1 : Matrix κ κ ℂ) +
+          Matrix.kronecker (1 : Matrix ι ι ℂ) (T a))) = ((J * (J + 1) : ℝ) : ℂ) • ρ) :
+    ∀ a : Fin 3, (ρ * Matrix.kronecker (1 : Matrix ι ι ℂ) (T a)).trace =
+      (ρ * (Matrix.kronecker (F a) (1 : Matrix κ κ ℂ) +
+        Matrix.kronecker (1 : Matrix ι ι ℂ) (T a))).trace / (J : ℂ)</pre></div>
+<div class="card" id="c-odds_eq_share_of_physical_volume"><h4><code>odds_eq_share_of_physical_volume</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · ODDS-1, certified 1 December 2026; its review not read here; THEORY_COMMON 2a (settled) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L119"><code>Proofs/Odds/CurvedOdds.lean</code>, line 119</a> (lean-proofs)</p><pre class="src">theorem odds_eq_share_of_physical_volume (P vol p w : ι → ℝ) (V : ℝ) (hV : 0 &lt; V)
+    (hsample : UniformPhysVolSampling P vol) (hvol : PhysVolOfOption V p w vol) :
+    ∀ i, P i = odds p w i</pre></div>
+<h3 id="cg-36">Point 3.6 · Where a decay&#x27;s hand enters</h3>
+<div class="card" id="c-one_or_several"><h4><code>one_or_several</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · PR6 result 10 (DECAY-C, DECAY-C2); patterns root, not public; collapse-decay&#x27;s SPEC: GENERAL · <code>collapse/collapse-from-observation/CollapseFromObservation/Decay.lean</code>, line 178 (patterns root, local only, not public)</p><pre class="src">theorem one_or_several {ev : Event W O F} {g test b T z y}
+    (h : CanProduce ev g test b T z y) :
+    y.count = 1 ∨ (2 ≤ y.count ∧ ∀ i j, i ≠ j → b.apart (y.daughter i) (y.daughter j))</pre></div>
+<div class="card" id="c-mirror_form"><h4><code>mirror_form</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · HAND-1: built, kernel replay exit 0, one independent review (PASS WITH FINDINGS), one round of edits; patterns root, not public · <code>particle-patterns/ParticlePatterns/Handedness.lean</code>, line 424 (patterns root, local only, not public)</p><pre class="src">theorem mirror_form (weight : Bool → Bool → ℝ) : T4 weight</pre></div>
+<div class="card" id="c-mirror_form_general"><h4><code>mirror_form_general</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of the general cards (general-batch-3), edition FIX-DRAFTS-6 (the check&#x27;s corrections applied; compiled, exit 0); its first edition checked by CHECK-DRAFT-GENERAL-BATCH-3: AGREE; card C8 (every type with an involution) · <a class="wc" href="../../docs/general-batch-3/codex_draft/GeneralBatch3.lean"><code>docs/general-batch-3/codex_draft/GeneralBatch3.lean</code></a>, line 1156 (index repository, working copy)</p><pre class="src">theorem mirror_form_general {Λ : Type*} (rev : Λ → Λ) (hInv : Function.Involutive rev)
+    (W : Bool → Λ → ℝ) :
+    (∀ s l, W (!s) (rev l) = W s l) ↔ ∃ m b : Λ → ℝ,
+      (∀ l, m (rev l) = m l) ∧ (∀ l, b (rev l) = -b l) ∧
+      ∀ s l, W s l = m l + (if s then -1 else 1) * b l</pre></div>
+<div class="card" id="c-mirror_contrast"><h4><code>mirror_contrast</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · HAND-1: built, kernel replay exit 0, one independent review (PASS WITH FINDINGS), one round of edits; patterns root, not public · <code>particle-patterns/ParticlePatterns/Handedness.lean</code>, line 441 (patterns root, local only, not public)</p><pre class="src">theorem mirror_contrast (m b : ℝ) :
+    (m + b) - (m - b) = 2 * b ∧
+    (m + b = m - b ↔ b = 0) ∧
+    (m + b = 0 ∧ 0 &lt; m - b ↔ b = -m ∧ 0 &lt; m)</pre></div>
+<div class="card" id="c-pure_helicity"><h4><code>pure_helicity</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · HAND-1: built, kernel replay exit 0, one independent review (PASS WITH FINDINGS), one round of edits; patterns root, not public · <code>particle-patterns/ParticlePatterns/Handedness.lean</code>, line 452 (patterns root, local only, not public)</p><pre class="src">theorem pure_helicity (m b : ℝ) (norm : (m + b) + (m - b) = 1) :
+    m + b = 0 ↔ m = 1 / 2 ∧ b = -(1 / 2)</pre></div>
+<div class="card" id="c-odds_contrast"><h4><code>odds_contrast</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · HAND-1: built, kernel replay exit 0, one independent review (PASS WITH FINDINGS), one round of edits; patterns root, not public · <code>particle-patterns/ParticlePatterns/Handedness.lean</code>, line 462 (patterns root, local only, not public)</p><pre class="src">theorem odds_contrast {k n : ℕ} {passes : Fin k → Prop} {bins : Fin k → Fin n → ℂ}
+    {h : ℝ → ℝ} (merge : ChanceMerge h) (nn : ChanceNonneg h) (certain : ChanceCertain h)
+    (live : 0 &lt; Defined.survivingAction passes bins) (j l : Fin k) :
+    Defined.odds passes bins h j - Defined.odds passes bins h l =
+      (action (Defined.filteredBin passes bins j) - action (Defined.filteredBin passes bins l)) /
+        Defined.survivingAction passes bins</pre></div>
+<div class="card" id="c-separation_share"><h4><code>separation_share</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · HAND-1: built, kernel replay exit 0, one independent review (PASS WITH FINDINGS), one round of edits; patterns root, not public · <code>particle-patterns/ParticlePatterns/Handedness.lean</code>, line 473 (patterns root, local only, not public)</p><pre class="src">theorem separation_share {k n : ℕ} {passes : Fin k → Prop} {bins : Fin k → Fin n → ℂ}
+    {h : ℝ → ℝ} (merge : ChanceMerge h) (nn : ChanceNonneg h) (certain : ChanceCertain h)
+    (live : 0 &lt; Defined.survivingAction passes bins) (separated : Finset (Fin k)) :
+    ∑ j ∈ separated, Defined.odds passes bins h j =
+      (∑ j ∈ separated, action (Defined.filteredBin passes bins j)) /
+        Defined.survivingAction passes bins</pre></div>
+<div class="card" id="c-separation_test"><h4><code>separation_test</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · HAND-1: built, kernel replay exit 0, one independent review (PASS WITH FINDINGS), one round of edits; patterns root, not public · <code>particle-patterns/ParticlePatterns/Handedness.lean</code>, line 487 (patterns root, local only, not public)</p><pre class="src">theorem separation_test {k n : ℕ} {passes : Fin k → Prop} {bins : Fin k → Fin n → ℂ}
+    {h : ℝ → ℝ} (merge : ChanceMerge h) (nn : ChanceNonneg h) (certain : ChanceCertain h)
+    (live : 0 &lt; Defined.survivingAction passes bins) (separated : Fin k → Prop)
+    {q : Fin k → ℝ} {b : Fin k → ℂ} (occupied : ∀ j, bins j ≠ 0 ↔ b j ≠ 0)
+    {occurs conserved} (hc : ConservationAxiom.Conservation occurs conserved)
+    (roll : ConservationAxiom.RollsOccurAt passes occurs b) (hq : conserved q) :
+    (∀ j, separated j → ¬ 0 &lt; Defined.odds passes bins h j) ↔
+      ¬ ∃ j, separated j ∧ passes j ∧ bins j ≠ 0 ∧ q j = CollapseAxiom.wtotal q b</pre></div>
+<div class="card" id="c-split_share_curved"><h4><code>split_share_curved</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · collapse-decay&#x27;s card D-3 in its draft, checked by CHECK-DRAFT-COLLAPSE-DECAY: AGREE; not frozen · <a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>docs/collapse-decay/codex_draft/CollapseDecay.lean</code></a>, line 254 (index repository, working copy)</p><pre class="src">theorem split_share_curved {O : Type*} [Fintype O] (T : Finset O) (a w : O → ℝ)
+    (ha : ∀ o, 0 ≤ a o) (live : 0 &lt; ∑ o, a o) (hw : ∀ o, 0 &lt; w o) :
+    let P := fun o =&gt; a o / ∑ j, a j
+    let Z := ∑ o, P o * w o
+    let Q := OddsJoin.volumeOdds a w
+    let X := fun o =&gt; (T : Set O).indicator (fun _ =&gt; (1 : ℝ)) o
+    ((∑ o ∈ T, Q o) = 0 ↔ (∑ o ∈ T, P o) = 0) ∧
+    (∑ o ∈ T, Q o) - (∑ o ∈ T, P o) = Momentum.cov P X w / Z ∧
+    ((∑ o ∈ T, P o) &lt; (∑ o ∈ T, Q o) ↔
+      Z &lt; (∑ o ∈ T, P o * w o) / (∑ o ∈ T, P o))</pre></div>
+<div class="card" id="c-odds_gt_flat_iff"><h4><code>odds_gt_flat_iff</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · ODDS-1, certified 1 December 2026; its review not read here; THEORY_COMMON 2a (settled) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L198"><code>Proofs/Odds/CurvedOdds.lean</code>, line 198</a> (lean-proofs)</p><pre class="src">theorem odds_gt_flat_iff (p w : ι → ℝ) (i : ι) (hp : 0 &lt; p i) (hP : 0 &lt; ∑ j, p j)
+    (hPW : 0 &lt; ∑ j, p j * w j) :
+    p i / ∑ j, p j &lt; odds p w i ↔ (∑ j, p j * w j) / ∑ j, p j &lt; w i</pre></div>
+<div class="card" id="c-curved_odds_strictMono"><h4><code>curved_odds_strictMono</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · ODDS-1, certified 1 December 2026; its review not read here; THEORY_COMMON 2a (settled) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L252"><code>Proofs/Odds/CurvedOdds.lean</code>, line 252</a> (lean-proofs)</p><pre class="src">theorem curved_odds_strictMono [DecidableEq ι] (p w w&#x27; : ι → ℝ) (i : ι) (hp : 0 &lt; p i)
+    (hR : 0 &lt; ∑ j ∈ univ.erase i, p j) (hwi : 0 &lt; w i) (hlt : w i &lt; w&#x27; i)
+    (hw : ∀ j, j ≠ i → w j = 1) (hw&#x27; : ∀ j, j ≠ i → w&#x27; j = 1) :
+    odds p w i &lt; odds p w&#x27; i</pre></div>
+<h3 id="cg-37">Point 3.7 · The sign tests</h3>
+<div class="card" id="c-product_action"><h4><code>product_action</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · HAND-1: built, kernel replay exit 0, one independent review (PASS WITH FINDINGS), one round of edits; patterns root, not public · <code>particle-patterns/ParticlePatterns/Handedness.lean</code>, line 49 (patterns root, local only, not public)</p><pre class="src">theorem product_action (use f x : Factors) :
+    productSign use (act f x) = (productSign use f ^^ productSign use x)</pre></div>
+<div class="card" id="c-sign_classification"><h4><code>sign_classification</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · HAND-1: built, kernel replay exit 0, one independent review (PASS WITH FINDINGS), one round of edits; patterns root, not public · <code>particle-patterns/ParticlePatterns/Handedness.lean</code>, line 55 (patterns root, local only, not public)</p><pre class="src">theorem sign_classification (use : Factors) (cArrow tSigma tArrow : Bool) :
+    T1 use cArrow tSigma tArrow</pre></div>
+<div class="card" id="c-cpt_test"><h4><code>cpt_test</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · HAND-1: built, kernel replay exit 0, one independent review (PASS WITH FINDINGS), one round of edits; patterns root, not public · <code>particle-patterns/ParticlePatterns/Handedness.lean</code>, line 62 (patterns root, local only, not public)</p><pre class="src">theorem cpt_test (p c t : Bool) (hp : p = true) (hc : c = true) :
+    ((c ^^ p) ^^ t) = t</pre></div>
+<div class="card" id="c-duplicate_branch"><h4><code>duplicate_branch</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · HAND-1: built, kernel replay exit 0, one independent review (PASS WITH FINDINGS), one round of edits; patterns root, not public · <code>particle-patterns/ParticlePatterns/Handedness.lean</code>, line 77 (patterns root, local only, not public)</p><pre class="src">theorem duplicate_branch (h s : Bool) :
+    productSign ⟨true, true, true⟩ ⟨h, s, s⟩ = h ∧
+    productSign ⟨true, true, true⟩ ⟨h, s, false⟩ = (h ^^ s)</pre></div>
+<div class="card" id="c-helicity_bins"><h4><code>helicity_bins</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · HAND-1: built, kernel replay exit 0, one independent review (PASS WITH FINDINGS), one round of edits; patterns root, not public · <code>particle-patterns/ParticlePatterns/Handedness.lean</code>, line 85 (patterns root, local only, not public)</p><pre class="src">theorem helicity_bins (use : Factors) (c s a : Bool)
+    (pattern : leading (productSign use ⟨true, false, false⟩)
+      (productSign use ⟨false, true, c⟩) (productSign use ⟨false, s, a⟩)) (h : Bool) :
+    (productSign use ⟨h, false, false⟩ = true ↔ h = true) ∧
+    (productSign use ⟨h, true, c⟩ = true ↔ h = false)</pre></div>
+<div class="card" id="c-sketch_characters"><h4><code>sketch_characters</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · HAND-1: built, kernel replay exit 0, one independent review (PASS WITH FINDINGS), one round of edits; patterns root, not public; an instance of sign_classification · <code>particle-patterns/ParticlePatterns/Handedness.lean</code>, line 66 (patterns root, local only, not public)</p><pre class="src">theorem sketch_characters (cArrow tSigma tArrow : Bool) :
+    let m : Factors := ⟨true, true, true⟩
+    let p := productSign m ⟨true, false, false⟩
+    let c := productSign m ⟨false, true, cArrow⟩
+    let t := productSign m ⟨false, tSigma, tArrow⟩
+    (c ^^ p) = cArrow ∧ t = (tSigma ^^ tArrow) ∧
+      ((c ^^ p) ^^ t) = (cArrow ^^ (tSigma ^^ tArrow))</pre></div>
+<div class="card" id="c-clock_rephase"><h4><code>clock_rephase</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · HAND-1: built, kernel replay exit 0, one independent review (PASS WITH FINDINGS), one round of edits; patterns root, not public · <code>particle-patterns/ParticlePatterns/Handedness.lean</code>, line 99 (patterns root, local only, not public)</p><pre class="src">theorem clock_rephase (w k : ℂ) (hk : k ≠ 0) (t : ℝ) :
+    phaseFactor (w / k) k t = phaseFactor w 1 t</pre></div>
+<div class="card" id="c-accepted_rephase"><h4><code>accepted_rephase</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · HAND-1: built, kernel replay exit 0, one independent review (PASS WITH FINDINGS), one round of edits; patterns root, not public · <code>particle-patterns/ParticlePatterns/Handedness.lean</code>, line 135 (patterns root, local only, not public)</p><pre class="src">theorem accepted_rephase (read : (i : Block) → ℝ → ℂ → Y i → ℂ)
+    (w k : ℂ) (hk : k ≠ 0) (t : ℝ) (o : O) :
+    Accepted r opened ends ev t (fun i f =&gt; read i f (phaseFactor (w / k) k f))
+        g test boundary assemble D θ o ↔
+      Accepted r opened ends ev t (fun i f =&gt; read i f (phaseFactor w 1 f))
+        g test boundary assemble D θ o</pre></div>
+<div class="card" id="c-accepted_successor"><h4><code>accepted_successor</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · HAND-1: built, kernel replay exit 0, one independent review (PASS WITH FINDINGS), one round of edits; patterns root, not public · <code>particle-patterns/ParticlePatterns/Handedness.lean</code>, line 145 (patterns root, local only, not public)</p><pre class="src">theorem accepted_successor (t d : ℝ) (hd : 0 &lt; d) (o : O)
+    (z : History (fun i =&gt; Y i → ℂ) ℝ)
+    (accept : Accepted r opened ends ev t z g test boundary assemble D θ o) (i : Block) :
+    t &lt; t + d ∧ boundary.successor z (ev.output t z o) ∧
+      assemble (ev.output t z o) i (t + d) =
+        centreShift (D i t o (t + d)) (θ i t o (t + d)) (z i (t + d))</pre></div>
+<div class="card" id="c-projected_event_clock"><h4><code>projected_event_clock</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · HAND-1: built, kernel replay exit 0, one independent review (PASS WITH FINDINGS), one round of edits; patterns root, not public; an instance of Ownership.one_clock · <code>particle-patterns/ParticlePatterns/Handedness.lean</code>, line 113 (patterns root, local only, not public)</p><pre class="src">theorem projected_event_clock {U D : Type*} {g : Ownership.Blocks U D}
+    {x : ℝ → Ownership.M31} {p : Bool → ℝ → Ownership.M31}
+    (loc : Ownership.CoLocation x p) (geo : Ownership.CurvM31 g)
+    (u : Bool → ℝ → U) (centre : ℝ → U) (t : ℝ) :
+    Ownership.pathRate g (p false) (u false) t = Ownership.pathRate g (p true) (u true) t</pre></div>
+<div class="card" id="c-one_clock"><h4><code>one_clock</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, not public; review state not read here · <code>collapse/collapse-from-observation/CollapseFromObservation/Ownership.lean</code>, line 91 (patterns root, local only, not public)</p><pre class="src">theorem one_clock (loc : CoLocation x p) (geo : CurvM31 g)
+    (u : I → ℝ → U) (centre : ℝ → U) (i : I) (t : ℝ) :
+    pathRate g (p i) (u i) t = pathRate g x centre t</pre></div>
+<div class="card" id="c-time_lifts_general"><h4><code>time_lifts_general</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of the general cards (general-batch-3), edition FIX-DRAFTS-6 (the check&#x27;s corrections applied; compiled, exit 0); its first edition checked by CHECK-DRAFT-GENERAL-BATCH-3: AGREE; card C6 · <a class="wc" href="../../docs/general-batch-3/codex_draft/GeneralBatch3.lean"><code>docs/general-batch-3/codex_draft/GeneralBatch3.lean</code></a>, line 1132 (index repository, working copy)</p><pre class="src">theorem time_lifts_general (w k : ℂ) (hk : k ≠ 0) (t : ℝ) :
+    phaseFactor ((-w)/k) k t = phaseFactor w 1 (-t) ∧
+    phaseFactor (w/k) (-k) t = phaseFactor w 1 (-t) ∧ -k ≠ k ∧
+    phaseFactor (w/k) k t = phaseFactor w 1 t</pre></div>
+</section>
+</main></body></html>

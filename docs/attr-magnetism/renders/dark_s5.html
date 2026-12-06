@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magnetism: what turns when a spinning charge passes moving charges</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --g1:#2f5d8a; --g2:#2e6b3f; --g3:#8a5a12; --g4:#5b4a8a; --g5:#1f6a70; --g6:#b0412e; --g7:#6f6d67; --g8:#9a6d00;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.au{font-style:italic}
+.ap{background:var(--fixed-bg);border:1px solid var(--fixed);border-radius:6px;padding:10px 14px;margin:10px 0 14px}
+.ap .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 6px}
+.fq{font-style:italic}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ap table{background:var(--surface)}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card.scratch{border-left-color:var(--fz)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.2;fill:none}
+.sv-grid{stroke:var(--plane-line);stroke-width:1;fill:none;stroke-dasharray:3 4}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-min{fill:var(--minus)}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-s{font-size:11.5px}
+.sv-step{stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sv-step.sv-out{stroke:var(--minus)}
+.sv-dot{fill:var(--accent)}
+.sv-dot.sv-out{fill:var(--minus)}
+.sv-ring{fill:none;stroke:var(--plane-line);stroke-width:1.4;stroke-dasharray:5 4}
+.sv-turn{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.sv-sweep{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-vec{stroke:var(--accent);stroke-width:2.4}
+.sv-vec2{stroke:var(--fixed);stroke-width:2.4}
+.sv-head{fill:var(--accent)}
+.sv-head2{fill:var(--fixed)}
+.sv-headm{fill:var(--minus)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.3}
+.sv-box.sv-ext{fill:var(--plane);stroke:var(--ink2)}
+.sv-unit{fill:none;stroke:var(--ink2);stroke-width:1.4}
+.sv-ph{stroke:var(--minus);stroke-width:2.6}
+.sv-ph2{stroke:var(--fixed);stroke-width:2.6}
+.sv-cell{stroke:var(--surface);stroke-width:2}
+.sv-g1{fill:var(--g1)} .sv-g2{fill:var(--g2)} .sv-g3{fill:var(--g3)} .sv-g4{fill:var(--g4)}
+.sv-g5{fill:var(--g5)} .sv-g6{fill:var(--g6)} .sv-g7{fill:var(--g7)} .sv-g8{fill:var(--g8)}
+.sv-num{fill:var(--bg);font:700 12px system-ui,-apple-system,"Segoe UI",sans-serif}
+@keyframes swdraw{0%{stroke-dashoffset:560}70%,100%{stroke-dashoffset:0}}
+@keyframes swdraw2{0%{stroke-dashoffset:360}70%,100%{stroke-dashoffset:0}}
+.sw-in{stroke-dasharray:560;animation:swdraw 6s linear infinite}
+.sw-out{stroke-dasharray:360;animation:swdraw2 6s linear infinite}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important;stroke-dasharray:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+.owed{font-weight:700;color:var(--open)}
+.sv-spin{stroke:var(--fixed);stroke-width:2.6;stroke-linecap:round}
+.sv-spin2{stroke:var(--g4);stroke-width:2.6;stroke-linecap:round}
+.sv-spin3{stroke:var(--g3);stroke-width:2.6;stroke-linecap:round}
+.sv-path{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5}
+.sv-pos{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-neg{fill:var(--open-bg);stroke:var(--open);stroke-width:1.2}
+@keyframes mgturn{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@keyframes mgturn2{from{transform:rotate(0deg)}to{transform:rotate(-180deg)}}
+@keyframes mgorbit{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+.mg-orbit{transform-box:view-box;animation:mgorbit 12s linear infinite}
+.mg-d1{transform-box:fill-box;transform-origin:center;animation:mgturn 12s linear infinite}
+.mg-d2{transform-box:fill-box;transform-origin:center;animation:mgturn2 12s linear infinite}
+@media (prefers-reduced-motion: reduce){.mg-orbit,.mg-d1,.mg-d2{animation:none!important}}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:27%}
+#s5-table th:nth-child(3){width:25%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+</style>
+</head>
+<body>
+<main>
+<section id="s5">
+<h2>5 · The Lean proofs, links and status</h2>
+<p><b>5.1 Every declaration cited on this page</b> (45 in all: 18 PROVED IN SCRATCH, 10 PROVED, REVIEW PENDING, 5 DEFINITION, 5 GAP, 5 PROVED, 2 PROVED, NOT PUBLIC). Public statements link to their line in the public repositories; statements of the index repository's working copies link to their file; statements of the patterns root are local only and printed as code. The draft of 5 December 2026 is a working copy: compiled (exit 0; 29 theorems and 33 definitions; 26 of the theorems and every definition on the three standard axioms only), checked declaration by declaration by an independent check (22 AGREE, 5 AGREE AFTER CORRECTION, 2 GAP confirmed true, none that does not agree), and its corrections applied; it is not frozen, placed or public.</p>
+<table id="s5-table">
+<tr><th>Point</th><th>Declaration</th><th>Where</th><th>Status</th><th>Note</th></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Receivers.lean#L350"><code>receiver_centre_fixed_controls</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Receivers.lean#L350"><code>Patterns/Analysis/Receivers.lean</code>, line 350</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public; no independent review on file; E1, general as mathematics (any normed space)</td></tr>
+<tr><td>3.2</td><td><code class="np">no_centre_force</code></td><td><code>quarks/Quarks/Up/ChargeCoupling.lean</code>, line 114 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>the up quark&#x27;s instance of E1 (its goal names the statement)</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>m1Force</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 60 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>J[−∇Ω − ∂ₜa + V × (∇ × a)]</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>m1LInt</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 63 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>the P7 interaction −JΩ + J a·V</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>m1EulerLagrange</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 100 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>the centre variation along the path (its reading as a force: IMPORT)</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>path_comparison_centre_force</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 113 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; card M1</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>m1_gauge</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 138 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; card M1, the gauge clause</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>calibrated_momentum_rate</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 197 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; card M1, every speed</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>uniform_drive_impulse</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 218 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; card M1, the impulse clause (zero scalar gradient needed)</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>gauge_kinetic_impulse</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 252 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; card M1</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>path_angle_loop</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 268 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; card M1, the loop clause (both temporal integrals kept)</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>m1_spatial_stokes</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 329 (index repository, working copy)</td><td><span class="pill tc">GAP</span></td><td>a GAP of the draft: the statement is true by the independent check&#x27;s argument; one step of its proof is open (Section 5); card M1, the surface form</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>scalar_comparison_force</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 887 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; an instance by substitution (a = 0): M1&#x27;s test</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>moving_observer_reads</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>Proofs/General/Motion.lean</code>, line 592</a> (lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public; its independent review is to come</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L380"><code>moving_clock</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L380"><code>Proofs/SR/FromConservation.lean</code>, line 380</a> (lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public; SR-1, a certified module (no sorry, no axiom); no independent review on file; SR-L8, the change of frame along one line of motion</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L273"><code>coeff_eq_gam</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L273"><code>Proofs/SR/FromConservation.lean</code>, line 273</a> (lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public; SR-1, a certified module (no sorry, no axiom); no independent review on file; the coefficient is γ</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L72"><code>same_clock_iff_fdr_integral_zero</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L72"><code>Proofs/FieldEquations/SameClock.lean</code>, line 72</a> (lean-proofs)</td><td><span class="pill fixed">PROVED</span></td><td>public; reviewed</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330"><code>clockStep_from_conservation</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330"><code>Proofs/General/Clock.lean</code>, line 330</a> (lean-proofs)</td><td><span class="pill fixed">PROVED</span></td><td>public; reviewed (REV-10)</td></tr>
+<tr><td>3.5</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>vector_reading_is_spin_multiple</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 438 (index repository, working copy)</td><td><span class="pill tc">GAP</span></td><td>a GAP of the draft: the statement is true by the independent check&#x27;s argument; one step of its proof is open (Section 5); card M4</td></tr>
+<tr><td>3.5</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>VectorReadingCovariant</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 380 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>covariance under every lift of every proper rotation</td></tr>
+<tr><td>3.5</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>turnGenerator</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 410 (index repository, working copy)</td><td><span class="pill df">DEFINITION</span></td><td>the generator i(d/dt)U(gᵢ(t)) at t = 0</td></tr>
+<tr><td>3.5</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>independently_preparable_joint_readings</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 511 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; card M4, the dimension bound (wider than the card: p·q)</td></tr>
+<tr><td>3.5</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>uncoupled_spin_slope</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 536 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; the zero enters with its hypothesis hSplit</td></tr>
+<tr><td>3.5</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>twelve_real_coefficients_one_scale</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 899 (index repository, working copy)</td><td><span class="pill tc">GAP</span></td><td>an instance at n = 1 (a worked example, listed for the author); inherits M4&#x27;s GAP</td></tr>
+<tr><td>3.5</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>two_independent_binary_readings_need_four</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 908 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>an instance at two outcomes each (a worked example, listed for the author)</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L637"><code>doublet_allocations</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L637"><code>Patterns/Finite/Algebra.lean</code>, line 637</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public; no independent review on file; held by space-spin</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L596"><code>bloch_identity</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L596"><code>Patterns/Finite/Algebra.lean</code>, line 596</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public; no independent review on file; held by space-spin</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L601"><code>doublet_vector_square</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L601"><code>Patterns/Finite/Algebra.lean</code>, line 601</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public; no independent review on file; held by space-spin</td></tr>
+<tr><td>3.6</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Spectra.lean#L907"><code>signed_cosine_readout</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Spectra.lean#L907"><code>Patterns/Analysis/Spectra.lean</code>, line 907</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill fixed">PROVED</span></td><td>public; reviewed; E2</td></tr>
+<tr><td>3.6</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>sampled_readout_general</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 750 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; card M5</td></tr>
+<tr><td>3.6</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>sampled_pair_moments</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 943 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; general over every pair of preparations</td></tr>
+<tr><td>3.6</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>sampled_readout_two_line</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 924 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>a toy calculation (not load bearing), listed for the author; not shown on this page</td></tr>
+<tr><td>3.6</td><td><code class="np">proton_spectra_closed</code></td><td><code>quarks/Quarks/Up/Electric.lean</code>, line 946 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>quark-up&#x27;s; the proton&#x27;s spectrum on the electric interval</td></tr>
+<tr><td>3.6</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L880"><code>ec_two_mode_samples</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L880"><code>Patterns/Finite/Algebra.lean</code>, line 880</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>SPECIFIC (circulations ±1): an instance of E2; becomes a call</td></tr>
+<tr><td>3.6</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L886"><code>ec_moment_ratio</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L886"><code>Patterns/Finite/Algebra.lean</code>, line 886</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>SPECIFIC (measured values, an amplitude fixed by hand): leaves the documents (proof gate 5, 9)</td></tr>
+<tr><td>3.6</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Numerics.lean#L446"><code>ec_evaluated_ratio</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Numerics.lean#L446"><code>Patterns/Finite/Numerics.lean</code>, line 446</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>SPECIFIC (rounded values; one of them has no source on disk): leaves the documents</td></tr>
+<tr><td>3.8</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>susceptibility_identity</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 832 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; card M7</td></tr>
+<tr><td>3.8</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>susceptibility_signs</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 971 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; a class on which each sign occurs</td></tr>
+<tr><td>3.9</td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>curl_has_no_source</code></a></td><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 857 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; card M8</td></tr>
+<tr><td>3.9</td><td><a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>existing_readings_carry_iff</code></a></td><td><a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 230 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 4 December 2026 (attr-standing-waves C5, with its correction: on the realized readings)</td></tr>
+<tr><td>3.9</td><td><a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>attribute_by_overlap</code></a></td><td><a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 270 (index repository, working copy)</td><td><span class="pill vr">PROVED IN SCRATCH</span></td><td>the draft of 4 December 2026 (attr-standing-waves C7&#x27;s criterion)</td></tr>
+<tr><td>3.9</td><td><a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>overlap_rows</code></a></td><td><a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 444 (index repository, working copy)</td><td><span class="pill tc">GAP</span></td><td>attr-standing-waves&#x27; GAP-3: the overlap&#x27;s data</td></tr>
+<tr><td>3.9</td><td><a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>combined_rows</code></a></td><td><a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 412 (index repository, working copy)</td><td><span class="pill tc">GAP</span></td><td>attr-standing-waves&#x27; GAP-2: the rows&#x27; bindings</td></tr>
+<tr><td>E</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L1303"><code>delayed_law_leaves_no_potential_coupling</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L1303"><code>Proofs/General/AtOnce.lean</code>, line 1303</a> (lean-proofs)</td><td><span class="pill fixed">PROVED</span></td><td>public; reviewed (REV-11), its corrections applied; Theorem B2</td></tr>
+<tr><td>E</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L484"><code>at_once_from_energy</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L484"><code>Proofs/General/AtOnce.lean</code>, line 484</a> (lean-proofs)</td><td><span class="pill fixed">PROVED</span></td><td>public; reviewed (REV-11), its corrections applied</td></tr>
+</table>
+
+<p><b>5.2 The two open steps, and the plan to close each</b> (both pure mathematics; both statements are true by the independent check's argument; neither is weakened).</p>
+<table>
+<tr><th>Gap</th><th>Exactly what is open</th><th>Why it matters</th><th>What closes it</th></tr>
+<tr><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>m1_spatial_stokes</code></a></td><td>Stokes with the surface term for a 1-form that is not closed, on integer chains of C² square patches: ∫<sub>γ₁</sub><b>a</b>·d<b>X</b> − ∫<sub>γ₂</sub><b>a</b>·d<b>X</b> = Σn<sub>σ</sub>∫∫(∇ × <b>a</b>)·(∂<sub>u</sub>σ × ∂<sub>v</sub>σ). Nothing else in M1 depends on it.</td><td>the surface form of the loop clause (3.3, item 5)</td><td>Mathlib has Green's theorem on a rectangle, curve integrals and the closed-form case on one patch; its proof is the template with the antisymmetric part kept; then the line integral is unchanged by subdivision, reversal and reparametrization, and descends to the chain.</td></tr>
+<tr><td><a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>vector_reading_is_spin_multiple</code></a></td><td>the step from continuity, irreducibility, Hermiticity and covariance to the ladder data; the rest of the proof is written. First: t ↦ U(g<sub>i</sub>(t)) is differentiable (a continuous homomorphism of the real line into the unitary group is t ↦ exp(tA); not in Mathlib).</td><td>the moment along the spin, which 2.5, 2.9 and the working title rest on</td><td>the integral argument for that homomorphism; the commutators; irreducibility of the generators; the ladder data, or Schur's lemma on J² and J·M with [J², [J², M]] = 2(J²M + MJ²) − 4(J·M)J. The worked example at n = 1 closes with it.</td></tr>
+</table>
+
+<p><b>5.3 The cards to come.</b> M2 (the uniform source, 3.3) and M3 (the axes that move with a packet, 3.4): their statements in general form first (a2: every path, every setting, the composition of boosts in different directions, clock rates that differ over the laboratory through the clock step), then Lean; they touch the change of frame, so they are written with Part I's premises named. M6 (spins and a body, 3.7): after the check against <code>momentum</code> (a3), which decides whether it is a call of that document's angular statements. One physics derivation is owed beside E2 and each of M1 to M8 (a5); none exists.</p>
+
+<p><b>5.4 Statements that are specific.</b> Under the proof gate, a statement fixed by a number carries nothing and leaves the documents once its general form is called: <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L880"><code>ec_two_mode_samples</code></a> (circulations ±1) is an instance of E2 and becomes a call; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L886"><code>ec_moment_ratio</code></a> and <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Numerics.lean#L446"><code>ec_evaluated_ratio</code></a> (measured values, an amplitude fixed by hand; a value with no source on disk, and another carried to fewer digits than its source prints) leave the documents. The draft's <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>twelve_real_coefficients_one_scale</code></a> (n = 1), <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>two_independent_binary_readings_need_four</code></a> (two outcomes each) and <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>sampled_readout_two_line</code></a> (a toy calculation) are listed for the author; none is cited as a reason on this page.</p>
+
+<p><b>5.5 What is held, and why.</b> The author (6 December 2026): “Let's hold off on any proofs until all waves are built. The reason is that there might be additional hints or context in the remaining waves” So nothing above is frozen, placed or reviewed in this pass. The order once the hold lifts: the minimum-chain audit of every pending statement (each WRITE, ONE-LINE, ALREADY or NOT NEEDED); the freeze of M1, M4, M5, M7, M8 as written; the two open steps; M2, M3, M6 after their general statements; the independent reviews of E1, the doublet's statements, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>moving_observer_reads</code></a> and SR-1; placement and publication.</p>
+</section>
+</main></body></html>

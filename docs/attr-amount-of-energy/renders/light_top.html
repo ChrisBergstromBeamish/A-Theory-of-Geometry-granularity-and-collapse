@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What the amount of energy of a particle is made of</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.approved{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:16px 20px;margin:0 0 14px;font-size:17.5px}
+.approved .who{display:block;font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--fixed);margin:0 0 6px}
+.chg{background:var(--accent-soft);border:1px dashed var(--accent);border-radius:3px;padding:0 4px;font-style:normal}
+.lnote{font:700 11px/1 system-ui,-apple-system,"Segoe UI",sans-serif;vertical-align:super;text-decoration:none;color:var(--open)}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df,.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto;color:var(--ink)}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.85}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.6;fill:none}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.orbit{stroke-width:1.2;fill:none;opacity:.35}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.s-acc{stroke:var(--accent)}
+.f-acc{fill:var(--accent)}
+.mk path{stroke:none}
+.lev{stroke:var(--minus);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-curve{fill:none;stroke:var(--accent);stroke-width:2.2}
+.sv-dot2{fill:var(--minus)}
+.sv-band{stroke:var(--accent);stroke-width:7;stroke-linecap:round;opacity:.75}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box3{fill:var(--open-bg);stroke:var(--open);stroke-width:1.2;stroke-dasharray:6 4}
+.sv-link{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.sv-tick{stroke:var(--minus);stroke-width:2.2;stroke-linecap:round}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:25%}
+#s5-table th:nth-child(3){width:26%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+table.hyp{font-size:14px}
+p.obj{font-style:italic}
+.fall-g{animation:fall 3.2s cubic-bezier(.55,0,1,.45) infinite}
+@keyframes fall{0%{transform:translateY(0)}78%{transform:translateY(150px)}100%{transform:translateY(150px)}}
+@media (prefers-reduced-motion: reduce){.fall-g{animation:none;transform:translateY(75px)}}
+.clk{fill:var(--plane);stroke:var(--plane-line);stroke-width:1}
+.carrier{fill:var(--accent)}
+.carrier2{fill:var(--fixed)}
+.ray{stroke:var(--open);stroke-width:2.4;fill:none}
+.ray-d{stroke:var(--open);stroke-width:1.6;fill:none;stroke-dasharray:4 4}
+.arw{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.arw-a{stroke:var(--accent);stroke-width:2.2;fill:none}
+.arw-o{stroke:var(--open);stroke-width:2.2;fill:none}
+.arw-m{stroke:var(--minus);stroke-width:2.2;fill:none}
+.mirror{stroke:var(--ink);stroke-width:4}
+.boxw{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.empty{fill:var(--surface);stroke:var(--plane-line);stroke-width:1.2;stroke-dasharray:4 3}
+.space{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.read-box{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.carr-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.word-box{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4}
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">Part III · Internal spaces: the "what" in a where, when, what Geometry · id <code>attr-amount-of-energy</code></p>
+<h1 id="title">What the amount of energy of a particle is made of: its attributes, with the photon as the example</h1>
+<p class="sub" id="worktitle">Working title, the strongest statement its carriers hold: What the Amount of Energy of a Particle Is Made Of: Each Reading Bundled Under One Word Is Carried by the Complete Amount of Energy, by the Clocks and Rulers of M3,1, or by a Store on an Existing Internal Space; Every Carrier of Energy, of Any Rest Amount or Light, Is Acted On Alike at a Place in Every Arrangement That Does Not Change in Time; a Whole Obeys Special Relativity at a Velocity Exactly When Its Entries' Clocks Meet One Condition; and Light, With No Rest Energy, Carries Momentum H/C</p>
+<p class="hint">The title above the working title is the author's index entry; the index keeps it. The working title says what the carriers hold today, at their conditions, which the claim below states in full. The emptiness of light's own stores on all seven spaces is not in it: in Lean today it rests on its key inequality as a hypothesis, which a checked draft (C1) supplies; the one statement (C2) is still to come.</p>
+<div class="state" id="state"><b>State:</b> working page, first pass, built Sunday 6 December 2026 from what is on file that day; a rebuild, in the new form, of the earlier page on the relativity site. It derives nothing new and proves nothing new: every result below is cited from its carrier, at the carrier's strength, and every step not yet on file is named with its holder. No independent review and no round of editing yet. The author holds every new proof until all waves of the index are built: C1 is a checked draft, C2 and parts of C3 are to come, and C3's placed statements are in the patterns root, not public.</div>
+
+<div class="claim" id="claim">
+<p class="lab">The claim in words (not load bearing)</p>
+<p class="words">The one word that physics uses for "how much stuff" names no one thing. It bundles eight readings, each made by a different instrument: the energy a body holds at rest, its resistance to a push, its fall, the force that holds it on a platform, what it does to the clocks and rulers around it, a rate at rest, its response to a tide, and the energy and momentum it carries in motion. Each reading has its own carrier, and none of them needs an internal space of its own.</p>
+<p class="words">The energy held at rest is the complete amount of energy: every store and every potential energy, binding included, added in once. The resistance to a push comes from the clocks: an energy that rides its centre's clock adds its energy over C², and a whole obeys special relativity at a velocity exactly when its entries' clocks meet one condition. The fall and the holding force come from the clock rates and rulers of M3,1, alike for every carrier of energy, light included. What a body does to the clocks and rulers of others is fixed by the complete amount inside each region.</p>
+<p class="words">Light, the author's example, has energy and momentum H/C and no rest energy. When no entry among its stores is negative, every store that moves with it has zero rest energy; written as one statement, that is still to come. Held between mirrors, light adds its energy over C² to the inertia of the closed box.</p>
+<p class="lab">The claim in mathematics (load bearing)</p>
+<p><b>(C1) The readings.</b> Each reading is named by the instrument that makes it: (i) the energy held at rest; (ii) the resistance to a push, ∂P/∂V; (iii) the fall; (iv) the force that holds the body on a platform; (v) what it does to the clocks and rulers of others; (vi) a rate at rest; (vii) its response to a tide; (viii) its energy and momentum in motion (DEFINITION of each reading's kind, DEF I-1 and G-1, part 4; a DECISION; nothing rests on the list, <span class="label">EXPLANATION</span>; <a href="#p3-1">3.1</a>).</p>
+<p><b>(C2) The energy held at rest.</b> For every finite set of entries (each store, each potential energy, the binding at its sign), every value of each in the units of the observer at infinite distance, every finite set of pieces and every two sharings of the entries among the pieces whose shares add to one for each entry, the amounts of the pieces add to the complete amount 𝓜, the same for every division (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L130"><code>complete_amount</code></a>; A3.1). A whole's rest energy is E<sub>0</sub> = Σ<sub>a</sub>e<sub>a</sub> + B, the binding B at its sign (DEFINITION, DEF Part 8 row 1); for every supplied whole energy D and every store energies e there is exactly one b with D = Σe + b (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L82"><code>signed_binding</code></a>); with b ≥ 0 and floors c<sub>s</sub> ≤ e<sub>s</sub>, such stores exist exactly when Σc<sub>s</sub> ≤ D (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L89"><code>budget_iff</code></a>). An observer on a platform at clock rate f reads 𝓜/f (A3.3); an observer in motion at u keeps the clock f/γ(u) and reads every amount at γ(u) times (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>moving_observer_reads</code></a>). Which local energies are one whole's distinct stores is <span class="label">UNTRACED</span> (<a href="#p3-2">3.2</a>).</p>
+<p><b>(C3) The resistance to a push.</b> With q(V) = √(1 − |V|²/C²), γ = 1/q, and V any velocity below C in any real inner-product space:</p>
+<ul class="plain">
+<li>A store whose action is written on a clock k, with coordinates in any real normed space, has ∂<sub>k</sub>[kL<sub>0</sub>(ẏ/k)] = −E, its own energy (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/quarks/Quarks/Up/Inertia.lean#L328"><code>own_clock_deriv</code></a>); for N entries with any real indices χ<sub>i</sub> and energies E<sub>i</sub> (a binding is one more entry), the centre term is −Σχ<sub>i</sub>E<sub>i</sub> (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/quarks/Quarks/Up/Inertia.lean#L358"><code>carried_stores_deriv</code></a>); on the centre's clock the centre's momentum is (Σχ<sub>i</sub>E<sub>i</sub>)V/(C²q) (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/quarks/Quarks/Up/Inertia.lean#L376"><code>carried_centre_momentum</code></a>), and at fixed carried total E<sub>0</sub>, ∂P/∂V = (E<sub>0</sub>/C²)(γ·id + γ³V⊗V/C²) (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/quarks/Quarks/Up/Inertia.lean#L551"><code>finite_speed_tensor</code></a>).</li>
+<li>Whatever clock k<sub>i</sub> each entry keeps, the whole's momentum and energy depend on the entries only through K = Σ<sub>i</sub>e<sub>i</sub>k<sub>i</sub>: P = −dK(V), H = K(V) − dK(V)(V) (<a class="wc" href="derive/scripts/DeriveEnergyC3Scratch.lean"><code>centre_momentum_every_clock</code></a>, <a class="wc" href="derive/scripts/DeriveEnergyC3Scratch.lean"><code>whole_energy</code></a>); and the whole obeys SA-5's pair, H = γE<sub>0</sub> and P = γE<sub>0</sub>V/C², at V exactly when K(V) = E<sub>0</sub>q(V) and dK(V) = E<sub>0</sub>dq(V) (<code class="np">pair_iff</code>).</li>
+<li>Each entry on the centre's clock or on the laboratory's (the specification's two clocks; S<sub>on</sub>, S<sub>off</sub> the totals on and off): at every V ≠ 0, each of H = γE<sub>0</sub>, P = γE<sub>0</sub>V/C² and P = HV/C² holds exactly when S<sub>off</sub> = 0, and H² − C²|P|² = E<sub>0</sub>² exactly when S<sub>on</sub>S<sub>off</sub> = 0 (<a class="wc" href="derive/scripts/DeriveEnergyC3Scratch.lean"><code>two_clock_readings</code></a>); at every V, rest included, the inertia ∂P/∂V is SA-5's exactly when S<sub>off</sub> = 0 (<a class="wc" href="derive/scripts/DeriveEnergyC3Scratch.lean"><code>inertia_reading_iff</code></a>); with every entry positive, S<sub>off</sub> = 0 exactly when every entry rides the centre's clock (<a class="wc" href="derive/scripts/DeriveEnergyC3Scratch.lean"><code>two_clock_positive</code></a>).</li>
+<li>On N clocks: with every entry positive and SA-5's value for the whole, every entry rides the centre's clock, or one runs faster and another slower (<a class="wc" href="reviews/check_energy_c3_scripts/CheckEnergyC3.lean"><code>ratio_dichotomy</code></a>); where every clock lies on one side of the centre's near V, every entry rides it at V, its derivative included (<a class="wc" href="derive/scripts/DeriveEnergyC3Scratch.lean"><code>positive_first_order</code></a>); with entries of any sign, if every negative entry rides the centre's clock and no clock of a non-negative entry is slower, every positive entry rides it (<a class="wc" href="reviews/check_energy_c3_scripts/CheckEnergyC3.lean"><code>signed_one_sided</code></a>).</li>
+<li>With each entry of nonzero energy keeping its own invariant H<sub>i</sub>² − C²|P<sub>i</sub>|² = e<sub>i</sub>² on a forward clock, and SA-5's value for the whole: every such entry rides the centre's clock at V, its derivative included, unless a positive entry and a negative entry both run off it, each faster (<code class="np">invariant_signed_dichotomy</code>).</li>
+<li>The whole's motion alone never decides it: on the class k<sub>i</sub> = q(1 + δ<sub>i</sub>(1 − q)) with Σe<sub>i</sub>δ<sub>i</sub> = 0, every clock reads the laboratory's rate at rest and the whole obeys SA-5 at every velocity below C, while every entry with δ<sub>i</sub> ≠ 0 keeps another clock at every V ≠ 0 (<code class="np">both_sides_class</code>); the class has such members for every whole with two or more nonzero entries, of any signs (<code class="np">nonempty_any_two_nonzero</code>); each such entry of nonzero energy with −2 ≤ δ<sub>i</sub> ≤ 1 breaks its own invariant at every V ≠ 0 (<code class="np">carriage_unseen_by_the_whole_g</code>, on <code class="np">identity_8f</code>), and with δ<sub>i</sub> &gt; 1 or δ<sub>i</sub> &lt; −2 keeps it at one speed (<code class="np">bound_needed</code>).</li>
+</ul>
+<p>Hypotheses of the reading as physics: SA-5 for the whole <span class="label">FOLLOWS</span> on A3 with A3-M <span class="label">UNTRACED</span>; each store's action in its own time (γ-STORE) <span class="label">UNTRACED</span>; the variation read as physics <span class="label">IMPORT</span>; readings at several velocities compare one state (CARRIED, a HYPOTHESIS); for the positive clauses, every entry positive (NONNEG-BIND) <span class="label">UNTRACED</span>, or each store's own invariant (INV-STORE, A3-M for each store) <span class="label">UNTRACED</span> (<a href="#p3-3">3.3</a>).</p>
+<p><b>(C4) The fall and the holding force</b> (<a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-ii">Document 6, 3.5 (ii)</a>, cited). For every arrangement that does not change in time, every clock rate f and every rulers h, on every carrier of energy passing a place with any velocity v, of rest amount μ &gt; 0 or light, with H its energy as the observer on the platform there reads it and a = C²∇ln f: h(F, v) = −(H/C²)h(a, v); F(v) + F(−v) = −2(H/C²)a; at zero velocity F = −(H/C²)a; the part odd in the velocity is left open, a member for every number k (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>force_on_every_carrier</code></a>). With the reversal of free paths (R, <span class="label">HINT</span>), in the reversible class, DP/dτ = −(H/C²)·a at every velocity; along a free path fH is the same (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L180"><code>free_amount_constant_from_conservation</code></a>), and the path is a straightest path of −C²f²dT² + h, null for light (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1007"><code>free_path</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1111"><code>light_path</code></a>): "the rest amount does not enter". So every carrier at rest beside an observer on a platform has the acceleration −a, and the force that holds it there is (H/C²)·a (<a href="#p3-4">3.4</a>).</p>
+<p><b>(C5) What a body does to the clocks and rulers of others.</b> Where every region divides into pieces of small total and the curvature total of a region is a function of the amount inside it (H-P, <span class="label">HINT</span>), the curvature total of every such region is G times the complete amount inside, and the same G holds in every observer's units (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L387"><code>law_from_point_amount</code></a>); for every still arrangement, conservation through every box holds exactly when the time–time curvature totals equal the amount totals, region by region (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L654"><code>conserved_iff_clock_curvature_totals</code></a>). G as CODATA 2022 prints it. How the universe encodes the rest energy is not yet understood (<a href="#p3-5">3.5</a>).</p>
+<p><b>(C6) Two rates at rest.</b> A standing wave of K<sub>I</sub> of degree n and height A has E = κ<sub>I</sub>A²n²ν<sub>I</sub>²/2 and action J = E/(nν<sub>I</sub>) (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Inertia.lean#L108"><code>standing_energy</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Inertia.lean#L134"><code>standing_action</code></a>), so ∂E/∂J = nν<sub>I</sub>, its rate per unit of its own time; the waves (n, A) and (kn, A/k) have equal energy and rates in ratio k, by substitution. The centre's phase runs at E<sub>0</sub>/ħ per unit of its own time only when a phase is read as action over ħ (<span class="label">IMPORT</span>, comparison only; <a href="#p3-6">3.6</a>).</p>
+<p><b>(C7) The response to a tide.</b> For every store with shares U<sub>s</sub> at places x<sub>s</sub>, the observer at infinite distance reads Σ<sub>s</sub>f(x<sub>s</sub>)U<sub>s</sub>, exactly (A3.2 share by share, on the pieces of <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L130"><code>complete_amount</code></a>). A residual beyond it is the gravitational-coupling space's constant λ<sub>G</sub> (GP2, <span class="label">UNTRACED</span>), which no observation on file measures (<a href="#p3-7">3.7</a>).</p>
+<p><b>(C8) Light.</b> With H ≥ 0 and H² − C²P² = 0 (no rest energy of light resolved: <span class="label">OBSERVED</span>, through each experiment's conversion, <span class="label">IMPORT</span>), |P| = H/C (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/LightInertia.lean#L48"><code>photon_momentum</code></a>). For every real inner-product space, every C &gt; 0 and every finite family with C‖P<sub>k</sub>‖ ≤ H<sub>k</sub>: C‖ΣP‖ ≤ ΣH; Σ<sub>k</sub>√(H<sub>k</sub>² − C²‖P<sub>k</sub>‖²) ≤ √((ΣH)² − C²‖ΣP‖²); and (ΣH)² = C²‖ΣP‖² exactly when every member has H<sub>k</sub> = C‖P<sub>k</sub>‖ and all point one way (<a class="wc" href="../general-batch-1/codex_draft/GeneralBatch1.lean"><code>rest_invariant_superadditive</code></a>). So in every preparation whose total has H = C‖P‖ and whose members are a moving part and stores a with H<sub>a</sub>² − C²‖P<sub>a</sub>‖² = e<sub>a</sub>², e<sub>a</sub> ≥ 0, and no other entry, every e<sub>a</sub> = 0 (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L133"><code>photon_empty</code></a> with its hypothesis supplied by C1 (ii); as one statement, <a class="tcl" href="#card-c2"><code>co_moving_stores_empty</code></a> <span class="pill tc">TO COME</span>); a store whose energy is Σ<sub>j</sub>(κ/2)(r<sub>j</sub>² + ω<sub>j</sub>²x<sub>j</sub>²) with every ω<sub>j</sub> &gt; 0 is then empty (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Inertia.lean#L29"><code>inertia_zero_iff</code></a>; on C¹ data of K<sub>I</sub>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Variation.lean#L1381"><code>zero_of_energy_zero</code></a>). Held light: inputs that do not all point one way have a rest invariant U &gt; 0 (C1), and the closed whole adds U/C² to the inertia, by substitution into SA-5 with E<sub>0</sub> raised by U (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L488"><code>energy_function</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L595"><code>work_identity</code></a>); two equal inputs on one line are its instance (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/LightInertia.lean#L74"><code>light_box_inertia</code></a>). Hypotheses: SA-5 for each store (A3-M <span class="label">UNTRACED</span>); no negative entry among light's stores (NONNEG-BIND, <span class="label">UNTRACED</span>); each space's Form <span class="label">UNTRACED</span> (<a href="#p3-8">3.8</a>).</p>
+<p><b>(C9) How the decision is made.</b> A reading needs a space of its own only if two preparations agree in every existing reading and differ in it: on the realized readings, a reading Y is carried by the existing readings R exactly when Y is the same on every two preparations that R does not tell apart (<a class="wc" href="../attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>existing_readings_carry_iff</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L462"><code>factors_on_fibres</code></a>). No reading of (C1) gives such a pair (the November check of the earlier page, cited; <a href="#p3-9">3.9</a>).</p>
+<p class="small">Class of every statement: N entries of a whole, each with its coordinates in its own real normed space; N clocks; entries of any sign where a statement says so; every velocity below C in every direction, rest included; every arrangement that does not change in time for the fall; every region for the source; every light preparation of any energy and direction. No number of bodies, no chosen particle, no approximation, no place singled out; there is no difference between inside and outside L. How the collapse works is out of scope.</p>
+</div>
+
+<dl class="dep" id="header">
+<dt>Requires</dt>
+<dd>Axiom A3 (A3.1 to A3.4: the conservation laws as each observer reads them); SA-5 (special relativity at each place, a theorem on A3 with A3-M); Document 6, 3.5 (ii) (the force on every carrier) and LAW-1, LAW-2 of Part I; the Forms' modal energies (each space's selector); the decision test C5 of <a class="wc" href="../attr-standing-waves/attr-standing-waves.html"><code>attr-standing-waves</code></a>; DEF I-1, G-1, G-2 and Part 8 rows 1 and 2.</dd>
+<dt>Already proved (called)</dt>
+<dd>E1 the complete amount, the observer in motion, the law and the curvature totals; E2 special relativity at each place (SR-1); E3 the store on its own clock (in the up quark's case file); E4 the force on every carrier and the paths; E5 = E1's laws; E6 the empty store at zero energy; E7 light's momentum, the signed binding and <code>photon_empty</code>; E8 the decision test. 53 declarations in <a href="#s5">Section 5</a>.</dd>
+<dt>Proves here</dt>
+<dd>C1 <code>rest_invariant_superadditive</code> (a checked draft, not yet frozen); C2 <a class="tcl" href="#card-c2"><code>co_moving_stores_empty</code></a> <span class="pill tc">TO COME</span> (its step on the spin Form waits); C3 <code>every_store_on_the_centre_clock</code> in the general class: (d) and (h) placed with C3-X's statements, the other parts in a derivation's scratch, checked, with C3-T, its two-clock instance, and A3M-X, the general counterexample to tracing A3-M from A3's balances at a meeting. Gate numbers: new general proofs N = 5 (C1, C2, C3, C3-X, A3M-X), specific S = 0, worked examples W = 0, toy calculations T = 0.</dd>
+<dt>Exports</dt>
+<dd>(C3) to <a class="wc" href="../space-inertia/space-inertia.html"><code>space-inertia</code></a> and <code>pattern-inertia</code>; (C4) to <code>space-gravitational-coupling</code> and <code>pattern-gravitational-coupling</code>; (C8) to <code>particle-photon</code>; (C2) to every particle document.</dd>
+</dl>
+
+<nav class="toc" id="contents"><b>Contents</b>
+<ol>
+<li><a href="#against">Exactly where this goes against established physics</a></li>
+<li><a href="#s1">1 · Introduction, with pictures</a></li>
+<li><a href="#s2">2 · The points, in prose</a></li>
+<li><a href="#s3">3 · The mathematics of each point</a></li>
+<li><a href="#s4">4 · The Lean proof chain</a></li>
+<li><a href="#s5">5 · The Lean proofs, links and status</a></li>
+<li><a href="#s6">6 · Definitions</a></li>
+<li><a href="#s7">7 · Everything else</a></li>
+<li><a href="#appxA">Appendix A · Objections, each with where it is answered</a></li>
+<li><a href="#appxB">Appendix B · What is shown and what is not yet shown</a></li>
+<li><a href="#appxC">Appendix C · The Lean statements cited</a></li>
+<li><a href="#appxD">Appendix D · The function cards in full</a></li>
+</ol>
+</nav>
+
+</main></body></html>

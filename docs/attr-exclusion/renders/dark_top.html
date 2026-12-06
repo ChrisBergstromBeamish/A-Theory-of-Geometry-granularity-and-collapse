@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exclusion and the complete state of two electrons</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --g1:#2f5d8a; --g2:#2e6b3f; --g3:#8a5a12; --g4:#5b4a8a; --g5:#1f6a70; --g6:#b0412e; --g7:#6f6d67; --g8:#9a6d00;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.au{font-style:italic}
+.ap{background:var(--fixed-bg);border:1px solid var(--fixed);border-radius:6px;padding:10px 14px;margin:10px 0 14px}
+.ap .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 6px}
+.fq{font-style:italic}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ap table{background:var(--surface)}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card.scratch{border-left-color:var(--fz)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.2;fill:none}
+.sv-grid{stroke:var(--plane-line);stroke-width:1;fill:none;stroke-dasharray:3 4}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-min{fill:var(--minus)}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-s{font-size:11.5px}
+.sv-step{stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sv-step.sv-out{stroke:var(--minus)}
+.sv-dot{fill:var(--accent)}
+.sv-dot.sv-out{fill:var(--minus)}
+.sv-ring{fill:none;stroke:var(--plane-line);stroke-width:1.4;stroke-dasharray:5 4}
+.sv-turn{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.sv-sweep{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-vec{stroke:var(--accent);stroke-width:2.4}
+.sv-vec2{stroke:var(--fixed);stroke-width:2.4}
+.sv-head{fill:var(--accent)}
+.sv-head2{fill:var(--fixed)}
+.sv-headm{fill:var(--minus)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.3}
+.sv-box.sv-ext{fill:var(--plane);stroke:var(--ink2)}
+.sv-unit{fill:none;stroke:var(--ink2);stroke-width:1.4}
+.sv-ph{stroke:var(--minus);stroke-width:2.6}
+.sv-ph2{stroke:var(--fixed);stroke-width:2.6}
+.sv-cell{stroke:var(--surface);stroke-width:2}
+.sv-g1{fill:var(--g1)} .sv-g2{fill:var(--g2)} .sv-g3{fill:var(--g3)} .sv-g4{fill:var(--g4)}
+.sv-g5{fill:var(--g5)} .sv-g6{fill:var(--g6)} .sv-g7{fill:var(--g7)} .sv-g8{fill:var(--g8)}
+.sv-num{fill:var(--bg);font:700 12px system-ui,-apple-system,"Segoe UI",sans-serif}
+@keyframes swdraw{0%{stroke-dashoffset:560}70%,100%{stroke-dashoffset:0}}
+@keyframes swdraw2{0%{stroke-dashoffset:360}70%,100%{stroke-dashoffset:0}}
+.sw-in{stroke-dasharray:560;animation:swdraw 6s linear infinite}
+.sw-out{stroke-dasharray:360;animation:swdraw2 6s linear infinite}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important;stroke-dasharray:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:27%}
+#s5-table th:nth-child(3){width:25%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+.toy{background:var(--plane);border:1px dashed var(--plane-line);border-radius:6px;padding:10px 14px;margin:12px 0 16px;font-size:15px}
+.toy .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.held{background:var(--surface);border:1px dashed var(--open);border-radius:6px;padding:10px 14px;margin:12px 0 16px;font-size:15px}
+.sv-pat{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8}
+.sv-pat2{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.8}
+.sv-line{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.sv-dash{stroke:var(--muted);stroke-width:1.3;fill:none;stroke-dasharray:4 4}
+.sv-arr{stroke:var(--accent);stroke-width:2.2;fill:none}
+.sv-arr2{stroke:var(--minus);stroke-width:2.2;fill:none}
+.sv-fillm{fill:var(--minus)}
+.sv-filla{fill:var(--accent)}
+.sv-fillf{fill:var(--fixed)}
+.sv-empty{fill:var(--surface);stroke:var(--plane-line);stroke-width:1.4}
+@keyframes ex-turn{0%{transform:rotate(0deg)}60%,100%{transform:rotate(360deg)}}
+@keyframes ex-left{0%,10%{transform:translate(0,0)}55%,100%{transform:translate(180px,0)}}
+@keyframes ex-right{0%,10%{transform:translate(0,0)}55%,100%{transform:translate(-180px,0)}}
+.ex-turn{transform-box:view-box;transform-origin:470px 110px;animation:ex-turn 6s linear infinite}
+.ex-left{animation:ex-left 6s ease-in-out infinite}
+.ex-right{animation:ex-right 6s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.ex-turn,.ex-left,.ex-right{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">Part III · Internal spaces: the “what” in a where, when, what Geometry · id <code>attr-exclusion</code></p>
+<h1>Exclusion and the complete state of two electrons</h1>
+<p class="sub" id="worktitle">Working title, the strongest statement its carriers hold: Exclusion Needs No Internal Space: Wherever One Sign Holds for All Pairs of a Kind and a Pair With No Direction Is Admissible, Exchange Is a Turn of One Pattern Through 2π, the Sign Is (−1)<sup>2j</sup>, and No Two Patterns of Half-Integer Spin Share One Complete State</p>
+<p class="hint">The heading above the working title is the index line. It names two electrons, a case by the number test; the electron is an instance of the general statement below and its page is <code>particle-electron</code>. The heading changes only on the author's word. This page rebuilds, in the new form, the earlier page <a href="https://chrisbergstrombeamish.github.io/general-relativity/Attributes/Exclusion/">“Exclusion and the complete state of two electrons”</a> on the relativity site (published version v2.6.0); what it carried and what today's carriers hold side by side is in <a href="#s7-9">7.9</a>.</p>
+<div class="state" id="state"><b>State:</b> working page, first pass, built Sunday 6 December 2026 from what is on file that day. It derives nothing new and proves nothing new: every result below is cited from its carrier at the carrier's strength, and every step not yet on file is named with its holder. The eleven statements of the draft of 5 December 2026 (<code>AttrExclusion.lean</code>, a working copy in the index repository, as corrected after its independent check) are cited as <span class="pill vr">PROVED IN SCRATCH</span>: compiled, checked one by one, not yet frozen, placed or public; one of them carries one GAP (<a href="#p3-8">3.8</a>). Their freeze waits for the one batch that follows the first pass of every document. No independent review of this page and no round of editing yet. Approved prose of the author for this page: none on file.</div>
+
+<div class="claim" id="claim">
+<p class="lab">The claim in words (not load bearing)</p>
+<p class="words">Exclusion is a property of the wave of several identical patterns, written on copies of the arguments each pattern already has: it adds no coordinate and no internal space. Every test that one pattern can pass, the whole-unit test of the total action, the pairing of two intensities in M3,1 and every collapse class that cannot tell the patterns apart are met by both exchange signs alike, so none of them fixes the sign. On a pair with no direction in it, exchanging the two patterns does exactly what turning one of them once around does: it multiplies the wave by (−1)<sup>2j</sup>.</p>
+<p class="words">So wherever all pairs of a kind share one sign and one pair of that kind with no direction is admissible, the kind's sign follows from its spin, and no sign is chosen kind by kind. Then no two patterns of half-integer spin share one complete state; n patterns of whole-number spin in one complete state are Granularity's n-th whole-unit lift; a rotation family holds (2j + 1)(2ℓ + 1) patterns of the negative sign and the filled family has no direction; and in the published periodic channel the negative sign makes the least energy rise as the channel shortens, the positive sign does not. Three constructions are not yet understood: the wave of several patterns, why all pairs of a kind share one sign, and why a pair with no direction is admissible for every kind.</p>
+<p class="lab">The claim in mathematics (load bearing)</p>
+<p><b>(C1) The attribute, on copies of the arguments.</b> For every number N of identical patterns of a kind, every spin j ∈ ½ℕ, every winding and every complete one-pattern space H, the wave of the N patterns lives on H<sup>⊗N</sup> (EX-P05, <span class="label">UNTRACED</span>), the permutations S<sub>N</sub> act on the slots, and the exchange sector of a kind is a character χ of S<sub>N</sub>. With R the spin reading j (read with no pair) and Y the exchange sign, on the readings that occur</p>
+<span class="eq">Y = b ∘ R for some b  ⟺  R(h) = R(h′) ⟹ Y(h) = Y(h′)   (E5, <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>existing_readings_carry_iff</code></a> <span class="pill vr">PROVED IN SCRATCH</span>),</span>
+<p>and under EX-P06 and EX-P07 (<span class="label">UNTRACED</span>) b(j) = (−1)<sup>2j</sup> by (C4): no two preparations equal in every existing reading differ in Y, and no new space is shown to be needed. Without EX-P07 for every kind, Y is one free sign per kind (<a href="#p3-1">3.1</a>).</p>
+<p><b>(C2) Every one-pattern test passes both signs (a general counterexample).</b> For every j, every winding and every two admitted one-pattern waves a, b, with Ψ<sub>±</sub> = a⊗b ± b⊗a and T the swap: (i) T commutes with A⊗I + I⊗A and with g⊗g for every linear A, g, and Aa = λa, Ab = μb ⟹ (A⊗I + I⊗A)Ψ<sub>±</sub> = (λ + μ)Ψ<sub>±</sub>; (ii) for every s ≠ 0, WholeTurn(s, Q<sub>a</sub>) and WholeTurn(s, Q<sub>b</sub>) ⟹ WholeTurn(s, Q<sub>a</sub> + Q<sub>b</sub>) (<a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>slot_symmetric_commutes</code></a> <span class="pill vr">PROVED IN SCRATCH</span>); (iii) for every two s-finite measures μ, ν on M3, every kernel K and every d for which z ↦ K(‖d + z<sub>1</sub> − z<sub>2</sub>‖) is integrable on ν × μ, the pairing is the same for both orderings (<code class="np">pair_exchange</code> <span class="pill np">PROVED, NOT PUBLIC</span>, E1); (iv) for every unitary T with T² = I, every orthogonal projection P with PT = TP, every T-even b<sub>+</sub>, T-odd b<sub>−</sub> and every α,</p>
+<span class="eq">⟨Pb<sub>+</sub>, Pb<sub>−</sub>⟩ = 0,   ‖P(b<sub>+</sub> + e<sup>iα</sup>b<sub>−</sub>)‖² = ‖Pb<sub>+</sub>‖² + ‖Pb<sub>−</sub>‖²   (<a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>class_volumes_add</code></a> <span class="pill vr">PROVED IN SCRATCH</span>).</span>
+<p>So EX-P06 imposes exactly one thing: one sector is empty for the kind (<a href="#p3-2">3.2</a>).</p>
+<p><b>(C3) On a pair with no direction, exchange is a turn through 2π.</b> For every j (p = 2j) and every pair wave A on V<sub>j</sub>⊗V<sub>j</sub> unchanged by every common rotation (one relative vector, equal spectators, centre motion removed), on the representation data of SU(2) (mathematics, supplied as hypotheses):</p>
+<span class="eq">(TA)(r̂) = P<sub>s</sub>A(−r̂) = (−1)<sup>2j</sup>A(r̂) = R<sub>1</sub>(2π)A(r̂);</span>
+<p>the invariant families number 2j + 1, each fixed by its values on |m, −m⟩; the opposite sector holds none; at zero separation the same; with a copy label that every rotation leaves alone, invariants occur in both sectors (<a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>invariant_pair_sign</code></a> <span class="pill vr">PROVED IN SCRATCH</span>; <a href="#p3-3">3.3</a>).</p>
+<p><b>(C4) The sign of every kind, and of bound wholes.</b> For every N and every character χ of S<sub>N</sub>: if N &lt; 2, or one transposition acts on a nonzero vector as (−1)<sup>2j</sup>, then χ(σ) = sgn(σ)<sup>2j</sup> for every σ, and every transposition acts as (−1)<sup>2j</sup> (<a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>kind_character</code></a> <span class="pill vr">PROVED IN SCRATCH</span>). Applied to a kind, χ is EX-P06's character and the vector is EX-P07's pair with (C3): on every wave of the kind's sector, exchange and a 2π turn of one pattern both multiply by (−1)<sup>2j</sup>. For two equally prepared wholes of n corresponding constituents, relabelling acts by Π<sub>i</sub>(−1)<sup>2j<sub>i</sub></sup> = (−1)<sup>N<sub>odd</sub></sup>, and on every total-J component reached by a nonzero map that keeps the central turn, (−1)<sup>2J</sup> = (−1)<sup>N<sub>odd</sub></sup> (<a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>block_exchange_sign</code></a> <span class="pill vr">PROVED IN SCRATCH</span>; <a href="#p3-4">3.4</a>).</p>
+<p><b>(C5) Exclusion, and repeated occupation.</b> For every N, every H and every a : Fin N → H with a<sub>i</sub> = a<sub>k</sub> for some i ≠ k:</p>
+<span class="eq">Π<sub>−</sub><sup>(N)</sup>(a<sub>1</sub>⊗…⊗a<sub>N</sub>) = 0,   ⟨ψ, a<sub>1</sub>⊗…⊗a<sub>N</sub>⟩ = 0 for every ψ odd under the exchange of slots i and k,</span>
+<p>and for unit a, b, ‖Π<sub>−</sub>(a⊗b)‖² = (1 − |⟨a, b⟩|²)/2 (<a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>antisymmetric_repeated_zero</code></a> <span class="pill vr">PROVED IN SCRATCH</span>). In the positive sector, for every n: ⟨u<sup>⊗n</sup>, d(u<sup>⊗n</sup>)⟩ = n·u†du, the transition of u<sup>⊗n</sup> is the n-th power of u's, WholeTurn(s, n·s), and the one-slot occupation of u<sup>⊗n</sup> is n·uu† (<a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>repeated_state_lift</code></a> <span class="pill vr">PROVED IN SCRATCH</span>; <a href="#p3-5">3.5</a>).</p>
+<p><b>(C6) The winding of a pattern and its spin.</b> The statement: on the spin space, the lowest modes of winding k have degree |k|, number |k| + 1, eigenvalue |k|(|k| + 2), and j = |k|/2; under (C4), even k gives the positive sign. Carried today in part only: the eigenvalues ℓ(ℓ + 2) of the odd degrees ℓ = 1, 3, 5, … are GRN-40's band (DERIVED there on <span class="label">UNTRACED</span> premises; in Lean only the definition <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/Dispersion.lean#L34"><code>Mode.factor</code></a>); the number of lowest modes of each winding, and every even k, have no carrier on file. The frozen goals <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Targets.lean#L45"><code>round_character_spectrum_goal</code></a> <span class="pill fz">GOAL</span> and <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Targets.lean#L55"><code>round_character_multiplicity_goal</code></a> <span class="pill fz">GOAL</span> state the spectrum and its multiplicities for every k, not yet proved (<a href="#p3-6">3.6</a>).</p>
+<p><b>(C7) A filled rotation family, and the channel.</b> For every finite-dimensional W: dim Λ<sup>q</sup>W = C(dim W, q), zero for q &gt; dim W; the top power is one-dimensional and every unitary representation of SU(2) on W leaves it unchanged (det = 1, on the SU(2) character fact carried as a hypothesis); dim(V<sub>ℓ</sub>⊗V<sub>j</sub>) = (2ℓ + 1)(2j + 1); with relative orbital degree ℓ the spin factor's swap sign is η(−1)<sup>ℓ</sup> (<a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>filled_family</code></a> <span class="pill vr">PROVED IN SCRATCH</span>). For every nondecreasing ε<sub>1</sub> ≤ ε<sub>2</sub> ≤ …, the least total of N modes each used at most once is Σ<sub>α≤N</sub> ε<sub>α</sub>; in the published channel (EX-P14, <span class="label">UNTRACED</span>), E<sub>−</sub>(L) = s Σ<sub>F<sub>N</sub></sub> ω<sub>n</sub>(L) with −dE<sub>−</sub>/dL &gt; 0 once F<sub>N</sub> holds an n ≠ 0, and E<sub>+</sub>(L) = N s ω<sub>0</sub> for every L (<a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>channel_filling</code></a> <span class="pill vr">PROVED IN SCRATCH</span>: one distance coordinate; the form in every number of distance coordinates is owed; <a href="#p3-7">3.7</a>).</p>
+<p><b>(C8) Where the route through one source stops.</b> (i) For every group acting transitively on a fibre, a wave unchanged by every translation is constant, and on GRN-40's free-mode equation its frequency and its action are zero; (ii) for every j ≥ ½ each sector of V<sub>j</sub>⊗V<sub>j</sub> holds a unit wave with zero mean of every generator sum, so the kept mean of S + L does not select a sector; (iii) for every half-integer source there is no nonzero linear map into V<sub>j′</sub>⊗V<sub>j′</sub> that keeps the central turn (<a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>release_route_stops</code></a> <span class="pill tc">PROVED IN SCRATCH, ONE GAP</span>). With the relative orbital, every total J ≥ 1 occurs in both sectors and J = 0 in the sector (−1)<sup>2j</sup> only: stated in the same theorem, true in every case recomputed, not proved (the GAP; <a href="#p3-8">3.8</a>).</p>
+<p><b>(C9) The two-port reading.</b> For every two unit vectors a, b, on EX-P11 (<span class="label">UNTRACED</span>: the balanced mixer and the quadratic detector):</p>
+<span class="eq">p<sub>LR</sub> = (1 − η|⟨a, b⟩|²)/2,  η = ±1;  at |⟨a, b⟩| = 1 the share is 1 for η = −1 and 0 for η = +1,</span>
+<p>and a mixture with negative-sector share w reads w there (<a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>two_port_share</code></a> <span class="pill vr">PROVED IN SCRATCH</span>). This is the reading that tests EX-P06 for the kind that is read (<a href="#p3-9">3.9</a>).</p>
+<p class="small">Class of every statement: N identical patterns of a kind, every spin j ∈ ½ℕ, every winding, every complete one-pattern space H (each internal space with its own Geometry, and place). A pair enters only where a transposition is the object, and the number two is then required for the transitive argument (transpositions generate S<sub>N</sub> and are all conjugate). No place is singled out and nothing is approximated; the letter L in 3.7 is the channel's length, not a place, and there is no difference between inside and outside L. How the collapse works is out of scope and never enters; only what a collapse keeps is used.</p>
+</div>
+
+<dl class="dep" id="header">
+<dt>Requires</dt>
+<dd><a class="wc" href="../attr-standing-waves/SPEC.md"><code>attr-standing-waves</code></a> (3.4 the form of an attribute, 3.8 and its C5 the test for a new space); <a class="wc" href="../space-spin/SPEC.md"><code>space-spin</code></a> (the spin Form S0, M1; GRN-40 to GRN-45; its S1 for every winding); <a class="wc" href="../object-granularity/SPEC.md"><code>object-granularity</code></a> (GRN-10, GRN-42); <a class="wc" href="../object-collapse/SPEC.md"><code>object-collapse</code></a> (COL-16, COL-33); <a class="wc" href="../object-geometry/SPEC.md"><code>object-geometry</code></a> (the Geometry page's §1.3 on a prescribed tensor product); <a class="wc" href="../force-carrying-excitation/SPEC.md"><code>force-carrying-excitation</code></a> (FC05 to FC10, the channel).</dd>
+<dt>Already proved (called)</dt>
+<dd>E1 <code class="np">pair_exchange</code> <span class="pill np">PROVED, NOT PUBLIC</span>. E2 <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L49"><code>WholeTurn</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53"><code>wholeTurn_iff</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L36"><code>transition</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L39"><code>transition_circuit</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L97"><code>wholeTurn_pos_ge</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L29"><code>sphere_period</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Spin.lean#L290"><code>complete_action_return</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>. E3 <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Spin.lean#L159"><code>doublet_fringe</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Spin.lean#L112"><code>spin_highest_norm</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>. E4 <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Chances.lean#L70"><code>additive_unit_interval_linear</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span> (its home is <code>wf-born-rule</code>). E5 <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>existing_readings_carry_iff</code></a> <span class="pill vr">PROVED IN SCRATCH</span> (held by <code>attr-standing-waves</code>), with <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L462"><code>factors_on_fibres</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>.</dd>
+<dt>Proves here</dt>
+<dd>C1 <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>slot_symmetric_commutes</code></a>, C2 <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>class_volumes_add</code></a>, C3 <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>invariant_pair_sign</code></a>, C4 <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>kind_character</code></a>, C5 <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>block_exchange_sign</code></a>, C6 <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>antisymmetric_repeated_zero</code></a>, C7 <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>repeated_state_lift</code></a>, C8 <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>release_route_stops</code></a>, C9 <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>filled_family</code></a>, C10 <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>channel_filling</code></a>, C11 <a class="wc" href="../../docs/attr-exclusion/codex_draft/AttrExclusion.lean"><code>two_port_share</code></a>: each written in the draft of 5 December 2026 and checked; ten proved in scratch, C8 with one GAP; none yet frozen or placed (<a href="#s5">Section 5</a>). New general proofs N = 11 (C1's last conjunct a call of E1); specific proofs S = 0 by the draft's classes, with one flag by the number test: C10's channel has one distance coordinate (<a href="#s5-flag">5.3</a>); worked examples W = 0 (held, <a href="#s7-3">7.3</a>); toy calculations T = 6 (<a href="#s7-4">7.4</a>), each listed to the author.</dd>
+<dt>Exports</dt>
+<dd>3.4 to the particle and quark documents (each kind's sign by substitution of its j, as an instance); the definitions file's Part 8, rows 9 to 12 and 29, to <code>attr-standing-waves</code> (they cited the earlier page's §§11 to 14); 3.8 to <a class="wc" href="../collapse-decay/SPEC.md"><code>collapse-decay</code></a> (where the route through one source stops).</dd>
+</dl>
+
+<nav class="toc" id="contents"><b>Contents</b>
+<ol>
+<li><a href="#against">Exactly where this goes against established physics</a></li>
+<li><a href="#s1">1 · Introduction, with pictures</a></li>
+<li><a href="#s2">2 · The points, in prose</a></li>
+<li><a href="#s3">3 · The mathematics of each point</a></li>
+<li><a href="#s4">4 · The Lean proof chain</a></li>
+<li><a href="#s5">5 · The Lean proofs, links and status</a></li>
+<li><a href="#s6">6 · Definitions</a></li>
+<li><a href="#s7">7 · Everything else</a></li>
+<li><a href="#appxA">Appendix A · Objections, each with where it is answered</a></li>
+<li><a href="#appxB">Appendix B · What is shown and what is not yet shown</a></li>
+<li><a href="#appxC">Appendix C · The Lean statements cited</a></li>
+<li><a href="#appxD">Appendix D · The function cards in full</a></li>
+</ol>
+</nav>
+
+</main></body></html>

@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the Geometry obeys the constraints from baryon numbers</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --s1:#2f5d8a; --s2:#8a3f6b; --s3:#2e6b3f; --s4:#8a5a12; --s5:#5b4a8a; --s6:#1f6a70; --s7:#b0412e;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+blockquote.approved{margin:10px 0 14px;padding:8px 14px;border-left:4px solid var(--fixed);background:var(--fixed-bg);border-radius:4px}
+blockquote.approved .who{display:block;font:600 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fixed);margin-bottom:4px}
+.we{background:var(--fz-bg);border:1px solid var(--fz);border-left:5px solid var(--fz);border-radius:6px;padding:12px 18px;margin:14px 0}
+.we .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fz);margin:0 0 6px}
+.we .lab code,.we .lab a{text-transform:none;letter-spacing:0}
+.toy{background:var(--open-bg);border:1px dashed var(--open);border-radius:6px;padding:12px 18px;margin:14px 0}
+.toy .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.sc{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.cases li{margin:0 0 8px}
+.mapt td:first-child,.mapt td:nth-child(2){white-space:nowrap}
+.sv-open{fill:none;stroke:var(--minus);stroke-width:1.8}
+.sv-bar1{fill:var(--s1)} .sv-bar2{fill:var(--s3)} .sv-bar3{fill:var(--s4)}
+.sv-level{stroke:var(--minus);stroke-width:2;stroke-dasharray:7 4}
+.sv-tick{stroke:var(--ink2);stroke-width:2}
+.sv-cursor{fill:var(--accent);opacity:.18}
+@keyframes sweep{0%{transform:translateX(0)}100%{transform:translateX(600px)}}
+.anim .cursor{animation:sweep 10s linear infinite}
+@media (prefers-reduced-motion: reduce){.anim .cursor{animation:none}}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-big{font-size:22px;font-weight:700;fill:var(--ink2)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.4}
+.sv-boxA{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-boxF{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.4}
+.sv-boxO{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-grid{stroke:var(--line);stroke-width:1}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-pt{fill:var(--plane-line)}
+.sv-pt3{fill:var(--accent)}
+.sv-named{fill:var(--minus)}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-head{fill:var(--ink2)}
+.sv-dash{stroke:var(--open);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.sv-cell{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.sv-hdr{fill:var(--plane);stroke:var(--line);stroke-width:1}
+.sv-s1{fill:var(--s1)} .sv-s2{fill:var(--s2)} .sv-s3{fill:var(--s3)} .sv-s4{fill:var(--s4)} .sv-s5{fill:var(--s5)} .sv-s6{fill:var(--s6)} .sv-s7{fill:var(--s7)}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:22%}
+#s5-table th:nth-child(3){width:26%}
+#s5-table th:nth-child(4){width:15%}
+#s5-table th:nth-child(5){width:12%}
+#s5-table td{overflow-wrap:anywhere}
+#s5-table .pill{white-space:normal}
+#s5-table code{font-size:11.5px}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Part IV · The Geometry and the observations · id <code>geometry-baryon-constraints</code></p>
+<h1>How the Geometry obeys the constraints from baryon numbers</h1>
+<p class="sub" id="worktitle">Working title, the strongest statement its carriers hold: Every Observed Constraint Is a Test on the Readings the Separate Spaces Export; a Reading Whose Total Is a Sum of Mode Shares Is the Same at the End of Every History as at Its Start; Separate Spaces Meet the Hadron Identity Without Being Merged; and Which Reading Carries Baryon Number Is Not Yet Understood: the Charge Modes and the Colour Loop Have Room for It, and Each of the Two Whole Numbers on File Fails One Observed Test</p>
+<div class="state" id="state"><b>State:</b> working page, first pass, rebuilt in the new form on Sunday 6 December 2026 from what is on file that day. It derives nothing new and proves nothing new: every result below is cited from its carrier at the carrier's strength, and every step not yet on file is named with its holder. The two general statements this document holds, <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>history_total_kept</code></a> and <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>separate_readings_match</code></a>, are proved in scratch and independently checked; they are not frozen and not placed, because the author holds every proof until every wave of articles is built. No independent review and no round of editing yet. The earlier page of 27 November 2026 is a source of hints only (<a href="#s7-7">7.7</a>). The conditions of the working title stand under it as part of the claim: "every history" has finitely many collapses on finitely many modes; "the same" rests on axiom A3 item 5 at each collapse and on free evolution between collapses, stated on the collapse relation itself, so no form of the outcome is used; "a reading whose total is a sum of mode shares" is ATTR-READ, UNTRACED until a reading carrying baryon number is named (n1).</div>
+
+<div class="claim" id="claim">
+<p class="lab">The claim in words (not load bearing)</p>
+<p class="words">Everything observed about baryon numbers is written down here exactly, and each observation is used as a constraint: a test on the numbers that the seven internal spaces export. Whole hadrons have whole charges; no observed reaction or decay has changed the total baryon number; on wholes with a measured spin the spin's parity follows the baryon number; strong and electromagnetic channels keep the signed flavours and weak channels change them; and the searches for a free third of a charge are each read at their own events, with none in the window of one drop search.</p>
+<p class="words">What the general results already give: the conservation axiom keeps a total in every collapse, and free evolution keeps every mode's share between collapses, so any total that is a sum of mode shares is the same at the end of every history as at its start. The hadron identity compares numbers from separate spaces, and the charge wave alone can move the mismatch by any whole step, so the spaces meet it without being merged. What the Geometry does not yet give is a signed reading of the whole that is +1 on baryons, −1 on antibaryons and 0 on mesons. The test that would decide where it lives is written down, and the candidates on file are run through it: charge alone, the spin's sign, the colour neutral reading and the whole flavour list each fail on an observed pair; the two whole numbers on file each fail one observed test; the electric modes and the colour loop have room for it, and room is not a derivation.</p>
+<p class="lab">The claim in mathematics (load bearing)</p>
+<p><b>(a) The constraints.</b> The constraint set 𝒦 = {C-1, …, C-5} of <a href="#p3-1">3.1</a>: whole charges of observed hadrons (C-1), no observed change of the total baryon number (C-2), (−1)<sup>2j</sup> = (−1)<sup>B</sup> on wholes with measured j (C-3), the signed flavours kept in strong and electromagnetic channels and changed in weak ones (C-4), the free-third searches each read at its own events (C-5). Each is OBSERVED (its classifications IMPORT) and each is a test on exported readings; none is a premise of a proof.</p>
+<p><b>(b) The hadron identity, a check.</b> For every name h of the classified domain (41 names):</p>
+<span class="eq">D<sub>h</sub> := 2Q<sub>h</sub> − 2I<sub>3,h</sub> − B<sub>h</sub> − S<sub>h</sub> − C<sub>h</sub> − B′<sub>h</sub> = 0   (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L222"><code>classified_residual</code></a>);</span>
+<p>in 2(Q − I₃) = a + bB + sS + cC + dB′ + tT the named rows fix a = 0 and b = s = c = d = 1, and no row fixes t; for every closed event inside the domain, 2(ΔQ − ΔI₃) = ΔB + ΔH<sub>f</sub> with H<sub>f</sub> = S + C + B′ + T (<a href="#p3-2">3.2</a>). The classifications are IMPORT: this is a check on them, not a statement of the theory.</p>
+<p><b>(c) Kept on every history.</b> For every number of modes n, every real reading q on the modes, every collapse relation Occurs and every set Conserved with A3 item 5 written as Conservation Occurs Conserved and with Conserved q, every N and every history b<sub>0</sub>, …, b<sub>N</sub> whose every step is a phase map (b<sub>i+1</sub> = phaseMap θ b<sub>i</sub>) or an occurring collapse (Occurs b<sub>i</sub> b<sub>i+1</sub>):</p>
+<span class="eq">Σ<sub>j</sub> q<sub>j</sub>|b<sub>N,j</sub>|² = Σ<sub>j</sub> q<sub>j</sub>|b<sub>0,j</sub>|²   (<a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>history_total_kept</code></a>);</span>
+<p>and, for every q and every relation, a total is kept on every finite history exactly when it is kept on every phase step and every occurring step (<a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>history_total_kept_iff</code></a>). That baryon number is such a total is ATTR-READ, UNTRACED (n1).</p>
+<p><b>(d) Separate spaces, one constraint.</b> For all real x, i, β, h, d, with D(x) := 2(x − i) − β − h:</p>
+<span class="eq">D(x + d) = D(x) + 2d;   D = 0 ⟺ x = i + (β + h)/2;   for β, h, m ∈ ℤ with 2i = m and D = 0: x ∈ ℤ ⟺ m + β + h is even   (<a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>separate_readings_match</code></a>);</span>
+<p>and in every finite family with fixed β, h and doubled i readings differing by even integers, the x of any member is whole exactly when every member's is. On the standing-wave axiom, with the electric premises of <code>pattern-charge</code> 3.2, every complete whole's charge is a whole step, so every matched admitted whole has 2I₃ + B + H<sub>f</sub> even (<a href="#p3-4">3.4</a>).</p>
+<p><b>(e) Where a baryon reading can come from.</b> For all types X, Y, every nonempty type Z, every reading R : X → Y and every value B : X → Z:</p>
+<span class="eq">(∃ f : Y → Z, B = f ∘ R)  ⟺  ∀ h, h′ ∈ X, R(h) = R(h′) ⟹ B(h) = B(h′)   (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L462"><code>factors_on_fibres</code></a>).</span>
+<p>Charge alone, the spin's full-turn sign, the colour neutral reading and the whole flavour list each fail it on an observed pair; any additive labels are realized on the electric modes, so room decides nothing; which reading carries baryon number is not yet understood (n1; <a href="#p3-5">3.5</a>). Whole numbers (<a href="#p3-6">3.6</a>): on every set of free waves that is convex, every continuous ℤ-valued reading is constant (Mathlib's <code>IsPreconnected.constant</code> with <code>Convex.isPreconnected</code>); whole numbers come from admission (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>wave_exists_iff_wholeTurn</code></a>); the winding passes the parity test and fails the magnitude test on two measured nuclei (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L541"><code>spin_character_parity</code></a>); the packet number has no negative value.</p>
+<p><b>(f) Events and the proton's endpoints.</b> On A3 item 5, with the collapse of the incoming wave b occurring on every roll from b (ROLLS-OCCUR at b) and each outgoing mode assigned to one outgoing whole (DAUGHTER-PARTITION, UNTRACED), for every kept reading q and every outcome the roll allows, the outgoing wholes' totals add to the total of b (<code>collapse-decay</code> D-6, <a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>decay_totals_of_conservation</code></a>; the same statement with b the content of every incoming whole, <code>collapse-fusion</code> 3.4). For every n and all B<sub>i</sub> ∈ ℤ, E<sub>p</sub> &gt; 0, E<sub>i</sub>, K<sub>i</sub> ≥ 0: if every whole with B<sub>i</sub> ≠ 0 has E<sub>p</sub> ≤ E<sub>i</sub>, ΣB<sub>i</sub> = 1 and Σ(E<sub>i</sub> + K<sub>i</sub>) = E<sub>p</sub>, then one whole has B ≠ 0, rest energy E<sub>p</sub> and no kinetic energy, and every other part has B = 0 and zero energy (<code class="np">proton_endpoint</code>): with the total kept and the measured ordering, a free proton has no decay endpoint (<a href="#p3-8">3.8</a>).</p>
+<p class="small">Class of every general statement: every finite family of disjoint wholes, every finite history (any number of collapses and free stretches), every finite set of modes, every exported reading; no hadron, number or place is singled out, and every step is exact. The named hadrons and nuclei appear only as constraint checks (observations put into a general statement) in the list of common specific cases (<a href="#s7-2">7.2</a>).</p>
+</div>
+
+<dl class="dep" id="header">
+<dt>Requires</dt>
+<dd>Axiom A3 (item 5, "The totals of the readings are kept in every collapse"; A3.4, every change at once); the standing-wave axiom; axiom A2 and its footnote; <a class="wc" href="../objects-framework/SPEC.md"><code>objects-framework</code></a> (K1, K5, K6, K8); <a class="wc" href="../attr-antiparticle/SPEC.md"><code>attr-antiparticle</code></a> (3.10, the room, and its decision section); <a class="wc" href="../attr-standing-waves/SPEC.md"><code>attr-standing-waves</code></a> (C5, 3.8); <a class="wc" href="../pattern-charge/SPEC.md"><code>pattern-charge</code></a> (3.2, 3.6, 3.8); <a class="wc" href="../pattern-colour/SPEC.md"><code>pattern-colour</code></a> (3.7); <a class="wc" href="../pattern-spin/SPEC.md"><code>pattern-spin</code></a> (3.7); <a class="wc" href="../quark-up/SPEC.md"><code>quark-up</code></a> (3.8); <a class="wc" href="../quark-attributes/quark-attributes.html"><code>quark-attributes</code></a> (the one holder of the triality statement); <a class="wc" href="../collapse-decay/SPEC.md"><code>collapse-decay</code></a> (3.7, D-6, D-2); <a class="wc" href="../collapse-fusion/collapse-fusion.html"><code>collapse-fusion</code></a> (3.4); <a class="wc" href="../unify-strong/SPEC.md"><code>unify-strong</code></a> (A.4, B.2); <a class="wc" href="../build-particle-overview/SPEC.md"><code>build-particle-overview</code></a> (c1).</dd>
+<dt>Already proved (called)</dt>
+<dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L462"><code>factors_on_fibres</code></a> <span class="pill fixed">PROVED, PUBLIC</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L480"><code>common_neutral_no_function</code></a> <span class="pill fixed">PROVED, PUBLIC</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L541"><code>spin_character_parity</code></a> <span class="pill fixed">PROVED, PUBLIC</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>wave_exists_iff_wholeTurn</code></a> <span class="pill fixed">PROVED, PUBLIC</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L222"><code>classified_residual</code></a> <span class="pill fixed">PROVED, PUBLIC</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L377"><code>roster_spin_parity</code></a> <span class="pill fixed">PROVED, PUBLIC</span>; <code class="np">weightedTotal_phaseMap</code> <span class="pill np">PROVED, NOT PUBLIC</span>, <code class="np">separate_totals_kept</code> <span class="pill np">PROVED, NOT PUBLIC</span>, <code class="np">collapse_keeps_of_conservation</code> <span class="pill np">PROVED, NOT PUBLIC</span>, <code class="np">decay_totals_kept</code> <span class="pill np">PROVED, NOT PUBLIC</span>, <code class="np">net_count_integrality</code> <span class="pill np">PROVED, NOT PUBLIC</span>; the up quark's <code class="np">proton_endpoint</code> <span class="pill np">PROVED, NOT PUBLIC</span>, <code class="np">roster_residual</code> <span class="pill np">PROVED, NOT PUBLIC</span>, <code class="np">multiplet</code> <span class="pill np">PROVED, NOT PUBLIC</span>; held elsewhere and proved in scratch: <a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>decay_totals_of_conservation</code></a> <span class="pill sc">PROVED IN SCRATCH</span>, <a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>no_outcome_without_totals</code></a> <span class="pill sc">PROVED IN SCRATCH</span>, <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>modal_room_general</code></a> <span class="pill sc">PROVED IN SCRATCH</span>; Mathlib's <code>IsPreconnected.constant</code> and <code>Convex.isPreconnected</code>.</dd>
+<dt>Proves here</dt>
+<dd>Two general statements: card C1 <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>history_total_kept</code></a> <span class="pill sc">PROVED IN SCRATCH</span> with its converse <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>history_total_kept_iff</code></a> (<a href="#p3-3">3.3</a>), and card C2 <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>separate_readings_match</code></a> <span class="pill sc">PROVED IN SCRATCH</span> (<a href="#p3-4">3.4</a>). Both are drafted and checked in scratch; their freeze and placement wait on the author's hold of every proof until all waves are built. The gate's report (G8): N = 2 new general proofs, S = 0 specific, W = 0 worked examples, T = 0 toy calculations.</dd>
+<dt>Exports</dt>
+<dd>The constraint set of <a href="#p3-1">3.1</a> and the tests of <a href="#p3-2">3.2</a> to <a href="#p3-8">3.8</a> to <code>build_particle</code> (step 0's test set; step 5, "wholes and events"), to every quark and hadron document and to <a class="wc" href="../bsm-pattern/SPEC.md"><code>bsm-pattern</code></a>; the statement of n1 to whichever document names the reading.</dd>
+</dl>
+
+<nav class="toc" id="contents"><b>Contents</b>
+<ol>
+<li><a href="#against">Exactly where this goes against established physics</a></li>
+<li><a href="#s1">1. Introduction</a> · <a href="#s2">2. The points in prose</a> · <a href="#s3">3. The mathematics of each point</a></li>
+<li><a href="#s4">4. The Lean proof chain</a> · <a href="#s5">5. The Lean proofs, links and status</a> · <a href="#s6">6. Definitions</a></li>
+<li><a href="#s7">7. Everything else</a>: the derivation in outline, the common specific cases, the decision, what is not yet understood, premises, laws, the earlier page, the owed items</li>
+<li><a href="#appxA">Appendix A. Objections</a> · <a href="#appxB">Appendix B. Shown and not yet shown</a> · <a href="#appxC">Appendix C. The Lean statements</a></li>
+</ol>
+</nav>
+<h2 id="against">Exactly where this goes against established physics</h2>
+<p>Each entry states the premise of established physics as that physics holds it, in its own domain; then what this document says; the mathematics that carries it; why the burden is on the premise; and the observation that could decide. Agreement is never a result here: where the two give the same thing, one sentence says so. None of these entries touches the step by which general relativity merges the observers' different values into one boundary (E4 says why).</p>
+
+<div class="e" id="E1"><h3>E1 · Baryon number in the Standard Model: kept by accident, changed by vacuum transitions</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> In the Standard Model, baryon number is an accidental global symmetry of the classical theory; in the quantum theory, electroweak vacuum transitions change it, with ΔB = ΔL = 3ν for a change ν of the vacuum's topological number.</dd>
+<dt>2. This document says</dt><dd>Every observed reaction and decay keeps the total (OC-3), and in every scenario measured both descriptions give ΔB = 0. Beyond it: here the total is kept in every collapse, by axiom A3 item 5, and on every finite history once baryon number is a reading of the Geometry (<a href="#p3-3">3.3</a>).</dd>
+<dt>3. Our mathematics</dt><dd><a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>history_total_kept</code></a> on A3 item 5 written as <code>Conservation Occurs Conserved</code>; the event form, <a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>decay_totals_of_conservation</code></a> (<a href="#p3-3">3.3</a>, <a href="#p3-7">3.7</a>).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>A3 item 5 states what every observation on file shows (OC-3). The premise adds changes of the total that no observation on file shows. A change that is predicted and not observed is the premise's to show; until then the axiom carries the observations and the premise carries a prediction.</dd>
+<dt>5. What would decide</dt><dd>A verified event that changes the total baryon number within a search's coverage: the searches on file test channels with ΔB = −1 (p → e⁺π⁰, p → ν̄K⁺) and ΔB = −2 (free n → n̄) and read none (<a href="#p3-1">3.1</a>, C-2). An observation of the premise's own transitions (ΔB = ΔL = 3ν) is not on file.</dd></dl></div>
+
+<div class="e" id="E2"><h3>E2 · Constituent quarks with baryon number 1/3, colour triplets, confinement</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> A baryon holds three constituent quarks, each with baryon number 1/3 and a colour triplet index; only colour singlets occur free (confinement in a gauge theory); the hadron identity follows from the quarks' assignments (L12 of the law list).</dd>
+<dt>2. This document says</dt><dd>On the thirds dictionary (IMPORT, comparison only) the electric closing admits exactly the collections with whole B, and the hadron identity holds on all 41 classified wholes. Beyond it: each hadron is one observed whole whose thirds are shares fixed on observations (SA-8, <code>quark-up</code>); the identity is a test on the separate spaces' exported readings, met without merging them (<a href="#p3-4">3.4</a>).</dd>
+<dt>3. Our mathematics</dt><dd><code class="np">net_count_integrality</code> (the one holder of the triality statement, at <code>quark-attributes</code>); <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>separate_readings_match</code></a>; the check <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L222"><code>classified_residual</code></a> (<a href="#p3-2">3.2</a>, <a href="#p3-4">3.4</a>, <a href="#p3-6">3.6</a>).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The premise puts a baryon number of 1/3 into each constituent and reads the identity off the constituents' assignments. The mathematics here needs neither: the closing holds for every signed number of shares, and the identity is a relation between numbers that separate spaces export. Constituents that exist apart are a further premise, and no observation on file shows one apart (C-5).</dd>
+<dt>5. What would decide</dt><dd>An observation whose value depends on which spectrum a whole holds (none named yet: <code>quark-up</code>); a separated fractional whole, of which the searches read none in their windows (OC-6).</dd></dl></div>
+
+<div class="e" id="E3"><h3>E3 · The two hypercharges (comparison only)</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> Two dictionaries: the strong one, Q = I₃ + Y<sub>h</sub>/2 with Y<sub>h</sub> = B + S + C + B′ + T and I₃ = ±1/2 for the up and down quarks only; and the weak one, Q = T₃ + Y<sub>W</sub>/2 with T₃ = ±1/2 for all six left-handed quarks and Y<sub>W</sub> = 1/3 for their doublets.</dd>
+<dt>2. This document says</dt><dd>Each dictionary gives +2/3 and −1/3 within its own domain. Mixed, as the text the author pasted on 26 November 2026 mixes them (the strong Y<sub>h</sub> with the weak ±1/2), they give −5/6 for the strange and bottom quarks and 7/6 for the charm and top quarks (told to the author that evening). Nothing of this theory rests on either dictionary.</dd>
+<dt>3. Our mathematics</dt><dd>Exact rational arithmetic on the two dictionaries, the table below (<a href="#p3-9">3.9</a>); the identity on wholes is checked by <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L222"><code>classified_residual</code></a>, not derived from either dictionary.</dd>
+<dt>4. Why the burden is on the premise</dt><dd>A statement that gives every quark one hypercharge of +1/3 is true of the weak dictionary and of the up and down quarks in the strong one, and of no other quark in the strong one. Whichever dictionary a statement uses, the statement must name it; the arithmetic shows what the mixture gives.</dd>
+<dt>5. What would decide</dt><dd>Telling the two apart needs observations sensitive to weak flavour and to handedness (the weak dictionary's domain) beside the hadron multiplets (the strong one's).</dd></dl>
+<table class="mapt" id="fig6">
+<tr><th>Quark</th><th>Strong: I₃, Y<sub>h</sub>, Q</th><th>Weak: T₃, Y<sub>W</sub>, Q</th><th>Mixed: ±1/2 with Y<sub>h</sub></th></tr>
+<tr><td>up</td><td>+1/2, 1/3, +2/3</td><td>+1/2, 1/3, +2/3</td><td>+2/3</td></tr>
+<tr><td>down</td><td>−1/2, 1/3, −1/3</td><td>−1/2, 1/3, −1/3</td><td>−1/3</td></tr>
+<tr><td>strange</td><td>0, −2/3, −1/3</td><td>−1/2, 1/3, −1/3</td><td>−5/6</td></tr>
+<tr><td>charm</td><td>0, 4/3, +2/3</td><td>+1/2, 1/3, +2/3</td><td>7/6</td></tr>
+<tr><td>bottom</td><td>0, −2/3, −1/3</td><td>−1/2, 1/3, −1/3</td><td>−5/6</td></tr>
+<tr><td>top</td><td>0, 4/3, +2/3</td><td>+1/2, 1/3, +2/3</td><td>7/6</td></tr>
+</table>
+<p class="small">Picture 6, as a table: the two dictionaries side by side, comparison only (IMPORT); the mixed column is the arithmetic of the pasted text. Signs of the flavours as the Particle Data Group's convention gives them (S = −1 for strange, C = +1 for charm, B′ = −1 for bottom, T = +1 for top).</p>
+</div>
+
+<div class="e" id="E4"><h3>E4 · General relativity: a change carried at the speed of light</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> In general relativity a change of the sources acts at another place only after the time light takes between them, and conservation is the zero covariant divergence of the source, ∇<sub>μ</sub>T<sup>μν</sup> = 0.</dd>
+<dt>2. This document says</dt><dd>Every change acts at once (A3.4; Document 5); the totals of <a href="#p3-3">3.3</a> are kept at the one moment of each collapse, a separate map on each internal space (<code>separate_totals_kept</code>, K5). Not touched: the step by which general relativity merges the observers' different values into one boundary. A baryon reading is a pure number: no clock rate converts it (A3.2 converts energies), it is the same for every observer, and no gravitational observable enters.</dd>
+<dt>3. Our mathematics</dt><dd>A3 item 4 (AXIOM), with Document 5's general result; here only <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>history_total_kept</code></a> and <code class="np">separate_totals_kept</code>, which use no delay and no clock rate.</dd>
+<dt>4. Why the burden is on the premise</dt><dd>Document 5 shows, on its hypothesis that only the bodies and light hold energy, with the potential energy a function of the places at that moment, that a law in which a change acts on other bodies only after light's time does not keep the amount of energy the same at every moment after such a change, wherever that change alters, by more than one common acceleration, what the present arrangement gives the parts of another body (its Theorem B, with the condition its Lean statement carries). The hypothesis is named, not settled. The burden is on the premise of a delay; nothing on this page rests on one.</dd>
+<dt>5. What would decide</dt><dd>For the delay: onsets of a change read on registered clocks at separated participants (Document 5). For baryon number: no gravitational observable enters, so none is needed here.</dd></dl></div>
+<section id="s1">
+<h2>1. Introduction</h2>
+<p><b>The idea in plain words.</b> A proton and an antiproton have opposite electric charges, but a neutron, a neutral pion and an antineutron all have zero charge, and yet the neutron is a baryon, the pion is not, and the antineutron is an antibaryon. Something in each of these wholes tells them apart, and in every reaction and decay ever observed the total of that something, with each baryon taken as +1, each antibaryon as −1 and each meson as 0 (the baryon number), has come out as it went in. This document asks what the Geometry has to deliver so that it obeys these observations. It does not build a new space for baryon number, and it does not build the colour or flavour spaces: it writes down exactly what is observed, turns each observation into a test on the numbers the seven internal spaces export, shows which tests the general results already pass, and says exactly which one thing is not yet understood.</p>
+<p class="hint">The task in the author's words. The author (26 November 2026): “One doc showing how the geometry obeys the contratins from baryon numbers”. Asked whether the document should state the constraints and show whether the separate spaces can meet them without being merged, rather than build the colour and flavour spaces, the author (26 November 2026): “yes, follow the sequence.”</p>
+<p class="hint">How the observations are used. The author (30 November 2026): “we need to write down EXACTLY what is observed. Then, we can use the geometry, granularity, collapse and observations as constraints to determine what has to be true.” The author (27 November 2026), on what an observation can be: “1. Constraints used to help us choose geomery, or 2. observations that can be used as anchors to fully numerically define the geometry.” Every observation on this page is of the first kind.</p>
+<p class="hint">Why the spaces stay separate. The author (26 November 2026): “I disagree with your premise of combining internal spaces. We tried that and it didn't work. This is an idea inherited from existing attempts from well know physics. We're falling victim to the idea of copying attempts that didn't work. The strategy is actually the reverse. We want do decouple the challenges as much as possible and solve each decoupled problem.”</p>
+<p class="hint">Wholes first. The author (16 November 2026), on the proton: “I don't think it has the three patterns, just what is observed.” The author (16 November 2026), on its stability: “The stability comes from the small amount of admissable possibilities that are passed from granularity to collapse.”</p>
+<p class="hint">Keeping, from the axiom. The author (1 December 2026): “If conservation laws are an AXIOM, then we can prove the premise that collapse keeps everything by using the AXIOM of conservation laws.” The author (2 December 2026), on the decision about where baryon number lives: “We need to "know how to make the decision". We don't need to make the decision.”</p>
+<p>Each of these is a HINT: it says where to look. The mathematics carries every result below.</p>
+
+<h3>The Geometry, and where baryon number stands in it</h3>
+<p>The Geometry is M³ + M¹ + K<sub>Q</sub> + K<sub>S</sub> + K<sub>C</sub> + K<sub>F</sub> + K<sub>I</sub> + K<sub>G</sub> + K<sub>E</sub>: space and time, and seven internal spaces, one for each attribute (axiom A2: electric charge, spin, colour, flavour, inertia, gravitational coupling, charge coupling). The "+" claims no product, no shared metric and no coupling, and the angle between two spaces is not yet defined. Baryon number is none of the seven attributes: in the table of attributes by space its row reads "No single space's reading carries it as derived". Its total is nonetheless kept, by axiom A3 item 5: "The totals of the readings are kept in every collapse". So today the axiom acts on the classified values of baryon number, and this page asks what a reading of the Geometry would need to be for the axiom to act on it.</p>
+
+<h3>The pictures</h3>
+<p>Picture 1 shows the observation that frames everything: on every classified whole, twice the charge minus twice the isospin position equals the baryon number plus the flavour numbers.</p>
+<figure class="fig" id="fig1">
+<svg viewBox="0 0 640 430" role="img" aria-labelledby="f1t f1d"><title id="f1t">The 41 classified wholes on the plane of the hadron identity</title><desc id="f1d">Each filled circle is a point of the plane (2(Q minus I3), B plus S plus C plus B prime) holding the number of roster names shown beside it; every point lies on the dashed diagonal. Dashed rings mark the two partners the identity predicts on assigned doublets.</desc><line class="sv-grid" x1="70" y1="394" x2="70" y2="30"/><line class="sv-grid" x1="70" y1="394" x2="434" y2="394"/><text class="sv-txt sv-mut" x="70" y="412" text-anchor="middle">-3</text><text class="sv-txt sv-mut" x="62" y="398" text-anchor="end">-3</text><line class="sv-grid" x1="122" y1="394" x2="122" y2="30"/><line class="sv-grid" x1="70" y1="342" x2="434" y2="342"/><text class="sv-txt sv-mut" x="122" y="412" text-anchor="middle">-2</text><text class="sv-txt sv-mut" x="62" y="346" text-anchor="end">-2</text><line class="sv-grid" x1="174" y1="394" x2="174" y2="30"/><line class="sv-grid" x1="70" y1="290" x2="434" y2="290"/><text class="sv-txt sv-mut" x="174" y="412" text-anchor="middle">-1</text><text class="sv-txt sv-mut" x="62" y="294" text-anchor="end">-1</text><line class="sv-grid" x1="226" y1="394" x2="226" y2="30"/><line class="sv-grid" x1="70" y1="238" x2="434" y2="238"/><text class="sv-txt sv-mut" x="226" y="412" text-anchor="middle">0</text><text class="sv-txt sv-mut" x="62" y="242" text-anchor="end">0</text><line class="sv-grid" x1="278" y1="394" x2="278" y2="30"/><line class="sv-grid" x1="70" y1="186" x2="434" y2="186"/><text class="sv-txt sv-mut" x="278" y="412" text-anchor="middle">1</text><text class="sv-txt sv-mut" x="62" y="190" text-anchor="end">1</text><line class="sv-grid" x1="330" y1="394" x2="330" y2="30"/><line class="sv-grid" x1="70" y1="134" x2="434" y2="134"/><text class="sv-txt sv-mut" x="330" y="412" text-anchor="middle">2</text><text class="sv-txt sv-mut" x="62" y="138" text-anchor="end">2</text><line class="sv-grid" x1="382" y1="394" x2="382" y2="30"/><line class="sv-grid" x1="70" y1="82" x2="434" y2="82"/><text class="sv-txt sv-mut" x="382" y="412" text-anchor="middle">3</text><text class="sv-txt sv-mut" x="62" y="86" text-anchor="end">3</text><line class="sv-grid" x1="434" y1="394" x2="434" y2="30"/><line class="sv-grid" x1="70" y1="30" x2="434" y2="30"/><text class="sv-txt sv-mut" x="434" y="412" text-anchor="middle">4</text><text class="sv-txt sv-mut" x="62" y="34" text-anchor="end">4</text><line class="sv-dash" x1="70" y1="394" x2="434" y2="30"/><circle class="sv-pt3" cx="122" cy="342" r="9.0"/><text class="sv-txt sv-b" x="134" y="335">×1</text><circle class="sv-pt3" cx="174" cy="290" r="11.5"/><text class="sv-txt sv-b" x="188" y="280">×5</text><circle class="sv-pt3" cx="226" cy="238" r="12.7"/><text class="sv-txt sv-b" x="241" y="227">×15</text><circle class="sv-pt3" cx="278" cy="186" r="12.7"/><text class="sv-txt sv-b" x="293" y="175">×14</text><circle class="sv-pt3" cx="330" cy="134" r="11.5"/><text class="sv-txt sv-b" x="344" y="124">×5</text><circle class="sv-pt3" cx="382" cy="82" r="9.0"/><text class="sv-txt sv-b" x="394" y="75">×1</text><circle class="sv-open" cx="382" cy="82" r="20" stroke-dasharray="4 3"/><circle class="sv-open" cx="278" cy="186" r="20" stroke-dasharray="4 3"/><text class="sv-txt" x="252" y="424" text-anchor="middle">2(Q − I₃)</text><text class="sv-txt" x="16" y="212" transform="rotate(-90 16 212)" text-anchor="middle">B + S + C + B′</text></svg>
+<figcaption><b>Picture 1.</b> The 41 names of the library's roster, each placed at (2(Q − I₃), B + S + C + B′) with the numbers the roster assigns (classifications, IMPORT); the number beside each circle says how many names share that point. Every name sits on the diagonal: that is the hadron identity of <a href="#p3-2">3.2</a>, a constraint check, not a result of the Geometry. Dashed rings: the two partners the identity predicts on assigned doublets (a doubly charmed baryon of charge +1, and a neutral partner of the P<sub>c</sub>(4312) state), tests and not observed offsets. No name has topness T ≠ 0, so the picture says nothing about T's coefficient. The picture carries no claim.</figcaption>
+</figure>
+
+<p>Picture 2 shows why any total that is a sum of mode shares is the same at the end of a history as at its start: free stretches keep every share, and each collapse keeps the total.</p>
+<figure class="fig anim" id="fig2">
+<svg viewBox="0 0 700 350" role="img" aria-labelledby="f2t f2d"><title id="f2t">One history: shares constant between collapses, the kept total level at every collapse</title><desc id="f2d">A time line with three free stretches separated by two collapses. In each stretch a stacked column shows the three modes' parts of a kept total; the parts change only at a collapse, and the top of every column sits on the same dashed level. A shaded band moves along the time line.</desc>
+<line class="sv-axis" x1="40" y1="260" x2="670" y2="260"/>
+<polygon class="sv-head" points="670,255 680,260 670,265"/>
+<text class="sv-txt sv-mut" x="676" y="342" text-anchor="end">time on a named observer's clock →</text>
+<line class="sv-level" x1="40" y1="80" x2="670" y2="80"/>
+<text class="sv-txt sv-acc" x="44" y="70">the kept total Σ q<tspan font-size="10" dy="3">j</tspan><tspan dy="-3"> |b</tspan><tspan font-size="10" dy="3">j</tspan><tspan dy="-3">|² : level from start to end</tspan></text>
+<line class="sv-tick" x1="250" y1="40" x2="250" y2="270"/>
+<line class="sv-tick" x1="460" y1="40" x2="460" y2="270"/>
+<text class="sv-txt sv-b" x="250" y="300" text-anchor="middle">collapse</text>
+<text class="sv-txt sv-b" x="460" y="300" text-anchor="middle">collapse</text>
+<text class="sv-txt sv-mut" x="250" y="318" text-anchor="middle">A3 item 5 keeps the total</text>
+<text class="sv-txt sv-mut" x="460" y="318" text-anchor="middle">A3 item 5 keeps the total</text>
+<!-- stretch 1 -->
+<rect class="sv-bar1" x="105" y="200" width="80" height="60"/>
+<rect class="sv-bar2" x="105" y="140" width="80" height="60"/>
+<rect class="sv-bar3" x="105" y="80" width="80" height="60"/>
+<!-- stretch 2 -->
+<rect class="sv-bar1" x="315" y="240" width="80" height="20"/>
+<rect class="sv-bar2" x="315" y="130" width="80" height="110"/>
+<rect class="sv-bar3" x="315" y="80" width="80" height="50"/>
+<!-- stretch 3 -->
+<rect class="sv-bar1" x="525" y="210" width="80" height="50"/>
+<rect class="sv-bar2" x="525" y="180" width="80" height="30"/>
+<rect class="sv-bar3" x="525" y="80" width="80" height="100"/>
+<text class="sv-txt sv-mut" x="145" y="280" text-anchor="middle">free: every share kept</text>
+<text class="sv-txt sv-mut" x="355" y="280" text-anchor="middle">free: every share kept</text>
+<text class="sv-txt sv-mut" x="565" y="280" text-anchor="middle">free: every share kept</text>
+<text class="sv-txt" x="500" y="27">modes:</text>
+<rect class="sv-bar1" x="552" y="16" width="12" height="12"/><text class="sv-txt" x="568" y="27">1</text>
+<rect class="sv-bar2" x="590" y="16" width="12" height="12"/><text class="sv-txt" x="606" y="27">2</text>
+<rect class="sv-bar3" x="628" y="16" width="12" height="12"/><text class="sv-txt" x="644" y="27">3</text>
+<g class="cursor"><rect class="sv-cursor" x="40" y="36" width="30" height="228"/></g>
+</svg>
+<figcaption><b>Picture 2</b> (animated where the browser allows; still otherwise). A history of a closed account, read on a named observer's clock: free stretches, in which each mode's coefficient only turns its phase, so each mode's share |b<sub>j</sub>|² stays as it was; and collapses, at which the shares change. Each column stacks the three modes' parts q<sub>j</sub>|b<sub>j</sub>|² of a total the axiom keeps; its top stays on the dashed level through every stretch and every collapse, which is what <a href="#p3-3">3.3</a> carries for every finite history. The sizes of the parts are chosen to draw; the picture carries no claim.</figcaption>
+</figure>
+
+<p>Picture 3 shows how the separate spaces meet one constraint: each exports a number; the residual compares them; the match is made at a connection or at admission.</p>
+<figure class="fig" id="fig3">
+<svg viewBox="0 0 700 400" role="img" aria-labelledby="f3t f3d"><title id="f3t">Separate spaces export numbers; one residual compares them</title><desc id="f3d">Seven boxes on the left, one for each internal space. The electric space sends its charge reading x by a solid arrow into a box on the right that holds the residual D. The flavour space's readings i and h arrive by dashed arrows, marked not yet readings of the Geometry. A dashed box marked not yet understood sends the baryon reading beta. The other four spaces send nothing into the box. Under the box, the places where a match could be made: at a connection, or at admission.</desc>
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="sv-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="sv-boxA" x="20" y="20" width="150" height="36" rx="5"/><text class="sv-txt sv-b" x="95" y="43" text-anchor="middle">K_Q  electric charge</text>
+<rect class="sv-box" x="20" y="66" width="150" height="36" rx="5"/><text class="sv-txt" x="95" y="89" text-anchor="middle">K_S  spin</text>
+<rect class="sv-box" x="20" y="112" width="150" height="36" rx="5"/><text class="sv-txt" x="95" y="135" text-anchor="middle">K_C  colour</text>
+<rect class="sv-boxO" x="20" y="158" width="150" height="36" rx="5"/><text class="sv-txt sv-b" x="95" y="181" text-anchor="middle">K_F  flavour</text>
+<rect class="sv-box" x="20" y="204" width="150" height="36" rx="5"/><text class="sv-txt" x="95" y="227" text-anchor="middle">K_I  inertia</text>
+<rect class="sv-box" x="20" y="250" width="150" height="36" rx="5"/><text class="sv-txt" x="95" y="273" text-anchor="middle">K_G  grav. coupling</text>
+<rect class="sv-box" x="20" y="296" width="150" height="36" rx="5"/><text class="sv-txt" x="95" y="319" text-anchor="middle">K_E  charge coupling</text>
+<rect class="sv-boxO" x="200" y="342" width="190" height="40" rx="5"/><text class="sv-txt sv-b" x="295" y="361" text-anchor="middle">baryon reading β</text><text class="sv-txt sv-mut" x="295" y="376" text-anchor="middle">not yet understood (n1)</text>
+<rect class="sv-boxF" x="440" y="120" width="240" height="96" rx="6"/>
+<text class="sv-txt sv-b" x="560" y="146" text-anchor="middle">the residual</text>
+<text class="sv-txt" x="560" y="172" text-anchor="middle">D = 2(x − i) − β − h</text>
+<text class="sv-txt sv-mut" x="560" y="196" text-anchor="middle">D(x + d) = D(x) + 2d</text>
+<path class="sv-link" d="M170,38 C300,38 330,140 438,140" marker-end="url(#ar3)"/>
+<text class="sv-txt" x="300" y="60">x (charge)</text>
+<path class="sv-dash" d="M170,170 C300,170 330,168 438,168" marker-end="url(#ar3)"/>
+<text class="sv-txt" x="250" y="160">i (I₃), h (H_f): n2</text>
+<path class="sv-dash" d="M390,350 C420,330 420,210 438,200" marker-end="url(#ar3)"/>
+<text class="sv-txt" x="402" y="300">β</text>
+<rect class="sv-box" x="440" y="250" width="110" height="44" rx="5"/><text class="sv-txt" x="495" y="268" text-anchor="middle">match at a</text><text class="sv-txt" x="495" y="285" text-anchor="middle">connection</text>
+<rect class="sv-box" x="570" y="250" width="110" height="44" rx="5"/><text class="sv-txt" x="625" y="268" text-anchor="middle">match at</text><text class="sv-txt" x="625" y="285" text-anchor="middle">admission</text>
+<line class="sv-link" x1="520" y1="216" x2="500" y2="248" marker-end="url(#ar3)"/>
+<line class="sv-link" x1="600" y1="216" x2="620" y2="248" marker-end="url(#ar3)"/>
+<text class="sv-txt sv-mut" x="560" y="320" text-anchor="middle">never by merging the spaces</text>
+</svg>
+<figcaption><b>Picture 3.</b> The hadron identity compares numbers that separate spaces export: the charge reading x from the electric space; I₃ and the flavour sum H<sub>f</sub>, which have room on the electric modes and are to be read on the flavour space once it is built (n2); and a baryon reading, which no space carries yet (n1). Moving the charge wave alone moves the residual by any whole step (<a href="#p3-4">3.4</a>), so a match is made at a connection or at admission, and no space is merged with another. The four other spaces send nothing into the residual. The picture carries no claim.</figcaption>
+</figure>
+
+<p>Picture 4 shows the test that decides where a baryon reading can live, run on every candidate on file.</p>
+<figure class="fig" id="fig4">
+<svg viewBox="0 0 700 360" role="img" aria-labelledby="f4t f4d"><title id="f4t">Where a baryon reading could come from: each candidate with the pair that tests it</title><desc id="f4d">A table of seven rows. Each row names a candidate reading, an observed pair or set of wholes that share that reading but differ in baryon number, and the outcome of the test. Six candidates fail on their pair; the last row, the room on the electric modes and the colour loop, passes for any labels and so decides nothing.</desc>
+<rect class="sv-hdr" x="10" y="10" width="680" height="30"/>
+<text class="sv-txt sv-b" x="20" y="30">candidate reading</text>
+<text class="sv-txt sv-b" x="250" y="30">wholes with one reading, different B</text>
+<text class="sv-txt sv-b" x="560" y="30">outcome</text>
+<rect class="sv-cell" x="10" y="40" width="680" height="40"/>
+<text class="sv-txt" x="20" y="65">charge alone</text><text class="sv-txt" x="250" y="65">n, π⁰: Q = 0; B = 1, 0</text><text class="sv-txt" x="560" y="65">no function of it</text>
+<rect class="sv-cell" x="10" y="80" width="680" height="40"/>
+<text class="sv-txt" x="20" y="105">spin's full-turn sign</text><text class="sv-txt" x="250" y="105">p, p̄: both odd; B = +1, −1</text><text class="sv-txt" x="560" y="105">no function of it</text>
+<rect class="sv-cell" x="10" y="120" width="680" height="40"/>
+<text class="sv-txt" x="20" y="145">colour neutral reading</text><text class="sv-txt" x="250" y="145">n, π⁰, n̄ on one J = 0 wave; B = 1, 0, −1</text><text class="sv-txt" x="560" y="145">no function of it</text>
+<rect class="sv-cell" x="10" y="160" width="680" height="40"/>
+<text class="sv-txt" x="20" y="185">whole flavour list</text><text class="sv-txt" x="250" y="185">n, p̄: one list (I, I₃, S, C, B′, T); B = ±1</text><text class="sv-txt" x="560" y="185">no function of it</text>
+<rect class="sv-cell" x="10" y="200" width="680" height="40"/>
+<text class="sv-txt" x="20" y="225">winding k = B</text><text class="sv-txt" x="250" y="225">³He, ⁴He: measured j below |B|/2</text><text class="sv-txt" x="560" y="225">magnitude test fails</text>
+<rect class="sv-cell" x="10" y="240" width="680" height="40"/>
+<text class="sv-txt" x="20" y="265">packet number n = B</text><text class="sv-txt" x="250" y="265">p̄ has B = −1; n takes no negative value</text><text class="sv-txt" x="560" y="265">sign test fails</text>
+<rect class="sv-boxO" x="10" y="290" width="680" height="56"/>
+<text class="sv-txt sv-b" x="20" y="314">room: electric modes, colour loop</text><text class="sv-txt" x="250" y="314">any additive labels are realized</text><text class="sv-txt sv-b" x="560" y="314">passes, decides</text>
+<text class="sv-txt sv-mut" x="250" y="334">room is not a derivation</text><text class="sv-txt sv-b" x="560" y="334">nothing</text>
+</svg>
+<figcaption><b>Picture 4.</b> A reading can carry baryon number exactly when it tells apart every two wholes of different baryon number (<a href="#p3-5">3.5</a>). Each row pairs a candidate with observed wholes that share its value but not their baryon number (the classified B, IMPORT); the winding and the packet number are the two whole numbers on file (<a href="#p3-6">3.6</a>). The last row is room, which any labels pass. The picture carries no claim; its rows are the common specific cases of <a href="#s7-2">7.2</a>.</figcaption>
+</figure>
+
+<p>Picture 5 shows the spin's whole number, the winding, tested against three light nuclei.</p>
+<figure class="fig" id="fig5">
+<svg viewBox="0 0 780 360" role="img" aria-labelledby="f5t f5d"><title id="f5t">The single-sector spin ladder and the three light nuclei</title><desc id="f5d">Dots mark the pairs of winding k and spin j that a single-sector spin wave admits: j at least half the size of k, in whole steps above it. A V-shaped dashed line marks the least spin for each winding. Three marks test the reading k equal to B: the deuteron at k = 2, j = 1 lies on the ladder; helium-3 at k = 3, j = 1/2 and helium-4 at k = 4, j = 0 lie below it.</desc>
+<g>
+<line class="sv-grid" x1="60" y1="300" x2="620" y2="300"/><line class="sv-grid" x1="60" y1="250" x2="620" y2="250"/><line class="sv-grid" x1="60" y1="200" x2="620" y2="200"/><line class="sv-grid" x1="60" y1="150" x2="620" y2="150"/><line class="sv-grid" x1="60" y1="100" x2="620" y2="100"/><line class="sv-grid" x1="60" y1="50" x2="620" y2="50"/>
+<text class="sv-txt sv-mut" x="50" y="304" text-anchor="end">0</text><text class="sv-txt sv-mut" x="50" y="254" text-anchor="end">1/2</text><text class="sv-txt sv-mut" x="50" y="204" text-anchor="end">1</text><text class="sv-txt sv-mut" x="50" y="154" text-anchor="end">3/2</text><text class="sv-txt sv-mut" x="50" y="104" text-anchor="end">2</text><text class="sv-txt sv-mut" x="50" y="54" text-anchor="end">5/2</text>
+<text class="sv-txt sv-mut" x="60" y="322" text-anchor="middle">−4</text><text class="sv-txt sv-mut" x="130" y="322" text-anchor="middle">−3</text><text class="sv-txt sv-mut" x="200" y="322" text-anchor="middle">−2</text><text class="sv-txt sv-mut" x="270" y="322" text-anchor="middle">−1</text><text class="sv-txt sv-mut" x="340" y="322" text-anchor="middle">0</text><text class="sv-txt sv-mut" x="410" y="322" text-anchor="middle">1</text><text class="sv-txt sv-mut" x="480" y="322" text-anchor="middle">2</text><text class="sv-txt sv-mut" x="550" y="322" text-anchor="middle">3</text><text class="sv-txt sv-mut" x="620" y="322" text-anchor="middle">4</text>
+<text class="sv-txt" x="340" y="348" text-anchor="middle">winding k</text>
+<text class="sv-txt" x="18" y="175" transform="rotate(-90 18 175)" text-anchor="middle">spin j</text>
+<polyline class="sv-dash" points="60,100 340,300 620,100"/>
+<circle class="sv-pt" cx="340" cy="300" r="5"/><circle class="sv-pt" cx="340" cy="200" r="5"/><circle class="sv-pt" cx="340" cy="100" r="5"/>
+<circle class="sv-pt" cx="270" cy="250" r="5"/><circle class="sv-pt" cx="270" cy="150" r="5"/><circle class="sv-pt" cx="270" cy="50" r="5"/>
+<circle class="sv-pt" cx="410" cy="250" r="5"/><circle class="sv-pt" cx="410" cy="150" r="5"/><circle class="sv-pt" cx="410" cy="50" r="5"/>
+<circle class="sv-pt" cx="200" cy="200" r="5"/><circle class="sv-pt" cx="200" cy="100" r="5"/>
+<circle class="sv-pt" cx="480" cy="200" r="5"/><circle class="sv-pt" cx="480" cy="100" r="5"/>
+<circle class="sv-pt" cx="130" cy="150" r="5"/><circle class="sv-pt" cx="130" cy="50" r="5"/>
+<circle class="sv-pt" cx="550" cy="150" r="5"/><circle class="sv-pt" cx="550" cy="50" r="5"/>
+<circle class="sv-pt" cx="60" cy="100" r="5"/><circle class="sv-pt" cx="620" cy="100" r="5"/>
+<circle class="sv-open" cx="480" cy="200" r="11"/>
+<text class="sv-txt sv-b" x="496" y="226">²H, (B, j) = (2, 1): on the ladder</text>
+<path class="sv-link" d="M543,243 L557,257 M557,243 L543,257"/>
+<text class="sv-txt sv-b" x="566" y="266">³He, (3, 1/2): below</text>
+<path class="sv-link" d="M613,293 L627,307 M627,293 L613,307"/>
+<text class="sv-txt sv-b" x="636" y="306">⁴He, (4, 0): below</text>
+</g>
+</svg>
+<figcaption><b>Picture 5.</b> On a single-sector spin wave the spin j and the winding k satisfy 2j ≡ k (mod 2) and j ≥ |k|/2 (dots: the pairs admitted, j in whole steps above the dashed least value). The parity test ties k to the baryon number modulo 2 on wholes with measured spin; the reading k = B itself is tested by three light nuclei (their j are evaluated nuclear data, IMPORT): the deuteron lies on the ladder, helium-3 and helium-4 lie below it, so k = B is excluded wherever a measured whole has j &lt; |B|/2 (<a href="#p3-6">3.6</a> (iii)). The picture carries no claim.</figcaption>
+</figure>
+
+</section>
+<section id="s2">
+<h2>2. The points in prose (not load bearing)</h2>
+<p>Point 2.k is said in mathematics at 3.k. The order follows the SPEC's table of statements; the table in <a href="#s7-8">7.8</a> gives the SPEC's number for each point.</p>
+
+<div class="blk" id="p2-1"><h3>2.1 What is observed, written down exactly</h3>
+<p>Five things are observed. Every observed hadron, a whole, has a whole electric charge in units of the proton's, and the classifications give it a whole baryon number. No observed reaction or decay has changed the total baryon number. On every whole whose spin has been measured, the spin's sign under one full turn follows the baryon number's parity. Strong and electromagnetic channels keep strangeness, charm and bottomness; weak channels change them. And the searches for a free third of a charge each read their own events: none in the window of one drop search, nonzero events in nine entries of the listing, each at its own reduction. Each of these is a constraint of the author's first kind: a test that helps choose the Geometry, not an anchor that fixes a number of it.</p></div>
+
+<div class="blk" id="p2-2"><h3>2.2 The hadron identity</h3>
+<p>On every classified whole, twice the charge minus twice the isospin position equals the baryon number plus the flavour numbers. Named rows fix every coefficient of that relation except the one of topness, which no classified whole carries. The relation is a check on the classifications; subtracting it across a closed event gives its form for events.</p></div>
+
+<div class="blk" id="p2-3"><h3>2.3 Kept in every collapse, and on every history</h3>
+<p>Axiom A3 keeps the total of every kept reading in every collapse. Between collapses each mode only turns its phase, so each mode keeps its share. So a reading whose total is a sum of mode shares, each times its value, is the same at the end of every finite history as at its start, whatever the number of collapses and free stretches; and a total is kept on every history exactly when it is kept on each kind of single step. Whether baryon number is such a reading is the one thing not yet understood (2.11).</p></div>
+
+<div class="blk" id="p2-4"><h3>2.4 Separate spaces, one constraint</h3>
+<p>The hadron identity compares numbers that separate spaces export: a charge, an isospin position, a baryon reading and the flavour numbers. Changing the charge wave alone moves the mismatch by any whole step, so the matching is made at a connection between spaces or at admission, never by merging the spaces. On the standing-wave axiom every complete whole's charge is a whole step, and then a matched whole has twice its isospin position plus its baryon number plus its flavour numbers even: a test any flavour construction must pass.</p></div>
+
+<div class="blk" id="p2-5"><h3>2.5 Where a baryon reading can come from</h3>
+<p>A space's reading can carry baryon number exactly when it tells apart every two wholes of different baryon number. Charge alone does not (the neutron and the neutral pion), nor does the spin's sign (the proton and the antiproton), nor the colour neutral reading (the neutron, the neutral pion and the antineutron), nor the whole list of flavour numbers (the neutron and the antiproton). The electric modes and the colour loop have room for a baryon reading; room is not a derivation, because any labels at all can be put on it.</p></div>
+
+<div class="blk" id="p2-6"><h3>2.6 Whole numbers</h3>
+<p>No continuous reading with whole-number values can tell apart two free waves of a space whose free waves form one connected, convex set: there, such a reading is constant. Whole numbers come from admission, the standing-wave axiom. The spin's winding passes the parity test and fails the magnitude test on two light nuclei; the spin packet's whole number has no negative value, so it cannot be the baryon number of an antibaryon.</p></div>
+
+<div class="blk" id="p2-7"><h3>2.7 Wholes and events: the tests at each step</h3>
+<p>The construction of every particle, step by step, has to pass these tests: at admission, the whole numbers of 2.6; at the wholes and events step, the totals of every decay and every fusion kept (each outgoing family carries the incoming total); at binding, the tests of the strong force's document. Each is the instance of a general result held in its own document.</p></div>
+
+<div class="blk" id="p2-8"><h3>2.8 The proton's endpoints</h3>
+<p>With the total baryon number kept and the energy ordering as measured (no whole with a nonzero baryon number lighter in rest energy than the proton), a free proton has no decay endpoint: every candidate end state with the proton's total baryon number and its energy is the proton itself, unmoved.</p></div>
+
+<div class="blk" id="p2-9"><h3>2.9 Two hypercharges, as comparison</h3>
+<p>The strong and the weak dictionaries of established physics each give the quarks' thirds within their own domains; mixed, they do not. Nothing here rests on either; the comparison is set out in E3.</p></div>
+
+<div class="blk" id="p2-10"><h3>2.10 How the decision would be made</h3>
+<p>Baryon number could be carried by a space or direction of its own, by a tilt between two spaces, or by readings of existing spaces read together. The test that decides is the one of 2.5, with two preparations equal in every existing reading and different in baryon number. Run on the readings as built, the built readings do not carry baryon number, and no new space is shown to be needed: the decision waits on a construction that gives each whole its wave.</p></div>
+
+<div class="blk" id="p2-11"><h3>2.11 What is not yet understood</h3>
+<p>Which reading of the Geometry carries baryon number (n1); isospin and the flavour numbers as readings of the Geometry (n2); why a whole's winding follows its baryon number (n3); the coefficient of topness (n4); what tells a collapse that keeps the signed flavours from one that changes them (n5); and the negative branch of the spin packet's action (n6). Each is a task for the mathematics or for an observation, not a question.</p></div>
+</section>
+<section id="s3">
+<h2>3. The mathematics of each point (load bearing)</h2>
+<p>Labels: DERIVED, OBSERVED, EXPLANATION, HINT, IMPORT, UNTRACED; AXIOM, DEFINITION, DECISION and SELECTED as the library gives them. Each point carries a table of its hypotheses: what the statement gives with each, and without it. The class of every statement: every finite family of disjoint wholes, every finite history, every finite set of modes, every exported reading; no hadron, number or place singled out; every step exact.</p>
+
+<div class="blk" id="p3-1"><h3>3.1 The constraint set 𝒦</h3>
+<p>𝒦 = {C-1, …, C-5}, each a test on what the spaces export:</p>
+<p><b>C-1.</b> For every observed hadron h: Q<sub>h</sub> := q<sub>h</sub>/e ∈ ℤ, with e the proton's charge; every classified B<sub>h</sub> ∈ ℤ. <b>C-2.</b> For every observed reaction or decay: Σ<sub>out</sub>B = Σ<sub>in</sub>B. <b>C-3.</b> For every whole h with measured spin j<sub>h</sub>: (−1)<sup>2j<sub>h</sub></sup> = (−1)<sup>B<sub>h</sub></sup>. <b>C-4.</b> In strong and electromagnetic channels ΔS = ΔC = ΔB′ = 0; in weak channels they change. <b>C-5.</b> The free-third searches, each read at its own events: none in the window of Lee et al. (2002); nonzero events in nine entries of the listing S027 (the drop of Halyo et al. (2000) among them), each at its own reduction.</p>
+<p>The search limits, as the earlier page prints them (not yet read at their sources: owed item a3): τ/𝓑(p → e⁺π⁰) &gt; 2.4 × 10³⁴ years and τ/𝓑(p → ν̄K⁺) &gt; 5.9 × 10³³ years (Super-Kamiokande), τ<sub>nn̄</sub> &gt; 8.6 × 10⁷ s (ILL), each at 90 % confidence. The nuclear spins used in 3.6 (iii), as the earlier page prints them from NUBASE2020: (B, j) = (2, 1), (3, 1/2), (4, 0) for ²H, ³He, ⁴He.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>C-1, the whole charges (census, edition 5: 41 reported whole charges, all integers)</td><td>OBSERVED (OC-1)</td><td>every construction is tested on whole charges</td><td>no electric test of a whole</td></tr>
+<tr><td>B, I, I₃, S, C, B′, T of each hadron</td><td>IMPORT (classifications)</td><td>the identity of 3.2 can be checked</td><td>C-1 alone; no flavour or baryon test</td></tr>
+<tr><td>C-2, no observed change of ΣB</td><td>OBSERVED (OC-3)</td><td>A3 item 5's baryon clause has its observation</td><td>the axiom would stand with no test</td></tr>
+<tr><td>the three limits</td><td>IMPORT (experimental inferences)</td><td>how far each channel is covered</td><td>C-2 as an observation of zero events, without reach</td></tr>
+<tr><td>C-3, the spin's parity on measured wholes</td><td>OBSERVED (OC-10); nuclear j IMPORT (NUBASE2020)</td><td>the parity test of 3.6 (iii)</td><td>no test of a winding reading</td></tr>
+<tr><td>C-4, the flavour channels</td><td>OBSERVED (OC-4); DEF FL4 not yet shown</td><td>no A3 total is a flavour number</td><td>flavour could be mistaken for a kept total</td></tr>
+<tr><td>C-5, the free-third searches</td><td>OBSERVED, read at each reduction (OC-6); IMPORT where a reduction enters</td><td>a test of every separated fractional whole</td><td>no test of a lone share</td></tr>
+</table>
+<p class="carried">Carried by: the observations themselves, as constraint checks (no proof); C-5 at <code>pattern-charge</code> 3.8 (C9 of its check). Instances: <a href="#s7-2">7.2</a>.</p></div>
+
+<div class="blk" id="p3-2"><h3>3.2 The hadron identity</h3>
+<p>For every h in the classified domain (the 41 names of the roster): D<sub>h</sub> := 2Q<sub>h</sub> − 2I<sub>3,h</sub> − B<sub>h</sub> − S<sub>h</sub> − C<sub>h</sub> − B′<sub>h</sub> − t·T<sub>h</sub> = 0, with T<sub>h</sub> = 0 on every name. Writing 2(Q − I₃) = a + bB + sS + cC + dB′ + tT: a = 0 and b = s = c = d = 1 are fixed by the pions, p, Λ⁰, Λ<sub>c</sub>⁺ and Λ<sub>b</sub>⁰, with the B⁺, B⁰ family as a second test of d; t is not fixed. On a complete isospin multiplet ΣI₃ = 0, so its mean charge is Q̄ = Y<sub>h</sub>/2 with Y<sub>h</sub> := B + H<sub>f</sub>, H<sub>f</sub> := S + C + B′ + T. For every closed event whose participants all lie in the domain, adding the instances over the disjoint wholes of each side and subtracting:</p>
+<span class="eq">2(ΔQ − ΔI₃) = ΔB + ΔH<sub>f</sub>.</span>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>C-1 at its labels</td><td>OBSERVED</td><td>the left side is read</td><td>no identity to check</td></tr>
+<tr><td>the classifications</td><td>IMPORT</td><td>the right side is given</td><td>the identity has no right side</td></tr>
+<tr><td>the roster's rows (AS-P11 vectors)</td><td>UNTRACED until each is traced to its census row (owed item a4)</td><td>the 41-name check runs in the kernel</td><td>the check waits on the census rows</td></tr>
+<tr><td>P01, adding over disjoint wholes</td><td>DEFINITION</td><td>the event form</td><td>one whole at a time only</td></tr>
+</table>
+<p class="carried">Carried by: <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L222"><code>classified_residual</code></a> <span class="pill fixed">PROVED, PUBLIC</span>, the library's read-back on the 41 names and the one holder of this constraint's check (routed here by <code>pattern-colour</code>); the up quark's <code class="np">roster_residual</code> cites it; the mean-charge offsets of three families, <code class="np">multiplet</code> <span class="pill np">PROVED, NOT PUBLIC</span> (a read-back on named rows); the event form is the subtraction of two instances (no card: G2). The arithmetic is DERIVED. On assigned doublets the identity predicts partners, a doubly charmed baryon with Q = +1 and a neutral partner of P<sub>c</sub>(4312): tests, not observed offsets. Event checks: <a href="#s7-2">7.2</a>.</p></div>
+
+<div class="blk" id="p3-3"><h3>3.3 Kept in every collapse, and on every history</h3>
+<p>For every n, every q : Fin n → ℝ, every relation Occurs on waves and every set Conserved of readings with Conservation Occurs Conserved (A3 item 5: for every q with Conserved q and every b, c with Occurs b c, Σ<sub>j</sub>q<sub>j</sub>|c<sub>j</sub>|² = Σ<sub>j</sub>q<sub>j</sub>|b<sub>j</sub>|²) and Conserved q; for every N and every history b : ℕ → (Fin n → ℂ) with, for every i &lt; N, (∃ θ, b<sub>i+1</sub> = phaseMap θ b<sub>i</sub>) ∨ Occurs b<sub>i</sub> b<sub>i+1</sub>:</p>
+<span class="eq">Σ<sub>j</sub> q<sub>j</sub>|b<sub>N,j</sub>|² = Σ<sub>j</sub> q<sub>j</sub>|b<sub>0,j</sub>|²,</span>
+<p>where (phaseMap θ b)<sub>j</sub> = e<sup>iθ<sub>j</sub></sup>b<sub>j</sub>. Conversely, for every q and every relation Occurs: the total is kept on every finite history exactly when it is kept on every phase step and on every occurring step.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>A3 item 5, as Conservation Occurs Conserved</td><td>AXIOM (the author, 1 December 2026; its observation OC-3)</td><td>every collapse keeps every kept total</td><td>a collapse can change a total: the card's negative control gives one (<a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>history_mixed_control</code></a>)</td></tr>
+<tr><td>Conserved q</td><td>AXIOM (membership)</td><td>q is one of the kept readings</td><td>a face's own reading is not kept</td></tr>
+<tr><td>free evolution as a phase map on each mode</td><td>UNTRACED (GEO-X-20, each Form selected); the same map is the library's centre-shift reading, UNTRACED as a general law</td><td>each share kept between collapses; the statement holds for every θ, so it covers both readings</td><td>a free stretch could move shares</td></tr>
+<tr><td>finitely many collapses and modes</td><td>DEFINITION of a history; a wave as an infinite sum of modes is open (GRN-U, FE-1 of <code>object-geometry</code>)</td><td>finite sums and induction</td><td>the infinite case is not on file</td></tr>
+<tr><td>ATTR-READ: baryon number is such a total</td><td>UNTRACED (n1)</td><td>baryon number kept on every history</td><td>the statement holds for every kept q; which q is B is n1</td></tr>
+</table>
+<p class="carried">Carried by: card C1, <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>history_total_kept</code></a> <span class="pill sc">PROVED IN SCRATCH</span> and <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>history_total_kept_iff</code></a>; its steps <code class="np">weightedTotal_phaseMap</code> <span class="pill np">PROVED, NOT PUBLIC</span> (general, finite modes) and the axiom itself. No form of the outcome is used: the statement is on Occurs, so the outcome's form (N5) is not needed. Per space, <code class="np">separate_totals_kept</code>; one free step and one collapse give the two theorems back. Nothing about how the Collapse works is used.</p></div>
+
+<div class="blk" id="p3-4"><h3>3.4 Separate spaces, one constraint</h3>
+<p>For exported real readings x (charge, Q = κJ<sub>Q</sub>/e), i (I₃), β (baryon) and h (H<sub>f</sub>), and D(x) := 2(x − i) − β − h, for every real d:</p>
+<span class="eq">D(x + d) = D(x) + 2d;   D = 0 ⟺ x = i + (β + h)/2;   with β, h, 2i = m ∈ ℤ and D = 0: x ∈ ℤ ⟺ m + β + h is even;</span>
+<p>and for every finite family indexed by a type K with fixed integer β, h, doubled readings 2i<sub>k</sub> = m<sub>k</sub> ∈ ℤ, D = 0 at every member and m<sub>k</sub> − m<sub>j</sub> even for every j, k: x<sub>j</sub> ∈ ℤ ⟺ x<sub>k</sub> ∈ ℤ. On the standing-wave axiom, with the electric premises below, every complete whole's charge is a whole step: x ∈ ℤ. So every matched admitted whole has 2I₃ + B + H<sub>f</sub> even.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>the electric Form</td><td>SELECTED (SEL-01: sufficient, not unique)</td><td>the charge wave exists for every value; each whole step has a returning wave</td><td>x is a number with no wave behind it</td></tr>
+<tr><td>q = κJ</td><td>DEFINITION (DEF Q-1)</td><td>x is a reading of the electric space</td><td>no exported charge</td></tr>
+<tr><td>QD2</td><td>DECISION (AN-8)</td><td>the proton's charge is the unit</td><td>x in another unit</td></tr>
+<tr><td>Δ = κ<sub>Q</sub>ħ</td><td>UNTRACED</td><td>one whole step of charge is one return</td><td>the step's size is open</td></tr>
+<tr><td>the standing-wave axiom</td><td>AXIOM (the author, 2 December 2026)</td><td>x ∈ ℤ on every complete whole, so the evenness test</td><td>(1) and (2) hold; the evenness test does not follow</td></tr>
+<tr><td>D-SPACE (each space's own whole-turn test)</td><td>not yet understood (EP-12)</td><td>the test is per space</td><td>D-JOINT: the test is on the product of the spaces' turns</td></tr>
+<tr><td>I₃ and H<sub>f</sub> as readings</td><td>not yet readings of the Geometry (n2)</td><td>the statement is on readings</td><td>it is on classifications (IMPORT)</td></tr>
+</table>
+<p class="carried">Carried by: card C2, <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>separate_readings_match</code></a> <span class="pill sc">PROVED IN SCRATCH</span>; its instances <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>reach_residual</code></a> (every residual is reached by moving x alone) and <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>roster_parity</code></a> (2I₃ + B + H<sub>f</sub> even on each of the 41 names: a constraint check). Witnesses that every whole step has a returning wave: <code>pattern-charge</code> 3.6 and <code>space-charge</code> 3.8; integrality: <code>pattern-charge</code> 3.2. No classification enters the algebra.</p></div>
+
+<div class="blk" id="p3-5"><h3>3.5 Where a baryon reading can come from</h3>
+<p>For every space's exported reading R on wholes and the classified B:</p>
+<span class="eq">(∃ f, B = f ∘ R)  ⟺  ∀ h, h′: R(h) = R(h′) ⟹ B(h) = B(h′).</span>
+<p>A reading carries baryon number exactly when no two wholes with equal readings have different B. The room: for every finite family W of wholes with charges Q<sub>w</sub> ∈ ℤ, every k and labels c<sub>w</sub> ∈ ℤ<sup>k</sup>, and J<sub>*</sub> &gt; 0 with κJ<sub>*</sub> = e/2 (equation (1), UNTRACED), the circulations J<sub>1</sub> = J<sub>*</sub>(2Q<sub>w</sub> − Σc<sub>w</sub>) and J<sub>i+1</sub> = J<sub>*</sub>c<sub>w,i</sub> are each realized by a circular mode, add to the charge, and the electric reversal reverses all of them at equal energy. So any finite list of additive signed labels is realized on the electric modes, and as built nothing tells a baryon mode from the flavour modes: room decides nothing.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>the equivalence</td><td>mathematics (DERIVED)</td><td>a test for every reading</td><td>—</td></tr>
+<tr><td>B on the observed wholes</td><td>IMPORT (classification)</td><td>the observed pairs test each candidate</td><td>no pair to test with</td></tr>
+<tr><td>equation (1), κJ<sub>*</sub> = e/2</td><td>UNTRACED</td><td>the room on the electric modes is realized</td><td>the room's statement waits</td></tr>
+<tr><td>the labels' identification with hadron numbers (AS-P11)</td><td>UNTRACED</td><td>the modes carry the classified numbers</td><td>the modes carry labels only</td></tr>
+</table>
+<p class="carried">Carried by: <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L462"><code>factors_on_fibres</code></a> <span class="pill fixed">PROVED, PUBLIC</span> (general; <code>attr-standing-waves</code> 3.8 holds it, its card C5 a call of it; <code>pattern-colour</code> 3.7 cites it); the colour neutral instance <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L480"><code>common_neutral_no_function</code></a> <span class="pill fixed">PROVED, PUBLIC</span>; the room, <code>attr-antiparticle</code> 3.10 with its card C3, <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>modal_room_general</code></a> <span class="pill sc">PROVED IN SCRATCH</span> (held there). The failing candidates, each on its observed pair: <a href="#s7-2">7.2</a> and Picture 4.</p></div>
+
+<div class="blk" id="p3-6"><h3>3.6 Whole numbers</h3>
+<p><b>(i)</b> On every space whose set S of free waves is convex in a real topological vector space, every reading f : S → ℤ continuous on S is constant on S. <b>(ii)</b> On the standing-wave axiom, a wave on a turn of action 2πJ exists exactly when e<sup>2πiJ/s</sup> = 1, that is J ∈ sℤ; so n<sub>a</sub> = J<sub>a</sub>/s is a whole number on the admitted waves 𝒜<sub>a</sub> of each space, s = ħ. On the thirds dictionary, for all u, d ∈ ℤ: 3 ∣ 2u − d ⟺ 3 ∣ u + d, so the electric closing admits exactly the collections with B ∈ ℤ. <b>(iii)</b> On a single-sector spin wave of bidegree (p, q), with 2j = p + q and k = q − p: p + q ≡ q − p (mod 2), so 2j ≡ k (mod 2); and a pair (k, 2j) occurs exactly when 2j = |k| + 2r for some r ∈ ℕ, so j ≥ |k|/2. With C-3, k ≡ B (mod 2). The reading k = B is excluded wherever a measured whole has j &lt; |B|/2. <b>(iv)</b> The packet number n = 𝒜<sub>s</sub>/s is kept between collapses (the phase map with q ≡ 1), and n ≥ 1 on the positive branch; an antibaryon has B = −1, so n is not B, whatever its clause at a collapse.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>(i) each Form's set of free waves is convex</td><td>electric: shown on the earlier page (A05), a HINT until rebuilt (a1); the other Forms: to check (a1)</td><td>no continuous whole-number reading on the free set</td><td>(i) is mathematics for every convex set; its application waits</td></tr>
+<tr><td>(ii) the standing-wave axiom; C-LIFT</td><td>AXIOM; AXIOM</td><td>whole numbers on admitted waves</td><td>no whole number on any space</td></tr>
+<tr><td>(ii) the thirds dictionary BN-E15</td><td>IMPORT (comparison)</td><td>whole charge exactly with whole B</td><td>the closing statement holds for every signed number of shares; its reading as B waits</td></tr>
+<tr><td>(iii) the spin Form, M1</td><td>UNTRACED</td><td>the ladder 2j = |k| + 2r</td><td>the parity identity alone (mathematics)</td></tr>
+<tr><td>(iii) C-3 and the nuclear spins</td><td>OBSERVED; IMPORT (NUBASE2020)</td><td>k ≡ B (mod 2); k = B excluded by two nuclei</td><td>no test of k</td></tr>
+<tr><td>(iv) free evolution as a phase map; the positive branch</td><td>UNTRACED (GEO-X-20); the earlier constructions keep only the positive branch (n6)</td><td>n kept between collapses, n ≥ 1</td><td>the signed action admits every integer (G20)</td></tr>
+</table>
+<p class="carried">Carried by: (i) Mathlib, <a class="ext" href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Connected/TotallyDisconnected.html#IsPreconnected.constant"><code>IsPreconnected.constant</code></a> with <a class="ext" href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Convex/PathConnected.html#Convex.isPreconnected"><code>Convex.isPreconnected</code></a>; (ii) <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>wave_exists_iff_wholeTurn</code></a> <span class="pill fixed">PROVED, PUBLIC</span> (K1) and <code class="np">net_count_integrality</code> <span class="pill np">PROVED, NOT PUBLIC</span> (<code>quark-attributes</code>, the series' one holder of the triality statement; the up quark's triality is its instance on natural numbers of shares); (iii) <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L541"><code>spin_character_parity</code></a> <span class="pill fixed">PROVED, PUBLIC</span> and <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L549"><code>spin_degree_lattice</code></a> <span class="pill fixed">PROVED, PUBLIC</span> (<code>pattern-spin</code> 3.7 holds the statement), with <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L377"><code>roster_spin_parity</code></a> <span class="pill fixed">PROVED, PUBLIC</span> on the roster's measured spins; (iv) <code class="np">weightedTotal_phaseMap</code> with q ≡ 1. The earlier page's event clause for n rested on a Collapse law that leaves with the Collapse's workings (d1): not carried today, and nothing rests on it.</p></div>
+
+<div class="blk" id="p3-7"><h3>3.7 Wholes and events</h3>
+<p>On A3 item 5, with ROLLS-OCCUR at the incoming wave b and each outgoing mode assigned to one outgoing whole (owner, DAUGHTER-PARTITION), for every kept reading q and every outcome c a roll from b allows:</p>
+<span class="eq">Σ<sub>outgoing wholes w</sub> Σ<sub>j : owner j = w</sub> q<sub>j</sub>|c<sub>j</sub>|² = Σ<sub>j</sub> q<sub>j</sub>|b<sub>j</sub>|².</span>
+<p>With b the content of every incoming whole the same statement is fusion's. With q = B (the classified B while n1 is open): a sole product of two baryons has B = 2 (fusion); the outgoing wholes of a decay carry the parent's B. The flavour numbers are no A3 total (C-4). Binding is tested in the strong force's document: on D-SPACE a separated third fails its own whole-turn test (which domain is physical is not yet understood), and the colour Form that selects which combinations stand alone is to derive there.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>A3 item 5</td><td>AXIOM</td><td>every kept total kept at the event</td><td>no balance at events</td></tr>
+<tr><td>ROLLS-OCCUR at b</td><td>UNTRACED as a formalization (registry 2.1's first clause)</td><td>every allowed outcome occurs</td><td>the balance holds only on occurring outcomes</td></tr>
+<tr><td>DAUGHTER-PARTITION, COLLAPSE-FORM</td><td>UNTRACED (<code>collapse-decay</code>'s)</td><td>the outgoing wholes' totals are read</td><td>only the whole outcome's total</td></tr>
+<tr><td>q = B</td><td>IMPORT (the classified B) while n1 is open</td><td>the baryon balance of every event</td><td>the balance of every kept q, B unnamed</td></tr>
+</table>
+<p class="carried">Carried by: <code>collapse-decay</code> D-6, <a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>decay_totals_of_conservation</code></a> <span class="pill sc">PROVED IN SCRATCH</span> (held there; the phase-map form <code class="np">decay_totals_kept</code> <span class="pill np">PROVED, NOT PUBLIC</span> is on file), and <code>collapse-fusion</code> 3.4 (i), the same statement with the incoming content; the earlier page's T17 and T16 are their instances. Binding: <code>unify-strong</code> A.4 and B.2. Instances (the up quark's class C read-backs): <code class="np">capture_balances</code>, <code class="np">encounter_counts</code>, <code class="np">branch_residual</code>; <a href="#s7-2">7.2</a>.</p></div>
+
+<div class="blk" id="p3-8"><h3>3.8 The proton's endpoints</h3>
+<p>For every n, every B : Fin n → ℤ, all E, K : Fin n → ℝ and E<sub>p</sub> &gt; 0: if (every i with B<sub>i</sub> ≠ 0 has E<sub>p</sub> ≤ E<sub>i</sub>) and (0 ≤ E<sub>i</sub> and 0 ≤ K<sub>i</sub> for every i) and Σ<sub>i</sub>B<sub>i</sub> = 1 and Σ<sub>i</sub>(E<sub>i</sub> + K<sub>i</sub>) = E<sub>p</sub>, then there is an i with B<sub>i</sub> ≠ 0, E<sub>i</sub> = E<sub>p</sub> and K<sub>i</sub> = 0, and every j ≠ i has B<sub>j</sub> = 0, E<sub>j</sub> = 0 and K<sub>j</sub> = 0. So no change: the decay-endpoint set of a free proton is empty.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>ΣB<sub>i</sub> = 1 (the total kept)</td><td>AXIOM, A3 item 5 (in place of the earlier OPL-0102, UNTRACED)</td><td>every endpoint has the proton's total</td><td>endpoints with any total</td></tr>
+<tr><td>the energy ordering</td><td>IMPORT (measured)</td><td>no B ≠ 0 whole below E<sub>p</sub></td><td>a lighter B ≠ 0 whole would be an endpoint</td></tr>
+<tr><td>Σ(E<sub>i</sub> + K<sub>i</sub>) = E<sub>p</sub></td><td>AXIOM, A3.1 (one observer's units: the free proton's own)</td><td>the energy balance</td><td>no energy test</td></tr>
+</table>
+<p class="carried">Carried by: <code class="np">proton_endpoint</code> <span class="pill np">PROVED, NOT PUBLIC</span> (general in n; <code>quark-up</code> 3.8 holds it). Stability as a property of the Collapse's options: <code>collapse-decay</code> D-2, <a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>no_outcome_without_totals</code></a> <span class="pill sc">PROVED IN SCRATCH</span> (held there; "stable" as the definition of 12 November, the author's open question B15).</p></div>
+
+<div class="blk" id="p3-9"><h3>3.9 Two hypercharges, as comparison</h3>
+<p>For each quark flavour f with the dictionaries' values (IMPORT): Q<sub>strong</sub>(f) = I₃(f) + (B + S + C + B′ + T)(f)/2 with B = 1/3 and I₃ = ±1/2 on up and down only; Q<sub>weak</sub>(f) = T₃(f) + Y<sub>W</sub>/2 with T₃ = ±1/2 on all six and Y<sub>W</sub> = 1/3. Each gives +2/3 on up, charm, top and −1/3 on down, strange, bottom; T₃(f) + (B + S + C + B′ + T)(f)/2 gives −5/6 on strange and bottom and 7/6 on charm and top (exact arithmetic; the table in E3).</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>the strong dictionary</td><td>IMPORT (comparison only)</td><td>its column</td><td>—</td></tr>
+<tr><td>the weak dictionary</td><td>IMPORT (comparison only)</td><td>its column</td><td>—</td></tr>
+<tr><td>the signs of the flavour numbers</td><td>IMPORT (the listing's convention)</td><td>the values of S, C, B′, T</td><td>the mixed column's signs</td></tr>
+</table>
+<p class="carried">Carried by: exact rational arithmetic (DERIVED on the imports); recomputed by owed item a3. Nothing of this theory rests on either dictionary.</p></div>
+
+<div class="blk" id="p3-10"><h3>3.10 How the decision would be made</h3>
+<p>Let R = (R<sub>a</sub>)<sub>a</sub> be any family of existing readings, read together, on a set P of preparations. By 3.5 applied to R: the existing readings carry B exactly when ∀ h, h′ ∈ P, (∀ a, R<sub>a</sub>(h) = R<sub>a</sub>(h′)) ⟹ B(h) = B(h′); a reading of a new space or direction is shown needed exactly by a separating pair: two preparations equal in every existing reading and different in B. Three placements are possible: (i) readings of existing spaces read together (the room on the electric modes; the colour loop's room; the reading B<sub>rec</sub> := 2(Q − I₃) − H<sub>f</sub> at a connection); (ii) a tilt between two spaces; (iii) a space or direction of its own. Applied to the readings as built: each built reading fails on its own observed pair (<a href="#s7-2">7.2</a>), the flavour list fails on n, p̄, and the room on the electric modes passes for any labels; so no built reading carries B, and no new space is shown to be needed.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>A2, one space per attribute, B none of them</td><td>AXIOM (an assumption by its footnote, which allows a change of basis)</td><td>three placements</td><td>a basis in which B is an attribute is not excluded</td></tr>
+<tr><td>(ii) the pairing between two spaces</td><td>not yet defined (GEO-X-17)</td><td>a tilt could be tested</td><td>(ii) cannot be tested yet</td></tr>
+<tr><td>(iii) an identified attribute with its unit, returns and Form</td><td>not on file</td><td>a space of its own could be tested</td><td>(iii) cannot be tested yet</td></tr>
+<tr><td>B<sub>rec</sub>'s terms</td><td>IMPORT (classifications) until n2</td><td>B<sub>rec</sub> returns B on hadrons</td><td>B<sub>rec</sub> is not a reading of the Geometry</td></tr>
+</table>
+<p class="carried">Carried by: <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L462"><code>factors_on_fibres</code></a> (with <code>attr-standing-waves</code>' separating pair); the room, <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>modal_room_general</code></a>; <code>attr-antiparticle</code>'s decision section holds the same test for the five signs. The decision itself is set aside on the author's word: the test is written; the choice waits on a construction that gives each tagged whole its wave.</p></div>
+
+<div class="blk" id="p3-11"><h3>3.11 What is not yet understood, stated as conditions</h3>
+<p><b>n1.</b> A reading β of the Geometry on wholes with β = +1 on baryons, −1 on antibaryons, 0 on mesons; β(h ⊔ h′) = β(h) + β(h′) on separated wholes; of the form Σ<sub>j</sub>q<sub>j</sub>|b<sub>j</sub>|² with Conserved q, so that A3 item 5 keeps it and 3.3 carries it to every history; β = 2(Q − I₃) − H<sub>f</sub> on hadrons; k ≡ β (mod 2). Until then A3 item 5's baryon clause acts on the classified B (IMPORT). <b>n2.</b> I₃, S, C, B′, T as readings of the Geometry (the flavour space to build; I₃ has room on the electric modes), so that 3.2 and 3.4 are statements on readings. <b>n3.</b> Why k ≡ B (mod 2) holds on a whole (<code>pattern-spin</code> n1; DEF SP4, "NOT YET SHOWN"). <b>n4.</b> The coefficient t: fixed by a classified whole with T ≠ 0, of which none is on file. <b>n5.</b> What tells a collapse with ΔS = ΔC = ΔB′ = 0 from one that changes them (DEF FL4; the weak mechanism, <code>force-weak-overlap</code>, set aside on the author's word). <b>n6.</b> The negative branch of the packet action (the signed 𝒜<sub>s</sub> admits every integer, G20) and its admission: whether a construction keeps it.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>the conditions of n1</td><td>each from an observation: C-1 to C-3, OC-3, 3.2</td><td>a test any candidate must pass</td><td>a candidate could be named with no test</td></tr>
+<tr><td>A3 item 5 on the classified B</td><td>AXIOM acting on an IMPORT</td><td>the observed balances are kept</td><td>no keeping of B at all</td></tr>
+</table>
+<p class="carried">Each is a task for the mathematics or for an observation, with its holder in <a href="#s7-4">7.4</a>. The catalog was searched for each (7.4).</p></div>
+</section>
+<section id="s4">
+<h2>4. The Lean proof chain</h2>
+<p>The main line of the logic, point by point: the observations (3.1) are constraint checks with no Lean of their own beyond the read-backs; the identity (3.2) is a kernel check on the roster; the keeping on every history (3.3) is card C1 on the conservation axiom and the phase map; the separate readings (3.4) are card C2, pure algebra; the decision test (3.5, 3.10) is one general equivalence already proved; the whole numbers (3.6) are Mathlib's topology, the whole-turn theorem and two spin identities; the events (3.7) and the proton's endpoints (3.8) are called at their holders. This document holds two cards; their full statements are in <a href="#appxC">Appendix C</a>.</p>
+
+<div class="fn-card" id="card-c1"><h3>4.3 · Card C1 · <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>history_total_kept</code></a> (with its converse <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>history_total_kept_iff</code></a>)</h3><dl>
+<dt>Inputs (what Lean takes as given)</dt><dd>n; q : Fin n → ℝ; a relation Occurs and a set Conserved, with hax : Conservation Occurs Conserved (A3 item 5, AXIOM) and hq : Conserved q; N; a history b : ℕ → (Fin n → ℂ) with, for every i &lt; N, (∃ θ, b (i+1) = phaseMap θ (b i)) ∨ Occurs (b i) (b (i+1)).</dd>
+<dt>Output (what is proved)</dt><dd><code>weightedTotal q (b N) = weightedTotal q (b 0)</code>; and, for every q and relation, kept on every finite history ⟺ kept on every phase step and every occurring step.</dd>
+<dt>Pseudo code</dt><dd>1 the two totals (<code>wtotal</code> of the axiom's file, <code>weightedTotal</code> of the keeping file) unfold to the same finite sum; 2 induction on N: a free step by <code class="np">weightedTotal_phaseMap</code>, a collapse by hax q hq; 3 the converse by histories of one step.</dd>
+<dt>Test</dt><dd>N = 1 returns each step's theorem (<a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>history_one_roll</code></a>, on ROLLS-OCCUR at the input); the negative control <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>history_mixed_control</code></a>, from <code class="np">mixed_every_whole_outcome_changes</code>: a collapse from a mixed input to whole shares changes a face's total, so that total cannot be among the kept ones and the hypothesis hq is needed; a member with a nonzero kept total and an occurring collapse exists, so the statement is not empty (the check's K1).</dd>
+<dt>Status</dt><dd><span class="pill sc">PROVED IN SCRATCH</span>: drafted, compiled on the three standard axioms, independently checked (AGREE AFTER CORRECTION; the corrections, words and named premises, are in the draft); not frozen; its home is one file beside <code>collapse-decay</code>'s D-6, of which it is the history form.</dd></dl></div>
+
+<div class="fn-card" id="card-c2"><h3>4.4 · Card C2 · <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>separate_readings_match</code></a></h3><dl>
+<dt>Inputs</dt><dd>x, i, β, h, d : ℝ; for the parity clause β, h, m : ℤ with 2i = m and a match; for the family clause a finite type K with readings X, I and doubled readings M : K → ℤ stepping by even integers.</dd>
+<dt>Output</dt><dd>(1) the residual at x + d is the residual plus 2d; (2) residual zero ⟺ x = i + (β + h)/2; (3) on a match, x ∈ ℤ ⟺ m + β + h even; (4) in the family, the charge of any member is whole exactly when every member's is.</dd>
+<dt>Pseudo code</dt><dd>(1), (2) by <code>ring</code> and linear arithmetic; (3) from (2) by doubling; (4) from (3) at each member and the even step.</dd>
+<dt>Test</dt><dd>with x free, (1) reaches every residual (<a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>reach_residual</code></a>); the 41 names satisfy (3) (<a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>roster_parity</code></a>); recomputed by the check on 500 exact cases.</dd>
+<dt>Status</dt><dd><span class="pill sc">PROVED IN SCRATCH</span>: drafted, compiled, independently checked (AGREE); not frozen.</dd></dl></div>
+
+<h3>The statements called, by point</h3>
+<div class="fn-card called"><dl>
+<dt>3.2</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L222"><code>classified_residual</code></a> <span class="pill fixed">PROVED, PUBLIC</span>: on all 41 names 2Q = 2I₃ + B + S + C + B′, by the kernel; <code class="np">roster_residual</code> <span class="pill np">PROVED, NOT PUBLIC</span> cites it; <code class="np">multiplet</code> <span class="pill np">PROVED, NOT PUBLIC</span>.</dd>
+<dt>3.3</dt><dd><code class="np">weightedTotal_phaseMap</code> <span class="pill np">PROVED, NOT PUBLIC</span>: every modal total is kept by the phase map; <code class="np">separate_totals_kept</code> <span class="pill np">PROVED, NOT PUBLIC</span>: so on each space separately; <code class="np">collapse_keeps_of_conservation</code> <span class="pill np">PROVED, NOT PUBLIC</span>: the axiom keeps every kept total on every roll (general in n; on <code>Roll</code>; retired as physics where C1 uses the axiom on Occurs instead).</dd>
+<dt>3.5, 3.10</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L462"><code>factors_on_fibres</code></a> <span class="pill fixed">PROVED, PUBLIC</span>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L480"><code>common_neutral_no_function</code></a> <span class="pill fixed">PROVED, PUBLIC</span>; <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>modal_room_general</code></a> <span class="pill sc">PROVED IN SCRATCH</span>.</dd>
+<dt>3.6</dt><dd>Mathlib's <code>IsPreconnected.constant</code>, <code>Convex.isPreconnected</code>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>wave_exists_iff_wholeTurn</code></a> <span class="pill fixed">PROVED, PUBLIC</span>; <code class="np">net_count_integrality</code> <span class="pill np">PROVED, NOT PUBLIC</span>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L541"><code>spin_character_parity</code></a> <span class="pill fixed">PROVED, PUBLIC</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L549"><code>spin_degree_lattice</code></a> <span class="pill fixed">PROVED, PUBLIC</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L377"><code>roster_spin_parity</code></a> <span class="pill fixed">PROVED, PUBLIC</span>.</dd>
+<dt>3.7</dt><dd><a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>decay_totals_of_conservation</code></a> <span class="pill sc">PROVED IN SCRATCH</span> (D-6, held by <code>collapse-decay</code>); <code class="np">decay_totals_kept</code> <span class="pill np">PROVED, NOT PUBLIC</span>; instances <code class="np">capture_balances</code>, <code class="np">encounter_counts</code>, <code class="np">branch_residual</code>.</dd>
+<dt>3.8</dt><dd><code class="np">proton_endpoint</code> <span class="pill np">PROVED, NOT PUBLIC</span>; <a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>no_outcome_without_totals</code></a> <span class="pill sc">PROVED IN SCRATCH</span> (D-2, held by <code>collapse-decay</code>).</dd>
+</dl></div>
+</section>
+<section id="s5">
+<h2>5. The Lean proofs, links and status</h2>
+<p>Status words: <span class="pill fixed">PROVED, PUBLIC</span> proved and in the public repository <code>particle-reconstruction-lean-proofs</code> at tag v1.2.0 (linked to its line); <span class="pill np">PROVED, NOT PUBLIC</span> proved in the local Lean root, not public (named, not linked); <span class="pill sc">PROVED IN SCRATCH</span> drafted, compiled on the three standard axioms and independently checked, not frozen and not placed (linked to the working copy in the index repository); <span class="pill df">DEFINITION</span>. The class column is the SPEC's gate table.</p>
+<table id="s5-table"><tr><th>Point</th><th>Statement</th><th>Where</th><th>Status</th><th>Class</th><th>Note</th></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L222"><code>classified_residual</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L222"><code>Patterns/Finite/Roster.lean</code>, line 222</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>CONSTRAINT CHECK</td><td>the library&#x27;s read-back on the 41 names; the one holder of this check (routed here)</td></tr>
+<tr><td>3.2</td><td><code class="np">roster_residual</code></td><td><code>quarks/Quarks/Up/Wholes.lean</code>, line 82 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>cited at its holder</td><td>quark-up&#x27;s; cites classified_residual</td></tr>
+<tr><td>3.2</td><td><code class="np">multiplet</code></td><td><code>quarks/Quarks/Up/Wholes.lean</code>, line 102 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>CONSTRAINT CHECK</td><td>quark-up&#x27;s read-back on three named families</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>history_total_kept_iff</code></a></td><td><a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>docs/general-batch-2/codex_draft/GeneralBatch2.lean</code></a>, line 888 (index repository, working copy)</td><td><span class="pill sc">PROVED IN SCRATCH</span></td><td>GENERAL, held here</td><td>card C1, the converse, every N</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>history_total_kept</code></a></td><td><a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>docs/general-batch-2/codex_draft/GeneralBatch2.lean</code></a>, line 921 (index repository, working copy)</td><td><span class="pill sc">PROVED IN SCRATCH</span></td><td>GENERAL, held here</td><td>card C1</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>history_one_roll</code></a></td><td><a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>docs/general-batch-2/codex_draft/GeneralBatch2.lean</code></a>, line 931 (index repository, working copy)</td><td><span class="pill sc">PROVED IN SCRATCH</span></td><td>the card&#x27;s test (general)</td><td>card C1&#x27;s one-roll test (N = 1)</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>history_mixed_control</code></a></td><td><a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>docs/general-batch-2/codex_draft/GeneralBatch2.lean</code></a>, line 943 (index repository, working copy)</td><td><span class="pill sc">PROVED IN SCRATCH</span></td><td>the card&#x27;s test (general)</td><td>card C1&#x27;s negative control</td></tr>
+<tr><td>3.3</td><td><code class="np">weightedTotal_phaseMap</code></td><td><code>collapse/collapse-from-observation/CollapseFromObservation/TotalsKept.lean</code>, line 165 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>general, finite modes: C1&#x27;s free step</td></tr>
+<tr><td>3.3</td><td><code class="np">separate_totals_kept</code></td><td><code>collapse/collapse-from-observation/CollapseFromObservation/TotalsKept.lean</code>, line 187 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>the same, on each space separately</td></tr>
+<tr><td>3.3</td><td><code class="np">collapse_keeps_of_conservation</code></td><td><code>collapse/collapse-from-observation/CollapseFromObservation/ConservationAxiom.lean</code>, line 90 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>general in n, on Roll; C1 uses the axiom on Occurs instead</td></tr>
+<tr><td>3.3</td><td><code class="np">mixed_every_whole_outcome_changes</code></td><td><code>collapse/collapse-from-observation/CollapseFromObservation/CollapseAxiom.lean</code>, line 427 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>used by C1&#x27;s negative control</td></tr>
+<tr><td>3.4</td><td><a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>separate_readings_match</code></a></td><td><a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>docs/general-batch-1/codex_draft/GeneralBatch1.lean</code></a>, line 745 (index repository, working copy)</td><td><span class="pill sc">PROVED IN SCRATCH</span></td><td>GENERAL, held here</td><td>card C2</td></tr>
+<tr><td>3.4</td><td><a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>reach_residual</code></a></td><td><a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>docs/general-batch-1/codex_draft/GeneralBatch1.lean</code></a>, line 776 (index repository, working copy)</td><td><span class="pill sc">PROVED IN SCRATCH</span></td><td>INSTANCE</td><td>instance of C2 (1): every residual reached by x alone</td></tr>
+<tr><td>3.4</td><td><a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>roster_parity</code></a></td><td><a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>docs/general-batch-1/codex_draft/GeneralBatch1.lean</code></a>, line 787 (index repository, working copy)</td><td><span class="pill sc">PROVED IN SCRATCH</span></td><td>CONSTRAINT CHECK</td><td>instance of C2 (3) on the 41 names: a constraint check</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L462"><code>factors_on_fibres</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L462"><code>Patterns/Finite/Algebra.lean</code>, line 462</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>general; attr-standing-waves 3.8 holds it, its C5 a call</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L480"><code>common_neutral_no_function</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L480"><code>Patterns/Finite/Algebra.lean</code>, line 480</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>INSTANCE</td><td>pattern-colour&#x27;s instance of 3.5 (n, pi0, nbar)</td></tr>
+<tr><td>3.5</td><td><a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>modal_room_general</code></a></td><td><a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>docs/general-batch-1/codex_draft/GeneralBatch1.lean</code></a>, line 261 (index repository, working copy)</td><td><span class="pill sc">PROVED IN SCRATCH</span></td><td>called (held elsewhere)</td><td>attr-antiparticle C3, held there: the room</td></tr>
+<tr><td>3.6</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>wave_exists_iff_wholeTurn</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 219</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>K1: the whole-turn theorem of the standing-wave axiom</td></tr>
+<tr><td>3.6</td><td><code class="np">net_count_integrality</code></td><td><code>particle-patterns/ParticlePatterns/Composition.lean</code>, line 82 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>quark-attributes&#x27;: the one holder of the triality statement</td></tr>
+<tr><td>3.6</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L541"><code>spin_character_parity</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L541"><code>Patterns/Finite/Algebra.lean</code>, line 541</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>pattern-spin 3.7 holds the statement</td></tr>
+<tr><td>3.6</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L549"><code>spin_degree_lattice</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L549"><code>Patterns/Finite/Algebra.lean</code>, line 549</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>the ladder 2j = |k| + 2r (space-spin&#x27;s)</td></tr>
+<tr><td>3.6</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L377"><code>roster_spin_parity</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L377"><code>Patterns/Finite/Roster.lean</code>, line 377</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>CONSTRAINT CHECK</td><td>on the roster&#x27;s measured spins: a constraint check</td></tr>
+<tr><td>3.7</td><td><a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>decay_totals_of_conservation</code></a></td><td><a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>docs/collapse-decay/codex_draft/CollapseDecay.lean</code></a>, line 99 (index repository, working copy)</td><td><span class="pill sc">PROVED IN SCRATCH</span></td><td>called (held elsewhere)</td><td>collapse-decay D-6, held there</td></tr>
+<tr><td>3.7</td><td><code class="np">decay_totals_kept</code></td><td><code>collapse/collapse-from-observation/CollapseFromObservation/TotalsKept.lean</code>, line 228 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>D-6 in the phase-map form</td></tr>
+<tr><td>3.7</td><td><code class="np">capture_balances</code></td><td><code>quarks/Quarks/Up/Wholes.lean</code>, line 289 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE</td><td>quark-up&#x27;s class C read-back: an instance of 3.7</td></tr>
+<tr><td>3.7</td><td><code class="np">encounter_counts</code></td><td><code>quarks/Quarks/Up/Wholes.lean</code>, line 422 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE</td><td>quark-up&#x27;s class C read-back: an instance of 3.2 and 3.7</td></tr>
+<tr><td>3.7</td><td><code class="np">branch_residual</code></td><td><code>quarks/Quarks/Up/Wholes.lean</code>, line 278 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE</td><td>quark-up&#x27;s class C read-back: an instance of 3.7</td></tr>
+<tr><td>3.8</td><td><code class="np">proton_endpoint</code></td><td><code>quarks/Quarks/Up/Wholes.lean</code>, line 387 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>quark-up 3.8 holds it; general in n</td></tr>
+<tr><td>3.8</td><td><a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>no_outcome_without_totals</code></a></td><td><a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>docs/collapse-decay/codex_draft/CollapseDecay.lean</code></a>, line 175 (index repository, working copy)</td><td><span class="pill sc">PROVED IN SCRATCH</span></td><td>called (held elsewhere)</td><td>collapse-decay D-2 for any set of options, held there</td></tr>
+</table>
+<h3>The gaps, and the plan to close each</h3>
+<div class="blk"><ol>
+<li><b>C1 and C2: freeze, then place.</b> Both are proved in scratch. The author holds every proof until all waves of articles are built; then one batch: the minimum-chain audit (on the SPEC's gate, each serves a stated claim and the search G2 found nothing on file that carries it; the audit gives its own verdict; C1 is register row R214), the freeze, the check, and the placement (C1 in one file beside <code>collapse-decay</code>'s D-6; C2 in <code>Patterns.Finite</code> beside <code>Algebra</code>).</li>
+<li><b>The statements held elsewhere and proved in scratch</b> (<a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>decay_totals_of_conservation</code></a>, <a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>no_outcome_without_totals</code></a>, <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>modal_room_general</code></a>): placed by their holders in the same batch (register rows R132 and R224 for the first two).</li>
+<li><b>Not public:</b> the patterns root's statements (the keeping files, the composition file, the up quark's wholes) go public with the next version of the public repository; nothing on this page changes then but the links.</li>
+<li><b>The physics derivation</b> of 3.2 to 3.8 in the general class (owed item a1, DERIVE-BNC, then its check), and one short physics derivation for each of C1 and C2 (a9). None exists yet.</li>
+<li><b>The numbers</b> (owed item a3): the 41 residuals and the coefficient solve, the two partner predictions, the event balances of 3.2 and 3.7, the parity of 2I₃ + B + H<sub>f</sub> on each row, recomputed exactly; the three search limits and the three nuclear spins read at their sources, with units and confidence levels.</li>
+<li><b>The population</b> (owed item a4): the earlier page's rows against census edition 5 and the roster's 41 names; which one carries.</li>
+</ol></div>
+</section>
+<section id="s6">
+<h2>6. Definitions</h2>
+<dl class="dep">
+<dt>Whole</dt><dd>An observed particle or nucleus taken as one standing wave, prepared and observed as such (the author's "just what is observed"); its parts, if any, are read afterwards on each space. Wholes are disjoint when they are separated; a reading of several disjoint wholes is the sum of their readings (P01, DEFINITION).</dd>
+<dt>Baryon number B (classified)</dt><dd>The signed value the classifications give a whole: +1 for each baryon, −1 for each antibaryon, 0 for each meson and lepton, a nucleus taken once with its nucleon number; added over disjoint wholes (IMPORT for the values, DEFINITION for the adding). A reading of the Geometry carrying it is n1.</dd>
+<dt>Q, I₃, S, C, B′, T, H<sub>f</sub>, Y<sub>h</sub></dt><dd>Q = q/e, the charge in units of the proton's (QD2, DECISION); I₃ the isospin position; S, C, B′, T strangeness, charm, bottomness, topness (IMPORT classifications); H<sub>f</sub> := S + C + B′ + T; Y<sub>h</sub> := B + H<sub>f</sub>.</dd>
+<dt>The residual D</dt><dd>For exported readings x, i, β, h: D := 2(x − i) − β − h. On a classified whole, D<sub>h</sub> := 2Q − 2I₃ − B − S − C − B′ − tT.</dd>
+<dt>Classified domain</dt><dd>The 41 names of the library's roster, each with its charge and signed vector (2I₃, B, S, C, B′); no name has T ≠ 0.</dd>
+<dt>Kept total</dt><dd>For a reading q : Fin n → ℝ on n modes and a wave b : Fin n → ℂ: Σ<sub>j</sub> q<sub>j</sub>|b<sub>j</sub>|² (<code>weightedTotal</code>, <code>wtotal</code>: one finite sum). "Kept" means equal before and after.</dd>
+<dt>Occurs, Conserved, Conservation</dt><dd>Occurs b c: the collapse of b can have the outcome c in nature. Conserved q: q is a kept reading. Conservation Occurs Conserved: for every q with Conserved q and every b, c with Occurs b c, the total of q at c equals that at b (A3 item 5, as a hypothesis).</dd>
+<dt>Phase map; free step</dt><dd>(phaseMap θ b)<sub>j</sub> = e<sup>iθ<sub>j</sub></sup> b<sub>j</sub>: each mode's coefficient turns its own phase; between collapses the wave moves by such maps (GEO-X-20).</dd>
+<dt>History</dt><dd>A finite sequence b<sub>0</sub>, …, b<sub>N</sub> of waves on finitely many modes whose every step is a phase map or an occurring collapse.</dd>
+<dt>Exported reading</dt><dd>A number a space gives of a whole's wave on that space, which can be compared with other spaces' numbers without the spaces being merged.</dd>
+<dt>Carries, fibres, separating pair</dt><dd>A reading R carries a value B when B = f ∘ R for some f; the fibres of R are the sets of wholes that share a value of R; a separating pair is two preparations equal in every existing reading and different in B.</dd>
+<dt>Room</dt><dd>A reading has room for B when B's values can be put on it (as labels realized on modes); room is not a derivation, since any additive labels are realized.</dd>
+<dt>Admission</dt><dd>A wave exists exactly when one trip round its turn multiplies it by a whole turn: e<sup>2πiJ/s</sup> = 1 ⟺ J ∈ sℤ (the standing-wave axiom); the admitted waves of space a are 𝒜<sub>a</sub>.</dd>
+<dt>D-SPACE, D-JOINT</dt><dd>D-SPACE: each space's own whole-turn test; D-JOINT: the test on the product of the spaces' turns. Which is physical is not yet understood (EP-12).</dd>
+<dt>Connection; admission as a placement</dt><dd>The places where readings of separate spaces can be matched: at a connection (a relation between exported readings) or at admission (the whole's test of which combinations exist).</dd>
+<dt>Winding k; spin j</dt><dd>On a single-sector spin wave of bidegree (p, q): k = q − p, 2j = p + q.</dd>
+<dt>Packet number n</dt><dd>n = 𝒜<sub>s</sub>/s, the spin packet's action in whole units.</dd>
+<dt>B<sub>rec</sub></dt><dd>The reading at a connection 2(Q − I₃) − H<sub>f</sub>, defined on hadrons.</dd>
+<dt>Closed event; endpoint</dt><dd>A collapse with every participant on both sides named; an endpoint of a decay is an outcome the event admits. The decay-endpoint set of a whole is the set of its endpoints other than the whole itself, unchanged.</dd>
+<dt>ROLLS-OCCUR at b; DAUGHTER-PARTITION</dt><dd>ROLLS-OCCUR at b: every roll the dice allows from b occurs (registry 2.1's first clause, UNTRACED as a formalization). DAUGHTER-PARTITION: each outgoing mode belongs to one outgoing whole (UNTRACED).</dd>
+</dl>
+</section>
+<section id="s7">
+<h2>7. Everything else</h2>
+
+<div class="blk" id="s7-1"><h3>7.1 The derivation in outline, with its carriers</h3>
+<ol>
+<li>Write down what is observed (3.1): C-1 to C-5, each OBSERVED, its classifications IMPORT. Carrier: the observations OC-1, OC-3, OC-4, OC-6, OC-10; C-5 at <code>pattern-charge</code> 3.8.</li>
+<li>Check the hadron identity on the classified domain (3.2). Carrier: <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L222"><code>classified_residual</code></a>.</li>
+<li>Keep every kept total on every history (3.3), from the axiom at each collapse and the phase map between collapses. Carrier: card C1.</li>
+<li>Show the identity is a relation between exported numbers that the charge wave alone can meet (3.4). Carrier: card C2; the integrality of complete wholes at <code>pattern-charge</code> 3.2.</li>
+<li>Test every candidate reading for baryon number by the fibres (3.5). Carrier: <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L462"><code>factors_on_fibres</code></a>; the room at <code>attr-antiparticle</code> 3.10.</li>
+<li>Test the whole numbers on file (3.6). Carriers: Mathlib; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>wave_exists_iff_wholeTurn</code></a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L541"><code>spin_character_parity</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L549"><code>spin_degree_lattice</code></a>; <code class="np">weightedTotal_phaseMap</code>.</li>
+<li>Place the tests in the steps of the construction (3.7, 3.8). Carriers: <code>collapse-decay</code> D-6 and D-2; <code>collapse-fusion</code> 3.4; <code class="np">proton_endpoint</code>; <code>unify-strong</code> A.4, B.2.</li>
+<li>Write how the decision would be made, and what is not yet understood (3.10, 3.11).</li>
+</ol>
+<p>The physics derivation of steps 2 to 7 in the general class is owed (a1); this page cites each step at its carrier.</p></div>
+
+<div class="blk" id="s7-2"><h3>7.2 The common specific cases</h3>
+<p>The author (3 December 2026): “We can create a list of common, specific cases. Each item on the list can have a one sentence explanation of how this specific case has been solved by the general case.” Each item below is an instance by observation of a general result; none is a proof of its own, and each uses the classified values (IMPORT).</p>
+<ul class="cases">
+<li><b>Charge alone.</b> The neutron and the neutral pion share Q = 0 with B = 1 and 0, so by 3.5 no function of charge is B.</li>
+<li><b>The spin's full-turn sign.</b> The proton and the antiproton share the odd sign with B = +1 and −1, so by 3.5 no function of the sign is B.</li>
+<li><b>The colour neutral reading.</b> The neutron, the neutral pion and the antineutron on one occupied J = 0 wave have B = 1, 0, −1, so by 3.5 no function of that reading is B (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L480"><code>common_neutral_no_function</code></a>, <code>pattern-colour</code>'s instance).</li>
+<li><b>The whole flavour list.</b> The neutron and the antiproton share (I, I₃, S, C, B′, T) = (1/2, −1/2, 0, 0, 0, 0) with B = +1 and −1, so by 3.5 a flavour construction must export a further property that tells them apart.</li>
+<li><b>The winding k = B.</b> Helium-3 and helium-4 have j below |B|/2, so by 3.6 (iii) k = B is excluded; the deuteron passes.</li>
+<li><b>The packet number n = B.</b> n takes no value −1, so by 3.6 (iv) it is not B; read by the same packet, a lepton of spin one half (on that identification) would give B = 1 against its classified 0.</li>
+<li><b>A reading at a connection, B<sub>rec</sub> = 2(Q − I₃) − H<sub>f</sub>.</b> It returns the classified B on the hadron domain by 3.2; on observed hadron events it is kept only because the classified B is (3.2's subtraction), its terms H<sub>f</sub> and I₃ are not kept totals one by one (C-4), and it is defined on hadrons only, so it waits on n2.</li>
+<li><b>The electric modal room.</b> Any additive labels are realized (3.5), so room decides nothing.</li>
+<li><b>Λ⁰ → pπ⁻.</b> 2(ΔQ − ΔI₃) = 2(0 + 1/2) = 1 = ΔB + ΔH<sub>f</sub> = 0 + 1: the event form of 3.2; and the daughters carry the parent's B = 1 (3.7).</li>
+<li><b>D⁰ → K⁻π⁺.</b> 2(ΔQ − ΔI₃) = 2(0 − 1) = −2 = ΔB + ΔH<sub>f</sub> = 0 − 2: the event form of 3.2 in a weak channel, where S and C change (C-4).</li>
+<li><b>p n → d γ.</b> B: 1 + 1 = 2 on the sole product, Q: 1 + 0 = 1, and the deuteron's (−1)<sup>2j</sup> = (−1)<sup>B</sup>: the fusion form of 3.7 (<code class="np">capture_balances</code>).</li>
+<li><b>π⁺p → Δ⁺⁺.</b> Q: 1 + 1 = 2, B: 0 + 1 = 1, 2I₃: 2 + 1 = 3, and D = 0 on the product: 3.2 and 3.7 (<code class="np">encounter_counts</code>).</li>
+<li><b>The free proton.</b> With ΣB kept and no whole of nonzero B below its rest energy, its decay-endpoint set is empty by 3.8.</li>
+<li><b>The three light nuclei.</b> ²H, ³He, ⁴He with (B, j) = (2, 1), (3, 1/2), (4, 0) give (−1)<sup>2j</sup> = (−1)<sup>B</sup> = +1, −1, +1: C-3 holds on each.</li>
+<li><b>The two predicted partners.</b> A doubly charmed baryon with Q = +1 and a neutral partner of P<sub>c</sub>(4312) are what 3.2 gives on assigned doublets: tests, not observed offsets.</li>
+</ul></div>
+
+<div class="blk" id="s7-3"><h3>7.3 How the decision would be made</h3>
+<p>The author (2 December 2026): “We need to "know how to make the decision". We don't need to make the decision.” As axiom A2 has it, the seven spaces carry one attribute each and baryon number is none of them; A2's footnote allows a change of basis. The author (1 December 2026): “We can also say that after we finish, we can investigate a change of basis set (I think this is a linear algebra concept), but the math is much easier to do it this way.” The three placements and the test are 3.10. Applied to the readings as built, no built reading carries B and no new space is shown to be needed; the test decides once a construction gives each tagged whole its wave. <code>attr-antiparticle</code>'s decision section holds the same test for its five signs.</p></div>
+
+<div class="blk" id="s7-4"><h3>7.4 What is not yet understood, with holders</h3>
+<table><tr><th>Item</th><th>What</th><th>Holder</th><th>Searched</th></tr>
+<tr><td>n1</td><td>which reading of the Geometry carries baryon number (the conditions of 3.11); until then A3 item 5's baryon clause acts on the classified B</td><td>this document (a1), then whichever document names the reading</td><td>the catalog, "which reading of the geometry carries baryon number signed whole-state reading": nearest the author's words of 26 November and this document's earlier memory note; no candidate</td></tr>
+<tr><td>n2</td><td>I₃, S, C, B′, T as readings of the Geometry</td><td><code>space-flavour</code>, <code>pattern-flavour</code></td><td>the SPEC's search</td></tr>
+<tr><td>n3</td><td>why a whole's winding follows its baryon number</td><td><code>pattern-spin</code> n1</td><td>the SPEC's search</td></tr>
+<tr><td>n4</td><td>the coefficient of topness</td><td>an observation (a classified whole with T ≠ 0)</td><td>the catalog: none on file</td></tr>
+<tr><td>n5</td><td>what tells a collapse that keeps the signed flavours from one that changes them</td><td><code>force-weak-overlap</code> (the weak mechanism, set aside on the author's word)</td><td>the SPEC's search</td></tr>
+<tr><td>n6</td><td>the negative branch of the packet action and its admission</td><td><code>space-spin</code>, <code>pattern-spin</code></td><td>the SPEC's search</td></tr>
+</table></div>
+
+<div class="blk" id="s7-5"><h3>7.5 The premise table</h3>
+<table><tr><th>Premise</th><th>Label</th><th>Used in</th><th>Kind; could Granularity or the Collapse carry it?</th></tr>
+<tr><td>A3 item 5: charge and the signed baryon number kept in every collapse</td><td>AXIOM (OC-3 its observation)</td><td>3.3, 3.7, 3.8</td><td>JUST IS candidate; the Collapse obeys it (registry 2.1: the Collapse moves content and never removes it)</td></tr>
+<tr><td>A3.1, the complete amount of energy, one observer's units</td><td>AXIOM</td><td>3.8</td><td>JUST IS candidate; the Collapse obeys it</td></tr>
+<tr><td>A3.4, every change at once</td><td>AXIOM (Document 5's derivation on its hypothesis)</td><td>E4</td><td>DERIVABLE on Document 5's hypothesis; the Collapse acts at all times (registry 2.3)</td></tr>
+<tr><td>The standing-wave axiom</td><td>AXIOM</td><td>3.4, 3.6 (ii)</td><td>JUST IS candidate (the author: provable "with geometry", a HINT); Granularity is this test</td></tr>
+<tr><td>A2, one internal space per attribute</td><td>AXIOM (an assumption by its footnote)</td><td>3.10</td><td>JUST IS for the attributes (registry 1.1 to 1.7); the basis is a choice; the Collapse's "no finer than an internal space" (registry 2.2) is where the basis becomes physics</td></tr>
+<tr><td>C-LIFT</td><td>AXIOM</td><td>3.6 (ii)</td><td>JUST IS candidate; Granularity (whole turns)</td></tr>
+<tr><td>Free evolution as a phase map (GEO-X-20; each Form selected)</td><td>UNTRACED</td><td>3.3, 3.6 (iv)</td><td>DERIVABLE from each Form's free equation; the Geometry</td></tr>
+<tr><td>The centre-shift reading of the same map</td><td>UNTRACED as a general law</td><td>3.3 (covered: C1 holds for every θ)</td><td>DERIVABLE candidate; the Collapse acting at all times could carry it (candidate)</td></tr>
+<tr><td>ATTR-READ: baryon number a total of mode shares</td><td>UNTRACED</td><td>3.3, 3.7</td><td>DERIVABLE candidate (n1); the separating-pair OBSERVATION decides; Granularity (which modes a whole admits) or the Collapse (what a tagging registers): candidates</td></tr>
+<tr><td>ROLLS-OCCUR at the collapsing wave</td><td>UNTRACED as a formalization</td><td>3.7</td><td>JUST IS (registry 2.1, first clause); the Collapse</td></tr>
+<tr><td>DAUGHTER-PARTITION, COLLAPSE-FORM</td><td>UNTRACED</td><td>3.7</td><td>DERIVABLE candidate; the Collapse (how its outgoing wholes are read; its workings out of scope)</td></tr>
+<tr><td>OC-1, OC-3, OC-4, OC-6, OC-10</td><td>OBSERVED</td><td>3.1 and every check</td><td>OBSERVATION; no</td></tr>
+<tr><td>The classifications B, I, I₃, S, C, B′, T</td><td>IMPORT</td><td>3.1, 3.2, 3.4, 7.2</td><td>IMPORT until n1 and n2; Granularity (the flavour closing) a candidate for n2</td></tr>
+<tr><td>The roster's rows (AS-P11)</td><td>UNTRACED until traced (a4)</td><td>3.2, 3.4</td><td>IMPORT; no</td></tr>
+<tr><td>The three search limits</td><td>IMPORT (experimental inferences)</td><td>3.1</td><td>IMPORT; no</td></tr>
+<tr><td>The nuclear spins (NUBASE2020)</td><td>IMPORT (an evaluation)</td><td>3.6 (iii)</td><td>OBSERVATION through an evaluation; no</td></tr>
+<tr><td>The electric Form (SEL-01)</td><td>SELECTED</td><td>3.4, 3.5</td><td>DERIVABLE candidate (<code>select_form</code>); the Geometry</td></tr>
+<tr><td>q = κJ; QD2</td><td>DEFINITION; DECISION</td><td>3.4</td><td>DEFINITION; DECISION; no</td></tr>
+<tr><td>Δ = κ<sub>Q</sub>ħ</td><td>UNTRACED</td><td>3.4</td><td>DERIVABLE candidate; Granularity (the least return) with the electric Form</td></tr>
+<tr><td>D-SPACE (or D-JOINT)</td><td>not yet understood (EP-12)</td><td>3.4, 3.7</td><td>DERIVABLE from what the Collapse acts on (registry 2.2), or OBSERVATION decides; the Collapse</td></tr>
+<tr><td>Equation (1), κJ<sub>*</sub> = e/2; the labels' identification (AS-P11)</td><td>UNTRACED</td><td>3.5</td><td>DERIVABLE candidate; no route on file</td></tr>
+<tr><td>The spin Form, M1</td><td>UNTRACED</td><td>3.6 (iii)</td><td>DERIVABLE candidate; Granularity (the doublet's whole turns)</td></tr>
+<tr><td>Each Form's set of free waves convex</td><td>electric: HINT (the earlier page's A05); the others to check</td><td>3.6 (i)</td><td>DERIVABLE (from each free equation); the Geometry</td></tr>
+<tr><td>The positive branch of the packet</td><td>the earlier constructions keep only it (n6)</td><td>3.6 (iv)</td><td>DERIVABLE candidate; Granularity (whether the negative branch is admitted)</td></tr>
+<tr><td>The thirds dictionary BN-E15</td><td>IMPORT (comparison)</td><td>3.6 (ii)</td><td>IMPORT; no</td></tr>
+<tr><td>The energy ordering of the wholes</td><td>IMPORT (measured)</td><td>3.8</td><td>OBSERVATION; no</td></tr>
+<tr><td>P01, adding over disjoint wholes</td><td>DEFINITION</td><td>3.2, 3.7</td><td>DEFINITION; no</td></tr>
+<tr><td>The pairing between two spaces (GEO-X-17)</td><td>not yet defined</td><td>3.10 (ii)</td><td>DERIVABLE candidate; the Geometry</td></tr>
+<tr><td>The same clock for every part of a whole</td><td>HINT (the author, 30 November 2026); GEO-C-5 missing; the same T for every space (K5, A3.4)</td><td>3.3 (a named observer's clock)</td><td>DERIVABLE candidate from every part being at the same place in M3,1; the Geometry</td></tr>
+<tr><td>The strong and weak dictionaries; the Standard Model's premises</td><td>IMPORT (comparison only)</td><td>E1 to E3, 3.9</td><td>IMPORT; no</td></tr>
+</table>
+<p class="small">Unreviewed laws and imports the page rests on: the classifications and the roster's rows (IMPORT, UNTRACED), the search limits and nuclear spins (IMPORT), ATTR-READ, ROLLS-OCCUR, DAUGHTER-PARTITION, free evolution as a phase map, Δ = κ<sub>Q</sub>ħ, equation (1) and M1 (UNTRACED). Nothing rests on the first paper.</p></div>
+
+<div class="blk" id="s7-6"><h3>7.6 The law list</h3>
+<table><tr><th>Law</th><th>Status, and what rests on it</th></tr>
+<tr><td>The hadron identity Q = I₃ + Y<sub>h</sub>/2</td><td>IMPORT as a law; here a constraint check on classifications (3.2). Nothing is derived from it.</td></tr>
+<tr><td>Baryon-number keeping</td><td>AXIOM, A3 item 5, on the author's word, with OC-3 its observation; JUST IS candidate. It acts today on the classified B (n1).</td></tr>
+<tr><td>The Standard Model's accidental symmetry and its vacuum transitions</td><td>IMPORT, comparison only (E1).</td></tr>
+<tr><td>Constituent quarks, colour triplets, confinement</td><td>IMPORT, comparison only (E2).</td></tr>
+<tr><td>The two hypercharge dictionaries</td><td>IMPORT, comparison only (E3, 3.9).</td></tr>
+<tr><td>Search acceptance, background, lifetime and oscillation-time inference</td><td>IMPORT; used only for the reach of the limits (3.1).</td></tr>
+<tr><td>Charge identification from ionization</td><td>UNTRACED at the detector's response; nothing here rests on it.</td></tr>
+<tr><td>A force as the gradient of a pair energy</td><td>Retired from this page: a gradient of a pair energy is an IMPORT; the force is the offset of the density's centre.</td></tr>
+<tr><td>The earlier page's Collapse laws (apparatus, terminal admission, response volumes, phase preparation, trigger, jump)</td><td>Set aside with the Collapse's workings (d1); its common event ordering becomes A3.4.</td></tr>
+<tr><td>Free evolution as a phase map</td><td>UNTRACED; listed for review; 3.3 and 3.6 (iv) rest on it.</td></tr>
+<tr><td>The spin parity regularity (−1)<sup>2J</sup> = (−1)<sup>B</sup></td><td>OBSERVED on measured wholes (C-3); why it holds is n3.</td></tr>
+<tr><td>Flavour kept in strong and electromagnetic channels</td><td>OBSERVED (C-4); what tells the channels apart is n5.</td></tr>
+</table></div>
+
+<div class="blk" id="s7-7"><h3>7.7 The earlier page, and where it said more or less than today's carriers</h3>
+<p>The earlier page, "How the Geometry Obeys the Constraints from Baryon Numbers" (relativity site, Bridge, version v2.1.0, 27 November 2026), is a source of hints. It holds no prose the author approved as wording: it went out under his standing word to publish what had been written. Copied word for word from it: only the author's quotations, each a HINT (Section 1). What becomes of the earlier page is the author's open question B9 (<a href="#s7-10">7.10</a>). For the next version's list (nothing published changes here):</p>
+<ul class="cases">
+<li><b>Said less:</b> baryon-number keeping was a "ROOT PREMISE" on an observed anchor; today it is axiom A3 item 5, with that observation its test, and card C1 carries it to every history.</li>
+<li><b>Said less:</b> "An electric charge lattice, a common internal clock, a common action unit for all attributes and simultaneous collapse of all attributes would each need an additional physical premise." Today the lattice is the standing-wave axiom, one unit ħ is on file (AN-1), and one time for every space is K5 with A3.4; the common clock is a HINT of the author's (30 November 2026), its definition still missing (GEO-C-5).</li>
+<li><b>Said less:</b> the image of the charge reading was every real value; that holds for free solutions, and on the standing-wave axiom an admitted whole's charge is a whole step (3.4), which gives the evenness test the earlier page did not have.</li>
+<li><b>Said less:</b> the matching of separate readings was a sufficiency criterion; card C2 now states it with the parity test.</li>
+<li><b>Said more:</b> the packet number was shown kept at the analyser's event, on a Collapse law that leaves with the Collapse's workings (d1); its event clause is not carried today. Nothing else rested on it: the packet number is excluded as baryon number by its sign alone (3.6 (iv)). Narrowed on the author's word of 1 December 2026, said so here.</li>
+<li><b>Said more:</b> the interval, spin and Granularity premises were IMPORTs from other constructions; today they are SELECTED, UNTRACED or AXIOM at their own labels (7.5).</li>
+<li><b>Retired:</b> its force as the gradient of a pair energy (an EXPLANATION there) and its seven construction steps as a DEFINITION (now <code>build_particle</code>'s steps).</li>
+<li><b>Moved:</b> its thirds arithmetic to <code>quark-up</code> and <code>quark-attributes</code>; its spin tests to <code>pattern-spin</code>; its cancellation energy to <code>pattern-colour</code> and <code>unify-strong</code>; its population of hadron rows waits on a4.</li>
+</ul></div>
+
+<div class="blk" id="s7-8"><h3>7.8 The points of this page and of the SPEC</h3>
+<table class="mapt"><tr><th>Page</th><th>SPEC</th><th>Subject</th></tr>
+<tr><td>2.1, 3.1</td><td>2.1, 3.1</td><td>what is observed</td></tr>
+<tr><td>2.2, 3.2</td><td>2.2, 3.2</td><td>the hadron identity</td></tr>
+<tr><td>2.3, 3.3</td><td>2.4, 3.3</td><td>kept on every history</td></tr>
+<tr><td>2.4, 3.4</td><td>2.5, 3.4</td><td>separate spaces, one constraint</td></tr>
+<tr><td>2.5, 3.5</td><td>2.6, 3.5</td><td>where a baryon reading can come from</td></tr>
+<tr><td>2.6, 3.6</td><td>2.7, 3.6</td><td>whole numbers</td></tr>
+<tr><td>2.7, 3.7</td><td>2.8, 3.7</td><td>wholes and events</td></tr>
+<tr><td>2.8, 3.8</td><td>2.9, 3.8</td><td>the proton's endpoints</td></tr>
+<tr><td>2.9, 3.9</td><td>2.3; the block on established physics, 3</td><td>two hypercharges</td></tr>
+<tr><td>2.10, 3.10</td><td>2.10; "How the decision would be made"</td><td>the decision</td></tr>
+<tr><td>2.11, 3.11</td><td>2.11; n1 to n6</td><td>not yet understood</td></tr>
+</table></div>
+
+<div class="blk" id="s7-9"><h3>7.9 The owed items, with holders</h3>
+<ul class="cases">
+<li><b>a1</b> DERIVE-BNC: the physics derivation of 3.2 to 3.8 in the general class, the common specific cases as instances, n1 to n6 stated exactly; then its independent check. Holder: this document.</li>
+<li><b>a2</b> C1 and C2: drafted and checked in scratch; their freeze, the one check of each frozen statement, and their placement wait on the author's hold of every proof.</li>
+<li><b>a3</b> every number recomputed exactly, and the limits and nuclear spins read at their sources (computation and sources).</li>
+<li><b>a4</b> the population: the earlier page's rows against census edition 5 and the roster's 41 names.</li>
+<li><b>a5 to a8</b> the common specific cases, the decision section, the block on established physics, Sections 1, 2 and 6: written here in first pass from what is on file; their review is to come.</li>
+<li><b>a9</b> one physics derivation each for C1 and C2 (owed); the pictures (drawn here: five pictures and a table).</li>
+<li>Waited on, held elsewhere: <code>attr-antiparticle</code> C3 (<a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>modal_room_general</code></a>), <code>collapse-decay</code> D-6 (<a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>decay_totals_of_conservation</code></a>) and D-2 (<a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>no_outcome_without_totals</code></a>), each proved in scratch, not frozen.</li>
+</ul></div>
+
+<div class="blk" id="s7-10"><h3>7.10 The gate, the author's open questions, and what is set aside</h3>
+<p><b>The gate (G1 to G10).</b> C1: G1 point 3.3; G2 searched (the catalog's free-evolution and keeping items, <code>free_evolution_conserves</code>: single steps only); G3 general (every N, n, q, every history), no form of the outcome; G4 no place; G7 needed for "every history". C2: G1 point 3.4; G2 searched (the up quark's <code>multiplet</code> is a three-family instance; no general statement); G3 general; G7 needed for 3.4. G8: N = 2, S = 0, W = 0, T = 0. The numbers that stay on the page are observations put into general statements (the constraint checks) or labels.</p>
+<p><b>Already with the author and bearing on this page:</b> B9 (what becomes of the earlier Bridge pages; restated in full in the hand-back); A2 of the question list (a distance between the quarks: the binding test of 3.7); A5 (the spin sixths); B15 (the home of "stable": 3.8 uses the definition of 12 November, as <code>collapse-decay</code> does).</p>
+<p><b>Set aside by the author's word.</b> d1, how the Collapse works: the earlier page's analyser event leaves; the totals kept and the odds stay.</p>
+<p class="hint">The author (1 December 2026): “We might want to put a note saying "How collapse works is out of scope of this document".”</p>
+<p>d2, making the decision on the spaces (7.3). d3, worked examples until the theory is complete; none is carried.</p>
+<p class="hint">The author (3 December 2026): “My expectation is we will ONLY include specific toy calculations of worked examples once the thoery is completed.”</p>
+<p>And every proof held until every wave of articles is built (Section 5).</p>
+<p class="hint">The author (6 December 2026): “Let's hold off on any proofs until all waves are built.”</p>
+<p><b>Secondary documents.</b> The earlier page, as a moved page if the author says so (B9); the search sources (Super-Kamiokande 2014 and 2020, ILL, the bulk-matter search) and NUBASE2020 as the evidence page; the hadron and unification files of the older series (hints until rebuilt); the antiparticle page with its check (the room).</p>
+</div>
+</section>
+<section id="appxA">
+<h2>Appendix A. Objections, each with the place that answers it</h2>
+<p>The list of unfounded objections that goes with every check of this page (the standing addition of 6 December 2026). Each objection is written as an objector would put it; the answer names the place on this page.</p>
+<table><tr><th>Objection</th><th>Where it is answered</th></tr>
+<tr><td><p class="obj">"Baryon number is not conserved in the Standard Model, so axiom A3 item 5 says too much."</p></td><td>E1: no observation on file shows a change of the total; the premise's transitions are a prediction, and the burden is on it.</td></tr>
+<tr><td><p class="obj">"The hadron identity comes from quark content, so the page assumes quarks."</p></td><td>3.2 and E2: the identity is checked on wholes (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L222"><code>classified_residual</code></a>), not derived from any quark assignment; the closing statement holds for every signed number of shares.</td></tr>
+<tr><td><p class="obj">"The internal spaces must be combined to get the identity."</p></td><td>3.4 and Picture 3: the identity compares exported numbers; the charge wave alone moves the residual by any step; a match is made at a connection or at admission.</td></tr>
+<tr><td><p class="obj">"A kept whole number can come from continuity, as a topological index."</p></td><td>3.6 (i): on a convex set of free waves every continuous whole-number reading is constant; whole numbers come from admission.</td></tr>
+<tr><td><p class="obj">"The spin's winding is the baryon number."</p></td><td>3.6 (iii) and Picture 5: parity passes, magnitude fails on helium-3 and helium-4.</td></tr>
+<tr><td><p class="obj">"The spin packet's whole number is the baryon number."</p></td><td>3.6 (iv): it has no negative value; an antibaryon has B = −1.</td></tr>
+<tr><td><p class="obj">"The electric modes can carry baryon number, so the Geometry already carries it."</p></td><td>3.5: room passes for any additive labels, so it decides nothing; which reading carries B is n1.</td></tr>
+<tr><td><p class="obj">"Keeping on every history is empty: the hypotheses cannot hold together."</p></td><td>Card C1's test (4.3): a member with a nonzero kept total and an occurring collapse exists; the negative control shows the hypothesis Conserved q is needed.</td></tr>
+<tr><td><p class="obj">"Card C1 assumes how the collapse works, or one form of its outcome."</p></td><td>3.3: it is stated on the relation Occurs; no form of the outcome is used, and nothing about how the Collapse works.</td></tr>
+<tr><td><p class="obj">"The proton's stability is assumed, not shown."</p></td><td>3.8: the empty endpoint set follows, for every number of parts, from the total kept, the energy balance and the measured ordering, each named with its label.</td></tr>
+<tr><td><p class="obj">"The page should choose the space that carries baryon number."</p></td><td>3.10 and 7.3: the test is written; the choice waits on a construction that gives each whole its wave (the author's word of 2 December 2026).</td></tr>
+<tr><td><p class="obj">"A delay of changes at the speed of light changes the totals between the parts of a whole."</p></td><td>E4: every change acts at once (A3.4); the totals are pure numbers, converted by no clock rate.</td></tr>
+<tr><td><p class="obj">"The named hadrons make the results specific."</p></td><td>7.2: each named whole is an instance by observation of a general result; no statement is proved for a named whole.</td></tr>
+</table>
+</section>
+
+<section id="appxB">
+<h2>Appendix B. What is shown, and what is not yet shown</h2>
+<table><tr><th>Shown (with its carrier)</th><th>Not yet shown (with its holder)</th></tr>
+<tr><td>Every kept total is the same at the end of every finite history as at its start, on A3 item 5 and the phase map (card C1, proved in scratch)</td><td>That baryon number is such a total: n1</td></tr>
+<tr><td>The residual moves by 2d when the charge moves by d; a match on whole charges forces 2I₃ + B + H<sub>f</sub> even (card C2, proved in scratch)</td><td>I₃ and H<sub>f</sub> as readings of the Geometry: n2</td></tr>
+<tr><td>A reading carries B exactly when constant on its fibres (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L462"><code>factors_on_fibres</code></a>); four candidates fail on observed pairs</td><td>Which reading carries B: n1; the decision itself is set aside</td></tr>
+<tr><td>No continuous whole-number reading on a convex free set (Mathlib); whole numbers from admission (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>wave_exists_iff_wholeTurn</code></a>)</td><td>Convexity of every Form's free set except the electric one: a1</td></tr>
+<tr><td>2j ≡ k (mod 2), j ≥ |k|/2; k = B excluded by two nuclei</td><td>Why k ≡ B (mod 2): n3</td></tr>
+<tr><td>Every allowed outcome's parts carry the incoming totals (D-6, proved in scratch, held by <code>collapse-decay</code>)</td><td>DAUGHTER-PARTITION and COLLAPSE-FORM from the objects</td></tr>
+<tr><td>The free proton has no decay endpoint, on the kept total and the measured ordering (<code class="np">proton_endpoint</code>)</td><td>The ordering from the Geometry; the home of "stable" (B15)</td></tr>
+<tr><td>The identity on the 41 classified wholes (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L222"><code>classified_residual</code></a>)</td><td>The coefficient of topness: n4; the population: a4</td></tr>
+<tr><td>—</td><td>What tells a flavour-keeping collapse from a changing one: n5; the negative branch of the packet: n6</td></tr>
+</table>
+</section>
+
+<section id="appxC">
+<h2>Appendix C. The Lean statements</h2>
+<p>Each statement copied character for character from its file by the build program (the docstrings are not printed). Public statements link to their line in the public repository at tag v1.2.0; the others name their file and line in the local Lean root or in the index repository's working copies.</p>
+<h3 id="cg-32">Point 3.2 · The hadron identity</h3>
+<div class="card" id="c-classified_residual"><h4><code>classified_residual</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: CONSTRAINT CHECK · the library&#x27;s read-back on the 41 names; the one holder of this check (routed here) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L222"><code>Patterns/Finite/Roster.lean</code>, line 222</a></p><pre class="src">theorem classified_residual : roster.all (fun e =&gt; 2 * e.q == e.r.sum) = true</pre></div>
+<h3 id="cg-33">Point 3.3 · Kept in every collapse, and on every history (card C1)</h3>
+<div class="card" id="c-Step"><h4><code>Step</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: GENERAL, held here · a phase step or an occurring step · <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>docs/general-batch-2/codex_draft/GeneralBatch2.lean</code></a>, line 883 (index repository, working copy)</p><pre class="src">def Step {n : ℕ} (Occurs : (Fin n → ℂ) → (Fin n → ℂ) → Prop) (x y : Fin n → ℂ) :=
+  (∃ θ, y = phaseMap θ x) ∨ Occurs x y</pre></div>
+<div class="card" id="c-history_total_kept_iff"><h4><code>history_total_kept_iff</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · class: GENERAL, held here · card C1, the converse, every N · <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>docs/general-batch-2/codex_draft/GeneralBatch2.lean</code></a>, line 888 (index repository, working copy)</p><pre class="src">theorem history_total_kept_iff {n : ℕ} (q : Fin n → ℝ) (Occurs : (Fin n → ℂ) → (Fin n → ℂ) → Prop) :
+    (∀ N (b : ℕ → Fin n → ℂ), (∀ i &lt; N, Step Occurs (b i) (b (i+1))) →
+      weightedTotal q (b N) = weightedTotal q (b 0)) ↔
+    (∀ x θ, weightedTotal q (phaseMap θ x) = weightedTotal q x) ∧
+    (∀ x y, Occurs x y → weightedTotal q y = weightedTotal q x)</pre></div>
+<div class="card" id="c-history_total_kept"><h4><code>history_total_kept</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · class: GENERAL, held here · card C1 · <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>docs/general-batch-2/codex_draft/GeneralBatch2.lean</code></a>, line 921 (index repository, working copy)</p><pre class="src">theorem history_total_kept {n : ℕ} (q : Fin n → ℝ) (Occurs : (Fin n → ℂ) → (Fin n → ℂ) → Prop)
+    (Conserved : (Fin n → ℝ) → Prop) (hax : Conservation Occurs Conserved) (hq : Conserved q)
+    (N : ℕ) (b : ℕ → Fin n → ℂ) (steps : ∀ i &lt; N, Step Occurs (b i) (b (i+1))) :
+    weightedTotal q (b N) = weightedTotal q (b 0)</pre></div>
+<div class="card" id="c-history_one_roll"><h4><code>history_one_roll</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · class: the card&#x27;s test (general) · card C1&#x27;s one-roll test (N = 1) · <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>docs/general-batch-2/codex_draft/GeneralBatch2.lean</code></a>, line 931 (index repository, working copy)</p><pre class="src">theorem history_one_roll {n : ℕ} (q : Fin n → ℝ) (passes : Fin n → Prop)
+    (Occurs : (Fin n → ℂ) → (Fin n → ℂ) → Prop) (Conserved : (Fin n → ℝ) → Prop)
+    (hax : Conservation Occurs Conserved) (hq : Conserved q) (x y : Fin n → ℂ)
+    (hocc : RollsOccurAt passes Occurs x) (hr : Roll passes x y) :
+    weightedTotal q y = weightedTotal q x ∧ FaceCondition passes q x</pre></div>
+<div class="card" id="c-history_mixed_control"><h4><code>history_mixed_control</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · class: the card&#x27;s test (general) · card C1&#x27;s negative control · <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>docs/general-batch-2/codex_draft/GeneralBatch2.lean</code></a>, line 943 (index repository, working copy)</p><pre class="src">theorem history_mixed_control {n : ℕ} (Occurs : (Fin n → ℂ) → (Fin n → ℂ) → Prop)
+    (Conserved : (Fin n → ℝ) → Prop) (hax : Conservation Occurs Conserved)
+    (x y : Fin n → ℂ) (hc : Occurs x y) (hn : SharesSumOne x)
+    (j k : Fin n) (hjk : j ≠ k) (hj : x j ≠ 0) (hk : x k ≠ 0) (hy : WholeShares y) :
+    ¬ Conserved (fun i =&gt; if i = k then 1 else 0)</pre></div>
+<div class="card" id="c-Conservation"><h4><code>Conservation</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: called (held elsewhere) · A3 item 5 as a hypothesis · <code>collapse/collapse-from-observation/CollapseFromObservation/ConservationAxiom.lean</code>, line 65 (patterns root, local only, not public)</p><pre class="src">def Conservation (Occurs : (Fin n → ℂ) → (Fin n → ℂ) → Prop)
+    (Conserved : (Fin n → ℝ) → Prop) : Prop :=
+  ∀ q, Conserved q → ∀ b c, Occurs b c → wtotal q c = wtotal q b</pre></div>
+<div class="card" id="c-weightedTotal_phaseMap"><h4><code>weightedTotal_phaseMap</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · general, finite modes: C1&#x27;s free step · <code>collapse/collapse-from-observation/CollapseFromObservation/TotalsKept.lean</code>, line 165 (patterns root, local only, not public)</p><pre class="src">theorem weightedTotal_phaseMap (q θ : Fin n → ℝ) (b : Fin n → ℂ) :
+    weightedTotal q (phaseMap θ b) = weightedTotal q b</pre></div>
+<div class="card" id="c-separate_totals_kept"><h4><code>separate_totals_kept</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · the same, on each space separately · <code>collapse/collapse-from-observation/CollapseFromObservation/TotalsKept.lean</code>, line 187 (patterns root, local only, not public)</p><pre class="src">theorem separate_totals_kept {sp : ℕ} {d : Fin sp → ℕ}
+    (θ : (a : Fin sp) → Fin (d a) → ℝ) (q : (a : Fin sp) → Fin (d a) → ℝ)
+    (x : (a : Fin sp) → Fin (d a) → ℂ) (a : Fin sp) :
+    weightedTotal (q a) (phaseMap (θ a) (x a)) = weightedTotal (q a) (x a)</pre></div>
+<div class="card" id="c-collapse_keeps_of_conservation"><h4><code>collapse_keeps_of_conservation</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · general in n, on Roll; C1 uses the axiom on Occurs instead · <code>collapse/collapse-from-observation/CollapseFromObservation/ConservationAxiom.lean</code>, line 90 (patterns root, local only, not public)</p><pre class="src">theorem collapse_keeps_of_conservation (passes : Fin n → Prop)
+    (Occurs : (Fin n → ℂ) → (Fin n → ℂ) → Prop) (Conserved : (Fin n → ℝ) → Prop)
+    (hax : Conservation Occurs Conserved) (b : Fin n → ℂ) (hocc : RollsOccurAt passes Occurs b)
+    {q : Fin n → ℝ} (hq : Conserved q) (c : Fin n → ℂ) (hc : Roll passes b c) :
+    wtotal q c = wtotal q b</pre></div>
+<h3 id="cg-34">Point 3.4 · Separate spaces, one constraint (card C2)</h3>
+<div class="card" id="c-residual"><h4><code>residual</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: GENERAL, held here · the residual D · <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>docs/general-batch-1/codex_draft/GeneralBatch1.lean</code></a>, line 740 (index repository, working copy)</p><pre class="src">def residual (x i β h : ℝ) := 2 * (x - i) - β - h</pre></div>
+<div class="card" id="c-separate_readings_match"><h4><code>separate_readings_match</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · class: GENERAL, held here · card C2 · <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>docs/general-batch-1/codex_draft/GeneralBatch1.lean</code></a>, line 745 (index repository, working copy)</p><pre class="src">theorem separate_readings_match (x i β h d : ℝ) :
+    residual (x + d) i β h = residual x i β h + 2*d ∧
+    (residual x i β h = 0 ↔ x = i + (β + h)/2) ∧
+    (∀ (b f m : ℤ) (_hDouble : 2*i = m) (_hMatch : residual x i b f = 0),
+      (∃ z : ℤ, x = z) ↔ Even (m + b + f)) ∧
+    (∀ {K : Type u} [Fintype K] (X I : K → ℝ) (M : K → ℤ) (b f : ℤ)
+      (_hDouble : ∀ k, 2*I k = M k) (_hMatch : ∀ k, residual (X k) (I k) b f = 0)
+      (_hStep : ∀ j k, ∃ t : ℤ, M k = M j + 2*t), ∀ j k,
+      (∃ z : ℤ, X j = z) ↔ ∃ z : ℤ, X k = z)</pre></div>
+<div class="card" id="c-reach_residual"><h4><code>reach_residual</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · class: INSTANCE · instance of C2 (1): every residual reached by x alone · <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>docs/general-batch-1/codex_draft/GeneralBatch1.lean</code></a>, line 776 (index repository, working copy)</p><pre class="src">theorem reach_residual (x i β h target : ℝ) :
+    residual (x + (target - residual x i β h)/2) i β h = target</pre></div>
+<div class="card" id="c-roster_parity"><h4><code>roster_parity</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · class: CONSTRAINT CHECK · instance of C2 (3) on the 41 names: a constraint check · <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>docs/general-batch-1/codex_draft/GeneralBatch1.lean</code></a>, line 787 (index repository, working copy)</p><pre class="src">theorem roster_parity (r : Roster.Entry) (hr : r ∈ Roster.roster) :
+    Even r.r.sum</pre></div>
+<h3 id="cg-35">Point 3.5 · Where a baryon reading can come from</h3>
+<div class="card" id="c-factors_on_fibres"><h4><code>factors_on_fibres</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · general; attr-standing-waves 3.8 holds it, its C5 a call · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L462"><code>Patterns/Finite/Algebra.lean</code>, line 462</a></p><pre class="src">theorem factors_on_fibres {X Y Z : Type*} [Nonempty Z]
+    (r : X → Y) (b : X → Z) :
+    (∃ f : Y → Z, b = f ∘ r) ↔
+    ∀ x y, r x = r y → b x = b y</pre></div>
+<div class="card" id="c-common_neutral_no_function"><h4><code>common_neutral_no_function</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: INSTANCE · pattern-colour&#x27;s instance of 3.5 (n, pi0, nbar) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L480"><code>Patterns/Finite/Algebra.lean</code>, line 480</a></p><pre class="src">theorem common_neutral_no_function :
+    ¬ ∃ f : ℝ → ℤ, (fun i : Fin 3 =&gt; ![(1:ℤ), 0, -1] i) = f ∘ (fun _ : Fin 3 =&gt; (0:ℝ))</pre></div>
+<div class="card" id="c-modal_room_general"><h4><code>modal_room_general</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · class: called (held elsewhere) · attr-antiparticle C3, held there: the room · <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>docs/general-batch-1/codex_draft/GeneralBatch1.lean</code></a>, line 261 (index repository, working copy)</p><pre class="src">theorem modal_room_general {W : Type*} {k : ℕ} (c : W → Fin k → ℤ) (Q : W → ℤ)
+    (ω : Fin (k+1) → ℝ) {μ Jstar κ e : ℝ} (hμ : 0 &lt; μ) (hω : ∀ i, 0 &lt; ω i)
+    (_hstar : 0 &lt; Jstar) (cal : κ * Jstar = e/2) :
+    ∃ (J A B : W → Fin (k+1) → ℝ), ∀ w,
+      J w 0 = Jstar * ((2 * Q w - ∑ i, c w i : ℤ) : ℝ) ∧
+      (∀ i, J w i.succ = Jstar * (c w i : ℝ)) ∧ κ * (∑ i, J w i) = e * (Q w : ℝ) ∧
+      ∀ i, |B w i| = |A w i| ∧ modeJ μ (ω i) (A w i) (B w i) = J w i ∧
+        modeE μ (ω i) (A w i) (B w i) = ω i * |J w i| ∧
+        modeJ μ (ω i) (A w i) (-(B w i)) = -(J w i) ∧
+        modeE μ (ω i) (A w i) (-(B w i)) = modeE μ (ω i) (A w i) (B w i)</pre></div>
+<h3 id="cg-36">Point 3.6 · Whole numbers</h3>
+<div class="card" id="c-wave_exists_iff_wholeTurn"><h4><code>wave_exists_iff_wholeTurn</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · K1: the whole-turn theorem of the standing-wave axiom · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 219</a></p><pre class="src">theorem wave_exists_iff_wholeTurn {s J : ℝ} {R : TripRoutes}
+    (hR : TripPhase s (2 * π * J) R) : R.WaveExists ↔ WholeTurn s J</pre></div>
+<div class="card" id="c-net_count_integrality"><h4><code>net_count_integrality</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · quark-attributes&#x27;: the one holder of the triality statement · <code>particle-patterns/ParticlePatterns/Composition.lean</code>, line 82 (patterns root, local only, not public)</p><pre class="src">theorem net_count_integrality (u d : ℤ) :
+    (∃ m : ℤ, 2*u - d = 3*m) ↔ (∃ n : ℤ, u + d = 3*n)</pre></div>
+<div class="card" id="c-spin_character_parity"><h4><code>spin_character_parity</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · pattern-spin 3.7 holds the statement · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L541"><code>Patterns/Finite/Algebra.lean</code>, line 541</a></p><pre class="src">theorem spin_character_parity (p q : ℕ) :
+    ((p+q : ℕ) : ℤ) ≡ ((q : ℤ)-(p : ℤ)) [ZMOD 2]</pre></div>
+<div class="card" id="c-spin_degree_lattice"><h4><code>spin_degree_lattice</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · the ladder 2j = |k| + 2r (space-spin&#x27;s) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L549"><code>Patterns/Finite/Algebra.lean</code>, line 549</a></p><pre class="src">theorem spin_degree_lattice (k : ℤ) (ℓ : ℕ) :
+    (∃ p q : ℕ, (q:ℤ) - p = k ∧ p + q = ℓ) ↔ ∃ h : ℕ, ℓ = k.natAbs + 2*h</pre></div>
+<div class="card" id="c-roster_spin_parity"><h4><code>roster_spin_parity</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: CONSTRAINT CHECK · on the roster&#x27;s measured spins: a constraint check · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L377"><code>Patterns/Finite/Roster.lean</code>, line 377</a></p><pre class="src">theorem roster_spin_parity :
+    keyed.all (fun x =&gt; (keyGroups x.2.1).all (fun g =&gt; match g with
+      | some k =&gt; match baryonOf k with
+        | some b =&gt; !(x.2.2 ∈ [&quot;0&quot;, &quot;1/2&quot;, &quot;1&quot;, &quot;3/2&quot;]) ||
+            ((x.2.2 ∈ [&quot;1/2&quot;, &quot;3/2&quot;]) == (b % 2 != 0))
+        | none =&gt; false
+      | none =&gt; false)) = true</pre></div>
+<h3 id="cg-37">Point 3.7 · Wholes and events</h3>
+<div class="card" id="c-decay_totals_of_conservation"><h4><code>decay_totals_of_conservation</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · class: called (held elsewhere) · collapse-decay D-6, held there · <a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>docs/collapse-decay/codex_draft/CollapseDecay.lean</code></a>, line 99 (index repository, working copy)</p><pre class="src">theorem decay_totals_of_conservation {m : ℕ} {D : Type*} [Fintype D] [DecidableEq D]
+    (owner : Fin m → D) {passes : Fin m → Prop} {Occurs Conserved}
+    (ax : Conservation Occurs Conserved) {b : Fin m → ℂ} (occurs : RollsOccurAt passes Occurs b)
+    {q : Fin m → ℝ} (hq : Conserved q) {c} (roll : Roll passes b c) :
+    ∑ d, daughterTotal owner q c d = wtotal q b</pre></div>
+<div class="card" id="c-decay_totals_kept"><h4><code>decay_totals_kept</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · D-6 in the phase-map form · <code>collapse/collapse-from-observation/CollapseFromObservation/TotalsKept.lean</code>, line 228 (patterns root, local only, not public)</p><pre class="src">theorem decay_totals_kept {D : Type*} [DecidableEq D] [Fintype D] (owner : Fin n → D)
+    (q θ : Fin n → ℝ) (parent : Fin n → ℂ) :
+    ∑ k, daughterTotal owner q (phaseMap θ parent) k = weightedTotal q parent</pre></div>
+<h3 id="cg-38">Point 3.8 · The proton&#x27;s endpoints</h3>
+<div class="card" id="c-proton_endpoint_goal"><h4><code>proton_endpoint_goal</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: called (held elsewhere) · the statement of proton_endpoint · <code>quarks/Quarks/Up/Targets/Wholes.lean</code>, line 191 (patterns root, local only, not public)</p><pre class="src">def proton_endpoint_goal : Prop :=
+  ∀ (n : ℕ) (B : Fin n → ℤ) (E K : Fin n → ℝ) (Ep : ℝ), 0 &lt; Ep →
+    (∀ i, B i ≠ 0 → Ep ≤ E i) → (∀ i, 0 ≤ E i ∧ 0 ≤ K i) → ∑ i, B i = 1 → ∑ i, (E i + K i) = Ep →
+    ∃ i, B i ≠ 0 ∧ E i = Ep ∧ K i = 0 ∧ ∀ j, j ≠ i → B j = 0 ∧ E j = 0 ∧ K j = 0</pre></div>
+<div class="card" id="c-proton_endpoint"><h4><code>proton_endpoint</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · quark-up 3.8 holds it; general in n · <code>quarks/Quarks/Up/Wholes.lean</code>, line 387 (patterns root, local only, not public)</p><pre class="src">theorem proton_endpoint : Targets.Wholes.proton_endpoint_goal</pre></div>
+<div class="card" id="c-no_outcome_without_totals"><h4><code>no_outcome_without_totals</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · class: called (held elsewhere) · collapse-decay D-2 for any set of options, held there · <a class="wc" href="../../docs/collapse-decay/codex_draft/CollapseDecay.lean"><code>docs/collapse-decay/codex_draft/CollapseDecay.lean</code></a>, line 175 (index repository, working copy)</p><pre class="src">theorem no_outcome_without_totals (ax : Conservation Occurs Conserved)
+    (occurs : RollsOccurAt passes Occurs b)
+    (merge : ChanceMerge h) (nn : ChanceNonneg h) (certain : ChanceCertain h)
+    (live : 0 &lt; Defined.survivingAction passes B) (support : ∀ o, B o ≠ 0 ↔ b o ≠ 0)
+    (A : Fin k → Prop) [DecidablePred A] :
+    ((∀ o, passes o → A o → incompatible ev b Conserved o) →
+      outcomeChance A (Defined.odds passes B h) = 0) ∧
+    ((∀ o, passes o → ¬ incompatible ev b Conserved o → b o ≠ 0) →
+      (outcomeChance A (Defined.odds passes B h) = 0 ↔
+        ∀ o, passes o → A o → incompatible ev b Conserved o))</pre></div>
+</section>
+<p class="small" id="tail">Working page of the index's document <code>geometry-baryon-constraints</code>, first pass, Sunday 6 December 2026. Not reviewed; not edited. Every result is cited at its carrier's strength; what is not yet understood is named with its holder.</p>
+</main>
+</body>
+</html>

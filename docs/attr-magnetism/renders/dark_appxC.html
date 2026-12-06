@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magnetism: what turns when a spinning charge passes moving charges</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --g1:#2f5d8a; --g2:#2e6b3f; --g3:#8a5a12; --g4:#5b4a8a; --g5:#1f6a70; --g6:#b0412e; --g7:#6f6d67; --g8:#9a6d00;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.au{font-style:italic}
+.ap{background:var(--fixed-bg);border:1px solid var(--fixed);border-radius:6px;padding:10px 14px;margin:10px 0 14px}
+.ap .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 6px}
+.fq{font-style:italic}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ap table{background:var(--surface)}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card.scratch{border-left-color:var(--fz)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.2;fill:none}
+.sv-grid{stroke:var(--plane-line);stroke-width:1;fill:none;stroke-dasharray:3 4}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-min{fill:var(--minus)}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-s{font-size:11.5px}
+.sv-step{stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sv-step.sv-out{stroke:var(--minus)}
+.sv-dot{fill:var(--accent)}
+.sv-dot.sv-out{fill:var(--minus)}
+.sv-ring{fill:none;stroke:var(--plane-line);stroke-width:1.4;stroke-dasharray:5 4}
+.sv-turn{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.sv-sweep{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-vec{stroke:var(--accent);stroke-width:2.4}
+.sv-vec2{stroke:var(--fixed);stroke-width:2.4}
+.sv-head{fill:var(--accent)}
+.sv-head2{fill:var(--fixed)}
+.sv-headm{fill:var(--minus)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.3}
+.sv-box.sv-ext{fill:var(--plane);stroke:var(--ink2)}
+.sv-unit{fill:none;stroke:var(--ink2);stroke-width:1.4}
+.sv-ph{stroke:var(--minus);stroke-width:2.6}
+.sv-ph2{stroke:var(--fixed);stroke-width:2.6}
+.sv-cell{stroke:var(--surface);stroke-width:2}
+.sv-g1{fill:var(--g1)} .sv-g2{fill:var(--g2)} .sv-g3{fill:var(--g3)} .sv-g4{fill:var(--g4)}
+.sv-g5{fill:var(--g5)} .sv-g6{fill:var(--g6)} .sv-g7{fill:var(--g7)} .sv-g8{fill:var(--g8)}
+.sv-num{fill:var(--bg);font:700 12px system-ui,-apple-system,"Segoe UI",sans-serif}
+@keyframes swdraw{0%{stroke-dashoffset:560}70%,100%{stroke-dashoffset:0}}
+@keyframes swdraw2{0%{stroke-dashoffset:360}70%,100%{stroke-dashoffset:0}}
+.sw-in{stroke-dasharray:560;animation:swdraw 6s linear infinite}
+.sw-out{stroke-dasharray:360;animation:swdraw2 6s linear infinite}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important;stroke-dasharray:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+.owed{font-weight:700;color:var(--open)}
+.sv-spin{stroke:var(--fixed);stroke-width:2.6;stroke-linecap:round}
+.sv-spin2{stroke:var(--g4);stroke-width:2.6;stroke-linecap:round}
+.sv-spin3{stroke:var(--g3);stroke-width:2.6;stroke-linecap:round}
+.sv-path{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5}
+.sv-pos{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-neg{fill:var(--open-bg);stroke:var(--open);stroke-width:1.2}
+@keyframes mgturn{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@keyframes mgturn2{from{transform:rotate(0deg)}to{transform:rotate(-180deg)}}
+@keyframes mgorbit{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+.mg-orbit{transform-box:view-box;animation:mgorbit 12s linear infinite}
+.mg-d1{transform-box:fill-box;transform-origin:center;animation:mgturn 12s linear infinite}
+.mg-d2{transform-box:fill-box;transform-origin:center;animation:mgturn2 12s linear infinite}
+@media (prefers-reduced-motion: reduce){.mg-orbit,.mg-d1,.mg-d2{animation:none!important}}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:27%}
+#s5-table th:nth-child(3){width:25%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+</style>
+</head>
+<body>
+<main>
+<section id="appxC">
+<h2>Appendix C · The Lean statements cited</h2>
+<p class="small">Each statement as its file prints it, from its keyword to the “:=” that opens its proof (a definition whole); docstrings are not printed. Instances, worked examples and specific statements are listed in Section 5 and not printed here.</p>
+<h3 id="cg-32">Point 3.2 · As built, nothing moves a charged centre through its charge</h3>
+<div class="card" id="c-receiver_centre_fixed_controls"><h4><code>receiver_centre_fixed_controls</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · public; no independent review on file; E1, general as mathematics (any normed space) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Receivers.lean#L350"><code>Patterns/Analysis/Receivers.lean</code>, line 350</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem receiver_centre_fixed_controls {Xs : Type*} [NormedAddCommGroup Xs] [NormedSpace ℝ Xs]
+    (U : ℝ) (X : Xs) : HasFDerivAt (fun _ : Xs =&gt; U) (0 : Xs →L[ℝ] ℝ) X</pre></div>
+<h3 id="cg-33">Point 3.3 · The comparison on paths of M3,1 (P7)</h3>
+<div class="card" id="c-m1Force"><h4><code>m1Force</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · J[−∇Ω − ∂ₜa + V × (∇ × a)] · <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 60 (index repository, working copy)</p><pre class="src">def m1Force (J : ℝ) (Ω : SpaceTime → ℝ) (a : SpaceTime → V3) (z : SpaceTime) (v : V3) : V3 :=
+  J • (-m1Grad Ω z - m1Time a z + crossProduct v (m1Curl a z))</pre></div>
+<div class="card" id="c-m1LInt"><h4><code>m1LInt</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the P7 interaction −JΩ + J a·V · <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 63 (index repository, working copy)</p><pre class="src">def m1LInt (J : ℝ) (Ω : SpaceTime → ℝ) (a : SpaceTime → V3) (z : SpaceTime) (v : V3) : ℝ :=
+  -J * Ω z + J * dotProduct (a z) v</pre></div>
+<div class="card" id="c-m1EulerLagrange"><h4><code>m1EulerLagrange</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the centre variation along the path (its reading as a force: IMPORT) · <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 100 (index repository, working copy)</p><pre class="src">def m1EulerLagrange (L : SpaceTime → V3 → ℝ) (x : ℝ → V3) (t : ℝ) : V3 :=
+  fun i =&gt; fderiv ℝ (fun p =&gt; L p (deriv x t)) (t, x t) (m1Space i) -
+    deriv (fun s =&gt; fderiv ℝ (L (s, x s)) (deriv x s) (m1Basis i)) t</pre></div>
+<div class="card" id="c-path_comparison_centre_force"><h4><code>path_comparison_centre_force</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; card M1 · <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 113 (index repository, working copy)</p><pre class="src">theorem path_comparison_centre_force (J : ℝ) {Ω : SpaceTime → ℝ} {a : SpaceTime → V3}
+    {L : SpaceTime → V3 → ℝ} (hP7 : L = m1LInt J Ω a)
+    {x : ℝ → V3} {t : ℝ} (hΩ : DifferentiableAt ℝ Ω (t, x t))
+    (ha : DifferentiableAt ℝ a (t, x t)) (hx : DifferentiableAt ℝ x t) :
+    m1EulerLagrange L x t = m1Force J Ω a (t, x t) (deriv x t) ∧
+      dotProduct (deriv x t) (crossProduct (deriv x t) (m1Curl a (t, x t))) = 0</pre></div>
+<div class="card" id="c-m1_gauge"><h4><code>m1_gauge</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; card M1, the gauge clause · <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 138 (index repository, working copy)</p><pre class="src">theorem m1_gauge (J : ℝ) {Ω χ : SpaceTime → ℝ} {a : SpaceTime → V3}
+    {x : ℝ → V3} {t : ℝ} (hΩ : DifferentiableAt ℝ Ω (t, x t))
+    (ha : DifferentiableAt ℝ a (t, x t)) (hx : DifferentiableAt ℝ x t)
+    (hχ : ContDiffAt ℝ 2 χ (t, x t)) :
+    let z : SpaceTime := (t, x t)
+    let v := deriv x t
+    let Ω&#x27; := fun p =&gt; Ω p + m1Time χ p
+    let a&#x27; := fun p =&gt; a p - m1Grad χ p
+    m1LInt J Ω&#x27; a&#x27; z v = m1LInt J Ω a z v - J * deriv (fun s =&gt; χ (s, x s)) t ∧
+      m1Force J Ω&#x27; a&#x27; z v = m1Force J Ω a z v</pre></div>
+<div class="card" id="c-calibrated_momentum_rate"><h4><code>calibrated_momentum_rate</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; card M1, every speed · <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 197 (index repository, working copy)</p><pre class="src">theorem calibrated_momentum_rate (J κ q E₀ C : ℝ) (γ : ℝ → ℝ) {Ω : SpaceTime → ℝ} {a : SpaceTime → V3}
+    {x P : ℝ → V3} {t : ℝ} (L : SpaceTime → V3 → ℝ) (hP7 : L = m1LInt J Ω a)
+    (hΩ : DifferentiableAt ℝ Ω (t, x t)) (ha : DifferentiableAt ℝ a (t, x t))
+    (hx : DifferentiableAt ℝ x t) (hκ : κ ≠ 0) (hq : q = κ * J)
+    (hIP3 : P = fun s =&gt; (γ s * (E₀ / C^2)) • deriv x s)
+    (hVariation : HasDerivAt (fun s =&gt; (γ s * (E₀ / C^2)) • deriv x s)
+      (m1EulerLagrange L x t) t) :
+    let z : SpaceTime := (t, x t)
+    let E := κ⁻¹ • (-m1Grad Ω z - m1Time a z)
+    let B := κ⁻¹ • m1Curl a z
+    HasDerivAt P (q • (E + crossProduct (deriv x t) B)) t</pre></div>
+<div class="card" id="c-uniform_drive_impulse"><h4><code>uniform_drive_impulse</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; card M1, the impulse clause (zero scalar gradient needed) · <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 218 (index repository, working copy)</p><pre class="src">theorem uniform_drive_impulse (J t₁ t₂ : ℝ) (Ω : ℝ → ℝ) (a x P : ℝ → V3)
+    (hΩ : ∀ s ∈ Set.uIcc t₁ t₂, DifferentiableAt ℝ Ω s)
+    (ha : ∀ s ∈ Set.uIcc t₁ t₂, DifferentiableAt ℝ a s)
+    (hx : ∀ s ∈ Set.uIcc t₁ t₂, DifferentiableAt ℝ x s)
+    (hEL : ∀ s ∈ Set.uIcc t₁ t₂, HasDerivAt P
+      (m1EulerLagrange (m1LInt J (Ω ∘ Prod.fst) (a ∘ Prod.fst)) x s) s) :
+    P t₂ - P t₁ = -J • (a t₂ - a t₁)</pre></div>
+<div class="card" id="c-gauge_kinetic_impulse"><h4><code>gauge_kinetic_impulse</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; card M1 · <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 252 (index repository, working copy)</p><pre class="src">theorem gauge_kinetic_impulse (J l r : ℝ) (Ω χ : SpaceTime → ℝ) (a : SpaceTime → V3)
+    (x : ℝ → V3) (hΩ : ∀ t ∈ Set.uIcc l r, DifferentiableAt ℝ Ω (t, x t))
+    (ha : ∀ t ∈ Set.uIcc l r, DifferentiableAt ℝ a (t, x t))
+    (hx : ∀ t ∈ Set.uIcc l r, DifferentiableAt ℝ x t)
+    (hχ : ∀ t ∈ Set.uIcc l r, ContDiffAt ℝ 2 χ (t, x t)) :
+    (∫ t in l..r, m1Force J (fun z =&gt; Ω z + m1Time χ z) (fun z =&gt; a z - m1Grad χ z)
+      (t, x t) (deriv x t)) = ∫ t in l..r, m1Force J Ω a (t, x t) (deriv x t)</pre></div>
+<div class="card" id="c-path_angle_loop"><h4><code>path_angle_loop</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; card M1, the loop clause (both temporal integrals kept) · <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 268 (index repository, working copy)</p><pre class="src">theorem path_angle_loop (Ω : SpaceTime → ℝ) (a : SpaceTime → V3) (x y : ℝ → V3)
+    (Φ : (ℝ → V3) → ℝ) (_hEnds : x 0 = y 0 ∧ x 1 = y 1)
+    (hPhase : ∀ p ∈ ({x, y} : Set (ℝ → V3)), Φ p =
+      ∫ t in (0:ℝ)..1, Ω (t, p t) - dotProduct (a (t, p t)) (deriv p t))
+    (ht : ∀ p ∈ ({x, y} : Set (ℝ → V3)), IntervalIntegrable
+      (fun t =&gt; Ω (t, p t)) MeasureTheory.volume 0 1)
+    (hs : ∀ p ∈ ({x, y} : Set (ℝ → V3)), IntervalIntegrable
+      (fun t =&gt; dotProduct (a (t, p t)) (deriv p t)) MeasureTheory.volume 0 1) :
+    let T := fun p : ℝ → V3 =&gt; ∫ t in (0:ℝ)..1, Ω (t, p t)
+    let A := fun p : ℝ → V3 =&gt; ∫ t in (0:ℝ)..1, dotProduct (a (t, p t)) (deriv p t)
+    Φ x - Φ y = (T x - T y) - (A x - A y) ∧
+      ∀ b : V3 → V3, a = b ∘ Prod.snd → T x = T y →
+        Φ x - Φ y = -(spatialLine b x - spatialLine b y)</pre></div>
+<div class="card" id="c-m1_spatial_stokes"><h4><code>m1_spatial_stokes</code></h4><p class="gl">theorem · <span class="pill tc">GAP</span> · a GAP of the draft: the statement is true by the independent check&#x27;s argument; one step of its proof is open (Section 5); card M1, the surface form · <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 329 (index repository, working copy)</p><pre class="src">theorem m1_spatial_stokes {U : Set V3} (hU : IsOpen U) {a : V3 → V3}
+    (ha : ContDiffOn ℝ 1 a U) (S : List (ℤ × M1Patch)) {γ₁ γ₂ : ℝ → V3}
+    (hS : ∀ q ∈ S, ContDiffOn ℝ 2 q.2 (Set.Icc (0 : ℝ × ℝ) 1) ∧
+      Set.MapsTo q.2 (Set.Icc (0 : ℝ × ℝ) 1) U)
+    (hγ₁ : ContDiffOn ℝ 1 γ₁ (Set.Icc 0 1)) (hγ₂ : ContDiffOn ℝ 1 γ₂ (Set.Icc 0 1))
+    (h₁U : Set.MapsTo γ₁ (Set.Icc 0 1) U) (h₂U : Set.MapsTo γ₂ (Set.Icc 0 1) U)
+    (hboundary : (S.map (fun q =&gt; q.1 • m1PatchBoundary q.2)).sum - (m1Edge γ₁ - m1Edge γ₂) ∈
+      AddSubgroup.closure {r | M1EdgeRelation U r}) :
+    spatialLine a γ₁ - spatialLine a γ₂ = (S.map (fun q =&gt; (q.1 : ℝ) * m1PatchFlux a q.2)).sum</pre></div>
+<div class="card" id="c-scalar_comparison_force"><h4><code>scalar_comparison_force</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; an instance by substitution (a = 0): M1&#x27;s test · <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 887 (index repository, working copy)</p><pre class="src">theorem scalar_comparison_force (J : ℝ) {Ω : SpaceTime → ℝ} {x : ℝ → V3} {t : ℝ}
+    (hΩ : DifferentiableAt ℝ Ω (t, x t)) (hx : DifferentiableAt ℝ x t) :
+    m1EulerLagrange (m1LInt J Ω (fun _ =&gt; 0)) x t = J • (-m1Grad Ω (t, x t))</pre></div>
+<div class="card" id="c-moving_observer_reads"><h4><code>moving_observer_reads</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · public; its independent review is to come · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>Proofs/General/Motion.lean</code>, line 592</a> (lean-proofs)</p><pre class="src">theorem moving_observer_reads (S : Setting) (fx mx : ℝ) (hfx : 0 &lt; fx) (hmx : fx * mx = S.M)
+    (u : E) (hu : ‖u‖ ^ 2 &lt; S.c ^ 2) :
+    1 ≤ energyFactor S.c u ∧ energyFactor S.c u ^ 2 * fallerF S.c u = 1 ∧
+      (∀ τ : ℝ, energyFactor S.c u * (τ - 1 / S.c ^ 2 * ‖u‖ * (‖u‖ * τ)) =
+        τ / energyFactor S.c u) ∧
+      0 &lt; fx / energyFactor S.c u ∧ fx / energyFactor S.c u ≤ fx ∧
+      (∀ mP : ℝ, fx / energyFactor S.c u * mP = S.M →
+        mP = energyFactor S.c u * mx ∧ lengthOf S mP = energyFactor S.c u * lengthOf S mx) ∧
+      (∀ (τ : ℝ) (ξ : E), -(S.c ^ 2 * τ ^ 2) + ‖ξ + τ • u‖ ^ 2 =
+        -(S.c ^ 2 * fallerF S.c u * (τ - inner ℝ u ξ / (S.c ^ 2 * fallerF S.c u)) ^ 2) +
+          inner ℝ ξ (fallerH S.c u ξ)) ∧
+      fallerF S.c (-u) = fallerF S.c u ∧ (∀ ξ : E, fallerH S.c (-u) ξ = fallerH S.c u ξ) ∧
+      fallerH S.c u u = energyFactor S.c u ^ 2 • u ∧
+      (∀ w : E, inner ℝ u w = 0 → fallerH S.c u w = w) ∧
+      (u = 0 ↔ fx / energyFactor S.c u = fx) ∧
+      ∀ (f₀ : E → ℝ) (g : E → E →L[ℝ] ℝ) (y y&#x27; : ℝ → E) (a b : ℝ) (I : Set ℝ)
+        (γ₀ : ℝ → ℝ) (M : ℝ → ℝ → ℝ),
+        (∀ s ∈ Set.uIcc a b, HasDerivAt y (y&#x27; s) s) →
+        (∀ s ∈ Set.uIcc a b, HasFDerivAt f₀ ((1 / S.c ^ 2) • g (y s)) (y s)) →
+        (∀ s ∈ Set.uIcc a b, 0 &lt; f₀ (y s)) →
+        ContinuousOn (fun s =&gt; g (y s) (y&#x27; s) / (S.c ^ 2 * f₀ (y s))) (Set.uIcc a b) →
+        (∀ s ∈ Set.uIcc a b, I ∈ 𝓝 s) →
+        f₀ (y b) = fx → γ₀ a = 1 →
+        (∀ t ∈ I, ∀ μ : ℝ, M t μ = M a μ) →
+        (∀ t ∈ I, HasDerivAt (M t) (γ₀ t * f₀ (y t)) 0) →
+        γ₀ b ^ 2 * (1 - ‖u‖ ^ 2 / S.c ^ 2) = 1 →
+        energyFactor S.c u = bridgeFactor f₀ (y a) (y b) ∧
+          energyFactor S.c u = Real.exp (-fdrIntegral S.c f₀ g y y&#x27; a b) ∧
+          fx / energyFactor S.c u = fx ^ 2 / f₀ (y a)</pre></div>
+<div class="card" id="c-moving_clock"><h4><code>moving_clock</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · public; SR-1, a certified module (no sorry, no axiom); no independent review on file; SR-L8, the change of frame along one line of motion · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L380"><code>Proofs/SR/FromConservation.lean</code>, line 380</a> (lean-proofs)</p><pre class="src">theorem moving_clock (A κ v t : ℝ) (hsq : A ^ 2 * (1 - κ * v ^ 2) = 1) :
+    A * (t - κ * v * (v * t)) = t / A</pre></div>
+<div class="card" id="c-coeff_eq_gam"><h4><code>coeff_eq_gam</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · public; SR-1, a certified module (no sorry, no axiom); no independent review on file; the coefficient is γ · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L273"><code>Proofs/SR/FromConservation.lean</code>, line 273</a> (lean-proofs)</p><pre class="src">theorem coeff_eq_gam (A κ v : ℝ) (hA : 0 &lt; A) (hsq : A ^ 2 * (1 - κ * v ^ 2) = 1) :
+    0 &lt; 1 - κ * v ^ 2 ∧ A = gam κ v</pre></div>
+<div class="card" id="c-same_clock_iff_fdr_integral_zero"><h4><code>same_clock_iff_fdr_integral_zero</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · public; reviewed · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L72"><code>Proofs/FieldEquations/SameClock.lean</code>, line 72</a> (lean-proofs)</p><pre class="src">theorem same_clock_iff_fdr_integral_zero (f g : ℝ → ℝ) (c a b : ℝ)
+    (hstep : ∀ s ∈ Set.uIcc a b, HasDerivAt f (g s / c ^ 2) s)
+    (hpos : ∀ s ∈ Set.uIcc a b, 0 &lt; f s)
+    (hk : ContinuousOn (fun s =&gt; g s / (c ^ 2 * f s)) (Set.uIcc a b)) :
+    f a = f b ↔ ∫ s in a..b, g s / (c ^ 2 * f s) = 0</pre></div>
+<div class="card" id="c-clockStep_from_conservation"><h4><code>clockStep_from_conservation</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · public; reviewed (REV-10) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330"><code>Proofs/General/Clock.lean</code>, line 330</a> (lean-proofs)</p><pre class="src">theorem clockStep_from_conservation (S : Setting) (f : ℝ × E3 → ℝ) (w : ℝ × E3 → E3 →L[ℝ] ℝ)
+    (μ : ℝ) (hμ : μ ≠ 0) (D : Set (ℝ × E3)) (hbal : BalanceOn S f w μ D) :
+    ClockStepOn S f (fun p =&gt; f p • w p) D ∧
+    ∀ (T : ℝ) (x x&#x27; : ℝ → E3) (a b : ℝ),
+      (∀ s ∈ Set.uIcc a b, ((T, x s) : ℝ × E3) ∈ D) →
+      (∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s) →
+      (∀ s ∈ Set.uIcc a b, 0 &lt; f (T, x s)) →
+      ContinuousOn (fun s =&gt; w (T, x s) (x&#x27; s) / S.c ^ 2) (Set.uIcc a b) →
+      ∫ s in a..b, w (T, x s) (x&#x27; s) / S.c ^ 2 = Real.log (f (T, x b) / f (T, x a))</pre></div>
+<h3 id="cg-35">Point 3.5 · On every spin multiplet a vector reading is a multiple of the spin</h3>
+<div class="card" id="c-vector_reading_is_spin_multiple"><h4><code>vector_reading_is_spin_multiple</code></h4><p class="gl">theorem · <span class="pill tc">GAP</span> · a GAP of the draft: the statement is true by the independent check&#x27;s argument; one step of its proof is open (Section 5); card M4 · <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 438 (index repository, working copy)</p><pre class="src">theorem vector_reading_is_spin_multiple {n : ℕ} (U : SpinRep n)
+    (hcontinuous : Continuous U) (hirr : Representation.IsIrreducible (spinLinearAction U))
+    (M : Fin 3 → SpinMatrix n) (hHermitian : ∀ i, (M i).IsHermitian)
+    (hCov : VectorReadingCovariant U M) :
+    ∃ γ : ℝ, ∀ i, M i = γ • turnGenerator U i</pre></div>
+<div class="card" id="c-VectorReadingCovariant"><h4><code>VectorReadingCovariant</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · covariance under every lift of every proper rotation · <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 380 (index repository, working copy)</p><pre class="src">def VectorReadingCovariant {n : ℕ} (U : SpinRep n) (M : Fin 3 → SpinMatrix n) : Prop :=
+  ∀ g : SpinTurns, ∀ i : Fin 3,
+    (U g).val.conjTranspose * M i * (U g).val = ∑ j, turnCoefficient g i j • M j</pre></div>
+<div class="card" id="c-turnGenerator"><h4><code>turnGenerator</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the generator i(d/dt)U(gᵢ(t)) at t = 0 · <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 410 (index repository, working copy)</p><pre class="src">def turnGenerator {n : ℕ} (U : SpinRep n) (i : Fin 3) : SpinMatrix n :=
+  fun a b =&gt; Complex.I * deriv
+    (fun t : ℝ =&gt; (U ⟨axisTurnMatrix i t, axisTurnMatrix_mem i t⟩).val a b) 0</pre></div>
+<div class="card" id="c-independently_preparable_joint_readings"><h4><code>independently_preparable_joint_readings</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; card M4, the dimension bound (wider than the card: p·q) · <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 511 (index repository, working copy)</p><pre class="src">theorem independently_preparable_joint_readings {E α β : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
+    [Fintype α] [Fintype β] (A B : E →ₗ[ℂ] E)
+    (hA : A.IsSymmetric) (hB : B.IsSymmetric)
+    (a : α → ℂ) (b : β → ℂ) (ha : Function.Injective a) (hb : Function.Injective b)
+    (prepare : ∀ p : α × β, ∃ v : E, v ≠ 0 ∧ A v = a p.1 • v ∧ B v = b p.2 • v) :
+    Fintype.card α * Fintype.card β ≤ Module.finrank ℂ E</pre></div>
+<div class="card" id="c-uncoupled_spin_slope"><h4><code>uncoupled_spin_slope</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; the zero enters with its hypothesis hSplit · <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 536 (index repository, working copy)</p><pre class="src">theorem uncoupled_spin_slope {σ : Type*} (H : σ → ℝ → ℝ) (common : ℝ → ℝ)
+    (spin : σ → ℝ) (hSplit : ∀ s x, H s x = common x + spin s)
+    (s₁ s₂ : σ) (x : ℝ) :
+    -(1/2 : ℝ) * deriv (fun y =&gt; H s₁ y - H s₂ y) x = 0</pre></div>
+<div class="card" id="c-doublet_allocations"><h4><code>doublet_allocations</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · public; no independent review on file; held by space-spin · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L637"><code>Patterns/Finite/Algebra.lean</code>, line 637</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem doublet_allocations (np nm : ℕ) : np + nm = 1 ↔ (np, nm) = (1, 0) ∨ (np, nm) = (0, 1)</pre></div>
+<div class="card" id="c-bloch_identity"><h4><code>bloch_identity</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · public; no independent review on file; held by space-spin · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L596"><code>Patterns/Finite/Algebra.lean</code>, line 596</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem bloch_identity (a b c d : ℝ) :
+    (2 * (a*c + b*d)) ^ 2 + (2 * (a*d - b*c)) ^ 2 + ((a^2+b^2) - (c^2+d^2)) ^ 2 =
+      ((a^2+b^2) + (c^2+d^2)) ^ 2</pre></div>
+<div class="card" id="c-doublet_vector_square"><h4><code>doublet_vector_square</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · public; no independent review on file; held by space-spin · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L601"><code>Patterns/Finite/Algebra.lean</code>, line 601</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem doublet_vector_square (Q a b c d : ℝ) (hu : a^2+b^2+c^2+d^2 = 1) :
+    (Q/2 * (2 * (a*c + b*d))) ^ 2 + (Q/2 * (2 * (a*d - b*c))) ^ 2 +
+      (Q/2 * ((a^2+b^2) - (c^2+d^2))) ^ 2 = Q^2/4</pre></div>
+<h3 id="cg-36">Point 3.6 · A whole charge wave read through an uneven profile</h3>
+<div class="card" id="c-signed_cosine_readout"><h4><code>signed_cosine_readout</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · public; reviewed; E2 · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Spectra.lean#L907"><code>Patterns/Analysis/Spectra.lean</code>, line 907</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem signed_cosine_readout {α v L : ℝ} (hL : 0 &lt; L) (hv : 0 &lt; v) (S : Finset ℕ)
+    (hS : ∀ n ∈ S, 0 &lt; n) (a₁ a₂ d₁ d₂ : ℕ → ℝ) {k : ℕ} (hk : 0 &lt; k) :
+    periodAverage v L (weightedCirculation S a₁ a₂ d₁ d₂ α v L k) =
+      -(if k ∈ S then modalJ a₁ a₂ d₁ d₂ α v L k else 0) / 2</pre></div>
+<div class="card" id="c-sampled_readout_general"><h4><code>sampled_readout_general</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; card M5 · <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 750 (index repository, working copy)</p><pre class="src">theorem sampled_readout_general {α v L : ℝ} (hL : 0 &lt; L) (hv : 0 &lt; v)
+    (S : Finset ℕ) (hS : ∀ n ∈ S, 0 &lt; n) (a b c d : ℕ → ℝ) :
+    (periodAverage v L (weightedCirculation S a b c d α v L 0) = ∑ n ∈ S, modalJ a b c d α v L n) ∧
+    (∀ (p : ℝ → ℝ), IntervalIntegrable p volume 0 L →
+      periodAverage v L (profileSampler p S a b c d α v L) =
+        samplerCoeff p L 0 * ∑ n ∈ S, modalJ a b c d α v L n -
+          (∑ n ∈ S, samplerCoeff p L (2*n) * modalJ a b c d α v L n) / 2) ∧
+    (∀ w : ℕ →₀ ℝ, periodAverage v L (profileSampler (samplerPolynomial w L) S a b c d α v L) =
+        w 0 * ∑ n ∈ S, modalJ a b c d α v L n -
+          (∑ n ∈ S, w (2*n) * modalJ a b c d α v L n) / 2) ∧
+    (∀ x τ : ℝ, Quarks.Core.Types.Electric.density S a (-b) c (-d) α v L x τ =
+      -Quarks.Core.Types.Electric.density S a b c d α v L x τ) ∧
+    (∀ τ : ℝ, Quarks.Up.Electric.waveEnergy S a (-b) c (-d) α v L τ =
+      Quarks.Up.Electric.waveEnergy S a b c d α v L τ) ∧
+    (∀ x τ : ℝ, Quarks.Core.Types.Electric.density S a 0 c 0 α v L x τ = 0) ∧
+    (α ≠ 0 → ∀ k j : ℕ, 0 &lt; k → 0 &lt; j → k ≠ j → ∀ r : ℝ,
+      ∃ (lines : Finset ℕ) (A D : ℕ → ℝ), lines = {k,j} ∧ Quarks.Core.H.EL_P6 v L A 0 0 D ∧
+      (∑ n ∈ lines, modalJ A 0 0 D α v L n) = 0 ∧
+      periodAverage v L (weightedCirculation lines A 0 0 D α v L k) = r)</pre></div>
+<div class="card" id="c-sampled_pair_moments"><h4><code>sampled_pair_moments</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; general over every pair of preparations · <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 943 (index repository, working copy)</p><pre class="src">theorem sampled_pair_moments {ι : Type*} {α v L Λ : ℝ} (hL : 0 &lt; L) (hv : 0 &lt; v)
+    (S : ι → Finset ℕ) (hS : ∀ i n, n ∈ S i → 0 &lt; n) (a b c d : ι → ℕ → ℝ)
+    (w : ℕ →₀ ℝ) (h₀ : w 0 = 0) (μ : ι → ℝ) (H : ι → ℝ → ℝ) (B : ℝ)
+    (hSlope : ∀ i, μ i = -deriv (H i) B)
+    (hP9 : ∀ i, H i = fun x =&gt; (-Λ * periodAverage v L
+      (profileSampler (samplerPolynomial w L) (S i) (a i) (b i) (c i) (d i) α v L) / 2) * x)
+    (i j : ι) (hj : μ j ≠ 0) :
+    let D := fun k =&gt; ∑ n ∈ S k, w (2*n) *
+      Patterns.Analysis.Spectra.modalJ (a k) (b k) (c k) (d k) α v L n
+    μ j = -(Λ/4) * D j ∧ D i / D j = μ i / μ j</pre></div>
+<h3 id="cg-38">Point 3.8 · A specimen&#x27;s response</h3>
+<div class="card" id="c-susceptibility_identity"><h4><code>susceptibility_identity</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; card M7 · <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 832 (index repository, working copy)</p><pre class="src">theorem susceptibility_identity {ι : Type*} (s : Finset ι) (E p μ : ι → ℝ → ℝ)
+    (M : ℝ → ℝ) (vol B : ℝ) (hE : ∀ i ∈ s, ContDiff ℝ 2 (E i))
+    (hp : ∀ i ∈ s, ContDiff ℝ 1 (p i))
+    (hMoment : ∀ i ∈ s, μ i = fun x =&gt; -deriv (E i) x)
+    (hSample : M = fun x =&gt; vol⁻¹ * ∑ i ∈ s, p i x * μ i x) :
+    deriv M B = vol⁻¹ * ∑ i ∈ s,
+      (deriv (p i) B * μ i B - p i B * deriv (deriv (E i)) B)</pre></div>
+<div class="card" id="c-susceptibility_signs"><h4><code>susceptibility_signs</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; a class on which each sign occurs · <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 971 (index repository, working copy)</p><pre class="src">theorem susceptibility_signs {ι : Type*} (s : Finset ι) (w : ι → ℝ) (vol c B : ℝ)
+    (hvol : 0 &lt; vol) (hc : 0 &lt; c) (_hw : ∀ i ∈ s, 0 ≤ w i) (hn : ∑ i ∈ s, w i = 1) :
+    let M := fun k x : ℝ =&gt; vol⁻¹ * ∑ i ∈ s, w i * (-(deriv (fun y : ℝ =&gt; k * y^2 / 2) x))
+    0 &lt; deriv (M (-c)) B ∧ deriv (M c) B &lt; 0</pre></div>
+<h3 id="cg-39">Point 3.9 · The verdict</h3>
+<div class="card" id="c-curl_has_no_source"><h4><code>curl_has_no_source</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 5 December 2026: compiled, checked one by one, its corrections applied; not frozen, placed or public; card M8 · <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>docs/attr-magnetism/codex_draft/AttrMagnetism.lean</code></a>, line 857 (index repository, working copy)</p><pre class="src">theorem curl_has_no_source (a B : SpaceTime → V3) (z : SpaceTime) (scale : ℝ)
+    (ha : ContDiffAt ℝ 2 a z) (hB : B = fun y =&gt; scale • m1Curl a y) :
+    spatialDiv B z = 0</pre></div>
+<div class="card" id="c-existing_readings_carry_iff"><h4><code>existing_readings_carry_iff</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 4 December 2026 (attr-standing-waves C5, with its correction: on the realized readings) · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 230 (index repository, working copy)</p><pre class="src">theorem existing_readings_carry_iff {H B V : Type*} (R : H → B) (Y : H → V) :
+    ((∃ b : range R → V, Y = b ∘ rangeFactorization R) ↔ Function.FactorsThrough Y R) ∧
+    ((∃ b : B → V, Y = b ∘ R) ↔ Function.FactorsThrough Y R ∧ Nonempty (B → V)) ∧
+    (∀ _hTarget : Nonempty V, (∃ b : B → V, Y = b ∘ R) ↔ Function.FactorsThrough Y R)</pre></div>
+<div class="card" id="c-attribute_by_overlap"><h4><code>attribute_by_overlap</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 4 December 2026 (attr-standing-waves C7&#x27;s criterion) · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 270 (index repository, working copy)</p><pre class="src">theorem attribute_by_overlap {H X V E : Type*} [MeasurableSpace X] [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [CompleteSpace E] {A B : X → Type*}
+    (D : Set X) (ν : Measure X) (ca : H → ∀ x, A x) (cb : H → ∀ x, B x)
+    (pair : ∀ x, A x → B x → E) (Y : H → V)
+    (_hIntegral : ∀ h, IntegrableOn (fun x =&gt; pair x (ca h x) (cb h x)) D ν) :
+    let O := overlap D ν ca cb pair
+    (∃ b : range O → V, Y = b ∘ rangeFactorization O) ↔
+      ∀ h k, O h = O k → Y h = Y k</pre></div>
+<h3 id="cg-E">The block on established physics</h3>
+<div class="card" id="c-delayed_law_leaves_no_potential_coupling"><h4><code>delayed_law_leaves_no_potential_coupling</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · public; reviewed (REV-11), its corrections applied; Theorem B2 · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L1303"><code>Proofs/General/AtOnce.lean</code>, line 1303</a> (lean-proofs)</p><pre class="src">theorem delayed_law_leaves_no_potential_coupling {n : ℕ} (𝒰 : (Fin n → E) → ℝ) :
+    -- (i) between the parts of different bodies
+    (∀ (K L : Finset (Fin n)) (T₀ τ : ℝ) (xα : ℝ → Fin n → E) (v₀ : Fin n → E)
+      (Sl : Set (Fin n → E)) (xβ : (Fin n → E) → ℝ → Fin n → E)
+      (Zk : (Fin n → E) → ℝ → Set (Fin n → E))
+      (vα : ℝ → Fin n → E) (vβ : (Fin n → E) → ℝ → Fin n → E)
+      (Fα : ℝ → Fin n → E) (Fβ : (Fin n → E) → ℝ → Fin n → E)
+      (Fαk : ℝ → (Fin n → E) → Fin n → E) (Fβk : (Fin n → E) → ℝ → (Fin n → E) → Fin n → E),
+      0 &lt; τ →
+      DifferentiableAt ℝ (fderiv ℝ 𝒰) (xα T₀) →
+      HasDerivWithinAt xα v₀ (Set.Ici T₀) T₀ →
+      (∀ u ∈ Sl, (∀ c ∉ L, u c = 0) ∧
+        xβ u T₀ = xα T₀ ∧ HasDerivWithinAt (xβ u) (v₀ + u) (Set.Ici T₀) T₀) →
+      (∀ u : Fin n → E, (∀ c ∉ L, u c = 0) → u ∈ Submodule.span ℝ Sl) →
+      (∀ u ∈ Sl, ∀ T ∈ Set.Ioo T₀ (T₀ + τ), ∀ z ∈ Zk u T, ∀ c ∉ K, z c = 0) →
+      (∀ u ∈ Sl, ∀ T ∈ Set.Ioo T₀ (T₀ + τ), ∀ z : Fin n → E, (∀ c ∉ K, z c = 0) →
+        z ∈ Submodule.span ℝ (Zk u T)) →
+      (∀ u ∈ Sl, ∀ T ∈ Set.Ioo T₀ (T₀ + τ), ∀ a ∈ K,
+        vα T a = vβ u T a ∧ Fα T a = Fβ u T a ∧ ∀ z ∈ Zk u T, Fαk T z a = Fβk u T z a) →
+      (∀ u ∈ Sl, ∀ T ∈ Set.Ioo T₀ (T₀ + τ), ∀ z ∈ Zk u T, ∀ a ∉ K,
+        Fαk T z a = Fα T a ∧ Fβk u T z a = Fβ u T a) →
+      (∀ u ∈ Sl, ∀ T ∈ Set.Ioo T₀ (T₀ + τ),
+        mismatchPower (Fα T) (fderiv ℝ 𝒰 (xα T)) (vα T) = 0 ∧
+        mismatchPower (Fβ u T) (fderiv ℝ 𝒰 (xβ u T)) (vβ u T) = 0 ∧
+        ∀ z ∈ Zk u T, mismatchPower (Fαk T z) (fderiv ℝ 𝒰 (xα T)) (vα T + z) = 0 ∧
+          mismatchPower (Fβk u T z) (fderiv ℝ 𝒰 (xβ u T)) (vβ u T + z) = 0) →
+      ∀ a ∈ K, ∀ b ∈ L, ∀ p q : E,
+        fderiv ℝ (fderiv ℝ 𝒰) (xα T₀) (Pi.single b p) (Pi.single a q) = 0) ∧
+    -- (ii) among the parts of a body, with R
+    (∀ (L : Finset (Fin n)) (T₀ τ : ℝ) (xα : ℝ → Fin n → E) (v₀ : Fin n → E)
+      (Sl : Set (Fin n → E)) (xβ : (Fin n → E) → ℝ → Fin n → E)
+      (Zα : ℝ → Set (Fin n → E)) (Zβ : (Fin n → E) → ℝ → Set (Fin n → E))
+      (vα : ℝ → Fin n → E) (vβ : (Fin n → E) → ℝ → Fin n → E)
+      (Fα : ℝ → Fin n → E) (Fβ : (Fin n → E) → ℝ → Fin n → E)
+      (Fα&#x27; : ℝ → (Fin n → E) → Fin n → E) (Fβ&#x27; : (Fin n → E) → ℝ → (Fin n → E) → Fin n → E)
+      (Φ : Fin n → ℝ → E → E) (DΦ : Fin n → (ℝ × E) →L[ℝ] E),
+      0 &lt; τ →
+      DifferentiableAt ℝ (fderiv ℝ 𝒰) (xα T₀) →
+      HasDerivWithinAt xα v₀ (Set.Ici T₀) T₀ →
+      (∀ u ∈ Sl, (∀ c ∉ L, u c = 0) ∧
+        xβ u T₀ = xα T₀ ∧ HasDerivWithinAt (xβ u) (v₀ + u) (Set.Ici T₀) T₀) →
+      (∀ u : Fin n → E, (∀ c ∉ L, u c = 0) → u ∈ Submodule.span ℝ Sl) →
+      (∀ a ∈ L, HasFDerivAt (fun r : ℝ × E =&gt; Φ a r.1 r.2) (DΦ a) (T₀, xα T₀ a)) →
+      (∀ T ∈ Set.Ioo T₀ (T₀ + τ), ∀ a ∈ L, Fα T a = Φ a T (xα T a) ∧
+        ∀ u ∈ Sl, Fβ u T a = Φ a T (xβ u T a)) →
+      (∀ T ∈ Set.Ioo T₀ (T₀ + τ), (∀ z ∈ Zα T, ∀ c ∉ L, z c = 0) ∧
+        ∀ u ∈ Sl, ∀ z ∈ Zβ u T, ∀ c ∉ L, z c = 0) →
+      (∀ T ∈ Set.Ioo T₀ (T₀ + τ), ∀ z : Fin n → E, (∀ c ∉ L, z c = 0) →
+        z ∈ Submodule.span ℝ (Zα T) ∧ ∀ u ∈ Sl, z ∈ Submodule.span ℝ (Zβ u T)) →
+      (∀ T ∈ Set.Ioo T₀ (T₀ + τ), (∀ z ∈ Zα T, Fα&#x27; T z = Fα T) ∧
+        ∀ u ∈ Sl, ∀ z ∈ Zβ u T, Fβ&#x27; u T z = Fβ u T) →
+      (∀ T ∈ Set.Ioo T₀ (T₀ + τ),
+        mismatchPower (Fα T) (fderiv ℝ 𝒰 (xα T)) (vα T) = 0 ∧
+        (∀ z ∈ Zα T, mismatchPower (Fα&#x27; T z) (fderiv ℝ 𝒰 (xα T)) (vα T + z) = 0) ∧
+        ∀ u ∈ Sl, mismatchPower (Fβ u T) (fderiv ℝ 𝒰 (xβ u T)) (vβ u T) = 0 ∧
+          ∀ z ∈ Zβ u T, mismatchPower (Fβ&#x27; u T z) (fderiv ℝ 𝒰 (xβ u T)) (vβ u T + z) = 0) →
+      (∀ a ∈ L, ∀ u ∈ Submodule.span ℝ Sl, ∀ q : E,
+        inner ℝ q (DΦ a (0, u a)) + fderiv ℝ (fderiv ℝ 𝒰) (xα T₀) u (Pi.single a q) = 0) ∧
+      ∀ a ∈ L, ∀ b ∈ L, a ≠ b → ∀ p q : E,
+        fderiv ℝ (fderiv ℝ 𝒰) (xα T₀) (Pi.single b p) (Pi.single a q) = 0)</pre></div>
+<div class="card" id="c-at_once_from_energy"><h4><code>at_once_from_energy</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · public; reviewed (REV-11), its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/AtOnce.lean#L484"><code>Proofs/General/AtOnce.lean</code>, line 484</a> (lean-proofs)</p><pre class="src">theorem at_once_from_energy {n : ℕ} (K : Finset (Fin n)) (F : Fin n → E)
+    (F&#x27; : (Fin n → E) → Fin n → E) (v : Fin n → E) (𝒰&#x27; : (Fin n → E) →L[ℝ] ℝ)
+    (Z : Set (Fin n → E))
+    (hvel : ∀ z ∈ Z, ∀ a ∉ K, z a = 0)
+    (hsame : ∀ z ∈ Z, F&#x27; z = F)
+    (hE : mismatchPower F 𝒰&#x27; v = 0 ∧ ∀ z ∈ Z, mismatchPower (F&#x27; z) 𝒰&#x27; (v + z) = 0) :
+    (∀ z ∈ Submodule.span ℝ Z,
+      ∑ a ∈ K, (inner ℝ (F a) (z a) + 𝒰&#x27; (Pi.single a (z a))) = 0) ∧
+    ((∀ z : Fin n → E, (∀ a ∉ K, z a = 0) → z ∈ Submodule.span ℝ Z) →
+      (∀ a ∈ K, ∀ u : E, inner ℝ (F a) u = -𝒰&#x27; (Pi.single a u)) ∧
+      (∀ g : Fin n → E, (∀ (a : Fin n) (w : E), inner ℝ (g a) w = 𝒰&#x27; (Pi.single a w)) →
+        ∀ a ∈ K, F a = -g a))</pre></div>
+</section>
+</main></body></html>

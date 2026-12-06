@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The unit of electric charge (unit-electric-charge, first pass)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#77756f;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#c9d2db;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf;
+  --plus:#2f5d8a; --minus:#b0412e; --zero:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+    --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+  --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:820px;margin:0 auto;padding:40px 16px 64px}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 28px;font-style:italic}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:40px 0 12px;display:flex;gap:10px;align-items:baseline}
+h2 .n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:14px}
+h3{font:600 16px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;margin:22px 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+.summary{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:20px 22px;font-size:18px}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin:0 0 14px}
+.formula .row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;padding:8px 0}
+.formula .row+.row{border-top:1px dashed var(--line)}
+.formula .lab{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.eq{font:20px/1.5 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15.5px;color:var(--ink2)}
+dl.key dt{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;color:var(--ink)}
+dl.key dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:600 12.5px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+td.c{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:17px;white-space:nowrap}
+.pill{display:inline-block;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;margin-bottom:4px}
+.pill.fixed{color:var(--fixed);background:var(--fixed-bg)}
+.pill.open{color:var(--open);background:var(--open-bg)}
+.label{font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 5px;white-space:nowrap}
+.note{font-size:15px;color:var(--ink2)}
+ul.gaps{padding-left:20px;margin:0}
+ul.gaps li{margin:0 0 12px}
+.wrap{overflow-x:auto}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+footer a,main a{color:var(--accent)}
+/* drawing classes */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.8}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.55;fill:none}
+.bar{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-zero{stroke:var(--zero)}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-zero{fill:var(--zero)} .f-acc{fill:var(--accent)}
+.env{stroke-width:2;fill:none}
+.env-d{stroke-width:1.5;fill:none;stroke-dasharray:4 4;opacity:.6}
+.ring{stroke-width:1.4;fill:none;opacity:.7}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.orbit{stroke-width:1.2;fill:none;opacity:.35}
+.o35{opacity:.35}
+.mk path{stroke:none}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .formula .row{grid-template-columns:1fr;gap:2px}
+  .eq{font-size:18px}
+  td.c{white-space:normal}
+}
+</style>
+<style>
+/* This page's additions. The style block above is the electric summary's, copied unchanged by build.py;
+   the rules below are space-charge's additions (copied), with the figure classes of this page. */
+:root{--owed:#8a5a12}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--owed:#e6b86a} }
+:root[data-theme="dark"]{--owed:#e6b86a}
+main{max-width:860px}
+a{color:var(--accent)}
+.art-top{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.art-index{font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin:0 0 10px}
+.art-title{font-size:27px;line-height:1.25;margin:0 0 14px;font-weight:700}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--open);background:var(--open-bg);border-radius:6px;padding:8px 12px;margin:0 0 22px}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:18px 22px 12px;font-size:17px;margin:0 0 14px}
+.claim p{margin:0 0 10px}
+ol.arg{margin:0 0 10px;padding-left:24px}
+ol.arg li{margin:0 0 8px}
+.m{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.scope{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:14px 0 6px;font-size:15px;color:var(--ink2)}
+dl.scope dt{font:600 12.5px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+dl.scope dd{margin:0}
+nav.art-toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px;font-size:15.5px;margin:28px 0 34px}
+nav.art-toc ol{margin:6px 0 0;padding-left:22px}
+nav.art-toc li{margin:2px 0}
+nav.art-toc p.appx{margin:6px 0 0 22px}
+h2.art-h{display:block;font:700 25px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;letter-spacing:0;text-transform:none;color:var(--ink);border-top:3px solid var(--accent);padding-top:16px;margin:60px 0 6px}
+h2.art-h .sn{color:var(--accent);margin-right:10px}
+.art-lb{font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+.lead{background:var(--accent-soft);border-radius:6px;padding:12px 16px;font-size:15.5px;color:var(--ink);margin:0 0 22px}
+.pt{display:grid;grid-template-columns:50px 1fr;gap:4px 12px;margin:0 0 16px}
+.pt .k{font:700 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent)}
+.pt h3{margin:0 0 4px}
+.pt p{margin:0 0 8px}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px 8px;margin:0 0 20px}
+.blk>h3{margin:0 0 10px;font-size:17px}
+.blk>h3 .k{color:var(--accent);margin-right:8px}
+.st{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:17px;margin:0 0 10px;padding-left:12px;border-left:3px solid var(--plane-line)}
+.st p{margin:0 0 6px}
+.lbl{font-size:15px;color:var(--ink2);margin:0 0 10px}
+.label{font:600 11.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 5px;white-space:nowrap}
+.owed{color:var(--owed);font-weight:600}
+.where{font-size:13.5px;color:var(--muted)}
+h2.dep{font:700 22px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;letter-spacing:0;text-transform:none;color:var(--ink);display:block;margin:34px 0 6px;border-top:3px solid var(--minus);padding-top:14px}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 16px 4px;margin:0 0 14px}
+.e>h3{margin:0 0 8px;font-size:16.5px}
+.e>h3 .k{color:var(--minus);margin-right:8px}
+dl.e5{display:grid;grid-template-columns:170px 1fr;gap:6px 14px;margin:0 0 8px;font-size:15.5px}
+dl.e5 dt{font:600 12.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted)}
+dl.e5 dd{margin:0}
+.io{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;margin:0 0 10px;font-size:15.5px}
+.io>dt{font:600 12.5px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.io>dd{margin:0;min-width:0}
+ol.pc{font:14px/1.55 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px 10px 38px;margin:4px 0 14px;overflow-x:auto}
+ol.pc li{margin:0 0 3px}
+code{font:13.5px ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;overflow-wrap:anywhere}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px 6px;min-width:0;margin:0 0 16px}
+.card h3{margin:0 0 6px;overflow-wrap:anywhere;font:600 14.5px/1.4 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+.card .gl{font-size:14.5px;color:var(--ink2);margin:0 0 6px}
+.card .cp{margin:0 0 8px;font-size:14.5px;overflow-wrap:anywhere}
+pre.src{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 6px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font:12.5px/1.45 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+ul.plain{padding-left:20px;margin:0 0 14px}
+ul.plain li{margin:0 0 8px}
+ol.steps{padding-left:28px;margin:0 0 14px}
+ol.steps li{margin:0 0 8px}
+p.obj{font-style:italic;margin:0 0 4px}
+.ans{margin:0 0 16px;font-size:15.5px}
+table.art-t{font-size:14.5px;margin:0 0 20px}
+table.art-t td,table.art-t th{padding:7px 9px}
+.wrap{overflow-x:auto}
+.box{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--owed);border-radius:6px;padding:12px 16px 4px;margin:0 0 16px}
+.box>h3{margin:0 0 8px;font-size:16px}
+figure.art-fig{margin:18px 0 22px}
+/* figure classes (light and dark through the variables above) */
+.g-ink{stroke:var(--ink2);fill:none}
+.g-line{stroke:var(--line);fill:none}
+.g-acc{stroke:var(--accent);fill:none}
+.g-minus{stroke:var(--minus);fill:none}
+.g-zero{stroke:var(--zero);fill:none}
+.g-owed{stroke:var(--owed);fill:none}
+.f-acc{fill:var(--accent)}
+.f-minus{fill:var(--minus)}
+.f-zero{fill:var(--zero)}
+.f-surf{fill:var(--surface)}
+.f-plane{fill:var(--plane)}
+.f-soft{fill:var(--accent-soft)}
+.t{fill:var(--ink);font:13px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.t-s{fill:var(--muted);font:12px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.t-m{fill:var(--ink);font:italic 14px/1 "Cambria Math",Cambria,Georgia,serif}
+.t-acc{fill:var(--accent);font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.t-minus{fill:var(--minus);font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.dash{stroke-dasharray:5 4}
+/* the author's words: marked as his, in quotation marks drawn by the style (the text itself is his, word for word) */
+.au{font-style:italic}
+.au::before{content:"\201C"}
+.au::after{content:"\201D"}
+@media (max-width:640px){
+  .art-title{font-size:23px}
+  dl.scope,dl.e5,.io{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main>
+
+<p class="art-top">Part III · Attributes and the internal spaces · first pass</p>
+<p class="art-index">The index entry, the author's title: "The unit of electric charge." (document id <code>unit-electric-charge</code>; a rebuild in the new form of the page "The unit of electric charge", published 27 November 2026)</p>
+<h1 class="art-title" id="title">The Unit of Electric Charge: On the Standing-Wave Axiom, Every Wave of the Electric Space That Makes Its Own Trips Carries a Whole Number of One Step Δ = κ<sub>Q</sub>ħ, the Same for Every Family, Every Value of the Space's Constants and Every Clock Rate; the Observed Whole Charges Select the Value-Plane Turn Over the Common Oscillator Phase; No Internal Space of Its Own Is Shown to Be Needed for the Unit</h1>
+<p class="state" id="state">First pass, built Sunday 6 December 2026 (wave 4 of the full sequence), from what is on file: every result is cited from its carrier at the carrier's strength; nothing is derived new; no edit round. The author holds every proof until all waves are built (his message of 6 December 2026: <span class="au">Let's hold off on any proofs until all waves are built.</span>): the cards this page waits on are listed in Section 5 and in <a href="OPEN_PROOFS.json">OPEN_PROOFS.json</a>, not written. The title is the author's to change.</p>
+
+<div class="claim" id="claim">
+<p><strong>The claim in words</strong> <span class="label">EXPLANATION · not load bearing</span></p>
+<ol class="arg">
+<li>Turning the electric wave once round its value plane collects an action of exactly 2π times its turning <span class="m">J<sub>Q</sub></span>, for every modal wave; the turn returns every wave, so the turn alone picks no amount.</li>
+<li>On the standing-wave axiom, a wave of the electric space that makes its own trips exists exactly when <span class="m">J<sub>Q</sub></span> is a whole number of ħ; with the definition <span class="m">q = κ<sub>Q</sub>J<sub>Q</sub></span> its charge is a whole number of one step <span class="m">Δ = κ<sub>Q</sub>ħ</span>, and every whole step of either sign, and zero, has a wave.</li>
+<li>The step names no constant of the electric space, no mode, polarization, energy or family: it is one step for every family of wholes, and the same charge and step are read on every clock rate <span class="m">f &gt; 0</span> of the space's clock. On this lattice a neutrality bound narrower than one step gives exact opposition.</li>
+<li>Of the two closed cycles of the wave on file, the value-plane turn's closing gives whole charges and the common oscillator phase's closing alone leaves every charge between <span class="m">−κ<sub>Q</sub>𝓘</span> and <span class="m">κ<sub>Q</sub>𝓘</span>: the observed whole charges select the turn.</li>
+<li>In events, charge is kept twice over: in every collapse (axiom A3, item 5) and between collapses (a whole turning that changes continuously is constant); neither statement gives the other.</li>
+<li>No internal space of its own is shown to be needed for the unit; an angle alone does not read the charge; inside the electric space, at fixed ordinary action, the charge is an angle.</li>
+</ol>
+<p><strong>The claim in mathematics</strong> <span class="label">load bearing</span></p>
+<ol class="arg m">
+<li>∀ modal x: <span class="m">∮<sub>turn</sub>Θ = 2πJ<sub>Q</sub>(x)</span>, and <span class="m">R<sub>2π</sub>x = x</span> for every real <span class="m">J<sub>Q</sub></span> (3.1).</li>
+<li>On the axiom: WaveExists ⟺ <span class="m">e<sup>2πiJ<sub>Q</sub>/ħ</sup> = 1</span> ⟺ <span class="m">J<sub>Q</sub> ∈ ħℤ</span> ⟺ <span class="m">q ∈ Δℤ</span>, <span class="m">Δ = κ<sub>Q</sub>ħ</span>; ∀ m ∈ ℤ ∃ a wave with <span class="m">J<sub>Q</sub> = mħ</span> (3.2).</li>
+<li>∀ finite family H of wholes, each with its own <span class="m">(L<sub>h</sub>, v<sub>h</sub>, α<sub>h</sub>)</span>: <span class="m">q<sub>h</sub> ∈ Δℤ</span> with one Δ; ∀ f &gt; 0: <span class="m">q′ = q</span>; ∀ rational u with 0 &lt; u ≤ 1: <span class="m">|q<sub>a</sub> + q<sub>b</sub>| &lt; uΔ ⟹ q<sub>a</sub> + q<sub>b</sub> = 0</span> (3.3).</li>
+<li>∀ μ, ω &gt; 0, 𝓘 ≥ 0, |j| ≤ 𝓘 ∃ (A, B): <span class="m">E = ω𝓘</span>, <span class="m">J = j</span>; so <span class="m">𝓘 ∈ ħℤ</span> admits every <span class="m">j ∈ [−𝓘, 𝓘]</span>, while <span class="m">J ∈ ħℤ</span> excludes every <span class="m">j ∉ ħℤ</span> (3.4).</li>
+<li>Every collapse keeps every declared total; <span class="m">J<sub>a</sub>, J<sub>b</sub> ∈ ħℤ</span> with no collapse on [a, b] ⟹ <span class="m">J<sub>b</sub> = J<sub>a</sub></span>; neither gives the other (3.6).</li>
+<li>∀ unit direction d: ¬∃ g, <span class="m">J(X, V) = g(β(X, d))</span> on every state with X ≠ 0; at fixed 𝓘 &gt; 0, <span class="m">J = 𝓘 cos θ</span> (3.7).</li>
+</ol>
+</div>
+
+<dl class="scope" id="header">
+<dt>Requires</dt><dd>The standing-wave axiom (AXIOM, the author's "yes" of 2 December 2026); the definition of electric charge DEF Q-1 (the reading <span class="m">q = κ<sub>Q</sub>J<sub>Q</sub></span>, the sign QD1, the unit QD2, the characteristics Q1, Q4, Q5); axiom A3, item 5, A3.2 and A3.4 (version 0.6); the anchors AN-1 (ħ), AN-7 (<span class="m">κ<sub>Q</sub></span>, e), AN-8 (the proton's charge); the observations OC-1, OC-5, OC-6; the selected Form of K<sub>Q</sub> and its results (<a href="../space-charge/space-charge.html">space-charge</a>, 3.1 to 3.12); the standing-wave attributes (<a href="../attr-standing-waves/attr-standing-waves.html">attr-standing-waves</a>, 3.1 to 3.3 and 3.6 to 3.8); <code>pattern-charge</code> 3.3.</dd>
+<dt>Already proved</dt><dd>Called, never proved again: the cards E1 to E8 of Section 4 (public Lean at release v1.2.0, Lean placed in the root, and two checked drafts).</dd>
+<dt>Proves here</dt><dd>Nothing in this wave. The two cards of this document, C-U1 <code>fixed_action_every_circulation</code> and C-U2 <code>registered_angle_not_charge</code>, are proved in scratch in a checked draft and wait for the one batch after every document is built; the relabel c3 changes docstrings only and waits with them. G8: new proofs N = 2 (both general), S = 0, W = 0, T = 0.</dd>
+<dt>Exports</dt><dd>The one step <span class="m">Δ = κ<sub>Q</sub>ħ</span> for every family and every clock rate (to <code>pattern-charge</code>, the quark and particle documents, <code>unify-electrostatics</code>); the selection of the turn (to <code>space-charge</code>'s selector); the test of whether an attribute needs a space of its own, as applied to the unit (to <code>attr-standing-waves</code>, <code>pattern-overview</code>); C-U2's constraint on any reading of a tilt (to <code>force-electrostatic-overlap</code>, route (d)).</dd>
+<dt>What it holds</dt><dd>A statement over the waves of K<sub>Q</sub> is <code>space-charge</code>'s; a statement that names a particle, a listing row or a measured particle value is <code>pattern-charge</code>'s or the anchors file's. This page holds the unit as one step for every family, every value of the Form's constants and every clock rate; which closed cycle the observed whole charges select; the two separate statements of charge in events; and the attribute check, with how its decision would be made.</dd>
+<dt>Class</dt><dd>Every finite family of wholes, every value of the Form's constants <span class="m">L<sub>Q</sub>, v<sub>Q</sub>, α<sub>Q</sub> &gt; 0</span>, every modal state of finite energy, every clock rate <span class="m">f &gt; 0</span>, every collapse. No number of wholes, modes or families is fixed, and no place is singled out (proof gate G3, G4).</dd>
+</dl>
+
+<nav class="art-toc" id="toc">
+<strong>Contents</strong>
+<ol>
+<li><a href="#against">Exactly where this goes against established physics</a></li>
+<li><a href="#s1">1 The idea, with pictures</a></li>
+<li><a href="#s2">2 What we explain and claim</a></li>
+<li><a href="#s3">3 The mathematics of each point</a></li>
+<li><a href="#s4">4 The Lean proof chain</a></li>
+<li><a href="#s5">5 The Lean proofs: links, status, gaps</a></li>
+<li><a href="#s6">6 Definitions</a></li>
+<li><a href="#s7">7 Everything else</a></li>
+</ol>
+<p class="appx">Appendices: <a href="#appxA">A Objections</a> · <a href="#appxB">B What is shown and what is not yet shown</a> · <a href="#appxC">C This document's Lean statements, in scratch, and the draft statements it calls</a></p>
+</nav>
+
+<h2 class="dep" id="against">Exactly where this goes against established physics</h2>
+<p class="art-lb">Bridge first, then the extension · each premise of established physics stated as its own texts hold it, labelled IMPORT, comparison side only</p>
+<p>Agreement with established physics is never a result here, and being standard proves nothing. Where the two differ, the burden is on the premise of established physics, and the observation that could decide is named. No formula of general relativity, of the Standard Model or of Maxwell's theory is a premise of any result on this page.</p>
+
+<div class="e" id="E1"><h3><span class="k">E1</span>Whole charge</h3><dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> In the Standard Model as printed, the whole units of charge come from the representations and the hypercharges assigned to each family of particles; the other route in the textbooks is a magnetic monopole (Dirac, 1931).</dd>
+<dt>2. This document says</dt><dd>On the standing-wave axiom, every wave of K<sub>Q</sub> that makes its own trips has <span class="m">q ∈ Δℤ</span> with one <span class="m">Δ = κ<sub>Q</sub>ħ</span> for every family, with no representation, no charge operator and no monopole as a premise (<a href="#p3-2">3.2</a>, <a href="#p3-3">3.3</a>).</dd>
+<dt>3. Our mathematics</dt><dd><code>whole_turn_charge</code> (its step <span class="m">κs</span> names no constant of the Form), <code>wave_exists_iff_wholeTurn</code>, <code>electric_whole_turn</code>; one unit <span class="m">s = ħ</span> (AN-1).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>Here the whole steps follow for every family at once from one axiom and one definition. The premise assigns them family by family, so it needs one assignment for each family to reach what the axiom gives for all of them. That both give whole charges on the observed rows is not a result.</dd>
+<dt>5. What would decide</dt><dd>A separated whole with <span class="m">q/Δ ∉ ℤ</span>. On file: Lee et al. 2002, among 1.7 × 10⁷ drops none with residual charge between 0.15 e and 0.85 e (OC-6); the specification's list (a4) also names Halyo 2000 (one drop near 0.29 e, which Lee 2002 did not confirm) and LaRue, Fairbank and Hebard 1977 (residuals near e/3 on niobium spheres, not confirmed), each to be read at its source. A found one, with its opposite phase on another space, would select the domain D-JOINT (EP-12); none is on file.</dd>
+</dl></div>
+
+<div class="e" id="E2"><h3><span class="k">E2</span>Exact opposition of the proton's and the electron's charges</h3><dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> The textbook carries <span class="m">q<sub>p</sub> = −q<sub>e</sub></span> through the hypercharges of each family, by the cancellation of anomalies.</dd>
+<dt>2. This document says</dt><dd>On the common lattice <span class="m">Δℤ</span>, a finite neutrality bound narrower than one step gives exactly zero: <span class="m">q<sub>p</sub> + q<sub>e</sub> = 0</span> and <span class="m">q<sub>n</sub> = 0</span>, with no family assignment as a premise (<a href="#p3-3">3.3</a>).</dd>
+<dt>3. Our mathematics</dt><dd><code>only_zero_under_one_step</code> (for every rational u with 0 &lt; u ≤ 1 and every whole z: |z| &lt; u ⟺ z = 0) with <code>whole_turn_charge</code> at one Δ.</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The exact opposition follows from the lattice and a finite bound alone. A premise that needs the assignments of every family to reach it carries the burden of saying why those assignments, and not the lattice, carry it.</dd>
+<dt>5. What would decide</dt><dd>The neutrality bounds (OC-5: Dylla and King 1973; Bressi et al. 2011; Baumann et al. 1988), to be read at their sources at every printed digit (a4). With two constants <span class="m">κ<sub>1</sub> ≠ κ<sub>2</sub></span> the same bound b would read <span class="m">|κ<sub>2</sub>/κ<sub>1</sub> + m<sub>1</sub>/m<sub>2</sub>| ≤ b/(κ<sub>1</sub>|m<sub>2</sub>|ħ)</span>, so the bounds also test the one <span class="m">κ<sub>Q</sub></span>.</dd>
+</dl></div>
+
+<div class="e" id="E3"><h3><span class="k">E3</span>Conservation of charge as a law of local transport</h3><dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> The textbook keeps charge by a continuity equation, <span class="m">∂<sub>t</sub>ρ + ∇·j = 0</span>, a current carrying charge from place to place at speeds below C; general relativity writes it <span class="m">∇<sub>μ</sub>J<sup>μ</sup> = 0</span> on its one metric.</dd>
+<dt>2. This document says</dt><dd>Two statements, each shown not to give the other: the totals are kept in every collapse (A3, item 5), and between collapses a whole keeps its charge; every change acts at once (A3.4) (<a href="#p3-6">3.6</a>).</dd>
+<dt>3. Our mathematics</dt><dd><code>collapse_keeps_of_conservation</code>; <code>change_requires_collapse</code> and <code>turning_const_of_whole</code>; C-U1 (b) (<code>lattice</code>) and <span class="m">q + (−q) = 0</span> for the independence.</dd>
+<dt>4. Why the burden is on the premise</dt><dd>No statement here has a propagation time, and a whole's charge changes only at a collapse, by whole steps. A premise that adds a current between places adds a mechanism the conservation laws of A3 do not ask for; the burden is on it to show the mechanism is needed.</dd>
+<dt>5. What would decide</dt><dd>None named yet for charge.</dd>
+</dl></div>
+
+<div class="e" id="E4"><h3><span class="k">E4</span>Charge the same for every observer</h3><dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> In the textbooks charge is an invariant of special relativity, the same for every observer, and in general relativity (Einstein and Maxwell together) the energy of the electric part of the source is set by the charge.</dd>
+<dt>2. This document says</dt><dd>On a clock of any rate <span class="m">f &gt; 0</span> (the rate <span class="m">f/γ</span> of an observer in motion among them) the turning and the charge are read the same and the step is the same, with no transformation of special relativity as a premise; the electric energy is read <span class="m">f</span> times and is not set by the charge (<a href="#p3-3">3.3</a>).</dd>
+<dt>3. Our mathematics</dt><dd><code>clockChange_modal</code> (<span class="m">E′ = fE</span>, <span class="m">J′ = J</span>, <span class="m">κJ′ = κJ</span> for every modal wave); <code>electric_energy_bound</code> with <code>electric_realization</code> (every energy at or above the floor occurs with the same turning); A3.2.</dd>
+<dt>4. Why the burden is on the premise</dt><dd>That both read the charge the same is not a result. Where they differ, the energy entry, the burden is on the premise that the charge sets it (the block E1 of <a href="../space-charge/space-charge.html">space-charge</a>).</dd>
+<dt>5. What would decide</dt><dd>No observation on file separates the two readings of the charge; for the energy entry, <code>space-charge</code>'s DO-8.</dd>
+</dl></div>
+
+<p><strong>Not touched.</strong> The step of general relativity in focus now, the merging of the values that different observers read into one causal boundary, is not touched: no reading of charge on this page gives observer-specific values, since the charge and its step are read the same on every clock. The account of gravity is touched in one place only: every charged whole carries an electric entry of at least <span class="m">ω<sub>1</sub>|m|ħ</span> in its complete amount of energy, read by each observer converted by the clock rate, while its charge is read unchanged (<a href="#p3-3">3.3</a> (v); <code>space-charge</code> 2.6, 2.14).</p>
+
+<section id="s1">
+<h2 class="art-h"><span class="sn">1</span>The idea, with pictures</h2>
+<p class="art-lb">Not load bearing · every sentence points to the point of Section 3 that carries it</p>
+<div id="s1-text">
+<p class="lead">No approved prose of the author is on file for this page (the specification's search found that his approval of the attribute pages approves no wording of this one), so the introduction below is written new, in plain words, from today's files. His words are quoted as hints: they say where to look.</p>
+
+<p>In this theory electric charge is read from a standing wave on its own internal space, K<sub>Q</sub>. At each point of a short line with held ends the wave has two values, and the pair can turn one way or the other. The amount of turning, <span class="m">J<sub>Q</sub></span>, is the reading of the charge: <span class="m">q = κ<sub>Q</sub>J<sub>Q</sub></span>, one constant <span class="m">κ<sub>Q</sub></span> for every wave (<a href="#p3-2">3.2</a>). On its own, the line's wave can carry any amount of turning, and any fraction of it (<a href="#p3-4">3.4</a>, <a href="#p3-5">3.5</a>). This page asks what makes the charges seen in nature come in whole steps of one size, and whether that needs anything beyond the electric space. The author put the question on 27 November 2026: <span class="au">We should check if this is enough. Are there any other attributes of larger particles or matter such as magnetism that need a fundamental attribute?</span></p>
+
+<p><strong>One turn.</strong> Turn the whole wave once round its plane, its values and their momenta together. The action collected is exactly 2π times its turning, for every wave (Figure 1, left; <a href="#p3-1">3.1</a>). The turn brings every wave back to itself, whatever its turning, so the turn alone picks out no amount.</p>
+
+<p><strong>Whole steps.</strong> The standing-wave axiom, in the wording the author confirmed on 2 December 2026: <span class="fq">"Only standing waves exist. A wave that makes trips round a closed turn of its Geometry exists only if its trips add in step. Otherwise it interferes with itself and cancels."</span> One trip multiplies the wave by <span class="m">e<sup>iA/s</sup></span>, with A the action of the trip and s the unit fixed by Planck's action. On the electric turn <span class="m">A = 2πJ<sub>Q</sub></span>, so a wave that makes its own trips exists exactly when <span class="m">J<sub>Q</sub></span> is a whole number of ħ, and its charge a whole number of <span class="m">Δ = κ<sub>Q</sub>ħ</span> (<a href="#p3-2">3.2</a>). Nothing in Δ names the length of the line, its wave speed, its storage constant, the mode or the energy, and the same Δ is read on every clock: one step for every family (Figure 2; <a href="#p3-3">3.3</a>).</p>
+
+<p><strong>Which cycle.</strong> The wave has a second closed cycle: the common phase of its oscillators, whose action is <span class="m">2π𝓘</span>, with <span class="m">𝓘</span> the ordinary action, energy over frequency added mode by mode. A closing on that cycle alone would leave every charge between <span class="m">−κ<sub>Q</sub>𝓘</span> and <span class="m">κ<sub>Q</sub>𝓘</span> possible (Figure 3; <a href="#p3-4">3.4</a>). The charges observed are whole, so the observations select the turn.</p>
+
+<p><strong>Events.</strong> Charge is kept twice over: every collapse keeps the totals (axiom A3, item 5), and between collapses a whole's turning cannot drift, since a quantity that changes continuously and takes only whole values is constant (Figure 4; <a href="#p3-6">3.6</a>). Neither statement gives the other. How the collapse works stays outside the page, in the author's words of 1 December 2026: <span class="au">How collapse works is out of scope of this document</span>.</p>
+
+<p><strong>A space of its own? A tilt?</strong> For the unit, no internal space of its own is shown to be needed (<a href="#p3-7">3.7</a>). The author asked on 15 November 2026: <span class="au">Maybe it's a tilt?</span> Two answers are on file. Inside K<sub>Q</sub>, at a fixed ordinary action, the charge is an angle: <span class="m">q = κ<sub>Q</sub>𝓘 cos θ</span> on the sphere of the wave's polarizations. Between two spaces, a tilt would need an angle that the Geometry does not yet define; the author's word of 6 December 2026 keeps that possibility open (<span class="au">We assume possibilities exist unless we can prove they can't.</span>), and any reading of such a tilt must carry the wave's amplitude and sense, because an angle alone does not (C-U2).</p>
+
+<p class="where">The angle between spaces: nothing on this page says that K<sub>Q</sub> is orthogonal to space and time or to the other internal spaces, or that it is not. The angle between two spaces is not yet defined (the Geometry file, GEO-X-17).</p>
+</div>
+
+<figure class="art-fig" id="figP1">
+<p class="figtitle">Figure 1 · One turn, and the common phase (animated)</p>
+<svg viewBox="0 0 760 300" role="img" aria-label="Left: the value plane of one electric mode, its displacement X and momentum P turned together once round the plane; a bar below collects the action of the turn up to 2π J_Q. Right: the two circular coefficients of the same mode advanced together by one common phase; a bar collects 2π times the ordinary action. Drawn for one wave with 0 &lt; J_Q &lt; the ordinary action.">
+<text class="t-acc" x="20" y="24">The turn of the value plane</text>
+<circle class="f-plane" cx="150" cy="128" r="88"/>
+<circle class="g-line" cx="150" cy="128" r="88" stroke-width="1"/>
+<line class="g-line" x1="52" y1="128" x2="248" y2="128" stroke-width="1"/>
+<line class="g-line" x1="150" y1="30" x2="150" y2="226" stroke-width="1"/>
+<g id="p1-rot">
+<line class="g-acc" x1="150" y1="128" x2="222" y2="128" stroke-width="3"/>
+<circle class="f-acc" cx="222" cy="128" r="4.5"/>
+<text class="t-m" x="228" y="122">X</text>
+<line class="g-minus" x1="150" y1="128" x2="168" y2="78" stroke-width="3"/>
+<circle class="f-minus" cx="168" cy="78" r="4.5"/>
+<text class="t-m" x="174" y="74">P</text>
+</g>
+<text class="t-s" x="262" y="60">X and P turn</text>
+<text class="t-s" x="262" y="76">together by ψ</text>
+<text class="t-s" x="262" y="98" id="p1-psi">ψ = 0</text>
+<rect class="f-surf g-line" x="20" y="248" width="320" height="16" stroke-width="1"/>
+<rect class="f-acc" id="p1-barL" x="20" y="248" width="0" height="16"/>
+<line class="g-ink" x1="180" y1="242" x2="180" y2="270" stroke-width="1.5"/>
+<text class="t-m" x="160" y="290">2πJ<tspan font-size="10" dy="3">Q</tspan></text>
+<text class="t-s" x="20" y="238">action collected by the turn</text>
+<text class="t-acc" x="400" y="24">The common phase of the oscillators</text>
+<circle class="g-line" cx="480" cy="128" r="62" stroke-width="1"/>
+<circle class="g-line" cx="640" cy="128" r="40" stroke-width="1"/>
+<g id="p1-c1"><line class="g-acc" x1="480" y1="128" x2="542" y2="128" stroke-width="3"/><circle class="f-acc" cx="542" cy="128" r="4.5"/></g>
+<g id="p1-c2"><line class="g-minus" x1="640" y1="128" x2="680" y2="128" stroke-width="3"/><circle class="f-minus" cx="680" cy="128" r="4.5"/></g>
+<text class="t-m" x="466" y="210">b<tspan font-size="10" dy="3">+</tspan></text>
+<text class="t-m" x="626" y="190">b<tspan font-size="10" dy="3">−</tspan></text>
+<text class="t-s" x="560" y="222">both advanced by one phase χ</text>
+<rect class="f-surf g-line" x="420" y="248" width="320" height="16" stroke-width="1"/>
+<rect class="f-zero" id="p1-barR" x="420" y="248" width="0" height="16"/>
+<line class="g-ink" x1="740" y1="242" x2="740" y2="270" stroke-width="1.5"/>
+<text class="t-m" x="712" y="290">2π𝓘</text>
+<text class="t-s" x="420" y="238">action collected by the common phase</text>
+</svg>
+<figcaption>Left: the turn of the value plane carries the displacement and the momentum of every mode round together; the action it collects is <span class="m">2πJ<sub>Q</sub></span>, and after one turn every wave is back (<a href="#p3-1">3.1</a>). Right: the common phase advances both circular coefficients <span class="m">b<sub>±</sub></span> of each mode by one phase; its action is <span class="m">2π𝓘</span> with <span class="m">𝓘 = Σ|b<sub>n±</sub>|²</span>, while the turn's is <span class="m">2πΣ(|b<sub>n+</sub>|² − |b<sub>n−</sub>|²)</span> (<a href="#p3-4">3.4</a>). Drawn for one wave with <span class="m">0 &lt; J<sub>Q</sub> &lt; 𝓘</span>; the drawing carries no result. With reduced motion the figure shows the end of the turn.</figcaption>
+</figure>
+
+<figure class="art-fig" id="figP2">
+<p class="figtitle">Figure 2 · One step for every Form and every clock</p>
+<svg viewBox="0 0 760 330" role="img" aria-label="Four ladders of charge values, each with filled steps at minus two, minus one, zero, one and two steps, for three electric Forms with different constants and for a clock of any rate; the spacing is the same step Delta equal to kappa_Q h-bar in all four, while the amplitude a wave needs for one step differs between the Forms.">
+<text class="t-s" x="20" y="22">charge</text>
+<g>
+<text class="t-m" x="40" y="86">2Δ</text><text class="t-m" x="46" y="131">Δ</text><text class="t-m" x="48" y="176">0</text><text class="t-m" x="38" y="221">−Δ</text><text class="t-m" x="32" y="266">−2Δ</text>
+<text class="t-s" x="50" y="50">⋮</text><text class="t-s" x="50" y="298">⋮</text>
+</g>
+<g>
+<line class="g-line" x1="80" y1="81" x2="740" y2="81" stroke-width="1"/>
+<line class="g-line" x1="80" y1="126" x2="740" y2="126" stroke-width="1"/>
+<line class="g-ink" x1="80" y1="171" x2="740" y2="171" stroke-width="1"/>
+<line class="g-line" x1="80" y1="216" x2="740" y2="216" stroke-width="1"/>
+<line class="g-line" x1="80" y1="261" x2="740" y2="261" stroke-width="1"/>
+</g>
+<g>
+<text class="t" x="96" y="316">Form A: L, v, α</text>
+<line class="g-ink" x1="140" y1="60" x2="140" y2="282" stroke-width="1.5"/>
+<circle class="f-acc" cx="140" cy="81" r="6"/><circle class="f-acc" cx="140" cy="126" r="6"/><circle class="f-zero" cx="140" cy="171" r="6"/><circle class="f-minus" cx="140" cy="216" r="6"/><circle class="f-minus" cx="140" cy="261" r="6"/>
+<ellipse class="g-acc" cx="184" cy="126" rx="16" ry="16" stroke-width="2"/>
+</g>
+<g>
+<text class="t" x="262" y="316">Form B: L′, v′, α′</text>
+<line class="g-ink" x1="310" y1="60" x2="310" y2="282" stroke-width="1.5"/>
+<circle class="f-acc" cx="310" cy="81" r="6"/><circle class="f-acc" cx="310" cy="126" r="6"/><circle class="f-zero" cx="310" cy="171" r="6"/><circle class="f-minus" cx="310" cy="216" r="6"/><circle class="f-minus" cx="310" cy="261" r="6"/>
+<ellipse class="g-acc" cx="350" cy="126" rx="9" ry="9" stroke-width="2"/>
+</g>
+<g>
+<text class="t" x="432" y="316">Form C: L″, v″, α″</text>
+<line class="g-ink" x1="480" y1="60" x2="480" y2="282" stroke-width="1.5"/>
+<circle class="f-acc" cx="480" cy="81" r="6"/><circle class="f-acc" cx="480" cy="126" r="6"/><circle class="f-zero" cx="480" cy="171" r="6"/><circle class="f-minus" cx="480" cy="216" r="6"/><circle class="f-minus" cx="480" cy="261" r="6"/>
+<ellipse class="g-acc" cx="528" cy="126" rx="22" ry="22" stroke-width="2"/>
+</g>
+<g>
+<text class="t" x="604" y="316">any clock rate f &gt; 0</text>
+<line class="g-ink" x1="660" y1="60" x2="660" y2="282" stroke-width="1.5"/>
+<circle class="f-acc" cx="660" cy="81" r="6"/><circle class="f-acc" cx="660" cy="126" r="6"/><circle class="f-zero" cx="660" cy="171" r="6"/><circle class="f-minus" cx="660" cy="216" r="6"/><circle class="f-minus" cx="660" cy="261" r="6"/>
+</g>
+<text class="t-acc" x="200" y="36">the same step Δ = κ<tspan font-size="10" dy="3">Q</tspan><tspan dy="-3">ħ in every column</tspan></text>
+<text class="t-s" x="200" y="54">the rings: the amplitude a wave needs for one step differs between the Forms</text>
+</svg>
+<figcaption>Each column is the set of charges a wave that makes its own trips can carry: every whole step of either sign, and zero, is filled (<a href="#p3-2">3.2</a>). The three electric Forms have different constants; the amplitude a wave needs for one step differs between them (the rings), the step does not (<a href="#p3-3">3.3</a>). The last column is the same wave read on a clock of any rate. Schematic: no constant is given a value.</figcaption>
+</figure>
+
+<figure class="art-fig" id="figP3">
+<p class="figtitle">Figure 3 · At one ordinary action: the sphere of polarizations</p>
+<svg viewBox="0 0 760 320" role="img" aria-label="A sphere of the polarizations of one wave at a fixed ordinary action; its height is the turning over the ordinary action, cos theta, from minus one at the bottom to plus one at the top. Horizontal circles mark the heights m over n that both closings together would allow; the common phase's closing alone allows every height.">
+<circle class="f-plane" cx="200" cy="160" r="120"/>
+<circle class="g-ink" cx="200" cy="160" r="120" stroke-width="1.5"/>
+<ellipse class="g-line" cx="200" cy="160" rx="120" ry="22" stroke-width="1"/>
+<line class="g-ink" x1="200" y1="28" x2="200" y2="292" stroke-width="1"/>
+<ellipse class="g-acc" cx="200" cy="40" rx="2" ry="1" stroke-width="2"/>
+<ellipse class="g-acc" cx="200" cy="80" rx="89.4" ry="16.4" stroke-width="1.8"/>
+<ellipse class="g-acc" cx="200" cy="120" rx="113.1" ry="20.7" stroke-width="1.8"/>
+<ellipse class="g-zero" cx="200" cy="160" rx="120" ry="22" stroke-width="1.8"/>
+<ellipse class="g-minus" cx="200" cy="200" rx="113.1" ry="20.7" stroke-width="1.8"/>
+<ellipse class="g-minus" cx="200" cy="240" rx="89.4" ry="16.4" stroke-width="1.8"/>
+<circle class="f-acc" cx="200" cy="40" r="4"/>
+<circle class="f-minus" cx="200" cy="280" r="4"/>
+<text class="t-m" x="210" y="36">cos θ = +1</text>
+<text class="t-m" x="210" y="298">cos θ = −1</text>
+<text class="t-s" x="20" y="20">the rings: the levels cos θ = m/n (drawn for one n)</text>
+<text class="t-acc" x="420" y="60">Common phase alone: 𝓘 ∈ ħℤ</text>
+<text class="t" x="420" y="80">every height between −1 and +1</text>
+<text class="t-acc" x="420" y="124">The turn: J<tspan font-size="10" dy="3">Q</tspan><tspan dy="-3"> ∈ ħℤ</tspan></text>
+<text class="t" x="420" y="144">the heights J = mħ, that is cos θ = mħ/𝓘</text>
+<text class="t-acc" x="420" y="188">Both, if the common phase closes too</text>
+<text class="t" x="420" y="208">𝓘 = nħ, J = mħ: cos θ = m/n, −n ≤ m ≤ n</text>
+<text class="t-s" x="420" y="246">Whether the common phase closes too</text>
+<text class="t-s" x="420" y="262">is not yet understood (n3).</text>
+</svg>
+<figcaption>At a fixed ordinary action <span class="m">𝓘 &gt; 0</span> the polarizations of one mode form a sphere on which the turning is the height, <span class="m">J = 𝓘 cos θ</span>; inside K<sub>Q</sub> the charge is this angle, <span class="m">q = κ<sub>Q</sub>𝓘 cos θ</span> (<a href="#p3-7">3.7</a>). The turn's closing gives the levels <span class="m">J = mħ</span>; a closing on the common phase alone fixes 𝓘 and leaves every height (<a href="#p3-4">3.4</a>). Schematic; at <span class="m">𝓘 = 0</span> there is no sphere and every state has <span class="m">J = 0</span>.</figcaption>
+</figure>
+
+<figure class="art-fig" id="figP4">
+<p class="figtitle">Figure 4 · Charge in events: kept in the collapse, constant between collapses</p>
+<svg viewBox="0 0 760 300" role="img" aria-label="Left: the charges of two wholes against the clock reading; each is flat between collapses and changes by whole steps at a collapse, while their total stays the same. Right: a pair of separated charges q and minus q from a neutral start, drawn dashed: the kept total allows it for every q, and the standing-wave axiom on the domain D-SPACE excludes it when q is not a whole number of steps.">
+<text class="t-s" x="20" y="22">charge</text>
+<line class="g-line" x1="60" y1="70" x2="520" y2="70" stroke-width="1"/>
+<line class="g-line" x1="60" y1="120" x2="520" y2="120" stroke-width="1"/>
+<line class="g-ink" x1="60" y1="170" x2="520" y2="170" stroke-width="1"/>
+<line class="g-line" x1="60" y1="220" x2="520" y2="220" stroke-width="1"/>
+<text class="t-m" x="30" y="75">2Δ</text><text class="t-m" x="36" y="125">Δ</text><text class="t-m" x="38" y="175">0</text><text class="t-m" x="28" y="225">−Δ</text>
+<line class="g-owed dash" x1="280" y1="46" x2="280" y2="246" stroke-width="2"/>
+<text class="t-s" x="246" y="264">a collapse</text>
+<line class="g-acc" x1="60" y1="120" x2="280" y2="120" stroke-width="4"/>
+<line class="g-acc" x1="280" y1="70" x2="520" y2="70" stroke-width="4"/>
+<line class="g-minus" x1="60" y1="170" x2="280" y2="170" stroke-width="4"/>
+<line class="g-minus" x1="280" y1="220" x2="520" y2="220" stroke-width="4"/>
+<text class="t-acc" x="80" y="110">whole a</text>
+<text class="t-minus" x="80" y="160">whole b</text>
+<text class="t" x="60" y="290">total Δ before = total Δ after; each flat between collapses</text>
+<text class="t-s" x="470" y="290">clock reading</text>
+<line class="g-line" x1="545" y1="40" x2="545" y2="270" stroke-width="1"/>
+<text class="t-acc" x="560" y="40">A separated pair (q, −q)</text>
+<circle class="f-zero" cx="600" cy="150" r="6"/>
+<line class="g-acc dash" x1="606" y1="146" x2="700" y2="96" stroke-width="2"/>
+<line class="g-minus dash" x1="606" y1="154" x2="700" y2="204" stroke-width="2"/>
+<text class="t-m" x="706" y="96">q</text>
+<text class="t-m" x="706" y="210">−q</text>
+<text class="t-s" x="560" y="246">kept total: allowed for every q</text>
+<text class="t-s" x="560" y="262">the axiom on D-SPACE: only q ∈ Δℤ</text>
+</svg>
+<figcaption>Left: in a collapse every total is kept, and each whole's charge can change only there, by whole steps; between collapses each is constant (<a href="#p3-6">3.6</a>). Right: the kept total alone allows a separated pair <span class="m">(q, −q)</span> for every q; the exclusion of separated fractions is the axiom's, on the domain D-SPACE (<a href="#p3-5">3.5</a>). Schematic.</figcaption>
+</figure>
+</section>
+
+<section id="s2">
+<h2 class="art-h"><span class="sn">2</span>What we explain and claim</h2>
+<p class="art-lb">Not load bearing · 2.k, 3.k, 4.k and 5.k are one point</p>
+
+<div class="pt" id="p2-1"><span class="k">2.1</span><div><h3>One turn of the electric wave, and its action</h3>
+<p>Turn the electric wave once round its value plane, every value and its momentum together. The action collected is exactly 2π times the wave's turning <span class="m">J<sub>Q</sub></span>, for every modal wave of the electric Form, at every value of its constants. The same holds part by part: each mode alone collects <span class="m">2πJ<sub>n</sub></span>, and each of its two circular parts <span class="m">+2π|b<sub>n+</sub>|²</span> or <span class="m">−2π|b<sub>n−</sub>|²</span>. The turn returns every wave to itself whatever its turning, so the turn alone selects no value of the charge.</p></div></div>
+
+<div class="pt" id="p2-2"><span class="k">2.2</span><div><h3>Whole steps, on the standing-wave axiom</h3>
+<p>On the standing-wave axiom a wave that makes its own trips round the electric turn exists exactly when its turning is a whole number of ħ. With the definition <span class="m">q = κ<sub>Q</sub>J<sub>Q</sub></span>, its charge is a whole number of one step <span class="m">Δ = κ<sub>Q</sub>ħ</span>. Every whole step of either sign has a wave, and zero is occupied by waves that carry energy.</p></div></div>
+
+<div class="pt" id="p2-3"><span class="k">2.3</span><div><h3>One step for every family, every value of the constants and every clock rate</h3>
+<p>The step contains no constant of the Form, no mode, no polarization, no energy and no tag of a family. It rests on one unit (the axiom: <span class="fq">"s is the unit fixed by Planck's action"</span>) and on one constant <span class="m">κ<sub>Q</sub></span> (the definition). Re-read on a clock of any rate, the turning and the charge are the same, so the set of whole steps is the same at every clock rate. On this common lattice a neutrality bound narrower than one step gives exact opposition of the proton's and the electron's charges and a neutron charge of exactly zero. A family with a constant of its own would show in the same comparison as a ratio of constants, so the observation tests the one <span class="m">κ<sub>Q</sub></span>. For the account of gravity: every charged whole carries an electric entry of at least <span class="m">ω<sub>1</sub>|m|ħ</span> in its complete amount of energy (<span class="m">ω<sub>1</sub></span> is not fixed), and each observer reads that entry converted by the clock rate while reading its charge unchanged.</p></div></div>
+
+<div class="pt" id="p2-4"><span class="k">2.4</span><div><h3>Which cycle carries the unit</h3>
+<p>The electric Form has two closed cycles on file: the value-plane turn, of action <span class="m">2πJ<sub>Q</sub></span>, and the common phase of the oscillators, of action <span class="m">2π𝓘</span> with <span class="m">𝓘 = Σ E<sub>n</sub>/ω<sub>n</sub></span>. With several frequencies the common phase is not the advance of the clock. At every ordinary action every turning between <span class="m">−𝓘</span> and <span class="m">𝓘</span> occurs, so a closing on the common phase alone leaves every charge in that range possible, fractions included. The observed charges are whole: the observations select the turn. Whether the common phase closes as well is not yet understood; if it does, the polarization angle takes only the values <span class="m">cos θ = m/n</span>.</p></div></div>
+
+<div class="pt" id="p2-5"><span class="k">2.5</span><div><h3>Parts inside one whole, and separated wholes</h3>
+<p>Inside one whole the parts' shares of the turning range freely within the action budget, every share in the range occurring. A separated whole whose charge is not a whole number of steps fails its own return on the domain D-SPACE; on the domain D-JOINT a share can pass when other spaces carry the opposite phase. Which domain is physical is not yet understood.</p></div></div>
+
+<div class="pt" id="p2-6"><span class="k">2.6</span><div><h3>Charge in events: two statements</h3>
+<p>In every collapse the totals of the readings, charge among them, are kept (axiom A3, item 5). Between collapses a whole keeps its charge, and a change between whole endpoints is a whole number of steps made at a collapse. Neither statement gives the other: equal energy and equal ordinary action at whole endpoints allow every whole change within the action budget, and kept totals allow a separated pair <span class="m">(q, −q)</span> for every q. The exclusion of separated fractions is the axiom's, on D-SPACE.</p></div></div>
+
+<div class="pt" id="p2-7"><span class="k">2.7</span><div><h3>The attribute check: no space of its own; tilts</h3>
+<p>No internal space of its own is shown to be needed for the unit: every whole step of both signs, and zero, has a wave on K<sub>Q</sub>, and no pair of preparations on file agrees in every existing reading and differs in its charge step. An angle alone does not read the charge, for any direction it is measured from. Inside K<sub>Q</sub>, at a fixed ordinary action, the charge is an angle: <span class="m">q = κ<sub>Q</sub>𝓘 cos θ</span> on the sphere of polarizations. How a space of its own, or a tilt between two spaces, would be decided is set out in <a href="#p7-4">7.4</a>.</p></div></div>
+
+<div class="pt" id="p2-8"><span class="k">2.8</span><div><h3>What is not yet understood</h3>
+<p>The proof from the Geometry that one trip's phase is its action over ħ; which waves make their own trips; whether the common phase is a closed turn on which the axiom acts; why a tagged whole occupies its observed step; a composite's charge when its parts overlap on one mode; which waves leaving an event are separated wholes; and how the transported charge near e/3 inside a sample is read from the waves. Each is listed with its holder in <a href="#p3-8">3.8</a>.</p></div></div>
+</section>
+
+<section id="s3">
+<h2 class="art-h"><span class="sn">3</span>The mathematics of each point</h2>
+<p class="art-lb">Load bearing · each statement at its carrier's strength, with every hypothesis and its label</p>
+<p>Labels: <span class="label">DERIVED</span> <span class="label">OBSERVED</span> <span class="label">EXPLANATION</span> <span class="label">HINT</span> <span class="label">IMPORT</span> <span class="label">UNTRACED</span>, and <span class="label">AXIOM</span> <span class="label">DEFINITION</span> <span class="label">DECISION</span> as the library has them. "Modal" means the modal data of the electric Form at one reading of its clock: for every mode <span class="m">n ≥ 1</span> a displacement <span class="m">X<sub>n</sub></span> and a velocity <span class="m">V<sub>n</sub></span> in the value plane, with summable energy (6). Every statement below is for every value of the Form's constants; the symbols are defined in Section 6. On this page L is the length of the electric line, <span class="m">L<sub>Q</sub></span> (written L in the Lean), not the L of Part I; no statement here singles out a place. A proof status is in Section 5.</p>
+
+<div class="blk" id="p3-1"><h3><span class="k">3.1</span>The action of one turn, and its return</h3>
+<div class="st">
+<p>(i) ∀ μ, v, L and every modal state x: <span class="m">∮<sub>turn</sub>Θ = ∫<sub>0</sub><sup>2π</sup> Σ<sub>n</sub> (R<sub>ψ</sub>P<sub>n</sub>)·∂<sub>ψ</sub>(R<sub>ψ</sub>X<sub>n</sub>) dψ = 2πJ<sub>Q</sub>(x)</span>.</p>
+<p>(ii) ∀ finite M and every data (X, P) of M modes: <span class="m">∫<sub>0</sub><sup>2π</sup> Θ = 2π Σ<sub>n</sub> ε(X<sub>n</sub>, P<sub>n</sub>)</span>; with M = 1, each mode alone collects <span class="m">2πJ<sub>n</sub></span>. More generally, for every bounded generator D whose flow <span class="m">e<sup>tD</sup></span> is an isometry of a complete real inner-product space, every finite family (X, P) and every T: <span class="m">∫<sub>0</sub><sup>T</sup> Σ⟨e<sup>tD</sup>P<sub>n</sub>, D e<sup>tD</sup>X<sub>n</sub>⟩ dt = T Σ⟨P<sub>n</sub>, DX<sub>n</sub>⟩</span>. Each circular part alone (one coefficient, rate ±1): <span class="m">±2π|b<sub>n±</sub>|²</span>.</p>
+<p>(iii) <span class="m">R<sub>2π</sub>(X, P) = (X, P)</span> for every data, whatever <span class="m">J<sub>Q</sub></span>.</p>
+<p>(iv) The turn selects no value: ∀ s ≠ 0, every turn that returns the datum exactly and every <span class="m">J ∉ sℤ</span> with action <span class="m">A = 2πJ</span>: the routes that add only what the turn returns leave a wave, the whole-turn test fails, and those routes do not meet the trip phase of the axiom.</p>
+</div>
+<p class="lbl">Hypotheses and labels. The Form (P1 to P4 and P6): <span class="label">UNTRACED</span>, selected: sufficient, not unique (SEL-01; <code>space-charge</code> 3.1). Which turn reads the charge, TURN-Q: <span class="label">UNTRACED</span>, the selector's (its reason is 3.4). Modal data as the data of finite energy on the line: the identification W.TRACE.QCFIGE, held by <code>space-charge</code> (b3), owed; so (i) is carried for every modal wave, and for every wave of finite energy once that identification is written. Steps (i) to (iii) are mathematics: <span class="label">DERIVED</span>.</p>
+<p class="lbl">Carried by: (i) <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L339"><code>signed_turn_integral</code></a>; (ii) <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L311"><code>electric_turn_action</code></a>, <code>turn_action_general</code> <a class="lw" href="../attr-standing-waves/codex_draft/AttrStandingWaves.lean" data-name="turn_action_general">(draft, AttrStandingWaves.lean, line 101)</a>, and for the circular parts <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsCycles.lean#L119"><code>cycle_action</code></a> by substitution; (iii) <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L319"><code>electric_turn_returns</code></a>; (iv) <code>tripPhase_not_implied_general</code> <a class="lw" href="../attr-standing-waves/codex_draft/AttrStandingWaves.lean" data-name="tripPhase_not_implied_general">(draft, AttrStandingWaves.lean, line 86)</a>. Instance: <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L373"><code>tripPhase_not_implied</code></a> (J = 1/2, s = 1: SPECIFIC by the number test; it leaves the documents when its general form is placed).</p>
+</div>
+
+<div class="blk" id="p3-2"><h3><span class="k">3.2</span>Whole steps on the standing-wave axiom</h3>
+<div class="st">
+<p>(i) On the axiom, for every s, J and every family of routes R whose trips have the trip phase of action 2πJ: WaveExists(R) ⟺ <span class="m">e<sup>2πiJ/s</sup> = 1</span> ⟺ (for s ≠ 0) <span class="m">∃ m ∈ ℤ, J = ms</span>. A trip that loses size leaves no wave at any J.</p>
+<p>(ii) For the electric turn, every M and every data (X, P): WaveExists ⟺ <span class="m">e<sup>2πiJ<sub>Q</sub>/s</sup> = 1</span> ⟺ <span class="m">J<sub>Q</sub> ∈ sℤ</span>.</p>
+<p>(iii) One unit for every space: for every family of spaces whose units are one anchor, <span class="m">s<sub>a</sub> = ħ</span> and WaveExists ⟺ <span class="m">J<sub>a</sub> ∈ ħℤ</span>; <span class="m">ħ = h/(2π) = 1.0545718176461563912624280033 × 10⁻³⁴ J s</span> (AN-1; 29 significant digits shown of a value exact by the SI's defining h).</p>
+<p>(iv) With <span class="m">q = κ<sub>Q</sub>J<sub>Q</sub></span>, <span class="m">κ<sub>Q</sub> &gt; 0</span>: ∀ μ, v, L, every modal state and every s &gt; 0: <span class="m">e<sup>i∮Θ/s</sup> = 1 ⟺ J<sub>Q</sub> ∈ sℤ ⟺ q ∈ Δℤ</span>, <span class="m">Δ = κ<sub>Q</sub>s</span>; at <span class="m">s = ħ</span>, <span class="m">Δ = κ<sub>Q</sub>ħ</span>.</p>
+<p>(v) Every whole step has a wave: ∀ m ∈ ℤ and every μ, ω &gt; 0 there is a single-mode wave with <span class="m">J = mħ</span>, of sense <span class="m">sgn m</span> for m ≠ 0 (radius <span class="m">r² = |m|ħ/(μω)</span>); zero is occupied with energy: <span class="m">(r, r), (r, −r), (√2 r, 0)</span> have the same energy <span class="m">μω²r²</span> and turnings <span class="m">μωr², −μωr², 0</span>.</p>
+</div>
+<p class="lbl">Hypotheses and labels. The standing-wave axiom (its three parts: the trips are routes, every trip number open; one trip multiplies by <span class="m">e<sup>iA/s</sup></span> with no loss; the wave exists when its trips add in step): <span class="label">AXIOM</span>, the author's "yes" of 2 December 2026; his words behind it are a <span class="label">HINT</span>: <span class="au">If it's not a proper stanging wave, then you have constructive and destructive interference. The wave function can't exist.</span> (30 November 2026) and <span class="au">This is essentially one of our most fundanental premises AXIOM (which we can prove with geometry).</span> (2 December 2026). Its proof from the Geometry: owed (n1). That routes opened by an experiment add with a size and a phase, ANCHOR-EXT: <span class="label">OBSERVED</span>, provisional. Which waves make their own trips, TRIP-DOMAIN: not yet understood (EP-12; n2). <span class="m">q = κ<sub>Q</sub>J<sub>Q</sub></span>: <span class="label">DEFINITION</span> (DEF Q-1); the sign, QD1: <span class="label">DECISION</span>. Planck's action: <span class="label">OBSERVED</span>, used as the anchor (AN-1; central insight 5); one unit for every space: the axiom's wording, <span class="fq">"s is the unit fixed by Planck's action"</span>, with the author's "merge" of 2 December 2026 (<span class="label">HINT</span>); the SI value of h: <span class="label">IMPORT</span>, exact by definition.</p>
+<p class="lbl">Carried by: (i) <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>wave_exists_iff_wholeTurn</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L227"><code>wave_exists_iff_int</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53"><code>wholeTurn_iff</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L178"><code>no_wave_of_lossy</code></a>; (ii) <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L331"><code>electric_whole_turn</code></a>; (iii) <code>shared_action_unit</code> <a class="lw" href="../attr-standing-waves/codex_draft/AttrStandingWaves.lean" data-name="shared_action_unit">(draft, AttrStandingWaves.lean, line 75)</a>; (iv) <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L387"><code>whole_turn_charge</code></a>; (v) <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L95"><code>circular_witness</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/WholeEnergy.lean#L97"><code>electric_realization</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L84"><code>three_senses</code></a>; on modal data, <code>space-charge</code> 3.8.</p>
+</div>
+
+<div class="blk" id="p3-3"><h3><span class="k">3.3</span>One step for every family, every value of the constants and every clock rate</h3>
+<div class="st">
+<p>(i) ∀ finite family H of wholes, each h with its own constants <span class="m">(μ<sub>h</sub>, v<sub>h</sub>, L<sub>h</sub>)</span> and its own modal state <span class="m">x<sub>h</sub></span> that makes its own trips, with the one unit ħ and the one <span class="m">κ<sub>Q</sub></span>: <span class="m">q<sub>h</sub> ∈ Δℤ</span> for every h, with one <span class="m">Δ = κ<sub>Q</sub>ħ</span>.</p>
+<p>(ii) ∀ f &gt; 0, every μ, v, L and every modal state x there is the same wave on the clock of rate f, y, with <span class="m">E(y) = fE(x)</span>, <span class="m">J(y) = J(x)</span>, <span class="m">κJ(y) = κJ(x)</span>, mode by mode and in total; so the set of whole steps and Δ are the same at every clock rate. The rate <span class="m">f/γ</span> of an observer in motion is one value of f.</p>
+<p>(iii) ∀ two wholes on the lattice, <span class="m">q<sub>a</sub> = m<sub>a</sub>Δ</span>, <span class="m">q<sub>b</sub> = m<sub>b</sub>Δ</span>, and every rational u with 0 &lt; u ≤ 1: <span class="m">|q<sub>a</sub> + q<sub>b</sub>| &lt; uΔ ⟹ q<sub>a</sub> + q<sub>b</sub> = 0</span>; for one whole, <span class="m">|q<sub>n</sub>| &lt; uΔ ⟹ q<sub>n</sub> = 0</span>.</p>
+<p>(iv) With two constants <span class="m">κ<sub>1</sub> ≠ κ<sub>2</sub></span>, one for each of two families, and one bound b, for <span class="m">m<sub>2</sub> ≠ 0</span>: <span class="m">|κ<sub>1</sub>m<sub>1</sub>ħ + κ<sub>2</sub>m<sub>2</sub>ħ| ≤ b ⟺ |κ<sub>2</sub>/κ<sub>1</sub> + m<sub>1</sub>/m<sub>2</sub>| ≤ b/(κ<sub>1</sub>|m<sub>2</sub>|ħ)</span> (divide by <span class="m">κ<sub>1</sub>|m<sub>2</sub>|ħ &gt; 0</span>).</p>
+<p>(v) For the account of gravity: every whole with <span class="m">J<sub>Q</sub> = mħ</span> has <span class="m">E<sub>Q</sub> ≥ ω<sub>1</sub>|J<sub>Q</sub>| = ω<sub>1</sub>|m|ħ</span>, with equality, for m ≠ 0, exactly for the first mode, circular in the sense of <span class="m">J<sub>Q</sub></span>; on a clock of rate f the entry is read <span class="m">fE<sub>Q</sub></span> and the charge unchanged.</p>
+</div>
+<p class="lbl">Hypotheses and labels. (i) is <code>whole_turn_charge</code> applied to each whole: its step <span class="m">κs</span> contains no μ, v, L, so the statement for N wholes is a substitution and needs no proof of its own (proof gate, point 1). One unit: <span class="label">AXIOM</span> (its wording) with AN-1. One <span class="m">κ<sub>Q</sub></span> for every wave of K<sub>Q</sub>: <span class="label">DEFINITION</span> (DEF Q-1), tested by OC-5 through (iv). (ii): the clock relation <span class="m">dτ<sub>Q</sub> = f dt</span> (CU-E1): <span class="label">UNTRACED</span>; which clock of M3,1 the space's clock is: <code>space-charge</code> b5, owed; that the wave read by an observer in motion is this re-read wave: <code>space-charge</code>'s owed item (the observer in motion); the rate <span class="m">f/γ</span> itself: <code>moving_observer_reads</code> (Part I, review pending). (iii): the neutrality bounds OC-5 (Dylla and King 1973; Bressi et al. 2011; Baumann et al. 1988): <span class="label">OBSERVED</span>, through each experiment's calibration and the molecule's composition, <span class="label">IMPORT</span>; the additive reduction <span class="m">Q<sub>mol</sub> = Zδ + Nq<sub>n</sub></span>, <span class="m">δ = q<sub>p</sub> + q<sub>e</sub></span>: <span class="label">IMPORT</span> (DEF Q5a, <span class="label">DECISION</span>). (iv): algebra, <span class="label">DERIVED</span> here in one line; no Lean statement. (v): A3.2 <span class="label">AXIOM</span>; <span class="m">ω<sub>1</sub> = πv<sub>Q</sub>/L<sub>Q</sub></span> is not fixed (<code>space-charge</code> 3.11).</p>
+<p class="lbl">Carried by: (i) <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L387"><code>whole_turn_charge</code></a>, <code>shared_action_unit</code> <a class="lw" href="../attr-standing-waves/codex_draft/AttrStandingWaves.lean" data-name="shared_action_unit">(draft, AttrStandingWaves.lean, line 75)</a>; (ii) <code>clockChange_modal</code> <span class="where" data-root="Patterns/Spaces/Charge.lean" data-line="167" data-name="clockChange_modal">(Lean root, <code>Patterns/Spaces/Charge.lean</code>, line 167; not public)</span>; (iii) <code>only_zero_under_one_step</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Images.lean" data-line="63" data-name="only_zero_under_one_step">(Lean root, <code>particle-patterns/ParticlePatterns/Images.lean</code>, line 63; not public)</span>, <code>unique_sector_in_band</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Images.lean" data-line="55" data-name="unique_sector_in_band">(Lean root, <code>particle-patterns/ParticlePatterns/Images.lean</code>, line 55; not public)</span>; (v) <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L192"><code>electric_energy_bound</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L230"><code>electric_equality_case</code></a> with (ii). Instances: the proton and electron pair and the neutron, in <code>pattern-charge</code> and the particle documents.</p>
+</div>
+
+<div class="blk" id="p3-4"><h3><span class="k">3.4</span>Which cycle carries the unit</h3>
+<div class="st">
+<p>(i) For every finite family of canonical coefficients b and every rates w, the cycle <span class="m">b<sub>j</sub> ↦ e<sup>−iw<sub>j</sub>t</sup>b<sub>j</sub></span> through T has action <span class="m">T Σ<sub>j</sub> w<sub>j</sub>|b<sub>j</sub>|²</span>. The common phase (every rate 1) through 2π: <span class="m">2π Σ|b<sub>j</sub>|²</span>; the turn (rate +1 on <span class="m">b<sub>n+</sub></span>, −1 on <span class="m">b<sub>n−</sub></span>): <span class="m">2π Σ<sub>n</sub>(|b<sub>n+</sub>|² − |b<sub>n−</sub>|²)</span>. In the coefficients of 6, <span class="m">|b<sub>n+</sub>|² + |b<sub>n−</sub>|² = E<sub>n</sub>/ω<sub>n</sub></span> and <span class="m">|b<sub>n+</sub>|² − |b<sub>n−</sub>|² = J<sub>n</sub></span>, so the two actions are <span class="m">2π𝓘</span> and <span class="m">2πJ<sub>Q</sub></span>. On the axiom, a cycle that returns the wave exactly with action 2πK closes on K: WaveExists ⟺ <span class="m">K ∈ sℤ</span>.</p>
+<p>(ii) C-U1: ∀ μ, ω &gt; 0, 𝓘 ≥ 0 and j with |j| ≤ 𝓘 there are (A, B) with <span class="m">E = ω𝓘</span> and <span class="m">J = j</span>. (a) ∀ s &gt; 0, n ∈ ℕ and <span class="m">j ∉ sℤ</span> with <span class="m">|j| ≤ ns</span>: a state with <span class="m">E/ω = ns</span>, which passes the common closing and fails the turn's. (b) ∀ n ∈ ℕ and |m| ≤ n: a state with <span class="m">E = ωns</span> and <span class="m">J = ms</span>. (c) At 𝓘 &gt; 0, <span class="m">J/𝓘</span> takes every value of [−1, 1]; at 𝓘 = 0 every state has J = 0 and the quotient is not defined; on both closings, taken as hypotheses, <span class="m">𝓘 = ns</span>, <span class="m">J = ms</span>, n &gt; 0 and <span class="m">J/𝓘 = m/n</span>, |m| ≤ n.</p>
+<p>(iii) So a closing on the common phase alone admits every <span class="m">j ∈ [−𝓘, 𝓘]</span>, and the turn's closing excludes every <span class="m">j ∉ sℤ</span>. With several frequencies the common phase (every rate 1) is not the advance of the clock (rates <span class="m">ω<sub>j</sub></span>).</p>
+<p>(iv) The selection. The observed charges are whole (OC-1: 41 reported whole charges <span class="m">Q = q/e</span>, every one a whole number, no alarm; AMS lithium at +3), and the searches for separated fractions find none in their windows (OC-6). Taken as constraints, the author's first kind of observation, they select the turn: its closing gives whole charges, and the common phase's closing alone does not exclude fractions. Whether the common phase closes as well is not yet understood (n3).</p>
+</div>
+<p class="lbl">Hypotheses and labels. The Form: <span class="label">UNTRACED</span>, selected. The canonical coefficients <span class="m">b<sub>n±</sub></span> of the amplitudes: mathematics (the published page's CU-E2 derivation, <span class="label">DERIVED</span> there); no Lean statement joins the amplitudes A, B to the coefficients b: owed, one line (COMMON-READING, 3.8). TURN-Q: <span class="label">UNTRACED</span>, the selector's, with (iv) as its reason. The common phase's closing: not yet understood (n3); in (c) it is a named hypothesis of <code>closed_height</code>. OC-1 and OC-6: <span class="label">OBSERVED</span> through the catalogue's identifications and the unit AN-8 (OC-1) and the drag relation (OC-6); OC-6's limit per nucleon is <span class="label">IMPORT</span>.</p>
+<p class="lbl">Carried by: (i) <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsCycles.lean#L119"><code>cycle_action</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsCycles.lean#L161"><code>reading_electricTurn</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsCycles.lean#L146"><code>closing_of_two_pi</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsCycles.lean#L138"><code>cycle_wave_exists_iff</code></a>; (ii) the main clause: <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L137"><code>single_mode_realizable</code></a> (its ← direction, with <span class="m">E/ω = 𝓘</span>) and <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/WholeEnergy.lean#L97"><code>electric_realization</code></a>; the card in scratch <code>fixed_action_every_circulation</code> <a class="lw" href="../general-batch-1/codex_draft/GeneralBatch1.lean" data-name="fixed_action_every_circulation">(draft, GeneralBatch1.lean, line 32)</a>; (a) <code>different_turns</code> <a class="lw" href="../general-batch-1/codex_draft/GeneralBatch1.lean" data-name="different_turns">(draft, GeneralBatch1.lean, line 41)</a>; (b) <code>lattice</code> <a class="lw" href="../general-batch-1/codex_draft/GeneralBatch1.lean" data-name="lattice">(draft, GeneralBatch1.lean, line 54)</a>; (c) <code>normalized</code> <a class="lw" href="../general-batch-1/codex_draft/GeneralBatch1.lean" data-name="normalized">(draft, GeneralBatch1.lean, line 69)</a>, <code>zero_action</code> <a class="lw" href="../general-batch-1/codex_draft/GeneralBatch1.lean" data-name="zero_action">(draft, GeneralBatch1.lean, line 98)</a>, <code>closed_height</code> <a class="lw" href="../general-batch-1/codex_draft/GeneralBatch1.lean" data-name="closed_height">(draft, GeneralBatch1.lean, line 107)</a>. Instance: <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsCycles.lean#L182"><code>electric_cycles_differ</code></a>: its whole-turn conjuncts are C-U1 (a) at s = n = 1, j = 1/3; SPECIFIC by the number test (the draft's <code>thirds_test</code> <a class="lw" href="../general-batch-1/codex_draft/GeneralBatch1.lean" data-name="thirds_test">(draft, GeneralBatch1.lean, line 158)</a> is the same instance of (a)).</p>
+</div>
+
+<div class="blk" id="p3-5"><h3><span class="k">3.5</span>Parts inside one whole, and separated wholes</h3>
+<div class="st">
+<p>(i) Inside one whole, ∀ J, I with |J| ≤ I and every j: <span class="m">|j| + |J − j| ≤ I ⟺ (J − I)/2 ≤ j ≤ (J + I)/2</span>, and every j in the range is realized (two circular modes carrying j and J − j, and one line mode carrying the unused ordinary action).</p>
+<p>(ii) D-SPACE: a separated whole with <span class="m">q/Δ ∉ ℤ</span> fails its own return, <span class="m">e<sup>2πiq/Δ</sup> ≠ 1</span>. For every finite set of spaces with turnings <span class="m">J<sub>a</sub></span> and a whole return <span class="m">Π<sub>a</sub> e<sup>2πiJ<sub>a</sub>/s</sup></span>: every return of a space is 1 ⟺ every <span class="m">J<sub>a</sub> ∈ sℤ</span>; the whole return is 1 (D-JOINT) ⟺ <span class="m">Σ<sub>a</sub>J<sub>a</sub> ∈ sℤ</span>; D-SPACE ⟹ D-JOINT; D-JOINT without D-SPACE ⟺ <span class="m">ΣJ<sub>a</sub> ∈ sℤ</span> and some <span class="m">J<sub>a</sub> ∉ sℤ</span>. On D-JOINT a selected share passes exactly when the rest carries the opposite phase.</p>
+<p>(iii) For every event: on D-SPACE, no separated product that makes its own trips has <span class="m">q/Δ ∉ ℤ</span>.</p>
+</div>
+<p class="lbl">Hypotheses and labels. The axiom (<span class="label">AXIOM</span>) on TRIP-DOMAIN: which domain is physical is not yet understood (EP-12; n2); the author's words, a <span class="label">HINT</span>: <span class="au">The science can tell us, but we need a standing wave in all internal dimensions</span> (30 November 2026). That the return of a whole on several spaces is the product of their returns, PRODUCT-RETURN: <span class="label">UNTRACED</span> as physics. (i), (ii) are mathematics, <span class="label">DERIVED</span>; (iii) is (ii) by substitution.</p>
+<p class="lbl">Carried by: (i) <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L165"><code>signed_shares</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L184"><code>share_realization</code></a>; on modal data, <code>actionBudget_proof</code> <span class="where" data-root="Pilot/Pages/InternalSpaces/Electric/E1/Proofs.lean" data-line="258" data-name="actionBudget_proof">(Lean root, <code>Pilot/Pages/InternalSpaces/Electric/E1/Proofs.lean</code>, line 258; not public)</span> (<code>space-charge</code> 3.10); (ii) <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L371"><code>signed_return_iff</code></a>, <code>domain_tests_general</code> <a class="lw" href="../attr-standing-waves/codex_draft/AttrStandingWaves.lean" data-name="domain_tests_general">(draft, AttrStandingWaves.lean, line 198)</a>, <code>opposite_phase</code> <a class="lw" href="../attr-standing-waves/codex_draft/AttrStandingWaves.lean" data-name="opposite_phase">(draft, AttrStandingWaves.lean, line 215)</a>. Instances: <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L405"><code>third_phase_multipliers</code></a> (q/Δ = 1/3, 2/3), <code>joint_support</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Confinement.lean" data-line="250" data-name="joint_support">(Lean root, <code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 250; not public)</span> (the seven spaces), and <code>fractional_product_excluded</code> in <code>quark-up</code>'s draft: each SPECIFIC by the number test, each an instance of (ii).</p>
+</div>
+
+<div class="blk" id="p3-6"><h3><span class="k">3.6</span>Charge in events: two statements, neither giving the other</h3>
+<div class="st">
+<p>(i) For every input b of a collapse at which its rolls occur, on the conservation axiom, every conserved total q and every roll c from b: <span class="m">total<sub>q</sub>(c) = total<sub>q</sub>(b)</span>; separately on every internal space, every modal total is kept. The electric total, and so the charge, is one of the totals the axiom declares kept (A3, item 5). On a history of finitely many collapses with every total constant between them: kept on the history ⟺ kept at every collapse on it.</p>
+<p>(ii) ∀ s, every turning J of the clock reading, every set of collapse readings and every a, b with <span class="m">J(a), J(b) ∈ sℤ</span>: if, when no collapse lies in [a, b], J is continuous there with whole values, then <span class="m">J(b) − J(a) ∈ sℤ</span>, and <span class="m">J(b) ≠ J(a)</span> ⟹ a collapse lies in [a, b].</p>
+<p>(iii) Neither gives the other. By C-U1 (b), at <span class="m">E = ωns</span> every <span class="m">J = ms</span> with |m| ≤ n occurs: equal energy and equal ordinary action at whole endpoints allow every whole change within the budget, so only A3, item 5 keeps the total. And for every q, <span class="m">q + (−q) = 0</span>: kept totals allow a separated pair <span class="m">(q, −q)</span> for every q; the exclusion of separated fractions is the axiom's, on D-SPACE (3.5).</p>
+</div>
+<p class="lbl">Hypotheses and labels. A3, item 5: <span class="label">AXIOM</span>; the Collapse obeys conservation (central insight 6). That the collapse's rolls occur at the input that collapses, ROLLS-OCCUR (<code>RollsOccurAt passes Occurs b</code>): <span class="label">UNTRACED</span> as a formalization, a JUST IS candidate of the Collapse (read over every input vector it would force every conserved reading to zero, so only the form at the input that collapses can hold). The dice alone do not keep the totals (<code>dice_does_not_imply_keeps</code>; DEF Q1c). The sum over a history: mathematics, no Lean statement (HISTORY-SUM, owed, one line). (ii): continuity on the Form (the turning is constant in free evolution: <code>free_evolution_conserves</code>); whole values at every reading: the axiom on TRIP-DOMAIN. A3.4, every change at once: <span class="label">AXIOM</span>. The measured channels (Rochester and Butler 1947 and the listing's balances, OC-2): <span class="label">OBSERVED</span>, constraints.</p>
+<p class="lbl">Carried by: (i) <code>collapse_keeps_of_conservation</code> <span class="where" data-root="collapse/collapse-from-observation/CollapseFromObservation/ConservationAxiom.lean" data-line="90" data-name="collapse_keeps_of_conservation">(Lean root, <code>collapse/collapse-from-observation/CollapseFromObservation/ConservationAxiom.lean</code>, line 90; not public)</span>, <code>separate_totals_kept</code> <span class="where" data-root="collapse/collapse-from-observation/CollapseFromObservation/TotalsKept.lean" data-line="187" data-name="separate_totals_kept">(Lean root, <code>collapse/collapse-from-observation/CollapseFromObservation/TotalsKept.lean</code>, line 187; not public)</span>; (ii) <code>change_requires_collapse</code> <a class="lw" href="../attr-standing-waves/codex_draft/AttrStandingWaves.lean" data-name="change_requires_collapse">(draft, AttrStandingWaves.lean, line 182)</a>, <code>turning_const_of_whole</code> <span class="where" data-root="Patterns/Spaces/Common.lean" data-line="57" data-name="turning_const_of_whole">(Lean root, <code>Patterns/Spaces/Common.lean</code>, line 57; not public)</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L456"><code>free_evolution_conserves</code></a>; (iii) <code>lattice</code> <a class="lw" href="../general-batch-1/codex_draft/GeneralBatch1.lean" data-name="lattice">(draft, GeneralBatch1.lean, line 54)</a>. Instance: the published page's (√2, 0) → (1, ±1) at equal energy and ordinary action (C-U1 (b) at n = 1), out by default (gate point 5).</p>
+</div>
+
+<div class="blk" id="p3-7"><h3><span class="k">3.7</span>The attribute check: an angle alone does not read charge; inside K<sub>Q</sub> the charge is an angle</h3>
+<div class="st">
+<p>(i) C-U2: ∀ μ &gt; 0 and every unit direction d of the value plane: no function g has <span class="m">J(X, V) = g(β(X, d))</span> on every state with X ≠ 0; and ∀ t &gt; 0, X, V: <span class="m">β(tX, d) = β(X, d)</span>, <span class="m">J(tX, tV) = t²J(X, V)</span>, <span class="m">J(X, −V) = −J(X, V)</span>. Stronger: no function of X alone gives J.</p>
+<p>(ii) A reading that changes continuously on a connected set of states and takes only whole values is constant: a continuous reading of the angle alone, on the whole circle, cannot take two whole values.</p>
+<p>(iii) At fixed <span class="m">𝓘 &gt; 0</span> the polarizations of one mode form a sphere with <span class="m">cos θ = (|b<sub>+</sub>|² − |b<sub>−</sub>|²)/(|b<sub>+</sub>|² + |b<sub>−</sub>|²)</span>, on which <span class="m">J = 𝓘 cos θ</span> and the form <span class="m">𝖦<sub>𝓘</sub> = (𝓘/2) sin θ dθ ∧ dφ</span> has period <span class="m">∫𝖦<sub>𝓘</sub> = 2π𝓘</span>. So <span class="m">q = κ<sub>Q</sub>𝓘 cos θ</span>.</p>
+<p>(iv) A space of its own for the unit is needed exactly when two preparations agree in every existing reading and differ in their charge: for every R : H → B and Y : H → V, Y is a function of R on the realized readings ⟺ no pair h, h′ has <span class="m">R(h) = R(h′)</span> and <span class="m">Y(h) ≠ Y(h′)</span>. No such pair is on file for the charge step.</p>
+</div>
+<p class="lbl">Hypotheses and labels. The Form: <span class="label">UNTRACED</span>, selected. A registered direction (the charge coupling's response direction <span class="m">r(z)</span>, CU-P09): <span class="label">UNTRACED</span>, one instance of d. The angle between two spaces: not yet defined (the Geometry file, GEO-X-17, MISSING); the author, 6 December 2026, a <span class="label">HINT</span>: <span class="au">We assume possibilities exist unless we can prove they can't.</span> and, of the same question, <span class="au">We haven't determined the answer.</span> (iii): the sphere's form as the electric Form's canonical form at fixed 𝓘 is the published page's CU-E2 derivation (<span class="label">DERIVED</span> there); its period is proved for every Q; the join of the two is owed with COMMON-READING. (iv): mathematics; the absence of a separating pair: <span class="label">OBSERVED</span> (OC-1; the neutrality bounds of 3.3 tie the proton's and the electron's steps).</p>
+<p class="lbl">Carried by: (i) <code>registered_angle_not_charge</code> <a class="lw" href="../general-batch-1/codex_draft/GeneralBatch1.lean" data-name="registered_angle_not_charge">(draft, GeneralBatch1.lean, line 132)</a>, the scaling clause also <code>scaled_mode</code> <span class="where" data-root="forces/Forces/Projection.lean" data-line="81" data-name="scaled_mode">(Lean root, <code>forces/Forces/Projection.lean</code>, line 81; not public)</span>; (ii) <code>turning_const_of_whole</code> <span class="where" data-root="Patterns/Spaces/Common.lean" data-line="57" data-name="turning_const_of_whole">(Lean root, <code>Patterns/Spaces/Common.lean</code>, line 57; not public)</span>; (iii) <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L29"><code>sphere_period</code></a>; (iv) <code>existing_readings_carry_iff</code> <a class="lw" href="../attr-standing-waves/codex_draft/AttrStandingWaves.lean" data-name="existing_readings_carry_iff">(draft, AttrStandingWaves.lean, line 230)</a>, <code>separating_pair_iff</code> <a class="lw" href="../attr-standing-waves/codex_draft/AttrStandingWaves.lean" data-name="separating_pair_iff">(draft, AttrStandingWaves.lean, line 252)</a>. Instance: <code>fourfold</code> <a class="lw" href="../general-batch-1/codex_draft/GeneralBatch1.lean" data-name="fourfold">(draft, GeneralBatch1.lean, line 178)</a> (t = 2: the published page's "the same angle, four times the charge").</p>
+</div>
+
+<div class="blk" id="p3-8"><h3><span class="k">3.8</span>What is not yet understood</h3>
+<p class="lbl">Each item says exactly which statement is missing and who holds it; none is filled with a standard law. <span class="label">DERIVED</span> where a part is carried; the rest owed. The rows of <a href="OPEN_PROOFS.json">OPEN_PROOFS.json</a> carry the same items.</p>
+<ul class="plain">
+<li><strong>n1, the trip's phase from the Geometry.</strong> That one trip of action A round a closed turn of the Geometry multiplies the wave by <span class="m">e<sup>iA/ħ</sup></span> with no loss: the axiom's "Proof to write" (the axiom's file; derivation task DT-2). The action of the trip is proved (3.1); its phase is the axiom.</li>
+<li><strong>n2, TRIP-DOMAIN.</strong> Which waves make their own trips: the whole or each mode; D-SPACE or D-JOINT. Home: the axiom's file (register R053). An observation decides: a resolved number of whole units per part in a distinguishing preparation, not on file.</li>
+<li><strong>n3, the common phase.</strong> Whether the common phase of the oscillators is also a closed turn on which the axiom acts (TURN-Q, the selector's; <code>space-charge</code> DT-1). No observation on file reads an electric wave's energy (<code>pattern-charge</code> 2.10), so none named yet decides it.</li>
+<li><strong>n4, the tagged sectors.</strong> Why a tagged whole occupies its observed step: read from observation (AN-8 for the proton; 3.3 with OC-5 for the electron); each particle's step is an instance in its own document.</li>
+<li><strong>n5, a composite.</strong> A composite's charge when its parts overlap on one mode (DEF Q5c; DT-4): how a composite's electric wave is formed from its parts' waves (register R010, OPT-JOINT, with <code>space-charge</code> b4).</li>
+<li><strong>n6, which products are separated wholes.</strong> Which waves leaving an event are separated wholes: TRIP-DOMAIN with the outcome of the Collapse. How the Collapse works is out of scope.</li>
+<li><strong>n7, transport inside matter.</strong> How the transported charge near e/3 inside a sample (Saminadayar et al. 1997; de-Picciotto et al. 1997) is read from the waves: the charge-coupling response, not yet built.</li>
+<li><strong>COMMON-READING (mathematics, one line).</strong> For every μ, ω &gt; 0 and every single-mode state (A, B), the canonical coefficients have <span class="m">|b<sub>+</sub>|² + |b<sub>−</sub>|² = E/ω</span> and <span class="m">|b<sub>+</sub>|² − |b<sub>−</sub>|² = J</span>: the join of C-U1's amplitudes to the cycles of 3.4 and to the sphere of 3.7. Derived on the published page (CU-E2); no Lean statement on file.</li>
+<li><strong>HISTORY-SUM (mathematics, one line).</strong> 3.6 (i)'s statement on a history of finitely many collapses; derived on the published page (CU-A12); no Lean statement.</li>
+<li><strong>The two constants (algebra, one line).</strong> 3.3 (iv); no Lean statement.</li>
+<li><strong>The step relation.</strong> That the step an observation resolves (Millikan's drop differences) is one unit of turning times <span class="m">κ<sub>Q</sub></span>: <span class="label">UNTRACED</span> (<code>space-charge</code>'s row; AN-7's primitive-step identification).</li>
+</ul>
+</div>
+</section>
+
+<section id="s4">
+<h2 class="art-h"><span class="sn">4</span>The Lean proof chain</h2>
+<p class="art-lb">Load bearing as Section 3 · the function cards, short; the statements of this document's two cards and of the draft statements it calls are copied in Appendix C</p>
+<p>The cards E1 to E8 exist and are called, never proved again. C-U1 and C-U2 are this document's two cards: both are proved in scratch in a checked draft (CHECK-DRAFT-GENERAL-BATCH-1: their ten declarations, 6 AGREE and 4 AGREE AFTER CORRECTION, the corrections applied to the draft's words), and wait, with the relabel c3, for the one batch after every document is built. Each line of pseudo code is a premise or a call.</p>
+
+<div class="card" id="p4-1"><h3>4.1 · E1: the action of one turn</h3>
+<dl class="io"><dt>Inputs</dt><dd>μ, v, L (every value); a modal state x; for the finite form, M modes (X, P); for the general form, a bounded generator D with isometric flow on a complete real inner-product space.</dd>
+<dt>Outputs</dt><dd><span class="m">∮Θ = 2πJ<sub>Q</sub></span>; <span class="m">R<sub>2π</sub>(X, P) = (X, P)</span>; for every <span class="m">J ∉ sℤ</span> the return alone does not give the whole-turn test.</dd></dl>
+<ol class="pc"><li>signed_turn_integral x (the integrand is J at every ψ: ε is kept by every rotation)</li><li>electric_turn_action X P; turn_action_general D (draft) for any isometric turn</li><li>cycle_action with one coefficient and rate ±1 (each circular part)</li><li>electric_turn_returns X P</li><li>tripPhase_not_implied_general turn x (draft): returnRoutes leave a wave, WholeTurn fails</li></ol>
+</div>
+
+<div class="card" id="p4-2"><h3>4.2 · E2 and E3: whole steps on the axiom; every step has a wave</h3>
+<dl class="io"><dt>Inputs</dt><dd>s ≠ 0 (s &gt; 0 for the charge); routes R with <code>TripPhase s (2πJ) R</code> (the axiom); κ &gt; 0 and <span class="m">q = κJ<sub>Q</sub></span> (the definition); μ, ω &gt; 0 and m ∈ ℤ for the witnesses.</dd>
+<dt>Outputs</dt><dd>WaveExists ⟺ <span class="m">J ∈ sℤ</span>; <span class="m">q ∈ Δℤ</span> with <span class="m">Δ = κs</span>; a wave at every whole step; the occupied zero.</dd></dl>
+<ol class="pc"><li>wave_exists_iff_wholeTurn hR; wave_exists_iff_int hs hR; wholeTurn_iff hs</li><li>electric_whole_turn hs X P hR (the electric turn: A = ∮Θ = 2πJ_Q)</li><li>shared_action_unit (draft): s_a = ħ for every space with the one anchor</li><li>whole_turn_charge x s κ q hs hκ P5</li><li>circular_witness κ μ ω q; electric_realization (every (J, E) with ω|J| ≤ E); three_senses μ ω r</li></ol>
+</div>
+
+<div class="card" id="p4-3"><h3>4.3 · E2, E4, E5: one step for every family and every clock; exact opposition</h3>
+<dl class="io"><dt>Inputs</dt><dd>A finite family of wholes, each with its own μ, v, L and modal state; one s and one κ; a clock rate f &gt; 0; a rational bound u with 0 &lt; u ≤ 1.</dd>
+<dt>Outputs</dt><dd><span class="m">q<sub>h</sub> ∈ Δℤ</span> with one Δ; <span class="m">E′ = fE</span>, <span class="m">J′ = J</span>, <span class="m">κJ′ = κJ</span>; <span class="m">|m<sub>a</sub> + m<sub>b</sub>| &lt; u ⟹ m<sub>a</sub> + m<sub>b</sub> = 0</span>; <span class="m">E<sub>Q</sub> ≥ ω<sub>1</sub>|m|ħ</span>.</dd></dl>
+<ol class="pc"><li>for each h: whole_turn_charge x_h s κ q_h (no μ, v, L in κs: a substitution)</li><li>clockChange_modal hf κ x (root, placed)</li><li>only_zero_under_one_step u (m_a + m_b) hu0 hu1; unique_sector_in_band for a band holding one step</li><li>electric_energy_bound; electric_equality_case (the floor and its equality)</li></ol>
+</div>
+
+<div class="card" id="p4-4"><h3>4.4 · E6 and C-U1: which cycle carries the unit</h3>
+<dl class="io"><dt>Inputs</dt><dd>A finite family of coefficients b and rates w (the common phase: every rate 1; the turn: ±1); μ, ω &gt; 0; 𝓘 ≥ 0; j with |j| ≤ 𝓘; for the corollaries s &gt; 0, n ∈ ℕ, m ∈ ℤ.</dd>
+<dt>Outputs</dt><dd>The two actions <span class="m">2π𝓘</span> and <span class="m">2πJ<sub>Q</sub></span>; their closings; a state with <span class="m">E = ω𝓘</span>, <span class="m">J = j</span>; (a), (b), (c) of 3.4.</dd></dl>
+<ol class="pc"><li>cycle_action w b T; reading_electricTurn b; closing_of_two_pi hR</li><li>single_mode_realizable μ ω j 𝓘 (←): A, B with modeJ = j, modeE/ω = 𝓘 (fixed_action_every_circulation is this, with modeE = ω𝓘)</li><li>(a) different_turns: wholeTurn_iff_nat for E/ω = ns, wholeTurn_iff for j ∉ sℤ</li><li>(b) lattice: |m s| ≤ n s, then 2.</li><li>(c) normalized (𝓘 &gt; 0: [−1, 1]; 𝓘 = 0: zero_action); closed_height on the two closings as hypotheses</li></ol>
+<p class="cp">The long card, with the draft's statements: Appendix C.1.</p>
+</div>
+
+<div class="card" id="p4-5"><h3>4.5 · E3 and E7: shares and domains</h3>
+<dl class="io"><dt>Inputs</dt><dd>J, I with |J| ≤ I and a share j; a finite set of spaces with turnings <span class="m">J<sub>a</sub></span>, a unit s &gt; 0 and the product of returns (PRODUCT-RETURN).</dd>
+<dt>Outputs</dt><dd>The share range and its realization; the four tests of D-SPACE against D-JOINT; the opposite phase.</dd></dl>
+<ol class="pc"><li>signed_shares J I j h; share_realization J I j h hj</li><li>signed_return_iff q Δ hΔ (a lone whole)</li><li>domain_tests_general hs J whole hProduct (draft); opposite_phase hu hProduct (draft)</li></ol>
+</div>
+
+<div class="card" id="p4-6"><h3>4.6 · E7: charge in events</h3>
+<dl class="io"><dt>Inputs</dt><dd>The conservation axiom (A3, item 5) and ROLLS-OCCUR at the input b; a conserved total q; a roll c. A turning J of the clock reading, a set of collapse readings, readings a, b with whole values.</dd>
+<dt>Outputs</dt><dd>The total kept by every roll; <span class="m">J(b) − J(a) ∈ sℤ</span> and a collapse in [a, b] when they differ; the two counterexamples of (iii).</dd></dl>
+<ol class="pc"><li>collapse_keeps_of_conservation passes Occurs Conserved hax b hocc hq c hc</li><li>separate_totals_kept θ q x a (each space on its own)</li><li>change_requires_collapse J collapse a b hEnds hFree (draft), through turning_const_of_whole</li><li>lattice n m (C-U1 (b)): every J = ms at E = ωns; and q + (−q) = 0</li></ol>
+</div>
+
+<div class="card" id="p4-7"><h3>4.7 · E8 and C-U2: the attribute check</h3>
+<dl class="io"><dt>Inputs</dt><dd>μ &gt; 0; a unit direction d (every one); states (X, V); t &gt; 0. For the check: preparations H, existing readings R : H → B, the charge Y : H → V.</dd>
+<dt>Outputs</dt><dd>No angle-only function gives J; β kept, J scaled by t², J reversed with V; the separating-pair criterion.</dd></dl>
+<ol class="pc"><li>take X = d; V = D d gives J = μ, V = 0 gives J = 0, one angle: no g (registered_angle_not_charge, draft)</li><li>scaled_mode t: J times t², the angle kept; ε(X, −V) = −ε(X, V)</li><li>turning_const_of_whole on the circle (connected) for an angle-only whole reading</li><li>sphere_period 𝓘 for the period 2π𝓘</li><li>existing_readings_carry_iff R Y; separating_pair_iff R Y (draft)</li></ol>
+<p class="cp">The long card, with the draft's statements: Appendix C.1.</p>
+</div>
+
+<div class="card" id="p4-8"><h3>4.8 · The cards to come: the relabel c3 and three one-line cards</h3>
+<p class="cp">For the items of 3.8 that are mathematics: COMMON-READING (inputs μ, ω &gt; 0 and (A, B); outputs <span class="m">|b<sub>+</sub>|² ± |b<sub>−</sub>|²</span> equal to E/ω and J; pseudo code: write <span class="m">b<sub>±</sub></span> of A, B, expand the squares), HISTORY-SUM (inputs a finite history and a total constant between collapses; output kept on the history ⟺ kept at every collapse; pseudo code: the total's change is the sum of its changes at the collapses) and the two constants of 3.3 (iv) (inputs <span class="m">κ<sub>1</sub>, κ<sub>2</sub> &gt; 0</span>, <span class="m">m<sub>2</sub> ≠ 0</span>, b; output the equivalence; pseudo code: divide by <span class="m">κ<sub>1</sub>|m<sub>2</sub>|ħ</span>). None is written; each waits for the minimum-chain audit of the batch. The physical items n1 to n7 have no card. The relabel c3:</p>
+<dl class="io"><dt>Inputs</dt><dd>The Lean writer of the root, after the freeze; statement hashes unchanged.</dd>
+<dt>Outputs</dt><dd><code>electric_cycles_differ</code>: "its whole-turn conjuncts are C-U1 (a) at s = n = 1, j = 1/3; its two readings are computed on thirdsMode" (the check's correction S3 of the SPEC's "Instance of C-U1"); <code>tripPhase_not_implied</code>: "Instance of <code>tripPhase_not_implied_general</code>"; <code>third_phase_multipliers</code>: "Instance of <code>whole_turn_charge</code>"; in <code>Patterns.Analysis.Electric</code> the module and <code>whole_turn_charge</code> docstrings: "CU-P11, UNTRACED" becomes the standing-wave axiom (AXIOM) with TURN-Q (UNTRACED, selector) and TRIP-DOMAIN (not yet understood) named apart, and P5 "UNTRACED" becomes DEFINITION (DEF Q-1).</dd></dl>
+<ol class="pc"><li>edit the docstrings named; no statement changes</li><li>build by module, replay in the kernel checker, compare statement hashes</li></ol>
+</div>
+</section>
+
+<section id="s5">
+<h2 class="art-h"><span class="sn">5</span>The Lean proofs: links, status, gaps</h2>
+<p class="art-lb">Load bearing as Section 3 · status words: REVIEWED (proved, an independent review on file); PROVED, review pending; PLACED (in the Lean root, built and kernel-checked, not public); IN SCRATCH (a checked draft, not frozen, not placed); TO STATE; AXIOM, DEFINITION (no proof); OWED (a derivation not on file)</p>
+<p>Public links open the declaration's line at release v1.2.0 of <code>particle-reconstruction-lean-proofs</code>; that copy of <code>TripsWholeTurn.lean</code> and <code>TripsCycles.lean</code> carries the docstring labels it had before 2 December 2026, when the three parts of the standing-wave axiom were relabelled AXIOM in the docstrings only (every statement and its line are the same in the Lean root). A statement of the Lean root is named with its file and line and marked not public. A draft is linked as the working copy in the index repository. Physics derivations of these statements: none on file for this page's cards.</p>
+<div class="wrap"><table class="art-t">
+<tr><th>Point</th><th>Carrier</th><th>Status</th><th>Gap, and the plan to close it</th></tr>
+<tr id="p5-1"><td>5.1</td><td><code>signed_turn_integral</code>; <code>electric_turn_action</code>, <code>electric_turn_returns</code>; <code>cycle_action</code>; <code>turn_action_general</code>, <code>tripPhase_not_implied_general</code> (draft of <code>attr-standing-waves</code>); <code>tripPhase_not_implied</code> (SPECIFIC)</td><td><code>signed_turn_integral</code> REVIEWED; the TRIP-1 statements PROVED, review pending; the two draft statements IN SCRATCH (checked: AGREE)</td><td>The draft statements: the batch (minimum-chain audit, freeze, place, review). The identification of modal data with the data of finite energy: <code>space-charge</code> b3 (pure mathematics, for Codex). TURN-Q: the selector, with 3.4 (iv) as its reason.</td></tr>
+<tr id="p5-2"><td>5.2</td><td><code>wave_exists_iff_wholeTurn</code>, <code>wave_exists_iff_int</code>, <code>no_wave_of_lossy</code>, <code>electric_whole_turn</code>, <code>wholeTurn_iff</code>; <code>whole_turn_charge</code>; <code>shared_action_unit</code> (draft); <code>circular_witness</code>, <code>electric_realization</code>, <code>three_senses</code></td><td>The axiom: AXIOM; the TRIP-1 statements PROVED, review pending; <code>whole_turn_charge</code>, <code>three_senses</code> REVIEWED; <code>electric_realization</code>, <code>circular_witness</code> PROVED (public); <code>shared_action_unit</code> IN SCRATCH (checked: AGREE)</td><td>n1, the axiom's proof from the Geometry: the axiom's file ("Proof to write"), derivation task DT-2. n2, TRIP-DOMAIN: an observation (R053). The docstrings of <code>Patterns.Analysis.Electric</code> still call the closing and P5 UNTRACED: the relabel c3.</td></tr>
+<tr id="p5-3"><td>5.3</td><td><code>whole_turn_charge</code> for each whole; <code>clockChange_modal</code>; <code>only_zero_under_one_step</code>, <code>unique_sector_in_band</code>; <code>electric_energy_bound</code>, <code>electric_equality_case</code></td><td><code>whole_turn_charge</code>, the floor and its equality REVIEWED; <code>clockChange_modal</code> PLACED (reviewed, REV-LEAN-P1; corrected); the two of <code>ParticlePatterns.Images</code> PROVED in the root, no review read here; 3.3 (iv): no Lean statement</td><td>Which clock the space's clock is (<code>space-charge</code> b5); the observer in motion (<code>space-charge</code>'s owed item); <code>clockChange_modal</code> becomes a call of <code>object-geometry</code>'s c1 (ii) (R221) once placed. The neutrality bounds at every printed digit: a4 (Codex). The two-constants line: a one-line card in the batch, if the audit says WRITE.</td></tr>
+<tr id="p5-4"><td>5.4</td><td><code>cycle_action</code>, <code>reading_electricTurn</code>, <code>closing_of_two_pi</code>, <code>cycle_wave_exists_iff</code>; <code>single_mode_realizable</code>, <code>electric_realization</code>; C-U1: <code>fixed_action_every_circulation</code>, <code>different_turns</code>, <code>lattice</code>, <code>normalized</code>, <code>zero_action</code>, <code>closed_height</code>; <code>electric_cycles_differ</code> (SPECIFIC)</td><td>TRIP-1 PROVED, review pending; <code>single_mode_realizable</code> REVIEWED; C-U1 IN SCRATCH (checked: <code>normalized</code>, <code>zero_action</code> AGREE; <code>fixed_action_every_circulation</code>, <code>different_turns</code>, <code>lattice</code>, <code>closed_height</code> AGREE AFTER CORRECTION, the corrections to their words applied)</td><td>C-U1's main clause is already public (<code>single_mode_realizable</code>, <code>electric_realization</code>): at the batch it is a call, and the card's new content is (a) to (c). COMMON-READING: a one-line card. n3, the common phase: not yet understood; no observation on file decides it.</td></tr>
+<tr id="p5-5"><td>5.5</td><td><code>signed_shares</code>, <code>share_realization</code>; <code>actionBudget_proof</code> (root); <code>signed_return_iff</code>; <code>domain_tests_general</code>, <code>opposite_phase</code> (draft); <code>third_phase_multipliers</code>, <code>joint_support</code> (SPECIFIC)</td><td>REVIEWED (the first three public ones); <code>actionBudget_proof</code> PROVED, review pending; the two draft statements IN SCRATCH (checked); <code>joint_support</code> PROVED in the root</td><td>TRIP-DOMAIN, D-SPACE or D-JOINT: an observation (EP-12; R053). The SPECIFIC instances leave the documents when <code>domain_tests_general</code> (R264, held at <code>force-strong-overlap</code>) is placed.</td></tr>
+<tr id="p5-6"><td>5.6</td><td><code>collapse_keeps_of_conservation</code>, <code>separate_totals_kept</code> (root); <code>change_requires_collapse</code> (draft), <code>turning_const_of_whole</code> (c4 of <code>space-charge</code>), <code>free_evolution_conserves</code>; <code>lattice</code></td><td>A3 item 5: AXIOM; the two root statements PROVED, review pending; <code>turning_const_of_whole</code> PLACED (reviewed); <code>free_evolution_conserves</code> REVIEWED; the drafts IN SCRATCH (checked)</td><td>ROLLS-OCCUR: a property of the Collapse, for its audit (<a href="OBJECT_PROPERTIES.json">OBJECT_PROPERTIES.json</a>). HISTORY-SUM: a one-line card. How the Collapse works: out of scope.</td></tr>
+<tr id="p5-7"><td>5.7</td><td>C-U2: <code>registered_angle_not_charge</code> (draft), <code>scaled_mode</code> (root); <code>turning_const_of_whole</code>; <code>sphere_period</code>; <code>existing_readings_carry_iff</code>, <code>separating_pair_iff</code> (draft); <code>fourfold</code> (instance)</td><td>C-U2 IN SCRATCH (checked: AGREE); <code>scaled_mode</code> PROVED in the root; <code>sphere_period</code> PROVED (public); the two draft statements IN SCRATCH (checked: AGREE)</td><td>The angle between two spaces: the Geometry (GEO-X-17, MISSING), with the pairing of spaces proposed as a type (OV-0 at <code>force-electrostatic-overlap</code>); a reading of a tilt that carries <span class="m">J<sub>Q</sub></span>. C-U2's register row: R100 (held at <code>force-electrostatic-overlap</code>, route (d)).</td></tr>
+<tr id="p5-8"><td>5.8</td><td>none</td><td>OWED</td><td>n1 to n7, COMMON-READING, HISTORY-SUM, the two constants, the step relation: each in 3.8 with its holder; none is filled with a standard law.</td></tr>
+</table></div>
+<p class="where">Every Lean statement cited above, with its link or its root file and line: Section 3, under "Carried by"; the statements of this document's cards and of the drafts it calls, copied from their files: Appendix C.</p>
+</section>
+
+<section id="s6">
+<h2 class="art-h"><span class="sn">6</span>Definitions</h2>
+<p class="art-lb">Load bearing · the full specification of every object above; the Form itself is <code>space-charge</code>'s (its Section 6)</p>
+<dl class="scope" id="defs">
+<dt>K<sub>Q</sub>, the Form</dt><dd>The electric charge space: the interval <span class="m">[0, L<sub>Q</sub>]</span> with held ends, at each point two values in an oriented plane, the action <span class="m">S<sub>Q</sub> = (α<sub>Q</sub>/2)∫∫(|u̇|² − v<sub>Q</sub>²|u′|²) dξ dτ<sub>Q</sub></span>, finite energy (P1 to P4 and P6; selected, SEL-01). Its modes have frequencies <span class="m">ω<sub>n</sub> = nπv<sub>Q</sub>/L<sub>Q</sub></span>, n ≥ 1, and <span class="m">μ = α<sub>Q</sub>L<sub>Q</sub>/2</span>.</dd>
+<dt>Modal state</dt><dd>For every mode n ≥ 1 a displacement <span class="m">X<sub>n</sub></span> and a velocity <span class="m">V<sub>n</sub></span> in the value plane, momentum <span class="m">P<sub>n</sub> = μV<sub>n</sub></span>, with summable energy <span class="m">E<sub>n</sub> = (μ/2)(|V<sub>n</sub>|² + ω<sub>n</sub>²|X<sub>n</sub>|²)</span> (<code>ModalState</code>).</dd>
+<dt>Turning <span class="m">J<sub>Q</sub></span></dt><dd><span class="m">J<sub>Q</sub> = Σ<sub>n</sub> J<sub>n</sub></span>, <span class="m">J<sub>n</sub> = ε(X<sub>n</sub>, P<sub>n</sub>)</span>, <span class="m">ε(x, y) = x<sub>1</sub>y<sub>2</sub> − x<sub>2</sub>y<sub>1</sub></span>. For one mode with <span class="m">X = (A cos ωτ, B sin ωτ)</span>: <span class="m">J = μωAB</span>, <span class="m">E = μω²(A² + B²)/2</span> (<code>modeJ</code>, <code>modeE</code>).</dd>
+<dt>Ordinary action 𝓘</dt><dd><span class="m">𝓘 = Σ<sub>n</sub> E<sub>n</sub>/ω<sub>n</sub></span>; for each mode <span class="m">|J<sub>n</sub>| ≤ E<sub>n</sub>/ω<sub>n</sub></span>, so <span class="m">|J<sub>Q</sub>| ≤ 𝓘</span>.</dd>
+<dt>Canonical coefficients</dt><dd>For one mode, <span class="m">b = (√(μω) X + iP/√(μω))/√2 ∈ ℂ²</span> and <span class="m">b<sub>±</sub> = (b<sub>1</sub> ∓ ib<sub>2</sub>)/√2</span>; then <span class="m">|b<sub>+</sub>|² + |b<sub>−</sub>|² = E/ω</span> and <span class="m">|b<sub>+</sub>|² − |b<sub>−</sub>|² = J</span> (the published page's CU-E2; COMMON-READING, 3.8).</dd>
+<dt>The turn</dt><dd>The rotation <span class="m">R<sub>ψ</sub></span> of the value plane applied at one clock reading to every displacement and every momentum together, ψ from 0 to 2π; on the coefficients it multiplies <span class="m">b<sub>n+</sub></span> by <span class="m">e<sup>−iψ</sup></span> and <span class="m">b<sub>n−</sub></span> by <span class="m">e<sup>iψ</sup></span>. Its action: <span class="m">∮Θ</span> with <span class="m">Θ = Σ P<sub>n</sub>·dX<sub>n</sub></span>.</dd>
+<dt>The common phase</dt><dd>The cycle that multiplies every coefficient <span class="m">b<sub>n±</sub></span> by <span class="m">e<sup>−iχ</sup></span>, χ from 0 to 2π (every rate 1); with several frequencies it is not the advance of the clock, whose rates are <span class="m">ω<sub>n</sub></span>.</dd>
+<dt>Closing on a cycle</dt><dd>The standing-wave axiom applied to a cycle that returns the wave exactly, with action 2πK: the wave exists exactly when <span class="m">e<sup>2πiK/s</sup> = 1</span>, that is <span class="m">K ∈ sℤ</span> (<code>WholeTurn s K</code>).</dd>
+<dt>The unit, the step</dt><dd><span class="m">s = ħ = h/(2π)</span> for every space (AN-1); <span class="m">κ<sub>Q</sub> &gt; 0</span>, the charge per unit of turning (DEF Q-1; fixed by AN-7); <span class="m">q = κ<sub>Q</sub>J<sub>Q</sub></span>; the step <span class="m">Δ = κ<sub>Q</sub>ħ</span>; the sign by QD1 (the proton's charge is positive), the unit of the listings by QD2 (<span class="m">Q = q/e</span>, <span class="m">e = q<sub>p</sub></span>).</dd>
+<dt>Polarization angle θ</dt><dd>At <span class="m">𝓘 &gt; 0</span>: <span class="m">cos θ = (|b<sub>+</sub>|² − |b<sub>−</sub>|²)/(|b<sub>+</sub>|² + |b<sub>−</sub>|²)</span>, so <span class="m">J = 𝓘 cos θ</span>. At 𝓘 = 0 there is no angle.</dd>
+<dt>Registered angle β</dt><dd>For a unit direction d of the value plane and X ≠ 0: the signed angle from X to d, <span class="m">β(X, d) = arg(X·d + iε(X, d))</span>.</dd>
+<dt>A whole; a family</dt><dd>A whole is a wave that makes its own trips round its turn (the domain TRIP-DOMAIN: not yet understood). A family is a set of wholes that share a Form's constants; the statements are for every finite set of wholes, each with its own constants.</dd>
+<dt>D-SPACE, D-JOINT</dt><dd>D-SPACE: the return of every space of a whole is 1. D-JOINT: only the product of the returns of its spaces is 1 (with PRODUCT-RETURN).</dd>
+<dt>Separated product</dt><dd>A wave leaving an event that makes its own trips (a whole), as opposed to a part inside one whole.</dd>
+<dt>Clock rate f</dt><dd>The rate of a clock of M3,1 relative to the space's own clock <span class="m">τ<sub>Q</sub></span>: <span class="m">dτ<sub>Q</sub> = f dt</span> (CU-E1, UNTRACED); every f &gt; 0.</dd>
+</dl>
+</section>
+
+<section id="s7">
+<h2 class="art-h"><span class="sn">7</span>Everything else</h2>
+<p class="art-lb">The working area: the derivation in outline, the decision, the observations, the premises, the laws, and the published page against today's carriers</p>
+
+<h3 id="p7-1">7.1 The derivation in outline, with its carriers</h3>
+<ol class="steps">
+<li>The Form of K<sub>Q</sub> (selected; <code>space-charge</code> 3.1) gives the modal waves and the canonical one-form Θ.</li>
+<li>The turn of the value plane has action <span class="m">2πJ<sub>Q</sub></span> on every modal wave and returns every wave (3.1: <code>signed_turn_integral</code>, <code>electric_turn_returns</code>); the return alone selects nothing (<code>tripPhase_not_implied_general</code>).</li>
+<li>The standing-wave axiom on that turn: the wave that makes its own trips exists exactly when <span class="m">J<sub>Q</sub> ∈ ħℤ</span> (3.2: <code>electric_whole_turn</code>, <code>wave_exists_iff_int</code>).</li>
+<li>The definition <span class="m">q = κ<sub>Q</sub>J<sub>Q</sub></span>: <span class="m">q ∈ Δℤ</span>, <span class="m">Δ = κ<sub>Q</sub>ħ</span> (3.2: <code>whole_turn_charge</code>); every step has a wave (<code>electric_realization</code>, <code>circular_witness</code>, <code>three_senses</code>).</li>
+<li>Substitution over N wholes with their own constants, and over every clock rate (3.3: <code>whole_turn_charge</code>, <code>clockChange_modal</code>); with a bound under one step, exact opposition (<code>only_zero_under_one_step</code>).</li>
+<li>The second cycle: at every ordinary action every turning in <span class="m">[−𝓘, 𝓘]</span> occurs (3.4: <code>single_mode_realizable</code>; C-U1); the observed whole charges select the turn (OC-1, OC-6).</li>
+<li>Parts and separated wholes (3.5: <code>signed_shares</code>, <code>domain_tests_general</code>), events (3.6: <code>collapse_keeps_of_conservation</code>, <code>change_requires_collapse</code>; their independence through C-U1 (b)), and the attribute check (3.7: C-U2, <code>separating_pair_iff</code>).</li>
+</ol>
+
+<h3 id="p7-2">7.2 Worked examples</h3>
+<p>None on this page (proof gate, point 5; the author, 3 December 2026: <span class="au">My expectation is we will ONLY include specific toy calculations of worked examples once the thoery is completed.</span>). The published page's examples, each an instance of a general statement here, stay out until the author says yes to one by name: the ellipse with circular actions <span class="m">2s/3</span> and <span class="m">s/3</span> (C-U1 (a)); the three-share electric preparation and the three-line colour preparation (3.5); the drive with amplitude <span class="m">1 + t²/10</span> (the boundary named in DEF Q1d); the residuals of <span class="m">(√2, 0) → (1, ±1)</span> (C-U1 (b)); the molecule <span class="m">³²S¹⁹F₆</span> with Z = 70 and N = 76 (3.3); the proton's five readings N = (1, 1, 0, 0, 0) (<code>attr-antiparticle</code>); the verification script's model units.</p>
+
+<h3 id="p7-3">7.3 What is not yet understood</h3>
+<p>The items n1 to n7 and the four lines of mathematics are listed in <a href="#p3-8">3.8</a> with their holders, and as rows of <a href="OPEN_PROOFS.json">OPEN_PROOFS.json</a> with the object each touches. What the page needs of the Collapse, the Granularity and the Geometry is in <a href="OBJECT_PROPERTIES.json">OBJECT_PROPERTIES.json</a>. How the Collapse works is out of scope; what is needed of it (that its rolls occur at the input that collapses, that it keeps every declared total, which waves it leaves as separated wholes) is listed there, not derived.</p>
+
+<h3 id="p7-4">7.4 How the decision would be made: a space of its own, or a tilt</h3>
+<p>The author, 2 December 2026: <span class="au">We need to "know how to make the decision". We don't need to make the decision.</span> As axiom A2 has it, charge is the attribute of K<sub>Q</sub>, one space for one attribute, and the unit is a reading on it: every whole step of both signs, and zero, has a wave there (3.2), and nothing about the unit needs a coordinate K<sub>Q</sub> lacks. The November check of the published page, cited and not redone: <span class="fq">"No new internal space is shown to be needed. I agree with that, in those words."</span> (<code>CHECK_cu1.md</code>; its re-check: <span class="fq">"READY AFTER THE LISTED WORDING CORRECTIONS (6)."</span>); the Attributes index, §3.4: <span class="fq">"No new space. A consequence of the same closing as in §3.3 (possibility 2), with the searches as constraints (possibility 1)."</span></p>
+<ul class="plain">
+<li><strong>A space of its own for the unit</strong> would be needed exactly when two preparations agree in every existing reading and differ in their charge step (3.7 (iv): <code>separating_pair_iff</code>, <code>existing_readings_carry_iff</code>). No such pair is on file: every observed whole charge is a whole step (OC-1; AMS lithium at +3), and the neutrality bounds tie the proton's and the electron's steps (3.3).</li>
+<li><strong>A tilt between two spaces</strong> (the author, 15 November 2026: <span class="au">Maybe it's a tilt?</span>; 2 December 2026: <span class="au">these might be handled with tilt between the internal spaces (they're not orthoganal)</span>; 6 December 2026: <span class="au">There's a strong possibility that this is done by making the internal spaces not orthoganal, and the higher dimensional dot product is what links the electrostatic force to curvature.</span>) would need an angle between K<sub>Q</sub> and another space, which the Geometry does not yet define, and a reading of it. The author's word on such possibilities (6 December 2026): <span class="au">We assume possibilities exist unless we can prove they can't.</span> So the possibility stands. C-U2 constrains any such reading: an angle alone carries neither the amplitude the charge scales with nor its sense, so the reading must carry them too (the same step is used by <code>force-electrostatic-overlap</code>'s LF-8). Inside K<sub>Q</sub> the author's word is carried at fixed ordinary action: the charge is the polarization angle, <span class="m">q = κ<sub>Q</sub>𝓘 cos θ</span> (3.7 (iii)).</li>
+<li><strong>What decides between them:</strong> a preparation that separates them under <code>separating_pair_iff</code>; none is named yet.</li>
+</ul>
+
+<h3 id="p7-5">7.5 The observations, in the author's two kinds</h3>
+<p>A constraint helps choose the Geometry; an anchor fixes a number. The instrument readings are <span class="label">OBSERVED</span>; the reductions that turn them into charges or bounds are <span class="label">IMPORT</span>. Every value is read at its source at every printed digit with its uncertainty; where the files do not yet hold the source's digits the row says a4 (a task for Codex, Section 7.10), and no rounded value stands in its place.</p>
+<div class="wrap"><table class="art-t">
+<tr><th>Observation</th><th>Kind, and what it bears on</th><th>As the files hold it</th></tr>
+<tr><td>Millikan 1913, oil drops</td><td>Constraint: changes of one drop's charge at whole multiples of one increment. Through the drag relation L6 (IMPORT) and the primitive-step identification, a test of the unit (AN-1, AN-7)</td><td>AN-1 holds the test's numbers, from the 1916 and 1913 readings together (through L5 and L6): the published-charge route <span class="m">1.04549264 × 10⁻²⁷ erg s</span> (no uncertainty in the source quoted) and the route of drops 1 to 57 with the sodium slope, <span class="m">1.04587872 × 10⁻²⁷ erg s</span>, stated uncertainty <span class="m">0.00568 × 10⁻²⁷ erg s</span></td></tr>
+<tr><td>Millikan 1916, stopping potentials</td><td>Anchor: fixes <span class="m">κ<sub>Q</sub></span> through the photoelectric relation L5 (IMPORT; AN-7), with <span class="m">e = κ<sub>Q</sub>ħ</span></td><td>AN-7 (its value of <span class="m">κ<sub>Q</sub></span> through L5: <code>space-charge</code> 3.11)</td></tr>
+<tr><td>Dylla and King 1973; Bressi et al. 2011</td><td>Constraint (OC-5): a bound on <span class="m">|q<sub>p</sub> + q<sub>e</sub>|</span>, through calibration and the molecule's composition (IMPORT); tests the one <span class="m">κ<sub>Q</sub></span> (3.3 (iv))</td><td>a4</td></tr>
+<tr><td>Baumann et al. 1988, neutron beam</td><td>Constraint (OC-5): a bound on <span class="m">|q<sub>n</sub>|</span>, independent of a balance assumed for the neutron's decay</td><td><span class="m">|q<sub>n</sub>| ≤ 1.5 × 10⁻²¹ e</span> at 68% (DEF Q2, at the digits it gives); the source's digits: a4</td></tr>
+<tr><td>Lee et al. 2002</td><td>Constraint (OC-6) on separated fractions in its window</td><td>1.7 × 10⁷ drops of mean diameter 20.6 µm, none with residual charge between 0.15 e and 0.85 e; <span class="fq">"the peaks are Gaussian with spread 0.021 e"</span> (OC-6); the limit per nucleon IMPORT</td></tr>
+<tr><td>LaRue, Fairbank and Hebard 1977; Halyo 2000; Kim et al. 2007; the microsphere search of 2014</td><td>Constraints on residual charges in their samples; the first reported residuals near e/3 on niobium spheres, not confirmed; the second one drop near 0.29 e, not confirmed by Lee 2002</td><td>a4</td></tr>
+<tr><td>Saminadayar et al. 1997; de-Picciotto et al. 1997</td><td>Constraint on transport inside matter: an effective transported charge near e/3 in the sample (n7)</td><td>a4</td></tr>
+<tr><td>Anderson 1933; STAR 2011; AMS 2018</td><td>Constraints on both signs and on the occupied whole multiples, lithium at +3 (OC-1)</td><td>a4 for the digits</td></tr>
+<tr><td>The census (OC-1)</td><td>Constraint: 41 reported whole charges <span class="m">Q = q/e</span>, all whole, no alarm, through the catalogue's identifications (IMPORT) and AN-8</td><td><code>census.csv</code> (the Lean root's evidence)</td></tr>
+<tr><td>Rochester and Butler 1947; the listing's balances (OC-2)</td><td>Constraint on the totals in events (3.6)</td><td>a4 for the digits</td></tr>
+<tr><td>Planck's action; the SI's e</td><td>Anchor: ħ (AN-1); the SI defining values (IMPORT, exact)</td><td><span class="m">h = 6.62607015 × 10⁻³⁴ J s</span>, <span class="m">e = 1.602176634 × 10⁻¹⁹ C</span>, both exact by definition</td></tr>
+</table></div>
+<p>The strength of the electric coupling, <span class="m">α⁻¹ = 137.035 999 177(21)</span> (CODATA 2022), anchors nothing on this page (<code>unify-electrostatics</code>, Q2.3).</p>
+
+<h3 id="p7-6">7.6 The premise table</h3>
+<div class="wrap"><table class="art-t">
+<tr><th>Premise</th><th>Label</th><th>Used in</th><th>Could the Granularity or the Collapse carry it?</th></tr>
+<tr><td>The standing-wave axiom (its three parts)</td><td>AXIOM (the author's "yes", 2 December 2026); its proof from the Geometry owed (n1)</td><td>3.2 to 3.6</td><td>The Granularity: its admissible waves are this test (central insight 5)</td></tr>
+<tr><td>ANCHOR-EXT: opened routes add with a size and a phase</td><td>OBSERVED, provisional</td><td>3.2</td><td>No</td></tr>
+<tr><td>TRIP-DOMAIN: which waves make their own trips</td><td>not yet understood (EP-12); a JUST IS candidate or an observation decides</td><td>3.2, 3.5, 3.6</td><td>The Granularity (its admission); the Collapse (which outcomes leave as wholes, n6)</td></tr>
+<tr><td>TURN-Q: the value-plane turn reads the charge</td><td>UNTRACED, the selector's; its reason 3.4 (iv)</td><td>3.1, 3.2, 3.4</td><td>No: the Geometry (the Form's turn)</td></tr>
+<tr><td>The Form, P1 to P4 and P6</td><td>UNTRACED, selected (SEL-01: sufficient, not unique)</td><td>every point</td><td>P6's finiteness could be the Granularity's (register R064); the rest: the Geometry</td></tr>
+<tr><td>Modal data as finite-energy data (W.TRACE.QCFIGE)</td><td>owed (pure mathematics, <code>space-charge</code> b3)</td><td>3.1</td><td>No (mathematics)</td></tr>
+<tr><td><span class="m">q = κ<sub>Q</sub>J<sub>Q</sub></span>; one <span class="m">κ<sub>Q</sub></span></td><td>DEFINITION (DEF Q-1); tested by OC-5</td><td>3.2 to 3.7</td><td>No (a definition)</td></tr>
+<tr><td>QD1, QD2: the sign and the listings' unit</td><td>DECISION</td><td>3.2, 6</td><td>No</td></tr>
+<tr><td>One unit <span class="m">s = ħ</span> for every space</td><td>the axiom's wording, with AN-1 (OBSERVED, used as the anchor; registry 3.1) and the author's "merge" (HINT)</td><td>3.2, 3.3</td><td>The Granularity (its unit)</td></tr>
+<tr><td>The SI's h and e</td><td>IMPORT, exact by definition</td><td>3.2, 7.10</td><td>No</td></tr>
+<tr><td>AN-7: Millikan 1916 fixes <span class="m">κ<sub>Q</sub></span> through L5</td><td>OBSERVED through IMPORT</td><td>6, 7.10</td><td>No</td></tr>
+<tr><td>A3, item 5: the totals kept in every collapse</td><td>AXIOM</td><td>3.6</td><td>The Collapse: it keeps every declared total (DERIVED from A3 on ROLLS-OCCUR)</td></tr>
+<tr><td>ROLLS-OCCUR at the input that collapses</td><td>UNTRACED as a formalization; a JUST IS candidate</td><td>3.6</td><td>The Collapse (its occurring; registry 2.1)</td></tr>
+<tr><td>A3.2: a reading converts by the clock rate</td><td>AXIOM</td><td>3.3 (v), E4</td><td>No: the clocks of M3,1</td></tr>
+<tr><td>A3.4: every change at once</td><td>AXIOM</td><td>3.6</td><td>A candidate: the Collapse acts at once (central insight 3)</td></tr>
+<tr><td>CU-E1: <span class="m">dτ<sub>Q</sub> = f dt</span></td><td>UNTRACED (which clock: <code>space-charge</code> b5)</td><td>3.3 (ii), (v)</td><td>No: the Geometry (the clocks of M3,1)</td></tr>
+<tr><td>PRODUCT-RETURN</td><td>UNTRACED as physics</td><td>3.5</td><td>The Granularity (how the returns of several spaces combine)</td></tr>
+<tr><td>OC-1, OC-5, OC-6, OC-2</td><td>OBSERVED, through IMPORT reductions</td><td>3.3, 3.4, 3.6, 3.7</td><td>No</td></tr>
+<tr><td>The additive reduction <span class="m">Q<sub>mol</sub> = Zδ + Nq<sub>n</sub></span></td><td>IMPORT (DEF Q5a: DECISION)</td><td>3.3 (iii)</td><td>No</td></tr>
+<tr><td>A registered direction <span class="m">r(z)</span> (CU-P09)</td><td>UNTRACED; one instance of d</td><td>3.7</td><td>No</td></tr>
+<tr><td>The angle between two spaces</td><td>not yet defined (GEO-X-17); the possibility assumed (the author, 6 December 2026, HINT)</td><td>3.7, 7.4</td><td>No: the Geometry</td></tr>
+<tr><td>The canonical coefficients (COMMON-READING)</td><td>DERIVED on the published page; no Lean statement</td><td>3.4, 3.7</td><td>No (mathematics)</td></tr>
+<tr><td>Charge quantization, charge conservation as a continuity law, invariant charge, the Einstein–Maxwell source</td><td>IMPORT, comparison side only</td><td>E1 to E4</td><td>No</td></tr>
+</table></div>
+
+<h3 id="p7-7">7.7 The law list</h3>
+<p>No law is introduced. Met, each with its disposition: the whole-turn closing (passes: the standing-wave axiom, the author's); one unit for every space (the axiom's wording, with the author's "merge" as a HINT); one <span class="m">κ<sub>Q</sub></span> (a definition, tested by OC-5); the additive reduction of a molecule's charge (IMPORT, DEF Q5a's DECISION); the textbook's charge quantization, conservation as a continuity law and invariant charge (IMPORT, comparison only, E1 to E4). <strong>Unreviewed laws and imports that a result rests on:</strong> every point rests on the selected Form (UNTRACED); 3.3 (ii)'s physical reading rests on CU-E1 (UNTRACED); 3.3 (iii)'s exact opposition, read for the proton and the electron, rests on the IMPORT reductions behind OC-5; 3.4 (iv)'s selection rests on OC-1 through the catalogue's identifications (IMPORT). No result rests on a formula of general relativity, of the Standard Model or of Maxwell's theory.</p>
+
+<h3 id="p7-8">7.8 The published page against today's carriers</h3>
+<p>The page <span class="fq">"The unit of electric charge"</span> (published 27 November 2026, release v2.6.0) is a source of hints here; it holds no approved prose. Nothing published changes now; each row is for the next release.</p>
+<div class="wrap"><table class="art-t">
+<tr><th>The published page</th><th>Today's carrier</th><th>The page said</th></tr>
+<tr><td>The whole-turn closing, CU-P11, <span class="fq">"UNTRACED"</span>; <span class="fq">"What makes this phase close physically is not yet understood on either space"</span>; <span class="fq">"Where the derivation stops"</span></td><td>The standing-wave axiom (AXIOM); its proof from the Geometry is the task n1; TURN-Q and TRIP-DOMAIN named apart</td><td>less</td></tr>
+<tr><td><span class="m">q = κJ</span>, CU-P05, <span class="fq">"UNTRACED"</span></td><td>DEFINITION (DEF Q-1)</td><td>less</td></tr>
+<tr><td>The Form, CU-P03 and CU-P04, <span class="fq">"UNTRACED"</span></td><td>selected: sufficient, not unique (<code>select_form_electric</code>, <code>electric_form_not_unique</code>, placed)</td><td>less</td></tr>
+<tr><td>Balance in events: <span class="fq">"Equality on every possible electric outcome is the property to be explained by charge Collapse"</span>; <span class="fq">"Universal balance has to come from the Collapse of the charge space"</span></td><td>Kept in every collapse on A3, item 5 (AXIOM), <code>collapse_keeps_of_conservation</code></td><td>less</td></tr>
+<tr><td>Constancy between events, CU-E5, conditional, no Lean</td><td><code>change_requires_collapse</code> (draft), <code>turning_const_of_whole</code> (placed, reviewed)</td><td>less</td></tr>
+<tr><td><span class="fq">"A general drive through Q-15 can leave"</span> the whole steps</td><td>No construction on file supplies a drive on the electric wave; the charge coupling as built keeps the turning (DEF Q1b, one mode); kept as the boundary DEF Q1d names</td><td>more</td></tr>
+<tr><td><span class="fq">"A measurement of the proton's modal spectrum would distinguish its two-half preparation from the three-line example"</span></td><td>Retired: a tagged modal reading is not an anchor (correction 11)</td><td>more</td></tr>
+<tr><td>The abstract: <span class="fq">"No free complete pattern can carry a fraction of the step"</span></td><td>On the domain D-SPACE; on D-JOINT a share can pass (3.5; TRIP-DOMAIN not yet understood)</td><td>more (the domain unnamed in the abstract; named in its §12)</td></tr>
+<tr><td>§14: a signed circulation <span class="fq">"supplies no independently tiltable rotation axis in a shared ambient space"</span>; <span class="fq">"The constructions give no such persistent cross-space comparison"</span></td><td>The angle between two spaces is not yet defined, the pairing of spaces is proposed as a type (OV-0), and the possibility is kept open (the author, 6 December 2026); C-U2 constrains its reading</td><td>more (it read the absence of a construction as the absence of the possibility)</td></tr>
+<tr><td><span class="fq">"<span class="m">J = 𝓘 sin 2χ</span>"</span>; every turning in <span class="m">[−𝓘, 𝓘]</span> occurs (CU-E1)</td><td><code>single_mode_realizable</code>, <code>electric_realization</code> (public), C-U1 (scratch)</td><td>the same, now in Lean</td></tr>
+<tr><td><span class="fq">"The charge-step observations distinguish the electric turn"</span> (§10)</td><td>3.4: C-U1 (a) for every s, n and every <span class="m">j ∉ sℤ</span>; its instance <code>electric_cycles_differ</code></td><td>the same, now general</td></tr>
+<tr><td><span class="fq">"A registered angle alone cannot determine charge"</span> (CU-E6)</td><td>C-U2 for every unit direction; stronger: no function of X alone</td><td>less</td></tr>
+<tr><td><span class="fq">"No additional internal space is shown to be needed"</span></td><td>The same, with the separating-pair test (draft)</td><td>the same</td></tr>
+<tr><td>The anchors: <span class="fq">"<span class="m">s<sub>*</sub> = h/2π ≃ 1.054571818 × 10⁻³⁴ J s</span>"</span>, <span class="fq">"<span class="m">κ = e/s<sub>*</sub> ≃ 1.519267448 × 10¹⁵</span>"</span>; <span class="fq">"of order one part in 10²¹"</span>; <span class="fq">"near 1/137"</span></td><td>AN-1 at 29 digits; the two routes to <span class="m">κ<sub>Q</sub></span> (7.10); the bounds at the sources' digits (a4); <span class="m">α⁻¹ = 137.035 999 177(21)</span> anchors nothing here</td><td>less (rounded)</td></tr>
+<tr><td>The action-anchor hint, quoted without a date</td><td>The author's words of 7 November 2026 (RL-580, as central insight 5 quotes them from the root ideas)</td><td>the same words; the date now on file</td></tr>
+<tr><td>The obligations table CU-O1 to CU-O6, the method's thought experiments, the verification script's model units as a carrier</td><td>Retired: the points of Sections 2 and 3; the thought experiments were the page's, not the author's (gate point 5b)</td><td>more (carriers that are not general)</td></tr>
+<tr><td>The five readings of the particle-antiparticle comparison (CU-P14, CU-E4)</td><td>Moved: <code>attr-antiparticle</code> 3.10 and the quark documents</td><td>moved</td></tr>
+<tr><td><span class="fq">"GR comparison"</span>: the charge observations supply no test of the premise that observers' values determine one boundary</td><td>The same ("Not touched", above), in today's words</td><td>the same</td></tr>
+</table></div>
+
+<h3 id="p7-9">7.9 Sources, and the two routes to κ<sub>Q</sub> (for the author)</h3>
+<p>Two routes to <span class="m">κ<sub>Q</sub></span> are on file. AN-7: Millikan 1916 fixes <span class="m">κ<sub>Q</sub></span> through L5, with <span class="m">e = κ<sub>Q</sub>ħ</span>; this page carries AN-7 as the library holds it. The published page's route: <span class="m">κ = e/ħ</span> from the SI's defining values, which makes it exact: <span class="m">κ<sub>Q</sub> = 2πe/h = 1.51926744787862620125023497089451303566 × 10¹⁵ C J⁻¹ s⁻¹</span> (39 significant digits shown of an exact value; 60-digit evaluation, recomputed for this page). Which route fixes <span class="m">κ<sub>Q</sub></span> is for the anchors file.</p>
+
+<h3 id="p7-10">7.10 For Codex (separate items)</h3>
+<ul class="plain">
+<li>a4: read each observation of 7.5 marked a4 at its primary source, at every printed digit with its uncertainty and unit.</li>
+<li>COMMON-READING, HISTORY-SUM and the two-constants line, each a one-line card of pure mathematics, if the minimum-chain audit of the batch says WRITE.</li>
+<li>W.TRACE.QCFIGE, the identification of modal data with the data of finite energy (<code>space-charge</code> b3).</li>
+</ul>
+</section>
+
+<h2 class="art-h" id="appxA"><span class="sn">A</span>Objections, each with the place that answers it</h2>
+<p class="art-lb">For every review: the unfounded objections, with the place in this document that answers each</p>
+<p class="obj">1. "Whole charge is the Standard Model's assignment of hypercharges; nothing here is new."</p>
+<p class="ans">The assignments are made family by family; here one axiom and one definition give one step for every family at once, with no representation as a premise (E1; 3.2, 3.3 (i)).</p>
+<p class="obj">2. "The standing-wave axiom is the Bohr–Sommerfeld condition, or the phase of the path integral, brought in from the textbooks."</p>
+<p class="ans">The axiom is the author's (AXIOM). The textbook forms have the same form and are IMPORT, comparison only; neither is a premise of any statement here (3.2; the axiom's file, "Comparison").</p>
+<p class="obj">3. "The turn returns every wave, so its closing says nothing."</p>
+<p class="ans">That is exactly 3.1 (iii) and (iv): the return alone selects no value, for every <span class="m">J ∉ sℤ</span>. The content is the axiom's phase of one trip, <span class="m">e<sup>2πiJ<sub>Q</sub>/ħ</sup></span> (3.2).</p>
+<p class="obj">4. "A closing on the common phase of the oscillators would give the same whole charges."</p>
+<p class="ans">It does not: at every ordinary action every turning in <span class="m">[−𝓘, 𝓘]</span> occurs, so the common closing admits every <span class="m">j ∉ sℤ</span> (3.4 (ii) (a), for every s and n).</p>
+<p class="obj">5. "Exact opposition of the proton's and the electron's charges needs the cancellation of anomalies."</p>
+<p class="ans">On the lattice a finite bound narrower than one step gives exactly zero (E2; 3.3 (iii)); the burden is on the premise that the assignments are needed.</p>
+<p class="obj">6. "A finite bound cannot show an exact equality."</p>
+<p class="ans">On the lattice it does: a whole number below one in size is zero (<code>only_zero_under_one_step</code>, for every rational bound in (0, 1]). Off the lattice the page claims finite bounds only (3.3 (iii)).</p>
+<p class="obj">7. "Charge conservation needs a continuity equation with a current."</p>
+<p class="ans">Two statements carry it here, in every collapse and between collapses, every change at once, and neither gives the other (E3; 3.6).</p>
+<p class="obj">8. "Quarks carry thirds, so the whole steps are against observation."</p>
+<p class="ans">Parts inside one whole carry any share within the budget (3.5 (i)); the whole steps are for separated wholes, and on D-SPACE only; on D-JOINT a share can pass. No separated third is on file (OC-6).</p>
+<p class="obj">9. "Charge the same at every clock rate is special relativity's invariant charge, imported."</p>
+<p class="ans">It is <code>clockChange_modal</code> on the Form, for every f &gt; 0, with no transformation of special relativity as a premise; agreement is not a result (E4; 3.3 (ii)).</p>
+<p class="obj">10. "If charge is a tilt between spaces, a new structure is needed, and the page should say what the angle between the spaces is."</p>
+<p class="ans">The angle between two spaces is not yet defined; the possibility is kept open on the author's word, and C-U2 says what any reading of it must carry (3.7; 7.4). The page states nothing about the angle.</p>
+<p class="obj">11. "The rebuilt page proves nothing, so it is weaker than the published one."</p>
+<p class="ans">It cites; where the published page said less than today's carriers, the page now says more, and where it said more, the row says why (7.8). No result is written weaker than its carrier.</p>
+
+<h2 class="art-h" id="appxB"><span class="sn">B</span>What is shown, and what is not yet shown</h2>
+<p class="art-lb">Shown means carried by mathematics or an observation at the status of Section 5</p>
+<div class="wrap"><table class="art-t">
+<tr><th>Shown</th><th>Not yet shown, and who holds it</th></tr>
+<tr><td>The turn's action is <span class="m">2πJ<sub>Q</sub></span> on every modal wave, mode by mode and part by part; the turn returns every wave; the return selects nothing (3.1)</td><td>The same on every wave of finite energy: the identification W.TRACE.QCFIGE (<code>space-charge</code> b3)</td></tr>
+<tr><td>On the axiom: <span class="m">J<sub>Q</sub> ∈ ħℤ</span>, <span class="m">q ∈ Δℤ</span>, every step realized, zero occupied (3.2)</td><td>The axiom's proof from the Geometry (n1); which waves make their own trips (n2)</td></tr>
+<tr><td>One Δ for every finite family and every value of the constants; the same at every clock rate; exact opposition on the lattice under a bound narrower than one step (3.3)</td><td>Which clock the space's clock is (<code>space-charge</code> b5); the observer in motion; the bounds at their sources' digits (a4)</td></tr>
+<tr><td>The common closing alone admits every turning in <span class="m">[−𝓘, 𝓘]</span>; the turn's closing excludes every non-whole turning; the observations select the turn (3.4)</td><td>Whether the common phase closes too (n3); COMMON-READING as a Lean statement</td></tr>
+<tr><td>Shares inside a whole; the four tests of D-SPACE against D-JOINT (3.5)</td><td>Which domain is physical (n2, EP-12); a composite's charge when its parts overlap on one mode (n5)</td></tr>
+<tr><td>Kept in every collapse, on A3; constant between collapses; neither gives the other (3.6)</td><td>ROLLS-OCCUR (the Collapse's audit); which products are separated wholes (n6); HISTORY-SUM as a Lean statement</td></tr>
+<tr><td>An angle alone does not read charge; inside K<sub>Q</sub> the charge is the polarization angle; no separating pair on file, so no space of its own is shown to be needed (3.7)</td><td>The angle between two spaces and a reading of it (the Geometry, GEO-X-17); the transport inside matter near e/3 (n7)</td></tr>
+</table></div>
+<h2 class="art-h" id="appxC"><span class="sn">C</span>This document's Lean statements, in scratch, and the draft statements it calls</h2>
+<p class="art-lb">Copied by program from the drafts, from the declaration line to the symbol that opens the proof. Load bearing as Section 4. Not frozen, not placed, not public.</p>
+<h3 id="appxC-1">C.1 C-U1 and C-U2 (the draft of the general batch 1, namespace <code>Charge</code>)</h3>
+<p class="note">Drafted by Codex on 5 December 2026; checked independently (CHECK-DRAFT-GENERAL-BATCH-1: compiled in a copy, standard axioms only; the ten declarations below: 6 AGREE, 4 AGREE AFTER CORRECTION; the corrections, to their words, applied to the draft). C-U1's main clause is the public <code>single_mode_realizable</code> (its reverse direction) with <span class="m">E = ω𝓘</span> written for <span class="m">E/ω = 𝓘</span>; C-U2's scaling clause is <code>Forces.Projection.scaled_mode</code>. They wait for the one batch after every document is built (the author's word of 6 December 2026).</p>
+<div class="card" id="cd-fixed_action_every_circulation">
+<h3><code>Charge.fixed_action_every_circulation</code></h3>
+<p class="gl">C-U1, main clause (3.4 (ii)) · <code>fixed_action_every_circulation</code> <a class="lw" href="../general-batch-1/codex_draft/GeneralBatch1.lean" data-name="fixed_action_every_circulation">(draft, GeneralBatch1.lean, line 32)</a></p>
+<pre class="src" data-draft="Charge.fixed_action_every_circulation" data-path="../general-batch-1/codex_draft/GeneralBatch1.lean">theorem fixed_action_every_circulation {μ ω I j : ℝ} (hμ : 0 &lt; μ) (hω : 0 &lt; ω)
+    (_hI : 0 ≤ I) (hj : |j| ≤ I) :
+    ∃ A B, modeE μ ω A B = ω * I ∧ modeJ μ ω A B = j</pre>
+</div>
+<div class="card" id="cd-different_turns">
+<h3><code>Charge.different_turns</code></h3>
+<p class="gl">C-U1 (a) · <code>different_turns</code> <a class="lw" href="../general-batch-1/codex_draft/GeneralBatch1.lean" data-name="different_turns">(draft, GeneralBatch1.lean, line 41)</a></p>
+<pre class="src" data-draft="Charge.different_turns" data-path="../general-batch-1/codex_draft/GeneralBatch1.lean">theorem different_turns {μ ω s j : ℝ} (n : ℕ) (hμ : 0 &lt; μ) (hω : 0 &lt; ω)
+    (hs : 0 &lt; s) (hj : |j| ≤ (n : ℝ)*s) (off : ¬ ∃ m : ℤ, j = m*s) :
+    ∃ A B, modeE μ ω A B = ω*(n*s) ∧ modeJ μ ω A B = j ∧
+      WholeTurn s (modeE μ ω A B / ω) ∧ ¬ WholeTurn s (modeJ μ ω A B)</pre>
+</div>
+<div class="card" id="cd-lattice">
+<h3><code>Charge.lattice</code></h3>
+<p class="gl">C-U1 (b); 3.6 (iii) · <code>lattice</code> <a class="lw" href="../general-batch-1/codex_draft/GeneralBatch1.lean" data-name="lattice">(draft, GeneralBatch1.lean, line 54)</a></p>
+<pre class="src" data-draft="Charge.lattice" data-path="../general-batch-1/codex_draft/GeneralBatch1.lean">theorem lattice {μ ω s : ℝ} (n : ℕ) (m : ℤ) (hμ : 0 &lt; μ)
+    (hω : 0 &lt; ω) (hs : 0 &lt; s) (hm : |m| ≤ (n : ℤ)) :
+    ∃ A B, modeE μ ω A B = ω*(n*s) ∧ modeJ μ ω A B = m*s ∧
+      WholeTurn s (modeE μ ω A B / ω) ∧ WholeTurn s (modeJ μ ω A B)</pre>
+</div>
+<div class="card" id="cd-normalized">
+<h3><code>Charge.normalized</code></h3>
+<p class="gl">C-U1 (c), corrected at zero action · <code>normalized</code> <a class="lw" href="../general-batch-1/codex_draft/GeneralBatch1.lean" data-name="normalized">(draft, GeneralBatch1.lean, line 69)</a></p>
+<pre class="src" data-draft="Charge.normalized" data-path="../general-batch-1/codex_draft/GeneralBatch1.lean">theorem normalized {μ ω I c : ℝ} (hμ : 0 &lt; μ) (hω : 0 &lt; ω) (hI : 0 ≤ I) :
+    (∃ A B, modeE μ ω A B = ω*I ∧ modeJ μ ω A B / I = c) ↔
+      if I = 0 then c = 0 else c ∈ Set.Icc (-1 : ℝ) 1</pre>
+</div>
+<div class="card" id="cd-zero_action">
+<h3><code>Charge.zero_action</code></h3>
+<p class="gl">C-U1, the endpoint at zero action · <code>zero_action</code> <a class="lw" href="../general-batch-1/codex_draft/GeneralBatch1.lean" data-name="zero_action">(draft, GeneralBatch1.lean, line 98)</a></p>
+<pre class="src" data-draft="Charge.zero_action" data-path="../general-batch-1/codex_draft/GeneralBatch1.lean">theorem zero_action {μ ω A B : ℝ} (hμ : 0 &lt; μ) (hω : 0 &lt; ω) (hE : modeE μ ω A B = 0) :
+    modeJ μ ω A B = 0</pre>
+</div>
+<div class="card" id="cd-closed_height">
+<h3><code>Charge.closed_height</code></h3>
+<p class="gl">C-U1 (c), on both closings as hypotheses · <code>closed_height</code> <a class="lw" href="../general-batch-1/codex_draft/GeneralBatch1.lean" data-name="closed_height">(draft, GeneralBatch1.lean, line 107)</a></p>
+<pre class="src" data-draft="Charge.closed_height" data-path="../general-batch-1/codex_draft/GeneralBatch1.lean">theorem closed_height {s I J : ℝ} (hs : 0 &lt; s) (hI : 0 &lt; I)
+    (hj : |J| ≤ I) (ordinary : WholeTurn s I) (signed : WholeTurn s J) :
+    ∃ (n : ℕ) (m : ℤ), 0 &lt; n ∧ |m| ≤ (n : ℤ) ∧ I = n*s ∧ J = m*s ∧
+      J/I = (m : ℝ)/n</pre>
+</div>
+<div class="card" id="cd-registered_angle_not_charge">
+<h3><code>Charge.registered_angle_not_charge</code></h3>
+<p class="gl">C-U2 (3.7 (i)) · <code>registered_angle_not_charge</code> <a class="lw" href="../general-batch-1/codex_draft/GeneralBatch1.lean" data-name="registered_angle_not_charge">(draft, GeneralBatch1.lean, line 132)</a></p>
+<pre class="src" data-draft="Charge.registered_angle_not_charge" data-path="../general-batch-1/codex_draft/GeneralBatch1.lean">theorem registered_angle_not_charge {μ : ℝ} (hμ : 0 &lt; μ) (d : ℝ × ℝ)
+    (hd : Electric.nsq d = 1) :
+    (¬ ∃ g : ℝ → ℝ, ∀ X V : ℝ × ℝ, X ≠ 0 → Electric.modeJ μ X V = g (beta X d)) ∧
+    ∀ (t : ℝ) (_ht : 0 &lt; t) (X V : ℝ × ℝ), beta (t • X) d = beta X d ∧
+      Electric.modeJ μ (t • X) (t • V) = t^2 * Electric.modeJ μ X V ∧
+      Electric.modeJ μ X (-V) = -Electric.modeJ μ X V</pre>
+</div>
+<div class="card" id="cd-thirds_test">
+<h3><code>Charge.thirds_test</code></h3>
+<p class="gl">instance of C-U1 (a) · <code>thirds_test</code> <a class="lw" href="../general-batch-1/codex_draft/GeneralBatch1.lean" data-name="thirds_test">(draft, GeneralBatch1.lean, line 158)</a></p>
+<pre class="src" data-draft="Charge.thirds_test" data-path="../general-batch-1/codex_draft/GeneralBatch1.lean">theorem thirds_test {μ ω : ℝ} (hμ : 0 &lt; μ) (hω : 0 &lt; ω) :
+    ∃ A B, modeE μ ω A B = ω ∧ modeJ μ ω A B = 1/3 ∧
+      WholeTurn 1 (modeE μ ω A B / ω) ∧ ¬ WholeTurn 1 (modeJ μ ω A B)</pre>
+</div>
+<div class="card" id="cd-three_senses_test">
+<h3><code>Charge.three_senses_test</code></h3>
+<p class="gl">instance of C-U1 (b) · <code>three_senses_test</code> <a class="lw" href="../general-batch-1/codex_draft/GeneralBatch1.lean" data-name="three_senses_test">(draft, GeneralBatch1.lean, line 171)</a></p>
+<pre class="src" data-draft="Charge.three_senses_test" data-path="../general-batch-1/codex_draft/GeneralBatch1.lean">theorem three_senses_test {μ ω s : ℝ} (hμ : 0 &lt; μ) (hω : 0 &lt; ω) (hs : 0 &lt; s)
+    (m : ℤ) (hm : |m| ≤ 1) : ∃ A B, modeE μ ω A B = ω*s ∧ modeJ μ ω A B = m*s</pre>
+</div>
+<div class="card" id="cd-fourfold">
+<h3><code>Charge.fourfold</code></h3>
+<p class="gl">instance of C-U2 · <code>fourfold</code> <a class="lw" href="../general-batch-1/codex_draft/GeneralBatch1.lean" data-name="fourfold">(draft, GeneralBatch1.lean, line 178)</a></p>
+<pre class="src" data-draft="Charge.fourfold" data-path="../general-batch-1/codex_draft/GeneralBatch1.lean">theorem fourfold {μ : ℝ} (hμ : 0 &lt; μ) (d X V : ℝ × ℝ) (hd : Electric.nsq d = 1) :
+    beta ((2 : ℝ) • X) d = beta X d ∧
+    Electric.modeJ μ ((2 : ℝ) • X) ((2 : ℝ) • V) = 4 * Electric.modeJ μ X V</pre>
+</div>
+<h3 id="appxC-2">C.2 The general statements of <code>attr-standing-waves</code>' draft that this page calls</h3>
+<p class="note">Held by <code>attr-standing-waves</code>; checked independently (CHECK-DRAFT-ATTR-STANDING-WAVES: 22 AGREE, 3 AGREE AFTER CORRECTION, none disagrees). Called here, never proved again.</p>
+<div class="card" id="ca-turn_action_general">
+<h3><code>AttrStandingWaves.turn_action_general</code></h3>
+<p class="gl">used in 3.1 (ii) · <code>turn_action_general</code> <a class="lw" href="../attr-standing-waves/codex_draft/AttrStandingWaves.lean" data-name="turn_action_general">(draft, AttrStandingWaves.lean, line 101)</a></p>
+<pre class="src" data-draft="AttrStandingWaves.turn_action_general" data-path="../attr-standing-waves/codex_draft/AttrStandingWaves.lean">theorem turn_action_general {V ι : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [CompleteSpace V] [Fintype ι] (D : V →L[ℝ] V)
+    (hIso : ∀ t : ℝ, Isometry (exp (t • D) : V →L[ℝ] V)) (X P : ι → V) (T : ℝ) :
+    (∀ (t : ℝ) (x : V), HasDerivAt (fun u : ℝ =&gt; exp (u • D) x) (D (exp (t • D) x)) t) ∧
+    (∫ t in (0 : ℝ)..T, ∑ n, ⟪exp (t • D) (P n), D (exp (t • D) (X n))⟫_ℝ) =
+      T * (∑ n, ⟪P n, D (X n)⟫_ℝ) ∧
+    (∫ t in (0 : ℝ)..T, ∑ n, ⟪exp (t • D) (P n), deriv (fun u : ℝ =&gt; exp (u • D) (X n)) t⟫_ℝ) =
+      T * (∑ n, ⟪P n, D (X n)⟫_ℝ)</pre>
+</div>
+<div class="card" id="ca-tripPhase_not_implied_general">
+<h3><code>AttrStandingWaves.tripPhase_not_implied_general</code></h3>
+<p class="gl">used in 3.1 (iv) · <code>tripPhase_not_implied_general</code> <a class="lw" href="../attr-standing-waves/codex_draft/AttrStandingWaves.lean" data-name="tripPhase_not_implied_general">(draft, AttrStandingWaves.lean, line 86)</a></p>
+<pre class="src" data-draft="AttrStandingWaves.tripPhase_not_implied_general" data-path="../attr-standing-waves/codex_draft/AttrStandingWaves.lean">theorem tripPhase_not_implied_general {V : Type*} (turn : V → V) (x : V)
+    {s A J : ℝ} (hs : s ≠ 0) (hReturn : turn x = x) (hAction : A = 2 * π * J)
+    (hOff : ¬ InLattice s J) :
+    turn x = x ∧ returnRoutes.EachTrip 1 ∧ returnRoutes.WaveExists ∧
+      ¬ WholeTurn s J ∧ ¬ TripPhase s A returnRoutes</pre>
+</div>
+<div class="card" id="ca-shared_action_unit">
+<h3><code>AttrStandingWaves.shared_action_unit</code></h3>
+<p class="gl">used in 3.2 (iii), 3.3 (i) · <code>shared_action_unit</code> <a class="lw" href="../attr-standing-waves/codex_draft/AttrStandingWaves.lean" data-name="shared_action_unit">(draft, AttrStandingWaves.lean, line 75)</a></p>
+<pre class="src" data-draft="AttrStandingWaves.shared_action_unit" data-path="../attr-standing-waves/codex_draft/AttrStandingWaves.lean">theorem shared_action_unit {I : Type*} (s : I → ℝ) (anchor : ℝ) (J : I → ℝ)
+    (routes : I → TripRoutes) (hAnchor : anchor = hbarSI) (hCommon : ∀ a, s a = anchor)
+    (hPhase : ∀ a, TripPhase (s a) (2 * π * J a) (routes a)) (a : I) :
+    s a = hbarSI ∧ ((routes a).WaveExists ↔ InLattice hbarSI (J a))</pre>
+</div>
+<div class="card" id="ca-domain_tests_general">
+<h3><code>AttrStandingWaves.domain_tests_general</code></h3>
+<p class="gl">used in 3.5 (ii) · <code>domain_tests_general</code> <a class="lw" href="../attr-standing-waves/codex_draft/AttrStandingWaves.lean" data-name="domain_tests_general">(draft, AttrStandingWaves.lean, line 198)</a></p>
+<pre class="src" data-draft="AttrStandingWaves.domain_tests_general" data-path="../attr-standing-waves/codex_draft/AttrStandingWaves.lean">theorem domain_tests_general {ι : Type*} [Fintype ι] {s : ℝ} (hs : 0 &lt; s)
+    (J : ι → ℝ) (whole : ℂ) (hProduct : whole = ∏ a, turnFactor (J a / s)) :
+    let per := ∀ a, turnFactor (J a / s) = 1
+    (per ↔ ∀ a, InLattice s (J a)) ∧ (DJoint whole ↔ InLattice s (∑ a, J a)) ∧
+    (per → DJoint whole) ∧
+    ((DJoint whole ∧ ¬ per) ↔ InLattice s (∑ a, J a) ∧ ∃ a, ¬ InLattice s (J a))</pre>
+</div>
+<div class="card" id="ca-opposite_phase">
+<h3><code>AttrStandingWaves.opposite_phase</code></h3>
+<p class="gl">used in 3.5 (ii) · <code>opposite_phase</code> <a class="lw" href="../attr-standing-waves/codex_draft/AttrStandingWaves.lean" data-name="opposite_phase">(draft, AttrStandingWaves.lean, line 215)</a></p>
+<pre class="src" data-draft="AttrStandingWaves.opposite_phase" data-path="../attr-standing-waves/codex_draft/AttrStandingWaves.lean">theorem opposite_phase {u rest whole : ℂ} (hu : u ≠ 0) (hProduct : whole = u * rest) :
+    DJoint whole ↔ rest = u⁻¹</pre>
+</div>
+<div class="card" id="ca-change_requires_collapse">
+<h3><code>AttrStandingWaves.change_requires_collapse</code></h3>
+<p class="gl">used in 3.6 (ii) · <code>change_requires_collapse</code> <a class="lw" href="../attr-standing-waves/codex_draft/AttrStandingWaves.lean" data-name="change_requires_collapse">(draft, AttrStandingWaves.lean, line 182)</a></p>
+<pre class="src" data-draft="AttrStandingWaves.change_requires_collapse" data-path="../attr-standing-waves/codex_draft/AttrStandingWaves.lean">theorem change_requires_collapse {s : ℝ} (J : ℝ → ℝ) (collapse : Set ℝ) (a b : ℝ)
+    (hEnds : InLattice s (J a) ∧ InLattice s (J b))
+    (hFree : Disjoint (uIcc a b) collapse →
+      ContinuousOn J (uIcc a b) ∧ ∀ t ∈ uIcc a b, InLattice s (J t)) :
+    InLattice s (J b - J a) ∧ (J b ≠ J a → ∃ t ∈ uIcc a b, t ∈ collapse)</pre>
+</div>
+<div class="card" id="ca-existing_readings_carry_iff">
+<h3><code>AttrStandingWaves.existing_readings_carry_iff</code></h3>
+<p class="gl">used in 3.7 (iv) · <code>existing_readings_carry_iff</code> <a class="lw" href="../attr-standing-waves/codex_draft/AttrStandingWaves.lean" data-name="existing_readings_carry_iff">(draft, AttrStandingWaves.lean, line 230)</a></p>
+<pre class="src" data-draft="AttrStandingWaves.existing_readings_carry_iff" data-path="../attr-standing-waves/codex_draft/AttrStandingWaves.lean">theorem existing_readings_carry_iff {H B V : Type*} (R : H → B) (Y : H → V) :
+    ((∃ b : range R → V, Y = b ∘ rangeFactorization R) ↔ Function.FactorsThrough Y R) ∧
+    ((∃ b : B → V, Y = b ∘ R) ↔ Function.FactorsThrough Y R ∧ Nonempty (B → V)) ∧
+    (∀ _hTarget : Nonempty V, (∃ b : B → V, Y = b ∘ R) ↔ Function.FactorsThrough Y R)</pre>
+</div>
+<div class="card" id="ca-separating_pair_iff">
+<h3><code>AttrStandingWaves.separating_pair_iff</code></h3>
+<p class="gl">used in 3.7 (iv) · <code>separating_pair_iff</code> <a class="lw" href="../attr-standing-waves/codex_draft/AttrStandingWaves.lean" data-name="separating_pair_iff">(draft, AttrStandingWaves.lean, line 252)</a></p>
+<pre class="src" data-draft="AttrStandingWaves.separating_pair_iff" data-path="../attr-standing-waves/codex_draft/AttrStandingWaves.lean">theorem separating_pair_iff {H B V : Type*} (R : H → B) (Y : H → V) :
+    (¬ ∃ b : range R → V, Y = b ∘ rangeFactorization R) ↔
+      ∃ h h&#x27;, R h = R h&#x27; ∧ Y h ≠ Y h&#x27;</pre>
+</div>
+
+<footer id="foot">
+<p>Working files of this document: <a href="SPEC.md">the specification</a>; the proofs this page waits on, <a href="OPEN_PROOFS.json">OPEN_PROOFS.json</a>; what it needs of the Collapse, the Granularity and the Geometry, <a href="OBJECT_PROPERTIES.json">OBJECT_PROPERTIES.json</a>; this build's hand-back, <a href="reviews/BUILD-unit-electric-charge_HANDBACK.md">BUILD-unit-electric-charge</a>; the draft of this document's two cards, <a href="../general-batch-1/codex_draft/GeneralBatch1.lean">GeneralBatch1.lean</a>, and its check, <a href="../general-batch-1/reviews/CHECK-DRAFT-GENERAL-BATCH-1.md">CHECK-DRAFT-GENERAL-BATCH-1</a>. The public Lean of the electric space: <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs">particle-reconstruction-lean-proofs</a> (release v1.2.0). The published page this rebuilds: <a href="https://chrisbergstrombeamish.github.io/general-relativity/Attributes/The-Unit-of-Electric-Charge/">The unit of electric charge</a> (27 November 2026).</p>
+<p>First pass, built Sunday 6 December 2026. A working document in progress: no review of this page and no edit round yet.</p>
+</footer>
+<script>
+(function () {
+  var rot = document.getElementById('p1-rot');
+  var c1 = document.getElementById('p1-c1');
+  var c2 = document.getElementById('p1-c2');
+  var bl = document.getElementById('p1-barL');
+  var br = document.getElementById('p1-barR');
+  var lab = document.getElementById('p1-psi');
+  if (!rot || !bl || !br) { return; }
+  function draw(psi) {
+    var d = psi * 180 / Math.PI;
+    rot.setAttribute('transform', 'rotate(' + (-d) + ' 150 128)');
+    c1.setAttribute('transform', 'rotate(' + (-d) + ' 480 128)');
+    c2.setAttribute('transform', 'rotate(' + (-d) + ' 640 128)');
+    var share = psi / (2 * Math.PI);
+    bl.setAttribute('width', (160 * share).toFixed(2));
+    br.setAttribute('width', (320 * share).toFixed(2));
+    if (lab) { lab.textContent = 'ψ = ' + (2 * share).toFixed(2) + 'π'; }
+  }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { draw(2 * Math.PI); return; }
+  var t0 = null;
+  function step(t) {
+    if (t0 === null) { t0 = t; }
+    var p = ((t - t0) / 7000) % 1.25;
+    draw(Math.min(p, 1) * 2 * Math.PI);
+    window.requestAnimationFrame(step);
+  }
+  draw(0);
+  window.requestAnimationFrame(step);
+})();
+</script>
+</main>
+</body>
+</html>

@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixing, oscillation, and the difference between a reaction and its mirror (working page, in progress)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#77756f;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#c9d2db;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf;
+  --plus:#2f5d8a; --minus:#b0412e; --zero:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+    --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+  --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:820px;margin:0 auto;padding:40px 16px 64px}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 28px;font-style:italic}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:40px 0 12px;display:flex;gap:10px;align-items:baseline}
+h2 .n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:14px}
+h3{font:600 16px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;margin:22px 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+.summary{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:20px 22px;font-size:18px}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin:0 0 14px}
+.formula .row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;padding:8px 0}
+.formula .row+.row{border-top:1px dashed var(--line)}
+.formula .lab{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.eq{font:20px/1.5 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15.5px;color:var(--ink2)}
+dl.key dt{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;color:var(--ink)}
+dl.key dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:600 12.5px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+td.c{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:17px;white-space:nowrap}
+.pill{display:inline-block;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;margin-bottom:4px}
+.pill.fixed{color:var(--fixed);background:var(--fixed-bg)}
+.pill.open{color:var(--open);background:var(--open-bg)}
+.label{font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 5px;white-space:nowrap}
+.note{font-size:15px;color:var(--ink2)}
+ul.gaps{padding-left:20px;margin:0}
+ul.gaps li{margin:0 0 12px}
+.wrap{overflow-x:auto}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+footer a,main a{color:var(--accent)}
+/* drawing classes */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.8}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.55;fill:none}
+.bar{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-zero{stroke:var(--zero)}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-zero{fill:var(--zero)} .f-acc{fill:var(--accent)}
+.env{stroke-width:2;fill:none}
+.env-d{stroke-width:1.5;fill:none;stroke-dasharray:4 4;opacity:.6}
+.ring{stroke-width:1.4;fill:none;opacity:.7}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.orbit{stroke-width:1.2;fill:none;opacity:.35}
+.o35{opacity:.35}
+.mk path{stroke:none}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .formula .row{grid-template-columns:1fr;gap:2px}
+  .eq{font-size:18px}
+  td.c{white-space:normal}
+}
+</style>
+<style>
+/* The article's own additions (from the electric charge article's shell). The style block above is unchanged. */
+.art-top{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.art-title{font-size:30px;line-height:1.22;margin:0 0 14px;font-weight:700}
+.art-note{font-size:15px;color:var(--ink2);margin:0 0 18px}
+nav.art-toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px;font-size:15.5px;margin:28px 0 34px}
+nav.art-toc ol{margin:6px 0 0;padding-left:22px}
+nav.art-toc li{margin:2px 0}
+nav.art-toc p.appx{margin:6px 0 0 22px}
+h2.art-h{display:block;font:700 25px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;letter-spacing:0;text-transform:none;color:var(--ink);border-top:3px solid var(--accent);padding-top:16px;margin:64px 0 6px}
+h2.art-h .sn{color:var(--accent);margin-right:10px}
+.art-lb{font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+.art-lb b{color:var(--ink2)}
+.pt{display:grid;grid-template-columns:54px 1fr;gap:4px 12px;margin:0 0 16px}
+.pt .k{font:700 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent)}
+.pt h3{margin:0 0 4px}
+.pt p{margin:0 0 8px}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px 8px;margin:0 0 20px}
+.blk>h3{margin:0 0 10px;font-size:17px}
+.blk>h3 .k{color:var(--accent);margin-right:8px}
+.lbl{font-size:15px;color:var(--ink2);margin:0 0 10px}
+.io{display:grid;grid-template-columns:118px 1fr;gap:6px 14px;margin:0 0 10px;font-size:15.5px}
+.io>dt{font:600 12.5px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.io>dd{margin:0;min-width:0}
+.io ul{margin:0;padding-left:18px}
+.io li{margin:0 0 4px}
+ol.pc{font:14px/1.55 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px 10px 38px;margin:4px 0 14px;overflow-x:auto}
+ol.pc li{margin:0 0 3px}
+ol.pc .cm{color:var(--muted)}
+code{font:13.5px ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;overflow-wrap:anywhere}
+.pill.rp{color:var(--fixed);background:var(--bg);border:1px dashed var(--fixed)}
+.pill.df{color:var(--ink2);background:var(--bg);border:1px solid var(--ink2)}
+table.art-t{font-size:14.5px;margin:0 0 20px}
+table.art-t td{padding:8px 10px}
+table.art-t th{padding:8px 10px}
+table.art-t td.m{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:16px}
+ul.plain{padding-left:20px;margin:0 0 14px}
+ul.plain li{margin:0 0 8px}
+ul.fl{columns:2 280px;column-gap:24px;font-size:13.5px;padding:12px 16px 12px 34px;margin:0 0 18px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+ul.fl li{break-inside:avoid;margin:0 0 3px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px 4px;min-width:0;margin:0 0 16px}
+.card h3{margin:0 0 6px;overflow-wrap:anywhere;font:600 14.5px/1.4 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+.card .gl{font-size:14.5px;color:var(--ink2);margin:0 0 6px}
+.card .cp{margin:0 0 8px;font-size:14.5px;overflow-wrap:anywhere}
+pre.src code,.card h3 code,.card .gl code{font:inherit}
+pre.src{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 4px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font:12.5px/1.45 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+ol.steps{padding-left:28px;margin:0 0 14px}
+ol.steps li{margin:0 0 8px}
+/* This document's own blocks. */
+.claim{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:18px 22px 12px;font-size:18px;margin:0 0 14px}
+.claim p{margin:0 0 10px}
+.claim .eqi{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.scope{display:grid;grid-template-columns:128px 1fr;gap:5px 14px;margin:0 0 6px;font-size:15px;color:var(--ink2)}
+dl.scope dt{font:600 12.5px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+dl.scope dd{margin:0}
+h2.dep{font:700 22px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;letter-spacing:0;text-transform:none;color:var(--ink);display:block;margin:34px 0 6px;border-top:3px solid var(--minus);padding-top:14px}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 16px 4px;margin:0 0 14px}
+.e>h3{margin:0 0 8px;font-size:16.5px}
+.e>h3 .k{color:var(--minus);margin-right:8px}
+dl.e5{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0 0 8px;font-size:15.5px}
+dl.e5>dt{font:600 12px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+dl.e5>dd{margin:0;min-width:0}
+.sbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}
+.sbs>div{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:16.5px}
+.sbs>div b{display:block;font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.partline{border-left:3px solid var(--minus);padding:2px 0 2px 10px;font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:16.5px}
+.partline b{font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--minus);margin-right:6px}
+.cmp{border-left:4px solid var(--open);background:var(--open-bg);padding:10px 14px;border-radius:4px;margin:0 0 14px;font-size:15.5px}
+.cmp b.side{font:600 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--open)}
+/* A formula with its Lean link beside it. */
+.fr{display:grid;grid-template-columns:1fr minmax(170px,38%);gap:4px 14px;align-items:baseline;padding:6px 0;border-top:1px dashed var(--line)}
+.fr:first-of-type{border-top:none}
+.fr .fx{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:17px;min-width:0}
+.fr .lx{font-size:13px;color:var(--muted);min-width:0;text-align:right}
+.fr .lx code{font-size:12.5px}
+.fr.hd .fx{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:15.5px;color:var(--ink2)}
+.frs{margin:0 0 10px}
+dl.e5>dt.w,dl.e5>dd.w{grid-column:1/-1}
+dl.e5>dt.w{margin-top:4px}
+dl.e5>dd p{margin:0 0 6px}
+ol.how{margin:2px 0 6px;padding-left:24px}
+ol.how li{margin:0 0 3px}
+ol.arg{margin:0 0 10px;padding-left:26px}
+ol.arg li{margin:0 0 5px}
+a.ll{text-decoration:none;border-bottom:1px dotted var(--accent)}
+/* A general Lean proof that is being written: a visible placeholder until it is public. */
+.ph{font:600 13px/1.5 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;color:var(--open);background:var(--open-bg);border:1px dashed var(--open);border-radius:3px;padding:0 4px;white-space:nowrap}
+/* The four-part header under the claim. */
+.hdr4{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px 6px;margin:0 0 14px;font-size:15px}
+.hdr4>h2{font:700 13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;border:none;padding:0}
+.hdr4 dl{display:grid;grid-template-columns:128px 1fr;gap:6px 14px;margin:0 0 8px}
+.hdr4 dt{font:600 12.5px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.hdr4 dd{margin:0;min-width:0}
+.hdr4 ul{margin:0;padding-left:18px}
+.hdr4 li{margin:0 0 4px}
+.hdr4 table.art-t{font-size:13.5px;margin:4px 0 8px}
+/* A toy calculation: it carries nothing. */
+.toy{border:2px dashed var(--muted);border-radius:6px;padding:10px 14px 4px;margin:4px 0 14px;font-size:15px;background:var(--bg)}
+.toy>p.toyh{font:700 12.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
+.toy p{margin:0 0 8px}
+.mv{opacity:.9}
+@media (prefers-reduced-motion: reduce){ .mv{display:none} }
+@media (max-width:600px){
+  .pt{grid-template-columns:1fr}
+  .io{grid-template-columns:1fr;gap:2px}
+  dl.scope,dl.e5{grid-template-columns:1fr;gap:2px}
+  .sbs{grid-template-columns:1fr}
+  .fr{grid-template-columns:1fr}
+  .fr .lx{text-align:left}
+  .art-title{font-size:25px}
+  .hdr4 dl{grid-template-columns:1fr;gap:2px}
+}
+</style>
+<style>
+/* attr-mixing: this page's own additions; the two style blocks above are Document 3's, unchanged.
+   Adapted from space-flavour's additions (6 December 2026). */
+.wip{font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--open);background:var(--open-bg);border:1px dashed var(--open);border-radius:4px;padding:6px 10px;margin:0 0 16px}
+.idx{font-size:15.5px;color:var(--ink2);margin:0 0 14px}
+.pill.fz{color:var(--accent);background:var(--accent-soft)}
+.pill.dr{color:var(--open);background:var(--open-bg)}
+.pill.ow{color:var(--minus);background:var(--bg);border:1px dashed var(--minus)}
+.qa{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:0 0 12px;color:var(--ink2);font-size:15.5px}
+.qchk{font-style:italic}
+.tag{font:600 11.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.s-acc{stroke:var(--accent)}
+.owed li{margin:0 0 8px}
+.lean-d pre{font-size:12.5px;line-height:1.45;overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 10px;margin:4px 0 12px}
+table.s5{table-layout:fixed;font-size:14px}
+table.s5 td:nth-child(1),table.s5 th:nth-child(1){width:7%}
+table.s5 td:nth-child(2),table.s5 th:nth-child(2){width:28%}
+table.s5 td:nth-child(3),table.s5 th:nth-child(3){width:19%}
+table.s5 td:nth-child(4),table.s5 th:nth-child(4){width:22%}
+table.s5 code{font-size:12.5px;overflow-wrap:normal;word-break:normal}
+table.s5 td:nth-child(2) code{overflow-wrap:anywhere}
+table.rd td,table.rd th{text-align:center}
+table.rd td:first-child,table.rd th:first-child{text-align:left}
+.cj{color:var(--minus);font-weight:600}
+.kp{color:var(--fixed);font-weight:600}
+.curve{stroke:var(--accent);stroke-width:2.2;fill:none}
+.curve2{stroke:var(--minus);stroke-width:2;fill:none;stroke-dasharray:6 4}
+.mark{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 4;fill:none}
+.phasor{stroke-width:2.6;stroke-linecap:round}
+.cellz{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.cellh{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1}
+.cellm{fill:var(--open-bg);stroke:var(--open);stroke-width:1}
+.ell{stroke-width:2;fill:none}
+.dotA{fill:var(--accent)}
+.dotM{fill:var(--minus)}
+@media (prefers-reduced-motion: reduce){ .anim{display:none} }
+/* the figure titles hold Greek letters and indices: no capitals transform (2π/ω would read 2Π/Ω) */
+.figtitle{text-transform:none;letter-spacing:.01em}
+</style>
+
+</head>
+<body>
+<main>
+
+<p class="art-top">Part III: Attributes · <code>attr-mixing</code> · rebuilt in the new form</p>
+<p class="wip">Working page, first pass, in progress (build wave 4, 6 December 2026). Every result on this page is cited from its carrier at the carrier's strength; nothing new is derived here, and no proof is written (the author holds every proof until all waves are built). Where a carrier is not yet on file, the page says what is not yet understood, names the owed item and who holds it. The earlier page, <a href="https://chrisbergstrombeamish.github.io/general-relativity/Attributes/Mixing-and-Mirror-Reversal/"><span class="qchk">"Mixing, oscillation, and the difference between a process and its mirror-reversed partner"</span></a> (release v2.6.0; <a href="https://github.com/ChrisBergstromBeamish/general-relativity/blob/v2.6.0/Attributes/Mixing-and-Mirror-Reversal/Mixing-and-Mirror-Reversal.md">its source</a>), is a source of hints and of the derivations checked in November 2026; nothing published changes here.</p>
+<h1 class="art-title" id="title">Mixing, Oscillation and the Mirror-Reversed Partner Have Room on the Existing Internal Spaces, and No New Space Is Needed to Represent Them; a Free Flavour Mode Never Becomes Another and Every Free Share Returns After 2π/ω<sub>F</sub>; on the Pattern's Own Clock the Phase Goes Exactly as ℓ/p; No Motion Acting Mode by Mode Turns a Neutral Pattern into Its Partner While the Charge Is Kept</h1>
+<p class="idx">The index entry: <b>Mixing, oscillation, and the difference between a reaction and its mirror.</b> The index title stays as it is; the title above is the strongest statement the carriers hold, and its conditions are part of it. "Room", "no new space is needed to represent them": a realization on the existing spaces for every distinction tested, derived on the earlier page (its §§9 to 15) and checked in November 2026 (the check: "AGREE AFTER THE LISTED CORRECTIONS"; its re-check: "READY AFTER THE LISTED WORDING CORRECTIONS (4)"); here it is carried in the general case by the classes of <a href="#p3-8">3.8</a>, of which c2 and c5 to c7 are cards of this page and f1 to f3 cards of <code>space-flavour</code>, all to come. None of the measured blends, phases, beat rates or strengths comes out: each is put in. "Never becomes another": for every smooth solution of the flavour wave with both ends held, each modal energy is kept and a pure mode stays pure (<code>Pilot.Closed.F_WAVE_modalE</code>, repair round, re-audit pending). "Returns": for every nonzero finite-energy state of the quadratures under free evolution (<code>flavour_period_iff</code>); the step from every solution to that evolution is <code>space-flavour</code>'s c1 (iii), owed. "Exactly as ℓ/p": at fixed rest energy E<sub>*</sub> &gt; 0, on the own-clock branch that <code>carried_flavour_clock</code> derives from MX-P06 (UNTRACED) with MX-P05 (IMPORT) (<code>flight_phase</code>). "No motion acting mode by mode": every motion of a generator Σ<sub>n</sub>G<sub>n</sub>(X<sub>n</sub>, P<sub>n</sub>, t) on the charge plane's modes (P07, UNTRACED) that keeps the total charge on every motion keeps every canonical modal circulation (c1: derived on the earlier page, Lean to come); the partner is the one the reflection D of AS-P11 gives (UNTRACED; one of two candidates, DEF D-6). The angle between any two internal spaces, and between an internal space and space and time, is not yet determined.</p>
+<p class="qa">The author (27 November 2026): "I think we need to resolve this. There are three possibilities. 1. These are constraints we can impose on our existing internal spaces 2. These are natural consequences of the internal spaces we already have, or 3. We need new internal spaces It could also be a combination of the three. In any case, we need to answer this question before we build any more particles. Can you work with Codex to get an answer?"</p>
+<p class="qa">The author (27 November 2026): "We should check if this is enough. Are there any other attributes of larger particles or matter such as magnetism that need a fundamental attribute?"</p>
+<p class="qa">The author (26 November 2026), on method: "The strategy is actually the reverse. We want do decouple the challenges as much as possible and solve each decoupled problem."</p>
+<p class="qa">The author (28 November 2026): "A record isn't anything. It's just an observation that collapses the wave function"</p>
+
+<div class="claim" id="claim">
+<p><b>The claim</b> (in words; not load bearing). Every distinction that mixing, oscillation and the mirror-reversed partner present has room on the existing internal spaces, and none needs a new internal space to be represented; none of the measured values comes out, because every blend, phase and rate is put in. On the flavour space a free mode never becomes another; a share that changes in flight needs two shared modes; every share of every free blend returns after 2π/ω<sub>F</sub>; the gaps between modes stand in whole-number ratio. The flavour wave's energy reading γE<sub>F</sub>, with no momentum on the pattern's own platform, puts the wave on the pattern's own clock (the converse is owed); there the beat phase goes exactly as ℓ/p at fixed rest energy, and a resolved fringe anchors the product dE<sub>*</sub>ω<sub>F</sub> exactly. On the charge plane, every motion acting mode by mode that keeps the total charge keeps each signed modal circulation, so no such motion turns a neutral pattern into its partner; yet a path at fixed modal energies and zero total charge joins each neutral pattern to its partner inside the existing state space, and what moves a pattern along it is not yet understood. A difference between a reaction and its mirror-reversed partner needs two routes whose even and odd phases both differ; of the readings the spaces export, only the charge plane's closed product is reversed both by the partner operation and by exchanging preparation and detection; a reversed-reaction difference has room on flavour alone, with three modes or more, and never on a closed table of two. With the one profile the flavour construction specifies, two strengths from one mode are equal or zero.</p>
+<p><b>In plain words</b> (not load bearing). Some particles change kind in flight, some turn into their own antiparticle and back, and a few reactions run at a different rate from their mirror image. We asked whether any of this needs a new internal space. It does not: the spaces we already have can hold each of these effects. But they hold them the way an empty shelf holds a book: the shelf has room, and something else still has to put the book there. The page shows the room exactly, shows what the room alone cannot do (the free motions keep the antiparticle sign fixed), and names what is still to be found.</p>
+<p><b>Exactly</b> (load bearing), the statements with their carriers:</p>
+<ol class="arg">
+<li><b>3.1</b> For every finite-energy state of the flavour quadratures z<sub>n</sub> under free evolution z<sub>n</sub>(τ) = z<sub>n</sub>(0)e<sup>−inω<sub>F</sub>τ</sup>, ω<sub>F</sub> = πv<sub>F</sub>/L<sub>F</sub>: the state returns exactly when τ ∈ (2π/(gω<sub>F</sub>))ℤ, g the greatest common divisor of the occupied indices (<code>flavour_period_iff</code>, <code>shortest_return</code>), so every share returns at T<sub>F</sub> = 2π/ω<sub>F</sub>; for every line j and every source and detector rows, one shared line gives a constant share (<code>single_line_constant</code>); for every smooth solution with both ends held each E<sub>n</sub> is kept and a pure mode stays pure (<code>Pilot.Closed.F_WAVE_modalE</code>).</li>
+<li><b>3.2</b> Held by <code>space-flavour</code> 3.11 (iii), cited: for every carried action with clock ratio g &gt; 0 differentiable on |V| &lt; C, p<sub>F</sub> = −g′E<sub>F</sub> and H<sub>F</sub> = (g − Vg′)E<sub>F</sub> (<code>momentum_hamiltonian</code>); if E<sub>F</sub> ≠ 0, H<sub>F</sub> = γE<sub>F</sub> and p<sub>F</sub>(0) = 0, then g = √(1 − V²/C²) (<code>carried_flavour_clock</code>); on that branch ΔΦ<sub>d</sub> = dω<sub>F</sub>ℓE<sub>*</sub>/(VH) = dω<sub>F</sub>ℓE<sub>*</sub>/(C²p) exactly (<code>flight_phase</code>).</li>
+<li><b>3.3</b> On that branch at fixed H and V, a step of 2π in ΔΦ<sub>d</sub> over Δℓ gives dE<sub>*</sub>ω<sub>F</sub> = 2πVH/Δℓ = 2πC²p/Δℓ exactly (<code>flight_inverse</code> with <code>flight_phase</code>).</li>
+<li><b>3.4</b> c1 (to come): for every finite index set and every C¹ generator G = Σ<sub>n</sub>G<sub>n</sub>(X<sub>n</sub>, P<sub>n</sub>, t), if Σ<sub>n</sub>J<sub>n</sub> is constant along every motion, every J<sub>n</sub> = det(X<sub>n</sub>, P<sub>n</sub>) is. The free part: <code>oscillator_invariants</code>, <code>evolveMode_invariants</code>, <code>free_evolution_conserves</code>. c2 (to come): along cos θ h + sin θ Dh every modal energy is kept and J<sub>n</sub>(θ) = J<sub>n</sub>(0) cos 2θ. c3 (to come): Σ<sub>n</sub>r<sub>n</sub> cos(f<sub>n</sub>t) = 0 for every t exactly when, for every w ≥ 0, the r<sub>n</sub> with |f<sub>n</sub>| = w add to zero.</li>
+<li><b>3.5</b> c4 (to come): for every finite mode set and every symmetric K acting the same on both value directions, Σ<sub>n</sub>J<sub>n</sub> is constant, and every J<sub>n</sub> is constant on every motion exactly when K is diagonal.</li>
+<li><b>3.6</b> c5 (to come): |Σ<sub>j</sub>A<sub>j</sub>e<sup>i(δ<sub>j</sub>+φ<sub>j</sub>)</sup>|² − |Σ<sub>j</sub>A<sub>j</sub>e<sup>i(δ<sub>j</sub>−φ<sub>j</sub>)</sup>|² = −4Σ<sub>j&lt;k</sub>A<sub>j</sub>A<sub>k</sub> sin(δ<sub>j</sub> − δ<sub>k</sub>) sin(φ<sub>j</sub> − φ<sub>k</sub>). c6 (to come): the table of five readings under the two operations. c7 (to come): P<sub>α→β</sub> − P<sub>β→α</sub> = 4Σ<sub>m&lt;n</sub>Im(b<sub>m</sub>b̄<sub>n</sub>) sin((ω<sub>m</sub> − ω<sub>n</sub>)τ), zero for every table on two modes, not zero for a class of tables on every N ≥ 3 modes. f2 (<code>space-flavour</code>'s, to come): T<sub>mn</sub> = z<sub>m</sub><sup>n</sup>z̄<sub>n</sub><sup>m</sup> is constant in free flight.</li>
+<li><b>3.7</b> f3 (<code>space-flavour</code>'s, to come): C<sub>mn</sub>[w] = ŵ<sub>|m−n|</sub> − ŵ<sub>m+n</sub> for every integrable profile w; for the single cosine the only nonzero entries are ½ on the two neighbours.</li>
+<li><b>3.8</b> The verdict: for each distinction of the earlier page's scope a class of 3.1 to 3.7 realizes it on the existing spaces; so the statement "this distinction needs a further internal space" fails for each. None of the measured values comes out.</li>
+</ol>
+<dl class="scope">
+<dt>Terms</dt><dd>z<sub>n</sub> = √(𝓘<sub>F</sub>/2)(ω<sub>n</sub>q<sub>n</sub> + iq̇<sub>n</sub>), |z<sub>n</sub>|² = E<sub>n</sub>, ω<sub>n</sub> = nω<sub>F</sub>; U: a unitary table of tags on a finite set of modes; A<sub>βα</sub>, P<sub>α→β</sub>: the amplitude and share from tag α to tag β; g(V): the ratio of the flavour clock to the laboratory clock; E<sub>*</sub>, H, p, V: the pattern's rest energy, its energy, momentum and speed as the laboratory reads them; ℓ: the flight's length; d: a whole-number gap between modes; (X<sub>n</sub>, P<sub>n</sub>) ∈ ℝ² × ℝ²: mode n of the charge plane; J<sub>n</sub> = det(X<sub>n</sub>, P<sub>n</sub>): its canonical circulation; D(x, y) = (x, −y); h: a circular endpoint. The rest: <a href="#s6">Section 6</a>.</dd>
+<dt>Exact scope</dt><dd>Every finite set of flavour modes and every finite-energy free state (3.1); every carried action and every registered flight with E<sub>*</sub> &gt; 0 at 0 &lt; V &lt; C (3.2, 3.3); every finite set of charge-plane modes and every separable C¹ generator, every symmetric uniform coupling (3.4, 3.5); every finite family of routes, every finite band and unitary table (3.6); every integrable profile (3.7). No place of M3,1 enters any statement: the one clock comparison is between a moving pattern and the observer on the platform at the same place.</dd>
+<dt>Not claimed</dt><dd>Any measured blend, phase, beat rate, strength or number of families; which modes occur (n1); where the neutral sign is held, or which operation is the physical antiparticle (n2); what moves a neutral pattern to its partner (n3); which reading a transition takes (n4, with the weak mechanism, set aside by the author); how the Collapse works (out of scope); any angle between spaces.</dd>
+</dl>
+</div>
+
+<div class="hdr4" id="header">
+<h2>Requires · already proved · proves here · exports</h2>
+<dl>
+<dt>1. Requires</dt><dd><a href="../space-flavour/space-flavour.html"><code>space-flavour</code></a> (the flavour Form P02; 3.3, 3.7, 3.8, 3.10, 3.11 (iii); its cards f1, f2, f3, c4, c5); <a href="../space-charge/space-charge.html"><code>space-charge</code></a> (the electric Form P07, its value plane and canonical circulations); <a href="../space-charge-coupling/space-charge-coupling.html"><code>space-charge-coupling</code></a> (EQP4); <a href="../attr-antiparticle/SPEC.md"><code>attr-antiparticle</code></a> (AS-P11: equation (1) and the partner operation; DEF D-6's two candidates); <a href="../space-colour/space-colour.html"><code>space-colour</code></a> and <a href="../space-spin/space-spin.html"><code>space-spin</code></a> (the colour pairing and the spin overlap, P09, P10); Part I's M-4 (<code>moving_observer_reads</code>); <a href="../collapse-decay/SPEC.md"><code>collapse-decay</code></a> (D-1, D-5: survival on the own clock, for P11's loss); <a href="../wf-born-rule/wf-born-rule.html"><code>wf-born-rule</code></a> (C1, C2: the general form of P04); <a href="../attr-standing-waves/attr-standing-waves.html"><code>attr-standing-waves</code></a> (C7 <code>attribute_by_overlap</code>, for row 17); <a href="../pattern-flavour/SPEC.md"><code>pattern-flavour</code></a> (3.5, 3.9).</dd>
+<dt>2. Already proved</dt><dd>Called, not proved again (Section 5 gives each with its file, line and status): on flavour, <code>flavour_period_iff</code>, <code>shortest_return</code>, <code>Pilot.Closed.F_WAVE_modalE</code>, <code>single_line_constant</code>, <code>pure_wave_energy</code>, <code>reflection_sign</code>; the carried clock, <code>momentum_hamiltonian</code>, <code>carried_flavour_clock</code>, <code>flight_phase</code>, <code>flight_inverse</code>, <code>flight_high_speed</code>, <code>moving_observer_reads</code>; the free part of 3.4, <code>oscillator_invariants</code>, <code>evolveMode_invariants</code>, <code>free_evolution_conserves</code>.</dd>
+<dt>3. Proves here (the proof gate, G1 to G8)</dt><dd>Seven cards, all to come, none written yet: c1 <code>separable_motion_keeps_each_circulation</code>, c2 <code>fixed_energy_path_to_partner</code>, c3 <code>neutral_at_every_time_iff</code> (3.4); c4 <code>uniform_coupling_keeps_total</code> (3.5); c5 <code>odd_phase_difference</code>, c6 <code>partner_and_exchange_table</code>, c7 <code>reverse_difference_identity</code> (3.6). Held by <code>space-flavour</code> and numbered among its new proofs: f1 <code>tag_share_general</code>, f2 <code>flavour_timing_invariant</code>, f3 <code>profile_matrix_general</code>. <b>G8: N = 7, S = 0, W = 0, T = 0</b> (every toy calculation of the earlier page is set aside, d2). G3: no number enters a general statement; no expansion stays (the high-speed expansion leaves; <code>flight_high_speed</code> is exact). G4: no place singled out. G7: c1 for 2.5 and the title's last clause; c2 for 2.5's path; c3 for 2.5's clause on one rate per mode, and only while 2.5 carries it; c4 for 2.6; c5, c6 for 2.7's mirror difference and its table; c7 for 2.7's reversed difference. Before any of them is written: the minimum-chain audit (WRITE, ONE-LINE, ALREADY or NOT NEEDED).</dd>
+<dt>4. Exports</dt><dd>The verdict to <code>attr-standing-waves</code> (rows of the attribute inventory); 3.4 to <code>pattern-flavour</code> 3.8 and the neutral-meson particle documents; 3.6 to <code>attr-handedness</code> and <code>unify-weak</code>; 3.2 to the neutrino documents.</dd>
+</dl>
+</div>
+
+<h2 class="dep" id="against">Exactly where this goes against established physics (bridge, then extension)</h2>
+<p class="lbl">Each premise is stated as its holders state it, labelled IMPORT, and used nowhere in the mathematics. Agreement is never a result. Where the two differ, the burden is on the premise. The step by which general relativity merges the observers' different values into one boundary is not touched on this page: the one clock comparison here is between a moving pattern and the observer on the platform at the same place.</p>
+
+<div class="e" id="E1"><h3><span class="k">E1</span>Neutrino oscillation with free splittings and a mixing matrix extracted from data</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>Established physics (IMPORT): each pair of the neutrino's propagation states has a free splitting, a unitary mixing matrix is extracted from the data, and the phase of a beat is proportional to the distance over the energy.</dd>
+<dt>Bridge</dt><dd><code>pattern-flavour</code>'s first block carries the premise for the flavour space as a whole; cited, not restated. On the own-clock branch the beat phase is dω<sub>F</sub>ℓE<sub>*</sub>/(C²p) at every speed (<a href="#p3-2">3.2</a>): a function of ℓ/p exactly, with no expansion.</dd>
+<dt>Extension</dt><dd>Every share of every free blend returns after 2π/ω<sub>F</sub>, and the gaps between modes stand in whole-number ratio (<a href="#p3-1">3.1</a>, <a href="#p3-3">3.3</a>): the splittings are not free.</dd>
+<dt>Where it stops holding</dt><dd>The premise that each splitting is a free constant. The burden is on it.</dd>
+<dt>What decides</dt><dd>A second independently indexed beat on one whole's clock (<code>pattern-flavour</code>'s N5); none is on file.</dd>
+</dl></div>
+
+<div class="e" id="E2"><h3><span class="k">E2</span>A mirror difference in a closed mixing table needs three families</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>Established physics (Kobayashi and Maskawa; IMPORT): a phase that tells a reaction from its mirror-reversed partner needs at least three families of a closed unitary table.</dd>
+<dt>Bridge</dt><dd>For a closed reciprocal table on N modes the number of phases that no rephasing removes is (N − 1)(N − 2)/2 (EXPLANATION, standard mathematics), zero for every table on two modes; and c7 gives no reversed difference for every table on two modes (<a href="#p3-6">3.6</a>).</dd>
+<dt>Extension</dt><dd>Outside a closed table a phase that the partner operation reverses has room with fewer: the charge plane's closed product on two modes (c6 (ii)), and a third filter preparation beside a neutral pair (<a href="#s7-3">7.3</a>, comparison side).</dd>
+<dt>Where it stops holding</dt><dd>The premise is the closed table. The burden is on it.</dd>
+<dt>What decides</dt><dd>None named yet on file.</dd>
+</dl></div>
+
+<div class="e" id="E3"><h3><span class="k">E3</span>Neutral-meson mixing as a free two-state system with its own splitting and widths</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>Established physics (IMPORT): each neutral meson and its antiparticle form a two-state system whose splitting and widths are free constants of that pair.</dd>
+<dt>Bridge</dt><dd>On P11's assumed routes (UNTRACED) the two-state formulas are the textbook's (<a href="#s7-3">7.3</a>, comparison side).</dd>
+<dt>Extension</dt><dd>On the charge wave as built, every motion acting mode by mode that keeps the total charge keeps each modal circulation (c1), the two value directions of a mode have one phase rate, and one rate per mode cannot give the three neutral mesons their measured rates (c3, <a href="#p3-4">3.4</a>). A path to the partner at fixed modal energies exists (c2).</dd>
+<dt>Where it stops holding</dt><dd>The premise that each pair's splitting is a free constant of that pair. The burden is on it.</dd>
+<dt>What decides</dt><dd>A sign reading of a neutral pattern testable independently of the hadron's name (n2); none is on file.</dd>
+</dl></div>
+
+<div class="e" id="E4"><h3><span class="k">E4</span>The clock of a carried store</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>Special relativity's moving clock (IMPORT): a clock moving at speed V runs at √(1 − V²/C²) of the laboratory's; general relativity (IMPORT, comparison side): one metric gives the proper time of every clock a body carries, its internal ones included.</dd>
+<dt>Bridge</dt><dd>Part I derives the clock rate f/γ of an observer in motion from the conservation laws as each observer reads them (A3; M-4, <code>moving_observer_reads</code>, PROVED, reviewed).</dd>
+<dt>Extension</dt><dd>The flavour action alone leaves the carried clock free: for every g, p<sub>F</sub> = −g′E<sub>F</sub> and H<sub>F</sub> = (g − Vg′)E<sub>F</sub>. The own clock is selected by the energy reading H<sub>F</sub> = γE<sub>F</sub> with no momentum on the pattern's own platform (<a href="#p3-2">3.2</a>; MX-P06, UNTRACED, with the author's hint beside it).</dd>
+<dt>Where it stops holding</dt><dd>That one metric gives an internal store the proper time of the whole is a premise here, not a result; the step is a2's and n6's. The burden is on the premise.</dd>
+<dt>What decides</dt><dd>The rates of samples produced at very different momenta, each read with its momentum (<code>pattern-flavour</code>'s second block); none is on file in that form.</dd>
+</dl></div>
+
+<div class="e" id="E5"><h3><span class="k">E5</span>CPT as a theorem</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>Established physics (IMPORT): the combined reflection, conjugation and reversal is an exact symmetry, so a mirror difference equals a reversed difference.</dd>
+<dt>Bridge</dt><dd>Used nowhere. The mirror difference (c5, c6) and the reversed difference (c7) are computed separately.</dd>
+<dt>Extension</dt><dd>The two are equal under a registration that conjugates every coefficient of the table and keeps the propagation phases (<a href="#p3-6">3.6</a>); that is an identity of that registration and calibrates no entry.</dd>
+<dt>Where it stops holding</dt><dd>Whether a physical transition takes that registration is n4, set aside with the weak mechanism. The burden is on the premise.</dd>
+<dt>What decides</dt><dd>A mirror difference and a reversed difference measured on one preparation; none is on file.</dd>
+</dl></div>
+
+<nav class="art-toc" aria-label="Contents">
+<b>Contents</b>
+<ol>
+<li><a href="#s1">Introduction, with pictures</a></li>
+<li><a href="#s2">What this document explains and claims</a></li>
+<li><a href="#s3">The mathematics of each point</a></li>
+<li><a href="#s4">The Lean proof chain</a></li>
+<li><a href="#s5">The Lean proofs: links, status, gaps</a></li>
+<li><a href="#s6">Definitions</a></li>
+<li><a href="#s7">Everything else: the derivation in outline, the comparison side, what is not yet understood, the premise table, the law list, what is owed, the earlier page</a></li>
+</ol>
+<p class="appx">Appendices: <a href="#appxA">A. Objections</a> · <a href="#appxB">B. What is shown and what is not yet shown</a> · <a href="#appxC">C. The function cards in full</a> · <a href="#appxD">D. The Lean statements carried, character for character</a></p>
+</nav>
+
+<section id="s1">
+<h2 class="art-h"><span class="sn">1</span>Introduction, with pictures</h2>
+<p class="art-lb"><b>Not load bearing.</b> The earlier page went out on the standing go of 27 November 2026; its three summaries "for three readers" are a source, not prose the author approved, so this introduction is written new from today's carriers. No picture adds a claim; each names the statement it draws.</p>
+
+<p>Three things that particles are seen to do are the subject of this page. A neutrino made as one kind is found, with odds that rise and fall with the length of its flight and with its energy, as another kind. A neutral kaon or a neutral B meson turns into its own antiparticle and back, each at a rate of its own. And a few reactions run at a different rate from their mirror-reversed partner (every particle exchanged for its antiparticle and the apparatus reflected), or from the same reaction with preparation and detection exchanged. The author asked whether these need a new internal space, or whether they are constraints on, or consequences of, the spaces the theory already has. This page answers at the strength the mathematics carries today.</p>
+<p><b>Mixing on the flavour space.</b> The flavour space K<sub>F</sub> is a line held at both ends; its standing waves, the modes, are the whole numbers n of half-waves, with frequencies nω<sub>F</sub> (<code>space-flavour</code>). Left alone, each mode keeps its energy, so a pure mode never becomes another. A source can prepare a blend of modes, and a detector reads a blend. When the two share two or more modes, the share the detector sees rises and falls as the modes' phases slip past each other, and every share returns exactly after 2π/ω<sub>F</sub> (Figure 1). How fast the phases slip is read on a clock; on the pattern's own clock the phase gathered over a flight of length ℓ is exactly proportional to ℓ/p, and on the laboratory's clock it would hardly change with the energy (Figure 2).</p>
+<p><b>The neutral sign on the charge plane.</b> The companion construction (AS-P11) gives a neutral meson and its antiparticle opposite signed circulations J<sub>n</sub> on the modes of the charge plane, adding to zero charge. Every motion that acts on the modes one by one and keeps the total charge keeps each J<sub>n</sub>, so no such motion turns the pattern into its partner. Yet in the same state space a path at fixed modal energies and zero charge goes from the one to the other (Figure 3). What moves a pattern along it, at the rate each meson shows, is not yet understood.</p>
+<p><b>Mirror and reversal.</b> A difference between a reaction and its mirror-reversed partner needs two routes whose phases differ in a part the mirror keeps and in a part the mirror reverses. Of the readings the spaces export, one, the charge plane's closed product of three profiles, is reversed both by the partner operation and by exchanging preparation and detection (Figure 4). A difference between a reaction and its reverse has room on flavour alone, with three modes or more and never with two. And the one profile the flavour construction specifies gives two strengths from one mode in the ratio one or zero (Figure 5): as built, the observed suppression of one family-changing channel against another is not carried.</p>
+
+<h3 id="s1-figs">Five pictures of this page</h3>
+
+<figure id="fig1">
+<p class="figtitle">Figure 1. A blend on two shared modes fades and returns; the whole state returns after 2π/ω<sub>F</sub></p>
+<svg viewBox="0 0 820 300" role="img" aria-label="Left: two phasors, one for each shared mode, turning at rates in whole-number ratio. Right: the share the detector reads against the flavour clock: it rises and falls, and the whole state returns at 2 pi over omega F.">
+  <defs><marker id="f1-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" class="mk"><path d="M0 0 L10 5 L0 10 z" class="f-zero"/></marker></defs>
+  <circle cx="120" cy="150" r="78" class="ring s-zero"/>
+  <line x1="120" y1="150" x2="198" y2="150" class="phasor s-plus"><animateTransform class="anim" attributeName="transform" type="rotate" from="0 120 150" to="-360 120 150" dur="6s" repeatCount="indefinite"/></line>
+  <line x1="120" y1="150" x2="190" y2="150" class="phasor s-minus"><animateTransform class="anim" attributeName="transform" type="rotate" from="0 120 150" to="-1080 120 150" dur="6s" repeatCount="indefinite"/></line>
+  <circle cx="120" cy="150" r="4" class="node"/>
+  <text class="t-s" x="40" y="258">blue: the slower shared mode</text>
+  <text class="t-s" x="40" y="276">red: the faster shared mode</text>
+  <text class="t-h" x="40" y="40">the two phases</text>
+  <line x1="260" y1="250" x2="795" y2="250" class="ax" marker-end="url(#f1-ax)"/>
+  <line x1="260" y1="250" x2="260" y2="50" class="ax" marker-end="url(#f1-ax)"/>
+  <text class="t-l" x="268" y="48">the share P<tspan font-size="10" dy="3">α→β</tspan></text>
+  <text class="t-l" x="640" y="280">the flavour clock τ</text>
+  <line x1="520" y1="250" x2="520" y2="66" class="mark"/>
+  <line x1="780" y1="250" x2="780" y2="66" class="mark"/>
+  <text class="t-s" x="478" y="62">2π/ω<tspan font-size="9" dy="3">F</tspan></text>
+  <text class="t-s" x="718" y="62">2 · 2π/ω<tspan font-size="9" dy="3">F</tspan></text>
+  <line x1="390" y1="250" x2="390" y2="100" class="mark"/>
+  <text class="t-s" x="352" y="96">2π/(dω<tspan font-size="9" dy="3">F</tspan><tspan dy="-3">)</tspan></text>
+  <path d="M260.0,250.0 L262.2,249.5 L264.3,248.1 L266.5,245.8 L268.7,242.7 L270.8,238.6 L273.0,233.8 L275.2,228.2 L277.3,221.9 L279.5,215.0 L281.7,207.5 L283.8,199.6 L286.0,191.3 L288.2,182.7 L290.3,173.9 L292.5,165.0 L294.7,156.1 L296.8,147.3 L299.0,138.7 L301.2,130.4 L303.3,122.5 L305.5,115.0 L307.7,108.1 L309.8,101.8 L312.0,96.2 L314.2,91.4 L316.3,87.3 L318.5,84.2 L320.7,81.9 L322.8,80.5 L325.0,80.0 L327.2,80.5 L329.3,81.9 L331.5,84.2 L333.7,87.3 L335.8,91.4 L338.0,96.2 L340.2,101.8 L342.3,108.1 L344.5,115.0 L346.7,122.5 L348.8,130.4 L351.0,138.7 L353.2,147.3 L355.3,156.1 L357.5,165.0 L359.7,173.9 L361.8,182.7 L364.0,191.3 L366.2,199.6 L368.3,207.5 L370.5,215.0 L372.7,221.9 L374.8,228.2 L377.0,233.8 L379.2,238.6 L381.3,242.7 L383.5,245.8 L385.7,248.1 L387.8,249.5 L390.0,250.0 L392.2,249.5 L394.3,248.1 L396.5,245.8 L398.7,242.7 L400.8,238.6 L403.0,233.8 L405.2,228.2 L407.3,221.9 L409.5,215.0 L411.7,207.5 L413.8,199.6 L416.0,191.3 L418.2,182.7 L420.3,173.9 L422.5,165.0 L424.7,156.1 L426.8,147.3 L429.0,138.7 L431.2,130.4 L433.3,122.5 L435.5,115.0 L437.7,108.1 L439.8,101.8 L442.0,96.2 L444.2,91.4 L446.3,87.3 L448.5,84.2 L450.7,81.9 L452.8,80.5 L455.0,80.0 L457.2,80.5 L459.3,81.9 L461.5,84.2 L463.7,87.3 L465.8,91.4 L468.0,96.2 L470.2,101.8 L472.3,108.1 L474.5,115.0 L476.7,122.5 L478.8,130.4 L481.0,138.7 L483.2,147.3 L485.3,156.1 L487.5,165.0 L489.7,173.9 L491.8,182.7 L494.0,191.3 L496.2,199.6 L498.3,207.5 L500.5,215.0 L502.7,221.9 L504.8,228.2 L507.0,233.8 L509.2,238.6 L511.3,242.7 L513.5,245.8 L515.7,248.1 L517.8,249.5 L520.0,250.0 L522.2,249.5 L524.3,248.1 L526.5,245.8 L528.7,242.7 L530.8,238.6 L533.0,233.8 L535.2,228.2 L537.3,221.9 L539.5,215.0 L541.7,207.5 L543.8,199.6 L546.0,191.3 L548.2,182.7 L550.3,173.9 L552.5,165.0 L554.7,156.1 L556.8,147.3 L559.0,138.7 L561.2,130.4 L563.3,122.5 L565.5,115.0 L567.7,108.1 L569.8,101.8 L572.0,96.2 L574.2,91.4 L576.3,87.3 L578.5,84.2 L580.7,81.9 L582.8,80.5 L585.0,80.0 L587.2,80.5 L589.3,81.9 L591.5,84.2 L593.7,87.3 L595.8,91.4 L598.0,96.2 L600.2,101.8 L602.3,108.1 L604.5,115.0 L606.7,122.5 L608.8,130.4 L611.0,138.7 L613.2,147.3 L615.3,156.1 L617.5,165.0 L619.7,173.9 L621.8,182.7 L624.0,191.3 L626.2,199.6 L628.3,207.5 L630.5,215.0 L632.7,221.9 L634.8,228.2 L637.0,233.8 L639.2,238.6 L641.3,242.7 L643.5,245.8 L645.7,248.1 L647.8,249.5 L650.0,250.0 L652.2,249.5 L654.3,248.1 L656.5,245.8 L658.7,242.7 L660.8,238.6 L663.0,233.8 L665.2,228.2 L667.3,221.9 L669.5,215.0 L671.7,207.5 L673.8,199.6 L676.0,191.3 L678.2,182.7 L680.3,173.9 L682.5,165.0 L684.7,156.1 L686.8,147.3 L689.0,138.7 L691.2,130.4 L693.3,122.5 L695.5,115.0 L697.7,108.1 L699.8,101.8 L702.0,96.2 L704.2,91.4 L706.3,87.3 L708.5,84.2 L710.7,81.9 L712.8,80.5 L715.0,80.0 L717.2,80.5 L719.3,81.9 L721.5,84.2 L723.7,87.3 L725.8,91.4 L728.0,96.2 L730.2,101.8 L732.3,108.1 L734.5,115.0 L736.7,122.5 L738.8,130.4 L741.0,138.7 L743.2,147.3 L745.3,156.1 L747.5,165.0 L749.7,173.9 L751.8,182.7 L754.0,191.3 L756.2,199.6 L758.3,207.5 L760.5,215.0 L762.7,221.9 L764.8,228.2 L767.0,233.8 L769.2,238.6 L771.3,242.7 L773.5,245.8 L775.7,248.1 L777.8,249.5 L780.0,250.0" class="curve"/>
+  <circle r="6" cx="260" cy="250" class="dotA"><animate class="anim" attributeName="cx" values="260;780" dur="12s" repeatCount="indefinite"/><animate class="anim" attributeName="cy" values="250.0;247.1;238.6;225.1;207.5;187.0;165.0;143.0;122.5;104.9;91.4;82.9;80.0;82.9;91.4;104.9;122.5;143.0;165.0;187.0;207.5;225.1;238.6;247.1;250.0;247.1;238.6;225.1;207.5;187.0;165.0;143.0;122.5;104.9;91.4;82.9;80.0;82.9;91.4;104.9;122.5;143.0;165.0;187.0;207.5;225.1;238.6;247.1;250.0;247.1;238.6;225.1;207.5;187.0;165.0;143.0;122.5;104.9;91.4;82.9;80.0;82.9;91.4;104.9;122.5;143.0;165.0;187.0;207.5;225.1;238.6;247.1;250.0;247.1;238.6;225.1;207.5;187.0;165.0;143.0;122.5;104.9;91.4;82.9;80.0;82.9;91.4;104.9;122.5;143.0;165.0;187.0;207.5;225.1;238.6;247.1;250.0" keyTimes="0.0000;0.0104;0.0208;0.0312;0.0417;0.0521;0.0625;0.0729;0.0833;0.0938;0.1042;0.1146;0.1250;0.1354;0.1458;0.1562;0.1667;0.1771;0.1875;0.1979;0.2083;0.2188;0.2292;0.2396;0.2500;0.2604;0.2708;0.2812;0.2917;0.3021;0.3125;0.3229;0.3333;0.3438;0.3542;0.3646;0.3750;0.3854;0.3958;0.4062;0.4167;0.4271;0.4375;0.4479;0.4583;0.4688;0.4792;0.4896;0.5000;0.5104;0.5208;0.5312;0.5417;0.5521;0.5625;0.5729;0.5833;0.5938;0.6042;0.6146;0.6250;0.6354;0.6458;0.6562;0.6667;0.6771;0.6875;0.6979;0.7083;0.7188;0.7292;0.7396;0.7500;0.7604;0.7708;0.7812;0.7917;0.8021;0.8125;0.8229;0.8333;0.8438;0.8542;0.8646;0.8750;0.8854;0.8958;0.9062;0.9167;0.9271;0.9375;0.9479;0.9583;0.9688;0.9792;0.9896;1.0000" dur="12s" repeatCount="indefinite"/></circle>
+</svg>
+<figcaption>Drawn for two shared modes whose indices differ by d; the drawn rates only show the form. The share is zero when the two phases line up for this detector and largest when they are opposite; it returns after 2π/(dω<sub>F</sub>), and the whole state returns after 2π/(gω<sub>F</sub>), g the greatest common divisor of the occupied indices, which divides 2π/ω<sub>F</sub>. So every share of every free blend returns after 2π/ω<sub>F</sub> (<a href="#p3-1">3.1</a>: <code>flavour_period_iff</code>; the share's general form is f1, to come). With one shared mode the share would be a constant (<code>single_line_constant</code>). The animation stops where the reader's system asks for reduced motion.</figcaption>
+</figure>
+
+<figure id="fig2">
+<p class="figtitle">Figure 2. The beat phase against ℓ/p: one line on the own clock, a line per energy on the laboratory clock</p>
+<svg viewBox="0 0 820 300" role="img" aria-label="Two panels of the phase against l over p. Left, the own clock: the points at two energies lie on one line through the origin. Right, the laboratory clock: the points at the higher energy lie on a steeper line.">
+  <defs><marker id="f2-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" class="mk"><path d="M0 0 L10 5 L0 10 z" class="f-zero"/></marker></defs>
+  <text class="t-h" x="60" y="34">on the pattern's own clock</text>
+  <line x1="60" y1="250" x2="380" y2="250" class="ax" marker-end="url(#f2-ax)"/>
+  <line x1="60" y1="250" x2="60" y2="50" class="ax" marker-end="url(#f2-ax)"/>
+  <text class="t-l" x="300" y="278">ℓ/p</text>
+  <text class="t-l" x="68" y="62">ΔΦ<tspan font-size="10" dy="3">d</tspan></text>
+  <line x1="60" y1="250" x2="360" y2="80" class="curve"/>
+  <circle cx="120" cy="216" r="5" class="dotA"/><circle cx="200" cy="170.7" r="5" class="dotA"/><circle cx="290" cy="119.7" r="5" class="dotA"/>
+  <rect x="146" y="193.4" width="10" height="10" class="dotM"/><rect x="236" y="142.4" width="10" height="10" class="dotM"/><rect x="321" y="94.3" width="10" height="10" class="dotM"/>
+  <text class="t-s" x="160" y="74">slope dω<tspan font-size="9" dy="3">F</tspan><tspan dy="-3">E</tspan><tspan font-size="9" dy="3">*</tspan><tspan dy="-3">/C², at every energy</tspan></text>
+  <text class="t-h" x="460" y="34">on the laboratory clock (g = 1)</text>
+  <line x1="460" y1="250" x2="790" y2="250" class="ax" marker-end="url(#f2-ax)"/>
+  <line x1="460" y1="250" x2="460" y2="50" class="ax" marker-end="url(#f2-ax)"/>
+  <text class="t-l" x="710" y="278">ℓ/p</text>
+  <text class="t-l" x="468" y="62">ΔΦ<tspan font-size="10" dy="3">d</tspan></text>
+  <line x1="460" y1="250" x2="760" y2="140" class="curve"/>
+  <line x1="460" y1="250" x2="640" y2="60" class="curve2"/>
+  <circle cx="520" cy="228" r="5" class="dotA"/><circle cx="600" cy="198.7" r="5" class="dotA"/><circle cx="690" cy="165.7" r="5" class="dotA"/>
+  <rect x="505" y="192.2" width="10" height="10" class="dotM"/><rect x="545" y="150.0" width="10" height="10" class="dotM"/><rect x="590" y="102.5" width="10" height="10" class="dotM"/>
+  <text class="t-s" x="610" y="120">slope dω<tspan font-size="9" dy="3">F</tspan><tspan dy="-3">γE</tspan><tspan font-size="9" dy="3">*</tspan><tspan dy="-3">/C²: grows with the energy</tspan></text>
+  <text class="t-s" x="60" y="296">circles: one energy; squares: a higher energy</text>
+</svg>
+<figcaption>On the own-clock branch ΔΦ<sub>d</sub> = dω<sub>F</sub>ℓE<sub>*</sub>/(C²p) exactly, so flights at every energy lie on one line against ℓ/p (<a href="#p3-2">3.2</a>: <code>flight_phase</code>, on MX-P06 and MX-P05 as labelled). On the laboratory clock the phase would be dω<sub>F</sub>ℓ/V = dω<sub>F</sub>γE<sub>*</sub>(ℓ/p)/C², a slope that grows with the energy: at one distance it hardly changes with the energy as V nears C, and the observed dependence on the energy at one distance (KamLAND 2005; event numbers OBSERVED, energies IMPORT) excludes it. The positions are drawn to show the form only.</figcaption>
+</figure>
+
+<figure id="fig3">
+<p class="figtitle">Figure 3. One mode of the charge plane: the circular endpoint h, its reflection Dh, and the path between them at fixed energy</p>
+<svg viewBox="0 0 820 300" role="img" aria-label="Three panels of one mode's value plane. At theta zero the orbit is a circle turned one way; at theta a quarter of pi it is a straight segment with zero circulation; at theta half of pi it is the same circle turned the other way. At right, J over J at zero equals cos two theta.">
+  <defs><marker id="f3-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" class="mk"><path d="M0 0 L10 5 L0 10 z" class="f-acc"/></marker>
+  <marker id="f3-am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse" class="mk"><path d="M0 0 L10 5 L0 10 z" class="f-minus"/></marker>
+  <marker id="f3-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" class="mk"><path d="M0 0 L10 5 L0 10 z" class="f-zero"/></marker></defs>
+  <line x1="20" y1="150" x2="200" y2="150" class="grid"/><line x1="110" y1="60" x2="110" y2="240" class="grid"/>
+  <circle cx="110" cy="150" r="60" class="ell s-plus"/>
+  <path d="M170 150 A60 60 0 0 0 152.4 107.6" class="ell s-plus" marker-end="url(#f3-ah)" stroke-width="3"/>
+  <circle cx="170" cy="150" r="5" class="dotA"/>
+  <text class="t-h" x="40" y="40">θ = 0: h</text>
+  <text class="t-s" x="40" y="266">J<tspan font-size="9" dy="3">n</tspan><tspan dy="-3"> = J</tspan><tspan font-size="9" dy="3">n</tspan><tspan dy="-3">(0)</tspan></text>
+  <line x1="215" y1="150" x2="395" y2="150" class="grid"/><line x1="305" y1="60" x2="305" y2="240" class="grid"/>
+  <line x1="220.1" y1="150" x2="389.9" y2="150" class="ell s-zero" stroke-width="3"/>
+  <ellipse cx="305" cy="150" rx="78.4" ry="32.5" class="ell s-zero" stroke-dasharray="5 5" opacity=".6"/>
+  <circle cx="389.9" cy="150" r="5" class="node"/>
+  <text class="t-h" x="235" y="40">θ = π/4: a straight line</text>
+  <text class="t-s" x="235" y="266">J<tspan font-size="9" dy="3">n</tspan><tspan dy="-3"> = 0; dashed: θ between</tspan></text>
+  <line x1="410" y1="150" x2="590" y2="150" class="grid"/><line x1="500" y1="60" x2="500" y2="240" class="grid"/>
+  <circle cx="500" cy="150" r="60" class="ell s-minus"/>
+  <path d="M560 150 A60 60 0 0 1 542.4 192.4" class="ell s-minus" marker-end="url(#f3-am)" stroke-width="3"/>
+  <circle cx="560" cy="150" r="5" class="dotM"/>
+  <text class="t-h" x="430" y="40">θ = π/2: Dh</text>
+  <text class="t-s" x="430" y="266">J<tspan font-size="9" dy="3">n</tspan><tspan dy="-3"> = −J</tspan><tspan font-size="9" dy="3">n</tspan><tspan dy="-3">(0)</tspan></text>
+  <line x1="620" y1="150" x2="795" y2="150" class="ax" marker-end="url(#f3-ax)"/>
+  <line x1="620" y1="235" x2="620" y2="62" class="ax" marker-end="url(#f3-ax)"/>
+  <path d="M620.0,80.0 L622.7,80.1 L625.3,80.4 L628.0,80.9 L630.7,81.5 L633.3,82.4 L636.0,83.4 L638.7,84.6 L641.3,86.1 L644.0,87.6 L646.7,89.4 L649.3,91.3 L652.0,93.4 L654.7,95.6 L657.3,98.0 L660.0,100.5 L662.7,103.2 L665.3,105.9 L668.0,108.9 L670.7,111.9 L673.3,115.0 L676.0,118.2 L678.7,121.5 L681.3,124.9 L684.0,128.4 L686.7,131.9 L689.3,135.4 L692.0,139.0 L694.7,142.7 L697.3,146.3 L700.0,150.0 L702.7,153.7 L705.3,157.3 L708.0,161.0 L710.7,164.6 L713.3,168.1 L716.0,171.6 L718.7,175.1 L721.3,178.5 L724.0,181.8 L726.7,185.0 L729.3,188.1 L732.0,191.1 L734.7,194.1 L737.3,196.8 L740.0,199.5 L742.7,202.0 L745.3,204.4 L748.0,206.6 L750.7,208.7 L753.3,210.6 L756.0,212.4 L758.7,213.9 L761.3,215.4 L764.0,216.6 L766.7,217.6 L769.3,218.5 L772.0,219.1 L774.7,219.6 L777.3,219.9 L780.0,220.0" class="curve"/>
+  <text class="t-l" x="628" y="60">J<tspan font-size="10" dy="3">n</tspan><tspan dy="-3">(θ)/J</tspan><tspan font-size="10" dy="3">n</tspan><tspan dy="-3">(0) = cos 2θ</tspan></text>
+  <text class="t-s" x="760" y="170">π/2</text>
+  <text class="t-s" x="630" y="266">every modal energy stays E<tspan font-size="9" dy="3">n</tspan><tspan dy="-3">(0)</tspan></text>
+</svg>
+<figcaption>Along cos θ h + sin θ Dh, 0 ≤ θ ≤ π/2, the orbit of free motion from each point stays at the modal energy E<sub>n</sub>(0), its circulation is J<sub>n</sub>(0) cos 2θ, and at θ = π/2 the state is Dh, the partner's endpoint; for a neutral tuple the total Σ<sub>n</sub>J<sub>n</sub> stays zero all along (<a href="#p3-4">3.4</a>: c2, to come). Free motion itself never leaves its circle: it keeps each J<sub>n</sub> (<code>oscillator_invariants</code>), and so does every motion that acts mode by mode and keeps the total (c1).</figcaption>
+</figure>
+
+<figure id="fig4">
+<p class="figtitle">Figure 4. Five readings the spaces export, under the two operations</p>
+<div class="wrap">
+<table class="art-t rd">
+<thead><tr><th>Reading (its space)</th><th>the partner operation of AS-P11, with the stated registration</th><th>exchange of preparation and detection</th></tr></thead>
+<tbody>
+<tr><td>the closed product B<sub>Q</sub> of three profiles (electric charge)</td><td class="cj">conjugated</td><td class="cj">conjugated (the loop reversed)</td></tr>
+<tr><td>the pairing D<sub>C</sub> (colour)</td><td class="kp">kept</td><td class="cj">conjugated</td></tr>
+<tr><td>the overlap c<sup>†</sup>d (spin)</td><td class="kp">kept</td><td class="cj">conjugated</td></tr>
+<tr><td>the ordered comparison of timings T<sub>mn</sub> (flavour)</td><td class="kp">kept</td><td class="cj">conjugated</td></tr>
+<tr><td>the contrast Z<sub>C</sub> (colour)</td><td class="cj">conjugated</td><td class="kp">kept</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption>Only the charge plane's closed product is conjugated in both columns (<a href="#p3-6">3.6</a>: c6 (i), to come; each row derived on the earlier page, its §13). Its argument takes every value (c6 (ii)). The partner operation is AS-P11's (UNTRACED), one of two candidates (DEF D-6); the same table under the other candidate, G4's continued coordinate, is c6 (iii), not yet derived.</figcaption>
+</figure>
+
+<figure id="fig5">
+<p class="figtitle">Figure 5. The profile matrix C<sub>mn</sub> of the single cosine, beside a profile with a second cosine term</p>
+<svg viewBox="0 0 820 300" role="img" aria-label="Two five by five grids of the profile matrix. Left, the single cosine: one half on the two diagonals next to the main diagonal, zero elsewhere. Right, a cosine plus b times the cosine of twice the argument: a over two next to the main diagonal, b over two two places from it, and minus b over two at the first entry of the main diagonal.">
+  <text class="t-h" x="60" y="34">w = cos(πξ/L<tspan font-size="9" dy="3">F</tspan><tspan dy="-3">)</tspan></text>
+  <g transform="translate(60,50)">
+    <rect x="0" y="0" width="40" height="40" class="cellz"/><rect x="40" y="0" width="40" height="40" class="cellh"/><rect x="80" y="0" width="40" height="40" class="cellz"/><rect x="120" y="0" width="40" height="40" class="cellz"/><rect x="160" y="0" width="40" height="40" class="cellz"/>
+    <rect x="0" y="40" width="40" height="40" class="cellh"/><rect x="40" y="40" width="40" height="40" class="cellz"/><rect x="80" y="40" width="40" height="40" class="cellh"/><rect x="120" y="40" width="40" height="40" class="cellz"/><rect x="160" y="40" width="40" height="40" class="cellz"/>
+    <rect x="0" y="80" width="40" height="40" class="cellz"/><rect x="40" y="80" width="40" height="40" class="cellh"/><rect x="80" y="80" width="40" height="40" class="cellz"/><rect x="120" y="80" width="40" height="40" class="cellh"/><rect x="160" y="80" width="40" height="40" class="cellz"/>
+    <rect x="0" y="120" width="40" height="40" class="cellz"/><rect x="40" y="120" width="40" height="40" class="cellz"/><rect x="80" y="120" width="40" height="40" class="cellh"/><rect x="120" y="120" width="40" height="40" class="cellz"/><rect x="160" y="120" width="40" height="40" class="cellh"/>
+    <rect x="0" y="160" width="40" height="40" class="cellz"/><rect x="40" y="160" width="40" height="40" class="cellz"/><rect x="80" y="160" width="40" height="40" class="cellz"/><rect x="120" y="160" width="40" height="40" class="cellh"/><rect x="160" y="160" width="40" height="40" class="cellz"/>
+    <text class="t-l" x="54" y="25">½</text><text class="t-l" x="14" y="65">½</text><text class="t-l" x="94" y="65">½</text><text class="t-l" x="54" y="105">½</text><text class="t-l" x="134" y="105">½</text><text class="t-l" x="94" y="145">½</text><text class="t-l" x="174" y="145">½</text><text class="t-l" x="134" y="185">½</text>
+  </g>
+  <text class="t-s" x="60" y="276">from mode 2: equal strengths to modes 1 and 3; to mode 4: none</text>
+  <text class="t-h" x="460" y="34">w = a cos(πξ/L<tspan font-size="9" dy="3">F</tspan><tspan dy="-3">) + b cos(2πξ/L</tspan><tspan font-size="9" dy="3">F</tspan><tspan dy="-3">)</tspan></text>
+  <g transform="translate(460,50)">
+    <rect x="0" y="0" width="40" height="40" class="cellm"/><rect x="40" y="0" width="40" height="40" class="cellh"/><rect x="80" y="0" width="40" height="40" class="cellm"/><rect x="120" y="0" width="40" height="40" class="cellz"/><rect x="160" y="0" width="40" height="40" class="cellz"/>
+    <rect x="0" y="40" width="40" height="40" class="cellh"/><rect x="40" y="40" width="40" height="40" class="cellz"/><rect x="80" y="40" width="40" height="40" class="cellh"/><rect x="120" y="40" width="40" height="40" class="cellm"/><rect x="160" y="40" width="40" height="40" class="cellz"/>
+    <rect x="0" y="80" width="40" height="40" class="cellm"/><rect x="40" y="80" width="40" height="40" class="cellh"/><rect x="80" y="80" width="40" height="40" class="cellz"/><rect x="120" y="80" width="40" height="40" class="cellh"/><rect x="160" y="80" width="40" height="40" class="cellm"/>
+    <rect x="0" y="120" width="40" height="40" class="cellz"/><rect x="40" y="120" width="40" height="40" class="cellm"/><rect x="80" y="120" width="40" height="40" class="cellh"/><rect x="120" y="120" width="40" height="40" class="cellz"/><rect x="160" y="120" width="40" height="40" class="cellh"/>
+    <rect x="0" y="160" width="40" height="40" class="cellz"/><rect x="40" y="160" width="40" height="40" class="cellz"/><rect x="80" y="160" width="40" height="40" class="cellm"/><rect x="120" y="160" width="40" height="40" class="cellh"/><rect x="160" y="160" width="40" height="40" class="cellz"/>
+    <text class="t-s" x="4" y="25">−b/2</text><text class="t-s" x="47" y="25">a/2</text><text class="t-s" x="87" y="25">b/2</text>
+    <text class="t-s" x="7" y="65">a/2</text><text class="t-s" x="87" y="65">a/2</text><text class="t-s" x="127" y="65">b/2</text>
+    <text class="t-s" x="7" y="105">b/2</text><text class="t-s" x="47" y="105">a/2</text><text class="t-s" x="127" y="105">a/2</text><text class="t-s" x="167" y="105">b/2</text>
+    <text class="t-s" x="47" y="145">b/2</text><text class="t-s" x="87" y="145">a/2</text><text class="t-s" x="167" y="145">a/2</text>
+    <text class="t-s" x="87" y="185">b/2</text><text class="t-s" x="127" y="185">a/2</text>
+  </g>
+  <text class="t-s" x="460" y="276">from mode 1: a/2 to mode 2, b/2 to mode 3 (put in)</text>
+</svg>
+<figcaption>For every integrable profile w, C<sub>mn</sub>[w] = ŵ<sub>|m−n|</sub> − ŵ<sub>m+n</sub> (<a href="#p3-7">3.7</a>: f3, <code>space-flavour</code>'s card, to come). The single cosine the flavour construction specifies gives ½ on the two neighbours and zero elsewhere: two strengths from one mode are equal or zero. A second cosine term gives C<sub>21</sub> = a/2 and C<sub>31</sub> = b/2, and so any reduced ratio |b/a|², put in, not derived. Rows m and columns n run over the first modes, from the top left; unmarked cells are zero.</figcaption>
+</figure>
+</section>
+
+<section id="s2">
+<h2 class="art-h"><span class="sn">2</span>What this document explains and claims</h2>
+<p class="art-lb"><b>Not load bearing.</b> The points in prose, as the specification numbers them. The mathematics of each is in Section 3: 2.1 and 2.2 in 3.1; 2.3 in 3.2; 2.4 in 3.3; 2.5 in 3.4; 2.6 in 3.5; 2.7 in 3.6; 2.8 in 3.7; 2.9 in 3.8; 2.10 in 7.4. Its Lean is in 4.k and 5.k of the same 3.k.</p>
+
+<div class="pt" id="p2-1"><div class="k">2.1</div><div><h3>A free flavour mode stays pure</h3>
+<p>Left alone between collapses, each mode of the flavour wave keeps its energy, and a wave in one mode only stays in that mode. So an analyser that reads only the modal energies sees the same reading at every time, for every isolated preparation. A tag that appears and disappears in flight cannot be a single mode.</p></div></div>
+
+<div class="pt" id="p2-2"><div class="k">2.2</div><div><h3>A changing share needs two shared modes, and every share returns</h3>
+<p>The share a detector reads from a source changes in flight only if the source and the detector share at least two modes: with one shared mode it is a constant. Every share of every free blend returns exactly after 2π/ω<sub>F</sub>, whatever the blend and whichever modes it occupies. The gaps between the modes' frequencies stand in whole-number ratio, so three neighbouring modes cannot carry the two fringe scales the neutrino experiments evaluate.</p></div></div>
+
+<div class="pt" id="p2-3"><div class="k">2.3</div><div><h3>The flavour wave's clock in motion, and the phase as ℓ/p</h3>
+<p>For every clock the flavour wave may keep while its pattern moves, its momentum and energy follow from its action. The flavour energy reads γE<sub>F</sub> with no momentum on the pattern's own platform exactly on the pattern's own clock (the direction from that reading to the own clock is proved; its converse is owed). There the beat phase goes exactly as ℓ/p at fixed rest energy, and a pattern whose reading changes in flight has a positive rest energy. The observed dependence on the energy at one distance excludes the laboratory clock.</p></div></div>
+
+<div class="pt" id="p2-4"><div class="k">2.4</div><div><h3>What a resolved fringe anchors</h3>
+<p>One resolved fringe fixes the product dE<sub>*</sub>ω<sub>F</sub> of the gap's whole number d, the pattern's rest energy and the flavour frequency, exactly; once d is identified, it fixes E<sub>*</sub>ω<sub>F</sub>. An unidentified fringe fixes none of d, E<sub>*</sub> and ω<sub>F</sub> on its own.</p></div></div>
+
+<div class="pt" id="p2-5"><div class="k">2.5</div><div><h3>As built, a neutral pattern never turns into its partner; yet a path joins them</h3>
+<p>Every motion that acts on the charge plane's modes one by one and keeps the total charge keeps every signed modal circulation, so no such motion turns a neutral pattern into its partner. One rate per mode cannot give the three neutral mesons their three measured rates. Yet a path along which every modal energy and the total charge stay fixed joins each neutral pattern to its partner inside the existing state space, so no new coordinate is needed to describe the change. What moves the pattern along such a path is not yet understood.</p></div></div>
+
+<div class="pt" id="p2-6"><div class="k">2.6</div><div><h3>A still coupling between modes</h3>
+<p>A still, symmetric coupling between modes that acts the same on both value directions keeps the total circulation, and can exchange opposite circulations between modes; each modal circulation is kept by every such coupling exactly when the coupling joins no two modes. No construction has such a coupling.</p></div></div>
+
+<div class="pt" id="p2-7"><div class="k">2.7</div><div><h3>Where a mirror difference and a reversed difference can live</h3>
+<p>A difference between a reaction and its mirror-reversed partner needs two routes whose phases differ both in a part the mirror keeps and in a part it reverses. Of the readings the spaces export, only the charge plane's closed product is reversed both by the partner operation and by exchanging preparation and detection. A difference between a reaction and its reverse has room on flavour alone: for every table on two modes it is zero, and for every number of modes from three on there are tables for which it is not.</p></div></div>
+
+<div class="pt" id="p2-8"><div class="k">2.8</div><div><h3>Strengths of family-changing transitions</h3>
+<p>With the one profile the flavour construction specifies, two strengths from one mode are equal or zero, never the small reduced ratio of a suppressed to a favoured strength that the strange-decay comparisons report (IMPORT). A profile with a second cosine term gives any ratio, but the ratio is put in.</p></div></div>
+
+<div class="pt" id="p2-9"><div class="k">2.9</div><div><h3>The verdict</h3>
+<p>Every distinction tested has room on the existing spaces; none needs a new space to be represented; none of the measured values comes out of the constructions.</p></div></div>
+
+<div class="pt" id="p2-10"><div class="k">2.10</div><div><h3>What is not yet understood</h3>
+<p>Which modes occur and which blend a source makes and a detector reads (n1); where the neutral sign is held and which operation is the physical antiparticle (n2); what turns a neutral pattern into its partner at a rate of its own (n3); which reading a transition takes for the mirror and the reversed differences (n4) and what sets the profile of a family-changing transition (n5), both with the weak mechanism the author set aside; whether the flavour wave's energy belongs to the moving pattern's rest amount (n6); and the overlap verdict on the row of the attribute inventory for the mirror difference (n7). Each is named with what would decide it in <a href="#s7-4">7.4</a>.</p></div></div>
+</section>
+
+<section id="s3">
+<h2 class="art-h"><span class="sn">3</span>The mathematics of each point</h2>
+<p class="art-lb"><b>Load bearing.</b> Each statement is general over the class it names (marked (G)), with its premises at their labels and its carriers at their strength. A card "to come" is a statement of this page or of <code>space-flavour</code> with no Lean yet; where the earlier page derived it, that is said, and the general statement is what is owed. No statement uses a measured value: observations enter only as constraints, each marked.</p>
+
+<div class="pt" id="p3-1"><div class="k">3.1</div><div><h3>Free modes, shares and their return</h3>
+<p><b>(G)</b> Let the flavour quadratures be z<sub>n</sub> = √(𝓘<sub>F</sub>/2)(ω<sub>n</sub>q<sub>n</sub> + iq̇<sub>n</sub>), |z<sub>n</sub>|² = E<sub>n</sub>, ω<sub>n</sub> = nω<sub>F</sub>, ω<sub>F</sub> = πv<sub>F</sub>/L<sub>F</sub>, for every positive index n and every state with Σ<sub>n</sub>|z<sub>n</sub>|² finite, under the free evolution z<sub>n</sub>(τ) = z<sub>n</sub>(0)e<sup>−inω<sub>F</sub>τ</sup>.</p>
+<p>(i) Every E<sub>n</sub> is constant. On every smooth solution with both ends held, each E<sub>n</sub> is the same at every τ of the solution's interval, and if only mode n is occupied at the start, only mode n is occupied at every τ (<code>Pilot.Closed.F_WAVE_modalE</code>; <code>space-flavour</code> 3.3).</p>
+<p>(ii) A nonzero state returns, z(τ) = z(0), exactly when τ ∈ (2π/(gω<sub>F</sub>))ℤ, g the greatest common divisor of the occupied indices (<code>flavour_period_iff</code>), and 2π/(gω<sub>F</sub>) is its shortest return (<code>shortest_return</code>). Taking the whole number k = g in that statement, τ = T<sub>F</sub> = 2π/ω<sub>F</sub> is a return of every state; so every function of the state, every share among them, returns at T<sub>F</sub>, for every table and every choice of occupied modes.</p>
+<p>(iii) For every unitary table U on a finite set of modes and every two tags α, β, with the source preparing z<sub>n</sub>(0)/√E = Ū<sub>αn</sub>: A<sub>βα</sub>(τ) = Σ<sub>n</sub>U<sub>βn</sub>Ū<sub>αn</sub>e<sup>−inω<sub>F</sub>τ</sup>, P<sub>α→β</sub>(τ) = |A<sub>βα</sub>(τ)|², and A<sub>βα</sub>(0) = δ<sub>βα</sub>. For every line j and every source and detector rows s, b, the share on the one line j is |b̄<sub>j</sub>s<sub>j</sub>|² at every τ (<code>single_line_constant</code>). So if one index carries every nonzero U<sub>βn</sub>Ū<sub>αn</sub> the share is constant, and a share that changes in flight needs two shared modes. The general statement for every finite set of lines, |A<sub>bs</sub>(τ)|² = Σ<sub>m,n</sub>b̄<sub>m</sub>s<sub>m</sub>b<sub>n</sub>s̄<sub>n</sub>e<sup>−i(m−n)ω<sub>F</sub>τ</sup>, constant exactly when for every gap k ≥ 1 the terms with n − m = k add to zero, is f1 (<code>space-flavour</code>'s card, to come); on file are one line (<code>single_line_constant</code>, GENERAL) and lines 1 and 1 + d with balanced rows (<code>two_line_fringe</code>, SPECIFIC). The gaps between lines: <a href="#p3-3">3.3</a>.</p>
+<p><b>Premises.</b> P02, the flavour Form: P1 to P3 UNTRACED (selected; no selector yet), P4 a DEFINITION (DEF F-1 §3). For reading a share as a share of events: P03, reciprocal tags, and P04, an event rate proportional to |amplitude|² (both UNTRACED, assumptions of the examples; P04's general form is <code>wf-born-rule</code>'s C1, C2, through the Collapse's odds). Library: DEF FL1a, FL2a; GEO-F-3, GEO-F-4.</p>
+<p><b>Carriers.</b> <code>flavour_period_iff</code>, <code>shortest_return</code> (PROVED, public); <code>Pilot.Closed.F_WAVE_modalE</code> (repair round, re-audit pending); <code>single_line_constant</code>, <code>pure_wave_energy</code> (VERIFIED). The bridge from every solution with both ends held to the free evolution of its quadratures is <code>space-flavour</code>'s c1 (iii), owed. Derived on the earlier page (its §9, MX-E1) for every table; the November check recomputed the return on the grid wave.</p></div></div>
+
+<div class="pt" id="p3-2"><div class="k">3.2</div><div><h3>The carried flavour clock, the exact phase, and the laboratory clock excluded</h3>
+<p><b>Held by <code>space-flavour</code></b> (its 3.11 (iii), which carries the condition E<sub>F</sub> ≠ 0, and its card c4 for the action on the moving clock); cited here, not restated (G2). What this page uses of it:</p>
+<p><b>(G)</b> (i) For every carried action with a clock ratio g(V) = dτ<sub>F</sub>/dt &gt; 0, differentiable on |V| &lt; C, and every |V| &lt; C: p<sub>F</sub> = −g′E<sub>F</sub> and H<sub>F</sub> = (g − Vg′)E<sub>F</sub> (<code>momentum_hamiltonian</code>). (ii) If E<sub>F</sub> ≠ 0, H<sub>F</sub> = γE<sub>F</sub> on |V| &lt; C and p<sub>F</sub>(0) = 0, then g(V) = √(1 − V²/C²) at every |V| &lt; C (<code>carried_flavour_clock</code>): the pattern's own clock. The converse direction (that this g gives H<sub>F</sub> = γE<sub>F</sub> and p<sub>F</sub>(0) = 0) has no Lean statement on file: owed at <code>space-flavour</code>. (iii) On that branch, for every registered flight of baseline ℓ at 0 &lt; V &lt; C with rest energy E<sub>*</sub> &gt; 0, H = γE<sub>*</sub>, p = VH/C², and every whole-number gap d: ΔΦ<sub>d</sub> = dω<sub>F</sub>ℓE<sub>*</sub>/(VH) = dω<sub>F</sub>ℓE<sub>*</sub>/(C²p) exactly (<code>flight_phase</code>), and V = C√(1 − E<sub>*</sub>²/H²) with ΔΦ<sub>d</sub> = (dω<sub>F</sub>E<sub>*</sub>ℓ/(CH))(1 − E<sub>*</sub>²/H²)<sup>−1/2</sup> exactly (<code>flight_high_speed</code>). At fixed E<sub>*</sub> the phase is a function of ℓ/p alone. (iv) The own time over the flight, √(1 − V²/C²)ℓ/V, goes to zero as V goes to C, so a pattern whose reading changes in flight through this beat has E<sub>*</sub> &gt; 0: derived on the earlier page (its §11), with no Lean statement (<code>F.CLOCK.timelike</code>, owed at <code>space-flavour</code>).</p>
+<p><b>The laboratory clock, as a constraint.</b> On g = 1 the beat phase is dω<sub>F</sub>ℓ/V (substitution in the beat phase), which at one distance tends to dω<sub>F</sub>ℓ/C as the energy grows and does not follow the dependence on the energy at one distance that the reactor experiment reports (KamLAND 2005, its spectrum: event numbers OBSERVED, reconstructed energies IMPORT): derived on the earlier page (its §11) and confirmed by the November check (its H3). The observation alone does not fix the exact g: for every ε, g<sub>0</sub>[1 + ε(V/C)²(1 − V²/C²)], g<sub>0</sub> = √(1 − V²/C²), has g/g<sub>0</sub> → 1 as V → C (the re-check, its H3). The energy reading with zero momentum on the pattern's own platform, (ii), fixes it exactly.</p>
+<p><b>Premises.</b> P02. MX-P05, split in two: its clock half is Part I's M-4, f<sub>P</sub> = f<sub>x</sub>/γ (<code>moving_observer_reads</code>, PROVED, reviewed; derived in SR-1 on its anchors, with CS-P11 IMPORT reduced by SR-L19), and whether MX-P05's clock half is its instance is a2; its energy half, H = γE<sub>*</sub> for an energy at rest with the moving pattern, is not a conjunct of M-4 (its docstring): IMPORT CS-P11, reduced, until a2. MX-P06, the carried store has H<sub>F</sub> = γE<sub>F</sub> and zero momentum at rest: UNTRACED, with the author's hint beside it. The author (30 November 2026): "Every part of a particles standing wave runs on the same clock because they're all at the same location in m3,1" A3.1: the flavour energy is an entry of the complete amount, added once (<code>complete_amount</code>); whether it belongs to the moving pattern's rest amount is n6. The reading of ∂𝓛<sub>F</sub>/∂V as momentum and of the Legendre transform as energy: IMPORT (the variation of an action as physics; the law list, <a href="#s7-6">7.6</a>).</p>
+<p><b>Carriers.</b> <code>momentum_hamiltonian</code>, <code>carried_flavour_clock</code>, <code>flight_phase</code>, <code>flight_high_speed</code> (VERIFIED, public); <code>moving_observer_reads</code> (PROVED, reviewed, REV-12). Cards held by <code>space-flavour</code>: c4 (the action on the laboratory clock, today a definition in the Lean), c5 (the phase read by every observer along a path).</p></div></div>
+
+<div class="pt" id="p3-3"><div class="k">3.3</div><div><h3>What a fringe anchors; the gaps between lines</h3>
+<p><b>(G)</b> (i) For every flight on the own-clock branch at fixed H and V (so at fixed p): if ΔΦ<sub>d</sub> changes by 2π over a step Δℓ of the baseline, then dE<sub>*</sub>ω<sub>F</sub> = 2πVH/Δℓ = 2πC²p/Δℓ exactly (<code>flight_inverse</code>, with C²p = VH from the definitions under <code>flight_phase</code>; no new proof, G2). It is an anchor for the product dE<sub>*</sub>ω<sub>F</sub>, and for E<sub>*</sub>ω<sub>F</sub> once the whole number d is identified; an unidentified fringe fixes neither d, E<sub>*</sub> nor ω<sub>F</sub>. This replaces the earlier page's "to the accuracy of the high-speed expansion".</p>
+<p>(ii) For every three occupied indices n<sub>1</sub> &lt; n<sub>2</sub> &lt; n<sub>3</sub>, (ω<sub>n<sub>3</sub></sub> − ω<sub>n<sub>2</sub></sub>)/(ω<sub>n<sub>2</sub></sub> − ω<sub>n<sub>1</sub></sub>) = (n<sub>3</sub> − n<sub>2</sub>)/(n<sub>2</sub> − n<sub>1</sub>), a ratio of whole numbers; for three neighbouring indices the two adjacent gaps are equal and the largest gap is twice the smallest. With a rest energy and a clock common to the lines, <code>pattern-flavour</code> 3.9 carries the exclusion of three neighbouring lines against the ratio of the two evaluated scales (IMPORT, its template constants); cited, not restated.</p>
+<p><b>Observations.</b> The KamLAND resolved fringe: its value is not on file at full precision (a5). <b>Premises</b> as 3.2.</p></div></div>
+
+<div class="pt" id="p3-4"><div class="k">3.4</div><div><h3>The neutral sign on the charge plane: kept by every separable motion; a path to the partner</h3>
+<p><b>c1 (G)</b> <code>separable_motion_keeps_each_circulation</code>, to come. For every finite index set, every state ((X<sub>n</sub>, P<sub>n</sub>))<sub>n</sub> ∈ (ℝ² × ℝ²)<sup>N</sup>, J<sub>n</sub> = det(X<sub>n</sub>, P<sub>n</sub>), and every generator G = Σ<sub>n</sub>G<sub>n</sub>(X<sub>n</sub>, P<sub>n</sub>, t) with each G<sub>n</sub> continuously differentiable: if Σ<sub>n</sub>J<sub>n</sub> is constant along every motion of G, then every J<sub>n</sub> is constant along every motion of G. Derived on the earlier page (its §12, "a general obstruction to independent modal motion"); the re-check confirmed it. Instances, by substitution: free motion (<code>oscillator_invariants</code>; every mode under free modal evolution, <code>evolveMode_invariants</code>; every summable state, <code>free_evolution_conserves</code>); the charge coupling EQP4, where G<sub>n</sub> adds λ(t)J<sub>n</sub> for every time dependence λ: the canonical J<sub>n</sub> is kept, while the velocity form μ det(X<sub>n</sub>, Ẋ<sub>n</sub>) = J<sub>n</sub> + μλ|X<sub>n</sub>|² is not. A generator with unequal coefficients on the two value directions is outside the class (it need not keep the total).</p>
+<p>The zero is wider than the charge plane: the free colour loop keeps each single-harmonic energy (<code>space-colour</code>'s), and the free flavour wave keeps each timing T<sub>mn</sub> (f2, <a href="#p3-6">3.6</a>). So, as built, none of these readings turns a neutral pattern into its partner. An instantaneous reading can: a linearly polarized neutral wave reaches its reflected state after half a period, with every J<sub>n</sub> zero throughout (the November check, its H4).</p>
+<p><b>c2 (G)</b> <code>fixed_energy_path_to_partner</code>, to come. For every finite index set, μ &gt; 0, Ω<sub>n</sub> &gt; 0, A<sub>n</sub> &gt; 0, s<sub>n</sub> ∈ {+1, −1}, the circular endpoint h: X<sub>n</sub> = A<sub>n</sub>(1, 0), P<sub>n</sub> = μA<sub>n</sub>Ω<sub>n</sub>(0, s<sub>n</sub>), and D(x, y) = (x, −y): along cos θ h + sin θ Dh, for every θ ∈ [0, π/2], every modal energy E<sub>n</sub>(θ) = |P<sub>n</sub>|²/(2μ) + μΩ<sub>n</sub>²|X<sub>n</sub>|²/2 equals E<sub>n</sub>(0), J<sub>n</sub>(θ) = J<sub>n</sub>(0) cos 2θ, and at θ = π/2 the state is Dh. So for every tuple whose total Σ<sub>n</sub>J<sub>n</sub> is zero, the total stays zero along the whole path. Derived on the earlier page (its §12). The free motion cannot follow the path, since it keeps each J<sub>n</sub> (c1).</p>
+<p><b>c3 (G)</b> <code>neutral_at_every_time_iff</code>, to come. For every finite family of reals r<sub>n</sub> and rates f<sub>n</sub>: Σ<sub>n</sub>r<sub>n</sub> cos(f<sub>n</sub>t) = 0 for every t exactly when, for every w ≥ 0, the r<sub>n</sub> with |f<sub>n</sub>| = w add to zero. Needed (G7) only while 2.5 carries its clause on one rate per mode.</p>
+<p><b>The observations, as a constraint on one rate per mode</b> (a substitution into c3; it carries nothing of its own). In the two-route construction of the earlier page (P11, assumed) each occupied mode turns as J<sub>n</sub>(t) = J<sub>n</sub>(0) cos(f<sub>n</sub>t). With AS-P11's assigned tuples (UNTRACED), J<sub>*</sub> times (−1, 0, +1, 0, 0) for K<sup>0</sup>, (−1, 0, 0, 0, +1) for B<sub>d</sub><sup>0</sup> and (0, 0, −1, 0, +1) for B<sub>s</sub><sup>0</sup>, neutrality at every time forces |f<sub>1</sub>| = |f<sub>3</sub>|, |f<sub>1</sub>| = |f<sub>5</sub>| and |f<sub>3</sub>| = |f<sub>5</sub>|: one rate for all three. The extracted rates (IMPORT, as the earlier page prints them; a5 brings them at their sources) are 17.77 ± 0.10 (stat.) ± 0.07 (syst.) ps<sup>−1</sup> for B<sub>s</sub><sup>0</sup> (CDF 2006) and 0.493 ± 0.012 ± 0.009 ps<sup>−1</sup> for B<sub>d</sub><sup>0</sup> (BABAR 2002): their central values differ by 17.277 ps<sup>−1</sup>, and their four printed uncertainties add to 0.191 ps<sup>−1</sup>. Giving each pair a splitting of its own puts in three rates to match three rates.</p>
+<p><b>Premises.</b> P07, the electric construction (the two-component wave with both ends held, its value plane, its quadratic dynamics, q<sub>Q</sub> = κ<sub>Q</sub>J; EQP4 from <code>space-charge-coupling</code>): UNTRACED. P08, AS-P11's equation (1) and its partner operation, only to name tuples: UNTRACED (<code>attr-antiparticle</code>'s). P11, the two routes: UNTRACED (assumed). The rates: IMPORT. Hamilton's equations as the motion of a generator: IMPORT (the law list).</p>
+<p><b>Carriers.</b> The free part: <code>oscillator_invariants</code>, <code>evolveMode_invariants</code>, <code>free_evolution_conserves</code> (VERIFIED, public); <code>zero_reversal_rate</code> (VERIFIED; its first conjunct is <code>oscillator_invariants</code>' (G2: cite one), its second, the rotation identity, a step of c1's EQP4 instance). c1, c2, c3: to come.</p></div></div>
+
+<div class="pt" id="p3-5"><div class="k">3.5</div><div><h3>A still coupling between modes</h3>
+<p><b>c4 (G)</b> <code>uniform_coupling_keeps_total</code>, to come. For every finite mode set and every symmetric matrix K acting the same on both value directions, Ẍ<sub>n</sub> = −Σ<sub>k</sub>K<sub>nk</sub>X<sub>k</sub>, with J<sub>n</sub> = det(X<sub>n</sub>, Ẋ<sub>n</sub>): Σ<sub>n</sub>J<sub>n</sub> is constant along every motion; and every J<sub>n</sub> is constant along every motion exactly when K<sub>nk</sub> = 0 for every n ≠ k. So a coupling of this class that joins two modes can exchange opposite circulations between them while keeping the total. The re-check of November 2026 reversed one finding of the check here: the earlier page's final form stands, a still coupling the same on both directions can exchange opposite circulations. No construction has such a coupling.</p>
+<p><b>Premises.</b> Mathematics on P07's carrier (UNTRACED); no construction supplies K.</p>
+<p><b>Carriers.</b> On file only K with diagonal entries 5/2 and off-diagonal entries 3/2 on two modes (<code>two_mode_exchange</code>, <code>two_mode_circulation_conserved</code>): SPECIFIC, to be re-pointed as instances of c4 (a8). The exchange of the two modal states at t = π is a toy calculation, set aside (d2).</p></div></div>
+
+<div class="pt" id="p3-6"><div class="k">3.6</div><div><h3>Where a mirror difference and a reversed difference can live</h3>
+<p><b>c5 (G)</b> <code>odd_phase_difference</code>, to come. For every finite family of routes with A<sub>j</sub> ≥ 0, phases δ<sub>j</sub> kept by the mirror-reversed preparation and phases φ<sub>j</sub> reversed by it:</p>
+<p class="eq">|Σ<sub>j</sub>A<sub>j</sub>e<sup>i(δ<sub>j</sub>+φ<sub>j</sub>)</sup>|² − |Σ<sub>j</sub>A<sub>j</sub>e<sup>i(δ<sub>j</sub>−φ<sub>j</sub>)</sup>|² = −4 Σ<sub>j&lt;k</sub> A<sub>j</sub>A<sub>k</sub> sin(δ<sub>j</sub> − δ<sub>k</sub>) sin(φ<sub>j</sub> − φ<sub>k</sub>).</p>
+<p>So a difference needs two routes whose even phases and whose odd phases both differ; a common odd phase cancels. Derived on the earlier page for two routes (its §13).</p>
+<p><b>c6 (G)</b> <code>partner_and_exchange_table</code>, to come. (i) For every input: the charge plane's closed product B<sub>Q</sub> = (u<sup>†</sup>v)(v<sup>†</sup>w)(w<sup>†</sup>u) of three profiles is conjugated by D applied to every profile and by reversing the loop; the colour pairing D<sub>C</sub> is kept by the marked exchange S and conjugated by exchanging its inputs; the spin overlap c<sup>†</sup>d is kept by the partner operation (the identity on spin) and conjugated by the exchange; the ordered comparison of flavour timings likewise; the colour contrast Z<sub>C</sub> is conjugated by S and kept by the exchange (Figure 4). (ii) For every ψ there are three profiles on two modes with arg B<sub>Q</sub> = ψ. (iii) The same five rows under G4's continued coordinate, read with the bilinear and with the Hermitian readout: a derivation still to write (Claude; not frozen: G4 goes against textbook physics). Each row of (i) derived on the earlier page (its §13). Of these readings, only B<sub>Q</sub> is conjugated by both operations; a measurement of the two effects in different preparations does not identify one common carrier.</p>
+<p><b>c7 (G)</b> <code>reverse_difference_identity</code>, to come. For every finite band of modes with distinct ω<sub>m</sub>, every unitary table U and every α ≠ β, with b<sub>m</sub> = U<sub>βm</sub>Ū<sub>αm</sub>:</p>
+<p class="eq">P<sub>α→β</sub>(τ) − P<sub>β→α</sub>(τ) = 4 Σ<sub>m&lt;n</sub> Im(b<sub>m</sub>b̄<sub>n</sub>) sin((ω<sub>m</sub> − ω<sub>n</sub>)τ),</p>
+<p>at every positive flight time τ; for every table on two modes Σ<sub>m</sub>b<sub>m</sub> = 0, so the difference is zero at every τ; for every N ≥ 3, the N-point Fourier table U<sub>αm</sub> = N<sup>−1/2</sup>e<sup>2πiαm/N</sup> with ω<sub>m</sub> = (m + 1)ω<sub>F</sub> gives a difference that is not zero as a function of τ. A reflected, charge-reversed apparatus that conjugates every b<sub>m</sub> and keeps the propagation phases gives the same difference for every table: an identity of that registration, which calibrates no entry. Derived on the earlier page (its §13) for every table, with the three-mode minimum shown on one three-mode table.</p>
+<p><b>f2 (G)</b> <code>flavour_timing_invariant</code> (<code>space-flavour</code>'s card, to come). For every m, n ≥ 1, T<sub>mn</sub> = z<sub>m</sub><sup>n</sup>z̄<sub>n</sub><sup>m</sup> is constant under free evolution; reversing every rate conjugates it; the reflection ξ ↦ L<sub>F</sub> − ξ of the interval multiplies it by (−1)<sup>m+n</sup> (from <code>reflection_sign</code>: the n-th profile is multiplied by (−1)<sup>n+1</sup>). On file: modes 1 and 2 only (<code>phase_witness_constant</code>, <code>reflection_reverses_witness</code>: SPECIFIC).</p>
+<p><b>Premises.</b> P02 to P04 and P07 to P10 for the readings (each UNTRACED; P04 beside <code>wf-born-rule</code> C1, C2); P11 and P12 for a transition's use of them (UNTRACED, assumed); the partner operation is AS-P11's (UNTRACED), one of two candidates (DEF D-6; the other is G4's x ↦ ix, <code>AntiParityDecide</code>). The number of phases a closed table leaves, (N − 1)(N − 2)/2: EXPLANATION (standard mathematics; comparison).</p>
+<p><b>Carriers.</b> c5, c6, c7: to come; f2: to come at <code>space-flavour</code>; <code>reflection_sign</code> (PROVED, public). The November check gave the identities 1,000 random tables of blends and phases on random modes, and every table passed every identity: a test, not a proof.</p></div></div>
+
+<div class="pt" id="p3-7"><div class="k">3.7</div><div><h3>Strengths from one mode</h3>
+<p><b>f3 (G)</b> <code>profile_matrix_general</code> (<code>space-flavour</code>'s card, to come). For every integrable profile w on the interval, with φ<sub>n</sub> = √2 sin(nπξ/L<sub>F</sub>) and ŵ<sub>k</sub> = ∫w cos(kπξ/L<sub>F</sub>) dμ<sub>F</sub>: C<sub>mn</sub>[w] = ∫φ<sub>m</sub>wφ<sub>n</sub> dμ<sub>F</sub> = ŵ<sub>|m−n|</sub> − ŵ<sub>m+n</sub>. For the single cosine w = cos(πξ/L<sub>F</sub>), C<sub>mn</sub> = ½(δ<sub>m,n+1</sub> + δ<sub>m,n−1</sub>): two strengths from one mode stand in the ratio 1 or 0, so as built the observed suppressed-to-favoured ratio is not carried. For w = a cos(πξ/L<sub>F</sub>) + b cos(2πξ/L<sub>F</sub>), every a, b: C<sub>21</sub> = a/2 and C<sub>31</sub> = b/2, so the reduced ratio is |b/a|² for a ≠ 0: any ratio, put in. Derived on the earlier page (its §§10 and 14).</p>
+<p><b>Observations.</b> E865 2003: event numbers OBSERVED; the reduced ratio of the suppressed to the favoured strength: IMPORT (Cabibbo 1963, the comparison across reactions). <b>Premises.</b> P02's diagnostic drive P6 (UNTRACED; "conditional and diagnostic", as the specification labels it), P04, P13 (UNTRACED).</p>
+<p><b>Carriers.</b> f3: to come at <code>space-flavour</code>; on file only the single cosine and the constant profile (SPECIFIC, <code>space-flavour</code>'s). The profile |b/a| that gives the observed ratio, and its tag angle: toy calculations, set aside (d2).</p></div></div>
+
+<div class="pt" id="p3-8"><div class="k">3.8</div><div><h3>The verdict, with the author's three possibilities row by row</h3>
+<p><b>(G)</b> For each distinction of the earlier page's scope, a general class on the existing spaces realizes it: appearance and disappearance in flight (3.1 with f1); the fringe scales (3.3); the dependence on ℓ/p (3.2); a neutral pattern and its partner joined at fixed modal energies and zero charge (c2); the mirror difference (c5, c6); the reversed difference (c7, f2); unequal strengths (f3). So the statement "this distinction needs a further internal space" fails for each (the proof gate, 5a: general classes; the earlier page's examples are toy calculations, set aside). Not carried: the constructions fix no blend, phase or rate; every identity of the page holds for every table, so reading the identities back identifies no physical table (the November check: "It is a statement about room.").</p>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>The author's possibility</th><th>What the mathematics carries today</th></tr></thead>
+<tbody>
+<tr><td>2. Natural consequences of the internal spaces we already have</td><td>Each flavour mode keeps its energy and a pure mode stays pure (3.1); every free share returns after 2π/ω<sub>F</sub> (3.1); the gaps stand in whole-number ratio (3.3); on the own clock the phase goes exactly as ℓ/p (3.2); a pattern whose reading changes in flight has a positive rest energy (3.2 (iv), owed in Lean); every separable motion that keeps the total charge keeps each modal circulation (c1); the free colour energies and flavour timings are kept too (3.4).</td></tr>
+<tr><td>1. Constraints we can impose on our existing internal spaces</td><td>A changing share needs two shared modes (3.1); the dependence on the energy at one distance excludes the laboratory clock (3.2); the neutral mesons' distinct rates need a reading that changes while the charge stays fixed, and one rate per mode cannot give them (3.4); the mirror and reversed differences constrain how the transition readings transform (3.6); the observed suppressed-to-favoured ratio excludes the single cosine for those strengths (3.7).</td></tr>
+<tr><td>Anchors (fixing a constant the spaces already have)</td><td>A resolved fringe fixes dE<sub>*</sub>ω<sub>F</sub>, and E<sub>*</sub>ω<sub>F</sub> once d is known (3.3). The measured blends, phases, the three neutral rates and the family ratio have no corresponding constant in the present constructions.</td></tr>
+<tr><td>3. We need new internal spaces</td><td>None is shown to be needed by any distinction tested here: for each, a class on the existing spaces realizes it (above).</td></tr>
+<tr><td>Not yet understood</td><td>n1 to n7 (<a href="#s7-4">7.4</a>).</td></tr>
+</tbody></table></div>
+<p>The row of the attribute inventory for the mirror difference (row 17 of ATTRIBUTES_BY_SPACE §3) is an overlap row: its verdict waits on <code>attr-standing-waves</code>' C7, <code>attribute_by_overlap</code> (n7); this page gives what the existing readings carry (c6). On lifetimes, which the widths of P11 touch, the author's later word leads: The author (27 November 2026): "lifestimes is solved by collapse and granularity operating in each internal space separately. We don't need an internal spae for it"</p>
+<p><b>Carriers.</b> The classes above, each at its state; the November check and re-check of the earlier page: the check (27 November 2026): <span class="qchk">"New internal space: no. I agree as far as the math carries it: none is shown to be needed. It is a statement about room."</span></p></div></div>
+</section>
+
+<section id="s4">
+<h2 class="art-h"><span class="sn">4</span>The Lean proof chain</h2>
+<p class="art-lb"><b>Load bearing.</b> For each point: the Lean it calls and the cards it adds, short (inputs, output, pseudo code). The full cards are in <a href="#appxC">Appendix C</a>; the statements on file, character for character, in <a href="#appxD">Appendix D</a>; links and status in <a href="#s5">Section 5</a>. Every card here is pure mathematics on the carriers named (no general relativity): Codex may draft it from the card after its derivation and check, and stops on any reframing of the physical reading, which stays Claude's. No card is written before the minimum-chain audit, and the author holds every proof until all waves are built.</p>
+
+<div class="pt" id="p4-1"><div class="k">4.1</div><div><h3>Free modes and shares: called; f1 at <code>space-flavour</code></h3>
+<p>Called: <code>flavour_period_iff</code> (in: Ω &gt; 0, a finite-energy state x with a nonzero entry, a time t; out: the evolved state equals x exactly when t = k·2π/(gΩ), k ∈ ℤ, g = <code>supportGCD</code> x); <code>shortest_return</code>; <code>Pilot.Closed.F_WAVE_modalE</code> (in: 𝓘, v, T &gt; 0, L &gt; 0, a smooth solution with both ends held; out: each E<sub>n</sub> constant on [0, T], a pure mode stays pure); <code>single_line_constant</code> (in: Ω, a line j, rows s, b, a time τ; out: the share on {j} is |b̄<sub>j</sub>s<sub>j</sub>|²). Pseudo code of 3.1 (ii)'s "every share returns at 2π/ω<sub>F</sub>": call <code>flavour_period_iff</code> with k = g. The general share on every set of lines: f1 (<a href="#card-f1">card</a>, held by <code>space-flavour</code>).</p></div></div>
+
+<div class="pt" id="p4-2"><div class="k">4.2</div><div><h3>The carried clock: called, <code>space-flavour</code>'s</h3>
+<p>Called: <code>CarriedAction.momentum_hamiltonian</code> (in: a carried action with g &gt; 0 differentiable on |V| &lt; C, a speed |V| &lt; C; out: ∂𝓛<sub>F</sub>/∂V = p<sub>F</sub> = −g′E<sub>F</sub>, H<sub>F</sub> = (g − Vg′)E<sub>F</sub>); <code>carried_flavour_clock</code> (in: the carried action, E<sub>F</sub> ≠ 0, H<sub>F</sub> = γE<sub>F</sub>, p<sub>F</sub>(0) = 0; out: g(V) = √(1 − V²/C²)); <code>flight_phase</code>, <code>flight_high_speed</code> (in: a registered flight 0 &lt; V &lt; C, E<sub>*</sub> &gt; 0, d; out: the two exact forms of ΔΦ<sub>d</sub>; the high-speed form, exact); <code>moving_observer_reads</code> (Part I; for a2). Owed at <code>space-flavour</code>: c4, c5, the converse, <code>F.CLOCK.timelike</code>; owed here and there jointly: a2.</p></div></div>
+
+<div class="pt" id="p4-3"><div class="k">4.3</div><div><h3>The anchor: called</h3>
+<p>Called: <code>flight_inverse</code> (in: a registered flight, Ω, Δℓ ≠ 0, d, and the hypothesis that the phase changes by 2π over Δℓ; out: dE<sub>*</sub>Ω = 2πVH/Δℓ). Pseudo code:</p>
+<ol class="pc"><li>call <code>flight_inverse</code> <span class="cm">-- dE*ω = 2πVH/Δℓ</span></li><li>unfold momentum: C²p = VH <span class="cm">-- the definition under flight_phase</span></li></ol>
+<p>No new proof (G2).</p></div></div>
+
+<div class="pt" id="p4-4"><div class="k">4.4</div><div><h3>The neutral sign: c1, c2, c3</h3>
+<p>Called: <code>oscillator_invariants</code>, <code>evolveMode_invariants</code>, <code>free_evolution_conserves</code>, and <code>zero_reversal_rate</code>'s rotation identity, as instances of c1.</p>
+<div class="card" id="c4-c1"><h3>c1 <code>separable_motion_keeps_each_circulation</code></h3>
+<dl class="io"><dt>Inputs</dt><dd>A finite index set; (X<sub>n</sub>, P<sub>n</sub>) ∈ ℝ² × ℝ²; J<sub>n</sub> = det(X<sub>n</sub>, P<sub>n</sub>); G = Σ<sub>n</sub>G<sub>n</sub>(X<sub>n</sub>, P<sub>n</sub>, t), each G<sub>n</sub> C¹; the hypothesis d(Σ<sub>n</sub>J<sub>n</sub>)/dt = 0 along every motion of G.</dd>
+<dt>Output</dt><dd>dJ<sub>n</sub>/dt = 0 for every n along every motion of G.</dd>
+<dt>Pseudo code</dt><dd><ol class="pc"><li>dJ<sub>n</sub>/dt = {J<sub>n</sub>, G<sub>n</sub>} <span class="cm">-- J_n depends on mode n only</span></li><li>put every other mode at its origin: the gradient of the quadratic J<sub>k</sub> is zero there, so {J<sub>k</sub>, G<sub>k</sub>} = 0</li><li>so {J<sub>n</sub>, G<sub>n</sub>} = 0 on every state of mode n</li><li>for every n</li></ol></dd></dl></div>
+<div class="card" id="c4-c2"><h3>c2 <code>fixed_energy_path_to_partner</code></h3>
+<dl class="io"><dt>Inputs</dt><dd>A finite index set; μ &gt; 0; Ω<sub>n</sub> &gt; 0, A<sub>n</sub> &gt; 0, s<sub>n</sub> ∈ {±1}; h; D(x, y) = (x, −y).</dd>
+<dt>Output</dt><dd>For every θ ∈ [0, π/2]: E<sub>n</sub>(θ) = E<sub>n</sub>(0), J<sub>n</sub>(θ) = J<sub>n</sub>(0) cos 2θ; at θ = π/2 the state is Dh.</dd>
+<dt>Pseudo code</dt><dd><ol class="pc"><li>substitute cos θ h + sin θ Dh</li><li>cos² + sin² = 1 for E<sub>n</sub>; cos² − sin² = cos 2θ for J<sub>n</sub></li></ol></dd></dl></div>
+<div class="card" id="c4-c3"><h3>c3 <code>neutral_at_every_time_iff</code></h3>
+<dl class="io"><dt>Inputs</dt><dd>Finite (r<sub>n</sub>), real (f<sub>n</sub>).</dd>
+<dt>Output</dt><dd>(∀t, Σ<sub>n</sub>r<sub>n</sub> cos(f<sub>n</sub>t) = 0) ⟺ ∀w ≥ 0, Σ<sub>|f<sub>n</sub>|=w</sub>r<sub>n</sub> = 0.</dd>
+<dt>Pseudo code</dt><dd><ol class="pc"><li>group the terms by w = |f<sub>n</sub>| <span class="cm">-- cos is even</span></li><li>t ↦ cos(wt), w ≥ 0 distinct, are linearly independent</li></ol></dd></dl></div></div></div>
+
+<div class="pt" id="p4-5"><div class="k">4.5</div><div><h3>A still coupling: c4</h3>
+<div class="card" id="c4-c4"><h3>c4 <code>uniform_coupling_keeps_total</code></h3>
+<dl class="io"><dt>Inputs</dt><dd>A finite index set; K symmetric; Ẍ<sub>n</sub> = −Σ<sub>k</sub>K<sub>nk</sub>X<sub>k</sub> on both components; J<sub>n</sub> = det(X<sub>n</sub>, Ẋ<sub>n</sub>).</dd>
+<dt>Output</dt><dd>Σ<sub>n</sub>J<sub>n</sub> constant; (∀ motions, ∀n, J<sub>n</sub> constant) ⟺ K<sub>nk</sub> = 0 for n ≠ k.</dd>
+<dt>Pseudo code</dt><dd><ol class="pc"><li>dJ<sub>n</sub>/dt = −Σ<sub>k</sub>K<sub>nk</sub> det(X<sub>n</sub>, X<sub>k</sub>)</li><li>sum over n: K symmetric, det antisymmetric, so the sum is zero</li><li>⟸: diagonal K leaves det(X<sub>n</sub>, X<sub>n</sub>) = 0; ⟹: two modes with X<sub>n</sub>, X<sub>k</sub> not parallel give K<sub>nk</sub> = 0</li></ol></dd></dl></div></div></div>
+
+<div class="pt" id="p4-6"><div class="k">4.6</div><div><h3>Mirror and reversed differences: c5, c6, c7; f2 at <code>space-flavour</code></h3>
+<p>Called: <code>reflection_sign</code> (for f2's reflection row).</p>
+<div class="card" id="c4-c5"><h3>c5 <code>odd_phase_difference</code></h3>
+<dl class="io"><dt>Inputs</dt><dd>A finite family (A<sub>j</sub> ≥ 0, δ<sub>j</sub>, φ<sub>j</sub>).</dd>
+<dt>Output</dt><dd>The identity of 3.6.</dd>
+<dt>Pseudo code</dt><dd><ol class="pc"><li>expand both squared moduli</li><li>cos(a + b) − cos(a − b) = −2 sin a sin b; pair (j, k) with (k, j)</li></ol></dd></dl></div>
+<div class="card" id="c4-c6"><h3>c6 <code>partner_and_exchange_table</code></h3>
+<dl class="io"><dt>Inputs</dt><dd>The five readings with their carriers (P07, P09, P10, P02); the partner operation of AS-P11.</dd>
+<dt>Output</dt><dd>(i) the five rows for every input; (ii) for every ψ, three profiles on two modes with arg B<sub>Q</sub> = ψ; (iii) the rows under G4's continued coordinate.</dd>
+<dt>Pseudo code</dt><dd><ol class="pc"><li>(i), (ii): conjugation algebra; the product is a positive multiple of 1 + rs e<sup>iψ</sup></li><li>(iii): a derivation first (T1; Claude)</li></ol></dd></dl></div>
+<div class="card" id="c4-c7"><h3>c7 <code>reverse_difference_identity</code></h3>
+<dl class="io"><dt>Inputs</dt><dd>A finite band; ω<sub>m</sub> distinct; U unitary; α ≠ β.</dd>
+<dt>Output</dt><dd>The identity of 3.6; zero for two modes; not zero as a function of τ for the N-point Fourier table, every N ≥ 3.</dd>
+<dt>Pseudo code</dt><dd><ol class="pc"><li>expand; pair (m, n) with (n, m)</li><li>rows of a unitary table: Σ<sub>m</sub>b<sub>m</sub> = 0 for α ≠ β</li><li>independence of the functions sin(gω<sub>F</sub>τ)</li></ol></dd></dl></div></div></div>
+
+<div class="pt" id="p4-7"><div class="k">4.7</div><div><h3>Strengths: f3 at <code>space-flavour</code></h3>
+<p>No card here. f3 <code>profile_matrix_general</code> (<a href="#card-f3">card</a>): product to sum inside the integral.</p></div></div>
+
+<div class="pt" id="p4-8"><div class="k">4.8</div><div><h3>The verdict: no Lean of its own</h3>
+<p>The verdict joins the classes of 4.1 to 4.7; it adds no statement. Its row on the attribute inventory waits on <code>attr-standing-waves</code>' C7 for the overlap row (n7).</p></div></div>
+</section>
+
+<section id="s5">
+<h2 class="art-h"><span class="sn">5</span>The Lean proofs: links, status, gaps</h2>
+<p class="art-lb"><b>Load bearing.</b> Each Lean statement the page calls, with its file and line. Public links go to <code>particle-reconstruction-lean-proofs</code> at its release tag v1.2.0, or to <code>lean-proofs</code> at gr-site-v2.26.0. The statuses are the carriers' own: the claims pages at v1.2.0 (their audit LEAN-3 and the repair round), the writer's report LEAN-2B ("certified"), and REV-12 for <code>moving_observer_reads</code>. A card "to come" has no Lean yet. Point 5.8, the verdict, has no Lean of its own.</p>
+<div class="wrap">
+<table class="art-t s5">
+<thead><tr><th>5.k</th><th>Lean</th><th>Where</th><th>Status</th><th>Gap, and the plan to close it</th></tr></thead>
+<tbody>
+<tr><td>5.1</td><td><code>flavour_period_iff</code>, <code>shortest_return</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L79" title="Patterns/Analysis/Flavour.lean">Analysis/Flavour.lean, line 79</a></td><td><span class="pill fixed">PROVED</span> public; certified in the writer's report LEAN-2B; no independent review on file</td><td>on the quadratures under free evolution (line 161 for <code>shortest_return</code>); the bridge from every solution with both ends held is <code>space-flavour</code>'s c1 (iii), owed</td></tr>
+<tr><td>5.1</td><td><code>Pilot.Closed.F_WAVE_modalE</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/R/Rect.lean#L1113" title="Pilot/R/Rect.lean">R/Rect.lean, line 1113</a></td><td><span class="pill dr">REPAIR ROUND</span> faithful statement; re-audit pending (<code>space-flavour</code> a5)</td><td>the re-audit of the repair round (<code>space-flavour</code> a5)</td></tr>
+<tr><td>5.1</td><td><code>single_line_constant</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L278" title="Patterns/Analysis/Flavour.lean">Analysis/Flavour.lean, line 278</a></td><td><span class="pill fixed">VERIFIED</span> under stated premises (claims page at v1.2.0, audit LEAN-3; certified in LEAN-2B)</td><td>none</td></tr>
+<tr><td>5.1</td><td><code>pure_wave_energy</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L196" title="Patterns/Analysis/Flavour.lean">Analysis/Flavour.lean, line 196</a></td><td><span class="pill fixed">VERIFIED</span> under stated premises (claims page at v1.2.0, audit LEAN-3; certified in LEAN-2B)</td><td>none (a step here: a pure mode at every energy)</td></tr>
+<tr><td>5.1</td><td>f1 <code>tag_share_general</code></td><td>—</td><td><span class="pill ow">TO COME</span> card held by <code>space-flavour</code>; not written</td><td>T1, T2, then Codex's draft from the card (<code>space-flavour</code> a1)</td></tr>
+<tr><td>5.1</td><td><code>two_line_fringe</code>, <code>two_line_witness</code>, <code>balanced_products</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L252" title="Patterns/Analysis/Flavour.lean">Analysis/Flavour.lean, line 252</a></td><td><span class="pill ow">SPECIFIC</span> an instance of a card to come; cited by no claim</td><td>re-point as "Instance of" f1 (a8); lines 252, 202, 238</td></tr>
+<tr><td>5.2</td><td><code>momentum_hamiltonian</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L409" title="Patterns/Analysis/Flavour.lean">Analysis/Flavour.lean, line 409</a></td><td><span class="pill fixed">VERIFIED</span> under stated premises (claims page at v1.2.0, audit LEAN-3; certified in LEAN-2B)</td><td>none</td></tr>
+<tr><td>5.2</td><td><code>carried_flavour_clock</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L430" title="Patterns/Analysis/Flavour.lean">Analysis/Flavour.lean, line 430</a></td><td><span class="pill fixed">VERIFIED</span> under stated premises (claims page at v1.2.0, audit LEAN-3; certified in LEAN-2B)</td><td>the direction from MX-P06 to the own clock; the converse is owed at <code>space-flavour</code>; MX-P05's clock half is a2's</td></tr>
+<tr><td>5.2</td><td><code>flight_phase</code>, <code>flight_high_speed</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L611" title="Patterns/Analysis/Flavour.lean">Analysis/Flavour.lean, line 611</a></td><td><span class="pill fixed">VERIFIED</span> under stated premises (claims page at v1.2.0, audit LEAN-3; certified in LEAN-2B)</td><td>lines 611, 642; the own time is defined on the branch; <code>F.CLOCK.timelike</code> is owed at <code>space-flavour</code></td></tr>
+<tr><td>5.2</td><td><code>moving_observer_reads</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Motion.lean#L592" title="general-relativity/Proofs/General/Motion.lean">General/Motion.lean, line 592</a></td><td><span class="pill fixed">PROVED</span> reviewed (REV-12: GENERAL, agree after R12-40)</td><td>whether MX-P05's clock half is its instance: a2</td></tr>
+<tr><td>5.2</td><td>c4 <code>carried_action_substitution</code>, c5 <code>flavour_phase_read_by_observer</code></td><td>—</td><td><span class="pill ow">TO COME</span> card held by <code>space-flavour</code>; not written</td><td>c4: T1, then Codex; c5: Claude, after DERIVE-NU-CLOCK (G2)</td></tr>
+<tr><td>5.3</td><td><code>flight_inverse</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L626" title="Patterns/Analysis/Flavour.lean">Analysis/Flavour.lean, line 626</a></td><td><span class="pill fixed">VERIFIED</span> under stated premises (claims page at v1.2.0, audit LEAN-3; certified in LEAN-2B)</td><td>with <code>flight_phase</code>'s second conjunct (C²p = VH) it gives dE<sub>*</sub>ω<sub>F</sub> = 2πC²p/Δℓ; no new proof (G2)</td></tr>
+<tr><td>5.4</td><td><code>oscillator_invariants</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L66" title="Patterns/Analysis/Electric.lean">Analysis/Electric.lean, line 66</a></td><td><span class="pill fixed">VERIFIED</span> under stated premises (claims page at v1.2.0, audit LEAN-3; certified in LEAN-2B)</td><td>none</td></tr>
+<tr><td>5.4</td><td><code>evolveMode_invariants</code>, <code>free_evolution_conserves</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L440" title="Patterns/Analysis/Electric.lean">Analysis/Electric.lean, line 440</a></td><td><span class="pill fixed">VERIFIED</span> under stated premises (claims page at v1.2.0, audit LEAN-3; certified in LEAN-2B)</td><td>lines 440, 456</td></tr>
+<tr><td>5.4</td><td><code>zero_reversal_rate</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L677" title="Patterns/Analysis/Flavour.lean">Analysis/Flavour.lean, line 677</a></td><td><span class="pill fixed">VERIFIED</span> under stated premises (claims page at v1.2.0, audit LEAN-3; certified in LEAN-2B)</td><td>its first conjunct is <code>oscillator_invariants</code>' (G2: cite one); its second is a step of c1's EQP4 instance; held here with c1 (queue F2)</td></tr>
+<tr><td>5.4</td><td>c1 <code>separable_motion_keeps_each_circulation</code></td><td>—</td><td><span class="pill ow">TO COME</span> card of this page; not written</td><td>T1, T2, freeze, Codex's draft (a1, a6)</td></tr>
+<tr><td>5.4</td><td>c2 <code>fixed_energy_path_to_partner</code></td><td>—</td><td><span class="pill ow">TO COME</span> card of this page; not written</td><td>T1, T2, freeze, Codex's draft (a1, a6)</td></tr>
+<tr><td>5.4</td><td>c3 <code>neutral_at_every_time_iff</code></td><td>—</td><td><span class="pill ow">TO COME</span> card of this page; not written</td><td>T1, T2, freeze, Codex's draft (a1, a6); needed only while 2.5 carries its clause on one rate per mode (G7)</td></tr>
+<tr><td>5.5</td><td>c4 <code>uniform_coupling_keeps_total</code></td><td>—</td><td><span class="pill ow">TO COME</span> card of this page; not written</td><td>T1, T2, freeze, Codex's draft (a1, a6)</td></tr>
+<tr><td>5.5</td><td><code>two_mode_exchange</code>, <code>two_mode_circulation_conserved</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L758" title="Patterns/Analysis/Flavour.lean">Analysis/Flavour.lean, line 758</a></td><td><span class="pill ow">SPECIFIC</span> an instance of a card to come; cited by no claim</td><td>re-point as "Instance of" c4 (a8); lines 758, 780; the exchange at t = π is a toy (d2); <code>harmonic_classification</code> (line 699) is a step inside it (<code>Spectra.lean</code> line 30 states its first conjunct only)</td></tr>
+<tr><td>5.6</td><td>c5 <code>odd_phase_difference</code></td><td>—</td><td><span class="pill ow">TO COME</span> card of this page; not written</td><td>T1, T2, freeze, Codex's draft (a1, a6)</td></tr>
+<tr><td>5.6</td><td>c6 <code>partner_and_exchange_table</code></td><td>—</td><td><span class="pill ow">TO COME</span> card of this page; not written</td><td>(i), (ii): T1, T2, freeze, Codex's draft; (iii), G4's continued coordinate: Claude's derivation, not frozen</td></tr>
+<tr><td>5.6</td><td>c7 <code>reverse_difference_identity</code></td><td>—</td><td><span class="pill ow">TO COME</span> card of this page; not written</td><td>T1, T2, freeze, Codex's draft (a1, a6)</td></tr>
+<tr><td>5.6</td><td>f2 <code>flavour_timing_invariant</code></td><td>—</td><td><span class="pill ow">TO COME</span> card held by <code>space-flavour</code>; not written</td><td>T1, T2, then Codex's draft (<code>space-flavour</code> a1)</td></tr>
+<tr><td>5.6</td><td><code>reflection_sign</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L358" title="Patterns/Analysis/Flavour.lean">Analysis/Flavour.lean, line 358</a></td><td><span class="pill fixed">PROVED</span> public; certified in the writer's report LEAN-2B; no independent review on file</td><td>none</td></tr>
+<tr><td>5.6</td><td><code>phase_witness_constant</code>, <code>reflection_reverses_witness</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L338" title="Patterns/Analysis/Flavour.lean">Analysis/Flavour.lean, line 338</a></td><td><span class="pill ow">SPECIFIC</span> an instance of a card to come; cited by no claim</td><td>re-point to f2 (a8); lines 338, 364</td></tr>
+<tr><td>5.7</td><td>f3 <code>profile_matrix_general</code></td><td>—</td><td><span class="pill ow">TO COME</span> card held by <code>space-flavour</code>; not written</td><td>T1, T2, then Codex's draft (<code>space-flavour</code> a1)</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="s5-gaps">The gaps, and the plan to close each</h3>
+<ol class="owed">
+<li><b>The seven cards of this page</b> (c1 to c7): first the minimum-chain audit the author asked for on 6 December 2026 (each statement WRITE, ONE-LINE, ALREADY or NOT NEEDED); then, for each that is WRITE, T1, its derivation in the general case (the earlier page's derivation is the source to rebuild, a HINT until then), and T2, its independent check; the freeze of c1 to c5, c7 and c6 (i), (ii); Codex's draft from the card (pure mathematics, not general relativity); one review and one physics derivation each (a1, a6). c6 (iii) is Claude's derivation and is not frozen. The author holds every proof until all waves are built.</li>
+<li><b>The three cards held by <code>space-flavour</code></b> (f1, f2, f3): the same steps there.</li>
+<li><b>The SPECIFIC statements on file</b> (<code>two_line_fringe</code>, <code>two_line_witness</code>, <code>balanced_products</code>; <code>phase_witness_constant</code>, <code>reflection_reverses_witness</code>; <code>two_mode_exchange</code>, <code>two_mode_circulation_conserved</code>): once f1, f2 and c4 stand, each is re-pointed as "Instance of" its general card, and <code>oscillator_invariants</code> is cited once for the free circulation (a8, the Lean writer).</li>
+<li><b>The joint check a2</b> (Claude; it touches Part I; one run with <code>pattern-flavour</code>'s a6 and <code>quark-up</code>'s c4): is MX-P05's clock half an instance of <code>moving_observer_reads</code>, and does anything on file carry H = γE<sub>*</sub> for an energy at rest with the moving pattern?</li>
+<li><b>Owed at <code>space-flavour</code></b>: the converse of <code>carried_flavour_clock</code>; <code>F.CLOCK.timelike</code> (3.2 (iv)); the bridge c1 (iii) from every solution to the quadratures' free evolution; the re-audit of <code>F_WAVE_modalE</code>'s repair round.</li>
+<li><b>An independent review</b> of the public statements this page calls (T5): none is on file for the flavour and electric files beyond the claims pages' audit and the writer's report.</li>
+</ol>
+</section>
+
+<section id="s6">
+<h2 class="art-h"><span class="sn">6</span>Definitions</h2>
+<p class="art-lb"><b>Load bearing.</b> Every object used above, with its holder.</p>
+<dl class="key">
+<dt>The flavour space K<sub>F</sub></dt><dd>The interval [0, L<sub>F</sub>] with both ends held, one real value at each point, the measure dμ<sub>F</sub> = dξ/L<sub>F</sub>, the constants v<sub>F</sub> and 𝓘<sub>F</sub>; its modes φ<sub>n</sub> = √2 sin(nπξ/L<sub>F</sub>), ∫φ<sub>m</sub>φ<sub>n</sub> dμ<sub>F</sub> = δ<sub>mn</sub>, frequencies ω<sub>n</sub> = nω<sub>F</sub>, ω<sub>F</sub> = πv<sub>F</sub>/L<sub>F</sub> (<code>space-flavour</code>; the Form P02 is selected, P1 to P3 UNTRACED).</dd>
+<dt>Quadrature</dt><dd>z<sub>n</sub> = √(𝓘<sub>F</sub>/2)(ω<sub>n</sub>q<sub>n</sub> + iq̇<sub>n</sub>) with q<sub>n</sub> = ∫φ<sub>n</sub>u dμ<sub>F</sub>; |z<sub>n</sub>|² = E<sub>n</sub>. The Lean carrier: <code>FlavourFEModes</code> (z : ℕ<sup>+</sup> → ℂ with Σ|z<sub>n</sub>|² finite) and <code>evolveF</code>.</dd>
+<dt>Tag and table</dt><dd>A tag α is a row U<sub>α·</sub> of a unitary table U on a finite set of modes; a reciprocal source prepares z<sub>n</sub>(0)/√E = Ū<sub>αn</sub>; a detector of tag β reads A<sub>βα</sub> = Σ<sub>n</sub>U<sub>βn</sub>z<sub>n</sub>/√E (P03). The share P<sub>α→β</sub> = |A<sub>βα</sub>|²; as a share of events, P04. In the Lean: <code>portAmplitude</code>, <code>portIntensity</code>, with source row s and detector row b.</dd>
+<dt>Share's return time</dt><dd>T<sub>F</sub> = 2π/ω<sub>F</sub>; g, the greatest common divisor of the occupied indices (<code>supportGCD</code>).</dd>
+<dt>Carried action, clock ratio</dt><dd>For a flavour store carried at speed V: g(V) = dτ<sub>F</sub>/dt &gt; 0; 𝓛<sub>F</sub> = (𝓘<sub>F</sub>/2)∫(u<sub>t</sub>²/g − gv<sub>F</sub>²u<sub>ξ</sub>²)dμ<sub>F</sub>, E<sub>F</sub> = (𝓘<sub>F</sub>/2)∫(u<sub>t</sub>²/g² + v<sub>F</sub>²u<sub>ξ</sub>²)dμ<sub>F</sub>, p<sub>F</sub> = ∂𝓛<sub>F</sub>/∂V, H<sub>F</sub> = p<sub>F</sub>V + (∫πu<sub>t</sub>dμ<sub>F</sub> − 𝓛<sub>F</sub>) (<code>CarriedAction</code>, definitions in the Lean; the action on the moving clock is <code>space-flavour</code>'s c4, to come).</dd>
+<dt>The pattern's own clock</dt><dd>The branch g = √(1 − V²/C²) = 1/γ; the laboratory clock is g = 1. γ = (1 − V²/C²)<sup>−1/2</sup> (MX-P05).</dd>
+<dt>Registered flight</dt><dd>0 &lt; V &lt; C, baseline ℓ, rest energy E<sub>*</sub> &gt; 0, H = γE<sub>*</sub>, p = VH/C², own time τ<sub>F</sub> = √(1 − V²/C²)ℓ/V, beat phase ΔΦ<sub>d</sub> = dω<sub>F</sub>τ<sub>F</sub> for a whole-number gap d (<code>RegisteredTimelikeFlight</code>, <code>beatPhase</code>).</dd>
+<dt>The charge plane's modes</dt><dd>Mode n of the electric wave: X<sub>n</sub>, P<sub>n</sub> ∈ ℝ² (the value plane, oriented); modal inertia μ = α<sub>Q</sub>L<sub>Q</sub>/2; frequency Ω<sub>n</sub>; energy E<sub>n</sub> = |P<sub>n</sub>|²/(2μ) + μΩ<sub>n</sub>²|X<sub>n</sub>|²/2 (P07, <code>space-charge</code>).</dd>
+<dt>Canonical circulation</dt><dd>J<sub>n</sub> = det(X<sub>n</sub>, P<sub>n</sub>) = X<sub>n,x</sub>P<sub>n,y</sub> − X<sub>n,y</sub>P<sub>n,x</sub>; the total charge q<sub>Q</sub> = κ<sub>Q</sub>Σ<sub>n</sub>J<sub>n</sub> (P07, UNTRACED). Under EQP4 the velocity form μ det(X<sub>n</sub>, Ẋ<sub>n</sub>) differs from J<sub>n</sub> by μλ|X<sub>n</sub>|². In the Lean: <code>modeJ</code> μ X V = μ·<code>eps</code> X V, with V = Ẋ.</dd>
+<dt>Generator acting mode by mode</dt><dd>G = Σ<sub>n</sub>G<sub>n</sub>(X<sub>n</sub>, P<sub>n</sub>, t), each G<sub>n</sub> continuously differentiable; its motion is Hamilton's: Ẋ<sub>n</sub> = ∂G<sub>n</sub>/∂P<sub>n</sub>, Ṗ<sub>n</sub> = −∂G<sub>n</sub>/∂X<sub>n</sub>.</dd>
+<dt>Reflection D, endpoints h and Dh</dt><dd>D(x, y) = (x, −y) on every mode's displacement and momentum: it reverses every J<sub>n</sub> and keeps every E<sub>n</sub>. h: X<sub>n</sub> = A<sub>n</sub>(1, 0), P<sub>n</sub> = μA<sub>n</sub>Ω<sub>n</sub>(0, s<sub>n</sub>), with A<sub>n</sub>² = J<sub>*</sub>|r<sub>n</sub>|/(μΩ<sub>n</sub>) for AS-P11's tuple r (equation (1): r = (2I<sub>3</sub>, B, S, C, B′), J<sub>*</sub> = e/(2κ<sub>Q</sub>); UNTRACED).</dd>
+<dt>The partner operation</dt><dd>AS-P11's forward-time operation: D on every electric mode, the exchange S of the marked colour directions, the identity on flavour and on spin (UNTRACED). DEF D-6 names two candidates for the physical antiparticle operation: this one, and G4's continuation x ↦ ix of one distance (<code>attr-antiparticle</code>, <code>AntiParityDecide</code>). Which is physical: n2.</dd>
+<dt>Exchange of preparation and detection</dt><dd>The source's tag and the detector's tag interchanged, with reciprocal overlaps, at the same positive elapsed time; on a table it sends b<sub>m</sub> = U<sub>βm</sub>Ū<sub>αm</sub> to b̄<sub>m</sub>.</dd>
+<dt>The readings</dt><dd>B<sub>Q</sub> = (u<sup>†</sup>v)(v<sup>†</sup>w)(w<sup>†</sup>u), the closed product of three normalized electric profiles at a registered epoch (planar values as a + ib); D<sub>C</sub>(a, b) = MΣ<sub>m</sub>ω<sub>m</sub>²ā<sub>m</sub>b<sub>m</sub>, the colour pairing on matched marked loops (<code>space-colour</code>); Z<sub>C</sub> = (|d<sub>+</sub>|² + |d<sub>−</sub>|²) + i(|d<sub>+</sub>|² − |d<sub>−</sub>|²), the colour contrast of the two directions' contributions; c<sup>†</sup>d, the overlap of two spin doublet coefficients (<code>space-spin</code>); T<sub>mn</sub> = z<sub>m</sub><sup>n</sup>z̄<sub>n</sub><sup>m</sup>, the flavour timing of modes m and n, and its ordered comparison T̄<sub>mn</sub><sup>(β)</sup>T<sub>mn</sub><sup>(α)</sup>.</dd>
+<dt>Routes, even and odd phases</dt><dd>Two or more routes to one detected outcome, with magnitudes A<sub>j</sub> ≥ 0, phases δ<sub>j</sub> the mirror-reversed preparation keeps and φ<sub>j</sub> it reverses (P11, P12).</dd>
+<dt>Profile matrix</dt><dd>C<sub>mn</sub>[w] = ∫φ<sub>m</sub>wφ<sub>n</sub> dμ<sub>F</sub>, ŵ<sub>k</sub> = ∫w cos(kπξ/L<sub>F</sub>) dμ<sub>F</sub>, for a real profile w of a prescribed drive (P02's diagnostic P6); the reduced strength ratio |C<sub>31</sub>|²/|C<sub>21</sub>|² after the channel responses are divided out (P13).</dd>
+<dt>Neutral tuple</dt><dd>A tuple (J<sub>n</sub>) with Σ<sub>n</sub>J<sub>n</sub> = 0.</dd>
+</dl>
+</section>
+
+<section id="s7">
+<h2 class="art-h"><span class="sn">7</span>Everything else</h2>
+<p class="art-lb">Not load bearing for the page's claims: the working area. "Move everything else here. We'll use this to build the math, and anything else we need to build." (the template, Section 7).</p>
+
+<h3 id="s7-1">7.1 The derivation in outline, with its carriers</h3>
+<ol class="steps">
+<li><b>The question</b> (the author's, 27 November 2026, a HINT): for each distinction the observations present, is it a constraint on the existing spaces, a consequence of them, or does it need a new space? The test is one of existence: a realization on the existing coordinates for each distinction, as a general class (the proof gate, 5a).</li>
+<li><b>Flavour, free</b>: the modes keep their energies; a share is a finite trigonometric sum of the shared modes' phases; it changes only with two shared modes, and every share returns at 2π/ω<sub>F</sub> (3.1: <code>F_WAVE_modalE</code>, <code>flavour_period_iff</code>, <code>single_line_constant</code>; f1 to come).</li>
+<li><b>Flavour, carried</b>: the carried action's momentum and energy for every clock ratio; the energy reading γE<sub>F</sub> with zero momentum at rest selects the own clock; on it the phase is exact in ℓ/p; the laboratory clock is excluded by the observed dependence on the energy (3.2: <code>momentum_hamiltonian</code>, <code>carried_flavour_clock</code>, <code>flight_phase</code>; on MX-P05, MX-P06).</li>
+<li><b>The anchor</b>: one fringe fixes dE<sub>*</sub>ω<sub>F</sub> exactly; the gaps stand in whole-number ratio (3.3: <code>flight_inverse</code>; <code>pattern-flavour</code> 3.9).</li>
+<li><b>The neutral sign</b>: every separable motion that keeps the total keeps each circulation (c1); a fixed-energy, zero-charge path joins h and Dh (c2); one rate per mode cannot give the three rates (c3 with AS-P11's tuples) (3.4).</li>
+<li><b>Coupling between modes</b>: a still uniform symmetric coupling keeps the total and exchanges opposite circulations exactly when it joins two modes (c4, 3.5).</li>
+<li><b>Mirror and reversal</b>: the two-route identity (c5); the reading table (c6); the reversed difference on flavour alone, zero on two modes and not on three or more (c7); the flavour timings (f2) (3.6).</li>
+<li><b>Strengths</b>: the profile matrix of every profile; the single cosine gives 1 or 0 (f3, 3.7).</li>
+<li><b>The verdict</b>: each distinction realized by a class; none of the measured values comes out (3.8).</li>
+</ol>
+
+<h3 id="s7-2">7.2 Worked examples and toy calculations</h3>
+<p>None on this page. The earlier page's examples (the closed product (1 + i)/4 with its two intensities, the three-mode Fourier table's values, the coupled pair's exchange at t = π, the profile and angle that give the observed ratio, the phase ratios and values at chosen energies, the number of index triples near a scale ratio, the period of the B<sub>s</sub> beat) are toy calculations, set aside by the author until the theory is complete (d2); each is listed in 7.8 with its exact value where it has one.</p>
+
+<h3 id="s7-3">7.3 The comparison side: the two-state neutral pair on assumed routes</h3>
+<p class="lbl">Not load bearing. On P11 (UNTRACED: two coherent route amplitudes, signed endpoint filters, exponential loss on the meson's clock), the earlier page's two-state formulas are the textbook's; they are kept here as the comparison side, moved out of the mathematics (the specification's PORT).</p>
+<ul>
+<li>Routes v<sub>1</sub> = p<sub>0</sub>h + q<sub>0</sub>Dh, v<sub>2</sub> = p<sub>0</sub>h − q<sub>0</sub>Dh, r = q<sub>0</sub>/p<sub>0</sub>; with e<sub>j</sub>(t) = e<sup>−iν<sub>j</sub>t−Γ<sub>j</sub>t/2</sup> and e<sub>±</sub> = (e<sub>1</sub> ± e<sub>2</sub>)/2: A<sub>h→h</sub> = e<sub>+</sub>, A<sub>h→Dh</sub> = re<sub>−</sub>, A<sub>Dh→h</sub> = r<sup>−1</sup>e<sub>−</sub>; |e<sub>−</sub>|² = ¼[e<sup>−Γ<sub>1</sub>t</sup> + e<sup>−Γ<sub>2</sub>t</sup> − 2e<sup>−(Γ<sub>1</sub>+Γ<sub>2</sub>)t/2</sup> cos((ν<sub>1</sub> − ν<sub>2</sub>)t)].</li>
+<li>On the charge wave's canonical quadratures with p<sub>0</sub> = q<sub>0</sub>, giving the two route phases to the two straight-line waves: J<sub>n</sub>(t) = J<sub>n</sub>(0) cos((ν<sub>1</sub> − ν<sub>2</sub>)t) for every occupied mode, the neutral total at zero; in the constructed charge action the two directions of each mode have equal phase rates, so ν<sub>1</sub> = ν<sub>2</sub> and the beat is zero.</li>
+<li>With a third filter preparation f = (h + Dh)/√2 and the transfer coefficient's phase φ, x = Δν t: P<sub>h→f</sub> = ½(1 + sin x sin φ), P<sub>Dh→f</sub> = P<sub>f→h</sub> = ½(1 − sin x sin φ): the third filter is what tells this case apart from a closed table on two tags.</li>
+<li>For an open two-channel generator with equal diagonals, G<sub>12</sub> = m − ig/2, G<sub>21</sub> = m̄ − iḡ/2: r² = G<sub>21</sub>/G<sub>12</sub>, |G<sub>21</sub>|² − |G<sub>12</sub>|² = 2 Im(m ḡ); a pure-sign reverse comparison gives the ratio |r|⁴ of its two intensities.</li>
+<li>The exponential loss beside <code>collapse-decay</code> D-1 (the survival share as a product over the Collapse's ticks) and D-5 (survival on the own clock): that document's.</li>
+</ul>
+
+<h3 id="s7-4">7.4 What is not yet understood (tasks for the mathematics or an observation; no question)</h3>
+<ol class="owed">
+<li><b>n1</b> Which modes occur, which blend a source makes and which a detector reads: the Granularity and the Collapse of the flavour space (= <code>pattern-flavour</code> n1, n2; DEF FL1b; which cycle the standing-wave axiom compares is <code>space-flavour</code>'s n1). Decides: a registered mode-sensitive reading on a tagged whole.</li>
+<li><b>n2</b> Where the neutral sign is held, and which operation is the physical antiparticle (DEF D-6; <code>attr-antiparticle</code>'s). The author (30 November 2026): "We don't get to make this decision. It's what the math and observations tell us." Decides: a sign reading testable independently of the hadron's name.</li>
+<li><b>n3</b> What turns a neutral pattern into its partner while the charge is kept, at a rate of its own for each pattern: the Geometry of the space that holds the sign (a coupling between modes, of the class c4 or wider), or the Collapse on that space (= <code>pattern-flavour</code> n4; DEF FL3). The Collapse obeys conservation and its workings are out of scope (registry 2.1).</li>
+<li><b>n4</b> Which reading a transition takes for the mirror and the reversed differences, and HAND-1's gap CP-RESIDUAL, in its own words: "At the neutral-kaon comparison, the departure W(σ,h)−W(−σ,−h) from the leading two-bin symmetry and its channel-dependent origin are not yet understood." (<code>unify-weak</code> places it here; OBSERVATIONS OC-15). It waits on the weak mechanism, set aside (d3).</li>
+<li><b>n5</b> What sets the profile of a family-changing transition: the same mechanism (d3).</li>
+<li><b>n6</b> Whether the flavour wave's energy belongs to the moving pattern's rest amount: the assembly of a pattern (with a2).</li>
+<li><b>n7</b> The overlap verdict on row 17 of the attribute inventory: <code>attr-standing-waves</code>' C7, waiting on the overlap's data on an internal space.</li>
+</ol>
+
+<h3 id="s7-5">7.5 The premise table</h3>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Premise</th><th>Label</th><th>Used in</th><th>Could the Granularity or the Collapse carry it?</th></tr></thead>
+<tbody>
+<tr><td>A3 (A3.1: every form of energy added once; the complete amount)</td><td>AXIOM</td><td>3.2 (the flavour energy an entry, once)</td><td>The Collapse keeps the complete amount (registry 2.1)</td></tr>
+<tr><td>P01: numbers of events, tracks, vertices, directions, detector energies</td><td>OBSERVED</td><td>3.2, 3.4, 3.7 (constraints)</td><td>Each event is an observation that collapses the wave (the author's hint, 28 November 2026)</td></tr>
+<tr><td>P02: the flavour Form, P1 to P3</td><td>UNTRACED (selected; no selector)</td><td>3.1 to 3.3, 3.6, 3.7</td><td>Granularity's whole-turn test is among the selectors' constraints; not shown</td></tr>
+<tr><td>P02's P4: the reading as a particle type</td><td>DEFINITION (DEF F-1 §3)</td><td>3.1</td><td>—</td></tr>
+<tr><td>P02's P6: the diagnostic drive</td><td>UNTRACED ("conditional and diagnostic")</td><td>3.7</td><td>An overlap or a collapse: not shown</td></tr>
+<tr><td>P03: reciprocal tags</td><td>UNTRACED (assumed)</td><td>3.1, 3.6</td><td>The Collapse's options at source and detector (n1)</td></tr>
+<tr><td>P04: event rate ∝ |amplitude|²</td><td>UNTRACED; general form beside <code>wf-born-rule</code> C1, C2</td><td>3.1, 3.6, 3.7 (event shares)</td><td>The Collapse's odds (central insight 4): a DERIVABLE candidate</td></tr>
+<tr><td>MX-P05, clock half: f<sub>P</sub> = f<sub>x</sub>/γ</td><td>DERIVED in SR-1 on its anchors through M-4 (CS-P11 IMPORT, reduced); its instance here is a2</td><td>3.2, 3.3</td><td>—</td></tr>
+<tr><td>MX-P05, energy half: H = γE<sub>*</sub> for an energy at rest with the moving pattern</td><td>IMPORT (CS-P11, reduced) until a2</td><td>3.2, 3.3</td><td>—</td></tr>
+<tr><td>MX-P06: the carried store has H<sub>F</sub> = γE<sub>F</sub> and zero momentum at rest</td><td>UNTRACED; the author's hint of 30 November 2026 beside it (HINT)</td><td>3.2, 3.3</td><td>The parts of a whole are at one place (the hint); a Geometry result owed (WHOLE-CLOCK, a3 of <code>object-geometry</code>)</td></tr>
+<tr><td>P07: the electric construction, q = κ<sub>Q</sub>J, EQP4</td><td>UNTRACED</td><td>3.4, 3.5, 3.6</td><td>Granularity (whole turns on the charge plane, <code>space-charge</code>): not for the dynamics</td></tr>
+<tr><td>P08: AS-P11's equation (1) and the partner operation</td><td>UNTRACED (<code>attr-antiparticle</code>'s)</td><td>3.4 (naming tuples), 3.6</td><td>n2: the Collapse and the Granularity of the space that holds the sign</td></tr>
+<tr><td>P09: colour; P10: spin</td><td>UNTRACED</td><td>3.6 (readings)</td><td>—</td></tr>
+<tr><td>P11: two routes, signed filters, exponential loss</td><td>UNTRACED (assumed); the loss beside <code>collapse-decay</code> D-1, D-5</td><td>3.4 (the cosine form), 7.3</td><td>The loss: the Collapse (survival over ticks), a DERIVABLE candidate there</td></tr>
+<tr><td>P12: a transition reads an odd relative phase; the reflected apparatus's registration</td><td>UNTRACED (assumed)</td><td>3.6</td><td>n4, with the weak mechanism (set aside)</td></tr>
+<tr><td>P13: channel factorization</td><td>UNTRACED</td><td>3.7</td><td>—</td></tr>
+<tr><td>P14: classifications, extracted values (rates, angles, ratios)</td><td>IMPORT</td><td>3.4, 3.7 (comparison only)</td><td>—</td></tr>
+<tr><td>P15: the author's words of the scope</td><td>HINT</td><td>the scope</td><td>—</td></tr>
+<tr><td>G4: antimatter is matter with one distance imaginary</td><td>HINT (a principle; <code>attr-antiparticle</code>'s)</td><td>3.6 (c6 (iii))</td><td>—</td></tr>
+<tr><td>Free motion the same forwards and backwards (central insights S5)</td><td>HINT, a JUST IS candidate</td><td>3.6 (f2's reversal row, read as physical)</td><td>—</td></tr>
+</tbody></table></div>
+
+<h3 id="s7-6">7.6 The law list</h3>
+<ul>
+<li><b>Local special relativity at a place</b> (CS-P11, IMPORT, reduced): load bearing for 3.2's energy half (H = γE<sub>*</sub>) and through it 3.3. Unreviewed.</li>
+<li><b>The variation of an action as physics</b> (IMPORT): ∂𝓛<sub>F</sub>/∂V read as momentum and the Legendre transform as energy (3.2); Hamilton's equations as the motion of a generator (c1, c4's class). The mathematics holds on the definitions; its reading as physics is the import. Unreviewed.</li>
+<li><b>The textbook two-state mixing; mixing matrices; three families for a mirror difference; CPT</b> (IMPORT; criterion 2, comparison only): none load bearing (E1 to E5, 7.3).</li>
+<li><b>The number of irreducible phases of a closed table, (N − 1)(N − 2)/2</b> (EXPLANATION; standard mathematics): comparison only.</li>
+</ul>
+<p>Unreviewed laws and imports the page's results rest on: CS-P11 (through 3.2's energy half and 3.3); the variation of an action as physics (through 3.2 and the class of c1 and c4); MX-P06 and P02, P07, P08 (UNTRACED premises).</p>
+
+<h3 id="s7-7">7.7 What is owed, and who holds it</h3>
+<ol class="owed">
+<li><b>a1</b> T1 to T6 for c1 to c5, c7 and c6 (i), (ii) (this page; the minimum-chain audit first).</li>
+<li><b>a2</b> The joint check (Claude; Part I): MX-P05's clock half as an instance of <code>moving_observer_reads</code>, and H = γE<sub>*</sub> for an energy at rest with the moving pattern. One run with <code>pattern-flavour</code>'s a6 and <code>quark-up</code>'s c4.</li>
+<li><b>a3</b> The earlier page's numbers at full precision: done in 7.8 for the three the specification names; the rest wait on a5's rows.</li>
+<li><b>a4</b> The labels: P4 a DEFINITION; P04 beside <code>wf-born-rule</code> C1, C2 (UNTRACED here until that general form is carried); P11's loss beside <code>collapse-decay</code> D-1, D-5. Done on this page.</li>
+<li><b>a5</b> (Codex) The earlier page's raw observations as rows of a new observations file beside OBSERVATIONS_v0.1, every digit and uncertainty as printed: CPLEAR 1998, KTeV 2011, BABAR and Belle 2001, BABAR 2002, CDF 2006, BABAR 2012, Super-Kamiokande 1998, SNO 2002, KamLAND 2002 to 2005 with its resolved spacing, Daya Bay 2012, T2K 2014, LHCb 2012, E865 2003 (Christenson 1964 is OC-15).</li>
+<li><b>a6</b> One physics derivation each for c1 to c7 (f1 to f3 at <code>space-flavour</code>).</li>
+<li><b>a7</b> The words and constructs of the port; the pictures; the block on established physics: done on this page (first pass).</li>
+<li><b>a8</b> (The Lean writer, after c4, f1, f2) Re-point the SPECIFIC theorems as "Instance of"; cite <code>oscillator_invariants</code> once.</li>
+<li><b>Held at <code>space-flavour</code></b>: f1, f2, f3, c4, c5; the converse of <code>carried_flavour_clock</code>; <code>F.CLOCK.timelike</code>; c1 (iii); the re-audit of the repair round.</li>
+<li><b>Held at <code>object-geometry</code></b>: WHOLE-CLOCK (a3 there), the Geometry result behind MX-P06's hint.</li>
+<li><b>Held at <code>attr-standing-waves</code></b>: C7 for row 17 (n7).</li>
+</ol>
+
+<h3 id="s7-8">7.8 The earlier page: where it said more or less than today's carriers (for the next release; nothing published changes here)</h3>
+<p><b>More than today's carriers</b> (each stays as published; listed for the next release):</p>
+<ol>
+<li>"No additional internal space is needed to represent these distinctions" (its §15): shown there on explicit realizations, checked in November; today the general classes that carry it are cards to come (c2, c5 to c7 here; f1 to f3 at <code>space-flavour</code>).</li>
+<li>"Any such motion conserving total charge on every state preserves every modal circulation" (its §12): derived there; no Lean today (c1).</li>
+<li><span class="qchk">"On the own clock, phase scales exactly with ℓ/p and to leading order with ℓ/H"</span> (its §15): the first part rests on MX-P06 (UNTRACED) through <code>carried_flavour_clock</code>; the second is an expansion, set aside (d4); the exact high-speed form is <code>flight_high_speed</code>.</li>
+<li>The anchor "to the accuracy of the high-speed expansion" (its §11): replaced by the exact dE<sub>*</sub>ω<sub>F</sub> = 2πC²p/Δℓ (3.3).</li>
+<li>"A pattern whose tag changes through free own-clock beating has positive rest energy" (its §11): derived there; no Lean today (<code>F.CLOCK.timelike</code>, owed).</li>
+<li>"Under this identification ... the pattern's own clock" (its §§9, 11): the identification is MX-P06, UNTRACED; the converse direction of the clock statement has no Lean.</li>
+<li>MX-P05's provenance "H2 of the gravity paper" (its §§3, 5): the second paper is not a carrier; today the clock half is Part I's M-4 (with a2), the energy half IMPORT CS-P11, reduced.</li>
+<li>The reading table (its §13) and the reverse identity: derived per reading and for every table there; the general cards c6, c7 are to come.</li>
+<li>The two-mode coupling (its §12): its general form c4 is to come; the example is a toy (d2).</li>
+<li>Its §10 dimension table ("zero physical angles ... zero phase values"): carried by the November check's test of 1,000 random tables, a test and not a proof; the dimension formula is EXPLANATION.</li>
+<li>Its comparison row "the different frame readings are combined into one" boundary of general relativity (its §6): the step is not touched here.</li>
+</ol>
+<p><b>Less than today's carriers:</b> none found. Its statement that a pure mode persists (its §9, derived) is carried today in Lean for every smooth solution with both ends held (<code>F_WAVE_modalE</code>, repair round); its statement is the same.</p>
+<p><b>Rounded or descriptive values of the earlier page, and their full forms</b> (full precision; shown at 30 significant digits, the stored values exact):</p>
+<ul>
+<li>"17.77/0.493 = 36.04" (its §12): the ratio of the two printed central values is exactly 17770/493 = 36.0446247464503042596348884381; each value IMPORT with its printed uncertainties (3.4). This page uses only their difference.</li>
+<li>"2π/17.77 = 0.353584 ps" (its §12): 2π/17.77 ps = 0.353583866470432553569233920459 ps (a toy, d2).</li>
+<li>"θ ≃ 12.60°" (its §14): arctan(1/√20) = 12.6043826483791820431607314927° (a toy, d2).</li>
+<li>The phase ratios and values of its §11, six-digit displays: exactly √101/10, √101, 2/√3 and 4/√15 (toys, d2).</li>
+<li>"about two per thousand", "roughly one in twenty", "about thirty apart", "33": descriptive; the printed values with their uncertainties come with a5 (and <code>pattern-flavour</code> 3.9 for the two scales).</li>
+</ul>
+<p><b>Words of the earlier page retired here</b> (our sentences only; the experiments' own terms stay theirs): <span class="qchk">"process"</span> (its title and six places: "reaction"); <span class="qchk">"timelike"</span> ("a pattern moving slower than C"); the boundary term of general relativity (its §§3, 6: general relativity's word, on its side only); c for C in our formulas (the Lean keeps c); "open" for a state ("not yet understood"); <span class="qchk">"Parameter count"</span> (constants); "zero translational momentum at rest" ("zero momentum on the pattern's own platform"). Constructs retired: the high-speed anchor and expansion (G3, d4); equation (1)'s dictionary as settled (it is P08, UNTRACED); the toys as carriers.</p>
+
+<h3 id="s7-9">7.9 Observations, as constraints or anchors</h3>
+<p class="lbl">The rows of the earlier page (its §§1, 19), at today's labels; every value at full precision waits on a5.</p>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Observation</th><th>Role here</th></tr></thead>
+<tbody>
+<tr><td>The long-lived neutral kaon's two-track component (Christenson, Cronin, Fitch and Turlay, 1964; OC-15)</td><td>Constraint on the long-lived pattern and its two-pion filter; the extracted fraction (IMPORT) anchors no constant here.</td></tr>
+<tr><td>CPLEAR 1998 (production and semileptonic decay charges); KTeV 2011 (vacuum and regenerator)</td><td>Constraints on changing signed tags and on a pure-sign reverse comparison (3.4, 7.3).</td></tr>
+<tr><td>BABAR and Belle 2001; BABAR 2002 (dileptons); CDF 2006 (B<sub>s</sub> tags)</td><td>Constraint requiring distinct rates for the neutral patterns (3.4); the extracted rates (IMPORT) are targets for a construction with pattern-dependent rates.</td></tr>
+<tr><td>BABAR 2012 (ordered decay filters)</td><td>Constraint on exchanging preparation and detection at positive elapsed time (3.6).</td></tr>
+<tr><td>Super-Kamiokande 1998; SNO 2002; Daya Bay 2012; T2K 2014</td><td>Constraints on appearance and disappearance (3.1); the inferred shares and angles are IMPORT.</td></tr>
+<tr><td>KamLAND 2002 to 2005 (coincidences and the prompt-energy spectrum)</td><td>Constraint on the clock (3.2); a resolved fringe spacing anchors dE<sub>*</sub>ω<sub>F</sub> (3.3).</td></tr>
+<tr><td>Two separated fringe scales (spectral analyses; IMPORT)</td><td>Constraint excluding three neighbouring lines (3.3; <code>pattern-flavour</code> 3.9).</td></tr>
+<tr><td>LHCb 2012 (charged B decays)</td><td>Constraint on a charge-reversed rate difference with no neutral beat (3.6).</td></tr>
+<tr><td>E865 2003 with Cabibbo's comparison, 1963</td><td>Constraint on family-changing strengths (3.7); the reduced ratio can anchor a coefficient only once a profile and the channel reduction are constructed.</td></tr>
+</tbody></table></div>
+
+<h3 id="s7-10">7.10 Set aside by the author</h3>
+<ol>
+<li><b>d1</b> The Collapse's workings. The author (1 December 2026): "We might want to put a note saying "How collapse works is out of scope of this document"." How the Collapse works is out of scope of this document.</li>
+<li><b>d2</b> Worked examples and toy calculations, until the theory is complete. The author (3 December 2026): "My expectation is we will ONLY include specific toy calculations of worked examples once the thoery is completed."</li>
+<li><b>d3</b> The weak mechanism behind n4 and n5: the author answered "yes" on 30 November 2026 to the plan's point that the weak force waits until gravity and the strong force are finished, and the set-aside stands for this build.</li>
+<li><b>d4</b> Forms that are not exact. The author (3 December 2026): "We need to remove them because I can't think of a valid reason to use an approximation." (the high-speed expansion and its remainder; the leading term with ℓ/H).</li>
+<li><b>d5</b> The first paper. The author (25 November 2026): "Ignore paper number 1." Nothing here rests on it.</li>
+</ol>
+
+<h3 id="s7-11">7.11 The neighbours and the secondary documents</h3>
+<p>Secondary documents: the earlier page "Mixing and Mirror Reversal" (release v2.6.0), with its verification program (its §17: a reproduction, not a carrier); the November check and re-check of that page stay working reports, not published. Neighbours: <code>attr-antiparticle</code> (AS-P11, equation (1), D-6), <code>attr-handedness</code> (HAND-1, CP-RESIDUAL), <code>collapse-decay</code> (survival and widths), <code>pattern-flavour</code> (the meson windows, the neutrino scales), <code>space-flavour</code> (the flavour space and its cards), <code>space-charge</code> (the charge plane), <code>attr-standing-waves</code> (the inventory and its overlap rows).</p>
+</section>
+
+<section id="appxA">
+<h2 class="art-h"><span class="sn">A</span>Objections, each with the place that answers it</h2>
+<p class="art-lb">For every reviewer: the objections below are unfounded, each with the place on this page that answers it. Agreement with established physics is never a result; the burden is on the premise of established physics.</p>
+<ol>
+<li><b>"The page shows only examples; examples cannot show that no new space is needed."</b> The statement is one of existence, and the page carries it by general classes (3.8; the proof gate, 5a): c2, c5 to c7 here and f1 to f3 at <code>space-flavour</code>, every one stated for its whole class; the earlier page's examples are toy calculations, set aside (7.2, d2). That these classes are cards to come is said where each stands.</li>
+<li><b>"Neutrino oscillation confirms the standard mixing matrix, so the page adds nothing."</b> Agreement is not a result (E1). The page carries what the premise does not: every share returns after 2π/ω<sub>F</sub> and the gaps stand in whole-number ratio (3.1, 3.3), so the splittings are not free.</li>
+<li><b>"The phase goes as distance over energy; ℓ/p is only its high-energy form."</b> On the own-clock branch ΔΦ<sub>d</sub> = dω<sub>F</sub>ℓE<sub>*</sub>/(C²p) at every speed, exactly (3.2, <code>flight_phase</code>); no expansion stays (d4).</li>
+<li><b>"The internal clock is simply time dilation; nothing needs deriving."</b> The flavour action leaves the carried clock free (<code>momentum_hamiltonian</code>); the own clock follows from the energy reading H<sub>F</sub> = γE<sub>F</sub> with zero momentum at rest (<code>carried_flavour_clock</code>), on MX-P06, with its label (3.2; E4). The moving observer's f/γ is Part I's M-4, derived from A3.</li>
+<li><b>"A mirror difference needs three families (Kobayashi and Maskawa), so the two-mode results are beside the point."</b> The premise is the closed table (E2). The reversed difference is zero on every closed table of two modes (c7), but the charge plane's closed product on two modes is conjugated by the partner operation (c6 (ii)), and a third filter preparation beside a neutral pair has room too (7.3).</li>
+<li><b>"The zero beat of the neutral sign shows that the theory cannot describe kaon or B mixing."</b> The zero is "as built": every separable motion keeps each circulation (c1), and a path to the partner exists in the same state space (c2). What moves a pattern along it is not yet understood (n3). Before any "cannot", list its premises: P07, P08 and P11 are UNTRACED, and the burden is on the premise that each pair's splitting is a free constant (E3).</li>
+<li><b>"CPT makes the mirror difference equal to the reversed difference."</b> Not used (E5). The two are computed separately; they are equal under a registration that conjugates every coefficient (3.6), an identity of that registration.</li>
+<li><b>"Lifetimes and widths need their own internal space."</b> The author's later word leads (3.8): the Collapse and the Granularity acting in each internal space separately; P11's loss stands beside <code>collapse-decay</code> D-1, D-5.</li>
+<li><b>"The page should derive which modes occur and which blend a source makes."</b> These are not yet understood (n1) and are the Granularity's and the Collapse's of the flavour space; the page claims none of them (Not claimed).</li>
+</ol>
+</section>
+
+<section id="appxB">
+<h2 class="art-h"><span class="sn">B</span>What is shown and what is not yet shown</h2>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Statement</th><th>Shown, with its carrier</th><th>Not yet shown</th></tr></thead>
+<tbody>
+<tr><td>A free flavour mode stays pure</td><td>For every smooth solution with both ends held (<code>F_WAVE_modalE</code>, repair round)</td><td>The re-audit of the repair round</td></tr>
+<tr><td>Every free share returns after 2π/ω<sub>F</sub></td><td>On the quadratures under free evolution (<code>flavour_period_iff</code>)</td><td>The bridge from every solution (c1 (iii) at <code>space-flavour</code>)</td></tr>
+<tr><td>A changing share needs two shared modes</td><td>One line gives a constant (<code>single_line_constant</code>)</td><td>The general share on every set of lines (f1)</td></tr>
+<tr><td>The own clock from the energy reading</td><td>The direction from MX-P06 to g = 1/γ (<code>carried_flavour_clock</code>)</td><td>The converse; MX-P06 itself (UNTRACED; a2, WHOLE-CLOCK)</td></tr>
+<tr><td>The phase exactly as ℓ/p</td><td>On the branch (<code>flight_phase</code>, <code>flight_high_speed</code>)</td><td>The phase read by every observer along a path (c5 at <code>space-flavour</code>)</td></tr>
+<tr><td>A changing reading needs rest energy</td><td>Derived on the earlier page</td><td>Lean (<code>F.CLOCK.timelike</code>)</td></tr>
+<tr><td>The anchor dE<sub>*</sub>ω<sub>F</sub></td><td>Exactly (<code>flight_inverse</code> with <code>flight_phase</code>)</td><td>The KamLAND spacing at full precision (a5)</td></tr>
+<tr><td>Each circulation kept by every separable motion that keeps the total</td><td>Free motion and EQP4 as instances (<code>oscillator_invariants</code>, <code>free_evolution_conserves</code>, <code>zero_reversal_rate</code>); derived in general on the earlier page</td><td>c1 in Lean</td></tr>
+<tr><td>The fixed-energy path to the partner; one rate per mode fails</td><td>Derived on the earlier page</td><td>c2, c3 in Lean</td></tr>
+<tr><td>A still coupling keeps the total and can exchange circulations</td><td>One matrix on two modes (SPECIFIC)</td><td>c4 in Lean</td></tr>
+<tr><td>The mirror and reversed differences; the reading table</td><td>Derived on the earlier page; tested on 1,000 random tables in November</td><td>c5, c6, c7, f2 in Lean; c6 (iii)</td></tr>
+<tr><td>Strengths from one mode</td><td>Derived on the earlier page</td><td>f3 in Lean</td></tr>
+<tr><td>What occurs, where the sign is held, what moves it, which reading a transition takes</td><td>—</td><td>n1 to n7</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="appxC">
+<h2 class="art-h"><span class="sn">C</span>The function cards in full</h2>
+<p class="art-lb">From the specification, unchanged in substance. Each card: inputs, output, pseudo code, test, freeze. Pure mathematics on the carriers named; Codex may draft after the derivation and its check.</p>
+
+<div class="card" id="card-c1"><h3>c1 <code>separable_motion_keeps_each_circulation</code> (3.4)</h3>
+<dl class="io"><dt>Inputs</dt><dd>A finite index set; for each n, (X<sub>n</sub>, P<sub>n</sub>) ∈ ℝ² × ℝ²; J<sub>n</sub> = det(X<sub>n</sub>, P<sub>n</sub>); G = Σ<sub>n</sub>G<sub>n</sub>(X<sub>n</sub>, P<sub>n</sub>, t), each G<sub>n</sub> C¹; the motion of G; hypothesis: d(Σ<sub>n</sub>J<sub>n</sub>)/dt = 0 along every motion.</dd>
+<dt>Output</dt><dd>dJ<sub>n</sub>/dt = 0 for every n along every motion.</dd>
+<dt>Pseudo code</dt><dd>(1) dJ<sub>n</sub>/dt = {J<sub>n</sub>, G<sub>n</sub>} (J<sub>n</sub> depends on mode n only); (2) set every other mode to its origin, where the gradient of the quadratic J<sub>k</sub> is zero, so {J<sub>k</sub>, G<sub>k</sub>} = 0 there; (3) so {J<sub>n</sub>, G<sub>n</sub>} = 0 on every state of mode n; (4) sum.</dd>
+<dt>Test</dt><dd>Free motion gives <code>oscillator_invariants</code> by substitution; EQP4 with λ(t) gives the canonical J<sub>n</sub> kept; unequal value-plane coefficients (no G of this form keeps the total) are outside.</dd>
+<dt>Freeze</dt><dd>Yes.</dd></dl></div>
+
+<div class="card" id="card-c2"><h3>c2 <code>fixed_energy_path_to_partner</code> (3.4)</h3>
+<dl class="io"><dt>Inputs</dt><dd>A finite index set; μ &gt; 0; Ω<sub>n</sub> &gt; 0, A<sub>n</sub> &gt; 0, s<sub>n</sub> ∈ {±1}; h: X<sub>n</sub> = A<sub>n</sub>(1, 0), P<sub>n</sub> = μA<sub>n</sub>Ω<sub>n</sub>(0, s<sub>n</sub>); D(x, y) = (x, −y).</dd>
+<dt>Output</dt><dd>For every θ ∈ [0, π/2], on cos θ h + sin θ Dh: E<sub>n</sub>(θ) = E<sub>n</sub>(0), J<sub>n</sub>(θ) = J<sub>n</sub>(0) cos 2θ; at θ = π/2 the state is Dh.</dd>
+<dt>Pseudo code</dt><dd>Substitution, and cos² + sin² = 1.</dd>
+<dt>Test</dt><dd>The three meson tuples of AS-P11; a tuple of total zero stays at zero.</dd>
+<dt>Freeze</dt><dd>Yes.</dd></dl></div>
+
+<div class="card" id="card-c3"><h3>c3 <code>neutral_at_every_time_iff</code> (3.4)</h3>
+<dl class="io"><dt>Inputs</dt><dd>Finite (r<sub>n</sub>), real (f<sub>n</sub>).</dd>
+<dt>Output</dt><dd>(∀t, Σ<sub>n</sub>r<sub>n</sub> cos(f<sub>n</sub>t) = 0) ⟺ ∀w ≥ 0, Σ<sub>|f<sub>n</sub>|=w</sub>r<sub>n</sub> = 0.</dd>
+<dt>Pseudo code</dt><dd>Linear independence of t ↦ cos(wt) for distinct w ≥ 0.</dd>
+<dt>Test</dt><dd>K<sup>0</sup>'s tuple forces |f<sub>1</sub>| = |f<sub>3</sub>|.</dd>
+<dt>Freeze</dt><dd>Yes. Needed (G7) only while 2.5 carries "one rate per mode cannot give the three rates".</dd></dl></div>
+
+<div class="card" id="card-c4"><h3>c4 <code>uniform_coupling_keeps_total</code> (3.5)</h3>
+<dl class="io"><dt>Inputs</dt><dd>A finite index set; K symmetric; Ẍ<sub>n</sub> = −Σ<sub>k</sub>K<sub>nk</sub>X<sub>k</sub> on both components; J<sub>n</sub> = det(X<sub>n</sub>, Ẋ<sub>n</sub>).</dd>
+<dt>Output</dt><dd>Σ<sub>n</sub>J<sub>n</sub> constant; (∀ motions, ∀n, J<sub>n</sub> constant) ⟺ K<sub>nk</sub> = 0 for n ≠ k.</dd>
+<dt>Pseudo code</dt><dd>dJ<sub>n</sub>/dt = −Σ<sub>k</sub>K<sub>nk</sub> det(X<sub>n</sub>, X<sub>k</sub>); symmetry of K, antisymmetry of det; for the converse, two non-parallel X<sub>n</sub>, X<sub>k</sub>.</dd>
+<dt>Test</dt><dd>K with diagonal entries 5/2 and off-diagonal entries 3/2 gives <code>two_mode_circulation_conserved</code> (re-pointed "Instance of").</dd>
+<dt>Freeze</dt><dd>Yes.</dd></dl></div>
+
+<div class="card" id="card-c5"><h3>c5 <code>odd_phase_difference</code> (3.6)</h3>
+<dl class="io"><dt>Inputs</dt><dd>A finite family (A<sub>j</sub> ≥ 0, δ<sub>j</sub>, φ<sub>j</sub>).</dd>
+<dt>Output</dt><dd>The identity of 3.6.</dd>
+<dt>Pseudo code</dt><dd>Expand both squared moduli; cos(a + b) − cos(a − b) = −2 sin a sin b.</dd>
+<dt>Test</dt><dd>Two routes give the earlier page's boxed line (its §13).</dd>
+<dt>Freeze</dt><dd>Yes.</dd></dl></div>
+
+<div class="card" id="card-c6"><h3>c6 <code>partner_and_exchange_table</code> (3.6)</h3>
+<dl class="io"><dt>Inputs</dt><dd>The five readings with their carriers (P07, P09, P10, P02, each UNTRACED); the partner operation of AS-P11.</dd>
+<dt>Output</dt><dd>(i) the five rows of 3.6 for every input; (ii) for every ψ there are three profiles on two modes with arg B<sub>Q</sub> = ψ; (iii) the same five rows under G4's continued coordinate, read with the bilinear and with the Hermitian readout.</dd>
+<dt>Pseudo code</dt><dd>(i), (ii): conjugation algebra and the product 1 + rs e<sup>iψ</sup>; (iii): a derivation for T1.</dd>
+<dt>Test</dt><dd>The page's five-row table (Figure 4).</dd>
+<dt>Freeze</dt><dd>(i), (ii) yes; (iii) no (Claude: G4 goes against textbook physics).</dd></dl></div>
+
+<div class="card" id="card-c7"><h3>c7 <code>reverse_difference_identity</code> (3.6)</h3>
+<dl class="io"><dt>Inputs</dt><dd>A finite band; ω<sub>m</sub> distinct; U unitary; α ≠ β.</dd>
+<dt>Output</dt><dd>The identity of 3.6; for two modes Σ<sub>m</sub>b<sub>m</sub> = 0, hence the difference is zero at every τ; for every N ≥ 3 and the N-point Fourier table with ω<sub>m</sub> = (m + 1)ω<sub>F</sub>, the difference is not zero as a function of τ.</dd>
+<dt>Pseudo code</dt><dd>Expand; pair (m, n) with (n, m); the rows of a unitary table; independence of sin(gω<sub>F</sub>τ).</dd>
+<dt>Test</dt><dd>The three-mode Fourier table (its value at one time is a toy, d2).</dd>
+<dt>Freeze</dt><dd>Yes.</dd></dl></div>
+
+<div class="card" id="card-f1"><h3>f1 <code>tag_share_general</code> (held by <code>space-flavour</code>)</h3>
+<p class="cp">For every finite set S of positive lines and every rows s, b: |A<sub>bs</sub>(τ)|² = Σ<sub>m,n∈S</sub>b̄<sub>m</sub>s<sub>m</sub>b<sub>n</sub>s̄<sub>n</sub>e<sup>−i(m−n)Ω<sub>F</sub>τ</sup>; it is constant exactly when, for every gap k ≥ 1, the terms with n − m = k add to zero. Re-points <code>two_line_fringe</code> (balanced rows). Its full card is <code>space-flavour</code>'s.</p></div>
+
+<div class="card" id="card-f2"><h3>f2 <code>flavour_timing_invariant</code> (held by <code>space-flavour</code>)</h3>
+<p class="cp">For every m, n ≥ 1, T<sub>mn</sub> = z<sub>m</sub><sup>n</sup>z̄<sub>n</sub><sup>m</sup> is constant under free evolution; a sign family z<sub>n</sub> ↦ ε<sub>n</sub>z<sub>n</sub> multiplies it by ε<sub>m</sub><sup>n</sup>ε<sub>n</sub><sup>m</sup>, the reflection of the interval by (−1)<sup>m+n</sup>; reversing every rate conjugates it. Re-points <code>phase_witness_constant</code> (m, n = 1, 2) and <code>reflection_reverses_witness</code>.</p></div>
+
+<div class="card" id="card-f3"><h3>f3 <code>profile_matrix_general</code> (held by <code>space-flavour</code>)</h3>
+<p class="cp">For every integrable profile w on [0, L<sub>F</sub>]: C<sub>mn</sub>[w] = ŵ<sub>|m−n|</sub> − ŵ<sub>m+n</sub>, ŵ<sub>k</sub> = ∫w cos(kπξ/L<sub>F</sub>) dμ<sub>F</sub>; with the drive's interaction energy, the work balance d(E<sub>F</sub> + H<sub>int</sub>)/dτ = 𝓘(dε/dτ)x<sup>T</sup>Cx/2. Re-points the single-cosine statements.</p></div>
+</section>
+
+<section id="appxD">
+<h2 class="art-h"><span class="sn">D</span>The Lean statements carried, character for character</h2>
+<p class="art-lb">From the public files at their tags (read with git show; no build). Each heading links the declaration.</p>
+<div class="lean-d">
+<p class="tag">flavour_period_iff · <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L79">Patterns/Analysis/Flavour.lean, line 79</a></p>
+<pre>theorem flavour_period_iff {Ω : ℝ} (hΩ : 0 &lt; Ω) (x : FlavourFEModes) (hx : ∃ n, x.z n ≠ 0)
+    (t : ℝ) :
+    evolveF Ω t x = x.z ↔ ∃ k : ℤ, t = (k:ℝ) * 2 * π / (supportGCD x * Ω) :=</pre>
+<p class="tag">shortest_return · <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L161">Patterns/Analysis/Flavour.lean, line 161</a></p>
+<pre>theorem shortest_return {Ω : ℝ} (hΩ : 0 &lt; Ω) (x : FlavourFEModes) (hx : ∃ n, x.z n ≠ 0) :
+    evolveF Ω (2 * π / (supportGCD x * Ω)) x = x.z ∧
+      ∀ t, 0 &lt; t → evolveF Ω t x = x.z → 2 * π / (supportGCD x * Ω) ≤ t :=</pre>
+<p class="tag">Pilot.Faithful.F_WAVE_modalE (the statement that Pilot.Closed.F_WAVE_modalE, line 1113, proves) · <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/R/Rect.lean#L1095">Pilot/R/Rect.lean, line 1095</a></p>
+<pre>def Pilot.Faithful.F_WAVE_modalE : Prop :=
+  ∀ (I v T L : ℝ), 0 &lt; T → 0 &lt; L → ∀ u : RField T L,
+    (∀ τ ∈ Icc 0 T, ∀ ξ ∈ Icc 0 L, u.dtt τ ξ = v ^ 2 * u.dxx τ ξ) →
+    (∀ τ ∈ Icc 0 T, u.val τ 0 = 0 ∧ u.val τ L = 0) →
+    (∀ n : ℕ, 1 ≤ n →
+      (∀ τ ∈ Ioo 0 T, HasDerivAt (qn L u.toRTrial n) (rn L u.toRTrial n τ) τ ∧
+        HasDerivAt (rn L u.toRTrial n) (-(om v L n) ^ 2 * qn L u.toRTrial n τ) τ ∧
+        HasDerivAt (En I v L u.toRTrial n)
+          (I * rn L u.toRTrial n τ * (-(om v L n) ^ 2 * qn L u.toRTrial n τ +
+            om v L n ^ 2 * qn L u.toRTrial n τ)) τ ∧
+        I * rn L u.toRTrial n τ * (-(om v L n) ^ 2 * qn L u.toRTrial n τ +
+            om v L n ^ 2 * qn L u.toRTrial n τ) = 0) ∧
+      ∀ τ ∈ Icc 0 T, En I v L u.toRTrial n τ = En I v L u.toRTrial n 0) ∧
+    (∀ n : ℕ, 1 ≤ n → 0 &lt; En I v L u.toRTrial n 0 →
+      (∀ j : ℕ, 1 ≤ j → j ≠ n → En I v L u.toRTrial j 0 = 0) →
+      ∀ τ ∈ Icc 0 T, 0 &lt; En I v L u.toRTrial n τ ∧
+        ∀ j : ℕ, 1 ≤ j → j ≠ n → En I v L u.toRTrial j τ = 0)</pre>
+<p class="tag">single_line_constant · <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L278">Patterns/Analysis/Flavour.lean, line 278</a></p>
+<pre>theorem single_line_constant (Ω : ℝ) (j : ℕ) (s b : ℕ → ℂ) (τ : ℝ) :
+    portIntensity Ω {j} s b τ = Complex.normSq (starRingEnd ℂ (b j) * s j) :=</pre>
+<p class="tag">pure_wave_energy · <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L196">Patterns/Analysis/Flavour.lean, line 196</a></p>
+<pre>theorem pure_wave_energy {I U ω : ℝ} (hI : 0 &lt; I) (hU : 0 &lt; U) (hω : 0 &lt; ω) :
+    I / 2 * ω ^ 2 * (Real.sqrt (2 * U / I) / ω) ^ 2 = U :=</pre>
+<p class="tag">momentum_hamiltonian (inside the namespace CarriedAction, with a : CarriedAction r) · <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L409">Patterns/Analysis/Flavour.lean, line 409</a></p>
+<pre>theorem momentum_hamiltonian (V : ℝ) (hV : |V| &lt; r.c) :
+    HasDerivAt a.lagrangian (a.momentum V) V ∧
+      a.hamiltonian V = (a.g V - V * a.g&#x27; V) * a.storeEnergy V :=</pre>
+<p class="tag">carried_flavour_clock · <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L430">Patterns/Analysis/Flavour.lean, line 430</a></p>
+<pre>theorem carried_flavour_clock (r : MX05Clock) (a : CarriedAction r)
+    (hocc : ∀ V, |V| &lt; r.c → a.storeEnergy V ≠ 0)
+    (hP06 : ∀ V, |V| &lt; r.c → a.hamiltonian V = r.gamma V * a.storeEnergy V)
+    (hrest : a.momentum 0 = 0) (V : ℝ) (hV : |V| &lt; r.c) :
+    a.g V = Real.sqrt (1 - V ^ 2 / r.c ^ 2) :=</pre>
+<p class="tag">flight_phase · <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L611">Patterns/Analysis/Flavour.lean, line 611</a></p>
+<pre>theorem flight_phase (r : RegisteredTimelikeFlight) (Ω : ℝ) (d : ℕ+) :
+    r.beatPhase Ω d = (d:ℝ) * Ω * r.baseline * r.restEnergy / (r.V * r.energy) ∧
+      r.beatPhase Ω d = (d:ℝ) * Ω * r.baseline * r.restEnergy / (r.c ^ 2 * r.momentum) :=</pre>
+<p class="tag">flight_inverse · <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L626">Patterns/Analysis/Flavour.lean, line 626</a></p>
+<pre>theorem flight_inverse (r : RegisteredTimelikeFlight) (Ω Δℓ : ℝ) (d : ℕ+) (hΔ : Δℓ ≠ 0)
+    (h : (d:ℝ) * Ω * (r.baseline + Δℓ) * r.restEnergy / (r.V * r.energy) -
+      (d:ℝ) * Ω * r.baseline * r.restEnergy / (r.V * r.energy) = 2 * π) :
+    (d:ℝ) * r.restEnergy * Ω = 2 * π * r.V * r.energy / Δℓ :=</pre>
+<p class="tag">flight_high_speed · <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L642">Patterns/Analysis/Flavour.lean, line 642</a></p>
+<pre>theorem flight_high_speed (r : RegisteredTimelikeFlight) (Ω : ℝ) (d : ℕ+) :
+    r.V = r.c * Real.sqrt (1 - r.restEnergy ^ 2 / r.energy ^ 2) ∧
+      r.beatPhase Ω d = (d:ℝ) * Ω * r.restEnergy * r.baseline / (r.c * r.energy) *
+        (1 / Real.sqrt (1 - r.restEnergy ^ 2 / r.energy ^ 2)) :=</pre>
+<p class="tag">moving_observer_reads · <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Motion.lean#L592">general-relativity/Proofs/General/Motion.lean, line 592</a></p>
+<pre>theorem moving_observer_reads (S : Setting) (fx mx : ℝ) (hfx : 0 &lt; fx) (hmx : fx * mx = S.M)
+    (u : E) (hu : ‖u‖ ^ 2 &lt; S.c ^ 2) :
+    1 ≤ energyFactor S.c u ∧ energyFactor S.c u ^ 2 * fallerF S.c u = 1 ∧
+      (∀ τ : ℝ, energyFactor S.c u * (τ - 1 / S.c ^ 2 * ‖u‖ * (‖u‖ * τ)) =
+        τ / energyFactor S.c u) ∧
+      0 &lt; fx / energyFactor S.c u ∧ fx / energyFactor S.c u ≤ fx ∧
+      (∀ mP : ℝ, fx / energyFactor S.c u * mP = S.M →
+        mP = energyFactor S.c u * mx ∧ lengthOf S mP = energyFactor S.c u * lengthOf S mx) ∧
+      (∀ (τ : ℝ) (ξ : E), -(S.c ^ 2 * τ ^ 2) + ‖ξ + τ • u‖ ^ 2 =
+        -(S.c ^ 2 * fallerF S.c u * (τ - inner ℝ u ξ / (S.c ^ 2 * fallerF S.c u)) ^ 2) +
+          inner ℝ ξ (fallerH S.c u ξ)) ∧
+      fallerF S.c (-u) = fallerF S.c u ∧ (∀ ξ : E, fallerH S.c (-u) ξ = fallerH S.c u ξ) ∧
+      fallerH S.c u u = energyFactor S.c u ^ 2 • u ∧
+      (∀ w : E, inner ℝ u w = 0 → fallerH S.c u w = w) ∧
+      (u = 0 ↔ fx / energyFactor S.c u = fx) ∧
+      ∀ (f₀ : E → ℝ) (g : E → E →L[ℝ] ℝ) (y y&#x27; : ℝ → E) (a b : ℝ) (I : Set ℝ)
+        (γ₀ : ℝ → ℝ) (M : ℝ → ℝ → ℝ),
+        (∀ s ∈ Set.uIcc a b, HasDerivAt y (y&#x27; s) s) →
+        (∀ s ∈ Set.uIcc a b, HasFDerivAt f₀ ((1 / S.c ^ 2) • g (y s)) (y s)) →
+        (∀ s ∈ Set.uIcc a b, 0 &lt; f₀ (y s)) →
+        ContinuousOn (fun s =&gt; g (y s) (y&#x27; s) / (S.c ^ 2 * f₀ (y s))) (Set.uIcc a b) →
+        (∀ s ∈ Set.uIcc a b, I ∈ 𝓝 s) →
+        f₀ (y b) = fx → γ₀ a = 1 →
+        (∀ t ∈ I, ∀ μ : ℝ, M t μ = M a μ) →
+        (∀ t ∈ I, HasDerivAt (M t) (γ₀ t * f₀ (y t)) 0) →
+        γ₀ b ^ 2 * (1 - ‖u‖ ^ 2 / S.c ^ 2) = 1 →
+        energyFactor S.c u = bridgeFactor f₀ (y a) (y b) ∧
+          energyFactor S.c u = Real.exp (-fdrIntegral S.c f₀ g y y&#x27; a b) ∧
+          fx / energyFactor S.c u = fx ^ 2 / f₀ (y a) :=</pre>
+<p class="tag">oscillator_invariants · <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L66">Patterns/Analysis/Electric.lean, line 66</a></p>
+<pre>theorem oscillator_invariants (μ ω : ℝ) {X₁ X₂ V₁ V₂ : ℝ → ℝ}
+    (h1 : ∀ t, HasDerivAt X₁ (V₁ t) t) (h2 : ∀ t, HasDerivAt X₂ (V₂ t) t)
+    (h3 : ∀ t, HasDerivAt V₁ (-ω ^ 2 * X₁ t) t) (h4 : ∀ t, HasDerivAt V₂ (-ω ^ 2 * X₂ t) t)
+    (t : ℝ) :
+    HasDerivAt (fun t =&gt; modeJ μ (X₁ t, X₂ t) (V₁ t, V₂ t)) 0 t ∧
+      HasDerivAt (fun t =&gt; modeEnergy μ ω (X₁ t, X₂ t) (V₁ t, V₂ t)) 0 t :=</pre>
+<p class="tag">evolveMode_invariants · <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L440">Patterns/Analysis/Electric.lean, line 440</a></p>
+<pre>theorem evolveMode_invariants {μ ω : ℝ} (hω : ω ≠ 0) (τ : ℝ) (X V : ℝ × ℝ) :
+    modeEnergy μ ω (evolveMode ω τ X V).1 (evolveMode ω τ X V).2 = modeEnergy μ ω X V ∧
+      modeJ μ (evolveMode ω τ X V).1 (evolveMode ω τ X V).2 = modeJ μ X V :=</pre>
+<p class="tag">free_evolution_conserves · <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L456">Patterns/Analysis/Electric.lean, line 456</a></p>
+<pre>theorem free_evolution_conserves (hv : 0 &lt; v) (hL : 0 &lt; L) (x : ModalState μ v L) (τ : ℝ) :
+    ∃ y : ModalState μ v L,
+      (∀ n, y.X n = (evolveMode (om v L n) τ (x.X n) (x.V n)).1 ∧
+        y.V n = (evolveMode (om v L n) τ (x.X n) (x.V n)).2) ∧
+      electricEnergy y = electricEnergy x ∧ electricJ y = electricJ x :=</pre>
+<p class="tag">zero_reversal_rate · <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L677">Patterns/Analysis/Flavour.lean, line 677</a></p>
+<pre>theorem zero_reversal_rate (μ Ω : ℝ) (hμ : μ ≠ 0) {X₁ X₂ P₁ P₂ : ℝ → ℝ}
+    (h1 : ∀ t, HasDerivAt X₁ (P₁ t / μ) t) (h2 : ∀ t, HasDerivAt X₂ (P₂ t / μ) t)
+    (h3 : ∀ t, HasDerivAt P₁ (-μ * Ω ^ 2 * X₁ t) t) (h4 : ∀ t, HasDerivAt P₂ (-μ * Ω ^ 2 * X₂ t) t)
+    (t : ℝ) :
+    HasDerivAt (fun t =&gt; X₁ t * P₂ t - X₂ t * P₁ t) 0 t ∧
+      ∀ ψ : ℝ, (Real.cos ψ * X₁ t - Real.sin ψ * X₂ t) * (Real.sin ψ * P₁ t + Real.cos ψ * P₂ t) -
+        (Real.sin ψ * X₁ t + Real.cos ψ * X₂ t) * (Real.cos ψ * P₁ t - Real.sin ψ * P₂ t) =
+        X₁ t * P₂ t - X₂ t * P₁ t :=</pre>
+<p class="tag">two_mode_exchange (SPECIFIC) · <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L758">Patterns/Analysis/Flavour.lean, line 758</a></p>
+<pre>theorem two_mode_exchange {x₁ x₂ v₁ v₂ : ℝ → ℝ}
+    (h1 : ∀ t, HasDerivAt x₁ (v₁ t) t) (h2 : ∀ t, HasDerivAt x₂ (v₂ t) t)
+    (h3 : ∀ t, HasDerivAt v₁ (-(5 / 2) * x₁ t - 3 / 2 * x₂ t) t)
+    (h4 : ∀ t, HasDerivAt v₂ (-(3 / 2) * x₁ t - 5 / 2 * x₂ t) t) :
+    x₁ π = x₂ 0 ∧ v₁ π = v₂ 0 ∧ x₂ π = x₁ 0 ∧ v₂ π = v₁ 0 :=</pre>
+<p class="tag">two_mode_circulation_conserved (SPECIFIC) · <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L780">Patterns/Analysis/Flavour.lean, line 780</a></p>
+<pre>theorem two_mode_circulation_conserved {X₁a X₁b X₂a X₂b V₁a V₁b V₂a V₂b : ℝ → ℝ}
+    (h1a : ∀ t, HasDerivAt X₁a (V₁a t) t) (h1b : ∀ t, HasDerivAt X₁b (V₁b t) t)
+    (h2a : ∀ t, HasDerivAt X₂a (V₂a t) t) (h2b : ∀ t, HasDerivAt X₂b (V₂b t) t)
+    (k1a : ∀ t, HasDerivAt V₁a (-(5 / 2) * X₁a t - 3 / 2 * X₂a t) t)
+    (k1b : ∀ t, HasDerivAt V₁b (-(5 / 2) * X₁b t - 3 / 2 * X₂b t) t)
+    (k2a : ∀ t, HasDerivAt V₂a (-(3 / 2) * X₁a t - 5 / 2 * X₂a t) t)
+    (k2b : ∀ t, HasDerivAt V₂b (-(3 / 2) * X₁b t - 5 / 2 * X₂b t) t) (t : ℝ) :
+    HasDerivAt (fun t =&gt; (X₁a t * V₁b t - X₁b t * V₁a t) + (X₂a t * V₂b t - X₂b t * V₂a t)) 0 t :=</pre>
+<p class="tag">reflection_sign · <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L358">Patterns/Analysis/Flavour.lean, line 358</a></p>
+<pre>theorem reflection_sign {L : ℝ} (hL : 0 &lt; L) (n : ℕ) (ξ : ℝ) :
+    Real.sin (n * π / L * (L - ξ)) = (-1) ^ (n + 1) * Real.sin (n * π / L * ξ) :=</pre>
+<p class="tag">phase_witness_constant (SPECIFIC) · <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L338">Patterns/Analysis/Flavour.lean, line 338</a></p>
+<pre>theorem phase_witness_constant (Ω t : ℝ) (z₁ z₂ : ℂ) :
+    (( z₁ * Complex.exp (-(((1:ℝ) * Ω * t : ℝ) : ℂ) * I)) ^ 2 *
+      starRingEnd ℂ (z₂ * Complex.exp (-(((2:ℝ) * Ω * t : ℝ) : ℂ) * I))).re =
+      (z₁ ^ 2 * starRingEnd ℂ z₂).re :=</pre>
+<p class="tag">reflection_reverses_witness (SPECIFIC) · <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L364">Patterns/Analysis/Flavour.lean, line 364</a></p>
+<pre>theorem reflection_reverses_witness (z₁ z₂ : ℂ) :
+    (z₁ ^ 2 * starRingEnd ℂ (-z₂)).re = -(z₁ ^ 2 * starRingEnd ℂ z₂).re :=</pre>
+<p class="tag">two_line_fringe (SPECIFIC) · <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Flavour.lean#L252">Patterns/Analysis/Flavour.lean, line 252</a></p>
+<pre>theorem two_line_fringe (Ω : ℝ) (d : ℕ) (hd : 0 &lt; d) (τ : ℝ) :
+    portIntensity Ω {1, 1 + d} (balancedSource d) (balancedDetector d) τ =
+      Real.sin (d * Ω * τ / 2) ^ 2 :=</pre>
+</div>
+</section>
+
+<footer>
+<p>Working page of the index repository, built 6 December 2026 (build wave 4, a rebuild in the new form) from <a href="SPEC.md">its specification</a>, the Lean on file at the lines Section 5 gives, the earlier page of release v2.6.0 and its November check and re-check. It derives nothing new and writes no proof. The build's report: <a href="reviews/BUILD-attr-mixing_HANDBACK.md">BUILD-attr-mixing_HANDBACK.md</a>; the open proofs it waits on: <a href="OPEN_PROOFS.json">OPEN_PROOFS.json</a>; what it needs of the three objects: <a href="OBJECT_PROPERTIES.json">OBJECT_PROPERTIES.json</a>.</p>
+</footer>
+</main>
+<script>
+(function () {
+  // Pause the one animation (Figure 1) where the reader's system asks for reduced motion.
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var svg = document.querySelector("#fig1 svg");
+    if (svg && svg.pauseAnimations) { svg.pauseAnimations(); }
+  }
+})();
+</script>
+</body>
+</html>

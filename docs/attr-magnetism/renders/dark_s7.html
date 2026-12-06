@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magnetism: what turns when a spinning charge passes moving charges</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --g1:#2f5d8a; --g2:#2e6b3f; --g3:#8a5a12; --g4:#5b4a8a; --g5:#1f6a70; --g6:#b0412e; --g7:#6f6d67; --g8:#9a6d00;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.au{font-style:italic}
+.ap{background:var(--fixed-bg);border:1px solid var(--fixed);border-radius:6px;padding:10px 14px;margin:10px 0 14px}
+.ap .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 6px}
+.fq{font-style:italic}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ap table{background:var(--surface)}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card.scratch{border-left-color:var(--fz)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.2;fill:none}
+.sv-grid{stroke:var(--plane-line);stroke-width:1;fill:none;stroke-dasharray:3 4}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-min{fill:var(--minus)}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-s{font-size:11.5px}
+.sv-step{stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sv-step.sv-out{stroke:var(--minus)}
+.sv-dot{fill:var(--accent)}
+.sv-dot.sv-out{fill:var(--minus)}
+.sv-ring{fill:none;stroke:var(--plane-line);stroke-width:1.4;stroke-dasharray:5 4}
+.sv-turn{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.sv-sweep{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-vec{stroke:var(--accent);stroke-width:2.4}
+.sv-vec2{stroke:var(--fixed);stroke-width:2.4}
+.sv-head{fill:var(--accent)}
+.sv-head2{fill:var(--fixed)}
+.sv-headm{fill:var(--minus)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.3}
+.sv-box.sv-ext{fill:var(--plane);stroke:var(--ink2)}
+.sv-unit{fill:none;stroke:var(--ink2);stroke-width:1.4}
+.sv-ph{stroke:var(--minus);stroke-width:2.6}
+.sv-ph2{stroke:var(--fixed);stroke-width:2.6}
+.sv-cell{stroke:var(--surface);stroke-width:2}
+.sv-g1{fill:var(--g1)} .sv-g2{fill:var(--g2)} .sv-g3{fill:var(--g3)} .sv-g4{fill:var(--g4)}
+.sv-g5{fill:var(--g5)} .sv-g6{fill:var(--g6)} .sv-g7{fill:var(--g7)} .sv-g8{fill:var(--g8)}
+.sv-num{fill:var(--bg);font:700 12px system-ui,-apple-system,"Segoe UI",sans-serif}
+@keyframes swdraw{0%{stroke-dashoffset:560}70%,100%{stroke-dashoffset:0}}
+@keyframes swdraw2{0%{stroke-dashoffset:360}70%,100%{stroke-dashoffset:0}}
+.sw-in{stroke-dasharray:560;animation:swdraw 6s linear infinite}
+.sw-out{stroke-dasharray:360;animation:swdraw2 6s linear infinite}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important;stroke-dasharray:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+.owed{font-weight:700;color:var(--open)}
+.sv-spin{stroke:var(--fixed);stroke-width:2.6;stroke-linecap:round}
+.sv-spin2{stroke:var(--g4);stroke-width:2.6;stroke-linecap:round}
+.sv-spin3{stroke:var(--g3);stroke-width:2.6;stroke-linecap:round}
+.sv-path{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5}
+.sv-pos{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-neg{fill:var(--open-bg);stroke:var(--open);stroke-width:1.2}
+@keyframes mgturn{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@keyframes mgturn2{from{transform:rotate(0deg)}to{transform:rotate(-180deg)}}
+@keyframes mgorbit{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+.mg-orbit{transform-box:view-box;animation:mgorbit 12s linear infinite}
+.mg-d1{transform-box:fill-box;transform-origin:center;animation:mgturn 12s linear infinite}
+.mg-d2{transform-box:fill-box;transform-origin:center;animation:mgturn2 12s linear infinite}
+@media (prefers-reduced-motion: reduce){.mg-orbit,.mg-d1,.mg-d2{animation:none!important}}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:27%}
+#s5-table th:nth-child(3){width:25%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+</style>
+</head>
+<body>
+<main>
+<section id="s7">
+<h2>7 · Everything else</h2>
+
+<h3 id="s7-1">7.1 · The derivation in outline, with its carriers</h3>
+<table>
+<tr><th>Point</th><th>The chain</th><th>Carrier and status</th></tr>
+<tr><td>3.1</td><td>a definition; A3.1 places every energy in a named wave or body</td><td>DEFINITION; A3.1 (AXIOM)</td></tr>
+<tr><td>3.2</td><td>EQP4's interaction has no centre argument → its centre derivative is zero</td><td>E1 <span class="pill rp">PROVED, REVIEW PENDING</span>; EQP4 UNTRACED</td></tr>
+<tr><td>3.3</td><td>P7 → L<sub>int</sub> = −J<sub>Q</sub>Ω + J<sub>Q</sub><b>a</b>·<b>V</b> → the centre variation (the derivative of a composition, a vector identity, the triple product) → on IP3 and the force reading, q(<b>E</b> + <b>V</b> × <b>B</b>); gauge, impulse and loop clauses; the uniform source by one one-form and the change of frame</td><td>M1 <span class="pill vr">PROVED IN SCRATCH</span> (surface form <span class="pill tc">GAP</span>); M2 to come; the earlier page for the uniform source</td></tr>
+<tr><td>3.4</td><td>differentiate U·e<sub>i</sub> = 0 and e<sub>i</sub>·e<sub>j</sub> = δ<sub>ij</sub> → the skew Ω; boosts and P8 on a planar transverse bend → r, r<sub>B</sub>, r<sub>E</sub></td><td>the earlier page, recomputed in November; M3 to come</td></tr>
+<tr><td>3.5</td><td>covariance → commutators → irreducibility → one real slope; orthogonal joint states → the bound pq; no cross term → zero slope</td><td>M4 <span class="pill tc">GAP</span>; the bound and the slope <span class="pill vr">PROVED IN SCRATCH</span></td></tr>
+<tr><td>3.6</td><td>E2 line by line → every profile by linearity; ε(u, −u<sub>t</sub>) = −ε(u, u<sub>t</sub>); two lines scaled → every value; P9 → the pair equations</td><td>E2 <span class="pill fixed">PROVED</span>; M5 <span class="pill vr">PROVED IN SCRATCH</span></td></tr>
+<tr><td>3.7</td><td>{H, <b>θ</b>·<b>G</b>} = 0 → <b>G</b> constant; <b>n</b>·(<b>S</b> × <b>n</b>) = 0 → no axial torque; IS-JM → the ratio</td><td>the earlier page; M6 to come (after a3)</td></tr>
+<tr><td>3.8</td><td>differentiate the mean term by term</td><td>M7 <span class="pill vr">PROVED IN SCRATCH</span></td></tr>
+<tr><td>3.9</td><td>substitute the rows into the general test; div curl = 0 by symmetry of second derivatives</td><td>the test <span class="pill vr">PROVED IN SCRATCH</span>; M8 <span class="pill vr">PROVED IN SCRATCH</span></td></tr>
+</table>
+<p>Each use of conservation: A3.1 (every energy added once, 3.1); A3.4 (every change acts at once, E4); A3.1 and A3.2 behind the clock step and the criterion for the same clock reading over a laboratory (3.3). The Collapse enters through the standing words on a force (the offset of the centre of its odds, 3.2, 3.3) and through what turns a packet's axes and which preparations a specimen holds, each not yet understood; its workings are out of scope.</p>
+
+<h3 id="s7-2">7.2 · What is not yet understood</h3>
+<ul class="plain">
+<li>The electric local factor that moves a centre (<code>force-electrostatic-overlap</code> card E-3); the overlap derivation narrows the able routes to pairings that read the receiver's charge, each waiting on how its coefficient changes with the other charges' places.</li>
+<li>Whether the offset of a moving charge's odds over its whole history gives 3.3's <b>V</b> × <b>B</b> term (<code>unify-electrostatics</code> Q-4).</li>
+<li>STATIC and COMMON-ANGLE: what the charge-coupling Geometry gives for Ω₀, why the angle is shared between frames, and how a changing or accelerating source prepares the comparison.</li>
+<li>What turns a packet's axes, and how it compares with the charge-coupling response (<code>unify-electrostatics</code> Q-5; the angle between spaces); the species' excess over equal turning.</li>
+<li>The whole proton and neutron waves (the general construction, <code>build-particle-overview</code>) and the reading that tells a neutral wave from its reflection (<code>attr-antiparticle</code>); the profile w and the strength Λ.</li>
+<li>The silver slope and the analyser's readout (its Collapse readout: out of scope as to its workings).</li>
+<li>Iron's recipients and slopes; a specimen's occupations (<code>attr-exclusion</code>'s pair wave).</li>
+<li>Whose time “one moment” is across separated bodies (T-18; register row COL10).</li>
+<li>The two open Lean steps (5.2), both pure mathematics.</li>
+</ul>
+
+<h3 id="s7-3">7.3 · The author's words (HINT, word for word)</h3>
+<ul class="plain">
+<li class="au">The author (27 November 2026): “We should check if this is enough. Are there any other attributes of larger particles or matter such as magnetism that need a fundamental attribute?”</li>
+<li class="au">The author (27 November 2026): “There are three possibilities. 1. These are constraints we can impose on our existing internal spaces 2. These are natural consequences of the internal spaces we already have, or 3. We need new internal spaces It could also be a combination of the three.” And: “It either proves it needs an internal space, or explains why not.”</li>
+<li class="au">The author (27 November 2026, on the spin paragraph of the magnetism check): “We can fix as long as there are parameters to fix. We can never have a rule. A rule means we don't understand something.” And: “I didn't make the rule. I never make rules. The observations above can be one of two things.” His two items: “Constraints used to help us choose geomery, or” and “observations that can be used as anchors to fully numerically define the geometry.”</li>
+<li class="au">The author (30 November 2026), to relabelling values reduced through quantum electrodynamics ‘OBSERVED through a QED model’: “Agreed.”</li>
+<li class="au">The author (2 December 2026): “In our system, operators and fields don't exist.”</li>
+<li class="au">The author (28 November 2026): “In our explanation, the interactions are immediate. We proved this with conservation laws. It would be impossible to have a late response.”</li>
+<li class="au">The author (2 December 2026): “We need to "know how to make the decision". We don't need to make the decision.” And: “these might be handled with tilt between the internal spaces (they're not orthoganal)”. And: “there's a good chance that our seven attributes are not truly fundamental”.</li>
+<li class="au">The author (6 December 2026): “There's a strong possibility that this is done by making the internal spaces not orthoganal, and the higher dimensional dot product is what links the electrostatic force to curvature.” And, to whether the Geometry may hold a pairing between spaces: “1. Yes, and we don't get to answer questions like this. We assume possibilities exist unless we can prove they can't.” And: “3. Agreed. We haven't determined the answer.”</li>
+</ul>
+<p class="small">The earlier page also printed an undated quotation on the word for an entity that holds energy; it is in neither archive of the author's words and is not carried here.</p>
+
+<h3 id="s7-4">7.4 · How the decision on a space of its own would be made</h3>
+<p>This page presents the spaces as the axiom has them, one space per attribute, and carries how the decision would be made, not the decision (the author's words of 2 December 2026, 7.3). The author's three possibilities sort the results: <b>constraints</b> on the existing spaces (the bend constrains the charge comparison's dependence on place; the trap and the ring constrain the spin's carriage; the two hadron moments give two equations on one interval; the electric-reversal limits constrain a spin-linked electric slope; specimens constrain occupations and recipients); <b>natural consequences</b> (the moment along the spin, 3.5; the zero slopes of the exports; −J<sub>m</sub>/2 per line and the neutral readings, 3.6; 1 − γ for boost carriage, 3.4; on P7, the bend, the induction impulse, the loop angle and no magnetic source, 3.3 and 3.9; the joint-turn balance, 3.7); <b>a new space</b>: none shown needed.</p>
+<p>What would decide, and how: (1) two preparations equal in every existing reading and different in a magnetic reading would show that the existing readings do not carry it (3.9); the new reading could then be a space of its own, or a pairing between existing spaces at a tilt. (2) A confirmed magnetic charge would show that no comparison <b>a</b> defined over the whole region carries B; it would need a new signed source reading, or a different global Geometry. (3) A tilt would show as a pairing whose coefficient depends on the place: the overlap derivation defines the pairing between spaces once, cross blocks with M3,1 included (zero an instance), and finds that a pairing joining an internal direction to space and time is able in form to carry a sign that follows the charge, through the energy and the motion, waiting on its law of change (<a class="wc" href="../geometry-where-when-what/derive/DERIVE-OVERLAP.md">its sections 4 and 10</a>, checked and fixed). Which pairing, if any, the Geometry has is not determined; the angle between spaces is not yet determined.</p>
+
+<h3 id="s7-5">7.5 · The premise table</h3>
+<table>
+<tr><th>Premise</th><th>Label</th><th>Where used</th></tr>
+<tr><td>A3.1, A3.2, A3.4</td><td><span class="label">AXIOM</span></td><td>3.1; the clock criterion of 3.3; E4</td></tr>
+<tr><td>A2, one space per attribute</td><td><span class="label">AXIOM</span></td><td>3.9, 7.4</td></tr>
+<tr><td>EQP4; the comparison on (z, t)</td><td><span class="label">UNTRACED</span> (selected)</td><td>3.2</td></tr>
+<tr><td>P1 to P6 of the charge construction</td><td><span class="label">UNTRACED</span></td><td>3.6</td></tr>
+<tr><td>P7, the comparison on paths</td><td><span class="label">UNTRACED</span>, under test</td><td>3.3, 3.4, 3.9</td></tr>
+<tr><td>IP3</td><td><span class="label">UNTRACED</span></td><td>3.3, 3.4</td></tr>
+<tr><td>STATIC; COMMON-ANGLE; sources add</td><td><span class="label">UNTRACED</span></td><td>3.3</td></tr>
+<tr><td>The change of frame at a place (MG-P3)</td><td>DERIVED in SR-1 along one line of motion, on A3-M (<span class="label">UNTRACED</span>, gap D-2), S-H and S-I (<span class="label">UNTRACED</span>, gap D-1) and the author's anchor (<span class="label">HINT</span>); in every direction it rests on S-I</td><td>3.3, 3.4</td></tr>
+<tr><td>T1, a free spin carried in the compared axes</td><td><span class="label">UNTRACED</span></td><td>3.4</td></tr>
+<tr><td>P8, the projected-generator response</td><td><span class="label">UNTRACED</span>, under test</td><td>3.4</td></tr>
+<tr><td>The spin construction's M1 (a turn lifts to the multiplet) and A1 to A4</td><td><span class="label">UNTRACED</span></td><td>3.5</td></tr>
+<tr><td>The exports' split (no spin–setting term)</td><td><span class="label">UNTRACED</span></td><td>3.5</td></tr>
+<tr><td>P9, the sampling of a whole wave</td><td><span class="label">UNTRACED</span></td><td>3.6</td></tr>
+<tr><td>A5's joint invariance; IS-JM</td><td><span class="label">UNTRACED</span></td><td>3.7</td></tr>
+<tr><td>MG-P11, a specimen's mean</td><td><span class="label">UNTRACED</span></td><td>3.8</td></tr>
+<tr><td>B, E, μ<sub>h</sub>, q = κ<sub>Q</sub>J<sub>Q</sub></td><td><span class="label">DEFINITION</span></td><td>3.1, 3.3, 3.8</td></tr>
+<tr><td>The observations MG-D01 to MG-D10</td><td><span class="label">OBSERVED</span>; their reductions <span class="label">IMPORT</span>; values reduced through quantum electrodynamics “OBSERVED through a QED model”</td><td>3.4 to 3.9, 7.7</td></tr>
+<tr><td>The author's words</td><td><span class="label">HINT</span></td><td>7.3</td></tr>
+</table>
+
+<h3 id="s7-6">7.6 · The law list</h3>
+<ul class="plain">
+<li><b>The force read as the centre variation of an action, and its term −J<sub>Q</sub>∇Ω as the gradient of a pair energy</b>: <span class="label">IMPORT</span>, load bearing for the momentum readings of 3.3 and for the branch forces of 3.5, until the offset of the centre of the Collapse's odds gives them. This is the one unreviewed law the page's results rest on.</li>
+<li>Exchange antisymmetry: <span class="label">IMPORT</span>, for material rows only (3.8), not used by the identity.</li>
+<li>Maxwell's equations, Lorentz's force as printed, Dirac's equation, quantum electrodynamics and the three-constituent moment sums: <span class="label">IMPORT</span>, comparison only (the block on established physics).</li>
+<li>The change of frame: DERIVED in SR-1 on its premises (7.5).</li>
+</ul>
+
+<h3 id="s7-7">7.7 · The observations: constraints and anchors</h3>
+<p>Each observation is a constraint that helps choose the Geometry, or an anchor that fixes a constant once a construction contains the response (the author's words, 7.3). Every value is to be read at its primary source with every printed digit and its uncertainty (a4); two are on file now.</p>
+<table>
+<tr><th>Observation</th><th>Use</th><th>Value on file</th></tr>
+<tr><td>MG-D01 · Gerlach and Stern 1922: silver deposits open into two branches</td><td>constraint on the two-channel analyser</td><td>none needed</td></tr>
+<tr><td>MG-D02 · Thomson 1897: cathode-ray bending</td><td>constraint on the centre's response; a reference beam is an anchor for B</td><td>owed (a4)</td></tr>
+<tr><td>MG-D03 · Fan et al. 2023: one trapped electron's resonances</td><td>constraint; an anchor for k<sub>e</sub> once a construction contains the response</td><td>owed (a4)</td></tr>
+<tr><td>MG-D04 · the muon storage ring</td><td>constraint on a moving spin; read through a QED model</td><td>(g − 2)/2 = (11659207.15 ± 1.45) × 10⁻¹⁰ as the listing on file prints it (AGUILLARD 25 with BENNETT 06)</td></tr>
+<tr><td>MG-D05 · Mooser et al. 2014 and the 2026 Review's average: the proton's moment</td><td>constraint; an anchor for a sampling strength once the wave and its profile are identified</td><td>2.79284734463 μ<sub>N</sub>, standard uncertainty 8.2 × 10⁻¹⁰ μ<sub>N</sub></td></tr>
+<tr><td>MG-D06 · Alvarez and Bloch 1940, Greene et al. 1979, Baumann et al. 1988: the neutron</td><td>constraints: a moment of the opposite sense; a charge bound about zero</td><td>owed (a4)</td></tr>
+<tr><td>MG-D07 · Einstein and de Haas 1915, Barnett 1915, Beck 1919</td><td>constraints on angular-momentum transfer both ways</td><td>owed (a4)</td></tr>
+<tr><td>MG-D08 · Roussy et al. 2023, Abel et al. 2020: electric reversals</td><td>constraints on a spin-linked electric slope</td><td>owed (a4)</td></tr>
+<tr><td>MG-D09 · Faraday 1845 to 1846, Curie 1895</td><td>constraints on a specimen's sign and its change with temperature</td><td>none needed</td></tr>
+<tr><td>MG-D10 · MoEDAL 2019</td><td>constraint on a signed source reading: a finite null</td><td>as printed at its source (a4)</td></tr>
+</table>
+
+<h3 id="s7-8">7.8 · The earlier page, against today's carriers</h3>
+<p>The earlier page is the published page on magnetism of 27 November 2026 (<a href="https://chrisbergstrombeamish.github.io/general-relativity/Attributes/Magnetism/">on the relativity site</a>). It is a source of hints; no sentence of its prose is on file as approved by the author, so none is copied here as his (the electrostatics document's specification calls that prose approved; the two files differ, and the difference is reported, not chosen). Nothing published changes here; each item goes to the list for the next published version.</p>
+<ol>
+<li><b>More than today's carriers.</b> Its verdict, “None is required for these rows”, reads without the one-way limit of today's test: today, no space of its own is shown needed, on the named hypotheses, and the fibre test is not yet run row by row (3.9).</li>
+<li><b>More.</b> Its law list writes “Additional unreviewed laws or imports for the logical sufficiency inference” and answers none. Today the force read as the centre variation of an action, with its pair-energy gradient, is an IMPORT that the momentum readings and the branch forces rest on (7.6).</li>
+<li><b>Less.</b> Its change of frame was an IMPORT from the second paper; today it is DERIVED in SR-1 along one line of motion, on its premises (3.3).</li>
+<li><b>Less.</b> Its moment along the spin is derived on the doublet; today the statement is general on every multiplet, with one open step in its Lean (3.5).</li>
+<li><b>Less.</b> Its domain was “weak in source excitation and linear in the dipole setting”; 3.5 needs neither. Its planar and low-speed forms are now instances of general statements, some still owed (M2, M3, a2).</li>
+<li><b>Stated with a missing condition elsewhere, not on the page.</b> The page's impulse and loop clauses carry their conditions (zero scalar gradient; equal temporal contributions). The specification of this document had dropped them; corrected there, and this page states them.</li>
+<li><b>Numbers.</b> Its rounded values (the electron's and the muon's ratios, the proton's and the neutron's moments, their ratio) are not carried; the muon's from the 2021 run is replaced by the listing's present value (7.7).</li>
+<li><b>Words.</b> Retired from it: the retired name for a causal boundary in its last lines; the retired word for a surface integral; the second paper as a carrier; the words for an amount of energy as a thing and for an entity that holds energy; its phrase for the kind of path a centre follows; the storage ring's arrivals described as tallies.</li>
+<li><b>Examples.</b> Its worked examples are not shown (7.9). Its verification program is a secondary reproduction that depends on text copies that are not published.</li>
+</ol>
+
+<h3 id="s7-9">7.9 · Worked examples and toy calculations: listed, not shown</h3>
+<p>Under the proof gate these wait for the author's yes by name, and none is cited as a reason on this page: the earlier page's two-line neutral wave; its readings of the spin's turning at two chosen speeds; the two amplitudes of the neutral wave fixed by the measured ratio of the moments; its profile ratio; iron's two shares from one supplied mechanical ratio; its two-preparation susceptibility example. In the draft: <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>sampled_readout_two_line</code></a> (a toy calculation), <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>twelve_real_coefficients_one_scale</code></a> and <a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>two_independent_binary_readings_need_four</code></a> (worked examples).</p>
+
+<h3 id="s7-10">7.10 · The November check of the earlier page, cited</h3>
+<p>The November check of the earlier page returned “AGREE AFTER THE LISTED CORRECTIONS”, with “No new internal space for magnetism: I agree” and “the value 2 does not follow from the constructions”; its re-check returned “READY AFTER THE LISTED WORDING CORRECTIONS”, with every added derivation recomputed (26 of 26). They are cited, not redone; both are working files, not public.</p>
+</section>
+</main></body></html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What tells a particle from its antiparticle: baryon number, isospin and signed flavour</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --g1:#2f5d8a; --g2:#2e6b3f; --g3:#8a5a12; --g4:#5b4a8a; --g5:#1f6a70; --g6:#b0412e; --g7:#6f6d67; --g8:#9a6d00;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.au{font-style:italic}
+.ap{background:var(--fixed-bg);border:1px solid var(--fixed);border-radius:6px;padding:10px 14px;margin:10px 0 14px}
+.ap .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 6px}
+.fq{font-style:italic}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ap table{background:var(--surface)}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.sp{background:var(--open-bg);color:var(--minus);border:1px solid var(--minus)}
+.sv-pt{fill:var(--accent)} .sv-pt.sv-out{fill:var(--minus)} .sv-pt.sv-ok{fill:var(--fixed)}
+.sv-line{stroke:var(--fixed);stroke-width:1.6;fill:none;stroke-dasharray:6 4}
+.sv-line2{stroke:var(--g4);stroke-width:1.6;fill:none;stroke-dasharray:2 4}
+.sv-area{fill:var(--accent-soft);stroke:none}
+.sv-area2{fill:var(--open-bg);stroke:none}
+.sv-bnd{fill:none;stroke:var(--g4);stroke-width:2;stroke-dasharray:7 5}
+@keyframes turnA{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes turnB{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+.sp-a{transform-box:view-box;animation:turnA 6s linear infinite}
+.sp-b{transform-box:view-box;animation:turnB 6s linear infinite}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card.scratch{border-left-color:var(--fz)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.2;fill:none}
+.sv-grid{stroke:var(--plane-line);stroke-width:1;fill:none;stroke-dasharray:3 4}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-min{fill:var(--minus)}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-s{font-size:11.5px}
+.sv-step{stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sv-step.sv-out{stroke:var(--minus)}
+.sv-dot{fill:var(--accent)}
+.sv-dot.sv-out{fill:var(--minus)}
+.sv-ring{fill:none;stroke:var(--plane-line);stroke-width:1.4;stroke-dasharray:5 4}
+.sv-turn{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.sv-sweep{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-vec{stroke:var(--accent);stroke-width:2.4}
+.sv-vec2{stroke:var(--fixed);stroke-width:2.4}
+.sv-head{fill:var(--accent)}
+.sv-head2{fill:var(--fixed)}
+.sv-headm{fill:var(--minus)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.3}
+.sv-box.sv-ext{fill:var(--plane);stroke:var(--ink2)}
+.sv-unit{fill:none;stroke:var(--ink2);stroke-width:1.4}
+.sv-ph{stroke:var(--minus);stroke-width:2.6}
+.sv-ph2{stroke:var(--fixed);stroke-width:2.6}
+.sv-cell{stroke:var(--surface);stroke-width:2}
+.sv-g1{fill:var(--g1)} .sv-g2{fill:var(--g2)} .sv-g3{fill:var(--g3)} .sv-g4{fill:var(--g4)}
+.sv-g5{fill:var(--g5)} .sv-g6{fill:var(--g6)} .sv-g7{fill:var(--g7)} .sv-g8{fill:var(--g8)}
+.sv-num{fill:var(--bg);font:700 12px system-ui,-apple-system,"Segoe UI",sans-serif}
+@keyframes swdraw{0%{stroke-dashoffset:560}70%,100%{stroke-dashoffset:0}}
+@keyframes swdraw2{0%{stroke-dashoffset:360}70%,100%{stroke-dashoffset:0}}
+.sw-in{stroke-dasharray:560;animation:swdraw 6s linear infinite}
+.sw-out{stroke-dasharray:360;animation:swdraw2 6s linear infinite}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important;stroke-dasharray:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:27%}
+#s5-table th:nth-child(3){width:25%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">Part III · Internal spaces: the “what” in a where, when, what Geometry · id <code>attr-antiparticle</code></p>
+<h1>What tells a particle from its antiparticle: baryon number, isospin and signed flavour</h1>
+<p class="sub" id="worktitle">Working title, the strongest statement its carriers hold: What Tells a Particle from Its Antiparticle: Every Whole on the Seven Internal Spaces Has an Exact Reversal of Its Charge at Equal Energy, Existing Exactly When the Whole Does; With G4's Imaginary Distance the Antiparticle Has Six Readings, of Which Annihilation Keeps Only Those with Opposite Charge and Equal Energy; the Charge Space Has Room for Baryon Number, Isospin and Signed Flavour</p>
+<p class="hint">The heading above the working title is the author's index line; the index keeps it. This page rebuilds, in the new form, the earlier page <a href="https://chrisbergstrombeamish.github.io/general-relativity/Attributes/Particle-and-Antiparticle/">on the relativity site</a> (version 2.6.0), which predates G4 (30 November 2026); the author's later words lead. Nothing published changes here: where the earlier page says more or less than today's carriers, <a href="#s7-7">7.7</a> lists it for the next published version.</p>
+<div class="state" id="state"><b>State:</b> working page, first pass, built Sunday 6 December 2026 from what is on file that day. It derives nothing new and proves nothing new: every result below is cited from its carrier, at the carrier's strength, and every step not yet on file is named with its holder. The antiparticle's Lean (<code>ParticlePatterns</code>: <code>Reversal</code>, <code>AntiParity</code>, <code>AntiParityDecide</code>, <code>TwoPhotonParity</code>) is in the patterns root, local only, not public: each statement is printed, never linked, with its review (<span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>). This document's own cards C1 and C3 are proved in the draft <code>GeneralBatch1</code> and checked (<span class="pill vr">PROVED IN SCRATCH</span>); C2 is held by <code>object-collapse</code>. Their freeze waits for the one batch after every document's first pass; the author holds every proof until all waves are built. No independent review of this page and no round of editing yet.</div>
+
+<div class="claim" id="claim">
+<p class="lab">The claim in words (not load bearing)</p>
+<p class="words">Every whole on the seven internal spaces has an exact reversal: it turns every electric mode the other way, so the charge reverses, and it keeps every amount of energy; done twice it gives the whole back. The reversed wave is a standing wave exactly when the original is. Equal energy does not single this reversal out: reflecting one mode alone keeps every energy too. With the author's idea that antimatter is matter with one distance made imaginary, the antiparticle has six readings on the electric plane, from (−q, +E) to (iq, E); which one is physical is not yet understood.</p>
+<p class="words">Annihilation is the constraint: the signed readings of a pair cancel and their amounts of energy add exactly when the partner has every signed reading reversed and the same energy, so the readings (−q, +E) meet it and (−q, −E) and (iq, E) do not. Conservation fixes the antiparticle's energy and its clock's rate in a pair; the readings fix only the product of its internal frequency and clock factor. Run through Granularity and the Collapse, the kept totals allow the pair's pieces to be gone, a light-only outcome needs the pair's internal amplitudes to cancel, and the run stops before it generates annihilation. The charge space has room for baryon number, isospin and signed flavour, carries none of them independently as built, and gives exactly zero neutral mixing; baryon number is kept in every collapse by axiom. How the decision on a space of its own would be made is named, and no new space or direction is shown to be needed.</p>
+<p class="lab">The claim in mathematics (load bearing)</p>
+<p><b>(C1) The exact reversal.</b> For every whole w on the seven spaces, every colour action c and every flavour action f, with 𝒞 = (D on every electric mode, c, f, 1, 1, 1, −1 on the receiver): 𝒞(𝒞w) = w; Q(𝒞w) = −Q(w); every store E<sub>a</sub>(𝒞w) = E<sub>a</sub>(w); the rest amount is unchanged, with every remainder that 𝒞 keeps and with the receiver's coupling energy (<code class="np">twice</code>, <code class="np">charge_odd</code>, <code class="np">stores_even</code>, <code class="np">rest_even</code>, <code class="np">rest_with_interaction_even</code>; <a href="#p3-1">3.1</a>).</p>
+<p><b>(C2) The standing-wave test.</b> For all trip routes R, S whose every trip multiplies by u and by ū: S's wave exists ⟺ R's wave exists (<code class="np">conjugate_trip</code>). Conjugating every return keeps D-SPACE, D-JOINT and PRODUCT-RETURN; conjugating one factor alone keeps a closing product closing ⟺ that factor is real (<code class="np">conjugate_domains</code>, <code class="np">one_changed_joint_factor</code>; <a href="#p3-2">3.2</a>).</p>
+<p><b>(C3) One distance made imaginary.</b> For every finite family ι of real coordinates, every A ⊆ ι, every real matrix β and every real x, y, with x̃<sub>j</sub> = i x<sub>j</sub> for j ∈ A and x<sub>j</sub> otherwise:</p>
+<span class="eq">β(x̃, ỹ) = Σ<sub>j,l</sub> i<sup>[j∈A]+[l∈A]</sup> β<sub>jl</sub> x<sub>j</sub> y<sub>l</sub>;   at A = ι:  β(x̃, ỹ) = −β(x, y)  and  β(x̃̄, ỹ) = β(x, y)</span>
+<p>(<a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>continued_readings_general</code></a> <span class="pill vr">PROVED IN SCRATCH</span>). A trip keeps its whole turn when its period is continued with it; continuing the distance alone gives no wave (<code class="np">continued_cycle</code>, <code class="np">continued_length_trip</code>; <a href="#p3-3">3.3</a>).</p>
+<p><b>(C4) Six readings.</b> On the electric plane, for every μ, ω, κ, q = κJ, X, V, y: (1) 𝒞 gives (−q, +E); (2) x ↦ ix on the real clock with the bilinear decoders, (−q, −E); (3) coordinate and clock continued together, (iq, E); (4) the Hermitian energy with the bilinear circulation, (−q, E); (5) one added direction, old data reversed, (−q, E); (6) an added direction with its own data: stopped at its readout (<a class="wc" href="../../docs/build-particle-overview/codex_draft/BuildParticleOverview.lean"><code>reversal_readings</code></a> <span class="pill vr">PROVED IN SCRATCH</span>). Which reading is physical is not yet understood (<a href="#p3-4">3.4</a>).</p>
+<p><b>(C5) Annihilation as the constraint.</b> For every index of signed readings p, a and amounts e, e<sub>a</sub> read by one observer:</p>
+<span class="eq">(∀j, p<sub>j</sub> + a<sub>j</sub> = 0) ∧ e + e<sub>a</sub> = 2e   ⟺   (∀j, a<sub>j</sub> = −p<sub>j</sub>) ∧ e<sub>a</sub> = e</span>
+<p>(<code class="np">signed_content</code>); for q ≠ 0 and E &gt; 0, neither (−q, −E) nor (iq, E) meets both (<code class="np">neither_meets_both</code>; <a href="#p3-5">3.5</a>).</p>
+<p><b>(C6) A pair's amounts and clocks.</b> In one event, read by one observer at the pair's place: incoming = e + a + B = outgoing gives a = incoming − B − e (A3.1); with e + a = 2e and E = Jωk, J &gt; 0: a = e and ωk = ω′k′ = e/J; and ωk = νb ⟺ b = zk, ν = ω/z for some z ≠ 0 (<code class="np">creation_and_annihilation</code>, <code class="np">clocks_from_e6</code>, <code class="np">equivalent_clocks</code>; <a href="#p3-6">3.6</a>).</p>
+<p><b>(C7) The run through Granularity and the Collapse.</b> Every total Σ<sub>j</sub> q<sub>j</sub>|b<sub>j</sub>|² is kept by the collapse; a kept total does not keep the pieces: Σ<sub>j</sub> q<sub>j</sub>|b<sub>j</sub>|² = 0 gives the same total as no wave at all (<a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>kept_totals_allow_absence</code></a> <span class="pill vr">PROVED IN SCRATCH</span>). An accepted light-only output needs the incoming amplitude empty in that block at every frame; on one occupied line z ≠ 0 the amplitudes cancel ⟺ u = −1 and the bilinear squares cancel ⟺ u = ±i, never both (<code class="np">light_label_every_frame</code>, <code class="np">squares_or_amplitudes</code>). The run stops before generating annihilation (<a href="#p3-7">3.7</a>).</p>
+<p><b>(C8) The pair's parity.</b> For every harmonic of degree p + q and every orbital L: the pair product is +1 with the phase on the wave and (−1)<sup>degree</sup> with it in the mirror; for odd degree the orbital reading is (−1)<sup>L</sup> and −(−1)<sup>L</sup> (<code class="np">readings</code>, <code class="np">odd_pair_orbital</code>). Which placement is physical: not yet understood (<a href="#p3-8">3.8</a>).</p>
+<p><b>(C9) A boundary between matter and antimatter.</b> For every observer and every two members at one place in M3,1, both lie on the same side of that observer's own surface at a finite value of the integral of f · dr (<code class="np">common_base_side</code>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L678"><code>own_length_surface_of_every_observer</code></a>). A causal boundary between matter and antimatter is therefore not one in M3,1 for a co-located pair (<a href="#p3-9">3.9</a>).</p>
+<p><b>(C10) Room for the signs.</b> For every family of wholes W with charges Q<sub>w</sub>, every k, every list of integer labels c<sub>w</sub> ∈ ℤ<sup>k</sup>, μ &gt; 0, every ω<sub>i</sub> &gt; 0, J<sub>*</sub> &gt; 0 and κJ<sub>*</sub> = e/2 (equation (1), UNTRACED): J<sub>1</sub> = J<sub>*</sub>(2Q<sub>w</sub> − Σc<sub>w</sub>), J<sub>i+1</sub> = J<sub>*</sub>c<sub>w,i</sub> are realized by circular modes, κΣJ<sub>i</sub> = eQ<sub>w</sub>, and one reflection reverses every J<sub>i</sub> at equal energy (<a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>modal_room_general</code></a> <span class="pill vr">PROVED IN SCRATCH</span>). As built every J<sub>n</sub> is constant, free and under the receiver's coupling: neutral mixing is exactly zero (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Electric.lean#L66"><code>oscillator_invariants</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Pilot/R/Charge.lean#L131"><code>Pilot.Closed.E_VAR_phase</code></a>). Baryon number is kept in every collapse by axiom A3, item 5 (<a href="#p3-10">3.10</a>).</p>
+<p><b>(C11) How the decision would be made.</b> For every set H of preparations, readings R and measured reading Y: on the readings that occur, Y is carried by R ⟺ R(h) = R(h′) implies Y(h) = Y(h′); not carried ⟺ a separating pair exists (<a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>existing_readings_carry_iff</code></a>, <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>separating_pair_iff</code></a>). Applied, the built readings do not carry the neutron's distinction from its antiparticle, and the charge space has room for it: no new space or direction is shown to be needed (<a href="#p3-11">3.11</a>).</p>
+<p class="small">Class of every statement: every whole, every colour and flavour action, every family of trip routes, every finite index of spaces or coordinates, every real matrix, every index of signed readings, every observer and every amount read by one observer, every harmonic and every orbital, every family of wholes and every list of labels, every set of preparations. Each particle's antiparticle is an instance; no step uses a chosen particle, a number of bodies or an approximation, and no place is singled out (there is no difference between inside and outside L). The seven of the seven spaces is the number axiom A2 gives; no step uses it. How the collapse works is out of scope and never enters.</p>
+</div>
+
+<dl class="dep" id="header">
+<dt>Requires</dt>
+<dd>Axiom A2 (the seven internal spaces); axiom A3 (A3.1, A3.2, and item 5: charge and the signed baryon total kept in every collapse); G1 (only standing waves exist); G4 (antimatter is matter with one distance imaginary: a central principle on the author's list); the Forms of the seven spaces (each space's selector); COLLAPSE-DEF's definitions; <a class="wc" href="../object-collapse/SPEC.md"><code>object-collapse</code></a> (card OC-2); <a class="wc" href="../attr-standing-waves/SPEC.md"><code>attr-standing-waves</code></a> (C3, C5); <a class="wc" href="../build-particle-overview/SPEC.md"><code>build-particle-overview</code></a> (its draft's <code>reversal_readings</code>); <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_10_One_Causal_Boundary_for_Every_Observer_Holds_Exactly_Where_the_Integral_of_f_dr_Between_Them_Is_Zero.html">Document 10</a> (each observer's own surface).</dd>
+<dt>Already proved (called)</dt>
+<dd>E1: <code class="np">twice</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">charge_odd</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">stores_even</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">rest_even</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">rest_with_interaction_even</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">electric_family_sum</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">anti_twice</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">anti_charge</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">anti_colour</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">anti_flavour</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">anti_rest</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>. E2: <code class="np">conjugate_trip</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">one_changed_joint_factor</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>. E3: <code class="np">two_squares</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">partial_rotation</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">continued_cycle</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">continued_length_trip</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">one_coordinate</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">continued_real_clock</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">hermitian_real_clock</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">continued_joint_clock</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">added_direction</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">spectator_readout</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>. E5: <code class="np">signed_content</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">neither_meets_both</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>. E6: <code class="np">creation_and_annihilation</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">clocks_from_e6</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">joint_rate_real</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">equivalent_clocks</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">real_clock_factor</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>. E7: <code class="np">collapse_keeps_of_conservation</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">separate_totals_kept</code> <span class="pill np">PROVED, NOT PUBLIC</span>, <code class="np">empty_output_requires_empty_input</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">light_label_every_frame</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">creation_sum</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">squares_or_amplitudes</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">odd_partner_sum</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">control_half</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>. E8: <code class="np">mirror_square</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">s4_reversal_on_mturn</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">readings</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">phase_on_wave</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">odd_pair_orbital</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <code class="np">ratio_and_no_preference_give_odd</code> <span class="pill np">PROVED, NOT PUBLIC</span>. E9: <code class="np">common_base_side</code> <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L678"><code>own_length_surface_of_every_observer</code></a> <span class="pill fixed">PROVED</span>. E10: <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Electric.lean#L66"><code>oscillator_invariants</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L95"><code>circular_witness</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Pilot/R/Charge.lean#L131"><code>Pilot.Closed.E_VAR_phase</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>. E4 and E11, proved in other documents' drafts: <a class="wc" href="../../docs/build-particle-overview/codex_draft/BuildParticleOverview.lean"><code>reversal_readings</code></a> <span class="pill vr">PROVED IN SCRATCH</span>, <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>domain_tests_general</code></a> <span class="pill vr">PROVED IN SCRATCH</span>, <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>existing_readings_carry_iff</code></a> <span class="pill vr">PROVED IN SCRATCH</span>, <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>separating_pair_iff</code></a> <span class="pill vr">PROVED IN SCRATCH</span>.</dd>
+<dt>Proves here</dt>
+<dd>C1 <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>continued_readings_general</code></a> <span class="pill vr">PROVED IN SCRATCH</span> and C3 <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>modal_room_general</code></a> <span class="pill vr">PROVED IN SCRATCH</span>, each written in the draft <code>GeneralBatch1</code> and checked, neither yet frozen or placed. C2 is held, and enters the gate's tally, at its holder: <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>kept_totals_allow_absence</code></a> <span class="pill vr">PROVED IN SCRATCH</span>, card OC-2 of <code>object-collapse</code>. New general proofs N = 2 (C1, C3); specific proofs S = 0; worked examples W = 0; toy calculations T = 0. Gate results in <a href="#appxD">Appendix D</a>.</dd>
+<dt>Exports</dt>
+<dd>3.1 to 3.5 to <a class="wc" href="../build-particle-overview/SPEC.md"><code>build-particle-overview</code></a> step 7 and to every particle document: each particle's antiparticle is an instance of them (the anti-up: <a class="wc" href="../quark-up/SPEC.md"><code>quark-up</code></a> 3.10; the photon, its own partner). What moves the neutral sign goes to <a class="wc" href="../attr-mixing/SPEC.md"><code>attr-mixing</code></a>.</dd>
+</dl>
+
+<nav class="toc" id="contents"><b>Contents</b>
+<ol>
+<li><a href="#against">Exactly where this goes against established physics</a></li>
+<li><a href="#s1">1 · Introduction, with pictures</a></li>
+<li><a href="#s2">2 · The points, in prose</a></li>
+<li><a href="#s3">3 · The mathematics of each point</a></li>
+<li><a href="#s4">4 · The Lean proof chain</a></li>
+<li><a href="#s5">5 · The Lean proofs, links and status</a></li>
+<li><a href="#s6">6 · Definitions</a></li>
+<li><a href="#s7">7 · Everything else</a></li>
+<li><a href="#appxA">Appendix A · Objections, each with where it is answered</a></li>
+<li><a href="#appxB">Appendix B · What is shown and what is not yet shown</a></li>
+<li><a href="#appxC">Appendix C · The Lean statements cited</a></li>
+<li><a href="#appxD">Appendix D · The function cards in full</a></li>
+</ol>
+</nav>
+
+</main></body></html>

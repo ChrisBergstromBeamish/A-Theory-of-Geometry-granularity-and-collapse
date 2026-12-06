@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magnetism: what turns when a spinning charge passes moving charges</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --g1:#2f5d8a; --g2:#2e6b3f; --g3:#8a5a12; --g4:#5b4a8a; --g5:#1f6a70; --g6:#b0412e; --g7:#6f6d67; --g8:#9a6d00;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.au{font-style:italic}
+.ap{background:var(--fixed-bg);border:1px solid var(--fixed);border-radius:6px;padding:10px 14px;margin:10px 0 14px}
+.ap .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 6px}
+.fq{font-style:italic}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ap table{background:var(--surface)}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card.scratch{border-left-color:var(--fz)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.2;fill:none}
+.sv-grid{stroke:var(--plane-line);stroke-width:1;fill:none;stroke-dasharray:3 4}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-min{fill:var(--minus)}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-s{font-size:11.5px}
+.sv-step{stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sv-step.sv-out{stroke:var(--minus)}
+.sv-dot{fill:var(--accent)}
+.sv-dot.sv-out{fill:var(--minus)}
+.sv-ring{fill:none;stroke:var(--plane-line);stroke-width:1.4;stroke-dasharray:5 4}
+.sv-turn{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.sv-sweep{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-vec{stroke:var(--accent);stroke-width:2.4}
+.sv-vec2{stroke:var(--fixed);stroke-width:2.4}
+.sv-head{fill:var(--accent)}
+.sv-head2{fill:var(--fixed)}
+.sv-headm{fill:var(--minus)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.3}
+.sv-box.sv-ext{fill:var(--plane);stroke:var(--ink2)}
+.sv-unit{fill:none;stroke:var(--ink2);stroke-width:1.4}
+.sv-ph{stroke:var(--minus);stroke-width:2.6}
+.sv-ph2{stroke:var(--fixed);stroke-width:2.6}
+.sv-cell{stroke:var(--surface);stroke-width:2}
+.sv-g1{fill:var(--g1)} .sv-g2{fill:var(--g2)} .sv-g3{fill:var(--g3)} .sv-g4{fill:var(--g4)}
+.sv-g5{fill:var(--g5)} .sv-g6{fill:var(--g6)} .sv-g7{fill:var(--g7)} .sv-g8{fill:var(--g8)}
+.sv-num{fill:var(--bg);font:700 12px system-ui,-apple-system,"Segoe UI",sans-serif}
+@keyframes swdraw{0%{stroke-dashoffset:560}70%,100%{stroke-dashoffset:0}}
+@keyframes swdraw2{0%{stroke-dashoffset:360}70%,100%{stroke-dashoffset:0}}
+.sw-in{stroke-dasharray:560;animation:swdraw 6s linear infinite}
+.sw-out{stroke-dasharray:360;animation:swdraw2 6s linear infinite}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important;stroke-dasharray:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+.owed{font-weight:700;color:var(--open)}
+.sv-spin{stroke:var(--fixed);stroke-width:2.6;stroke-linecap:round}
+.sv-spin2{stroke:var(--g4);stroke-width:2.6;stroke-linecap:round}
+.sv-spin3{stroke:var(--g3);stroke-width:2.6;stroke-linecap:round}
+.sv-path{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:6 5}
+.sv-pos{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-neg{fill:var(--open-bg);stroke:var(--open);stroke-width:1.2}
+@keyframes mgturn{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@keyframes mgturn2{from{transform:rotate(0deg)}to{transform:rotate(-180deg)}}
+@keyframes mgorbit{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+.mg-orbit{transform-box:view-box;animation:mgorbit 12s linear infinite}
+.mg-d1{transform-box:fill-box;transform-origin:center;animation:mgturn 12s linear infinite}
+.mg-d2{transform-box:fill-box;transform-origin:center;animation:mgturn2 12s linear infinite}
+@media (prefers-reduced-motion: reduce){.mg-orbit,.mg-d1,.mg-d2{animation:none!important}}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:27%}
+#s5-table th:nth-child(3){width:25%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+</style>
+</head>
+<body>
+<main>
+<div class="blk" id="p3-3">
+<h3>3.3 · The comparison on paths of M3,1 (P7)</h3>
+<p><b>(G) The P7 class.</b> For every J<sub>Q</sub>, every Ω and <b>a</b> differentiable at the event (t, <b>X</b>(t)), and every path <b>X</b> differentiable at t, with the comparison A = Ω dt − <b>a</b>·d<b>X</b> on paths (P7) and so L<sub>int</sub> = −J<sub>Q</sub>Ω + J<sub>Q</sub><b>a</b>·<b>V</b>:</p>
+<ol>
+<li>the centre variation of L<sub>int</sub> along <b>X</b> at t is J<sub>Q</sub>[−∇Ω − ∂<sub>t</sub><b>a</b> + <b>V</b> × (∇ × <b>a</b>)], and <b>V</b>·(<b>V</b> × (∇ × <b>a</b>)) = 0 (<a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>path_comparison_centre_force</code></a> <span class="pill vr">PROVED IN SCRATCH</span>); C² on an open set is a case of these conditions;</li>
+<li>with κ<sub>Q</sub> ≠ 0, q = κ<sub>Q</sub>J<sub>Q</sub>, <b>E</b> = (−∇Ω − ∂<sub>t</sub><b>a</b>)/κ<sub>Q</sub>, <b>B</b> = (∇ × <b>a</b>)/κ<sub>Q</sub> and <b>P</b> = γ(t)(E<sub>*</sub>/C²)<b>V</b> for every function γ of the clock reading (IP3): if the centre variation is the rate of <b>P</b>, then d<b>P</b>/dt = q(<b>E</b> + <b>V</b> × <b>B</b>), at every speed and with no change of frame (<a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>calibrated_momentum_rate</code></a> <span class="pill vr">PROVED IN SCRATCH</span>);</li>
+<li>for every χ twice differentiable at the event, A + dχ (Ω′ = Ω + ∂<sub>t</sub>χ, <b>a</b>′ = <b>a</b> − ∇χ) changes L<sub>int</sub> by −J<sub>Q</sub> dχ/dt along the path and leaves the force unchanged (<a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>m1_gauge</code></a> <span class="pill vr">PROVED IN SCRATCH</span>); the integral of the force over every clock interval is unchanged (<a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>gauge_kinetic_impulse</code></a> <span class="pill vr">PROVED IN SCRATCH</span>): the kinetic impulse does not depend on the convention, the canonical share J<sub>Q</sub><b>a</b> does;</li>
+<li>a spatially uniform drive (Ω and <b>a</b> functions of t alone along the path, so ∇Ω = 0 and ∇ × <b>a</b> = 0), differentiable on [t₁, t₂], gives <b>P</b>(t₂) − <b>P</b>(t₁) = −J<sub>Q</sub>[<b>a</b>(t₂) − <b>a</b>(t₁)] for every <b>P</b> whose rate is the centre variation (<a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>uniform_drive_impulse</code></a> <span class="pill vr">PROVED IN SCRATCH</span>); the zero scalar gradient is needed: with <b>a</b> = 0 and Ω = <b>e</b>·<b>X</b>, <b>e</b> ≠ 0, the momentum changes by −(t₂ − t₁)J<sub>Q</sub><b>e</b> (the independent check, K2, over the whole class);</li>
+<li>for every two paths <b>X</b>₁, <b>X</b>₂ over the same clock interval with the same ends, whose integrals along each path exist, the charge wave's angle on P7, Φ[<b>X</b>] = ∫(Ω − <b>a</b>·d<b>X</b>/dt) dt, gives</li>
+</ol>
+<span class="eq">ΔΦ = ∫[Ω(t, <b>X</b>₁) − Ω(t, <b>X</b>₂)] dt − (∫<sub><b>X</b>₁</sub> <b>a</b>·d<b>X</b> − ∫<sub><b>X</b>₂</sub> <b>a</b>·d<b>X</b>);   where the two temporal integrals are equal and <b>a</b> does not change with t:  ΔΦ = −∮<b>a</b>·d<b>X</b></span>
+<p>(<a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>path_angle_loop</code></a> <span class="pill vr">PROVED IN SCRATCH</span>; the loop form holds exactly when the temporal integrals agree, over the whole class with <b>a</b> = 0: the independent check, K1); and, for every C¹ <b>a</b> on an open set U, every finite integer chain of C² square patches in U and every two C¹ paths whose difference is the chain's boundary up to reversal, subdivision and increasing reparametrization, ∮<b>a</b>·d<b>X</b> = Σ n<sub>σ</sub>∫∫(∇ × <b>a</b>)·(∂<sub>u</sub>σ × ∂<sub>v</sub>σ) du dv (<a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>m1_spatial_stokes</code></a> <span class="pill tc">GAP</span>: true by the independent check's argument, one step of the proof open). The loop's angle is a turn of the charge wave's value plane; connecting it to an instrument needs that instrument's readout.</p>
+<p><b>(G) A source in uniform motion.</b> For every <b>u</b> with |<b>u</b>| &lt; C and every Ω₀: on STATIC (the comparison Ω₀(<b>X</b>₀) dt₀ in the frame moving with the source), COMMON-ANGLE (one angle for a path in both frames) and the change of frame t₀ = γ<sub>u</sub>(t − <b>u</b>·<b>X</b>/C²), equating the coefficients of one one-form gives</p>
+<span class="eq">A = γ<sub>u</sub>Ω₀ dt − (γ<sub>u</sub>Ω₀/C²) <b>u</b>·d<b>X</b>,   Ω = γ<sub>u</sub>Ω₀,   <b>a</b> = Ω<b>u</b>/C²:   no independent magnetic normalization is left to choose.</span>
+<p>Derived on the earlier page for this class, with the change of frame then imported, and recomputed in the November re-check; card M2, its Lean, is to come. Today the change of frame is Part I's: DERIVED along one line of motion (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L380"><code>moving_clock</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L273"><code>coeff_eq_gam</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>), on A3-M (<span class="label">UNTRACED</span>, gap D-2), S-H and S-I (<span class="label">UNTRACED</span>, gap D-1) and the author's anchor that every uniformly moving frame is valid (<span class="label">HINT</span>); <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>moving_observer_reads</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span> gives the split of the interval for any velocity as algebra, and its reading as the change of frame in every direction rests on S-I.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>P7: the charge comparison extends to paths as A = Ω dt − <b>a</b>·d<b>X</b>, J<sub>Q</sub> fixed</td><td><span class="label">UNTRACED</span>, under test</td><td>items 1 to 5: the bend, the reversal, the induction impulse, the loop angle</td><td>3.2 holds: no centre force through the charge</td></tr>
+<tr><td>The centre variation of an action read as the rate of the kinetic momentum</td><td><span class="label">IMPORT</span> under the standing words: a force is the offset of the centre of the odds; its term −J<sub>Q</sub>∇Ω is the gradient of a pair energy, <span class="label">IMPORT</span>, until F1's offset gives it</td><td>items 2 and 4 read as momentum changes</td><td>items 1, 3 and 5 stand as mathematics; no force is read from them</td></tr>
+<tr><td>IP3: <b>P</b> = γM<sub>I</sub><b>V</b>, M<sub>I</sub> = E<sub>*</sub>/C²</td><td><span class="label">UNTRACED</span> (<code>space-inertia</code>)</td><td>the rate is of the kinetic momentum, for every γ(t)</td><td>the identity gives the centre variation only</td></tr>
+<tr><td>The same clock reading over the whole laboratory: a laboratory over which the integral of f · dr between every two parts is zero</td><td>DERIVED as the criterion (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L72"><code>same_clock_iff_fdr_integral_zero</code></a> <span class="pill fixed">PROVED</span>)</td><td>one time coordinate serves every part</td><td>the clock step enters (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330"><code>clockStep_from_conservation</code></a> <span class="pill fixed">PROVED</span>); the form with it is owed (a2)</td></tr>
+<tr><td>STATIC; COMMON-ANGLE</td><td><span class="label">UNTRACED</span></td><td>Ω = γ<sub>u</sub>Ω₀, <b>a</b> = Ω<b>u</b>/C²</td><td>the uniform-source form is not fixed</td></tr>
+<tr><td>The change of frame t₀ = γ<sub>u</sub>(t − <b>u</b>·<b>X</b>/C²)</td><td>DERIVED along one line of motion on its premises (above); in every direction it rests on S-I</td><td>the uniform-source form, in the direction of the motion</td><td>no comparison between the two frames</td></tr>
+<tr><td>Sources add</td><td><span class="label">UNTRACED</span></td><td>several sources' comparisons add</td><td>one source at a time</td></tr>
+</table>
+<p>In n distance coordinates the term <b>V</b> × (∇ × <b>a</b>) is Σ<sub>j</sub>V<sub>j</sub>(∂<sub>i</sub>a<sub>j</sub> − ∂<sub>j</sub>a<sub>i</sub>).</p>
+<p><b>(I)</b> With <b>a</b> = 0 the centre variation is −J<sub>Q</sub>∇Ω (<a class="wc" href="../../docs/attr-magnetism/codex_draft/AttrMagnetism.lean"><code>scalar_comparison_force</code></a> <span class="pill vr">PROVED IN SCRATCH</span>, M1's test). A planar bend in a uniform B perpendicular to the velocity turns the velocity at ω<sub>c</sub> = qB/(γM<sub>I</sub>) on the laboratory clock. For ∇Ω ⊥ <b>u</b> and <b>V</b> ∥ <b>u</b> only, the transverse force is −J<sub>Q</sub>∇Ω(1 − <b>u</b>·<b>V</b>/C²). The orbital slope μ<sub>L</sub> = (q/2M<sub>I</sub>)<b>L</b>, g<sub>L</sub> = 1, is on file at low speed only (the earlier page's Hamiltonian at fixed canonical momentum); its form at every speed is owed (a2).</p>
+<p class="nyu">Not yet understood: whether the offset of a moving charge's odds over its whole history gives the <b>V</b> × <b>B</b> term (<code>unify-electrostatics</code> Q-4; the author's whole-history overlap of 16 November 2026); what the charge-coupling Geometry gives for Ω₀ and why the angle is shared between frames (STATIC, COMMON-ANGLE); the form over a laboratory where the integral of f · dr between parts is not zero (a2); whose time “one moment” is across separated bodies (T-18).</p>
+<p class="small">A reading, not a claim (not load bearing): P7's comparison has the form of a connection on the charge space's value plane over M3,1, D<sub>μ</sub>u = ∂<sub>μ</sub>u − X<sub>μ</sub>Ru, which is the overlap derivation's route F6b, a cross term between an internal direction and space and time (<a class="wc" href="../geometry-where-when-what/derive/DERIVE-OVERLAP.md">its section 10</a>). The author allows it (6 December 2026: “We assume possibilities exist unless we can prove they can't.”); whether the Geometry has such a cross block, and its law of change, is not determined.</p>
+<p class="carried">Carried by: items 1 to 5 PROVED IN SCRATCH (the surface form GAP); the uniform-source form derived on the earlier page, card M2 to come; on P7, IP3, STATIC, COMMON-ANGLE (UNTRACED) and the force reading (IMPORT).</p>
+</div>
+</main></body></html>

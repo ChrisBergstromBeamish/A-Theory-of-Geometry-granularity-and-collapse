@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What tells a particle from its antiparticle: baryon number, isospin and signed flavour</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --g1:#2f5d8a; --g2:#2e6b3f; --g3:#8a5a12; --g4:#5b4a8a; --g5:#1f6a70; --g6:#b0412e; --g7:#6f6d67; --g8:#9a6d00;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.au{font-style:italic}
+.ap{background:var(--fixed-bg);border:1px solid var(--fixed);border-radius:6px;padding:10px 14px;margin:10px 0 14px}
+.ap .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 6px}
+.fq{font-style:italic}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ap table{background:var(--surface)}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.sp{background:var(--open-bg);color:var(--minus);border:1px solid var(--minus)}
+.sv-pt{fill:var(--accent)} .sv-pt.sv-out{fill:var(--minus)} .sv-pt.sv-ok{fill:var(--fixed)}
+.sv-line{stroke:var(--fixed);stroke-width:1.6;fill:none;stroke-dasharray:6 4}
+.sv-line2{stroke:var(--g4);stroke-width:1.6;fill:none;stroke-dasharray:2 4}
+.sv-area{fill:var(--accent-soft);stroke:none}
+.sv-area2{fill:var(--open-bg);stroke:none}
+.sv-bnd{fill:none;stroke:var(--g4);stroke-width:2;stroke-dasharray:7 5}
+@keyframes turnA{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes turnB{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+.sp-a{transform-box:view-box;animation:turnA 6s linear infinite}
+.sp-b{transform-box:view-box;animation:turnB 6s linear infinite}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card.scratch{border-left-color:var(--fz)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.2;fill:none}
+.sv-grid{stroke:var(--plane-line);stroke-width:1;fill:none;stroke-dasharray:3 4}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-min{fill:var(--minus)}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-s{font-size:11.5px}
+.sv-step{stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sv-step.sv-out{stroke:var(--minus)}
+.sv-dot{fill:var(--accent)}
+.sv-dot.sv-out{fill:var(--minus)}
+.sv-ring{fill:none;stroke:var(--plane-line);stroke-width:1.4;stroke-dasharray:5 4}
+.sv-turn{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.sv-sweep{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-vec{stroke:var(--accent);stroke-width:2.4}
+.sv-vec2{stroke:var(--fixed);stroke-width:2.4}
+.sv-head{fill:var(--accent)}
+.sv-head2{fill:var(--fixed)}
+.sv-headm{fill:var(--minus)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.3}
+.sv-box.sv-ext{fill:var(--plane);stroke:var(--ink2)}
+.sv-unit{fill:none;stroke:var(--ink2);stroke-width:1.4}
+.sv-ph{stroke:var(--minus);stroke-width:2.6}
+.sv-ph2{stroke:var(--fixed);stroke-width:2.6}
+.sv-cell{stroke:var(--surface);stroke-width:2}
+.sv-g1{fill:var(--g1)} .sv-g2{fill:var(--g2)} .sv-g3{fill:var(--g3)} .sv-g4{fill:var(--g4)}
+.sv-g5{fill:var(--g5)} .sv-g6{fill:var(--g6)} .sv-g7{fill:var(--g7)} .sv-g8{fill:var(--g8)}
+.sv-num{fill:var(--bg);font:700 12px system-ui,-apple-system,"Segoe UI",sans-serif}
+@keyframes swdraw{0%{stroke-dashoffset:560}70%,100%{stroke-dashoffset:0}}
+@keyframes swdraw2{0%{stroke-dashoffset:360}70%,100%{stroke-dashoffset:0}}
+.sw-in{stroke-dasharray:560;animation:swdraw 6s linear infinite}
+.sw-out{stroke-dasharray:360;animation:swdraw2 6s linear infinite}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important;stroke-dasharray:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:27%}
+#s5-table th:nth-child(3){width:25%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+</style>
+</head>
+<body>
+<main>
+<section id="appxC">
+<h2>Appendix C · The Lean statements cited</h2>
+<p class="small">Each statement copied from its file, character for character by the build (docstrings not printed), with its file, line and status.</p>
+<h3 id="cg-31">Point 3.1 · Every whole has an exact reversal</h3>
+<div class="card" id="c-reverse"><h4><code>reverse</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · 𝒞: D on every electric mode, the colour and flavour actions, the identity on spin, inertia and the gravitational coupling, −1 on the receiver; patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/Reversal.lean</code>, line 235 (patterns root, local only, not public)</p><pre class="src">def reverse (c : ColourAction) (f : FlavourAction) (w : Whole S I G R) : Whole S I G R where
+  electric n := electricD (w.electric n)
+  colour := colourMap c w.colour
+  flavour := flavourMap f w.flavour
+  spin := w.spin
+  inertia := w.inertia
+  gravity := w.gravity
+  receiver := -w.receiver</pre></div>
+<div class="card" id="c-twice"><h4><code>twice</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · S4 (RECON-S4): kernel audit, standard axioms only; one independent review under the Iron Man protocol and its disposition (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/Reversal.lean</code>, line 244 (patterns root, local only, not public)</p><pre class="src">theorem twice (c : ColourAction) (f : FlavourAction) (w : Whole S I G R) :
+    reverse c f (reverse c f w) = w</pre></div>
+<div class="card" id="c-charge_odd"><h4><code>charge_odd</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · S4 (RECON-S4): kernel audit, standard axioms only; one independent review under the Iron Man protocol and its disposition (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/Reversal.lean</code>, line 256 (patterns root, local only, not public)</p><pre class="src">theorem charge_odd (c f) (w : Whole S I G R) (κ μ : ℝ) :
+    charge κ μ (reverse c f w) = -charge κ μ w</pre></div>
+<div class="card" id="c-stores_even"><h4><code>stores_even</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · S4 (RECON-S4): kernel audit, standard axioms only; one independent review under the Iron Man protocol and its disposition (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/Reversal.lean</code>, line 500 (patterns root, local only, not public)</p><pre class="src">theorem stores_even (c f) (w : Whole S I G R) (d : Energies S I G R) (s : Space) :
+    store d (reverse c f w) s = store d w s</pre></div>
+<div class="card" id="c-rest_even"><h4><code>rest_even</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · S4 (RECON-S4): kernel audit, standard axioms only; one independent review under the Iron Man protocol and its disposition (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/Reversal.lean</code>, line 533 (patterns root, local only, not public)</p><pre class="src">theorem rest_even (c f) (w : Whole S I G R) (d : Energies S I G R) (owned : Finset Space)
+    (scale : Space → ℝ) (rem : Whole S I G R → ℝ) (hrem : rem (reverse c f w) = rem w) :
+    rest d (reverse c f w) owned scale (rem (reverse c f w)) = rest d w owned scale (rem w)</pre></div>
+<div class="card" id="c-rest_with_interaction_even"><h4><code>rest_with_interaction_even</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · added to Reversal.lean in ANTI-P: standard axioms only; one independent review under the Iron Man protocol and one round of edits (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/Reversal.lean</code>, line 547 (patterns root, local only, not public)</p><pre class="src">theorem rest_with_interaction_even (c f) (w : Whole S I G R) (d : Energies S I G R)
+    (owned : Finset Space) (scale : Space → ℝ) (z : R →ₗ[ℝ] ℝ) (K η κ μ : ℝ) :
+    rest d (reverse c f w) owned scale
+        (ChargeCoupling.interaction K (charge κ μ (reverse c f w)) η (z (reverse c f w).receiver)) =
+      rest d w owned scale (ChargeCoupling.interaction K (charge κ μ w) η (z w.receiver))</pre></div>
+<div class="card" id="c-electric_family_sum"><h4><code>electric_family_sum</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · added to Reversal.lean in ANTI-P: standard axioms only; one independent review under the Iron Man protocol and one round of edits (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/Reversal.lean</code>, line 100 (patterns root, local only, not public)</p><pre class="src">theorem electric_family_sum (θ : ℝ) {u : ℕ → ElectricMode} {μ j : ℝ}
+    (h : HasSum (fun n =&gt; circulation μ (u n)) j) :
+    HasSum (fun n =&gt; circulation μ (electricAt θ (u n))) (-j)</pre></div>
+<div class="card" id="c-anti_twice"><h4><code>anti_twice</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P: standard axioms only; one independent review under the Iron Man protocol and one round of edits (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParity.lean</code>, line 208 (patterns root, local only, not public)</p><pre class="src">theorem anti_twice (c f) (w : Reversal.Whole Harmonic I G D) :
+    antiWhole c f (antiWhole c f w) = w</pre></div>
+<div class="card" id="c-anti_charge"><h4><code>anti_charge</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P: standard axioms only; one independent review under the Iron Man protocol and one round of edits (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParity.lean</code>, line 221 (patterns root, local only, not public)</p><pre class="src">theorem anti_charge (c f) (w : Reversal.Whole Harmonic I G D) (κ μ : ℝ) :
+    Reversal.charge κ μ (antiWhole c f w) = -Reversal.charge κ μ w</pre></div>
+<div class="card" id="c-anti_colour"><h4><code>anti_colour</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P: standard axioms only; one independent review under the Iron Man protocol and one round of edits (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParity.lean</code>, line 225 (patterns root, local only, not public)</p><pre class="src">theorem anti_colour (c f) (w : Reversal.Whole Harmonic I G D) (M ν : ℝ) :
+    (∑&#x27; b, Colour.lineE M ν b ((antiWhole c f w).colour b)) =
+        ∑&#x27; b, Colour.lineE M ν b (w.colour b) ∧
+    (∑&#x27; b, Colour.lineJ M ν b ((antiWhole c f w).colour b)) =
+        (if c = .unchanged then ∑&#x27; b, Colour.lineJ M ν b (w.colour b)
+         else -(∑&#x27; b, Colour.lineJ M ν b (w.colour b)))</pre></div>
+<div class="card" id="c-anti_flavour"><h4><code>anti_flavour</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P: standard axioms only; one independent review under the Iron Man protocol and one round of edits (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParity.lean</code>, line 234 (patterns root, local only, not public)</p><pre class="src">theorem anti_flavour (c f) (w : Reversal.Whole Harmonic I G D) (n : ℕ) :
+    ‖(antiWhole c f w).flavour n‖ = ‖w.flavour n‖ ∧
+    Reversal.flavourPhase (antiWhole c f w).flavour =
+      (if f = .midpoint then -Reversal.flavourPhase w.flavour else Reversal.flavourPhase w.flavour)</pre></div>
+<div class="card" id="c-anti_rest"><h4><code>anti_rest</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P: standard axioms only; one independent review under the Iron Man protocol and one round of edits (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParity.lean</code>, line 274 (patterns root, local only, not public)</p><pre class="src">theorem anti_rest (c f) (w : Reversal.Whole Harmonic I G D) (d : Reversal.Energies Harmonic I G D)
+    (spinStore : ℕ → ℝ → ℝ) (owned : Finset Space) (scale : Space → ℝ) (z : D →ₗ[ℝ] ℝ)
+    (K η κ μ : ℝ) :
+    carried (harmonicInventory d spinStore) owned scale z K η κ μ (antiWhole c f w) =
+      carried (harmonicInventory d spinStore) owned scale z K η κ μ w</pre></div>
+<h3 id="cg-32">Point 3.2 · The reversed wave is a standing wave exactly when the original is</h3>
+<div class="card" id="c-conjugate_trip"><h4><code>conjugate_trip</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 437 (patterns root, local only, not public)</p><pre class="src">theorem conjugate_trip {R S : Trips.TripRoutes} {u : ℂ}
+    (p : R.EachTrip u) (a : S.EachTrip (conj u)) : S.WaveExists ↔ R.WaveExists</pre></div>
+<div class="card" id="c-one_changed_joint_factor"><h4><code>one_changed_joint_factor</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 467 (patterns root, local only, not public)</p><pre class="src">theorem one_changed_joint_factor {u spectators : ℂ} (old : u*spectators = 1) :
+    conj u * spectators = 1 ↔ conj u = u</pre></div>
+<div class="card" id="c-domain_tests_general"><h4><code>domain_tests_general</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · attr-standing-waves&#x27; draft of 4 December 2026, checked (AGREE); not yet frozen or placed; held by attr-standing-waves (C3) · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 198 (index repository, working copy)</p><pre class="src">theorem domain_tests_general {ι : Type*} [Fintype ι] {s : ℝ} (hs : 0 &lt; s)
+    (J : ι → ℝ) (whole : ℂ) (hProduct : whole = ∏ a, turnFactor (J a / s)) :
+    let per := ∀ a, turnFactor (J a / s) = 1
+    (per ↔ ∀ a, InLattice s (J a)) ∧ (DJoint whole ↔ InLattice s (∑ a, J a)) ∧
+    (per → DJoint whole) ∧
+    ((DJoint whole ∧ ¬ per) ↔ InLattice s (∑ a, J a) ∧ ∃ a, ¬ InLattice s (J a))</pre></div>
+<div class="card" id="c-conjugate_domains"><h4><code>conjugate_domains</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public; an INSTANCE (Fin 7) of domain_tests_general · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 442 (patterns root, local only, not public)</p><pre class="src">theorem conjugate_domains (u : Fin 7 → ℂ) (v : ℂ) :
+    (Domain.DSpace (fun j =&gt; conj (u j)) ↔ Domain.DSpace u) ∧
+    (Domain.DJoint (conj v) ↔ Domain.DJoint v) ∧
+    (Domain.ProductReturn (fun j =&gt; conj (u j)) (conj v) ↔ Domain.ProductReturn u v)</pre></div>
+<div class="card" id="c-extra_turn"><h4><code>extra_turn</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public; an INSTANCE (Fin 7) of domain_tests_general · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 454 (patterns root, local only, not public)</p><pre class="src">theorem extra_turn (u : Fin 7 → ℂ) (v z : ℂ) (hv : Domain.ProductReturn u v) :
+    (v*z = 1 ↔ (∏ j, u j)*z = 1) ∧ (v = 1 → (v*z = 1 ↔ z = 1))</pre></div>
+<div class="card" id="c-extra_space_tests"><h4><code>extra_space_tests</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public; an INSTANCE (Fin 7) of domain_tests_general · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 458 (patterns root, local only, not public)</p><pre class="src">theorem extra_space_tests (u : Fin 7 → ℂ) (z : ℂ) :
+    (∀ j : Option (Fin 7), j.elim z u = 1) ↔ Domain.DSpace u ∧ z = 1</pre></div>
+<h3 id="cg-33">Point 3.3 · One distance made imaginary</h3>
+<div class="card" id="c-cont"><h4><code>cont</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the continuation x_j ↦ i x_j on a chosen set of coordinates · <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>docs/general-batch-1/codex_draft/GeneralBatch1.lean</code></a>, line 191 (index repository, working copy)</p><pre class="src">def cont {ι : Type*} [DecidableEq ι] (S : Finset ι) (x : ι → ℝ) (j : ι) : ℂ :=
+  if j ∈ S then Complex.I * (x j : ℂ) else x j</pre></div>
+<div class="card" id="c-form"><h4><code>form</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the real bilinear reading β on complex vectors · <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>docs/general-batch-1/codex_draft/GeneralBatch1.lean</code></a>, line 195 (index repository, working copy)</p><pre class="src">def form {ι : Type*} [Fintype ι] (β : ι → ι → ℝ) (x y : ι → ℂ) : ℂ :=
+  ∑ j, ∑ l, (β j l : ℂ) * x j * y l</pre></div>
+<div class="card" id="c-continued_readings_general"><h4><code>continued_readings_general</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · GeneralBatch1, section ANTI, as corrected (fix 4, 5 December 2026): compiled in the patterns root, exit 0, standard axioms only; CHECK-DRAFT-GENERAL-BATCH-1 declaration 11: AGREE AFTER CORRECTION (D5, a label; applied); not yet frozen or placed; card C1 · <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>docs/general-batch-1/codex_draft/GeneralBatch1.lean</code></a>, line 203 (index repository, working copy)</p><pre class="src">theorem continued_readings_general {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (S : Finset ι) (β : ι → ι → ℝ) (x y : ι → ℝ) :
+    form β (cont S x) (cont S y) =
+      ∑ j, ∑ l, Complex.I ^ ((if j ∈ S then 1 else 0) + (if l ∈ S then 1 else 0) : ℕ) *
+        (β j l : ℂ) * x j * y l ∧
+    form β (cont Finset.univ x) (cont Finset.univ y) =
+      -form β (fun j =&gt; x j) (fun l =&gt; y l) ∧
+    form β (fun j =&gt; conj (cont Finset.univ x j)) (cont Finset.univ y) =
+      form β (fun j =&gt; x j) (fun l =&gt; y l)</pre></div>
+<div class="card" id="c-plane_test"><h4><code>plane_test</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · GeneralBatch1, section ANTI, as corrected (fix 4, 5 December 2026): compiled in the patterns root, exit 0, standard axioms only; CHECK-DRAFT-GENERAL-BATCH-1 declaration 14: AGREE; not yet frozen or placed; an INSTANCE of continued_readings_general (the plane with ε) · <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>docs/general-batch-1/codex_draft/GeneralBatch1.lean</code></a>, line 299 (index repository, working copy)</p><pre class="src">theorem plane_test (x v : Fin 2 → ℝ) :
+    let ε := fun j l : Fin 2 =&gt; if j = l then (0 : ℝ) else if j = 0 then 1 else -1
+    let D : ℂ := (x 0 : ℂ)*v 1 - (x 1 : ℂ)*v 0
+    form ε (cont Finset.univ x) (cont Finset.univ v) = -D ∧
+      form ε (fun j =&gt; conj (cont Finset.univ x j)) (cont Finset.univ v) = D ∧
+      ∀ a : Fin 2, form ε (cont {a} x) (cont {a} v) = Complex.I * D</pre></div>
+<div class="card" id="c-diagonal_test"><h4><code>diagonal_test</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · GeneralBatch1, section ANTI, as corrected (fix 4, 5 December 2026): compiled in the patterns root, exit 0, standard axioms only; CHECK-DRAFT-GENERAL-BATCH-1 declaration 15: AGREE; not yet frozen or placed; an INSTANCE of continued_readings_general (β = δ) · <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>docs/general-batch-1/codex_draft/GeneralBatch1.lean</code></a>, line 315 (index repository, working copy)</p><pre class="src">theorem diagonal_test {ι : Type*} [Fintype ι] [DecidableEq ι] (S : Finset ι) (x : ι → ℝ) :
+    let δ := fun j l : ι =&gt; if j = l then (1 : ℝ) else 0
+    form δ (cont S x) (cont S x) + form δ (fun j =&gt; x j) (fun j =&gt; x j) =
+      2 * ∑ j ∈ Finset.univ.filter (fun j =&gt; j ∉ S), (x j : ℂ)^2</pre></div>
+<div class="card" id="c-two_squares"><h4><code>two_squares</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 269 (patterns root, local only, not public)</p><pre class="src">theorem two_squares (z : ℂ) :
+    (Complex.I*z)^2 = -z^2 ∧ Complex.normSq (Complex.I*z) = Complex.normSq z</pre></div>
+<div class="card" id="c-partial_rotation"><h4><code>partial_rotation</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public; diagonal_test on a subtype (not yet shown) · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 397 (patterns root, local only, not public)</p><pre class="src">theorem partial_rotation {ι : Type*} [DecidableEq ι] (axes rotated : Finset ι) (x : ι → ℝ) :
+    (∑ j ∈ axes, (x j : ℂ)^2) +
+      (∑ j ∈ axes, (if j ∈ rotated then Complex.I * (x j : ℂ) else (x j : ℂ))^2) =
+        2 * ∑ j ∈ axes, (if j ∈ rotated then 0 else (x j : ℂ)^2)</pre></div>
+<div class="card" id="c-continued_cycle"><h4><code>continued_cycle</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 255 (patterns root, local only, not public)</p><pre class="src">theorem continued_cycle (d period : ℂ) :
+    (Complex.I*d)/(Complex.I*period) = d/period</pre></div>
+<div class="card" id="c-continued_length_trip"><h4><code>continued_length_trip</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 259 (patterns root, local only, not public)</p><pre class="src">theorem continued_length_trip {R : Trips.TripRoutes} {x : ℝ} (hx : 0 &lt; x)
+    (step : R.EachTrip (Complex.exp (Complex.I * (Complex.I * x)))) : ¬R.WaveExists</pre></div>
+<div class="card" id="c-one_coordinate"><h4><code>one_coordinate</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public; its circulation clauses an INSTANCE of continued_readings_general (K5b) · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 381 (patterns root, local only, not public)</p><pre class="src">theorem one_coordinate (μ : ℝ) (X V : ℝ × ℝ) :
+    modeJC μ ((X.1 : ℂ), Complex.I * X.2) ((V.1 : ℂ), Complex.I * V.2) =
+      Complex.I * ((Quarks.Core.Types.Electric.modeJ μ X V : ℝ) : ℂ) ∧
+    planeEmbed (Quarks.Core.Types.Electric.reflect X) = ((X.1 : ℂ), Complex.I ^ 2 * X.2)</pre></div>
+<div class="card" id="c-continued_real_clock"><h4><code>continued_real_clock</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public; its circulation clause an INSTANCE of continued_readings_general (K5a) · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 328 (patterns root, local only, not public)</p><pre class="src">theorem continued_real_clock (μ ω : ℝ) (X V : ℝ × ℝ) :
+    modeJC μ (planeContinue (planeEmbed X)) (planeContinue (planeEmbed V)) =
+      -((Quarks.Core.Types.Electric.modeJ μ X V : ℝ) : ℂ) ∧
+    modeEC μ (ω : ℂ) (planeContinue (planeEmbed X)) (planeContinue (planeEmbed V)) =
+      -((Quarks.Core.Types.Electric.modeE μ ω X V : ℝ) : ℂ)</pre></div>
+<div class="card" id="c-hermitian_real_clock"><h4><code>hermitian_real_clock</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 345 (patterns root, local only, not public)</p><pre class="src">theorem hermitian_real_clock (μ ω : ℝ) (X V : ℝ × ℝ) :
+    modeEH μ ω (planeContinue (planeEmbed X)) (planeContinue (planeEmbed V)) =
+      Quarks.Core.Types.Electric.modeE μ ω X V</pre></div>
+<div class="card" id="c-continued_joint_clock"><h4><code>continued_joint_clock</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 356 (patterns root, local only, not public)</p><pre class="src">theorem continued_joint_clock (μ ω : ℝ) (X V : ℝ × ℝ) :
+    modeJC μ (planeContinue (planeEmbed X)) (planeEmbed V) =
+      Complex.I * ((Quarks.Core.Types.Electric.modeJ μ X V : ℝ) : ℂ) ∧
+    modeEC μ (-Complex.I * ω) (planeContinue (planeEmbed X)) (planeEmbed V) =
+      ((Quarks.Core.Types.Electric.modeE μ ω X V : ℝ) : ℂ)</pre></div>
+<div class="card" id="c-added_direction"><h4><code>added_direction</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 410 (patterns root, local only, not public)</p><pre class="src">theorem added_direction (q y : ℝ) :
+    q + extendedSquare q y = 0 ↔ y^2 = 2*q</pre></div>
+<div class="card" id="c-spectator_readout"><h4><code>spectator_readout</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 424 (patterns root, local only, not public)</p><pre class="src">theorem spectator_readout {X A : Type*} (reverse : X → X) (read : X → A) (x : X) (y : ℝ) :
+    (read ∘ Prod.fst) ((fun (p : X × ℝ) =&gt; (reverse p.1, -p.2)) (x,y)) = read (reverse x)</pre></div>
+<h3 id="cg-34">Point 3.4 · The six readings of the antiparticle</h3>
+<div class="card" id="c-reversal_readings"><h4><code>reversal_readings</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · build-particle-overview&#x27;s draft, CHECK-DRAFT-BUILD-OVERVIEW declaration 11: AGREE, GENERAL; not in the library (its home is the controller&#x27;s call) · <a class="wc" href="../../docs/build-particle-overview/codex_draft/BuildParticleOverview.lean"><code>docs/build-particle-overview/codex_draft/BuildParticleOverview.lean</code></a>, line 268 (index repository, working copy)</p><pre class="src">theorem reversal_readings (μ ω κ q : ℝ) (X V : ℝ × ℝ) (y : ℝ)
+    (hRead : Quarks.Core.H.EL_P5 q κ (circulation μ (X,V))) :
+    let u := (X,V)
+    let e := electricEnergy μ ω u
+    let xI := planeContinue (planeEmbed X)
+    let vI := planeContinue (planeEmbed V)
+    (κ * circulation μ (electricD u) = -q ∧ electricEnergy μ ω (electricD u) = e) ∧
+    ((κ : ℂ) * modeJC μ xI vI = -q ∧ modeEC μ ω xI vI = -(e : ℂ)) ∧
+    ((κ : ℂ) * modeJC μ xI (planeEmbed V) = Complex.I * q ∧
+      modeEC μ (-Complex.I * ω) xI (planeEmbed V) = e) ∧
+    ((κ : ℂ) * modeJC μ xI vI = -q ∧ modeEH μ ω xI vI = e) ∧
+    ((fun p : ElectricMode × ℝ =&gt; (κ * circulation μ p.1, electricEnergy μ ω p.1))
+      (electricD u, -y) = (-q, e))</pre></div>
+<h3 id="cg-35">Point 3.5 · Annihilation as the constraint</h3>
+<div class="card" id="c-signed_content"><h4><code>signed_content</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 533 (patterns root, local only, not public)</p><pre class="src">theorem signed_content {ι : Type*} (p a : ι → ℝ) (e ea : ℝ) :
+    ((∀ j, p j + a j = 0) ∧ e + ea = 2*e) ↔ ((∀ j, a j = -p j) ∧ ea = e)</pre></div>
+<div class="card" id="c-neither_meets_both"><h4><code>neither_meets_both</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 367 (patterns root, local only, not public)</p><pre class="src">theorem neither_meets_both {q E : ℝ} (hq : q ≠ 0) (hE : 0 &lt; E) :
+    ¬ (((q : ℂ) + -(q : ℂ) = 0) ∧ ((E : ℂ) + -(E : ℂ) = 2 * (E : ℂ))) ∧
+    ¬ (((q : ℂ) + Complex.I * (q : ℂ) = 0) ∧ ((E : ℂ) + (E : ℂ) = 2 * (E : ℂ)))</pre></div>
+<h3 id="cg-36">Point 3.6 · A pair&#x27;s amounts of energy and clocks, from conservation</h3>
+<div class="card" id="c-creation_and_annihilation"><h4><code>creation_and_annihilation</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 157 (patterns root, local only, not public)</p><pre class="src">theorem creation_and_annihilation (incoming outgoing B e a : ℝ)
+    (create : incoming = e + a + B) (annihilate : e + a + B = outgoing) :
+    a = incoming - B - e ∧ a = outgoing - B - e ∧ incoming = outgoing</pre></div>
+<div class="card" id="c-clocks_from_e6"><h4><code>clocks_from_e6</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 182 (patterns root, local only, not public)</p><pre class="src">theorem clocks_from_e6 {J e a : ℝ} (hJ : 0 &lt; J) (balance : e+a = 2*e)
+    {ω k ω&#x27; k&#x27; : ℂ} (p : clockEnergy J ω k e) (q : clockEnergy J ω&#x27; k&#x27; a) :
+    a = e ∧ ω*k = ((e/J : ℝ) : ℂ) ∧ ω&#x27;*k&#x27; = ω*k</pre></div>
+<div class="card" id="c-joint_rate_real"><h4><code>joint_rate_real</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 175 (patterns root, local only, not public)</p><pre class="src">theorem joint_rate_real {J : ℝ} (hJ : 0 &lt; J) (w : ℝ) :
+    clockEnergy J (-Complex.I * w) Complex.I (J*w)</pre></div>
+<div class="card" id="c-equivalent_clocks"><h4><code>equivalent_clocks</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 194 (patterns root, local only, not public)</p><pre class="src">theorem equivalent_clocks {ω k ν b : ℂ} (hk : k ≠ 0) (hb : b ≠ 0) :
+    ω*k = ν*b ↔ ∃ z : ℂ, z ≠ 0 ∧ b = z*k ∧ ν = ω/z</pre></div>
+<div class="card" id="c-real_clock_factor"><h4><code>real_clock_factor</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P: standard axioms only; one independent review under the Iron Man protocol and one round of edits (particle-patterns README); patterns root, local only, not public; added in that round of edits · <code>particle-patterns/ParticlePatterns/AntiParity.lean</code>, line 593 (patterns root, local only, not public)</p><pre class="src">theorem real_clock_factor (v r t : ℝ) (hr : 0 &lt; r) :
+    Complex.exp (-Complex.I * ((v : ℂ) / (Complex.I * (r : ℂ))) * (t : ℂ)) =
+        ((Real.exp (-(v / r) * t) : ℝ) : ℂ) ∧
+      ‖Complex.exp (-Complex.I * ((v : ℂ) / (Complex.I * (r : ℂ))) * (t : ℂ))‖ ^ 2 =
+        Real.exp (-2 * (v / r) * t) ∧
+      ‖Complex.exp (-Complex.I * ((v / r * t : ℝ) : ℂ))‖ = 1</pre></div>
+<h3 id="cg-37">Point 3.7 · The run through Granularity and the Collapse</h3>
+<div class="card" id="c-Conservation"><h4><code>Conservation</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · A3 item 5 entering as a hypothesis; patterns root, local only, not public · <code>collapse/collapse-from-observation/CollapseFromObservation/ConservationAxiom.lean</code>, line 65 (patterns root, local only, not public)</p><pre class="src">def Conservation (Occurs : (Fin n → ℂ) → (Fin n → ℂ) → Prop)
+    (Conserved : (Fin n → ℝ) → Prop) : Prop :=
+  ∀ q, Conserved q → ∀ b c, Occurs b c → wtotal q c = wtotal q b</pre></div>
+<div class="card" id="c-collapse_keeps_of_conservation"><h4><code>collapse_keeps_of_conservation</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · first independent review CHECK-LIB-ROLLS-OCCUR-AT (5 December 2026), its wording corrections applied (LEAN-ROLLS-AT-WORDING); held by object-collapse; patterns root, local only, not public · <code>collapse/collapse-from-observation/CollapseFromObservation/ConservationAxiom.lean</code>, line 90 (patterns root, local only, not public)</p><pre class="src">theorem collapse_keeps_of_conservation (passes : Fin n → Prop)
+    (Occurs : (Fin n → ℂ) → (Fin n → ℂ) → Prop) (Conserved : (Fin n → ℝ) → Prop)
+    (hax : Conservation Occurs Conserved) (b : Fin n → ℂ) (hocc : RollsOccurAt passes Occurs b)
+    {q : Fin n → ℝ} (hq : Conserved q) (c : Fin n → ℂ) (hc : Roll passes b c) :
+    wtotal q c = wtotal q b</pre></div>
+<div class="card" id="c-separate_totals_kept"><h4><code>separate_totals_kept</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, local only, not public; no independent review of the module on file · <code>collapse/collapse-from-observation/CollapseFromObservation/TotalsKept.lean</code>, line 187 (patterns root, local only, not public)</p><pre class="src">theorem separate_totals_kept {sp : ℕ} {d : Fin sp → ℕ}
+    (θ : (a : Fin sp) → Fin (d a) → ℝ) (q : (a : Fin sp) → Fin (d a) → ℝ)
+    (x : (a : Fin sp) → Fin (d a) → ℂ) (a : Fin sp) :
+    weightedTotal (q a) (phaseMap (θ a) (x a)) = weightedTotal (q a) (x a)</pre></div>
+<div class="card" id="c-weightedTotal"><h4><code>weightedTotal</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · patterns root, local only, not public · <code>collapse/collapse-from-observation/CollapseFromObservation/TotalsKept.lean</code>, line 154 (patterns root, local only, not public)</p><pre class="src">def weightedTotal (q : Fin n → ℝ) (b : Fin n → ℂ) : ℝ := ∑ j, q j * Complex.normSq (b j)</pre></div>
+<div class="card" id="c-kept_totals_allow_absence"><h4><code>kept_totals_allow_absence</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · GeneralBatch1, section ANTI, as corrected (fix 4, 5 December 2026): compiled in the patterns root, exit 0, standard axioms only; CHECK-DRAFT-GENERAL-BATCH-1 declaration 12: AGREE AFTER CORRECTION (D6; applied); not yet frozen or placed; card OC-2, held by object-collapse; register R332 · <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>docs/general-batch-1/codex_draft/GeneralBatch1.lean</code></a>, line 245 (index repository, working copy)</p><pre class="src">theorem kept_totals_allow_absence {n : ℕ} (q : Fin n → ℝ) (b : Fin n → ℂ)
+    (hZero : ∑ j, q j * Complex.normSq (b j) = 0) :
+    CollapseFromObservation.TotalsKept.weightedTotal q b =
+      CollapseFromObservation.TotalsKept.weightedTotal q 0</pre></div>
+<div class="card" id="c-pair_absence_test"><h4><code>pair_absence_test</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · GeneralBatch1, section ANTI, as corrected (fix 4, 5 December 2026): compiled in the patterns root, exit 0, standard axioms only; CHECK-DRAFT-GENERAL-BATCH-1 declaration 16: AGREE; not yet frozen or placed; an INSTANCE of kept_totals_allow_absence, stated as signed_total_allows_pair_absence (KB3) · <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>docs/general-batch-1/codex_draft/GeneralBatch1.lean</code></a>, line 336 (index repository, working copy)</p><pre class="src">theorem pair_absence_test :
+    CollapseFromObservation.TotalsKept.weightedTotal (n := 2) ![1, -1] ![1, 1] =
+      CollapseFromObservation.TotalsKept.weightedTotal (n := 2) ![1, -1] ![0, 0]</pre></div>
+<div class="card" id="c-signed_total_allows_pair_absence"><h4><code>signed_total_allows_pair_absence</code></h4><p class="gl">theorem · <span class="pill sp">SPECIFIC</span> · patterns root, local only, not public; no independent review of the module on file; two modes: an INSTANCE of kept_totals_allow_absence (KB3), which replaces it (proof gate 9) · <code>collapse/collapse-from-observation/CollapseFromObservation/TotalsKept.lean</code>, line 288 (patterns root, local only, not public)</p><pre class="src">theorem signed_total_allows_pair_absence :
+    weightedTotal (n := 2) ![1, -1] ![1, 1] = weightedTotal (n := 2) ![1, -1] ![0, 0]</pre></div>
+<div class="card" id="c-empty_output_requires_empty_input"><h4><code>empty_output_requires_empty_input</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 664 (patterns root, local only, not public)</p><pre class="src">theorem empty_output_requires_empty_input {P O F : Type} {stock : Finset P}
+    {X Y : Block → Type} [∀ i, AddCommGroup (Y i)]
+    {r : Routes stock X} {opened ends} {ev : Decay.Event (fun i =&gt; Y i → ℂ) O F}
+    {T z g test boundary assemble D θ o}
+    (accept : Accepted r opened ends ev T z g test boundary assemble D θ o)
+    (i : Block) (f : F) (empty : assemble (ev.output T z o) i f = 0) : z i f = 0</pre></div>
+<div class="card" id="c-light_label_every_frame"><h4><code>light_label_every_frame</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 676 (patterns root, local only, not public)</p><pre class="src">theorem light_label_every_frame {P O F : Type} {stock : Finset P}
+    {X Y : Decay.Block → Type} [∀ i, AddCommGroup (Y i)]
+    {r : Defined.Routes stock X} {opened ends} {ev : Decay.Event (fun i =&gt; Y i → ℂ) O F}
+    {T z g test boundary D θ o}
+    (accept : Defined.Accepted r opened ends ev T z g test boundary
+      (fun y i f x =&gt; ∑ j, y.daughter j i f x) D θ o)
+    (i : Decay.Block) (empty : ∀ j f, (ev.output T z o).daughter j i f = 0) (f : F) :
+    z i f = 0</pre></div>
+<div class="card" id="c-creation_sum"><h4><code>creation_sum</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 691 (patterns root, local only, not public)</p><pre class="src">theorem creation_sum {P O F : Type} {stock : Finset P}
+    {X Y : Decay.Block → Type} [∀ i, AddCommGroup (Y i)]
+    {r : Defined.Routes stock X} {opened ends} {ev : Decay.Event (fun i =&gt; Y i → ℂ) O F}
+    {T z g test boundary D θ o}
+    (accept : Defined.Accepted r opened ends ev T z g test boundary
+      (fun y i f x =&gt; ∑ j, y.daughter j i f x) D θ o)
+    (i : Decay.Block) (f : F) (light : z i f = 0) (x : Y i) :
+    ∑ j, (ev.output T z o).daughter j i f x = 0</pre></div>
+<div class="card" id="c-squares_or_amplitudes"><h4><code>squares_or_amplitudes</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 601 (patterns root, local only, not public)</p><pre class="src">theorem squares_or_amplitudes {z u : ℂ} (hz : z ≠ 0) :
+    (z ^ 2 + (u * z) ^ 2 = 0 ↔ u = Complex.I ∨ u = -Complex.I) ∧
+    (z + u * z = 0 ↔ u = -1) ∧ ¬ (z ^ 2 + (u * z) ^ 2 = 0 ∧ z + u * z = 0)</pre></div>
+<div class="card" id="c-odd_partner_sum"><h4><code>odd_partner_sum</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 635 (patterns root, local only, not public)</p><pre class="src">theorem odd_partner_sum {E : Type*} [AddCommGroup E] [Module ℂ E] (p q : ℕ)
+    (odd : Odd (p + q)) (P Q : E → ℂ)
+    (homP : ∀ (a : ℂ) z, P (a • z) = a ^ p * conj a ^ q * P z)
+    (homQ : ∀ (a : ℂ) z, Q (a • z) = a ^ q * conj a ^ p * Q z)
+    (sum : ∀ z, P z + Q z = 0) (z : E) : P z = 0</pre></div>
+<div class="card" id="c-control_half"><h4><code>control_half</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public; a counterexample over every n (a non-implication) · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 903 (patterns root, local only, not public)</p><pre class="src">theorem control_half (n : ℕ) (test : Decay.DomainTest) (o : Fin 2) :
+    Defined.odds (accepted n Complex.I (fun _ =&gt; True) test) bins id o = 1 / 2</pre></div>
+<h3 id="cg-38">Point 3.8 · The pair&#x27;s parity</h3>
+<div class="card" id="c-mirror_square"><h4><code>mirror_square</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P: standard axioms only; one independent review under the Iron Man protocol and one round of edits (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParity.lean</code>, line 48 (patterns root, local only, not public)</p><pre class="src">theorem mirror_square (l : ℕ) (G : V →ₗ[ℂ] V) (hG : Function.Involutive G) :
+    ANTIP.mirrorSquare l (mirror l G)</pre></div>
+<div class="card" id="c-s4_reversal_on_mturn"><h4><code>s4_reversal_on_mturn</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P: standard axioms only; one independent review under the Iron Man protocol and one round of edits (particle-patterns README); patterns root, local only, not public; added in that round of edits · <code>particle-patterns/ParticlePatterns/AntiParity.lean</code>, line 546 (patterns root, local only, not public)</p><pre class="src">theorem s4_reversal_on_mturn {T : Type*} [AddCommGroup T] [Module ℂ T]
+    (c : Reversal.ColourAction) (f : Reversal.FlavourAction) (w : Reversal.Whole T I G D)
+    (l : ℕ) (M : T →ₗ[ℂ] T) (square : ANTIP.mirrorSquare l M) {η : ℂ}
+    (hv : w.spin ≠ 0) (he : M w.spin = η • w.spin) :
+    M (Reversal.reverse c f w).spin = η • (Reversal.reverse c f w).spin ∧
+      η * η = (-1 : ℂ) ^ l</pre></div>
+<div class="card" id="c-readings"><h4><code>readings</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 37 (patterns root, local only, not public)</p><pre class="src">theorem readings (h : Harmonic) :
+    pairProduct .wave h = 1 ∧ pairProduct .mirror h = (-1 : ℂ) ^ h.degree</pre></div>
+<div class="card" id="c-phase_on_wave"><h4><code>phase_on_wave</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 43 (patterns root, local only, not public)</p><pre class="src">theorem phase_on_wave {V : Type*} [AddCommGroup V] [Module ℂ V]
+    (M : V →ₗ[ℂ] V) {v : V} {η u : ℂ} (hv : v ≠ 0) (hu : u ≠ 0)
+    (he : M v = η • v) (hs : η = 1 ∨ η = -1) :
+    u • v ≠ 0 ∧ M (u • v) = η • (u • v) ∧ η * η = 1</pre></div>
+<div class="card" id="c-odd_pair_orbital"><h4><code>odd_pair_orbital</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 62 (patterns root, local only, not public)</p><pre class="src">theorem odd_pair_orbital (h : Harmonic) (odd : Odd h.degree) (L : ℕ) (P : ℂ) :
+    (orbitalReading L (pairProduct .wave h) P ↔ P = (-1 : ℂ) ^ L) ∧
+    (orbitalReading L (pairProduct .mirror h) P ↔ P = -((-1 : ℂ) ^ L))</pre></div>
+<div class="card" id="c-odd_ground_verdict"><h4><code>odd_ground_verdict</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public; an INSTANCE (L = 0) of odd_pair_orbital · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 78 (patterns root, local only, not public)</p><pre class="src">theorem odd_ground_verdict (h : Harmonic) (odd : Odd h.degree) (p : Placement) :
+    orbitalReading 0 (pairProduct p h) (-1) ↔ p = .mirror</pre></div>
+<div class="card" id="c-ratio_and_no_preference_give_odd"><h4><code>ratio_and_no_preference_give_odd</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · TPP-1: lake build and leanchecker exit 0, standard axioms only; no independent review on file; patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/TwoPhotonParity.lean</code>, line 288 (patterns root, local only, not public)</p><pre class="src">theorem ratio_and_no_preference_give_odd (T : Arr) (h : ℝ)
+    (hrot : R (π / 2) * T * (R (π / 2))ᵀ = T) (hh : h ≠ 0)
+    (hratio : N h T (π / 2) 0 &gt; N h T 0 0)
+    (hmirror : ∀ Δ : ℝ, N h T Δ 0 = N h T (-Δ) 0)
+    (hσ : (joint T σ₂ 1).re = 0) :
+    (∃ c : ℂ, T = c • J) ∧ S * T * Sᵀ = -T</pre></div>
+<h3 id="cg-39">Point 3.9 · A boundary between matter and antimatter</h3>
+<div class="card" id="c-common_base_side"><h4><code>common_base_side</code></h4><p class="gl">theorem · <span class="pill np">PROVED, REVIEWED, NOT PUBLIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 249 (patterns root, local only, not public)</p><pre class="src">theorem common_base_side {X S : Type*} (side : X → S) {p a : X} (same : p = a) :
+    side p = side a</pre></div>
+<div class="card" id="c-own_length_surface_of_every_observer"><h4><code>own_length_surface_of_every_observer</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · Document 10&#x27;s own Lean; REV-9 and REV-10, their corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L678"><code>Proofs/General/CausalBoundary.lean</code>, line 678</a> (lean-proofs)</p><pre class="src">theorem own_length_surface_of_every_observer {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (S : Setting) (f : ℝ × E → ℝ) (T Min R : ℝ) (hR : 0 &lt; R) :
+    -- (i) the lengths of the amount inside, read by `P` and by the observers on the surface
+    (∀ p x : E, 0 &lt; f (T, p) → 0 &lt; f (T, x) →
+      lengthOf S (Min / f (T, p)) =
+        lengthOf S (Min / f (T, x)) * Real.exp (-(Real.log (f (T, p)) - Real.log (f (T, x))))) ∧
+    -- (i) with the clock step on a path from the surface (`x a`) to the observer (`x b`)
+    (∀ (g : ℝ × E → E →L[ℝ] ℝ) (x x&#x27; : ℝ → E) (a b : ℝ),
+      (∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s) →
+      (∀ s ∈ Set.uIcc a b,
+        HasFDerivAt (fun y =&gt; f (T, y)) ((1 / S.c ^ 2) • g (T, x s)) (x s)) →
+      (∀ s ∈ Set.uIcc a b, 0 &lt; f (T, x s)) →
+      ContinuousOn (fun s =&gt; g (T, x s) (x&#x27; s) / (S.c ^ 2 * f (T, x s))) (Set.uIcc a b) →
+      Real.log (f (T, x b)) - Real.log (f (T, x a)) =
+          ∫ s in a..b, g (T, x s) (x&#x27; s) / (S.c ^ 2 * f (T, x s)) ∧
+        lengthOf S (Min / f (T, x b)) = lengthOf S (Min / f (T, x a)) *
+          Real.exp (-∫ s in a..b, g (T, x s) (x&#x27; s) / (S.c ^ 2 * f (T, x s)))) ∧
+    -- (ii) the law each observer writes, on the surface
+    (∀ (x : E) (abar : ℝ), 0 &lt; f (T, x) → abar * R ^ 2 = S.G * Min / f (T, x) →
+      lengthOf S (Min / f (T, x)) / R = 2 * abar * R / S.c ^ 2) ∧
+    -- (iii) one condition on a finite value of the integral between the observer and the surface
+    (0 &lt; Min → ∀ p x : E, 0 &lt; f (T, p) → 0 &lt; f (T, x) →
+      (R ≤ lengthOf S (Min / f (T, p)) ↔
+        Real.log (f (T, p)) - Real.log (f (T, x)) ≤ Real.log (lengthOf S (Min / f (T, x)) / R))) ∧
+    -- (iv) the same clock rate, the same condition; different clock rates, no shared surface
+    (∀ p q : E, f (T, p) = f (T, q) →
+      (R ≤ lengthOf S (Min / f (T, p)) ↔ R ≤ lengthOf S (Min / f (T, q)))) ∧
+    (Min ≠ 0 → ∀ p q : E, R = lengthOf S (Min / f (T, p)) → R = lengthOf S (Min / f (T, q)) →
+      f (T, p) = f (T, q)) ∧
+    -- (v) the deeper observer&#x27;s set holds the other&#x27;s
+    (0 ≤ Min → ∀ p q : E, 0 &lt; f (T, q) → f (T, q) ≤ f (T, p) →
+      R ≤ lengthOf S (Min / f (T, p)) → R ≤ lengthOf S (Min / f (T, q))) ∧
+    -- (vi) the observer at infinite distance; and one observer&#x27;s unit laid over the radius
+    (∀ a : E, f (T, a) = 1 → (R ≤ lengthOf S (Min / f (T, a)) ↔ R ≤ 2 * S.G * Min / S.c ^ 2)) ∧
+    (∀ p : E, 0 &lt; f (T, p) →
+      (R / f (T, p) ≤ lengthOf S (Min / f (T, p)) ↔ R ≤ 2 * S.G * Min / S.c ^ 2))</pre></div>
+<div class="card" id="c-boundary_example"><h4><code>boundary_example</code></h4><p class="gl">theorem · <span class="pill sp">SPECIFIC</span> · ANTI-P2: standard axioms only; one independent review under the Iron Man protocol, its 16 findings applied in one round (particle-patterns README); patterns root, local only, not public; a number from the older relativity pages; replaced by Document 11&#x27;s general statements · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 244 (patterns root, local only, not public)</p><pre class="src">theorem boundary_example :
+    (1-(1000:ℚ)/200)/(1-1000/1100) = -44 ∧ 1-(1000:ℚ)/1000 = 0</pre></div>
+<h3 id="cg-310">Point 3.10 · Room for baryon number, isospin and signed flavour</h3>
+<div class="card" id="c-oscillator_invariants"><h4><code>oscillator_invariants</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · public, particle-reconstruction-lean-proofs; reviewed (plan/PROOFS.json) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Electric.lean#L66"><code>Patterns/Analysis/Electric.lean</code>, line 66</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem oscillator_invariants (μ ω : ℝ) {X₁ X₂ V₁ V₂ : ℝ → ℝ}
+    (h1 : ∀ t, HasDerivAt X₁ (V₁ t) t) (h2 : ∀ t, HasDerivAt X₂ (V₂ t) t)
+    (h3 : ∀ t, HasDerivAt V₁ (-ω ^ 2 * X₁ t) t) (h4 : ∀ t, HasDerivAt V₂ (-ω ^ 2 * X₂ t) t)
+    (t : ℝ) :
+    HasDerivAt (fun t =&gt; modeJ μ (X₁ t, X₂ t) (V₁ t, V₂ t)) 0 t ∧
+      HasDerivAt (fun t =&gt; modeEnergy μ ω (X₁ t, X₂ t) (V₁ t, V₂ t)) 0 t</pre></div>
+<div class="card" id="c-circular_witness"><h4><code>circular_witness</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · public, particle-reconstruction-lean-proofs; reviewed (plan/PROOFS.json) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L95"><code>Patterns/Finite/Algebra.lean</code>, line 95</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem circular_witness (κ μ ω q : ℝ) (hk : 0 &lt; κ) (hm : 0 &lt; μ) (hw : 0 &lt; ω) :
+    let r := Real.sqrt (|q| / (κ * μ * ω))
+    κ * modeJ μ ω r r = |q|</pre></div>
+<div class="card" id="c-E_VAR_phase"><h4><code>Pilot.Closed.E_VAR_phase</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · public, particle-reconstruction-lean-proofs; no independent review on file (plan/PROOFS.json); one mode under the coupling · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Pilot/R/Charge.lean#L131"><code>Pilot/R/Charge.lean</code>, line 131</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem Pilot.Closed.E_VAR_phase : Pilot.Faithful.E_VAR_phase</pre></div>
+<div class="card" id="c-modal_room_general"><h4><code>modal_room_general</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · GeneralBatch1, section ANTI, as corrected (fix 4, 5 December 2026): compiled in the patterns root, exit 0, standard axioms only; CHECK-DRAFT-GENERAL-BATCH-1 declaration 13: AGREE AFTER CORRECTION (D7, the identification AS-P11 named; applied); not yet frozen or placed; card C3 · <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>docs/general-batch-1/codex_draft/GeneralBatch1.lean</code></a>, line 261 (index repository, working copy)</p><pre class="src">theorem modal_room_general {W : Type*} {k : ℕ} (c : W → Fin k → ℤ) (Q : W → ℤ)
+    (ω : Fin (k+1) → ℝ) {μ Jstar κ e : ℝ} (hμ : 0 &lt; μ) (hω : ∀ i, 0 &lt; ω i)
+    (_hstar : 0 &lt; Jstar) (cal : κ * Jstar = e/2) :
+    ∃ (J A B : W → Fin (k+1) → ℝ), ∀ w,
+      J w 0 = Jstar * ((2 * Q w - ∑ i, c w i : ℤ) : ℝ) ∧
+      (∀ i, J w i.succ = Jstar * (c w i : ℝ)) ∧ κ * (∑ i, J w i) = e * (Q w : ℝ) ∧
+      ∀ i, |B w i| = |A w i| ∧ modeJ μ (ω i) (A w i) (B w i) = J w i ∧
+        modeE μ (ω i) (A w i) (B w i) = ω i * |J w i| ∧
+        modeJ μ (ω i) (A w i) (-(B w i)) = -(J w i) ∧
+        modeE μ (ω i) (A w i) (-(B w i)) = modeE μ (ω i) (A w i) (B w i)</pre></div>
+<div class="card" id="c-roster_room"><h4><code>roster_room</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · GeneralBatch1, section ANTI, as corrected (fix 4, 5 December 2026): compiled in the patterns root, exit 0, standard axioms only; CHECK-DRAFT-GENERAL-BATCH-1 declaration 17: AGREE AFTER CORRECTION (D8, a label; applied); not yet frozen or placed; an INSTANCE of modal_room_general on the 41 listed rows: a constraint check · <a class="wc" href="../../docs/general-batch-1/codex_draft/GeneralBatch1.lean"><code>docs/general-batch-1/codex_draft/GeneralBatch1.lean</code></a>, line 349 (index repository, working copy)</p><pre class="src">theorem roster_room (ω : Fin 5 → ℝ) {μ Jstar κ e : ℝ} (hμ : 0 &lt; μ)
+    (hω : ∀ j, 0 &lt; ω j) (hs : 0 &lt; Jstar) (cal : κ * Jstar = e/2) :
+    let row := fun w : Fin Patterns.Finite.Roster.roster.length =&gt; Patterns.Finite.Roster.roster.get w
+    let labels := fun w (i : Fin 4) =&gt; (row w).r[i.val+1]?.getD 0
+    ∃ J A B : Fin Patterns.Finite.Roster.roster.length → Fin 5 → ℝ, ∀ w,
+      J w 0 = Jstar * ((2 * (row w).q - ∑ i, labels w i : ℤ) : ℝ) ∧
+      (∀ i, J w i.succ = Jstar * (labels w i : ℝ)) ∧
+      κ * (∑ i, J w i) = e * ((row w).q : ℝ) ∧
+      ∀ i, |B w i| = |A w i| ∧ modeJ μ (ω i) (A w i) (B w i) = J w i ∧
+        modeE μ (ω i) (A w i) (B w i) = ω i * |J w i| ∧
+        modeJ μ (ω i) (A w i) (-(B w i)) = -(J w i) ∧
+        modeE μ (ω i) (A w i) (-(B w i)) = modeE μ (ω i) (A w i) (B w i)</pre></div>
+<h3 id="cg-311">Point 3.11 · How the decision would be made</h3>
+<div class="card" id="c-existing_readings_carry_iff"><h4><code>existing_readings_carry_iff</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · attr-standing-waves&#x27; draft of 4 December 2026, checked (AGREE); not yet frozen or placed; held by attr-standing-waves (C5) · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 230 (index repository, working copy)</p><pre class="src">theorem existing_readings_carry_iff {H B V : Type*} (R : H → B) (Y : H → V) :
+    ((∃ b : range R → V, Y = b ∘ rangeFactorization R) ↔ Function.FactorsThrough Y R) ∧
+    ((∃ b : B → V, Y = b ∘ R) ↔ Function.FactorsThrough Y R ∧ Nonempty (B → V)) ∧
+    (∀ _hTarget : Nonempty V, (∃ b : B → V, Y = b ∘ R) ↔ Function.FactorsThrough Y R)</pre></div>
+<div class="card" id="c-separating_pair_iff"><h4><code>separating_pair_iff</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · attr-standing-waves&#x27; draft of 4 December 2026, checked (AGREE); not yet frozen or placed; held by attr-standing-waves (C5) · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 252 (index repository, working copy)</p><pre class="src">theorem separating_pair_iff {H B V : Type*} (R : H → B) (Y : H → V) :
+    (¬ ∃ b : range R → V, Y = b ∘ rangeFactorization R) ↔
+      ∃ h h&#x27;, R h = R h&#x27; ∧ Y h ≠ Y h&#x27;</pre></div>
+</section>
+</main></body></html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The fundamental units of distance and velocity</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-bar{fill:var(--plane-line);opacity:.75}
+.sv-odds{fill:none;stroke:var(--accent);stroke-width:1.6}
+.sv-curve{fill:none;stroke:var(--accent);stroke-width:2.2}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-b{font-weight:700}
+.sv-c0{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 4}
+.sv-c1{stroke:var(--accent);stroke-width:2}
+.sv-arrow{stroke:var(--minus);stroke-width:2.4}
+.sv-head{fill:var(--minus)}
+.sv-contour{fill:none;stroke:var(--plane-line);stroke-width:1.1}
+.sv-body{fill:var(--ink2)}
+.sv-wave{fill:var(--accent);opacity:.16}
+.sv-wave-c{fill:var(--ink2)}
+.sv-dot{fill:var(--minus)}
+.sv-bell{fill:none;stroke:var(--accent);stroke-width:2}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box2.sv-open{fill:var(--open-bg);stroke:var(--open);stroke-dasharray:6 4}
+.sv-box3{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-link.sv-dash{stroke:var(--open);stroke-dasharray:6 5}
+.sv-hist{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.sv-hist.sv-new{stroke:var(--accent);stroke-width:2.4}
+.sv-hist.sv-gone{stroke:var(--minus);stroke-width:1.4;stroke-dasharray:4 4;opacity:.75}
+.sv-zone{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;stroke-dasharray:6 4}
+.sv-flash{fill:var(--accent);opacity:0}
+.sv-dial{fill:none;stroke:var(--plane-line);stroke-width:10;stroke-linecap:round}
+.sv-needle{stroke:var(--minus);stroke-width:3;stroke-linecap:round}
+.sv-im{fill:none;stroke:var(--open);stroke-width:2.2;stroke-dasharray:7 5}
+@keyframes cvflash{0%,30%{opacity:0}40%{opacity:.55}70%{opacity:.25}100%{opacity:0}}
+@keyframes cvswap{0%,35%{opacity:.18}55%,100%{opacity:1}}
+@keyframes cvshow{0%,35%{opacity:1}55%,100%{opacity:0}}
+@keyframes cvneedle{0%{transform:rotate(-80deg)}50%{transform:rotate(78deg)}100%{transform:rotate(-80deg)}}
+.cv-flash{animation:cvflash 4s ease-in-out infinite}
+.cv-old{animation:cvswap 6s ease-in-out infinite alternate}
+.cv-newh{animation:cvshow 6s ease-in-out infinite alternate}
+.cv-needle{transform-box:view-box;transform-origin:220px 190px;animation:cvneedle 7s ease-in-out infinite}
+.sv-ruler{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-ruler2{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.4}
+.sv-energy{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4}
+.sv-tick{stroke:var(--ink2);stroke-width:1.2}
+.sv-line{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-pick{fill:var(--minus)}
+.sv-orbit{stroke:var(--accent);stroke-width:2.2;fill:none}
+.sv-light{stroke:var(--open);stroke-width:2.4;fill:none}
+.sv-mode{fill:none;stroke:var(--accent);stroke-width:2}
+.sv-mode2{fill:none;stroke:var(--minus);stroke-width:2;stroke-dasharray:6 4}
+@keyframes udscale{0%,15%{transform:scaleX(1)}45%,60%{transform:scaleX(1.8)}90%,100%{transform:scaleX(1)}}
+@keyframes udshrink{0%,15%{transform:scaleX(1)}45%,60%{transform:scaleX(.5556)}90%,100%{transform:scaleX(1)}}
+@keyframes udgrow{0%,15%{transform:scale(1)}45%,60%{transform:scale(1.8)}90%,100%{transform:scale(1)}}
+@keyframes udfade{0%,15%{opacity:1}30%,75%{opacity:.25}90%,100%{opacity:1}}
+@keyframes udpulse{0%,100%{opacity:.25}50%{opacity:1}}
+.ud-scale{transform-box:fill-box;transform-origin:left center;animation:udscale 8s ease-in-out infinite}
+.ud-shrink{transform-box:fill-box;transform-origin:left center;animation:udshrink 8s ease-in-out infinite}
+.ud-grow{transform-box:fill-box;transform-origin:center;animation:udgrow 8s ease-in-out infinite}
+.ud-pulse{animation:udpulse 3s ease-in-out infinite}
+@keyframes udrun{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(240px)}}
+.ud-run1{animation:udrun 3s linear infinite}
+.ud-run2{animation:udrun 5s linear infinite}
+.thought{background:var(--surface);border:2px dashed var(--open);border-radius:6px;padding:12px 18px;margin:14px 0}
+.thought .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:31%}
+#s5-table th:nth-child(3){width:24%}
+#s5-table th:nth-child(4){width:20%}
+#s5-table code{font-size:12px}
+.quote{font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<section id="s4">
+<h2>4 · The Lean proof chain</h2>
+<p class="small">Each point's Lean, in short: the called statements (green edge) and this document's own cards (amber edge). Inputs are what Lean takes as hypotheses; outputs are what it proves. The full cards, with their gate lines, are in <a href="#appxD">Appendix D</a>; the statements on file, character for character, in <a href="#appxC">Appendix C</a>.</p>
+
+<div class="fn-card called" id="c4-1"><h4>4.1 No comparison says what small is: called (FUND-1)</h4><dl>
+<dt>Definitions</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L126"><code>World.atUnits</code></a> (the change of units); <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L222"><code>Ratio.number</code></a> (a pure number as a row).</dd>
+<dt><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L262"><code>ratio_partner</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L267"><code>ratios_force_iff_constant</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L547"><code>no_ratio_forces_unit</code></a></dt><dd><i>Inputs:</i> any rows : ι → Ratio, any allowed set, a world p meeting them, a triple u (or a reading r and a value y). <i>Outputs:</i> a partner at u reading every row as p; forced exactly when constant in u; no reading of a unit forced. <i>Pseudo code:</i> <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L216"><code>ratio_invariant</code></a> and <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L138"><code>forms_at_units</code></a> give <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L256"><code>ratios_at_any_units</code></a>; the partner is p.atUnits u.</dd>
+</dl></div>
+
+<div class="fn-card called" id="c4-2"><h4>4.2 Anchors are anchors: called (FUND-1)</h4><dl>
+<dt><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L31"><code>reaches_underived</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L41"><code>derivation_terminates</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L58"><code>no_reachable_underived_infinite_chain</code></a></dt><dd>Any relation R; accessibility or well-foundedness. Outputs: an underived input below x; no infinite descent; or an infinite descent where nothing reachable is underived.</dd>
+<dt><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L289"><code>dimensional_derivation_has_anchor</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L318"><code>distinguishing_input_is_observation</code></a></dt><dd><i>Inputs:</i> R well founded, claims, leaves true at p, sound steps, a root that fixes value(units), a triple u with a different value; for the second, SCOPE (<code>kinds</code>). <i>Output:</i> a reachable underived input true at p and false at p.atUnits u; on SCOPE, an observation. <i>Pseudo code:</i> well-founded induction on the failure in the rescaled world.</dd>
+</dl></div>
+
+<div class="fn-card called" id="c4-3"><h4>4.3 Three anchors: called (FUND-1, MIN-1, SPEED-2)</h4><dl>
+<dt><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L449"><code>unique_units</code></a></dt><dd><i>Inputs:</i> a channel r, φ &gt; 0, positive readings y of the three anchors. <i>Output:</i> exactly one triple with those readings. <i>Pseudo code:</i> <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Units.lean#L36"><code>classify</code></a> fixes the triple up to L; the channel's inverse fixes L (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L441"><code>calibrated_units</code></a>).</dd>
+<dt><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L524"><code>fundamental_of_rescaling</code></a></dt><dd><i>Inputs:</i> a class closed under a change of units, a channel, φ &gt; 0, a member p. <i>Output:</i> enough, needed and independent. <i>Pseudo code:</i> enough from <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L449"><code>unique_units</code></a>; needed from the orbit <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Units.lean#L55"><code>scale_orbit</code></a> (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L495"><code>without_action</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L500"><code>without_speed</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L504"><code>without_vibration</code></a>); independent from <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L467"><code>replace_anchor</code></a>.</dd>
+</dl></div>
+
+<div class="fn-card called" id="c4-4"><h4>4.4 Time is just distance: a definition and a substitution (no new card)</h4><dl>
+<dt>Called</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Units.lean#L36"><code>classify</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L441"><code>calibrated_units</code></a> (T<sub>0</sub> = L<sub>0</sub>/C); the general SA-6 with <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1111"><code>light_path</code></a> (the ratio C·f/√h(u, u)); <code>collapse-minimum-step</code>'s <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Pairing.lean#L204"><code>ms26</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Pairing.lean#L219"><code>euclidean_step</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Pairing.lean#L232"><code>pure_time</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Geometric.lean#L243"><code>axis_separation</code></a>.</dd>
+<dt>No card</dt><dd>The ratio of 3.4 is DERIVE-UNITS-A2's step 3, a substitution; card U-1 (iii) is not written.</dd>
+</dl></div>
+
+<div class="fn-card called" id="c4-5"><h4>4.5 Speed in the unit C: called (SPEED-2; SR-1; <code>collapse-velocity</code>'s V-2)</h4><dl>
+<dt>Called</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L29"><code>speed_coordinate</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L38"><code>zero_in_frame</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L68"><code>unit_orbit</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L43"><code>rescale_reading</code></a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L177"><code>finite_energy_domain</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L199"><code>finite_speed_supremum</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L213"><code>energy_tendsto_at_edge</code></a> with SR-1 in place of the clock IP3 (V-2, a substitution); <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L697"><code>invariant_speed_only</code></a>.</dd>
+</dl></div>
+
+<div class="fn-card" id="c4-6"><h4>4.6 Whose units: U-1R, placed; U-1 not written</h4><dl>
+<dt>U-1 <code>anchors_in_every_observers_units</code>: NOT WRITTEN</dt><dd>Its (i) is <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L449"><code>unique_units</code></a> with O's readings; (ii) the identity below with <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L1099"><code>planck_fixes_scale</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L1082"><code>scale_closed_by_unmarked</code></a> and <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>moving_observer_reads</code></a>; (iii) the general SA-6 with <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1111"><code>light_path</code></a>; (iv) <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a> and <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L747"><code>carrier_at_place</code></a>. Its test (f = 1, γ = 1, Γ = 1 return O's units as A's) is a substitution into those.</dd>
+<dt>U-1R <code>one_rate_iff_equal_work</code>, ten statements, placed</dt><dd><i>Inputs:</i> a real normed space of places; f, μ<sub>1</sub>, μ<sub>2</sub>; work readings W<sub>1</sub>, W<sub>2</sub>; a path x with velocity x′ on [a, b]; c; the balance of each make, HasFDerivAt (f·μ<sub>i</sub>) ((f·μ<sub>i</sub>/c²)•W<sub>i</sub>); f, μ<sub>i</sub> &gt; 0 on the path; the work along the path continuous. <i>Outputs:</i> (a) <code class="np">log_entry_ratio_hasDerivAt</code>, <code class="np">log_entry_ratio_eq</code>; (b) <code class="np">make_ratio_along_path</code>; (c) <code class="np">one_rate_iff_work_difference_integral_zero</code>; (d) <code class="np">balance_for_every_ratio_anySpace</code>; (a′) <code class="np">same_holding_iff_ratio_stationary</code>; (c′) <code class="np">same_holding_on_connected_iff</code>; (e) <code class="np">mode_ratio_same_iff</code>; (f) <code class="np">action_same_in_A_units</code> and its converse <code class="np">energy_factor_from_action</code>. <i>Pseudo code:</i> (b) <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Base.lean#L39"><code>log_ratio_eq_integral</code></a> once per make, the integral of a difference, the logarithm of a quotient; (c) the exponential of the logarithm; (d) the derivative of a product; (a′), (c′) the derivative of the logarithm, and a function with zero derivative on an open connected set is constant; (e), (f) the algebra of fractions. <i>Test:</i> μ<sub>1</sub> = μ<sub>2</sub>·constant returns w<sub>1</sub> = w<sub>2</sub> and the ratio constant; μ<sub>2</sub> constant (the make inst) returns the clock step for μ<sub>1</sub>'s own clock rate. Full card: <a href="#appxD-U1R">Appendix D</a>.</dd>
+<dt>Called</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330"><code>clockStep_from_conservation</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L747"><code>carrier_at_place</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>moving_observer_reads</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Circumstances.lean#L419"><code>fixed_amount_conserved_iff_fdr_zero</code></a>, <code class="np">warped_countermodel</code>.</dd>
+</dl></div>
+
+<div class="fn-card" id="c4-7"><h4>4.7 What cannot be forced, and what would fix it: called; U-3 to come; U-2 a call</h4><dl>
+<dt>Called</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L90"><code>dispersion_dilate</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L281"><code>separate_forms_any_speed</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L563"><code>move_logs_agrees</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L148"><code>dilate_onFile</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L153"><code>dilate_readings</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L169"><code>onFile_any_tagged_size</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/Identification.lean#L127"><code>speed_not_forced</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L609"><code>ledger_cannot_force_speed</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L178"><code>onFile_no_tagged_pair</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L378"><code>moving_family</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L515"><code>update_keeps_step</code></a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L45"><code>tagged_pair_iff</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L61"><code>line_and_circle_inverses</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L80"><code>pair_bounds</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L212"><code>one_speed_product_iff</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L239"><code>whole_equation_forces</code></a>.</dd>
+<dt id="card-U-3">U-3 <a class="tcl" href="#card-U-3"><code>equation_part_forces_no_speed</code></a> <span class="pill tc">TO COME</span></dt><dd><i>Inputs:</i> C &gt; 0; any v with every v<sub>s</sub> &gt; 0 and some v<sub>s</sub> ≠ C; any <code>lap</code> with lap s 0 z = 0. <i>Output:</i> the zero wave meets the equation part of <code>WholeWaveEquation</code> at v, and <code>OneSpeedProduct C v</code> fails. <i>Pseudo code:</i> 1 simplification with the hypothesis on <code>lap</code> (as in <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L304"><code>pde_conjunct_idle</code></a>); 2 <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L212"><code>one_speed_product_iff</code></a>. <i>Test:</i> v = <code>electricDouble C</code> returns <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L304"><code>pde_conjunct_idle</code></a>. Pure mathematics. Full card: <a href="#appxD-U3">Appendix D</a>.</dd>
+<dt id="card-U-2">U-2 <code>internal_speed_from_least_steps</code>: a call, not a card</dt><dd>The derivation of a3 (DERIVE-ISPEED, checked) found that U-2 outputs nothing beyond <code>object-granularity</code>'s cards c5-1 <a class="wc" href="../../freeze_cores/Round3_IspeedCore.lean"><code>internal_readInside</code></a> and c5-2 <a class="wc" href="../../freeze_cores/Round3_IspeedCore.lean"><code>one_direction_least</code></a>, <a class="wc" href="../../freeze_cores/Round3_IspeedCore.lean"><code>one_direction_attained</code></a> (frozen) and a substitution: the ratio is C on a space exactly when d<sub>a</sub> = C, and “every ratio C” is the same statement as “every d<sub>a</sub> = C”, which adds nothing toward the conclusion of <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L239"><code>whole_equation_forces</code></a> without PRODUCT-ISO. Its step with <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedFix.lean#L45"><code>tagged_pair_iff</code></a> waits on an internal length read on the rulers of M3,1 (row X-m). This page calls c5-1 and c5-2 and writes no card U-2 (<a href="#appxD-U2">Appendix D</a>).</dd>
+</dl></div>
+
+<div class="fn-card called" id="c4-8"><h4>4.8 A length at the source: no card yet</h4><dl>
+<dt>Held</dt><dd>a9 derives it first; a card follows only if the derivation finds no carrier on file (Document 6, 3.6 (a) and the bridge's rulers).</dd>
+</dl></div>
+</section>
+</main></body></html>

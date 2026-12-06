@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The fundamental units of distance and velocity</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-bar{fill:var(--plane-line);opacity:.75}
+.sv-odds{fill:none;stroke:var(--accent);stroke-width:1.6}
+.sv-curve{fill:none;stroke:var(--accent);stroke-width:2.2}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-b{font-weight:700}
+.sv-c0{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 4}
+.sv-c1{stroke:var(--accent);stroke-width:2}
+.sv-arrow{stroke:var(--minus);stroke-width:2.4}
+.sv-head{fill:var(--minus)}
+.sv-contour{fill:none;stroke:var(--plane-line);stroke-width:1.1}
+.sv-body{fill:var(--ink2)}
+.sv-wave{fill:var(--accent);opacity:.16}
+.sv-wave-c{fill:var(--ink2)}
+.sv-dot{fill:var(--minus)}
+.sv-bell{fill:none;stroke:var(--accent);stroke-width:2}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box2.sv-open{fill:var(--open-bg);stroke:var(--open);stroke-dasharray:6 4}
+.sv-box3{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-link.sv-dash{stroke:var(--open);stroke-dasharray:6 5}
+.sv-hist{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.sv-hist.sv-new{stroke:var(--accent);stroke-width:2.4}
+.sv-hist.sv-gone{stroke:var(--minus);stroke-width:1.4;stroke-dasharray:4 4;opacity:.75}
+.sv-zone{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;stroke-dasharray:6 4}
+.sv-flash{fill:var(--accent);opacity:0}
+.sv-dial{fill:none;stroke:var(--plane-line);stroke-width:10;stroke-linecap:round}
+.sv-needle{stroke:var(--minus);stroke-width:3;stroke-linecap:round}
+.sv-im{fill:none;stroke:var(--open);stroke-width:2.2;stroke-dasharray:7 5}
+@keyframes cvflash{0%,30%{opacity:0}40%{opacity:.55}70%{opacity:.25}100%{opacity:0}}
+@keyframes cvswap{0%,35%{opacity:.18}55%,100%{opacity:1}}
+@keyframes cvshow{0%,35%{opacity:1}55%,100%{opacity:0}}
+@keyframes cvneedle{0%{transform:rotate(-80deg)}50%{transform:rotate(78deg)}100%{transform:rotate(-80deg)}}
+.cv-flash{animation:cvflash 4s ease-in-out infinite}
+.cv-old{animation:cvswap 6s ease-in-out infinite alternate}
+.cv-newh{animation:cvshow 6s ease-in-out infinite alternate}
+.cv-needle{transform-box:view-box;transform-origin:220px 190px;animation:cvneedle 7s ease-in-out infinite}
+.sv-ruler{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-ruler2{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.4}
+.sv-energy{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4}
+.sv-tick{stroke:var(--ink2);stroke-width:1.2}
+.sv-line{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-pick{fill:var(--minus)}
+.sv-orbit{stroke:var(--accent);stroke-width:2.2;fill:none}
+.sv-light{stroke:var(--open);stroke-width:2.4;fill:none}
+.sv-mode{fill:none;stroke:var(--accent);stroke-width:2}
+.sv-mode2{fill:none;stroke:var(--minus);stroke-width:2;stroke-dasharray:6 4}
+@keyframes udscale{0%,15%{transform:scaleX(1)}45%,60%{transform:scaleX(1.8)}90%,100%{transform:scaleX(1)}}
+@keyframes udshrink{0%,15%{transform:scaleX(1)}45%,60%{transform:scaleX(.5556)}90%,100%{transform:scaleX(1)}}
+@keyframes udgrow{0%,15%{transform:scale(1)}45%,60%{transform:scale(1.8)}90%,100%{transform:scale(1)}}
+@keyframes udfade{0%,15%{opacity:1}30%,75%{opacity:.25}90%,100%{opacity:1}}
+@keyframes udpulse{0%,100%{opacity:.25}50%{opacity:1}}
+.ud-scale{transform-box:fill-box;transform-origin:left center;animation:udscale 8s ease-in-out infinite}
+.ud-shrink{transform-box:fill-box;transform-origin:left center;animation:udshrink 8s ease-in-out infinite}
+.ud-grow{transform-box:fill-box;transform-origin:center;animation:udgrow 8s ease-in-out infinite}
+.ud-pulse{animation:udpulse 3s ease-in-out infinite}
+@keyframes udrun{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(240px)}}
+.ud-run1{animation:udrun 3s linear infinite}
+.ud-run2{animation:udrun 5s linear infinite}
+.thought{background:var(--surface);border:2px dashed var(--open);border-radius:6px;padding:12px 18px;margin:14px 0}
+.thought .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:31%}
+#s5-table th:nth-child(3){width:24%}
+#s5-table th:nth-child(4){width:20%}
+#s5-table code{font-size:12px}
+.quote{font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<div class="blk" id="p3-6">
+<h3>3.6 Whose units (G) · derived, checked; U-1R placed</h3>
+<p>Class: every observer O, on a platform at x<sub>O</sub> with clock rate f<sub>O</sub> &gt; 0, or in motion there with |u<sub>O</sub>| &lt; C (clock rate f<sub>O</sub>/γ<sub>O</sub>); A any observer (A at infinite distance, f → 1 there, is the case the axioms page writes); any family of makes (N clocks), inst the make that fixes the own units (SA-4's one make), v the registered vibration; every arrangement at a moment; every path in every real normed space of places along which f &gt; 0 and the integrands are continuous. Carrier: <a class="wc" href="derive/DERIVE-UNITS-A2.md">DERIVE-UNITS-A2</a> (checked: <a class="wc" href="reviews/CHECK-DERIVE-UNITS-A2.md">CHECK-DERIVE-UNITS-A2</a>, AGREE AFTER CORRECTION, its fifteen corrections applied).</p>
+<p><b>(i) O's units: a substitution.</b> For every channel and factor, O's readings y<sub>O</sub> of the three anchors on its own instruments (SA-4) fix exactly one triple, (L<sub>O</sub>, L<sub>O</sub>/C, s·C/L<sub>O</sub>) (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Fundamental.lean#L449"><code>unique_units</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Units.lean#L36"><code>classify</code></a>).</p>
+<p><b>(ii) The action unit is one number for every observer.</b> On a platform, an energy E that O reads comes to f·E in A's units (A3.2) and a duration Δτ of O's clock to Δτ/f of A's time (RATE):</p>
+<span class="eq">(f·E)·(Δτ/f) = E·Δτ   (<code class="np">action_same_in_A_units</code> <span class="pill np">PLACED, NOT PUBLIC</span>);   and, given RATE, (κ·E)·(Δτ/f) = E·Δτ with E ≠ 0, Δτ ≠ 0 ⟹ κ = f   (<code class="np">energy_factor_from_action</code> <span class="pill np">PLACED, NOT PUBLIC</span>).</span>
+<p>So, given RATE, A3.2's factor is the clock rate exactly when one nonzero action is the same number in A's units; without RATE the converse fails (an energy factor 2f with durations by 1/(2f) keeps every action; CHECK-DERIVE-UNITS-A2, K1c). The author's sentence of 17 November 2026 is here DERIVED from A3.2 and, given RATE, equivalent to it. Between frames in uniform relative motion at a place, Planck's action is one number in both exactly when the scale λ is 1: (Dop·ε)/(Dop·ν/λ) = λ·(ε/ν) (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L1099"><code>planck_fixes_scale</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>; the algebra only, its readings with their own labels), and λ = 1 follows from no frame being marked (λ &gt; 0, λ(v)λ(−v) = 1, λ even ⟹ λ = 1: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L1082"><code>scale_closed_by_unmarked</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>); conservation held in every frame leaves λ open (SR-L25, first and second): the closure is (L)'s, not A3's. In motion: clock rate f/γ and every amount γ times (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>moving_observer_reads</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>).</p>
+<p><b>(iii) C at O's place.</b> SA-6 at O's own place; C·f/√h(u, u) along u in A's units (3.4).</p>
+<p><b>(iv) O's sizes on A's rulers.</b> A length ℓ that O reads along u is ℓ/√h<sub>O</sub>(u, u) in A's coordinates, with the bridge's factor along the relative motion and none across it: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a> <span class="pill fixed">PROVED</span> (its rulers, for an arrangement every part of which is still); at every moment of an arrangement that changes, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L747"><code>carrier_at_place</code></a> <span class="pill fixed">PROVED</span> for places p, q with 0 &lt; f(q) ≤ f(p), on special relativity at a place (IMPORT CS-P11, reduced); in motion, the split of <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>moving_observer_reads</code></a>. The rulers of an arrangement that is not round are the integral of f · dr taken step by step (Document 6, 3.3). So (i) to (iv) are substitutions, and card U-1 is not written.</p>
+<p><b>(v) Each make's entry, and the ratio of two makes.</b> Hold a probe of make k on the platform at x at the moment T; A3.2 enters it in A's amount as f·μ<sub>k</sub>·C², μ<sub>k</sub> its rest amount read in the own units; the holder delivers μ<sub>k</sub>·w<sub>k</sub> per unit step (P4), f·μ<sub>k</sub>·w<sub>k</sub> in A's units; the complete amount is the same (A3.1, MOMENT). So, along every direction,</p>
+<span class="eq">C²·∇(f·μ<sub>k</sub>) = f·μ<sub>k</sub>·w<sub>k</sub>   (B<sub>k</sub>),   for the make inst (P3-ONE: μ<sub>inst</sub> the same at every place) the clock step C²∇f = f·w<sub>inst</sub></span>
+<p>(<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330"><code>clockStep_from_conservation</code></a> <span class="pill fixed">PROVED</span>). With f<sub>k</sub> := f·μ<sub>k</sub>/μ<sub>k</sub>(A), (B<sub>k</sub>) reads C²∇f<sub>k</sub> = f<sub>k</sub>·w<sub>k</sub>: every make obeys a clock step of its own, and on CLOCK-PROBE f<sub>k</sub> is the rate of a clock of make k against a clock of the same make at A's place. Dividing (B<sub>k</sub>) by (B<sub>k′</sub>), along a path s ↦ x(s): the logarithm of the ratio of the two entries has the derivative (w<sub>k</sub> − w<sub>k′</sub>)/C², and ln(f·μ<sub>k</sub>) − ln(f·μ<sub>k′</sub>) = ln(μ<sub>k</sub>/μ<sub>k′</sub>) (<code class="np">log_entry_ratio_hasDerivAt</code> <span class="pill np">PLACED, NOT PUBLIC</span>, <code class="np">log_entry_ratio_eq</code> <span class="pill np">PLACED, NOT PUBLIC</span>). Along every path from P to Q at the moment, in every real normed space of places, calling <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Base.lean#L39"><code>log_ratio_eq_integral</code></a> once per make:</p>
+<span class="eq">ln( ρ<sub>kk′</sub>(Q) / ρ<sub>kk′</sub>(P) ) = ∫<sub>P</sub><sup>Q</sup> (w<sub>k</sub> − w<sub>k′</sub>) · dr / C²   (<code class="np">make_ratio_along_path</code> <span class="pill np">PLACED, NOT PUBLIC</span>);   ρ<sub>kk′</sub>(Q) = ρ<sub>kk′</sub>(P) ⟺ ∫<sub>P</sub><sup>Q</sup> (w<sub>k</sub> − w<sub>k′</sub>) · dr / C² = 0   (<code class="np">one_rate_iff_work_difference_integral_zero</code> <span class="pill np">PLACED, NOT PUBLIC</span>).</span>
+<p>At one place, w<sub>k</sub> = w<sub>k′</sub> exactly when the derivative of ln(f·μ<sub>k</sub>) − ln(f·μ<sub>k′</sub>) is zero there (<code class="np">same_holding_iff_ratio_stationary</code> <span class="pill np">PLACED, NOT PUBLIC</span>); on an open connected set of places, w<sub>k</sub> = w<sub>k′</sub> at every place exactly when that difference is the same at every place (<code class="np">same_holding_on_connected_iff</code> <span class="pill np">PLACED, NOT PUBLIC</span>; on two components the ratio can be a different constant on each). Each f·μ<sub>k</sub>·w<sub>k</sub> is a gradient at the moment, so the integral is the same along every path with the same ends, and no closed cycle of carrying either make returns energy. For places P<sub>0</sub>, …, P<sub>N</sub> joined by such paths, ρ<sub>kk′</sub>(P<sub>N</sub>)/ρ<sub>kk′</sub>(P<sub>0</sub>) is the product of the links' ratios, each the exponential of its link's integral (a transitive argument, made explicit; the index is used only inside it). Changing the make inst multiplies every ρ<sub>k</sub> by one function of the place and f by its inverse, and changes no w<sub>k</sub> and no statement here.</p>
+<p><b>(vi) The conservation laws with the standing-wave axiom neither give ONE-RATE nor exclude it: a general counterexample.</b> For every arrangement and moment, every make whose probe meets (B) with W, and every positive function ρ of the place with a derivative:</p>
+<span class="eq">the probe of rest amount ρ·μ meets (B) with the work reading W + (C²/ρ)·∇ρ = W + C²∇ln ρ   (<code class="np">balance_for_every_ratio_anySpace</code> <span class="pill np">PLACED, NOT PUBLIC</span>),</span>
+<p>and its ratio to the first make is ρ. On every member of this class A3.1 and A3.2 hold at every place and moment, with MOMENT; the standing-wave axiom holds (if the probe is a pure mode with whole action n·s, its energy and its frequency both change by ρ, and E/ω = n·s is untouched); A3.3 holds (the probe enters at zero rest amount and changes neither f nor the complete amount); A3.4's momentum clause holds on every member whose ρ is read relative to the arrangement (a common displacement of everything changes no entry); and every closed cycle returns no energy, conversions between makes at different places included (DERIVE-UNITS-A2, step 7; checks C1 to C3; CHECK-DERIVE-UNITS-A2, K3c, K3d). ONE-RATE fails wherever ρ is not the same at every place. The member ρ ≡ 1 meets the same premises, so they do not exclude ONE-RATE either. What decides between the members is the work readings, that is, observation.</p>
+<p><b>(vii) For clocks, ONE-RATE is the energy statement.</b> Pure modes of two makes read at one place, with whole actions n<sub>1</sub>·s and n<sub>2</sub>·s and E = n·s·ω: ω<sub>1</sub>/ω<sub>2</sub> = (n<sub>2</sub>/n<sub>1</sub>)·(E<sub>1</sub>/E<sub>2</sub>), the observer's s cancelling; at places P and Q with the same whole numbers,</p>
+<span class="eq">ω<sub>1P</sub>/ω<sub>2P</sub> = ω<sub>1Q</sub>/ω<sub>2Q</sub>  ⟺  E<sub>1P</sub>/E<sub>2P</sub> = E<sub>1Q</sub>/E<sub>2Q</sub>   (<code class="np">mode_ratio_same_iff</code> <span class="pill np">PLACED, NOT PUBLIC</span>).</span>
+<p>So clocks of two makes (each ticking with a pure mode that carries its make's rest energy, or a share of it that is the same at every place: CLOCK-PROBE) keep their ratio from place to place exactly when ρ<sub>kk′</sub> does, and by (v) exactly when the integral of w<sub>k</sub> − w<sub>k′</sub> between the places is zero.</p>
+<p><b>(viii) Each observer's units, with ONE-RATE and without it.</b> By (ii) s is the same number on every observer's own instruments, and by SA-6 so is C; by <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Units.lean#L36"><code>classify</code></a> and <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/minimum-scale/MinimumScale/Units.lean#L55"><code>scale_orbit</code></a>, for every observer O exactly one d<sub>O</sub> &gt; 0 makes O's anchor triple on its own instruments (d<sub>O</sub>L<sub>A</sub>, d<sub>O</sub>T<sub>A</sub>, E<sub>A</sub>/d<sub>O</sub>), with (L<sub>A</sub>, T<sub>A</sub>, E<sub>A</sub>) the triple of A's readings. ONE-RATE for O is d<sub>O</sub> = 1. For the energy and period channels of a pure mode with whole action (AXW, PURE, NO-COLL), with A's place joined to O's by a path at the moment:</p>
+<span class="eq">d<sub>O</sub> = ρ<sub>v</sub>(A)/ρ<sub>v</sub>(O) = exp( −∫<sub>A</sub><sup>O</sup> (w<sub>v</sub> − w<sub>inst</sub>) · dr / C² )   (DERIVE-UNITS-A2, step 9, check E6);</span>
+<p>for the length channel, d<sub>O</sub> times v<sub>mode</sub>(O)/v<sub>mode</sub>(A), the mode's speed read on each observer's own instruments (on SPEEDC, with the internal speed read as C at each observer's own place, the channels give the same d<sub>O</sub>).</p>
+<p><i>With ONE-RATE</i> (d<sub>O</sub> = 1 for every O): (W1) every observer's anchor triple is the same numbers on its own instruments as A's on A's; (W2) in A's units (A at infinite distance; otherwise f<sub>O</sub>/f<sub>A</sub> in place of f<sub>O</sub>) O's anchor time is T<sub>A</sub>/f<sub>O</sub>, its energy f<sub>O</sub>·E<sub>A</sub>, its length L<sub>A</sub>/√h<sub>O</sub>(u, u) along u (the rulers on the class of (iv)), and in motion the factors of <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>moving_observer_reads</code></a>; (W3) O's clock and energy units are A's exactly where the integral of f · dr between them, the work of the motion included, is zero (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Circumstances.lean#L419"><code>fixed_amount_conserved_iff_fdr_zero</code></a> <span class="pill fixed">PROVED</span>); (W4) between O and B the ratio of their factors, and along a chain of observers they multiply (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a>).</p>
+<p><i>Without ONE-RATE</i>: (N1) O's anchor triple is (d<sub>O</sub>L<sub>A</sub>, d<sub>O</sub>T<sub>A</sub>, E<sub>A</sub>/d<sub>O</sub>), d<sub>O</sub> as above; (N2) in A's units its time is d<sub>O</sub>T<sub>A</sub>/f<sub>O</sub>, its energy f<sub>O</sub>E<sub>A</sub>/d<sub>O</sub>, its length d<sub>O</sub>L<sub>A</sub>/√h<sub>O</sub>(u, u); (N3) O's anchor units are its instrument units times the common constant exactly when ∫<sub>A</sub><sup>O</sup> (w<sub>v</sub> − w<sub>inst</sub>) · dr = 0, and O's anchor time and energy units equal A's after conversion exactly when ∫<sub>A</sub><sup>O</sup> w<sub>v</sub> · dr = 0, the vibration's own clock rate the same at A's place and at O's (on the class of (vi) the condition of (W3) is then neither necessary nor sufficient for it); (N4) unchanged: s, C, every comparison of like quantities (3.1), every speed as b = V/C (3.5), the conversions f, γ and Γ, and the agreement of the energy and period channels; (N5) d<sub>O</sub>/d<sub>B</sub> = exp(−∫<sub>B</sub><sup>O</sup> (w<sub>v</sub> − w<sub>inst</sub>) · dr/C²), the same along every path, and along a chain the factors multiply. The form of the condition is the author's. The author (3 December 2026): “N=1 ONLY in the special case at infinity or where there is a path of f dot dr where the integral is zero”.</p>
+<p><b>(ix) Where ONE-RATE holds, and where it stops holding or is not decided.</b> It holds: (H1) for the make inst, by definition (P3-ONE); (H2) at each event, between observers in uniform relative motion there, for every make at rest in each: SR-1's clause A-2 with (L) (AXIOM, core; the anchor HINT, its split into clauses UNTRACED); (L) gives nothing that joins the readings of frames at different places; (H3) between places, for makes k and k′, exactly where ∫(w<sub>k</sub> − w<sub>k′</sub>) · dr = 0 along a path between them; (H4) for every store whose Form's constants, in its own time, are the same at every place, on OWN-1's premises (CoLocation and CURV-M31, formal readings of the author's words; EXT-CLOCK, UNTRACED); sharing a place alone does not give every store the same clock (<code class="np">warped_countermodel</code> <span class="pill np">PROVED, NOT PUBLIC</span>). The author (30 November 2026): “I think the internal dimensions are largely uneffected by GR.” It stops holding or is not decided: (S1) wherever ρ is not the same at every place on the class of (vi); (S2) on the K<sub>G</sub> Form, a receiver's own frequency goes as √F<sub>G</sub>, F<sub>G</sub> = 1 + λ<sub>G</sub>·eᵀ𝒯e, so, with ν<sub>G</sub> the same number in the own units at the places compared, against every make whose Form's constants do not depend on the place ONE-RATE fails exactly where λ<sub>G</sub>·(h<sub>e</sub>(x) − h<sub>e</sub>(y)) ≠ 0, h<sub>e</sub> the tide projected on the receiver's direction e (<code>space-gravitational-coupling</code> c1), so between places of different projected tide and between orientations at one place; with ν<sub>G</sub> not the same the ratio is (ν<sub>G</sub>(x)/ν<sub>G</sub>(y))·√(F<sub>G</sub>(x)/F<sub>G</sub>(y)) (conditional on the K<sub>G</sub> Form, UNTRACED; λ<sub>G</sub> ≠ 0, NOT FIXED; row X-m, NOT FIXED); (S3) store by store in a moving whole, the whole's motion does not decide it and it can fail: for stores of nonzero energy on forward clocks, with SA-5's value half for the whole, the stores' own invariants decide it unless a positive entry and a negative entry both ride off the centre's clock (<a class="wc" href="../attr-amount-of-energy/reviews/CHECK-C3-8F.md">CHECK-C3-8F</a>, <code>invariant_signed_dichotomy</code>); (S4) at every place where the work readings of two makes differ along a direction, their ratio changes along it.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>A3.1: the complete amount is the same at every moment, every energy one entry</td><td>AXIOM</td><td>(B<sub>k</sub>) for every make</td><td>no balance; nothing in (v) to (ix)</td></tr>
+<tr><td>A3.2: an energy read at x comes to f·E in A's units</td><td>AXIOM</td><td>(ii), (v), (viii)</td><td>readings of different observers mixed</td></tr>
+<tr><td>MOMENT: configurations compared at one moment; the energy between them is the holder's work</td><td>AXIOM (A3.4); the moment a named time, HINT (Document 5)</td><td>(B<sub>k</sub>) along every direction at the moment</td><td>no comparison of places at a moment</td></tr>
+<tr><td>RATE: Δτ of O's clock is Δτ/f of A's time</td><td>DEFINITION</td><td>A3.2's factor is f exactly when one nonzero action is kept</td><td>the converse fails (factor 2f, durations by 1/(2f))</td></tr>
+<tr><td>P3-ONE: the make inst reads the same rest amount at every place</td><td>DEFINITION (own units)</td><td>(B<sub>inst</sub>) is the clock step</td><td>the clock step for another make, which (v) gives anyway</td></tr>
+<tr><td>P4: w<sub>k</sub>, the holder's work per unit rest amount for a step of make k</td><td>DEFINITION of the reading</td><td>(B<sub>k</sub>)</td><td>no work reading</td></tr>
+<tr><td>AXW, PURE, NO-COLL: whole action n·s; E = n·s·ω for a pure mode; the same whole numbers at the places compared</td><td>AXIOM; mathematics on the Forms (their selection UNTRACED); HYPOTHESIS</td><td>(vii); d<sub>O</sub> from the energy and period channels</td><td>(v) and (vi) still hold; the clock form of ONE-RATE not stated</td></tr>
+<tr><td>CLOCK-PROBE: a clock of make k ticks with a pure mode that carries its make's rest energy, or a share of it that is the same at every place</td><td>DEFINITION of “a clock of make k”</td><td>f<sub>k</sub> is that clock's rate; (vii)'s clock sentence</td><td>a clock whose share c(x) changes runs at f·c·μ<sub>k</sub>; the energy statements stand</td></tr>
+<tr><td>ONE-RATE: the registered vibration reads the same size and period on every observer's own instruments</td><td>PREMISE under examination; no step called DERIVED uses it</td><td>(W1) to (W4)</td><td>(N1) to (N5)</td></tr>
+<tr><td>(L), A-2, L-7: at one event, frames in uniform relative motion hold the premises in one form with the same constants; no frame marked</td><td>AXIOM ((L), core); the anchor HINT; its split into clauses UNTRACED</td><td>(H2); λ = 1</td><td>λ open in motion (SR-L25, first and second)</td></tr>
+<tr><td>BRIDGE and CARRIER: the rulers' conversion</td><td>DERIVED (<code>bridge_between_two_places</code> for still arrangements; <code>carrier_at_place</code> at every moment, on CS-P11, IMPORT, reduced)</td><td>(iv), (W2), (N2)</td><td>lengths of different observers not compared</td></tr>
+<tr><td>OWN-1: CoLocation, CURV-M31, EXT-CLOCK</td><td>HINT readings; EXT-CLOCK UNTRACED</td><td>(H4)</td><td>(H1) to (H3) stand</td></tr>
+<tr><td>The K<sub>G</sub> Form; λ<sub>G</sub>; row X-m</td><td>UNTRACED; NOT FIXED (AN-9); NOT FIXED</td><td>(S2)</td><td>(S1), (S3), (S4) stand</td></tr>
+</table>
+</div>
+</main></body></html>
