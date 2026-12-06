@@ -1,0 +1,89 @@
+<section id="s3">
+<h2>3. The mathematics of each point (load bearing)</h2>
+<p>This page states no physics, so its mathematics is the exact definition of the index and the sizes of its classes, each read by a program from the files named. A number printed here is filled in by the build from that program's output; the build stops if one is missing.</p>
+
+<div class="blk" id="p3-1">
+<h3>3.1 Where the Lean lives</h3>
+<p>For a root R, Lib(R) is the list of libraries in R's build file (each with its source folder), and Mod(R) the set of module files: for each library ℓ with source folder d, the file d/ℓ.lean and every .lean file under d/ℓ/. Then:</p>
+<p class="eq">Lib(ROOT-G) = {Gemini, Proofs}, |Mod(ROOT-G)| = {{N:G.all}} (Gemini {{N:G.Gemini}}, Proofs {{N:G.Proofs}});<br>Lib(ROOT-L) = {Patterns, Pilot, CollapseFromObservation, Quarks, InternalWaveSpeed, MinimumScale, DeltaSpin, ParticlePatterns, Forces}, |Mod(ROOT-L)| = {{N:L.all}}.</p>
+<p>Pub(ROOT-G) = <code>lean-proofs</code>/<code>general-relativity</code>; Pub(ROOT-L) = <code>particle-reconstruction-lean-proofs</code>. Releases: <code>lean-proofs</code> v1.0.0 (DOI 10.5281/zenodo.24789759; all versions 10.5281/zenodo.24789758) and the site tags gr-site-v2.22.0, gr-site-v2.23.0, gr-site-v2.24.0, gr-site-v2.25.0, gr-site-v2.26.0, the last on the branch read; <code>particle-reconstruction-lean-proofs</code> v1.0.0 (10.5281/zenodo.24670942), v1.1.0 (10.5281/zenodo.24671728), v1.2.0 on the branch read (no DOI in its readme or its citation file; all versions 10.5281/zenodo.24670941); the dated first release of ROOT-G, <code>general-relativity-lean-proofs</code> v1.0.0 (10.5281/zenodo.24670938), kept as it is.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>Each root's modules are the files of the libraries its build file names</td><td><span class="label">DEFINITION</span></td><td>the module sets above</td><td>working files under the roots' report and tool folders would be taken for modules; the root's own build disagrees</td></tr>
+<tr><td>The local copies are the public repositories at the tags named (their branch and its last fetched remote agree)</td><td><span class="label">OBSERVED</span> (read from the copies' own reference files)</td><td>what is public is read locally</td><td>a fetch is needed first; the index would wait on it</td></tr>
+<tr><td>Where each kind of Lean is published</td><td><span class="label">HINT</span> (the author, 29 and 30 November, 3 December 2026)</td><td>the two repositories above</td><td>the layout is open; with the author as question B10 (7.6)</td></tr>
+</table>
+<p class="carried">Carried by: the build files of the two roots and the reference files of the local copies, read by <code>tools/count_lean.py</code>; the repositories' readmes and citation files for the DOIs.</p>
+</div>
+
+<div class="blk" id="p3-2">
+<h3>3.2 What is public, file by file</h3>
+<p>For f ∈ Mod(R), let f′ be the file at the same path in Pub(R), and ν(x) the bytes of x with every CR LF read as LF:</p>
+<p class="eq">state(f) = PUBLIC-EQUAL if f′ exists and ν(f) = ν(f′); PUBLIC-CHANGED if f′ exists and ν(f) ≠ ν(f′); NOT PUBLIC if f′ does not exist.</p>
+<p class="eq">ROOT-G: PUBLIC-EQUAL {{N:G.all}}, PUBLIC-CHANGED 0, NOT PUBLIC 0.<br>ROOT-L: PUBLIC-EQUAL {{N:L.equal}}, PUBLIC-CHANGED {{N:L.changed}}, NOT PUBLIC {{N:L.np}}; public module files missing from the root: 0.</p>
+<p>The public copy of ROOT-L holds {{N:L.clone}} .lean files in all; {{N:L.public}} of them are module files of the root's libraries, the other {{N:L.clone_other}} are files outside those libraries' module paths. Of the {{N:L.np}} files not yet public, {{N:L.np_spec}} are in the number this document's specification gives and {{N:L.np_new}} were placed after it, on 6 December 2026 (7.3). Physics pages: of ROOT-G's {{N:G.all}} module files, {{N:G.phys}} have a physics page at the same path in <code>physics-proofs</code>; ROOT-L has no physics pages yet.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>Line ends ignored in the comparison</td><td><span class="label">DEFINITION</span></td><td>a file written on another system compares equal</td><td>files equal in content would read PUBLIC-CHANGED</td></tr>
+<tr><td>A file is public where the same path exists in its public repository</td><td><span class="label">DEFINITION</span></td><td>the three states</td><td>a moved file would need a table of moves; none is on file</td></tr>
+</table>
+<p class="carried">Carried by: <code>tools/count_lean.py</code>, which reads every module file of both roots and of the public copies and writes one row per file; the table of 7.1 and the lists of 7.2 and 7.3 are printed from its output.</p>
+</div>
+
+<div class="blk" id="p3-3">
+<h3>3.3 What a file must meet before it is published</h3>
+<p class="eq">Published(f) ⟹ Frozen(f) ∧ R22(f) ∧ R23(f) ∧ (R9(f) ∨ yes<sub>author</sub>(f)) ∧ R24(f) ∧ Clean(f) ∧ R25(folder(f)) ∧ OneRelease(f)</p>
+<p>Frozen(f): each statement of f has its row and hash in <code>plan/FROZEN.json</code> before it is proved, general statements before any instance; an instance file imports only general files and the mathematics library, and every docstring of it begins “Instance of”. R22: built by the root's one Lean writer; <code>#print axioms</code> gives only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; no <code>sorry</code>, <code>admit</code>, axiom declaration or <code>native_decide</code>; replayed in the kernel checker. R23: one independent review by a checker who did not write it, then one round of corrections. R9: the tests G1 to G10 of the proof gate; a file that fails is never published as a result and goes to the replacement list (R10). R24: one physics proof for each Lean proof of the smallest set, at the same path in <code>physics-proofs</code>, marked not load bearing. Clean(f): no local path, no address, the author's name only in the repository's author line, his words as “The author (date): …”. R25: a readme in the folder that points to the requirements. OneRelease(f): one tag of its repository, the same tag on <code>physics-proofs</code>, the account checked before the push; then its row in {{R:../lib-functions/SPEC.md|<code>lib-functions</code>}} links that tag.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>The requirements R9, R10, R15, R22 to R25 as {{R:../lib-requirements/SPEC.md|<code>lib-requirements</code>}} states them</td><td><span class="label">DEFINITION</span> (each with the author's words as its source)</td><td>the steps of Picture 2</td><td>no condition on publication; this page would index files with no test</td></tr>
+<tr><td>The working reports are not published</td><td><span class="label">HINT</span> (the author, 3 December 2026)</td><td>only Lean files, readmes and physics proofs are published</td><td>the reports would need the same requirements</td></tr>
+</table>
+<p class="carried">Carried by: {{R:../lib-requirements/SPEC.md|<code>lib-requirements</code>}} (R9, R10, R15, R22 to R25); the step briefs of the pipeline (freeze, Lean writer, review, physics proof). Nothing is added here.</p>
+</div>
+
+<div class="blk" id="p3-4">
+<h3>3.4 A statement proved twice is one result</h3>
+<p>Let T(R) be the theorems of the dump of root R, each with its module m(t) and its elaborated statement σ(t) as text. Define t ∼ t′ ⟺ σ(t) = σ(t′) byte for byte. A duplicate group is a class of ∼ whose members lie in two or more modules.</p>
+<p class="eq">ROOT-G: {{N:dup.G}} groups, {{N:dup.Gd}} declarations; ROOT-L: {{N:dup.L}} groups, {{N:dup.Ld}} declarations; together {{N:dup.groups}} groups, {{N:dup.decls}} declarations; no group across the two roots.</p>
+<p>The holder proposed for each group is read in this order: a member that is general and reviewed over the others, and a member that is not general leaves; a holder an alignment pass or a specification already names; for ROOT-G, the document of the stub; else the caller earliest in the build order. Which declaration stays is each root's Lean writer's, with every reference moved first.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>Equal elaborated statements are one result</td><td><span class="label">DEFINITION</span> (the proof gate's G2: “Not already proved”)</td><td>{{N:dup.groups}} groups</td><td>two statements that differ only in a bound name or an argument order are not found; the number is a lower bound of the copies</td></tr>
+<tr><td>The catalog's Lean dumps (4 December 2026) are the roots' theorems</td><td><span class="label">OBSERVED</span> (the files); they predate the {{N:L.np_new}} modules placed on 6 December and the last modules of Part I's Document 11</td><td>the groups as listed</td><td>a new dump may add groups; owed (7.9)</td></tr>
+</table>
+<p class="carried">Carried by: the two dumps, grouped by <code>tools/count_duplicates.py</code> (the specification's reading, recomputed: the same {{N:dup.groups}} and {{N:dup.decls}}); the holders proposed by this document's specification (7.4).</p>
+</div>
+
+<div class="blk" id="p3-5">
+<h3>3.5 What is not general leaves</h3>
+<p class="eq">¬General(s) ⟹ (refs(s) found) ∧ (general proof g found, or a stub to it) ∧ (each reference to s replaced by g) ∧ (s out of the documents now) ∧ (s out of the public repository in a later release)</p>
+<p>General(s) is the proof gate's G3: the class the claim is about is written down, and the hypotheses and every step cover all of it; a fixed number of bodies, a chosen clock, a chosen power, one round still arrangement or another chosen case makes s not general. Groups G2 to G5 and G7 of 7.4 hold such statements in ROOT-G; their removal waits on the release the author has not set (7.6).</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>The author's order of 3 December 2026 (find, find the general proof, replace, scrub; documents now, repository later)</td><td><span class="label">HINT</span> (his words, quoted in Section 1 and in 2.5)</td><td>the statement above</td><td>a statement that is not general would stay where it is</td></tr>
+</table>
+<p class="carried">Carried by: the proof gate (G3, point 9) and R10 of {{R:../lib-requirements/SPEC.md|<code>lib-requirements</code>}}.</p>
+</div>
+
+<div class="blk" id="p3-6">
+<h3>3.6 The one statement whose home is here</h3>
+<p>{{LS:classified_residual}}, in <code>Patterns/Finite/Roster.lean</code>:</p>
+<pre class="src"><code>theorem classified_residual : roster.all (fun e =&gt; 2 * e.q == e.r.sum) = true</code></pre>
+<p>Here <code>roster</code> is the listing of 41 entries, each a name, a charge q and a list r = (2I₃, B, S, C, B′) of five whole numbers; the statement says that 2q = Σ r on every entry, decided by Lean's kernel. Its docstring: <q class="qs">on all 41 names `2Q = t + B + S + C_h + B'`</q>.</p>
+<p>Gate verdict: SPECIFIC. It is a check of a listing on named rows, not a statement over a class, and no claim is proved from it. The module's own note sets it on the listed assignments: <q class="qs">Setting: **AS-P11** signed assignments</q>, UNTRACED or IMPORT at their source; <q class="qs">the theorems are the finite arithmetic of those assignments, conditional on them, and add no premise.</q> The general statement it checks is {{R:../geometry-baryon-constraints/geometry-baryon-constraints.html|<code>geometry-baryon-constraints</code>}} 3.2: on the classified domain, D<sub>h</sub> = 2Q − 2I₃ − B − S − C − B′ − tT = 0, entered there as a constraint at its labels. Three statements of the quark pages, <code>roster_residual</code>, <code>classified</code> and <code>residual</code>, are by those pages' audits instances or copies of it; in the proof batch they become calls of it (the list of central insights, entry 28, item 12).</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>The listed assignments of the 41 names (AS-P11)</td><td><span class="label">UNTRACED</span> or <span class="label">IMPORT</span> at their source (the module's note)</td><td>the check holds on the listing</td><td>the check says nothing about any whole; it never did as a result</td></tr>
+<tr><td>The listing is the generated data block of the module</td><td><span class="label">OBSERVED</span> (the file)</td><td>the 41 rows</td><td>a different listing would need its own check</td></tr>
+</table>
+<p class="carried">Carried by: the public file at v1.2.0, line 222; the gate verdicts of {{R:../bsm-pattern/SPEC.md|<code>bsm-pattern</code>}} and {{R:../geometry-baryon-constraints/reviews/BUILD-geometry-baryon-constraints_HANDBACK.md|the audit of <code>geometry-baryon-constraints</code>}}.</p>
+</div>
+
+<div class="blk" id="p3-7">
+<h3>3.7 Where the Lean stands now</h3>
+<p>Each page's audit gives every Lean statement the page holds one verdict v ∈ {ON CHAIN, STEP, DUPLICATE, SPECIFIC, UNUSED} (Section 6), by reading. Summed:</p>
+<!--AUDITTABLE-->
+<p>Statements frozen with their hashes (<code>plan/FROZEN.json</code>): {{N:fz.rows}}; by state, frozen {{N:fz.frozen}}, verified {{N:fz.verified}}, proved {{N:fz.proved}}, placed {{N:fz.placed}}. Every placed statement is in ROOT-L ({{N:fz.placed_round2}} in the new modules <code>Patterns/Round2/</code>, {{N:fz.placed_math}} in <code>Patterns/Math/SpaceChargeMath.lean</code>), and none of them is public yet.</p>
+<p>The order after every page is built: for each pending statement one verdict of the minimum-chain audit, WRITE, ONE-LINE, ALREADY or NOT NEEDED (Section 6); only WRITE goes on to be frozen, checked and placed. The model audit, of Part I's Document 5: of {{N:mc.pending}} pending cards, WRITE {{N:mc.write}}, ONE-LINE {{N:mc.oneline}}, NOT NEEDED {{N:mc.notneeded}}; of its {{N:mc.existing}} existing theorems, {{N:mc.onchain}} on the chain of a stated claim.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>Each page's verdicts, made by reading the Lean, not by building it</td><td><span class="label">UNTRACED</span> (each page's own reading; the batch's audit checks it)</td><td>the sums above</td><td>the sums wait on the minimum-chain audit</td></tr>
+<tr><td>The hold on every proof until all pages are built; the integrity checks after the documents are finished and uploaded</td><td><span class="label">HINT</span> (the author, 6 December 2026)</td><td>nothing is proved now</td><td>pending statements would be written before the remaining pages' hints are in</td></tr>
+</table>
+<p class="carried">Carried by: the wave passes' totals (waves 3 to 6), each wave 7 page's own audit (its hand-back), <code>plan/FROZEN.json</code> read by the build, and the model audit of Document 5 (its table of numbers).</p>
+</div>
+</section>

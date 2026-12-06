@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The pattern, and how it explains the particles we have observed (working page, in progress)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#77756f;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#c9d2db;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf;
+  --plus:#2f5d8a; --minus:#b0412e; --zero:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+    --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+  --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:820px;margin:0 auto;padding:40px 16px 64px}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 28px;font-style:italic}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:40px 0 12px;display:flex;gap:10px;align-items:baseline}
+h2 .n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:14px}
+h3{font:600 16px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;margin:22px 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+.summary{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:20px 22px;font-size:18px}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin:0 0 14px}
+.formula .row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;padding:8px 0}
+.formula .row+.row{border-top:1px dashed var(--line)}
+.formula .lab{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.eq{font:20px/1.5 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15.5px;color:var(--ink2)}
+dl.key dt{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;color:var(--ink)}
+dl.key dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:600 12.5px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+td.c{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:17px;white-space:nowrap}
+.pill{display:inline-block;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;margin-bottom:4px}
+.pill.fixed{color:var(--fixed);background:var(--fixed-bg)}
+.pill.open{color:var(--open);background:var(--open-bg)}
+.label{font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 5px;white-space:nowrap}
+.note{font-size:15px;color:var(--ink2)}
+ul.gaps{padding-left:20px;margin:0}
+ul.gaps li{margin:0 0 12px}
+.wrap{overflow-x:auto}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+footer a,main a{color:var(--accent)}
+/* drawing classes */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.8}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.55;fill:none}
+.bar{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-zero{stroke:var(--zero)}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-zero{fill:var(--zero)} .f-acc{fill:var(--accent)}
+.env{stroke-width:2;fill:none}
+.env-d{stroke-width:1.5;fill:none;stroke-dasharray:4 4;opacity:.6}
+.ring{stroke-width:1.4;fill:none;opacity:.7}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.orbit{stroke-width:1.2;fill:none;opacity:.35}
+.o35{opacity:.35}
+.mk path{stroke:none}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .formula .row{grid-template-columns:1fr;gap:2px}
+  .eq{font-size:18px}
+  td.c{white-space:normal}
+}
+</style>
+<style>
+/* The article's own additions (from the electric charge article's shell). The style block above is unchanged. */
+.art-top{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.art-title{font-size:30px;line-height:1.22;margin:0 0 14px;font-weight:700}
+.art-note{font-size:15px;color:var(--ink2);margin:0 0 18px}
+nav.art-toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px;font-size:15.5px;margin:28px 0 34px}
+nav.art-toc ol{margin:6px 0 0;padding-left:22px}
+nav.art-toc li{margin:2px 0}
+nav.art-toc p.appx{margin:6px 0 0 22px}
+h2.art-h{display:block;font:700 25px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;letter-spacing:0;text-transform:none;color:var(--ink);border-top:3px solid var(--accent);padding-top:16px;margin:64px 0 6px}
+h2.art-h .sn{color:var(--accent);margin-right:10px}
+.art-lb{font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+.art-lb b{color:var(--ink2)}
+.pt{display:grid;grid-template-columns:54px 1fr;gap:4px 12px;margin:0 0 16px}
+.pt .k{font:700 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent)}
+.pt h3{margin:0 0 4px}
+.pt p{margin:0 0 8px}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px 8px;margin:0 0 20px}
+.blk>h3{margin:0 0 10px;font-size:17px}
+.blk>h3 .k{color:var(--accent);margin-right:8px}
+.lbl{font-size:15px;color:var(--ink2);margin:0 0 10px}
+.io{display:grid;grid-template-columns:118px 1fr;gap:6px 14px;margin:0 0 10px;font-size:15.5px}
+.io>dt{font:600 12.5px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.io>dd{margin:0;min-width:0}
+.io ul{margin:0;padding-left:18px}
+.io li{margin:0 0 4px}
+ol.pc{font:14px/1.55 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px 10px 38px;margin:4px 0 14px;overflow-x:auto}
+ol.pc li{margin:0 0 3px}
+ol.pc .cm{color:var(--muted)}
+code{font:13.5px ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;overflow-wrap:anywhere}
+.pill.rp{color:var(--fixed);background:var(--bg);border:1px dashed var(--fixed)}
+.pill.df{color:var(--ink2);background:var(--bg);border:1px solid var(--ink2)}
+table.art-t{font-size:14.5px;margin:0 0 20px}
+table.art-t td{padding:8px 10px}
+table.art-t th{padding:8px 10px}
+table.art-t td.m{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:16px}
+ul.plain{padding-left:20px;margin:0 0 14px}
+ul.plain li{margin:0 0 8px}
+ul.fl{columns:2 280px;column-gap:24px;font-size:13.5px;padding:12px 16px 12px 34px;margin:0 0 18px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+ul.fl li{break-inside:avoid;margin:0 0 3px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px 4px;min-width:0;margin:0 0 16px}
+.card h3{margin:0 0 6px;overflow-wrap:anywhere;font:600 14.5px/1.4 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+.card .gl{font-size:14.5px;color:var(--ink2);margin:0 0 6px}
+.card .cp{margin:0 0 8px;font-size:14.5px;overflow-wrap:anywhere}
+pre.src code,.card h3 code,.card .gl code{font:inherit}
+pre.src{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 4px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font:12.5px/1.45 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+ol.steps{padding-left:28px;margin:0 0 14px}
+ol.steps li{margin:0 0 8px}
+/* This document's own blocks. */
+.claim{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:18px 22px 12px;font-size:18px;margin:0 0 14px}
+.claim p{margin:0 0 10px}
+.claim .eqi{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.scope{display:grid;grid-template-columns:128px 1fr;gap:5px 14px;margin:0 0 6px;font-size:15px;color:var(--ink2)}
+dl.scope dt{font:600 12.5px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+dl.scope dd{margin:0}
+h2.dep{font:700 22px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;letter-spacing:0;text-transform:none;color:var(--ink);display:block;margin:34px 0 6px;border-top:3px solid var(--minus);padding-top:14px}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 16px 4px;margin:0 0 14px}
+.e>h3{margin:0 0 8px;font-size:16.5px}
+.e>h3 .k{color:var(--minus);margin-right:8px}
+dl.e5{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0 0 8px;font-size:15.5px}
+dl.e5>dt{font:600 12px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+dl.e5>dd{margin:0;min-width:0}
+.sbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}
+.sbs>div{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:16.5px}
+.sbs>div b{display:block;font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.partline{border-left:3px solid var(--minus);padding:2px 0 2px 10px;font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:16.5px}
+.partline b{font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--minus);margin-right:6px}
+.cmp{border-left:4px solid var(--open);background:var(--open-bg);padding:10px 14px;border-radius:4px;margin:0 0 14px;font-size:15.5px}
+.cmp b.side{font:600 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--open)}
+/* A formula with its Lean link beside it. */
+.fr{display:grid;grid-template-columns:1fr minmax(170px,38%);gap:4px 14px;align-items:baseline;padding:6px 0;border-top:1px dashed var(--line)}
+.fr:first-of-type{border-top:none}
+.fr .fx{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:17px;min-width:0}
+.fr .lx{font-size:13px;color:var(--muted);min-width:0;text-align:right}
+.fr .lx code{font-size:12.5px}
+.fr.hd .fx{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:15.5px;color:var(--ink2)}
+.frs{margin:0 0 10px}
+dl.e5>dt.w,dl.e5>dd.w{grid-column:1/-1}
+dl.e5>dt.w{margin-top:4px}
+dl.e5>dd p{margin:0 0 6px}
+ol.how{margin:2px 0 6px;padding-left:24px}
+ol.how li{margin:0 0 3px}
+ol.arg{margin:0 0 10px;padding-left:26px}
+ol.arg li{margin:0 0 5px}
+a.ll{text-decoration:none;border-bottom:1px dotted var(--accent)}
+/* A general Lean proof that is being written: a visible placeholder until it is public. */
+.ph{font:600 13px/1.5 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;color:var(--open);background:var(--open-bg);border:1px dashed var(--open);border-radius:3px;padding:0 4px;white-space:nowrap}
+/* The four-part header under the claim. */
+.hdr4{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px 6px;margin:0 0 14px;font-size:15px}
+.hdr4>h2{font:700 13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;border:none;padding:0}
+.hdr4 dl{display:grid;grid-template-columns:128px 1fr;gap:6px 14px;margin:0 0 8px}
+.hdr4 dt{font:600 12.5px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.hdr4 dd{margin:0;min-width:0}
+.hdr4 ul{margin:0;padding-left:18px}
+.hdr4 li{margin:0 0 4px}
+.hdr4 table.art-t{font-size:13.5px;margin:4px 0 8px}
+/* A toy calculation: it carries nothing. */
+.toy{border:2px dashed var(--muted);border-radius:6px;padding:10px 14px 4px;margin:4px 0 14px;font-size:15px;background:var(--bg)}
+.toy>p.toyh{font:700 12.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
+.toy p{margin:0 0 8px}
+.mv{opacity:.9}
+@media (prefers-reduced-motion: reduce){ .mv{display:none} }
+@media (max-width:600px){
+  .pt{grid-template-columns:1fr}
+  .io{grid-template-columns:1fr;gap:2px}
+  dl.scope,dl.e5{grid-template-columns:1fr;gap:2px}
+  .sbs{grid-template-columns:1fr}
+  .fr{grid-template-columns:1fr}
+  .fr .lx{text-align:left}
+  .art-title{font-size:25px}
+  .hdr4 dl{grid-template-columns:1fr;gap:2px}
+}
+</style>
+<style>
+/* bsm-pattern: this page's own additions; the two style blocks above are Document 3's, unchanged (copied from pattern-overview's parts). */
+:root{--s1:#2f5d8a;--s2:#8a3f6b;--s3:#2e6b3f;--s4:#8a5a12;--s5:#5b4a8a;--s6:#1f6a70;--s7:#b0412e;
+  --adm:#2e6b3f;--adm-bg:#e6f2e9;--nr:#77756f;--nr-bg:#f1efe9;--asg:#8a5a12;--att:#5b4a8a;--obs:#2f5d8a;--nam:#1f6a70;--hyp:#b0412e;--nt:#77756f;
+  --band:#eef1f4;--mv:#b0412e}
+@media (prefers-color-scheme: dark){
+ :root:not([data-theme="light"]){--s1:#8db6dd;--s2:#e3a3c8;--s3:#8fd0a0;--s4:#e6b86a;--s5:#c3b5f0;--s6:#8fd6dc;--s7:#ee9481;
+  --adm:#8fd0a0;--adm-bg:#1d3324;--nr:#94928b;--nr-bg:#26251f;--asg:#e6b86a;--att:#c3b5f0;--obs:#8db6dd;--nam:#8fd6dc;--hyp:#ee9481;--nt:#a3a19a;
+  --band:#232a31;--mv:#ee9481}
+}
+:root[data-theme="dark"]{--s1:#8db6dd;--s2:#e3a3c8;--s3:#8fd0a0;--s4:#e6b86a;--s5:#c3b5f0;--s6:#8fd6dc;--s7:#ee9481;
+  --adm:#8fd0a0;--adm-bg:#1d3324;--nr:#94928b;--nr-bg:#26251f;--asg:#e6b86a;--att:#c3b5f0;--obs:#8db6dd;--nam:#8fd6dc;--hyp:#ee9481;--nt:#a3a19a;
+  --band:#232a31;--mv:#ee9481}
+.wip{font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--open);background:var(--open-bg);border:1px dashed var(--open);border-radius:4px;padding:6px 10px;margin:0 0 16px}
+.idx{font-size:15.5px;color:var(--ink2);margin:0 0 14px}
+.qa{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:0 0 12px;color:var(--ink2);font-size:15.5px}
+.aq{border-left:3px solid var(--fixed);padding:2px 0 2px 12px;margin:0 0 10px}
+td.aq{border-left:3px solid var(--fixed)}
+.aqh{font:600 12px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--fixed);margin:14px 0 4px}
+.lst{font-size:14.5px;color:var(--open);background:var(--open-bg);border-radius:4px;padding:6px 10px;margin:0 0 14px}
+.pill.ow{color:var(--minus);background:var(--bg);border:1px dashed var(--minus)}
+.pill.dr{color:var(--open);background:var(--open-bg)}
+.pill.nr{color:var(--muted);background:var(--bg);border:1px dashed var(--muted)}
+.tag{font:600 11.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+q.fq{quotes:"\201C" "\201D"}
+/* Pictures A and B: bars */
+.b-adm{fill:var(--adm)} .b-nr{fill:var(--nr-bg);stroke:var(--nr);stroke-width:1;stroke-dasharray:4 3}
+.b-asg{fill:var(--asg)} .b-att{fill:var(--att)} .b-obs{fill:var(--obs)} .b-nam{fill:var(--nam)} .b-nt{fill:var(--nt)}
+.zero{fill:var(--minus);font-weight:700}
+/* Picture C: the plane (B, Q) */
+.band{fill:var(--band);stroke:none}
+.gw{stroke:var(--line);stroke-width:1.4}
+.gt{stroke:var(--line);stroke-width:.8;stroke-dasharray:2 4}
+.axl{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.rng{stroke:var(--s1);stroke-width:4;stroke-linecap:round;opacity:.55}
+.rng-end{fill:var(--mv)}
+.whole{fill:var(--s3)}
+.whole-n{fill:var(--surface);font:700 10.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+/* Picture D: the shear */
+.mv{fill:var(--mv);font-weight:700}
+.keep{fill:var(--ink2)}
+.sum{fill:var(--s3);font-weight:700}
+svg .mono{font-family:ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+/* The textbook-case box (the proof gate's allowed specific case) */
+.tbx{border:2px dashed var(--open);border-radius:6px;padding:10px 14px 4px;margin:4px 0 14px;font-size:15px;background:var(--bg)}
+.tbx>p.tbh{font:700 12.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;color:var(--open);margin:0 0 6px}
+.tbx p{margin:0 0 8px}
+svg a text{text-decoration:underline}
+table.tally td.n{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+table.tally th.n{text-align:right}
+.owed li{margin:0 0 8px}
+</style>
+</head>
+<body>
+<main>
+
+<p class="art-top">Part VIII · Beyond the Standard Model: the pattern and the observed wholes · <code>bsm-pattern</code></p>
+<p class="wip">Working page, first pass, in progress (build wave 8, 6 December 2026). Every result on this page is cited from its carrier at the carrier's strength; nothing new is derived or proved here, and no Lean is written, frozen or placed for it until every wave of pages is built. Where a carrier is not yet on file, the page says what is not yet understood and who holds it.</p>
+<h1 class="art-title" id="title">The Pattern and the Particles We Have Observed: On the 1,164 Composite and Candidate Rows of the Particle Census, Every Reading the Census Routes Passes Its Space's Test (3,134 Cells, No Alarm, in Every Edition with Lean), Most of Them on the Listing's Assignments; on the Thirds, a Collection of Any Number of Shares Closes on the Electric Space Exactly When Its Signed Baryon Number Is Whole, and No Whole of at Most Four Parts Carries a Charge Beyond ±2; and a Total of Two or More Parts Fixes None of Them</h1>
+<p class="idx">The index entry: <b>The pattern, and how it explains the particles we have observed.</b> The index title stays the author's; the title above is the strongest statement the carriers hold today, with its conditions. "Every reading the census routes passes" is what the census certificates prove on these rows (<a href="#p3-2">3.2</a>): the census routes readings to three spaces only (charge, spin, rest energy), so nothing is said of colour, flavour or the two couplings, which no row reads. "On the thirds" names the share values 2/3 and −1/3, fixed on observations of whole charges, not derived (<a href="#p3-4">3.4</a>); "closes on the electric space" is the whole-turn test of the electric return, and whether that space is tested on its own or only jointly with the others is not yet understood (n1, <a href="#p3-10">3.10</a>). "No whole of at most four parts carries a charge beyond ±2" is card c2 of <code>quark-attributes</code>, proved in scratch and checked, on the premise that the shares are of two kinds one unit apart (UNTRACED); it does not say why the listed charges stop at ±2 for five parts or more, where composition allows ±3 (n4). "A total of two or more parts fixes none of them" is this page's card c1, proved in scratch and checked, not yet frozen (<a href="#p3-6">3.6</a>). The title does not say that any whole's one history is constructed (n2), nor that the parts are physical shares.</p>
+<p class="qa">The author (30 November 2026): "make sure the rest of the observed particles (all particles in the SM + all particles found in particle accelerators fit the pattern)"</p>
+<p class="qa">The author (4 December 2026), naming this document in the index: "60: The pattern, and how we can explain the particles we've observed"</p>
+
+<div class="claim" id="claim">
+<p><b>The claim</b> (in words; not load bearing). Beyond the elementary rows, the particle census lists 1,164 rows: light mesons, heavy mesons, baryons, and exotic or candidate states. Put each on all seven internal spaces at once. Of the 8,148 cells, 3,134 have a reading and every reading passes its space's test, none fails, and 5,014 have no reading; the same in every edition with Lean. Of the passing cells, 1,741 are the listing's own assignments, written on the same lattices the tests read, so their agreement is no result; 391 rest on an observation on the row's own tag. With the shares' charges in thirds, a collection of any number of shares closes on its electric return exactly when its signed baryon number is whole, and a lone share does not close. The charges a whole of p forward and q reversed parts can carry are every whole step from p·d − q·u up to p·d − q·u + p + q, so no whole of at most four parts carries a charge beyond ±2. The listing's associations across spaces (the hadron identity, the parity of spin with baryon number, conjugate pairs) are constraints on which wholes are prepared, wherever no term joins two spaces. A total of two or more parts fixes none of them: the charge sums identify none of the 205 classified components of the 41 named wholes, and a decay's daughters fix their parent only up to the names with the same totals. Every observed whole is an instance of the one general construction of a particle; its rate of production, its stability, its binding and rest energy, the change of a neutral meson's tag and the identification of a resonance line each wait on an item with its holder.</p>
+<p><b>In plain words</b> (not load bearing). Every composite particle ever listed has been held up against the small internal spaces, and nothing falls outside what they allow. Most of what was checked, though, was put on the list by people using the same steps, so it could not have failed. What the pattern does say is this: when the pieces carry charges in thirds, a whole comes out with a whole charge exactly when its signed baryon number is whole, and a whole of four pieces or fewer cannot reach a charge of three. And a total never tells you its pieces: many different sets of pieces give the same total, so the textbook's list of quarks inside each particle is one way of splitting it, not the only one.</p>
+<p><b>In mathematics</b> (load bearing; each line with its carrier in Sections 3 to 5).</p>
+<div class="frs">
+<div class="fr"><span class="fx">∀r ∈ Π ∀σ: Certifies r σ ADMITTED ⟹ ∀v ∈ R(r, σ), Admitted v; &nbsp; on Π: Σ (ADMITTED, ALARM, NO-READING) = (3,134, 0, 5,014) of 1,164 × 7 = 8,148, editions 1 to 3</span><span class="lx"><a href="#p3-2">3.2</a> · <code>admitted_every_value</code>, <code>alarm_iff</code>; read-backs <code>family_*</code></span></div>
+<div class="fr"><span class="fx">∀n<sub>u</sub>, n<sub>d</sub>, n<sub>ū</sub>, n<sub>d̄</sub>: Q + B = n<sub>u</sub> − n<sub>ū</sub>, so Q ∈ ℤ ⟺ B ∈ ℤ; &nbsp; ∀u, d ∈ ℤ: WholeTurn 1 ((2u − d)/3) ⟺ 3 ∣ u + d</span><span class="lx"><a href="#p3-4">3.4</a> · <code>triality</code>, <code>electric_thirds</code></span></div>
+<div class="fr"><span class="fx">u − d = 1, ∀p, q ∈ ℕ: {Σ<sub>i&lt;p</sub> x<sub>i</sub> − Σ<sub>j&lt;q</sub> y<sub>j</sub> : x, y ∈ {u, d}} = {p·d − q·u + m : m ∈ ℕ, m ≤ p + q}</span><span class="lx"><a href="#p3-4">3.4</a> · c2 <code>whole_charge_range</code> (held by <code>quark-attributes</code>)</span></div>
+<div class="fr"><span class="fx">(∃f: b = f ∘ r) ⟺ (∀x y: r x = r y ⟹ b x = b y)</span><span class="lx"><a href="#p3-5">3.5</a> · <code>factors_on_fibres</code></span></div>
+<div class="fr"><span class="fx">ι with i ≠ j, A an additive group with a ≠ 0: ∀r ∀k ∃r′: Σr′ = Σr ∧ r′<sub>k</sub> ≠ r<sub>k</sub>; &nbsp; ¬∃f ∀r: r<sub>k</sub> = f(Σr)</span><span class="lx"><a href="#p3-6">3.6</a> · c1 <code>sum_fixes_no_part</code></span></div>
+<div class="fr"><span class="fx">the odds of an outcome are its share of physical volume, p<sub>i</sub>w<sub>i</sub> / Σ<sub>j</sub> p<sub>j</sub>w<sub>j</sub></span><span class="lx"><a href="#p3-9">3.9</a> · <code>odds_eq_share_of_physical_volume</code></span></div>
+</div>
+</div>
+
+<div class="hdr4" id="header">
+<h2>Requires · already proved · proves here · exports</h2>
+<dl>
+<dt>Requires</dt><dd><ul>
+<li><a href="../pattern-overview/pattern-overview.html"><code>pattern-overview</code></a> 3.1 to 3.7: the routing, the census statement, the bases, the associations, the classes (cited, not restated); each space's own test, as its pattern document states it (<a href="../pattern-charge/pattern-charge.html"><code>pattern-charge</code></a>, <a href="../pattern-spin/pattern-spin.html"><code>pattern-spin</code></a>, <a href="../pattern-inertia/SPEC.md"><code>pattern-inertia</code></a>).</li>
+<li>The standing-wave axiom on every space, with one unit, s = ħ, for every space (AXIOM; Planck's action is the anchor).</li>
+<li>Axiom A3, item 5: the totals of charge and of the signed baryon number are kept in every collapse (AXIOM); A3.4: every change acts at once (AXIOM).</li>
+<li>The census, editions 1 to 5 (observation OC-1, its labels as each edition gives them).</li>
+<li>The thirds, 2/3 and −1/3, fixed on observations of whole charges by two routes, each the other's test (SA-8: charges OBSERVED, contents IMPORT), held for the series at <a href="../quark-attributes/quark-attributes.html"><code>quark-attributes</code></a> 3.4.</li>
+<li><a href="../attr-standing-waves/attr-standing-waves.html"><code>attr-standing-waves</code></a> C3 (the two domains); <a href="../build-particle-overview/build-particle-overview.html"><code>build-particle-overview</code></a> c1 (the one construction); <a href="../geometry-baryon-constraints/geometry-baryon-constraints.html"><code>geometry-baryon-constraints</code></a> 3.2 (the hadron identity as a constraint); <a href="../unify-strong/unify-strong.html"><code>unify-strong</code></a> 3.3 (which combinations stand alone); <a href="../collapse-decay/SPEC.md"><code>collapse-decay</code></a> 3.4 (stability); <a href="../wf-born-rule/wf-born-rule.html"><code>wf-born-rule</code></a> (the odds).</li>
+</ul></dd>
+<dt>Already proved</dt><dd>The census statement over every row and every space (<a href="#p3-2">3.2</a>); the two domain tests over every finite set of spaces (proved in scratch); the closing in thirds for every collection, <code>triality</code>, with <code>net_count_integrality</code> and <code>electric_thirds</code> (<a href="#p3-4">3.4</a>); c2 (proved in scratch, held by <code>quark-attributes</code>); that a reading which factors through one space varies with no other, and the fibre test (<a href="#p3-5">3.5</a>); the classes of equal readings on the frozen list (<a href="#p3-7">3.7</a>); the odds of an outcome (<a href="#p3-9">3.9</a>).</dd>
+<dt>Proves here</dt><dd>One general statement, card c1 <code>sum_fixes_no_part</code>, with its boundary <code>sole_part</code> (<a href="#p4-6">4.6</a>; the card in full in <a href="#appxC">Appendix C</a>): proved in scratch in a checked draft (AGREE), not yet frozen or placed; held with every other proof until all waves of pages are built. The proof gate's tally: N = 1, S = 0, W = 0, T = 0; one textbook case carried, the shear of the roster (<a href="#s7-3">7.3</a>), listed to the author. Card c2 is tallied at its holder.</dd>
+<dt>Exports</dt><dd>The verdict of the census on Π with the basis of every passing cell, and the occupied sets P<sub>σ</sub> on Π, to <a href="../bsm-new-particles/SPEC.md"><code>bsm-new-particles</code></a>; c1 to <code>quark-up</code>, <code>quark-attributes</code>, <code>space-charge</code> and <code>pattern-inertia</code> (each a call); c2 is exported by its holder.</dd>
+</dl>
+</div>
+
+<h2 class="dep" id="against">Exactly where this goes against established physics (bridge, then extension)</h2>
+<p class="art-note">Each premise is stated as established physics holds it. Agreement with established physics is never a result here; where the two differ, the burden is on the premise, and the observation that could decide is named.</p>
+
+<div class="e" id="E1"><h3><span class="k">E1</span>The constituent classification of hadrons (the quark model's assigned contents; the Gell-Mann–Nishijima relation)</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>Each hadron is made of the quarks its classification assigns it; its charge and its additive labels follow from that content, and 2(Q − I<sub>3</sub>) = B + S + C + B′ holds as a law (IMPORT, comparison side).</dd>
+<dt>Bridge</dt><dd>Every listed composite reading passes its space's test (<a href="#p3-2">3.2</a>); the hadron identity holds on the 41 named wholes (<a href="#p3-5">3.5</a>, held at <code>geometry-baryon-constraints</code> 3.2); on the thirds, whole charge comes exactly with whole baryon number for every collection (<a href="#p3-4">3.4</a>), as in the model.</dd>
+<dt>Extension</dt><dd>Here each hadron is one observed whole whose parts are read from it afterwards (<a href="#p3-8">3.8</a>). A total of two or more parts fixes none of them (c1, <a href="#p3-6">3.6</a>), and the charge sums identify none of the 205 classified components of the 41 named wholes (the textbook case, <a href="#s7-3">7.3</a>): the assigned content is one decomposition among many. 1,741 of the 3,134 passing cells are the listing's assignments, so agreement there is no result (<a href="#p3-3">3.3</a>). The identity itself is on the law list (<a href="#s7-7">7.7</a>).</dd>
+<dt>Deciding observation</dt><dd>Both quadratures of each mode at a common epoch on an independently tagged whole, which would read its components (the published page, §3.6, carried in <a href="#s1">Section 1</a>). None is on file.</dd>
+<dt>The published page</dt><dd>Its row on this premise (Appendix C there), word for word; its colour and flavour preparations are held at <code>pattern-colour</code> and <code>pattern-flavour</code>, the shear here (<a href="#s7-3">7.3</a>); listed L2 for the word check (<a href="#s7-8">7.8</a>).
+<div class="wrap"><table class="art-t"><tbody><tr><td class="aq" id="aq4">Standard Model representations, component charges and flavours (IMPORT)</td><td class="aq" id="aq5">The charge-preserving shear, the variable colour harmonic count and the flavour-index dilation give different internal preparations with the same summary observations. Decided by signed quadratures, an independently counted index, or a calibrated marked-loop response.</td></tr></tbody></table></div></dd>
+</dl></div>
+
+<div class="e" id="E2"><h3><span class="k">E2</span>Confinement by colour as the reason no third is seen alone</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>A free quark is never seen because colour confinement allows no isolated coloured state (IMPORT, comparison side).</dd>
+<dt>Bridge</dt><dd>No third is seen alone: <q class="fq">We did not find any drops with residual charge between 0.15 e and 0.85 e</q> (Lee et al. 2002, 1.7 × 10<sup>7</sup> drops; observation OC-6).</dd>
+<dt>Extension</dt><dd>Here, on D-SPACE, a separated share whose charge is not whole fails its own electric return whatever its colour (<code>separated_electric</code>; <code>unify-strong</code> 3.3, cited; <a href="#p3-4">3.4</a> (ii)). No colour premise enters. On D-JOINT another space could carry the opposite phase (n1).</dd>
+<dt>Deciding observation</dt><dd>A verified isolated fractional charge would select D-JOINT; none is on file.</dd>
+</dl></div>
+
+<div class="e" id="E3"><h3><span class="k">E3</span>Constituent spins added</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>A hadron's spin is the sum of its constituents' spins and their orbital motion (TAG-SUM, IMPORT, comparison side).</dd>
+<dt>Here</dt><dd>Its 458 alarms in the census's spin-composition comparison (50 on an observed whole spin, 408 on assignments) and the reading of the parts as coherent shares of one wave are <code>quark-attributes</code>' and <code>pattern-spin</code>'s (cited, not restated).</dd>
+</dl></div>
+
+<div class="e" id="E4"><h3><span class="k">E4</span>General relativity: equal fall for every kind of matter</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>Every body, whatever it is made of and whatever its internal state, falls alike at a place; general relativity writes this into one metric for every kind of matter, measured or not (IMPORT, comparison side).</dd>
+<dt>Bridge</dt><dd>In every arrangement that does not change in time every carrier's path is a straightest path of −C²f²dT² + h and the rest amount does not enter (<code>free_path</code>, <code>force_on_every_carrier</code>, PROVED; Document 6, 3.5 (ii)), so on every row of Π with a positive rest energy a whole's composition enters no prediction of its fall (<a href="../pattern-gravitational-coupling/pattern-gravitational-coupling.html"><code>pattern-gravitational-coupling</code></a> 3.5, 3.6, cited).</dd>
+<dt>Extension</dt><dd>Here equal fall is a result of the conservation laws with named hypotheses, not a premise: Document 6 derives it for every carrier of energy whose rest amount is the same along its path, in every arrangement that does not change in time (axioms A3.1, A3.2, A3.4). A whole whose own rest amount changes along its path is outside that class; what the conservation laws give for it is owed (<code>pattern-gravitational-coupling</code> 3.9). For every composite kind with no fall measurement (every hyperon, the pions, the antineutron) equal fall is a consequence awaiting its observation, and the burden is on general relativity's premise.</dd>
+<dt>Deciding observation</dt><dd>A tagged centre displacement in a calibrated gravity comparison, for a kind whose fall is not yet measured.</dd>
+</dl></div>
+
+<div class="e" id="E5"><h3><span class="k">E5</span>General relativity: a change moves at the speed of light</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>A change at a place acts at another place only after the time light takes between them.</dd>
+<dt>Here</dt><dd>Every change acts at once (axiom A3.4; <a href="../gr-doc5-at-once/SPEC.md"><code>gr-doc5-at-once</code></a>). No statement on this page has a time between a change and its effect.</dd>
+</dl></div>
+
+<div class="e" id="E6"><h3><span class="k">E6</span>Not touched</h3>
+<dl class="e5">
+<dt>Here</dt><dd>One fixed amount of energy for every observer: the census's rest energies are the listing's reductions by laboratories, each on its own platform (IMPORT), and no amount is carried between observers, so the requirement on the integral of f · dr is not touched. General relativity's step that merges the different values of the frames into one surface: no row carries readings that different observers make of the same thing, so nothing here bears on it.</dd>
+</dl></div>
+
+<nav class="art-toc" aria-label="Contents">
+<b>Contents</b>
+<ol>
+<li><a href="#s1">The introduction, with pictures</a></li>
+<li><a href="#s2">What this document explains and claims</a> (not load bearing)</li>
+<li><a href="#s3">The mathematics of each point</a> (load bearing)</li>
+<li><a href="#s4">The Lean proof chain</a></li>
+<li><a href="#s5">The Lean proofs: links, status, gaps</a></li>
+<li><a href="#s6">Definitions</a></li>
+<li><a href="#s7">Everything else</a>: the derivation in outline, the textbook case, the meeting points, what is not yet understood, the premise table, the law list, the published page, the lists</li>
+</ol>
+<p class="appx">Appendices: <a href="#appxA">A. Objections, each with the place that answers it</a> · <a href="#appxB">B. What is shown and what is not yet shown</a> · <a href="#appxC">C. Card c1 in full, and the audit of this page's Lean</a></p>
+</nav>
+
+<section id="s1">
+<h2 class="art-h"><span class="sn">1</span>The introduction, with pictures</h2>
+<p class="art-lb"><b>Not load bearing.</b> Three passages of the published page "The seven internal spaces and their particle patterns", which the author approved (<q class="fq">The prose there is perfect.</q>), are carried word for word; each still holds, and where today's carriers say more than it did, the difference is listed in <a href="#s7-8">7.8</a>. Then the same story as the files tell it today, and four pictures.</p>
+
+<p class="aqh">The published page, word for word (§3.2, §3.4 and §3.6)</p>
+<p class="aq" id="aq1"><b>The hadron roster.</b> On 41 wholes, with t = 2I<sub>3</sub> and the signed classification entries B, S, C<sub>h</sub>, B′, every row satisfies 2Q − t − B − S − C<sub>h</sub> − B′ = 0. The 205 assigned components give 33 distinct five-tuples. On the signed five-mode assignment AS-P11 an explicit electric wave realizes each tuple. Replacing r<sub>2</sub> by r<sub>2</sub> + 2r<sub>3</sub> and r<sub>4</sub> by r<sub>4</sub> − 2r<sub>3</sub> keeps every charge sum and changes 15 roster entries (14 distinct vectors). So the charge sums identify <b>zero</b> of the 205 components. Resolving phase and sign at each harmonic would tell them apart.</p>
+<p class="aq" id="aq2">Daughter sums alone recover Δ<sup>++</sup>, Δ<sup>−</sup> and T<sub>cc</sub><sup>+</sup> uniquely within the 41 names.</p>
+<p class="aq" id="aq3"><b>The 205 signed electric components</b> of the 41 roster wholes. A total alone identifies none of them. Both quadratures at a common epoch, J<sub>i</sub> = det(X<sub>i</sub>, P<sub>i</sub>), would.</p>
+
+<p class="qa">The author (28 November 2026), naming this part of the work: "Higher energy particles"</p>
+<p class="qa">The author (16 November 2026), on the proton: "I don't think it has the three patterns, just what is observed. That said, you might see the patterns if you take the fourier transform (or the equivalent for the internal space)."</p>
+<p class="qa">The author (30 November 2026): "For 3, we need to write down EXACTLY what is observed. Then, we can use the geometry, granularity, collapse and observations as constraints to determine what has to be true."</p>
+
+<p class="aqh">The story as the files tell it today</p>
+<p>The Standard Model's own list (the leptons, the quarks, the force carriers and the Higgs boson) has its pages in Part VII. Everything else ever seen in an accelerator is a composite or a candidate: the light mesons such as the pions and kaons, the heavy mesons that carry charm or bottom, the baryons from the proton up to the doubly charmed ones, and the exotic or candidate states, four- and five-quark lines among them. The particle census lists 1,164 such rows. This page asks what the pattern of the seven internal spaces says about them, using only what is on file.</p>
+<p>First, the test. Each internal space has its own test: a value passes when a standing wave on that space can give it. The census routes each row's listed charge to the electric space, its spin to the spin space and its rest energy to the inertia space; nothing in the listing reads colour, flavour or the two couplings. On the 1,164 rows, every routed value passes, and none fails (Picture A). That sounds stronger than it is: most of those values are the listing's own assignments, written by the listing on the same lattices the tests read, so they could not have failed (Picture B). The cells that rest on an observation on the row's own tag are fewer: 391 of 3,134.</p>
+<p>Second, the thirds. Read a whole as made of shares with charges 2/3 and −1/3, forward or reversed (the values are fixed by observations of whole charges, not derived). Then for every collection, however many shares, the charge plus the signed baryon number is a whole number; so the charge is whole exactly when the baryon number is. A lone share has charge 2/3 or −1/3 and does not close. And the set of charges a whole of p forward and q reversed shares can carry is every whole step between two ends; with whole baryon number, no whole of four shares or fewer reaches ±3, and five shares can (Picture C). The listed charges stop at ±2. For wholes of four shares or fewer that is what composition allows; for five or more, composition allows ±3, and whether such a whole exists is for observation to say.</p>
+<p>Third, the associations. The listing shows regularities across spaces: the hadron identity between charge and the additive labels, spin parity going with baryon number, particles paired with antiparticles. On the Forms on file each space's reading varies while the others are held, so such a regularity says which wholes are prepared, not what the spaces force one by one; that holds wherever no term joins two spaces, and whether a pairing between spaces carries any of them is not yet understood.</p>
+<p>Fourth, a total never fixes its parts. With two parts or more, another set of parts has the same total and a different value at any chosen part. So the charges of the 41 named wholes identify none of their 205 classified components (Picture D shows one rearrangement that keeps every charge and moves 15 names), and a decay's daughters fix their parent only up to the names that share their totals.</p>
+<p>Last, every observed whole is an instance of the one general construction of a particle, read first as a whole; the thirds stand beside it as a second route. What the pattern leaves for observed wholes (how often an encounter makes one, whether it lasts, its binding and rest energy, what turns a neutral meson into its partner, whether a resonance line is one whole) each waits on an item with its holder, and the places the pattern leaves open belong to the next page, <code>bsm-new-particles</code>.</p>
+
+<figure id="figA">
+<p class="figtitle">Picture A · The 1,164 rows on all seven spaces, family by family</p>
+<svg viewBox="0 0 760 236" role="img" aria-labelledby="figAt figAd"><title id="figAt">Cells by family</title><desc id="figAd">Four bars, one per census family; each bar is the family's rows times seven cells, split into ADMITTED and NO-READING; no cell is an ALARM.</desc>
+<text class="t-s" x="220" y="18">each bar: the family's rows × 7 spaces, to scale</text>
+<text class="t-h" x="10" y="42">light meson</text>
+<text class="t-s" x="10" y="56">234 rows · 1,638 cells</text>
+<rect class="b-adm" x="220" y="30" width="53.4" height="26" rx="2"/>
+<rect class="b-nr" x="273.4" y="30" width="78.8" height="26" rx="2"/>
+<text class="t-l" x="360.2" y="48">662 · 976</text>
+<text class="t-h" x="10" y="88">heavy meson</text>
+<text class="t-s" x="10" y="102">166 rows · 1,162 cells</text>
+<rect class="b-adm" x="220" y="76" width="37.9" height="26" rx="2"/>
+<rect class="b-nr" x="257.9" y="76" width="55.9" height="26" rx="2"/>
+<text class="t-l" x="321.8" y="94">470 · 692</text>
+<text class="t-h" x="10" y="134">baryon</text>
+<text class="t-s" x="10" y="148">708 rows · 4,956 cells</text>
+<rect class="b-adm" x="220" y="122" width="150.4" height="26" rx="2"/>
+<rect class="b-nr" x="370.4" y="122" width="249.6" height="26" rx="2"/>
+<text class="t-l" x="628.0" y="140">1,864 · 3,092</text>
+<text class="t-h" x="10" y="180">exotic or candidate</text>
+<text class="t-s" x="10" y="194">56 rows · 392 cells</text>
+<rect class="b-adm" x="220" y="168" width="11.1" height="26" rx="2"/>
+<rect class="b-nr" x="231.1" y="168" width="20.5" height="26" rx="2"/>
+<text class="t-l" x="259.6" y="186">138 · 254</text>
+<rect class="b-adm" x="10" y="208" width="16" height="12"/>
+<text class="t-l" x="32" y="218">ADMITTED</text>
+<rect class="b-nr" x="130" y="208" width="16" height="12"/>
+<text class="t-l" x="152" y="218">NO-READING</text>
+<text class="t-l" x="270" y="218">ALARM: <tspan class="zero">0</tspan> in every family · on Π: 3,134 · 0 · 5,014 of 8,148</text>
+</svg>
+<figcaption>Each bar is one census family's cells (rows × 7 spaces), drawn to scale. Green: ADMITTED (a reading, and every reading passes its space's test). Dashed: NO-READING (no quantity of the census reads that space). ALARM: zero in every family. The tallies are the census's edition 3 read-backs (<code>family_light_meson</code>, <code>family_heavy_meson</code>, <code>family_baryon</code>, <code>family_exotic_or_candidate</code>), the same in editions 1 and 2 (<a href="#p3-2">3.2</a>).</figcaption>
+</figure>
+
+<figure id="figB">
+<p class="figtitle">Picture B · What the 3,134 passing cells rest on</p>
+<svg viewBox="0 0 760 330" role="img" aria-labelledby="figBt figBd"><title id="figBt">Bases of the passing cells</title><desc id="figBd">One bar of all passing cells split by basis, then one bar per family; the assignment of the listing is the largest part.</desc>
+<text class="t-h" x="10" y="38">all of Π</text>
+<text class="t-s" x="10" y="52">3,134 cells</text>
+<rect class="b-obs" x="150.0" y="24" width="69.9" height="32"/>
+<rect class="b-nam" x="219.9" y="24" width="43.2" height="32"/>
+<rect class="b-att" x="263.1" y="24" width="135.1" height="32"/>
+<rect class="b-asg" x="398.2" y="24" width="311.1" height="32"/>
+<rect class="b-nt" x="709.3" y="24" width="0.7" height="32"/>
+<text class="t-h" x="10" y="96">light meson</text>
+<text class="t-s" x="10" y="109">662 cells</text>
+<rect class="b-obs" x="150.0" y="84" width="16.4" height="24"/>
+<rect class="b-nam" x="166.4" y="84" width="11.1" height="24"/>
+<rect class="b-att" x="177.5" y="84" width="24.7" height="24"/>
+<rect class="b-asg" x="202.2" y="84" width="66.1" height="24"/>
+<text class="t-h" x="10" y="136">heavy meson</text>
+<text class="t-s" x="10" y="149">470 cells</text>
+<rect class="b-obs" x="150.0" y="124" width="20.0" height="24"/>
+<rect class="b-nam" x="170.0" y="124" width="12.3" height="24"/>
+<rect class="b-att" x="182.3" y="124" width="14.8" height="24"/>
+<rect class="b-asg" x="197.2" y="124" width="36.8" height="24"/>
+<text class="t-h" x="10" y="176">baryon</text>
+<text class="t-s" x="10" y="189">1,864 cells</text>
+<rect class="b-obs" x="150.0" y="164" width="25.6" height="24"/>
+<rect class="b-nam" x="175.6" y="164" width="15.7" height="24"/>
+<rect class="b-att" x="191.3" y="164" width="85.6" height="24"/>
+<rect class="b-asg" x="276.9" y="164" width="205.5" height="24"/>
+<rect class="b-nt" x="482.4" y="164" width="1.2" height="24"/>
+<text class="t-h" x="10" y="216">exotic or candidate</text>
+<text class="t-s" x="10" y="229">138 cells</text>
+<rect class="b-obs" x="150.0" y="204" width="7.9" height="24"/>
+<rect class="b-nam" x="157.9" y="204" width="4.1" height="24"/>
+<rect class="b-att" x="162.0" y="204" width="10.0" height="24"/>
+<rect class="b-asg" x="172.0" y="204" width="2.7" height="24"/>
+<rect class="b-obs" x="10" y="258" width="14" height="12"/>
+<text class="t-l" x="30" y="268">observation on the row's own tag: 391</text>
+<rect class="b-nam" x="380" y="258" width="14" height="12"/>
+<text class="t-l" x="400" y="268">observation through a named premise: 242</text>
+<rect class="b-att" x="10" y="280" width="14" height="12"/>
+<text class="t-l" x="30" y="290">attribution: 756</text>
+<rect class="b-asg" x="380" y="280" width="14" height="12"/>
+<text class="t-l" x="400" y="290">assignment of the listing: 1,741</text>
+<rect class="b-nt" x="10" y="302" width="14" height="12"/>
+<text class="t-l" x="30" y="312">no test: 4</text>
+</svg>
+<figcaption>The basis of every passing cell, edition 3 (the census's report). An assignment cell is a statement about an assignment, never about an observation: it could not have failed (<a href="#p3-3">3.3</a>). The family bars are drawn on the scale of the top bar.</figcaption>
+</figure>
+
+<figure id="figC">
+<p class="figtitle">Picture C · Charge against signed baryon number: the 41 named wholes and what composition allows</p>
+<svg viewBox="0 0 760 440" role="img" aria-labelledby="figCt figCd"><title id="figCt">The plane of baryon number and charge</title><desc id="figCd">Horizontal: signed baryon number B; vertical: charge Q. The shaded band is the listed whole charges from minus two to two. Dots are the named wholes, with how many names sit at each point. Bars show the charges a whole of p forward and q reversed shares can carry at whole B, for p + q up to five.</desc>
+<rect class="band" x="35.0" y="114.0" width="720.0" height="216.0"/>
+<line class="gw" x1="95.0" y1="49.2" x2="95.0" y2="394.8"/>
+<text class="t-s" x="95.0" y="410.8" text-anchor="middle">−2</text>
+<line class="gt" x1="145.0" y1="49.2" x2="145.0" y2="394.8"/>
+<line class="gt" x1="195.0" y1="49.2" x2="195.0" y2="394.8"/>
+<line class="gw" x1="245.0" y1="49.2" x2="245.0" y2="394.8"/>
+<text class="t-s" x="245.0" y="410.8" text-anchor="middle">−1</text>
+<line class="gt" x1="295.0" y1="49.2" x2="295.0" y2="394.8"/>
+<line class="gt" x1="345.0" y1="49.2" x2="345.0" y2="394.8"/>
+<line class="gw" x1="395.0" y1="49.2" x2="395.0" y2="394.8"/>
+<text class="t-s" x="395.0" y="410.8" text-anchor="middle">0</text>
+<line class="gt" x1="445.0" y1="49.2" x2="445.0" y2="394.8"/>
+<line class="gt" x1="495.0" y1="49.2" x2="495.0" y2="394.8"/>
+<line class="gw" x1="545.0" y1="49.2" x2="545.0" y2="394.8"/>
+<text class="t-s" x="545.0" y="410.8" text-anchor="middle">1</text>
+<line class="gt" x1="595.0" y1="49.2" x2="595.0" y2="394.8"/>
+<line class="gt" x1="645.0" y1="49.2" x2="645.0" y2="394.8"/>
+<line class="gw" x1="695.0" y1="49.2" x2="695.0" y2="394.8"/>
+<text class="t-s" x="695.0" y="410.8" text-anchor="middle">2</text>
+<line class="gt" x1="35.0" y1="366.0" x2="755.0" y2="366.0"/>
+<text class="t-s" x="29.0" y="370.0" text-anchor="end">−3</text>
+<line class="gt" x1="35.0" y1="318.0" x2="755.0" y2="318.0"/>
+<text class="t-s" x="29.0" y="322.0" text-anchor="end">−2</text>
+<line class="gt" x1="35.0" y1="270.0" x2="755.0" y2="270.0"/>
+<text class="t-s" x="29.0" y="274.0" text-anchor="end">−1</text>
+<line class="gt" x1="35.0" y1="222.0" x2="755.0" y2="222.0"/>
+<text class="t-s" x="29.0" y="226.0" text-anchor="end">0</text>
+<line class="gt" x1="35.0" y1="174.0" x2="755.0" y2="174.0"/>
+<text class="t-s" x="29.0" y="178.0" text-anchor="end">1</text>
+<line class="gt" x1="35.0" y1="126.0" x2="755.0" y2="126.0"/>
+<text class="t-s" x="29.0" y="130.0" text-anchor="end">2</text>
+<line class="gt" x1="35.0" y1="78.0" x2="755.0" y2="78.0"/>
+<text class="t-s" x="29.0" y="82.0" text-anchor="end">3</text>
+<text class="t-h" x="1.0" y="51.2">Q</text>
+<text class="t-h" x="761.0" y="410.8">B</text>
+<text class="t-s" x="42.5" y="110.0">listed whole charges: −2 to 2</text>
+<line class="rng" x1="417.0" y1="221.0" x2="417.0" y2="223.0"/>
+<text class="t-s" x="417.0" y="237.0" text-anchor="middle" font-size="9">0,0</text>
+<line class="rng" x1="433.0" y1="174.0" x2="433.0" y2="270.0"/>
+<text class="t-s" x="433.0" y="285.0" text-anchor="middle" font-size="9">1,1</text>
+<line class="rng" x1="449.0" y1="126.0" x2="449.0" y2="318.0"/>
+<text class="t-s" x="449.0" y="333.0" text-anchor="middle" font-size="9">2,2</text>
+<line class="rng" x1="267.0" y1="174.0" x2="267.0" y2="318.0"/>
+<text class="t-s" x="267.0" y="333.0" text-anchor="middle" font-size="9">0,3</text>
+<line class="rng" x1="283.0" y1="126.0" x2="283.0" y2="366.0"/>
+<circle class="rng-end" cx="283.0" cy="366.0" r="5"/>
+<text class="t-s" x="283.0" y="381.0" text-anchor="middle" font-size="9">1,4</text>
+<line class="rng" x1="567.0" y1="126.0" x2="567.0" y2="270.0"/>
+<text class="t-s" x="567.0" y="285.0" text-anchor="middle" font-size="9">3,0</text>
+<line class="rng" x1="583.0" y1="78.0" x2="583.0" y2="318.0"/>
+<circle class="rng-end" cx="583.0" cy="78.0" r="5"/>
+<text class="t-s" x="583.0" y="333.0" text-anchor="middle" font-size="9">4,1</text>
+<circle class="whole" cx="245.0" cy="270.0" r="9"/>
+<text class="whole-n" x="245.0" y="273.8" text-anchor="middle">1</text>
+<circle class="whole" cx="395.0" cy="270.0" r="9"/>
+<text class="whole-n" x="395.0" y="273.8" text-anchor="middle">2</text>
+<circle class="whole" cx="395.0" cy="222.0" r="9"/>
+<text class="whole-n" x="395.0" y="225.8" text-anchor="middle">9</text>
+<circle class="whole" cx="395.0" cy="174.0" r="9"/>
+<text class="whole-n" x="395.0" y="177.8" text-anchor="middle">8</text>
+<circle class="whole" cx="545.0" cy="270.0" r="9"/>
+<text class="whole-n" x="545.0" y="273.8" text-anchor="middle">5</text>
+<circle class="whole" cx="545.0" cy="222.0" r="9"/>
+<text class="whole-n" x="545.0" y="225.8" text-anchor="middle">8</text>
+<circle class="whole" cx="545.0" cy="174.0" r="9"/>
+<text class="whole-n" x="545.0" y="177.8" text-anchor="middle">5</text>
+<circle class="whole" cx="545.0" cy="126.0" r="9"/>
+<text class="whole-n" x="545.0" y="129.8" text-anchor="middle">3</text>
+<circle class="whole" cx="20" cy="16" r="7"/>
+<text class="t-l" x="32" y="20">named wholes (number of names at the point)</text>
+<line class="rng" x1="372" y1="10" x2="372" y2="22"/>
+<text class="t-l" x="382" y="20">c2's charges for (p, q), p + q ≤ 5, whole B</text>
+<circle class="rng-end" cx="672" cy="16" r="5"/>
+<text class="t-l" x="682" y="20">|Q| = 3</text>
+</svg>
+<figcaption>Schematic for c2 (<a href="#p3-4">3.4</a> (iii)); it adds no claim. Dots: the 41 names of the roster at their listed (B, Q), with the number of names at each point (the roster rows are an assistant's table, UNTRACED until each is traced to its census row). Bars: for each (p, q) with p + q ≤ 5 and 3 ∣ p − q (whole B), the charges c2 gives at the thirds, from p·d − q·u to p·d − q·u + p + q. Red ends: ±3, reached first at (4, 1) and (1, 4), five parts. At B not whole every charge is a third: no whole charge there.</figcaption>
+</figure>
+
+<figure id="figD">
+<p class="figtitle">Picture D · The textbook case: one rearrangement of the roster's components that keeps every charge</p>
+<svg viewBox="0 0 760 420" role="img" aria-labelledby="figDt figDd"><title id="figDt">The shear of the roster</title><desc id="figDd">For the 15 names whose strangeness entry is not zero, the five-number vector before and after the shear, with the charge sum, which is the same.</desc>
+<text class="t-h" x="20" y="24">name</text>
+<text class="t-h" x="120" y="24">(2I₃, B, S, C, B′) listed</text>
+<text class="t-h" x="390" y="24">after the shear</text>
+<text class="t-h" x="640" y="24">2Q</text>
+<text class="t-l" x="20" y="50">Λ⁰</text>
+<text class="t-l mono" x="120" y="50">( <tspan class="keep">0</tspan>, <tspan class="keep">1</tspan>, <tspan class="keep">−1</tspan>, <tspan class="keep">0</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="t-l" x="340" y="50">→</text>
+<text class="t-l mono" x="390" y="50">( <tspan class="keep">0</tspan>, <tspan class="mv">−1</tspan>, <tspan class="keep">−1</tspan>, <tspan class="mv">2</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="sum t-l" x="640" y="50">0 = 0</text>
+<text class="t-l" x="20" y="74">Σ⁺</text>
+<text class="t-l mono" x="120" y="74">( <tspan class="keep">2</tspan>, <tspan class="keep">1</tspan>, <tspan class="keep">−1</tspan>, <tspan class="keep">0</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="t-l" x="340" y="74">→</text>
+<text class="t-l mono" x="390" y="74">( <tspan class="keep">2</tspan>, <tspan class="mv">−1</tspan>, <tspan class="keep">−1</tspan>, <tspan class="mv">2</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="sum t-l" x="640" y="74">2 = 2</text>
+<text class="t-l" x="20" y="98">Σ⁰</text>
+<text class="t-l mono" x="120" y="98">( <tspan class="keep">0</tspan>, <tspan class="keep">1</tspan>, <tspan class="keep">−1</tspan>, <tspan class="keep">0</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="t-l" x="340" y="98">→</text>
+<text class="t-l mono" x="390" y="98">( <tspan class="keep">0</tspan>, <tspan class="mv">−1</tspan>, <tspan class="keep">−1</tspan>, <tspan class="mv">2</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="sum t-l" x="640" y="98">0 = 0</text>
+<text class="t-l" x="20" y="122">Σ⁻</text>
+<text class="t-l mono" x="120" y="122">( <tspan class="keep">−2</tspan>, <tspan class="keep">1</tspan>, <tspan class="keep">−1</tspan>, <tspan class="keep">0</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="t-l" x="340" y="122">→</text>
+<text class="t-l mono" x="390" y="122">( <tspan class="keep">−2</tspan>, <tspan class="mv">−1</tspan>, <tspan class="keep">−1</tspan>, <tspan class="mv">2</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="sum t-l" x="640" y="122">−2 = −2</text>
+<text class="t-l" x="20" y="146">Ξ⁰</text>
+<text class="t-l mono" x="120" y="146">( <tspan class="keep">1</tspan>, <tspan class="keep">1</tspan>, <tspan class="keep">−2</tspan>, <tspan class="keep">0</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="t-l" x="340" y="146">→</text>
+<text class="t-l mono" x="390" y="146">( <tspan class="keep">1</tspan>, <tspan class="mv">−3</tspan>, <tspan class="keep">−2</tspan>, <tspan class="mv">4</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="sum t-l" x="640" y="146">0 = 0</text>
+<text class="t-l" x="20" y="170">Ξ⁻</text>
+<text class="t-l mono" x="120" y="170">( <tspan class="keep">−1</tspan>, <tspan class="keep">1</tspan>, <tspan class="keep">−2</tspan>, <tspan class="keep">0</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="t-l" x="340" y="170">→</text>
+<text class="t-l mono" x="390" y="170">( <tspan class="keep">−1</tspan>, <tspan class="mv">−3</tspan>, <tspan class="keep">−2</tspan>, <tspan class="mv">4</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="sum t-l" x="640" y="170">−2 = −2</text>
+<text class="t-l" x="20" y="194">Ω⁻</text>
+<text class="t-l mono" x="120" y="194">( <tspan class="keep">0</tspan>, <tspan class="keep">1</tspan>, <tspan class="keep">−3</tspan>, <tspan class="keep">0</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="t-l" x="340" y="194">→</text>
+<text class="t-l mono" x="390" y="194">( <tspan class="keep">0</tspan>, <tspan class="mv">−5</tspan>, <tspan class="keep">−3</tspan>, <tspan class="mv">6</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="sum t-l" x="640" y="194">−2 = −2</text>
+<text class="t-l" x="20" y="218">Ξc⁰</text>
+<text class="t-l mono" x="120" y="218">( <tspan class="keep">−1</tspan>, <tspan class="keep">1</tspan>, <tspan class="keep">−1</tspan>, <tspan class="keep">1</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="t-l" x="340" y="218">→</text>
+<text class="t-l mono" x="390" y="218">( <tspan class="keep">−1</tspan>, <tspan class="mv">−1</tspan>, <tspan class="keep">−1</tspan>, <tspan class="mv">3</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="sum t-l" x="640" y="218">0 = 0</text>
+<text class="t-l" x="20" y="242">Ωc⁰</text>
+<text class="t-l mono" x="120" y="242">( <tspan class="keep">0</tspan>, <tspan class="keep">1</tspan>, <tspan class="keep">−2</tspan>, <tspan class="keep">1</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="t-l" x="340" y="242">→</text>
+<text class="t-l mono" x="390" y="242">( <tspan class="keep">0</tspan>, <tspan class="mv">−3</tspan>, <tspan class="keep">−2</tspan>, <tspan class="mv">5</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="sum t-l" x="640" y="242">0 = 0</text>
+<text class="t-l" x="20" y="266">K⁺</text>
+<text class="t-l mono" x="120" y="266">( <tspan class="keep">1</tspan>, <tspan class="keep">0</tspan>, <tspan class="keep">1</tspan>, <tspan class="keep">0</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="t-l" x="340" y="266">→</text>
+<text class="t-l mono" x="390" y="266">( <tspan class="keep">1</tspan>, <tspan class="mv">2</tspan>, <tspan class="keep">1</tspan>, <tspan class="mv">−2</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="sum t-l" x="640" y="266">2 = 2</text>
+<text class="t-l" x="20" y="290">K⁰</text>
+<text class="t-l mono" x="120" y="290">( <tspan class="keep">−1</tspan>, <tspan class="keep">0</tspan>, <tspan class="keep">1</tspan>, <tspan class="keep">0</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="t-l" x="340" y="290">→</text>
+<text class="t-l mono" x="390" y="290">( <tspan class="keep">−1</tspan>, <tspan class="mv">2</tspan>, <tspan class="keep">1</tspan>, <tspan class="mv">−2</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="sum t-l" x="640" y="290">0 = 0</text>
+<text class="t-l" x="20" y="314">K⁻</text>
+<text class="t-l mono" x="120" y="314">( <tspan class="keep">−1</tspan>, <tspan class="keep">0</tspan>, <tspan class="keep">−1</tspan>, <tspan class="keep">0</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="t-l" x="340" y="314">→</text>
+<text class="t-l mono" x="390" y="314">( <tspan class="keep">−1</tspan>, <tspan class="mv">−2</tspan>, <tspan class="keep">−1</tspan>, <tspan class="mv">2</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="sum t-l" x="640" y="314">−2 = −2</text>
+<text class="t-l" x="20" y="338">K̄⁰</text>
+<text class="t-l mono" x="120" y="338">( <tspan class="keep">1</tspan>, <tspan class="keep">0</tspan>, <tspan class="keep">−1</tspan>, <tspan class="keep">0</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="t-l" x="340" y="338">→</text>
+<text class="t-l mono" x="390" y="338">( <tspan class="keep">1</tspan>, <tspan class="mv">−2</tspan>, <tspan class="keep">−1</tspan>, <tspan class="mv">2</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="sum t-l" x="640" y="338">0 = 0</text>
+<text class="t-l" x="20" y="362">Ds⁺</text>
+<text class="t-l mono" x="120" y="362">( <tspan class="keep">0</tspan>, <tspan class="keep">0</tspan>, <tspan class="keep">1</tspan>, <tspan class="keep">1</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="t-l" x="340" y="362">→</text>
+<text class="t-l mono" x="390" y="362">( <tspan class="keep">0</tspan>, <tspan class="mv">2</tspan>, <tspan class="keep">1</tspan>, <tspan class="mv">−1</tspan>, <tspan class="keep">0</tspan> )</text>
+<text class="sum t-l" x="640" y="362">2 = 2</text>
+<text class="t-l" x="20" y="386">Bs⁰</text>
+<text class="t-l mono" x="120" y="386">( <tspan class="keep">0</tspan>, <tspan class="keep">0</tspan>, <tspan class="keep">−1</tspan>, <tspan class="keep">0</tspan>, <tspan class="keep">1</tspan> )</text>
+<text class="t-l" x="340" y="386">→</text>
+<text class="t-l mono" x="390" y="386">( <tspan class="keep">0</tspan>, <tspan class="mv">−2</tspan>, <tspan class="keep">−1</tspan>, <tspan class="mv">2</tspan>, <tspan class="keep">1</tspan> )</text>
+<text class="sum t-l" x="640" y="386">0 = 0</text>
+</svg>
+<figcaption>Not load bearing: the textbook case of <a href="#s7-3">7.3</a>, which points to c1 (<a href="#p3-6">3.6</a>). Each row: a name, its classified vector (2I<sub>3</sub>, B, S, C, B′) as the roster lists it, the vector after r<sub>2</sub> → r<sub>2</sub> + 2r<sub>3</sub>, r<sub>4</sub> → r<sub>4</sub> − 2r<sub>3</sub> (changed entries in red), and 2Q, the sum, unchanged. 15 names move; Λ⁰ and Σ⁰ share one vector, so 14 distinct vectors (<code>shear_roster</code>).</figcaption>
+</figure>
+</section>
+
+<section id="s2">
+<h2 class="art-h"><span class="sn">2</span>What this document explains and claims</h2>
+<p class="art-lb"><b>Not load bearing.</b> The points in prose. 2.k, 3.k, 4.k and 5.k are one point: the mathematics of 2.k is 3.k, its Lean chain 4.k, its links and status 5.k. The specification's prose points and its technical rows are joined here so that the numbers agree (the map is in <a href="#s7-2">7.2</a>).</p>
+
+<div class="pt" id="p2-1"><span class="k">2.1</span><div><h3>The task and the population</h3>
+<p>The author asked that every observed particle beyond the Standard Model's elementary list be set against the pattern: "all particles found in particle accelerators", in his words of 30 November. This page takes the census rows whose family is light meson (234 rows), heavy meson (166), baryon (708), or exotic or candidate (56): 1,164 rows, called Π. The 41 named wholes of the hadron roster are names of rows of Π; tracing each entry to its census row is owed (a5). The family label is the listing's classification (IMPORT). The census's two search entries are not observed particles; they belong to <code>bsm-new-particles</code>.</p></div></div>
+
+<div class="pt" id="p2-2"><span class="k">2.2</span><div><h3>Every routed reading passes its space's test</h3>
+<p>Each row of Π meets all seven spaces at once: 8,148 cells. 3,134 are ADMITTED (the cell has a reading, and every reading passes), none is an ALARM, and 5,014 have no reading, the same in editions 1, 2 and 3. This is the census statement of <code>pattern-overview</code> applied to Π with no new statement: each certificate is an instance of one general statement over every row and every space. Colour, flavour and the two couplings read nothing on any row, so "passes" is said of the routed readings only (charge, spin, rest energy).</p></div></div>
+
+<div class="pt" id="p2-3"><span class="k">2.3</span><div><h3>What the passing cells rest on</h3>
+<p>Edition 3 labels every passing cell with its basis: 1,741 rest on the listing's assignments (IMPORT), 756 on an attribution carried from another row, 391 on an observation on the row's own tag, 242 on an observation reached through a decay's daughters, and 4 (baryon rows) on a test that no admissible input fails. An assignment cell could not have raised an alarm, so agreement there is no result. The 242 cells read through daughters rest on the conservation axiom (totals kept in every collapse), not on an imported law.</p></div></div>
+
+<div class="pt" id="p2-4"><span class="k">2.4</span><div><h3>Which combinations of shares are wholes</h3>
+<p>Read the whole's electric wave as shares with the charges 2/3 and −1/3, forward or reversed (the thirds, fixed on observations of whole charges by two routes, each the other's test). For every collection, of any number of shares, the charge plus the signed baryon number is the net number of the 2/3 shares, a whole number; so the charge is whole exactly when the baryon number is, and a collection closes on its electric return exactly then. A lone share does not close. The four- and five-share rows (T<sub>cc</sub><sup>+</sup>, Z<sub>c</sub><sup>+</sup>, P<sub>c</sub><sup>+</sup>) are instances of the same statement. The charges a whole of p forward and q reversed parts can carry are every whole step from p·d − q·u up to p·d − q·u + p + q (c2, held by <code>quark-attributes</code>); with whole baryon number, no whole of at most four parts reaches ±3, and five parts can, at (4, 1) and (1, 4). The listed whole charges stop at ±2.</p></div></div>
+
+<div class="pt" id="p2-5"><span class="k">2.5</span><div><h3>Associations across spaces are constraints on which wholes are prepared</h3>
+<p>The hadron identity 2(Q − I<sub>3</sub>) = B + S + C + B′ holds on the 41 named wholes; (−1)<sup>2J</sup> = (−1)<sup>B</sup> holds on the measured spins; particles come with antiparticles of opposite charge; the meson windows of flavour hold. On the Forms on file each space's reading varies while the others are held, so none of these follows from the spaces one by one: each restricts which lists are prepared. This holds wherever no term joins two spaces; the author has allowed the Geometry a pairing between spaces, and whether a nonzero pairing carries any of these associations is not yet understood. The same test decides whether a reading needs a space of its own: exactly when it is not a function of the readings the seven spaces export.</p></div></div>
+
+<div class="pt" id="p2-6"><span class="k">2.6</span><div><h3>A total fixes no part</h3>
+<p>For every number of parts of at least two, another set of parts has the same total and a different value at any chosen part; with one part the total is the part. So no part is a function of the total (c1, proved in scratch). The charge sums identify none of the 205 classified components of the 41 named wholes, and a decay's daughter totals fix a parent only up to the set of names with the same totals: p π<sup>+</sup>, n π<sup>−</sup> and D<sup>0</sup>D<sup>0</sup>π<sup>+</sup> each name one parent among the 41, J/ψ p names three, π<sup>+</sup> J/ψ names two. The textbook's assigned content is one decomposition among many (the textbook case, <a href="#s7-3">7.3</a>).</p></div></div>
+
+<div class="pt" id="p2-7"><span class="k">2.7</span><div><h3>Rows the census cannot tell apart</h3>
+<p>Rows with equal readings on every space are not separated by any census reading, and these classes are an equivalence. On the roster's five electric columns, the 41 names occupy 33 five-number tuples: J/ψ and Υ(1S) agree in all five, and share their tuple with π<sup>0</sup> and η. A class of equal tuples is separated only by a reading off these columns, and each class of the census has a separating reading named.</p></div></div>
+
+<div class="pt" id="p2-8"><span class="k">2.8</span><div><h3>One construction, many instances</h3>
+<p>Each observed whole of Π is an instance of the one general construction of a particle: start from exactly what is observed of the whole, then use the Geometry, Granularity, the Collapse and the observations as constraints. Its hypotheses are taken where the construction's gaps stand, not discharged. The thirds stand beside it as a second route, each testing the other.</p></div></div>
+
+<div class="pt" id="p2-9"><span class="k">2.9</span><div><h3>What the pattern leaves for observed wholes</h3>
+<p>The odds of an outcome of the Collapse are settled: each option's share of physical volume. What is not yet understood for an observed whole, each item with its holder: which options an encounter offers, and so the rate of making a given whole; its stability; its binding and rest energy; what turns a neutral meson into its partner; whether a listed exotic line is one whole, an opening or a continuum. How the Collapse works is out of scope; that it keeps the totals is not.</p></div></div>
+
+<div class="pt" id="p2-10"><span class="k">2.10</span><div><h3>Where the observed side ends</h3>
+<p>The places the pattern allows and no listed row occupies (the candidate cells), the search entries and the reach of a search belong to <code>bsm-new-particles</code>; this page hands it the occupied sets on Π with their bases. What is not yet understood here is stated exactly, as statements (n1 to n7).</p></div></div>
+</section>
+
+<section id="s3">
+<h2 class="art-h"><span class="sn">3</span>The mathematics of each point</h2>
+<p class="art-lb"><b>Load bearing.</b> Each point: the general statement (G), its hypotheses with their labels, its carrier with its status, and its instances (I), each got by substitution with no proof of its own. Notation as <code>pattern-overview</code>: σ runs over the seven internal spaces Q, C, F, S, I, G, E; R(r, σ) is the list of readings the census routes from row r to σ; A<sub>σ</sub> is the set of waves σ admits and R<sub>σ</sub> its reading; ∏ is a set of lists and claims no product of the spaces. Status words: <span class="pill fixed">PROVED</span> (built, three standard foundations only), <span class="pill rp">PROVED IN SCRATCH</span> (a checked draft, not frozen or placed), <span class="pill dr">TO COME</span>, <span class="pill ow">OWED</span>, <span class="pill df">DEFINITION</span>, <span class="pill nr">READ-BACK</span> (a statement of an observation, not a claim).</p>
+
+<div class="blk" id="p3-1"><h3><span class="k">3.1</span>The population Π and the routing</h3>
+<p><b>(G)</b> For every census row r and every σ: R(r, σ) is the list of readings the census routes from r to σ (<code>pattern-overview</code> 3.1); R(r, σ) = [ ] for σ ∈ {C, F, G, E}. <code>CensusRow.readings</code> <span class="pill df">DEFINITION</span></p>
+<p>Π := {r : family(r) ∈ {light meson, heavy meson, baryon, exotic or candidate}}, and |Π| = 234 + 166 + 708 + 56 = 1,164 (the census's family table, the same in editions 1 to 3).</p>
+<p class="lbl"><b>Labels.</b> The census values at their labels, edition by edition (OC-1: OBSERVED on the row's own tag; OBSERVED through a named premise; attribution; assignment, IMPORT). The family label: the listing's classification (IMPORT). The reading of the population as "beyond the elementary rows of Part VII; the search entries to <code>bsm-new-particles</code>": UNTRACED (this document's reading of the author's words, which are HINT).</p>
+<p><b>(I)</b> The hadron roster: 41 names in 27 groups, each entry a five-number vector (<code>roster_size</code> <span class="pill nr">READ-BACK</span>, public). Its rows are an assistant's table, UNTRACED until each is traced to its census row (a5); their values are the listing's classifications (IMPORT).</p></div>
+
+<div class="blk" id="p3-2"><h3><span class="k">3.2</span>The census statement on Π</h3>
+<p><b>(G)</b> <code>pattern-overview</code> 3.2, at every r ∈ Π and every σ (cited, not restated): (i) Certifies r σ ADMITTED ⟹ R(r, σ) ≠ [ ] ∧ ∀v ∈ R(r, σ), Admitted<sub>σ</sub> v; (ii) Alarm r σ ⟺ ∃v ∈ R(r, σ), ¬Admitted<sub>σ</sub> v; (iii) NO-READING ⟺ R(r, σ) = [ ]. <code>Certifies</code> <span class="pill df">DEFINITION</span>, <code>admitted_every_value</code> and <code>alarm_iff</code> <span class="pill fixed">PROVED</span> GENERAL, not public.</p>
+<div class="wrap"><table class="art-t tally" id="t32">
+<thead><tr><th>Family</th><th class="n">Rows</th><th class="n">Cells</th><th class="n">ADMITTED</th><th class="n">ALARM</th><th class="n">NO-READING</th><th>Read-back</th></tr></thead>
+<tbody>
+<tr><td>light meson</td><td class="n">234</td><td class="n">1,638</td><td class="n">662</td><td class="n">0</td><td class="n">976</td><td><code>family_light_meson</code></td></tr>
+<tr><td>heavy meson</td><td class="n">166</td><td class="n">1,162</td><td class="n">470</td><td class="n">0</td><td class="n">692</td><td><code>family_heavy_meson</code></td></tr>
+<tr><td>baryon</td><td class="n">708</td><td class="n">4,956</td><td class="n">1,864</td><td class="n">0</td><td class="n">3,092</td><td><code>family_baryon</code></td></tr>
+<tr><td>exotic or candidate</td><td class="n">56</td><td class="n">392</td><td class="n">138</td><td class="n">0</td><td class="n">254</td><td><code>family_exotic_or_candidate</code></td></tr>
+<tr><td><b>Π</b></td><td class="n"><b>1,164</b></td><td class="n"><b>8,148</b></td><td class="n"><b>3,134</b></td><td class="n"><b>0</b></td><td class="n"><b>5,014</b></td><td>the sum of the four</td></tr>
+</tbody></table></div>
+<p><b>(I)</b> The table, in each of editions 1, 2 and 3 (the four read-backs <span class="pill nr">READ-BACK</span>, editions 1 to 3 identical). Each of the 1,164 × 7 certificates of an edition is an instance of <code>Certifies</code>: a row's certificate depends on its values alone (central insight 43). On C, F, G and E every cell is NO-READING (<code>pattern-colour</code>'s card C1 <code>unrouted_no_reading</code> <span class="pill rp">PROVED IN SCRATCH</span>). Edition 5 by program: a1 (<a href="#s7-9">7.9</a>).</p>
+<p class="lbl"><b>Labels.</b> Each space's test, as its pattern document states it. The census rows as constraints: HINT, the author's yes of 1 December 2026, whose item 3 dropped the demand that a row be independently identified before it constrains (d3, <a href="#s7-9">7.9</a>).</p></div>
+
+<div class="blk" id="p3-3"><h3><span class="k">3.3</span>What each passing cell rests on</h3>
+<p><b>(G)</b> <code>pattern-overview</code> 3.3: each passing cell carries its basis (a label of the census, not a theorem).</p>
+<div class="wrap"><table class="art-t tally" id="t33">
+<thead><tr><th>Family (edition 3)</th><th class="n">own tag</th><th class="n">named premise</th><th class="n">attribution</th><th class="n">assignment</th><th class="n">no test</th><th class="n">all</th></tr></thead>
+<tbody>
+<tr><td>light meson</td><td class="n">92</td><td class="n">62</td><td class="n">138</td><td class="n">370</td><td class="n">0</td><td class="n">662</td></tr>
+<tr><td>heavy meson</td><td class="n">112</td><td class="n">69</td><td class="n">83</td><td class="n">206</td><td class="n">0</td><td class="n">470</td></tr>
+<tr><td>baryon</td><td class="n">143</td><td class="n">88</td><td class="n">479</td><td class="n">1,150</td><td class="n">4</td><td class="n">1,864</td></tr>
+<tr><td>exotic or candidate</td><td class="n">44</td><td class="n">23</td><td class="n">56</td><td class="n">15</td><td class="n">0</td><td class="n">138</td></tr>
+<tr><td><b>Π</b></td><td class="n"><b>391</b></td><td class="n"><b>242</b></td><td class="n"><b>756</b></td><td class="n"><b>1,741</b></td><td class="n"><b>4</b></td><td class="n"><b>3,134</b></td></tr>
+</tbody></table></div>
+<p><b>(I)</b> The table, from the census's report (its family-by-basis table, edition 3). An assignment cell, in the census's words: <q class="fq">It is a statement about an assignment, never about an observation.</q> The 242 cells through a named premise are charges read through a decay's daughters; the census labels that premise (OPL-0240) IMPORT, and axiom A3 item 5 (the totals of charge and signed baryon number kept in every collapse; a decay is a collapse) carries it (<code>pattern-overview</code> 3.3). The 4 cells with no test are baryon rows whose reading no admissible input fails.</p>
+<p class="lbl"><b>Labels.</b> The label editions: IMPORT as a listing. Edition 5 re-reads the labels: a1.</p></div>
+
+<div class="blk" id="p3-4"><h3><span class="k">3.4</span>Which combinations of shares close on the electric space</h3>
+<p><b>(i) The two domains, for every finite set of spaces.</b> For every finite index ι, every s &gt; 0, every J : ι → ℝ, with U := ∏<sub>a</sub> turnFactor(J<sub>a</sub>/s): D-SPACE ⟺ ∀a, J<sub>a</sub> ∈ sℤ; D-JOINT ⟺ Σ<sub>a</sub> J<sub>a</sub> ∈ sℤ; D-SPACE ⟹ D-JOINT; (D-JOINT ∧ ¬D-SPACE) ⟺ Σ<sub>a</sub> J<sub>a</sub> ∈ sℤ ∧ ∃a, J<sub>a</sub> ∉ sℤ. <code>domain_tests_general</code> (<code>attr-standing-waves</code> C3) <span class="pill rp">PROVED IN SCRATCH</span>. Which domain is physical: n1 (<a href="#p3-10">3.10</a>).</p>
+<p><b>(ii) The closing in thirds, for every collection.</b> For all n<sub>u</sub>, n<sub>d</sub>, n<sub>ū</sub>, n<sub>d̄</sub> ∈ ℕ, with Q := (2n<sub>u</sub> − n<sub>d</sub> − 2n<sub>ū</sub> + n<sub>d̄</sub>)/3 and B := (n<sub>u</sub> + n<sub>d</sub> − n<sub>ū</sub> − n<sub>d̄</sub>)/3: Q + B = n<sub>u</sub> − n<sub>ū</sub>, and Q ∈ ℤ ⟺ B ∈ ℤ. <code>triality</code> <span class="pill fixed">PROVED</span> GENERAL, not public (<code>quark-up</code>); its one holder for the series is <code>net_count_integrality</code>: for all u, d ∈ ℤ, (∃m, 2u − d = 3m) ⟺ (∃n, u + d = 3n) <span class="pill fixed">PROVED</span> GENERAL, not public (<code>quark-attributes</code>). With <code>wholeTurn_iff</code> <span class="pill fixed">PROVED</span> public (for every s ≠ 0 and Q: WholeTurn s Q ⟺ ∃n ∈ ℤ, Q = n·s): for all u, d ∈ ℤ, WholeTurn 1 ((2u − d)/3) ⟺ 3 ∣ u + d. <code>electric_thirds</code> <span class="pill fixed">PROVED</span> not public: an INSTANCE of <code>wholeTurn_iff</code> at s = 1 with <code>net_count_integrality</code>. So, on the thirds, a collection of any number of shares closes on its electric return exactly when its signed baryon number is whole.</p>
+<p>On D-SPACE a separated candidate that carries (2u − d)/3 on the electric space passes all seven local returns exactly when 3 ∣ u + d and each of the other six returns: <code>separated_electric</code> <span class="pill fixed">PROVED</span> not public; SPECIFIC by the number test (seven spaces, s = 1), its general form the first equivalence of (i), of which it is an instance once (i) is placed. Also, for every N, k ≤ N and u − d = 1: (N − k)·u + k·d = N·u − k (<code>charge_at_position</code> <span class="pill fixed">PROVED</span> not public: any number of forward parts).</p>
+<p><b>(iii) c2: the charges of every whole of p forward and q reversed parts.</b> For all u, d ∈ ℚ with u − d = 1 and all p, q ∈ ℕ: {Σ<sub>i&lt;p</sub> x<sub>i</sub> − Σ<sub>j&lt;q</sub> y<sub>j</sub> : x, y with values in {u, d}} = {p·d − q·u + m : m ∈ ℕ, m ≤ p + q}. <code>whole_charge_range</code> <span class="pill rp">PROVED IN SCRATCH</span> (the checked draft of general batch 1: AGREE, recomputed by brute force; the step-one hypothesis is needed); held by <code>quark-attributes</code> as its card c8, cited here. At the thirds, (u, d) = (2/3, −1/3): Q runs in steps of one from −(p + 2q)/3 to (2p + q)/3, with B = (p − q)/3, and Q is whole exactly when 3 ∣ p − q. By c2's own formula, every whole of at most four parts carries |Q| &lt; 3 (the check's K7a), and at whole B the size 3 is reached first at five parts: (p, q) = (4, 1), Q from −2 to 3 with B = 1, and (1, 4), Q from −3 to 2 with B = −1 (K7b).</p>
+<p><b>(I)</b> <code>signed_images</code> <span class="pill fixed">PROVED</span> not public, an INSTANCE of c2 at (3, 0), (0, 3), (1, 1): {(−1, 1), (0, 1), (1, 1), (2, 1)}, {(−2, −1), (−1, −1), (0, −1), (1, −1)}, {(−1, 0), (0, 0), (1, 0)} as (Q, B). A lone share (n<sub>u</sub> = 1, the rest 0): Q = 2/3, B = 1/3, so it does not close. The four- and five-share rows T<sub>cc</sub><sup>+</sup>, Z<sub>c</sub><sup>+</sup> (p = q = 2) and P<sub>c</sub><sup>+</sup> (p = 4, q = 1) are instances of (ii) on their listed contents (IMPORT), with no statement of their own. On the census: <q class="fq">All 1,181 populated whole charges are integral; one is blank (CEN-0159).</q> (CONFINE-1, edition 5, of 1,182 wholes; Π's part by program, a1). The listed whole charges are {−2, −1, 0, 1, 2} (<code>whole_sectors</code> <span class="pill nr">READ-BACK</span>).</p>
+<p class="lbl"><b>Hypotheses and labels.</b> The standing-wave axiom (AXIOM; it carries CU-P11). H-ADD: the shares as identified modes of one whole, of two kinds one unit of charge apart (UNTRACED). The thirds, fixed by SA-8's two routes, each the other's test (charges OBSERVED, contents IMPORT; QMC-1's labels, "NO ALERT"). Each share's baryon number, +1/3 forward and −1/3 reversed (OPL-0107, UNTRACED, with BN-E15, IMPORT). The contents of the heavy shares as up-type or down-type values (TYPE-EXTENSION, IMPORT). Which domain is physical: not yet understood (EP-12, n1).</p>
+<p class="lbl"><b>What this gives n4.</b> For every whole of at most four parts, the stop of the listed charges at ±2 is what composition allows, on H-ADD. For five parts or more composition allows ±3, so whether a whole of five or more parts with |Q| = 3 exists is for observation to decide, with Granularity's admission of fillings on the electric space (central insight 26) beside it.</p></div>
+
+<div class="blk" id="p3-5"><h3><span class="k">3.5</span>Associations across spaces are constraints on preparations</h3>
+<p><b>(i)</b> For every index ι with decidable equality, every R : ℝ → ℝ, every s ≠ t and every x: the map r ↦ R((x with its t-th coordinate set to r)<sub>s</sub>) has derivative 0 at x<sub>t</sub>: a reading that factors through the s-th coordinate does not vary with any other. <code>zero_mixed_derivative</code> <span class="pill fixed">PROVED</span> public, GENERAL (held by <code>objects-framework</code>).</p>
+<p><b>(ii)</b> For all X, Y, Z with Z nonempty, every r : X → Y and b : X → Z: (∃f : Y → Z, b = f ∘ r) ⟺ (∀x y, r x = r y ⟹ b x = b y). <code>factors_on_fibres</code> <span class="pill fixed">PROVED</span> public, GENERAL (held by <code>attr-standing-waves</code> 3.8).</p>
+<p>On the Forms on file each space's reading factors through that space's own wave, and each space's wave can change while the others are held (an electric ellipse reversed at fixed spin; spin changed at fixed circulation: <code>pattern-overview</code> 3.5). So by (ii) a reading on one space is no function of the reading on another over all allowed lists, and an association that the listing shows between two spaces' readings is not a consequence of the spaces one by one: it restricts which lists are prepared, a constraint.</p>
+<p><b>(I)</b> On Π: the hadron identity 2Q = 2I<sub>3</sub> + B + S + C + B′ on the 41 named wholes (<code>classified_residual</code> <span class="pill nr">READ-BACK</span> public; its one holder of the check, as <code>geometry-baryon-constraints</code> 3.2 cites it; the identity is on the law list, IMPORT); (−1)<sup>2J</sup> = (−1)<sup>B</sup> on the roster's measured-spin domain (<code>roster_spin_parity</code> <span class="pill nr">READ-BACK</span> public; <code>pattern-spin</code> 3.7); particles and antiparticles of opposite charge (<code>pattern-charge</code> 3.7); the meson windows (<code>pattern-flavour</code> 3.5); and the signs B, I<sub>3</sub>, S, C, B′ as room on the charge space, in <code>attr-antiparticle</code>'s words: <q class="fq">The charge space has room for any finite list of additive signs, and so for baryon number, isospin and signed flavour of every listed hadron.</q></p>
+<p class="lbl"><b>Labels.</b> The Forms, each UNTRACED (the output of each space's selector). (i) and (ii) are mathematics.</p>
+<p class="lbl"><b>Not yet understood.</b> The argument holds where no term joins two spaces. The author has allowed the Geometry to hold a pairing between spaces; the author (6 December 2026): "We assume possibilities exist unless we can prove they can't." The overlap's derivation gives such a pairing a type, with cross blocks between spaces. Whether a nonzero cross block carries any of the listed associations is not yet understood (central insight 45); until it is shown, each association stands as a constraint, as written above, and no statement on this page says whether a pairing between two spaces is zero.</p>
+<p><b>(iii) How the decision on a space of its own would be made.</b> The author (2 December 2026): "We need to "know how to make the decision". We don't need to make the decision." For a reading b of observed wholes: a space beyond the seven is needed exactly when b is not a function of the readings the seven spaces export, that is, by (ii), exactly when two preparations equal in every exported reading differ in b. The verdicts on file are cited, never redone: the published Attributes page, <q class="fq">For every one of the 31 attributes on the list, no new internal space is shown to be needed, and for most of them the documents show that none is needed</q>; the 41 classified sign patterns need no additional space (AS-O4); <code>attr-antiparticle</code> 2.11 for B, I<sub>3</sub>, S, C, B′.</p></div>
+
+<div class="blk" id="p3-6"><h3><span class="k">3.6</span>A total fixes no part (card c1)</h3>
+<p><b>(G) c1.</b> For every finite index ι with two distinct members i ≠ j, every additive commutative group A with an element a ≠ 0, every r : ι → A and every k ∈ ι: (i) ∃r′ : ι → A, Σr′ = Σr ∧ r′<sub>k</sub> ≠ r<sub>k</sub>; (ii) ¬∃f : A → A, ∀r, r<sub>k</sub> = f(Σr). <code>sum_fixes_no_part</code> <span class="pill rp">PROVED IN SCRATCH</span> (the checked draft of general batch 1: AGREE; this page's card c1, in full in <a href="#appxC">Appendix C</a>). <b>Its boundary.</b> For every index with at most one member: Σr = r<sub>k</sub>, and no r′ with the same sum differs at k. <code>sole_part</code> <span class="pill rp">PROVED IN SCRATCH</span>. So 2.6 holds for every number of parts of at least two; with one part the total is the part. (An earlier wording of the point, "for every number of parts", is false at one part; the card always carried the two-member hypothesis.)</p>
+<p><b>(I)</b> Each by substitution:</p>
+<ul class="plain">
+<li>ι = the five columns (2I<sub>3</sub>, B, S, C, B′), A = ℤ, a = 1: <code>total_fixes_no_component</code> <span class="pill fixed">PROVED</span> public, an INSTANCE of c1 (the check's K6a). With 2Q = Σr on each named whole (<code>classified_residual</code>), for every name and every column another integer vector has the same charge and a different entry there: the charge sums identify none of the 205 classified components.</li>
+<li>ι = n stores, n ≥ 2, A = ℝ: <code>allocation_freedom</code> <span class="pill fixed">PROVED</span> public (<code>quark-up</code>): a whole's rest energy fixes only its total among its stores; its whole statement, the centre clause included, follows from c1 (K6b).</li>
+<li>The daughters: <code>blind_daughters</code> <span class="pill fixed">PROVED</span> public, an INSTANCE of <code>factors_on_fibres</code>, a check on the AS-P11 assignments and not a claim: the box states whose (Q, B, S, C, B′) equals the daughters' total are, among the 41 names, Δ<sup>++</sup> for p π<sup>+</sup>, Δ<sup>−</sup> for n π<sup>−</sup>, T<sub>cc</sub><sup>+</sup> for D<sup>0</sup>D<sup>0</sup>π<sup>+</sup>; p, Δ<sup>+</sup>, P<sub>c</sub>(4312)<sup>+</sup> for J/ψ p; π<sup>+</sup>, Z<sub>c</sub>(3900)<sup>+</sup> for π<sup>+</sup> J/ψ. The daughters' charge and baryon number are the parent's by axiom A3 item 5; their S, C, B′ are the parent's only on the premise that the channel keeps signed flavour (OPL-0105, UNTRACED; on the law list).</li>
+<li>The textbook case: <code>shear_roster</code> <span class="pill fixed">PROVED</span> public, SPECIFIC, kept as a marked textbook case that points here (<a href="#s7-3">7.3</a>).</li>
+</ul>
+<p class="lbl"><b>Labels.</b> c1 is mathematics. For its physical reading on the roster: the AS-P11 signed assignments (UNTRACED at their source; their values IMPORT) and the roster rows (UNTRACED until traced, a5).</p></div>
+
+<div class="blk" id="p3-7"><h3><span class="k">3.7</span>Rows the census cannot tell apart</h3>
+<p><b>(G)</b> <code>pattern-overview</code> 3.6: equality of the printed readings on every space is an equivalence on rows, and two rows of one class are separated by no census reading (mathematics). On the frozen list of 109 rows: 24 classes with more than one row, 46 unordered pairs (<code>equality_classes</code> <span class="pill nr">READ-BACK</span> public). On the 1,196 rows of the census: owed by program (<code>pattern-overview</code> a3).</p>
+<p><b>(I)</b> On the roster's five electric columns: 41 × 5 = 205 components, 33 distinct five-number tuples (<code>roster_distinct</code> <span class="pill nr">READ-BACK</span> public; its docstring is held by <code>quark-attributes</code> c5). The names that share a tuple, read from the roster's data: {p, Δ<sup>+</sup>, P<sub>c</sub>(4312)<sup>+</sup>}, {n, Δ<sup>0</sup>}, {Λ<sup>0</sup>, Σ<sup>0</sup>}, {π<sup>+</sup>, Z<sub>c</sub>(3900)<sup>+</sup>}, {π<sup>0</sup>, η, J/ψ, Υ(1S)}; J/ψ and Υ(1S) agree in all five. A class of equal tuples is separated only by a reading off these five columns: a reading on another space, or a channel that tells the names apart; for each class of the census the separating reading is named at <code>pattern-overview</code> 2.6.</p>
+<p class="lbl"><b>Labels.</b> The printed columns: IMPORT, as a listing; the roster rows UNTRACED until traced.</p></div>
+
+<div class="blk" id="p3-8"><h3><span class="k">3.8</span>One construction, many instances</h3>
+<p><b>(G)</b> <code>build-particle-overview</code> card c1, <code>build_particle</code>, as its checked draft states it: for every observed whole W of the bindings, given W observed; Forms F<sub>a</sub> with Sufficient(a, F<sub>a</sub>) for every internal space a; for every a a wave of the whole on F<sub>a</sub> (A2); the standing-wave axiom on every cycle registered for W (G1); event times all T (A3.4); every anchor row among the rows: there is an export p of W with p.form = F, every anchor row holding at p.θ, and every event time T. <span class="pill dr">TO COME</span> (drafted in scratch with gaps; checked: AGREE AFTER CORRECTION). Its gaps: the selection of a Form on six spaces, the admission on five, one common preparation of the observed whole read on every space (X-g, n2), and the rows that fix every anchor.</p>
+<p><b>(I)</b> Every r ∈ Π is an instance: W := the whole r lists, its hypotheses taken where the gaps stand and not discharged. The thirds stand beside it as the second route, each testing the other (SA-8). The author (1 December 2026): "Agreed", answering the line "SA-8 cites both routes rather than picking a main one." The nucleons: <code>quark-down</code>'s QS-13. Each hadron's one standing wave is DT-13, held by <code>unify-strong</code>.</p>
+<p class="lbl"><b>Labels.</b> W at its labels (HINT for the method: the author's words of 16 and 30 November, <a href="#s1">Section 1</a>). Whether every particle is an instance of the one construction was decided by the proof gate (every proof in the general case; every case an instance).</p></div>
+
+<div class="blk" id="p3-9"><h3><span class="k">3.9</span>The odds, and what the pattern leaves for observed wholes</h3>
+<p><b>(G)</b> For every finite set of options with shares p ≥ 0 and physical volume per unit of grid volume w: the odds of option i are p<sub>i</sub>w<sub>i</sub> / Σ<sub>j</sub> p<sub>j</sub>w<sub>j</sub> (ODDS-1). <code>odds_eq_share_of_physical_volume</code> <span class="pill fixed">PROVED</span> public, GENERAL; its general forms are <code>wf-born-rule</code>'s cards C1 and C2. Settled: the odds follow the curvature, and every curvature enters as the physical volume per unit of grid volume.</p>
+<p><b>Stability</b> (<code>collapse-decay</code> 3.4, cited): stable ⟺ every split share is zero; (i) if every separating option that passes carries some conserved total different from the parent's, the split chance is zero (<code>no_outcome_without_totals</code> <span class="pill rp">PROVED IN SCRATCH</span>); (ii) with OCCUPY (UNTRACED), exactly then (<code>stable_iff_no_separating_option</code> <span class="pill rp">PROVED IN SCRATCH</span>). The author (16 November 2026): "The stability comes from the small amount of admissable possibilities that are passed from granularity to collapse." (HINT.)</p>
+<p><b>Not yet understood for an observed whole</b>, each item with its holder (<a href="#p3-10">3.10</a>): which options an encounter offers the Collapse, and so the rate of making a given whole (n3); binding and rest energy (n5); whether a listed exotic line is one whole, an opening or a continuum (n6); what turns a neutral meson into its partner (n7).</p>
+<p class="lbl"><b>Out of scope.</b> How the Collapse works. The author (1 December 2026): "We might want to put a note saying "How collapse works is out of scope of this document"." That it keeps the totals (A3 item 5) and its odds stay in scope.</p></div>
+
+<div class="blk" id="p3-10"><h3><span class="k">3.10</span>Where the observed side ends, and what is not yet understood</h3>
+<p><b>The export.</b> P<sub>σ</sub>(Π) := the set of values some row of Π carries on σ, each with its basis (<a href="#p3-3">3.3</a>), handed to <code>bsm-new-particles</code>. The candidate cells R<sub>σ</sub>(A<sub>σ</sub>) ∖ P<sub>σ</sub>, the five-mode search (251 vectors in the box; the 41 names use 33; 194 lie outside both the roster's vectors and their reversals), the partners Ξ<sub>cc</sub><sup>+</sup> and the neutral P<sub>c</sub>, the two search entries and the reach of a search are that document's.</p>
+<p><b>What is not yet understood</b>, as statements (each with its search in <a href="#s7-5">7.5</a>):</p>
+<ul class="plain owed">
+<li><b>n1.</b> Which domain is physical: D-SPACE (each space's return on its own) or D-JOINT (only the whole's joint return), (i) of 3.4. The author (30 November 2026): "The science can tell us". A verified isolated fractional charge would select D-JOINT; none is on file (OC-6). Central insight 9.</li>
+<li><b>n2.</b> For a named whole W: the set of its histories and the restriction it realizes on each space, so that one history's seven readings are W's (X-g; <code>build_particle</code>'s joint gap). Central insight 10.</li>
+<li><b>n3.</b> Which options an encounter offers the Collapse, and so the rate of making a given whole (the odds themselves are 3.9's). Central insight 46.</li>
+<li><b>n4.</b> For wholes of five or more parts, where composition allows |Q| = 3 (3.4 (iii)): whether such a whole exists. For at most four parts, c2 answers it.</li>
+<li><b>n5.</b> The rest energy and binding of each whole: which stores it owns and how its binding enters.</li>
+<li><b>n6.</b> Whether each listed exotic line is one whole, an opening or a continuum above a threshold.</li>
+<li><b>n7.</b> What turns a neutral meson into its partner while its charge is kept (<code>attr-mixing</code> 2.5).</li>
+</ul></div>
+</section>
+
+<section id="s4">
+<h2 class="art-h"><span class="sn">4</span>The Lean proof chain</h2>
+<p class="art-lb"><b>Load bearing.</b> For each point, the Lean that carries it: inputs (what Lean takes as given), output (what is proved), pseudo code (each line a step: an include, a call of a named function, or a gap). Statements held by other documents are cited with their holder and not restated in full. Card c1, the one this document holds, is in full in <a href="#appxC">Appendix C</a>, with the audit of every Lean statement this page holds.</p>
+
+<div class="blk" id="p4-1"><h3><span class="k">4.1</span>The routing (held by <code>pattern-overview</code>)</h3>
+<dl class="io"><dt>Name</dt><dd><code>CensusRow.readings</code> (DEFINITION)</dd>
+<dt>Inputs</dt><dd>a census row with its listed charge, spin, rest energy, family flag and labels, generated from the census file</dd>
+<dt>Output</dt><dd>for each space, the list of readings routed there; [ ] on K<sub>C</sub>, K<sub>F</sub>, K<sub>G</sub>, K<sub>E</sub></dd></dl>
+<ol class="pc"><li>match the space; read the listed column for that space</li><li>colour, flavour, gravity, receiver: [ ]</li></ol></div>
+
+<div class="blk" id="p4-2"><h3><span class="k">4.2</span>The census statement on Π (held by <code>pattern-overview</code>)</h3>
+<dl class="io"><dt>Names</dt><dd><code>Certifies</code> (DEFINITION), <code>admitted_every_value</code>, <code>alarm_iff</code>; read-backs <code>family_light_meson</code>, <code>family_heavy_meson</code>, <code>family_baryon</code>, <code>family_exotic_or_candidate</code></dd>
+<dt>Inputs</dt><dd>a row r, a space σ, each space's test of one reading</dd>
+<dt>Output</dt><dd>3.2 (i) to (iii) for every r and σ; the four family tallies of each edition</dd></dl>
+<ol class="pc"><li>ADMITTED unfolds to: the list is not empty, and every reading passes</li><li>(ii): ∃ ¬ ⟺ ¬ ∀ on a list</li><li>each family tally: <code>decide +kernel</code> over the generated rows <span class="cm">-- a read-back of an observation</span></li></ol></div>
+
+<div class="blk" id="p4-3"><h3><span class="k">4.3</span>The bases</h3>
+<dl class="io"><dt>Name</dt><dd>none: the census's generator writes each passing cell's basis from the labels of its readings (a table of its report, not a theorem)</dd>
+<dt>Inputs</dt><dd>the labels of each edition (OC-1)</dd>
+<dt>Output</dt><dd>the table of 3.3</dd></dl>
+<ol class="pc"><li>for each ADMITTED cell: the basis its readings' labels give</li><li>add by family <span class="cm">-- edition 5: a1, by program</span></li></ol></div>
+
+<div class="blk" id="p4-4"><h3><span class="k">4.4</span>The closing on the electric space</h3>
+<dl class="io"><dt>(i)</dt><dd><code>domain_tests_general</code> (held by <code>attr-standing-waves</code>, C3). Inputs: a finite type ι, s &gt; 0, J : ι → ℝ. Output: 3.4 (i).</dd>
+<dt>(ii)</dt><dd><code>triality</code> (<code>quark-up</code>), <code>net_count_integrality</code> (<code>quark-attributes</code>, the one holder), <code>wholeTurn_iff</code>, <code>electric_thirds</code>. Inputs: n<sub>u</sub>, n<sub>d</sub>, n<sub>ū</sub>, n<sub>d̄</sub> ∈ ℕ; u, d ∈ ℤ; s ≠ 0. Output: 3.4 (ii).</dd>
+<dt>(iii)</dt><dd>c2 <code>whole_charge_range</code> (held by <code>quark-attributes</code>, its card c8). Inputs: u, d ∈ ℚ, the step u − d = 1 (H-ADD's step, a hypothesis), p, q ∈ ℕ. Output: the set of totals equals {p·d − q·u + m : m ≤ p + q}.</dd></dl>
+<ol class="pc"><li>(ii): Q + B = n<sub>u</sub> − n<sub>ū</sub> by ring; Q ∈ ℤ ⟺ B ∈ ℤ from it</li><li><code>electric_thirds</code>: <code>wholeTurn_iff</code> at s = 1, then <code>net_count_integrality</code></li><li>(iii): a choice of u on a subset s of n parts sums to n·d + |s|·(u − d)</li><li>every |s| ≤ n, and every m ≤ n is |s| for some s</li><li>⊆: m := |s| + (q − |t|); ⊇: split m between the forward and the reversed parts</li></ol></div>
+
+<div class="blk" id="p4-5"><h3><span class="k">4.5</span>Associations: the two general statements</h3>
+<dl class="io"><dt>Names</dt><dd><code>zero_mixed_derivative</code> (held by <code>objects-framework</code>), <code>factors_on_fibres</code> (held by <code>attr-standing-waves</code>)</dd>
+<dt>Inputs</dt><dd>(i) ι with decidable equality, R : ℝ → ℝ, s ≠ t, x : ι → ℝ; (ii) X, Y, Z with Z nonempty, r : X → Y, b : X → Z</dd>
+<dt>Output</dt><dd>3.5 (i), (ii); (iii) is (ii) read for a reading b and the seven exported readings r</dd></dl>
+<ol class="pc"><li>(i): updating coordinate t leaves coordinate s as it was; the derivative of a constant is 0</li><li>(ii) ⟹: equal readings give equal values of f ∘ r</li><li>(ii) ⟸: f := b at any preimage, and an arbitrary value off the image</li></ol></div>
+
+<div class="blk" id="p4-6"><h3><span class="k">4.6</span>c1: a total fixes no part (held here)</h3>
+<dl class="io"><dt>Names</dt><dd><code>Patterns.Finite.Totals.sum_fixes_no_part</code>, with its boundary <code>sole_part</code> (the card in full: <a href="#appxC">Appendix C</a>)</dd>
+<dt>Inputs</dt><dd>ι with <code>[Fintype ι] [DecidableEq ι]</code>, i ≠ j in ι; A with <code>[AddCommGroup A]</code>, a ≠ 0; k : ι</dd>
+<dt>Output</dt><dd>(i) every r has an r′ with the same sum and r′ k ≠ r k; (ii) no f : A → A gives r k = f(Σr) for every r</dd></dl>
+<ol class="pc"><li>pick l ≠ k from i ≠ j</li><li>r′ := r + a at k − a at l; the sum is kept (<code>Finset.sum_add_distrib</code>, <code>Finset.sum_sub_distrib</code>)</li><li>(ii): apply f to r := 0 and its r′ of (i): f gives one value, the two k-th entries differ</li><li><code>sole_part</code>: with at most one member the sum is the one entry (<code>Finset.sum_eq_single</code>)</li></ol></div>
+
+<div class="blk" id="p4-7"><h3><span class="k">4.7</span>The classes</h3>
+<dl class="io"><dt>Names</dt><dd><code>equality_classes</code>, <code>tie_count_formula</code> (held by <code>pattern-overview</code>); <code>roster_distinct</code> (held here; its docstring at <code>quark-attributes</code> c5)</dd>
+<dt>Inputs</dt><dd>the frozen list's printed columns; the roster's 41 generated entries</dd>
+<dt>Output</dt><dd>24 classes, 46 pairs on the frozen list; 205 components in 33 distinct tuples on the roster</dd></dl>
+<ol class="pc"><li><code>decide +kernel</code> on the generated data <span class="cm">-- read-backs of observations, not claims</span></li></ol></div>
+
+<div class="blk" id="p4-8"><h3><span class="k">4.8</span>The one construction (held by <code>build-particle-overview</code>)</h3>
+<dl class="io"><dt>Name</dt><dd><code>build_particle</code> (card c1 there)</dd>
+<dt>Inputs</dt><dd>an observed whole W of the bindings; sufficient Forms on every space; a wave of the whole on each; the standing-wave axiom on every registered cycle; the event times; the anchor rows</dd>
+<dt>Output</dt><dd>an export of W: its Form, one agreeing point, the whole's own wave on each Form, the verdicts, the reading columns, each constant's state</dd></dl>
+<ol class="pc"><li>GAP: select a Form on six spaces</li><li>GAP: the admission on five spaces</li><li>GAP: one common preparation of W read on every space (X-g)</li><li>GAP: the rows that fix every anchor</li></ol></div>
+
+<div class="blk" id="p4-9"><h3><span class="k">4.9</span>The odds, and stability</h3>
+<dl class="io"><dt>Names</dt><dd><code>odds_eq_share_of_physical_volume</code> (Part I's odds file); <code>no_outcome_without_totals</code>, <code>stable_iff_no_separating_option</code> (held by <code>collapse-decay</code>)</dd>
+<dt>Inputs</dt><dd>a finite set of options with shares p ≥ 0 and local factors w; for stability, the parent's totals, A3 and ROLLS-OCCUR at the parent's own wave, and for the converse OCCUPY</dd>
+<dt>Output</dt><dd>3.9: the odds; the split chance zero when every passing separating option carries another total</dd></dl>
+<ol class="pc"><li>the odds: normalize p<sub>i</sub>w<sub>i</sub> over the options</li><li>stability: positive odds ⟹ the option passes and the wave is nonzero there ⟹ it carries the parent's totals, which no such option does; so its odds are zero</li></ol></div>
+
+<div class="blk" id="p4-10"><h3><span class="k">4.10</span>What is not yet understood</h3>
+<p>No Lean: n1 to n7 are statements still to be derived or decided by observation; each is a row of <a href="OPEN_PROOFS.json">OPEN_PROOFS.json</a> and of <a href="#t5">Section 5</a>'s gaps.</p></div>
+</section>
+
+<section id="s5">
+<h2 class="art-h"><span class="sn">5</span>The Lean proofs: links, status, gaps</h2>
+<p class="art-lb"><b>Load bearing.</b> A link goes to a public file at its release tag, or to a working copy in the index repository (marked "working copy"). A statement that is not public says so, with its place in the patterns root. Every proved statement listed rests on the three standard foundations only (propositional extensionality, choice, quotient soundness). The author holds every new proof until all waves of pages are built: nothing below is frozen, written or placed now.</p>
+<div class="wrap"><table class="art-t" id="t5">
+<thead><tr><th>5.k</th><th>Lean</th><th>Where</th><th>Status</th><th>Gap, and the plan to close it</th></tr></thead>
+<tbody>
+<tr><td>5.1</td><td><code>CensusRow.readings</code></td><td>the patterns root, <code>particle-patterns/ParticlePatterns/Reconciliation.lean</code>, line 214 (not public)</td><td><span class="pill df">DEFINITION</span></td><td>placement in public with the census Lean (held by <code>pattern-overview</code>)</td></tr>
+<tr><td>5.1</td><td><code>roster_size</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L218">Patterns/Finite/Roster.lean, line 218</a></td><td><span class="pill nr">READ-BACK</span> public</td><td>the 41 entries traced to their census rows (a5, by program)</td></tr>
+<tr><td>5.2</td><td><code>Certifies</code>, <code>admitted_every_value</code>, <code>alarm_iff</code></td><td>the same file as 5.1's first row, lines 236, 247, 228 (not public)</td><td><span class="pill fixed">PROVED</span> GENERAL (held by <code>pattern-overview</code>)</td><td>as 5.1</td></tr>
+<tr><td>5.2</td><td><code>family_light_meson</code>, <code>family_exotic_or_candidate</code>, <code>family_heavy_meson</code>, <code>family_baryon</code></td><td>the patterns root, <code>particle-patterns/ParticlePatterns/CensusEd3/Coverage.lean</code>, lines 108, 112, 116, 120 (not public; editions 1 and 2 repeat them)</td><td><span class="pill nr">READ-BACK</span></td><td>edition 5 by program (a1)</td></tr>
+<tr><td>5.2</td><td><code>unrouted_no_reading</code></td><td><a class="lw" href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/main/docs/pattern-colour/codex_draft/PatternMath.lean#L47">docs/pattern-colour/codex_draft/PatternMath.lean, line 47</a> (working copy)</td><td><span class="pill rp">PROVED IN SCRATCH</span> (held by <code>pattern-colour</code>)</td><td>freeze and placement after the hold</td></tr>
+<tr><td>5.3</td><td>none (the bases)</td><td>the census's report, its family-by-basis table</td><td>a table of the generator</td><td>edition 5 by program (a1)</td></tr>
+<tr><td>5.4</td><td><code>domain_tests_general</code></td><td><a class="lw" href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/main/docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean#L198">docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean, line 198</a> (working copy)</td><td><span class="pill rp">PROVED IN SCRATCH</span> (held by <code>attr-standing-waves</code>, C3)</td><td>freeze and placement after the hold; then <code>separated_electric</code> becomes its instance</td></tr>
+<tr><td>5.4</td><td><code>wholeTurn_iff</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53">CollapseFromObservation/Admission.lean, line 53</a></td><td><span class="pill fixed">PROVED</span> public, GENERAL</td><td>none</td></tr>
+<tr><td>5.4</td><td><code>triality</code></td><td>the patterns root, <code>quarks/Quarks/Up/Wholes.lean</code>, line 108 (not public)</td><td><span class="pill fixed">PROVED</span> GENERAL (held by <code>quark-up</code>)</td><td>its call of the one holder, <code>net_count_integrality</code> (<code>quark-attributes</code> c2)</td></tr>
+<tr><td>5.4</td><td><code>net_count_integrality</code>, <code>charge_at_position</code>, <code>signed_images</code></td><td>the patterns root, <code>particle-patterns/ParticlePatterns/Composition.lean</code>, lines 82, 57, 107 (not public)</td><td><span class="pill fixed">PROVED</span> (held by <code>quark-attributes</code>); <code>signed_images</code> an instance of c2</td><td>restated importing only general files (<code>quark-attributes</code> c1); placement</td></tr>
+<tr><td>5.4</td><td><code>electric_thirds</code>, <code>separated_electric</code></td><td>the patterns root, <code>particle-patterns/ParticlePatterns/Confinement.lean</code>, lines 59, 94 (not public)</td><td><span class="pill fixed">PROVED</span>; INSTANCE and SPECIFIC (one verdict, shared with <code>unify-strong</code> and <code>attr-standing-waves</code>)</td><td><code>separated_electric</code>: an instance of <code>domain_tests_general</code> once placed</td></tr>
+<tr><td>5.4</td><td>c2 <code>whole_charge_range</code></td><td><a class="lw" href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/main/docs/general-batch-1/codex_draft/GeneralBatch1.lean#L405">docs/general-batch-1/codex_draft/GeneralBatch1.lean, line 405</a> (working copy)</td><td><span class="pill rp">PROVED IN SCRATCH</span>, checked: AGREE (held by <code>quark-attributes</code>, c8)</td><td>freeze, the minimum-chain audit and placement after the hold, at its holder</td></tr>
+<tr><td>5.4</td><td><code>whole_sectors</code></td><td>the patterns root, <code>CensusEd3/Coverage.lean</code>, line 136 (not public)</td><td><span class="pill nr">READ-BACK</span></td><td>none</td></tr>
+<tr><td>5.5</td><td><code>zero_mixed_derivative</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L451">Patterns/Analysis/Receivers.lean, line 451</a></td><td><span class="pill fixed">PROVED</span> public, GENERAL (held by <code>objects-framework</code>)</td><td>the cross-block question (central insight 45)</td></tr>
+<tr><td>5.5</td><td><code>factors_on_fibres</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L462">Patterns/Finite/Algebra.lean, line 462</a></td><td><span class="pill fixed">PROVED</span> public, GENERAL (held by <code>attr-standing-waves</code>)</td><td>none</td></tr>
+<tr><td>5.5</td><td><code>classified_residual</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L222">Patterns/Finite/Roster.lean, line 222</a></td><td><span class="pill nr">READ-BACK</span> public; a constraint check on listed assignments</td><td>docstring "constraint check, not a claim" (<code>quark-attributes</code> c5); the rows traced (a5)</td></tr>
+<tr><td>5.5</td><td><code>roster_spin_parity</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L377">Patterns/Finite/Roster.lean, line 377</a></td><td><span class="pill nr">READ-BACK</span> public</td><td>what ties the number of shares to the parity of the degree (R-BN, owed)</td></tr>
+<tr><td>5.6</td><td>c1 <code>sum_fixes_no_part</code></td><td><a class="lw" href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/main/docs/general-batch-1/codex_draft/GeneralBatch1.lean#L371">docs/general-batch-1/codex_draft/GeneralBatch1.lean, line 371</a> (working copy)</td><td><span class="pill rp">PROVED IN SCRATCH</span>, checked: AGREE (held here)</td><td>after the hold: the minimum-chain audit (WRITE: no statement on file carries it), freeze, placement as <code>Patterns/Finite/Totals.lean</code>, review; its physics derivation (a4)</td></tr>
+<tr><td>5.6</td><td><code>sole_part</code></td><td><a class="lw" href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/main/docs/general-batch-1/codex_draft/GeneralBatch1.lean#L391">docs/general-batch-1/codex_draft/GeneralBatch1.lean, line 391</a> (working copy)</td><td><span class="pill rp">PROVED IN SCRATCH</span>, checked: AGREE AFTER CORRECTION (a docstring) (held here)</td><td>with c1</td></tr>
+<tr><td>5.6</td><td><code>total_fixes_no_component</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L332">Patterns/Finite/Roster.lean, line 332</a></td><td><span class="pill fixed">PROVED</span> public; an INSTANCE of c1</td><td>at the merge, a call of c1, its docstring "Instance of" (a2)</td></tr>
+<tr><td>5.6</td><td><code>allocation_freedom</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Inertia.lean#L846">quarks/Quarks/Up/Inertia.lean, line 846</a></td><td><span class="pill fixed">PROVED</span> public (held by <code>quark-up</code>); follows from c1</td><td>at the merge, a call of c1</td></tr>
+<tr><td>5.6</td><td><code>blind_daughters</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L284">Patterns/Finite/Roster.lean, line 284</a></td><td><span class="pill fixed">PROVED</span> public; an INSTANCE of <code>factors_on_fibres</code></td><td>docstring "Instance of" (a2); the rows traced (a5)</td></tr>
+<tr><td>5.6</td><td><code>shear_roster</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L323">Patterns/Finite/Roster.lean, line 323</a></td><td><span class="pill fixed">PROVED</span> public; SPECIFIC, the marked textbook case</td><td>docstring "TEXTBOOK CASE … names <code>sum_fixes_no_part</code>" (a2)</td></tr>
+<tr><td>5.6</td><td><code>charge_shear</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L925">Patterns/Finite/Algebra.lean, line 925</a></td><td><span class="pill fixed">PROVED</span> public; SPECIFIC (five columns, the factor 2)</td><td>its general form is c1's step (a transfer between two parts keeps the total): the minimum-chain audit</td></tr>
+<tr><td>5.7</td><td><code>roster_distinct</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L225">Patterns/Finite/Roster.lean, line 225</a></td><td><span class="pill nr">READ-BACK</span> public</td><td>docstring at <code>quark-attributes</code> c5; the rows traced (a5)</td></tr>
+<tr><td>5.7</td><td><code>equality_classes</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Census.lean#L1650">Patterns/Finite/Census.lean, line 1650</a></td><td><span class="pill nr">READ-BACK</span> public (held by <code>pattern-overview</code>)</td><td>the classes on the 1,196 rows by program (<code>pattern-overview</code> a3)</td></tr>
+<tr><td>5.8</td><td><code>build_particle</code></td><td><a class="lw" href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/main/docs/build-particle-overview/codex_draft/BuildParticleOverview.lean#L438">docs/build-particle-overview/codex_draft/BuildParticleOverview.lean, line 438</a> (working copy)</td><td><span class="pill dr">TO COME</span>: drafted with four gaps; checked: AGREE AFTER CORRECTION (held by <code>build-particle-overview</code>)</td><td>the gaps close exactly when central insights 9, 10 and 13 close their steps, with the anchors' rows (central insight 37)</td></tr>
+<tr><td>5.9</td><td><code>odds_eq_share_of_physical_volume</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L119">general-relativity/Proofs/Odds/CurvedOdds.lean, line 119</a></td><td><span class="pill fixed">PROVED</span> public, GENERAL</td><td>its general forms, <code>wf-born-rule</code> C1 and C2</td></tr>
+<tr><td>5.9</td><td><code>no_outcome_without_totals</code></td><td><a class="lw" href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/main/docs/collapse-decay/codex_draft/CollapseDecay.lean#L175">docs/collapse-decay/codex_draft/CollapseDecay.lean, line 175</a> (working copy)</td><td><span class="pill rp">PROVED IN SCRATCH</span> (held by <code>collapse-decay</code>)</td><td>freeze and placement after the hold</td></tr>
+<tr><td>5.9</td><td><code>stable_iff_no_separating_option</code></td><td><a class="lw" href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse/blob/main/docs/collapse-decay/codex_draft/CollapseDecay.lean#L237">docs/collapse-decay/codex_draft/CollapseDecay.lean, line 237</a> (working copy)</td><td><span class="pill rp">PROVED IN SCRATCH</span>, on OCCUPY (UNTRACED) (held by <code>collapse-decay</code>)</td><td>OCCUPY derived or decided</td></tr>
+<tr><td>5.10</td><td>none</td><td>n1 to n7</td><td><span class="pill ow">OWED</span></td><td>each with its holder and kind: <a href="#s7-5">7.5</a> and <a href="OPEN_PROOFS.json">OPEN_PROOFS.json</a></td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s6">
+<h2 class="art-h"><span class="sn">6</span>Definitions</h2>
+<p class="art-lb"><b>Load bearing.</b> Every object used above, at the definition its holder gives it.</p>
+<div class="wrap"><table class="art-t" id="t6">
+<thead><tr><th>Object</th><th>Definition</th><th>Holder</th></tr></thead>
+<tbody>
+<tr><td>The seven internal spaces</td><td>K<sub>Q</sub> (electric charge), K<sub>C</sub> (colour), K<sub>F</sub> (flavour), K<sub>S</sub> (spin), K<sub>I</sub> (inertia), K<sub>G</sub> (gravitational coupling), K<sub>E</sub> (charge coupling): the Geometry is M³ + M¹ + K<sub>Q</sub> + K<sub>S</sub> + K<sub>C</sub> + K<sub>F</sub> + K<sub>I</sub> + K<sub>G</sub> + K<sub>E</sub>, where "+" claims no product and no shared metric; the author has allowed a pairing between spaces, and the angle between two spaces is not yet defined</td><td>the object Geometry; <code>objects-framework</code></td></tr>
+<tr><td>The census</td><td>the rows of the Particle Data Group's listing, each value with its label (OBSERVED on the row's own tag; OBSERVED through a named premise; attribution; assignment, IMPORT; search hypothesis), editions 1 to 5 (OC-1)</td><td>the census's report; <code>pattern-overview</code></td></tr>
+<tr><td>Π</td><td>the census rows whose family is light meson, heavy meson, baryon, or exotic or candidate (1,164 rows)</td><td>this page, 3.1</td></tr>
+<tr><td>R(r, σ)</td><td>the list of readings the census routes from row r to space σ; [ ] on K<sub>C</sub>, K<sub>F</sub>, K<sub>G</sub>, K<sub>E</sub></td><td><code>pattern-overview</code> 3.1</td></tr>
+<tr><td>A<sub>σ</sub>, R<sub>σ</sub>, P<sub>σ</sub></td><td>the waves σ admits; the reading of σ; the set of values some row carries on σ (here: some row of Π)</td><td><code>pattern-overview</code>; this page, 3.10</td></tr>
+<tr><td>ADMITTED, ALARM, NO-READING</td><td>a cell (one row on one space) is ADMITTED when it has a reading and every reading passes the space's test; an ALARM exactly when some reading fails; NO-READING when the list is empty</td><td><code>pattern-overview</code> 3.2</td></tr>
+<tr><td>Basis of a passing cell</td><td>what the cell rests on: an observation on the row's own tag; an observation through a named premise; an attribution from another row; an assignment of the listing; a search hypothesis; no test (every admissible input passes)</td><td>the census's report; <code>pattern-overview</code> 3.3</td></tr>
+<tr><td>WholeTurn s Q</td><td>the whole-turn test of a reading Q with unit s: the return factor exp(2πiQ/s) is 1; for s ≠ 0 it holds exactly when Q ∈ sℤ</td><td><code>wholeTurn_iff</code></td></tr>
+<tr><td>D-SPACE, D-JOINT</td><td>for readings J<sub>a</sub> on a finite set of spaces: D-SPACE, every space's own return is whole; D-JOINT, the whole's joint return ∏ turnFactor(J<sub>a</sub>/s) is 1</td><td><code>attr-standing-waves</code> C3</td></tr>
+<tr><td>A share; the thirds</td><td>an identified mode of one whole's electric wave with its own signed reading (H-ADD, UNTRACED); the two values 2/3 (up-type) and −1/3 (down-type), fixed on observations of whole charges by SA-8's two routes</td><td><code>quark-attributes</code> 3.4</td></tr>
+<tr><td>Forward and reversed parts; p, q</td><td>a whole read as p shares and q reversed shares, each of value u or d; a reversed part enters the total with its sign changed</td><td><code>quark-attributes</code> c8</td></tr>
+<tr><td>Signed baryon number B</td><td>for net share numbers, B = (n<sub>u</sub> + n<sub>d</sub> − n<sub>ū</sub> − n<sub>d̄</sub>)/3 (each share's baryon number ±1/3: OPL-0107, UNTRACED, with BN-E15, IMPORT); kept in every collapse (axiom A3 item 5)</td><td><code>quark-attributes</code>; <code>geometry-baryon-constraints</code></td></tr>
+<tr><td>The hadron roster</td><td>41 named wholes in 27 groups, each with its listed charge and its signed vector r = (2I<sub>3</sub>, B, S, C, B′) on the five-mode assignment AS-P11 (UNTRACED at its source; values IMPORT); the rows UNTRACED until each is traced to its census row</td><td><code>Patterns.Finite.Roster</code> (public)</td></tr>
+<tr><td>The hadron identity</td><td>2Q = 2I<sub>3</sub> + B + S + C + B′ on a classified domain (the Gell-Mann–Nishijima relation, IMPORT; on the law list; held as a constraint)</td><td><code>geometry-baryon-constraints</code> 3.2</td></tr>
+<tr><td>The shear</td><td>r ↦ (r<sub>1</sub>, r<sub>2</sub> + 2r<sub>3</sub>, r<sub>3</sub>, r<sub>4</sub> − 2r<sub>3</sub>, r<sub>5</sub>) on the five columns (one-based)</td><td><code>shearL</code>, <code>shear</code> (public)</td></tr>
+<tr><td>An equality class</td><td>the rows (or names) whose compared readings are all equal; an equivalence relation</td><td><code>pattern-overview</code> 3.6</td></tr>
+<tr><td>A whole; its export</td><td>one observed particle, read first as one standing wave at one place in M³,¹ with a wave on each internal space on the whole's clock; its export is what the one construction gives of it</td><td><code>build-particle-overview</code> c1; <code>particle-standing-waves</code></td></tr>
+<tr><td>The odds of an outcome</td><td>p<sub>i</sub>w<sub>i</sub> / Σ<sub>j</sub> p<sub>j</sub>w<sub>j</sub>, w the physical volume per unit of grid volume</td><td><code>wf-born-rule</code></td></tr>
+<tr><td>Stable</td><td>every split share of the parent is zero at every collapse</td><td><code>collapse-decay</code> 3.4</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s7">
+<h2 class="art-h"><span class="sn">7</span>Everything else</h2>
+<p class="art-lb">The author's words for this section: <q class="fq">Move everything else here. We'll use this to build the math, and anything else we need to build.</q> Not load bearing for the claims above, except where a line cites a carrier.</p>
+
+<h3 id="s7-1">7.1 The derivation in outline, with its carriers</h3>
+<ol class="steps">
+<li><b>The population and its cells.</b> The census values at their labels (OC-1) are routed to the spaces (<code>CensusRow.readings</code>, a definition); each row's certificate on each space is an instance of <code>Certifies</code>; the four family read-backs give 3.2's table on Π. Carriers: <code>pattern-overview</code> 3.1, 3.2; the census Lean, editions 1 to 3.</li>
+<li><b>The bases.</b> The labels of each edition give each passing cell its basis (the census's report); the cells read through a decay's daughters rest on axiom A3 item 5. Carrier: the report's table; <code>pattern-overview</code> 3.3.</li>
+<li><b>The closing in thirds.</b> The thirds (SA-8, observations of whole charges) with H-ADD (UNTRACED) give each collection its Q and B; <code>triality</code> and <code>net_count_integrality</code> (mathematics) give Q + B whole and Q ∈ ℤ ⟺ B ∈ ℤ; <code>wholeTurn_iff</code> on the standing-wave axiom turns that into the electric return (<code>electric_thirds</code>); <code>domain_tests_general</code> says what each domain then requires; c2 (mathematics on H-ADD's step) gives every whole's set of charges, and its own formula gives n4's reading (the check's K7).</li>
+<li><b>The associations.</b> The Forms (UNTRACED) with <code>zero_mixed_derivative</code> and <code>factors_on_fibres</code> (mathematics) make every listed association a constraint where no term joins two spaces; the same fibre test decides whether a reading needs a space of its own.</li>
+<li><b>A total fixes no part.</b> c1 (mathematics) with its boundary; its instances on the roster (AS-P11, UNTRACED and IMPORT), on the stores (<code>allocation_freedom</code>) and through the daughters (<code>blind_daughters</code>, with A3 item 5 and OPL-0105).</li>
+<li><b>The classes.</b> Equality of readings is an equivalence (mathematics); read-backs on the frozen list and on the roster.</li>
+<li><b>One construction.</b> <code>build_particle</code> (to come, with gaps) has every row of Π as an instance; its gaps are n2 and the gaps of <code>build-particle-overview</code>.</li>
+<li><b>What is left.</b> ODDS-1 settles the odds; stability is <code>collapse-decay</code>'s D-2; n1 to n7 stay, each with its holder.</li>
+</ol>
+
+<h3 id="s7-2">7.2 The map from the specification's points to this page's</h3>
+<div class="wrap"><table class="art-t" id="t72">
+<thead><tr><th>Specification</th><th>This page</th></tr></thead>
+<tbody>
+<tr><td>2.1 and row 3.1</td><td>2.1 / 3.1</td></tr>
+<tr><td>2.2 and 3.2</td><td>2.2 / 3.2</td></tr>
+<tr><td>2.3 and 3.3</td><td>2.3 / 3.3</td></tr>
+<tr><td>2.4 and 3.4</td><td>2.4 / 3.4 (with n4's reading)</td></tr>
+<tr><td>2.5 and 3.5; the section "How the decision on a space of its own would be made"</td><td>2.5 / 3.5 (iii)</td></tr>
+<tr><td>2.6 and 3.6 (card c1)</td><td>2.6 / 3.6</td></tr>
+<tr><td>2.7 and 3.7</td><td>2.7 / 3.7</td></tr>
+<tr><td>2.8 and 3.8</td><td>2.8 / 3.8</td></tr>
+<tr><td>2.9 and 3.9</td><td>2.9 / 3.9</td></tr>
+<tr><td>2.10; list (b), n1 to n7; the meeting point with <code>bsm-new-particles</code></td><td>2.10 / 3.10 (added, so that the numbers agree)</td></tr>
+</tbody></table></div>
+
+<h3 id="s7-3">7.3 The textbook case: the shear of the roster</h3>
+<div class="tbx" id="textbook1">
+<p class="tbh">TEXTBOOK CASE (not load bearing)</p>
+<p>This is a specific case kept because textbooks use it: it shows that the textbook's reading of each hadron's components is not fixed by the charges, it names the general case that must be solved instead, and it points to that case. It is not load bearing and carries no result. The proof gate allows such a case <q class="fq">if, and only if it shows that a specific use case that is commonly referenced in textbooks is invalid and names the general case that must be solved instead AND points to the general case</q>.</p>
+<p><b>The textbook's case.</b> Each hadron's components are read from its classification: the constituent assignment (IMPORT), written on the roster as the vector (2I<sub>3</sub>, B, S, C, B′) of each of the 41 names.</p>
+<p><b>What the case shows.</b> The shear r<sub>2</sub> → r<sub>2</sub> + 2r<sub>3</sub>, r<sub>4</sub> → r<sub>4</sub> − 2r<sub>3</sub> keeps all 41 charge sums and changes 15 names (14 distinct vectors): <code>shear_roster</code>, drawn in Picture D. So the charges do not fix that assignment.</p>
+<p><b>The general case, to be solved instead, and where it is.</b> c1, <code>sum_fixes_no_part</code>: for every number of parts of at least two, in every additive group with a nonzero element, a total fixes no part (<a href="#p3-6">3.6</a>). Listed to the author under the proof gate's tally (<a href="#s7-10">7.10</a>).</p>
+</div>
+
+<h3 id="s7-4">7.4 Meeting points (each to its holder; nothing here restated)</h3>
+<ul class="plain">
+<li><b><code>bsm-new-particles</code></b> (written beside this one): this page exports P<sub>σ</sub> on Π with its bases (<a href="#p3-10">3.10</a>); the candidate cells, the five-mode search, the partners, the search entries, the yield and the reach of a search are theirs. c2 at p + q ≥ 5 gives the composition side of their electric sectors |m| ≥ 3, computed from c2's own formula: the set is {p·d − q·u + m : 0 ≤ m ≤ p + q}, from −(p + 2q)/3 to (2p + q)/3 at u = 2/3, d = −1/3; a whole charge occurs exactly when 3 ∣ p − q; |Q| = 3 needs 2p + q ≥ 9 or p + 2q ≥ 9 with 3 ∣ p − q, first at (p, q) = (4, 1) (Q from −2 to 3) and (1, 4) (Q from −3 to 2), p + q = 5; at p + q = 4 the only whole case, (2, 2), reaches ±2 and no further. The options an encounter offers for an observed whole (n3) stand here; a lower bound on a family's detectable rates is theirs.</li>
+<li><b><code>geometry-baryon-constraints</code> 3.2</b> holds the hadron identity and the baryon-number constraints; this page applies them to Π.</li>
+<li><b><code>quark-attributes</code></b> holds composition (its 3.4, 3.5), <code>signed_images</code>, the one holder of the triality statement and c2 (its card c8).</li>
+<li><b><code>quark-up</code></b> holds <code>triality</code> and SA-8; <code>allocation_freedom</code> becomes an instance of c1.</li>
+<li><b><code>unify-strong</code></b> 3.3 holds which combinations stand alone; DT-13, each hadron's one standing wave, is there. <b><code>pattern-overview</code></b> n2 holds the one history of a whole.</li>
+</ul>
+
+<h3 id="s7-5">7.5 What is not yet understood, each with its holder and its search</h3>
+<div class="wrap"><table class="art-t" id="t75">
+<thead><tr><th>Item</th><th>Holder; register row</th><th>Kind</th><th>Searched</th></tr></thead>
+<tbody>
+<tr><td>n1 which domain is physical, D-SPACE or D-JOINT</td><td><code>attr-standing-waves</code> 3.7; R053; central insight 9</td><td>JUST IS candidate, or an observation decides (an isolated fractional charge would select D-JOINT; none on file)</td><td>as <code>pattern-overview</code> n1</td></tr>
+<tr><td>n2 one history whose seven readings are a given whole's (X-g)</td><td><code>particle-standing-waves</code> 3.3; <code>build_particle</code>'s joint gap; R436; central insight 10</td><td>an observation decides (a repeatable tagged parent with its separated daughters), with a derivation of the restrictions</td><td>as <code>pattern-overview</code> n2</td></tr>
+<tr><td>n3 which options an encounter offers, and so the rate of making a given whole</td><td>R738; central insight 46 (candidate: the odds of 3.9 over the outcomes of a collapse whose input is the whole, which needs n2)</td><td>DERIVABLE (from the odds and n2)</td><td>"production rate of an observed hadron: which wholes an encounter offers the collapse, production map": nearest the author's words of 16 and 30 November and QVET_1 GH-B; none carries it</td></tr>
+<tr><td>n4 for five parts or more, whether a whole with |Q| = 3 exists</td><td>c2 (<code>quark-attributes</code> c8) answers it for at most four parts; which fillings the electric space admits: central insight 26, R455</td><td>an observation decides, with Granularity's admission of fillings</td><td>"a whole of five or more shares with charge three exists": nearest an author message on decay, a three-mode example in the library and a Collapse item; none carries it</td></tr>
+<tr><td>n5 the rest energy and binding of each whole</td><td>R512 (the ownership map of a named whole), R442; <code>attr-amount-of-energy</code>; <code>unify-strong</code></td><td>DERIVABLE</td><td>"rest energy and binding of a hadron: ownership map and relative-support interaction": none carries it</td></tr>
+<tr><td>n6 whether each listed exotic line is one whole, an opening or a continuum</td><td>no register row; the three primary channel packages of the earlier appendix are absent</td><td>an observation decides (the channel packages), with n3</td><td>"whether a resonance line is one whole, an opening or a continuum above threshold": nearest this page's own item and an unrun plan card; none carries it</td></tr>
+<tr><td>n7 what turns a neutral meson into its partner, at a rate of its own</td><td><code>attr-mixing</code> 2.5; R608. On file beside it: a path to the partner at fixed energy that keeps a total of zero at every angle, and the test of when a set of opposite values stays neutral at every time (<code>attr-mixing</code>'s cards c2 and c3, <code>fixed_energy_path_to_partner</code> and <code>neutral_at_every_time_iff</code>, proved in scratch, checked)</td><td>DERIVABLE, or an observation decides</td><td>"what turns a neutral meson into its partner": nearest <code>attr-mixing</code> 2.5 and its scratch statements</td></tr>
+</tbody></table></div>
+<p>The specification's searches of the author's words (both archives) found no question for him: "beyond the standard", "accelerator", "exotic", "pentaquark", "tetraquark", "higher energy particle", "hadron", "proton", "neutron", "baryon", "composite", "yes to all 6", "independent identification". No question survives; each item above is a task for the mathematics or waits on an observation.</p>
+
+<h3 id="s7-6">7.6 The premise table</h3>
+<div class="wrap"><table class="art-t" id="t76">
+<thead><tr><th>Premise</th><th>Label</th><th>Where used</th></tr></thead>
+<tbody>
+<tr><td>The census values at their labels (OC-1)</td><td>OBSERVED on the row's own tag, or through a named premise; attribution and assignment IMPORT</td><td>3.1 to 3.3</td></tr>
+<tr><td>The family label of each row</td><td>IMPORT (the listing's classification)</td><td>3.1</td></tr>
+<tr><td>The routing of the listing's columns</td><td>DEFINITION, on an observation</td><td>3.1, 3.2</td></tr>
+<tr><td>The reading of the population (beyond Part VII's elementary rows)</td><td>UNTRACED (this page's), on HINT</td><td>3.1</td></tr>
+<tr><td>Each space's test</td><td>DERIVED at its pattern document, on the standing-wave axiom</td><td>3.2</td></tr>
+<tr><td>The standing-wave axiom, one unit s = ħ on every space</td><td>AXIOM; the unit OBSERVED, used as the anchor</td><td>3.4</td></tr>
+<tr><td>A3 item 5: the totals of charge and signed baryon number kept in every collapse</td><td>AXIOM</td><td>3.3, 3.6</td></tr>
+<tr><td>A3.4: every change acts at once</td><td>AXIOM</td><td>E5</td></tr>
+<tr><td>The census rows as constraints</td><td>HINT (the author's yes of 1 December 2026)</td><td>3.2</td></tr>
+<tr><td>H-ADD: the shares as identified modes of one whole, of two kinds one unit apart</td><td>UNTRACED</td><td>3.4 (ii), (iii)</td></tr>
+<tr><td>The thirds (SA-8's two routes)</td><td>charges OBSERVED; contents IMPORT</td><td>3.4</td></tr>
+<tr><td>Each share's baryon number ±1/3 (OPL-0107); BN-E15</td><td>UNTRACED; IMPORT</td><td>3.4</td></tr>
+<tr><td>The heavy shares' values (TYPE-EXTENSION)</td><td>IMPORT</td><td>3.4's instances</td></tr>
+<tr><td>Which domain is physical</td><td>not yet understood (EP-12)</td><td>3.4 (i)</td></tr>
+<tr><td>The Forms of the seven spaces</td><td>UNTRACED (each selector's output)</td><td>3.5</td></tr>
+<tr><td>A pairing between spaces may exist</td><td>HINT (the author, 6 December 2026)</td><td>3.5</td></tr>
+<tr><td>AS-P11 signed assignments</td><td>UNTRACED at their source; values IMPORT</td><td>3.6, 3.7</td></tr>
+<tr><td>The 41 roster rows</td><td>UNTRACED until each is traced to its census row</td><td>3.1, 3.5 to 3.7</td></tr>
+<tr><td>Signed flavour kept in the named channel (OPL-0105)</td><td>UNTRACED</td><td>3.6 (the daughters' S, C, B′)</td></tr>
+<tr><td>The printed columns</td><td>IMPORT</td><td>3.7</td></tr>
+<tr><td>A whole read first as a whole, its parts afterwards</td><td>HINT (the author, 16 and 30 November 2026)</td><td>3.8</td></tr>
+<tr><td>The premises of the odds (P-AA-SAMPLE, P-WAVE-KEPT, the Collapse's chance premises)</td><td>UNTRACED</td><td>3.9</td></tr>
+<tr><td>ROLLS-OCCUR at the parent's own wave</td><td>JUST IS candidate (UNTRACED as a formal reading)</td><td>3.9</td></tr>
+<tr><td>OCCUPY</td><td>UNTRACED</td><td>3.9</td></tr>
+<tr><td>The rest energies as laboratories' reductions on their platforms</td><td>IMPORT</td><td>E6</td></tr>
+<tr><td>Equal fall for every carrier whose rest amount is the same along its path</td><td>DERIVED (Document 6, cited)</td><td>E4</td></tr>
+<tr><td>How the Collapse works</td><td>out of scope (registry 2.1)</td><td>3.9</td></tr>
+</tbody></table></div>
+
+<h3 id="s7-7">7.7 The law list</h3>
+<p>Each law met, none added. Every law is a red flag: it passes only if it is derived from the three objects with the derivation shown, or if it is not load bearing.</p>
+<ul class="plain">
+<li><b>The hadron identity</b> (the Gell-Mann–Nishijima relation): IMPORT. Here it is a constraint checked on listed assignments (<code>classified_residual</code>), not a premise of any result; on the law list at <code>quark-attributes</code> 3.8; held as a constraint at <code>geometry-baryon-constraints</code> 3.2. Whether it is a regularity of the joint preparation or a law: R459, owed.</li>
+<li><b>Signed baryon number kept</b>: axiom A3 item 5 keeps it in every collapse; BN-P05 as an anchor for its observed use (the author's approval of 26 November 2026); as a law on every branch (OPL-0102) UNTRACED (central insight 38: it may be A3 item 5 with ROLLS-OCCUR).</li>
+<li><b>Charge read through daughters</b> (OPL-0240): IMPORT in the census; carried by A3 item 5 (AXIOM).</li>
+<li><b>H-ADD, AS-P11, OPL-0107</b>: UNTRACED.</li>
+<li><b>Signed flavour kept in a strong or electromagnetic channel</b> (OPL-0105): UNTRACED; it enters only the reading of <code>blind_daughters</code>, a check, not a claim.</li>
+<li><b>The CPT pairing</b> behind the attributions: IMPORT.</li>
+<li><b>Constituent spins added</b> (TAG-SUM): IMPORT, on the comparison side only (E3).</li>
+</ul>
+<p><b>Unreviewed laws a result here rests on:</b> H-ADD (3.4 (ii) as the physical reading of the shares, 3.4 (iii)); OPL-0107 (3.4's B); AS-P11 (3.6's and 3.7's readings on the roster); OPL-0105 (the daughters' flavour in 3.6). None for 3.2, 3.3 (A3 item 5 is an axiom), the general statements of 3.5, or c1 as mathematics.</p>
+
+<h3 id="s7-8">7.8 The published page: what is carried, what is listed, and where it said more or less than today's carriers</h3>
+<p>The earlier page is The Seven Spaces (its §3.2 to §3.6 and Appendix C, at its release). Carried word for word: three passages (<a href="#s1">Section 1</a>) and one row of its Appendix C (in <a href="#E1">E1</a>). Listed for the word check only: <b>L1</b>, §3.2's lead, <q class="fq">Each is arithmetic on the listing's columns (DERIVED counts on IMPORT assignments).</q>, not carried (a number of rows, not of energy); <b>L2</b>, the Appendix C row carried in E1, whose <q class="fq">variable colour harmonic count</q> and <q class="fq">an independently counted index</q> name numbers of harmonics and of an index, not of energy. Nothing else in the carried passages is out of date.</p>
+<div class="wrap"><table class="art-t" id="t78">
+<thead><tr><th></th><th>The published page</th><th>Today's carrier</th><th>More, less, or the same</th></tr></thead>
+<tbody>
+<tr><td>R1</td><td>§3.2: "So the charge sums identify zero of the 205 components", on the shear</td><td>c1 in general; the shear the marked textbook case</td><td>stronger today (general)</td></tr>
+<tr><td>R2</td><td>§3.2: an explicit electric wave realizes each tuple on AS-P11</td><td><code>modal_room_general</code>, for every finite family of wholes (proved in scratch, held by <code>attr-antiparticle</code> C3)</td><td>stronger today (general)</td></tr>
+<tr><td>R3</td><td>§3.2: the hadron identity on 41 wholes</td><td><code>classified_residual</code>; on the law list; the rows UNTRACED until traced</td><td>the same result; its premises named</td></tr>
+<tr><td>R4</td><td>§3.4: daughter sums recover Δ<sup>++</sup>, Δ<sup>−</sup>, T<sub>cc</sub><sup>+</sup> uniquely within the 41 names</td><td><code>blind_daughters</code>, an instance of <code>factors_on_fibres</code>, with A3 item 5 and OPL-0105</td><td>the same result; its flavour premise named</td></tr>
+<tr><td>R5</td><td>§3.6: a total alone identifies none of the 205 components</td><td>c1</td><td>stronger today (general)</td></tr>
+<tr><td>R6</td><td>§3.4's search paragraph and partners; §3.5</td><td><code>bsm-new-particles</code>; <code>lib-anchors</code></td><td>moved, not carried</td></tr>
+</tbody></table></div>
+<p>Nothing published changes here; the differences go to the next release's list. Nothing found rests on the first paper.</p>
+
+<h3 id="s7-9">7.9 The lists: owed items with their holders, and what is set aside</h3>
+<ul class="plain owed">
+<li><b>a1</b> The census on Π at edition 5, by program (family × space × basis; Π's part of the whole charges of 3.4): pure computation on the census files.</li>
+<li><b>a2</b> Docstrings: <code>blind_daughters</code> "Instance of <code>factors_on_fibres</code>; a check on AS-P11 assignments, not a claim"; <code>shear_roster</code> "TEXTBOOK CASE … names <code>sum_fixes_no_part</code>"; <code>total_fixes_no_component</code> "Instance of <code>sum_fixes_no_part</code>" once c1 is frozen.</li>
+<li><b>a3</b> The physics derivation of 3.1 to 3.10 in the general class (every row of Π, every family as an instance), n1 to n7 stated exactly; then its independent check.</li>
+<li><b>a4</b> One physics derivation each for c1 and for c2 (c2's with its holder).</li>
+<li><b>a5</b> Each of the 41 roster entries traced to its census row with its label.</li>
+<li><b>a6</b> The word check of the carried prose: done on this page (L1, L2).</li>
+<li><b>a7</b> Pictures A to D: drawn here as first-pass pictures by the page's build program; the block on established physics: written here.</li>
+<li><b>Lean to write (after the hold):</b> c1 (proved in scratch; the freeze, the minimum-chain audit and placement); c2 at its holder.</li>
+<li><b>Set aside by the author.</b> d1: the Collapse's workings in a production or a decay (registry 2.1); the totals kept and the odds stay in scope. d2: worked examples and toy calculations; the author (3 December 2026): "My expectation is we will ONLY include specific toy calculations of worked examples once the thoery is completed." d3: the demand that a row be independently identified before it constrains; the author (1 December 2026): "yes to all 6 questions above." The separating reading of each class stays named (3.7), as a deciding observation. The weak mechanism stays set aside; no statement here uses it.</li>
+</ul>
+
+<h3 id="s7-10">7.10 The proof gate's tally, and the Lean that moves out</h3>
+<p><b>G8.</b> New general statements N = 1 (c1; c2 is tallied at its holder); specific S = 0; worked examples W = 0; toy calculations T = 0; one textbook case carried (the shear, 7.3), listed to the author. G3: the tallies and the roster are observations put into general statements; every statement in 3.1 to 3.10 is exact. G4: no place is singled out.</p>
+<p><b>Moving out</b> to their holders, not cited here as this page's: the roster's <code>dictionaries_in_box</code>, <code>five_mode_counts</code>, <code>extended_composition</code>, <code>nearest_distances</code>, <code>partner_floors</code>, <code>xi_cc_squeeze</code>, the yield statements and the census's candidate read-backs (to <code>bsm-new-particles</code>); the census's composition section (to <code>quark-attributes</code>); CONFINE-1 (to <code>unify-strong</code>); the spin-composition section (to <code>quark-attributes</code> and <code>pattern-spin</code>).</p>
+</section>
+
+<section id="appxA">
+<h2 class="art-h"><span class="sn">A</span>Objections, each with the place that answers it</h2>
+<p class="art-lb">For every check of this page: each objection below is answered on the page, at the place named. An objection that rests on a premise of established physics is answered by naming that premise; agreement with established physics is never the answer.</p>
+<div class="wrap"><table class="art-t" id="tA">
+<thead><tr><th></th><th>Objection</th><th>Where it is answered</th></tr></thead>
+<tbody>
+<tr><td>A1</td><td>Nothing failed, so the pattern is confirmed.</td><td><a href="#p3-3">3.3</a>: 1,741 of the 3,134 passing cells are assignments that could not have failed; the page claims "passes its space's test" and nothing more, and says agreement on an assignment is no result.</td></tr>
+<tr><td>A2</td><td>The quark model already explains the hadrons; this is a relabelling.</td><td><a href="#E1">E1</a>, <a href="#p3-6">3.6</a>: a total of two or more parts fixes none of them, so the assigned content is one decomposition among many; the model's identity is a constraint here and is on the law list; the deciding observation is named.</td></tr>
+<tr><td>A3</td><td>No third is seen alone because of colour confinement; the electric argument adds nothing.</td><td><a href="#E2">E2</a>, <a href="#p3-4">3.4</a> (ii): on D-SPACE the electric return alone excludes a separated share whose charge is not whole, whatever its colour; no colour premise enters; on D-JOINT it is n1's question.</td></tr>
+<tr><td>A4</td><td>The stop at ±2 is just what the listing contains; nothing is explained.</td><td><a href="#p3-4">3.4</a> (iii): for every whole of at most four parts, c2 gives no charge of size 3 or more; for five parts or more composition allows ±3, and the page says exactly that (n4).</td></tr>
+<tr><td>A5</td><td>c1 is elementary mathematics.</td><td><a href="#p3-6">3.6</a>, <a href="#s7-3">7.3</a>: it is the general statement whose instances the roster, the stores and the shear are; the proof gate asks for the general statement once, and every case as its instance.</td></tr>
+<tr><td>A6</td><td>The Standard Model derives the associations, so calling them constraints says less.</td><td><a href="#p3-5">3.5</a>: on the Forms on file they are not consequences of the spaces one by one; that derivation rests on the classification (IMPORT); whether a pairing between spaces carries them is not yet understood (central insight 45), and the page says so.</td></tr>
+<tr><td>A7</td><td>Equal fall for hadrons is the equivalence principle, nothing more.</td><td><a href="#E4">E4</a>: here it is derived from the conservation laws for every carrier whose rest amount is the same along its path; the unmeasured kinds await their observation, and the burden is on general relativity's premise.</td></tr>
+<tr><td>A8</td><td>The roster is an assistant's table, so nothing built on it can stand.</td><td><a href="#p3-1">3.1</a>, <a href="#p3-6">3.6</a>: its rows are labelled UNTRACED until traced (a5); c1 holds for every vector, so the roster enters only instances, and no general statement depends on its values.</td></tr>
+<tr><td>A9</td><td>A specific case (the shear) is used, which the proof gate does not allow.</td><td><a href="#s7-3">7.3</a>: the gate allows a case textbooks use when it names the general case and points to it; it is marked, carries nothing, and is listed to the author.</td></tr>
+<tr><td>A10</td><td>Exotic lines may not be single particles; including them is premature.</td><td><a href="#p3-10">3.10</a> n6: the page claims only that their routed readings pass; whether each is one whole is n6; the census rows stand as constraints on the author's yes of 1 December 2026.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="appxB">
+<h2 class="art-h"><span class="sn">B</span>What is shown and what is not yet shown</h2>
+<div class="sbs">
+<div><b>Shown, with its carrier</b>
+<ul class="plain">
+<li>On Π: 3,134 ADMITTED, 0 ALARM, 5,014 NO-READING of 8,148 cells, editions 1 to 3 (<a href="#p3-2">3.2</a>; read-backs; the census statement, GENERAL).</li>
+<li>The bases of every passing cell on Π (<a href="#p3-3">3.3</a>; the census's report).</li>
+<li>For every collection on the thirds: Q + B whole, and Q ∈ ℤ ⟺ B ∈ ℤ; the electric return closes exactly then (<a href="#p3-4">3.4</a> (ii); PROVED).</li>
+<li>The two domain tests over every finite set of spaces (<a href="#p3-4">3.4</a> (i); proved in scratch).</li>
+<li>The charges of every whole of p forward and q reversed parts (c2; proved in scratch, held by <code>quark-attributes</code>), and no whole of at most four parts beyond ±2.</li>
+<li>A reading that factors through one space varies with no other; the fibre test (<a href="#p3-5">3.5</a>; PROVED, public).</li>
+<li>A total of two or more parts fixes none of them (c1; proved in scratch); with one part the total is the part.</li>
+<li>The classes on the frozen list and on the roster (<a href="#p3-7">3.7</a>; read-backs).</li>
+<li>The odds of an outcome (<a href="#p3-9">3.9</a>; PROVED, public).</li>
+</ul></div>
+<div><b>Not yet shown, with its holder</b>
+<ul class="plain">
+<li>Which domain is physical (n1; R053).</li>
+<li>One history whose seven readings are a given whole's (n2; R436).</li>
+<li>The options an encounter offers, so the rate of making a whole (n3; R738).</li>
+<li>Whether a whole of five parts or more with |Q| = 3 exists (n4; an observation).</li>
+<li>The rest energy and binding of each whole (n5; R512).</li>
+<li>Whether each exotic line is one whole (n6).</li>
+<li>What turns a neutral meson into its partner (n7; R608).</li>
+<li>H-ADD and AS-P11 from the three objects (R455, R623); the 41 rows traced (a5).</li>
+<li>The one construction closed at its gaps (<code>build_particle</code>; R441).</li>
+<li>Whether a pairing between spaces carries any listed association (R744).</li>
+<li>The tallies and bases at edition 5 (a1).</li>
+</ul></div>
+</div>
+</section>
+
+<section id="appxC">
+<h2 class="art-h"><span class="sn">C</span>Card c1 in full, and the audit of this page's Lean</h2>
+<div class="card" id="c1"><h3>Card c1 · <code>Patterns.Finite.Totals.sum_fixes_no_part</code></h3>
+<p class="gl"><span class="pill rp">PROVED IN SCRATCH</span> the checked draft of general batch 1 (AGREE); not frozen, not placed; held with every proof until all waves of pages are built.</p>
+<dl class="io">
+<dt>Claim (G1)</dt><dd>2.6 / 3.6: a total of two or more parts fixes none of them.</dd>
+<dt>Inputs</dt><dd>ι with <code>[Fintype ι] [DecidableEq ι]</code>, i j : ι with i ≠ j; A with <code>[AddCommGroup A]</code>, a : A with a ≠ 0; k : ι</dd>
+<dt>Output</dt><dd>(i) ∀r : ι → A, ∃r′ : ι → A, Σr′ = Σr ∧ r′ k ≠ r k; (ii) ¬∃f : A → A, ∀r : ι → A, r k = f (Σr)</dd>
+<dt>Pseudo code</dt><dd>(i) pick l ≠ k from i ≠ j; r′ := r + (a at k) − (a at l); the sum is kept by <code>Finset.sum_add_distrib</code> and <code>Finset.sum_sub_distrib</code>; (ii) apply f to r := 0 and its r′ from (i)</dd>
+<dt>Boundary</dt><dd><code>sole_part</code>: for every index with at most one member and every additive commutative monoid, Σr = r k and no r′ with the same sum differs at k. With one part the total is the part, so c1's two distinct members are needed.</dd>
+<dt>Test case</dt><dd>It worked: <code>total_fixes_no_component</code> (ι = five columns, A = ℤ, a = 1) and <code>allocation_freedom</code> (n ≥ 2 stores, A = ℝ, the centre clause included) follow by substitution (the check's K6a, K6b).</dd>
+<dt>The gate</dt><dd>G1 the claim above. G2 nothing on file carries it: the two library statements are its instances. G3 general: every finite index with two distinct members, every additive commutative group with a nonzero element, every list, every part. G4 no place. G5 it answers no single objection. G6 it shows everything <code>total_fixes_no_component</code> and <code>allocation_freedom</code> showed, with nothing lost. G7 needed: without it 2.6 holds only on five integer columns and on real stores. G8 N = 1.</dd>
+<dt>Physical reading</dt><dd>On the roster, through the AS-P11 assignments (UNTRACED at their source, IMPORT values) and the rows (UNTRACED until traced); on a whole's stores, through the stores' ownership (owed, n5).</dd>
+</dl>
+<pre class="src"><code>theorem sum_fixes_no_part {ι A : Type*} [Fintype ι] [DecidableEq ι] [AddCommGroup A]
+    (i j : ι) (hij : i ≠ j) (a : A) (ha : a ≠ 0) (k : ι) :
+    (∀ r : ι → A, ∃ s : ι → A, (∑ t, s t) = ∑ t, r t ∧ s k ≠ r k) ∧
+    ¬ ∃ f : A → A, ∀ r : ι → A, r k = f (∑ t, r t)
+
+theorem sole_part {ι A : Type*} [Fintype ι] [Subsingleton ι] [AddCommMonoid A]
+    (k : ι) (r : ι → A) :
+    (∑ t, r t) = r k ∧ ¬ ∃ s : ι → A, (∑ t, s t) = ∑ t, r t ∧ s k ≠ r k</code></pre>
+</div>
+
+<h3 id="audit">The audit of the Lean this page holds (by reading; nothing built)</h3>
+<p>One verdict for each Lean statement this document holds: ON CHAIN (a claim of the page needs it), STEP (used only inside one proof), DUPLICATE (another theorem carries it at the same or greater strength), SPECIFIC (a case carrying a proof of its own; its general form named), UNUSED.</p>
+<div class="wrap"><table class="art-t" id="tC">
+<thead><tr><th>Lean</th><th>Where</th><th>Verdict</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><code>sum_fixes_no_part</code></td><td>general batch 1, line 371</td><td>ON CHAIN</td><td>2.6 / 3.6 (c1)</td></tr>
+<tr><td><code>sole_part</code></td><td>general batch 1, line 391</td><td>ON CHAIN</td><td>2.6's one-part clause; a one-line candidate for the minimum-chain audit (one call of <code>Finset.sum_eq_single</code>)</td></tr>
+<tr><td><code>total_fixes_no_component</code></td><td>the roster file, line 332 (public); the draft's copy, line 438</td><td>DUPLICATE</td><td><code>sum_fixes_no_part</code> carries it at greater strength (K6a); at the merge the library's becomes a call and the draft's copy is not kept</td></tr>
+<tr><td><code>allocation_freedom</code> (the draft's copy)</td><td>general batch 1, line 443</td><td>DUPLICATE</td><td>two conjuncts of the library's <code>allocation_freedom</code> (held by <code>quark-up</code>), which itself follows from c1 (K6b)</td></tr>
+<tr><td><code>signed_images</code> (the draft's copy)</td><td>general batch 1, line 482</td><td>DUPLICATE</td><td>the library's <code>signed_images</code> (held by <code>quark-attributes</code>), an instance of c2 (K6c)</td></tr>
+<tr><td><code>roster_size</code></td><td>the roster file, line 218</td><td>SPECIFIC</td><td>a read-back of an observation; no general form owed</td></tr>
+<tr><td><code>classified_residual</code></td><td>line 222</td><td>SPECIFIC</td><td>a read-back: the hadron identity checked on listed assignments (3.5's instance); no general form owed</td></tr>
+<tr><td><code>roster_distinct</code></td><td>line 225</td><td>SPECIFIC</td><td>a read-back (3.7's instance); no general form owed</td></tr>
+<tr><td><code>blind_daughters</code></td><td>line 284</td><td>SPECIFIC</td><td>five named channels; its general form is <code>factors_on_fibres</code> (a check on assignments, not a claim)</td></tr>
+<tr><td><code>shear_roster</code></td><td>line 323</td><td>SPECIFIC</td><td>the marked textbook case; its general form is c1</td></tr>
+<tr><td><code>charge_shear</code></td><td>the algebra file, line 925</td><td>SPECIFIC</td><td>five columns and the factor 2; its general form is c1's step, a transfer between two parts keeps the total</td></tr>
+<tr><td><code>roster_spin_parity</code></td><td>the roster file, line 377</td><td>SPECIFIC</td><td>a read-back (3.5's instance); what ties the number of shares to the parity is R-BN, owed</td></tr>
+<tr><td><code>roster_spin_counts</code></td><td>line 369</td><td>UNUSED</td><td>no claim of this page needs it</td></tr>
+<tr><td><code>two_key_cells</code></td><td>line 388</td><td>UNUSED</td><td>a check of the roster's key cells; no claim of this page needs it</td></tr>
+</tbody></table></div>
+<p><b>Totals over the 14 statements held here:</b> ON CHAIN 2, STEP 0, DUPLICATE 3, SPECIFIC 7, UNUSED 2. Held elsewhere and cited, not audited here: <code>whole_charge_range</code> and its instance <code>signed_choice_range</code> (<code>quark-attributes</code>, c8); the census statements and read-backs (<code>pattern-overview</code>); the statements moving to <code>bsm-new-particles</code> (<a href="#s7-10">7.10</a>).</p>
+</section>
+
+<footer>
+<p>Working page of the index repository, built 6 December 2026 (build wave 8) from <a href="SPEC.md">its specification</a> and the carriers it names: the census Lean and its report, the public Lean at its release tags, the checked drafts in the index repository, the published page at its release, and the built pages <a href="../pattern-overview/pattern-overview.html"><code>pattern-overview</code></a>, <a href="../quark-attributes/quark-attributes.html"><code>quark-attributes</code></a>, <a href="../quark-up/quark-up.html"><code>quark-up</code></a>, <a href="../geometry-baryon-constraints/geometry-baryon-constraints.html"><code>geometry-baryon-constraints</code></a>, <a href="../unify-strong/unify-strong.html"><code>unify-strong</code></a>, <a href="../attr-standing-waves/attr-standing-waves.html"><code>attr-standing-waves</code></a>, <a href="../attr-antiparticle/attr-antiparticle.html"><code>attr-antiparticle</code></a>, <a href="../attr-mixing/attr-mixing.html"><code>attr-mixing</code></a>, <a href="../build-particle-overview/build-particle-overview.html"><code>build-particle-overview</code></a>, <a href="../pattern-gravitational-coupling/pattern-gravitational-coupling.html"><code>pattern-gravitational-coupling</code></a> and <a href="../wf-born-rule/wf-born-rule.html"><code>wf-born-rule</code></a>. It derives nothing new. The build's report: <a href="reviews/BUILD-bsm-pattern_HANDBACK.md">BUILD-bsm-pattern_HANDBACK.md</a>; the open proofs this page waits on: <a href="OPEN_PROOFS.json">OPEN_PROOFS.json</a>; what it needs of the three objects: <a href="OBJECT_PROPERTIES.json">OBJECT_PROPERTIES.json</a>.</p>
+</footer>
+</main>
+</body>
+</html>

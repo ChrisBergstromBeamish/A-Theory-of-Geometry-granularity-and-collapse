@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New particles: the constraints we can apply to possible new particles (working page, in progress)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#77756f;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#c9d2db;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf;
+  --plus:#2f5d8a; --minus:#b0412e; --zero:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+    --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+  --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:820px;margin:0 auto;padding:40px 16px 64px}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 28px;font-style:italic}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:40px 0 12px;display:flex;gap:10px;align-items:baseline}
+h2 .n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:14px}
+h3{font:600 16px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;margin:22px 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+.summary{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:20px 22px;font-size:18px}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin:0 0 14px}
+.formula .row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;padding:8px 0}
+.formula .row+.row{border-top:1px dashed var(--line)}
+.formula .lab{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.eq{font:20px/1.5 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15.5px;color:var(--ink2)}
+dl.key dt{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;color:var(--ink)}
+dl.key dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:600 12.5px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+td.c{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:17px;white-space:nowrap}
+.pill{display:inline-block;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;margin-bottom:4px}
+.pill.fixed{color:var(--fixed);background:var(--fixed-bg)}
+.pill.open{color:var(--open);background:var(--open-bg)}
+.label{font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 5px;white-space:nowrap}
+.note{font-size:15px;color:var(--ink2)}
+ul.gaps{padding-left:20px;margin:0}
+ul.gaps li{margin:0 0 12px}
+.wrap{overflow-x:auto}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+footer a,main a{color:var(--accent)}
+/* drawing classes */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.8}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.55;fill:none}
+.bar{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-zero{stroke:var(--zero)}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-zero{fill:var(--zero)} .f-acc{fill:var(--accent)}
+.env{stroke-width:2;fill:none}
+.env-d{stroke-width:1.5;fill:none;stroke-dasharray:4 4;opacity:.6}
+.ring{stroke-width:1.4;fill:none;opacity:.7}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.orbit{stroke-width:1.2;fill:none;opacity:.35}
+.o35{opacity:.35}
+.mk path{stroke:none}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .formula .row{grid-template-columns:1fr;gap:2px}
+  .eq{font-size:18px}
+  td.c{white-space:normal}
+}
+</style>
+<style>
+/* The article's own additions (from the electric charge article's shell). The style block above is unchanged. */
+.art-top{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.art-title{font-size:30px;line-height:1.22;margin:0 0 14px;font-weight:700}
+.art-note{font-size:15px;color:var(--ink2);margin:0 0 18px}
+nav.art-toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px;font-size:15.5px;margin:28px 0 34px}
+nav.art-toc ol{margin:6px 0 0;padding-left:22px}
+nav.art-toc li{margin:2px 0}
+nav.art-toc p.appx{margin:6px 0 0 22px}
+h2.art-h{display:block;font:700 25px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;letter-spacing:0;text-transform:none;color:var(--ink);border-top:3px solid var(--accent);padding-top:16px;margin:64px 0 6px}
+h2.art-h .sn{color:var(--accent);margin-right:10px}
+.art-lb{font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+.art-lb b{color:var(--ink2)}
+.pt{display:grid;grid-template-columns:54px 1fr;gap:4px 12px;margin:0 0 16px}
+.pt .k{font:700 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent)}
+.pt h3{margin:0 0 4px}
+.pt p{margin:0 0 8px}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px 8px;margin:0 0 20px}
+.blk>h3{margin:0 0 10px;font-size:17px}
+.blk>h3 .k{color:var(--accent);margin-right:8px}
+.lbl{font-size:15px;color:var(--ink2);margin:0 0 10px}
+.io{display:grid;grid-template-columns:118px 1fr;gap:6px 14px;margin:0 0 10px;font-size:15.5px}
+.io>dt{font:600 12.5px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.io>dd{margin:0;min-width:0}
+.io ul{margin:0;padding-left:18px}
+.io li{margin:0 0 4px}
+ol.pc{font:14px/1.55 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px 10px 38px;margin:4px 0 14px;overflow-x:auto}
+ol.pc li{margin:0 0 3px}
+ol.pc .cm{color:var(--muted)}
+code{font:13.5px ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;overflow-wrap:anywhere}
+.pill.rp{color:var(--fixed);background:var(--bg);border:1px dashed var(--fixed)}
+.pill.df{color:var(--ink2);background:var(--bg);border:1px solid var(--ink2)}
+table.art-t{font-size:14.5px;margin:0 0 20px}
+table.art-t td{padding:8px 10px}
+table.art-t th{padding:8px 10px}
+table.art-t td.m{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:16px}
+ul.plain{padding-left:20px;margin:0 0 14px}
+ul.plain li{margin:0 0 8px}
+ul.fl{columns:2 280px;column-gap:24px;font-size:13.5px;padding:12px 16px 12px 34px;margin:0 0 18px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+ul.fl li{break-inside:avoid;margin:0 0 3px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px 4px;min-width:0;margin:0 0 16px}
+.card h3{margin:0 0 6px;overflow-wrap:anywhere;font:600 14.5px/1.4 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+.card .gl{font-size:14.5px;color:var(--ink2);margin:0 0 6px}
+.card .cp{margin:0 0 8px;font-size:14.5px;overflow-wrap:anywhere}
+pre.src code,.card h3 code,.card .gl code{font:inherit}
+pre.src{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 4px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font:12.5px/1.45 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+ol.steps{padding-left:28px;margin:0 0 14px}
+ol.steps li{margin:0 0 8px}
+/* This document's own blocks. */
+.claim{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:18px 22px 12px;font-size:18px;margin:0 0 14px}
+.claim p{margin:0 0 10px}
+.claim .eqi{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.scope{display:grid;grid-template-columns:128px 1fr;gap:5px 14px;margin:0 0 6px;font-size:15px;color:var(--ink2)}
+dl.scope dt{font:600 12.5px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+dl.scope dd{margin:0}
+h2.dep{font:700 22px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;letter-spacing:0;text-transform:none;color:var(--ink);display:block;margin:34px 0 6px;border-top:3px solid var(--minus);padding-top:14px}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 16px 4px;margin:0 0 14px}
+.e>h3{margin:0 0 8px;font-size:16.5px}
+.e>h3 .k{color:var(--minus);margin-right:8px}
+dl.e5{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0 0 8px;font-size:15.5px}
+dl.e5>dt{font:600 12px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+dl.e5>dd{margin:0;min-width:0}
+.sbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}
+.sbs>div{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:16.5px}
+.sbs>div b{display:block;font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.partline{border-left:3px solid var(--minus);padding:2px 0 2px 10px;font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:16.5px}
+.partline b{font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--minus);margin-right:6px}
+.cmp{border-left:4px solid var(--open);background:var(--open-bg);padding:10px 14px;border-radius:4px;margin:0 0 14px;font-size:15.5px}
+.cmp b.side{font:600 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--open)}
+/* A formula with its Lean link beside it. */
+.fr{display:grid;grid-template-columns:1fr minmax(170px,38%);gap:4px 14px;align-items:baseline;padding:6px 0;border-top:1px dashed var(--line)}
+.fr:first-of-type{border-top:none}
+.fr .fx{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:17px;min-width:0}
+.fr .lx{font-size:13px;color:var(--muted);min-width:0;text-align:right}
+.fr .lx code{font-size:12.5px}
+.fr.hd .fx{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:15.5px;color:var(--ink2)}
+.frs{margin:0 0 10px}
+dl.e5>dt.w,dl.e5>dd.w{grid-column:1/-1}
+dl.e5>dt.w{margin-top:4px}
+dl.e5>dd p{margin:0 0 6px}
+ol.how{margin:2px 0 6px;padding-left:24px}
+ol.how li{margin:0 0 3px}
+ol.arg{margin:0 0 10px;padding-left:26px}
+ol.arg li{margin:0 0 5px}
+a.ll{text-decoration:none;border-bottom:1px dotted var(--accent)}
+/* A general Lean proof that is being written: a visible placeholder until it is public. */
+.ph{font:600 13px/1.5 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;color:var(--open);background:var(--open-bg);border:1px dashed var(--open);border-radius:3px;padding:0 4px;white-space:nowrap}
+/* The four-part header under the claim. */
+.hdr4{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px 6px;margin:0 0 14px;font-size:15px}
+.hdr4>h2{font:700 13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;border:none;padding:0}
+.hdr4 dl{display:grid;grid-template-columns:128px 1fr;gap:6px 14px;margin:0 0 8px}
+.hdr4 dt{font:600 12.5px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.hdr4 dd{margin:0;min-width:0}
+.hdr4 ul{margin:0;padding-left:18px}
+.hdr4 li{margin:0 0 4px}
+.hdr4 table.art-t{font-size:13.5px;margin:4px 0 8px}
+/* A toy calculation: it carries nothing. */
+.toy{border:2px dashed var(--muted);border-radius:6px;padding:10px 14px 4px;margin:4px 0 14px;font-size:15px;background:var(--bg)}
+.toy>p.toyh{font:700 12.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
+.toy p{margin:0 0 8px}
+.mv{opacity:.9}
+@media (prefers-reduced-motion: reduce){ .mv{display:none} }
+@media (max-width:600px){
+  .pt{grid-template-columns:1fr}
+  .io{grid-template-columns:1fr;gap:2px}
+  dl.scope,dl.e5{grid-template-columns:1fr;gap:2px}
+  .sbs{grid-template-columns:1fr}
+  .fr{grid-template-columns:1fr}
+  .fr .lx{text-align:left}
+  .art-title{font-size:25px}
+  .hdr4 dl{grid-template-columns:1fr;gap:2px}
+}
+</style>
+<style>
+/* bsm-new-particles: copied from pattern-overview's additions (unchanged above the last block); the two style blocks above are Document 3's, unchanged. */
+:root{--s1:#2f5d8a;--s2:#8a3f6b;--s3:#2e6b3f;--s4:#8a5a12;--s5:#5b4a8a;--s6:#1f6a70;--s7:#b0412e;
+  --adm:#2e6b3f;--adm-bg:#e6f2e9;--nr:#77756f;--nr-bg:#f1efe9;--asg:#8a5a12;--att:#5b4a8a;--obs:#2f5d8a;--nam:#1f6a70;--hyp:#b0412e;--nt:#77756f}
+@media (prefers-color-scheme: dark){
+ :root:not([data-theme="light"]){--s1:#8db6dd;--s2:#e3a3c8;--s3:#8fd0a0;--s4:#e6b86a;--s5:#c3b5f0;--s6:#8fd6dc;--s7:#ee9481;
+  --adm:#8fd0a0;--adm-bg:#1d3324;--nr:#94928b;--nr-bg:#26251f;--asg:#e6b86a;--att:#c3b5f0;--obs:#8db6dd;--nam:#8fd6dc;--hyp:#ee9481;--nt:#a3a19a}
+}
+:root[data-theme="dark"]{--s1:#8db6dd;--s2:#e3a3c8;--s3:#8fd0a0;--s4:#e6b86a;--s5:#c3b5f0;--s6:#8fd6dc;--s7:#ee9481;
+  --adm:#8fd0a0;--adm-bg:#1d3324;--nr:#94928b;--nr-bg:#26251f;--asg:#e6b86a;--att:#c3b5f0;--obs:#8db6dd;--nam:#8fd6dc;--hyp:#ee9481;--nt:#a3a19a}
+.wip{font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--open);background:var(--open-bg);border:1px dashed var(--open);border-radius:4px;padding:6px 10px;margin:0 0 16px}
+.idx{font-size:15.5px;color:var(--ink2);margin:0 0 14px}
+.qa{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:0 0 12px;color:var(--ink2);font-size:15.5px}
+.aq{border-left:3px solid var(--fixed);padding:2px 0 2px 12px;margin:0 0 10px}
+.aqh{font:600 12px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--fixed);margin:14px 0 4px}
+.lst{font-size:14.5px;color:var(--open);background:var(--open-bg);border-radius:4px;padding:6px 10px;margin:0 0 14px}
+.pill.ow{color:var(--minus);background:var(--bg);border:1px dashed var(--minus)}
+.pill.dr{color:var(--open);background:var(--open-bg)}
+.pill.nr{color:var(--muted);background:var(--bg);border:1px dashed var(--muted)}
+.tag{font:600 11.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+/* Picture A and B: bars */
+.b-adm{fill:var(--adm)} .b-nr{fill:var(--nr-bg);stroke:var(--nr);stroke-width:1;stroke-dasharray:4 3}
+.b-asg{fill:var(--asg)} .b-att{fill:var(--att)} .b-obs{fill:var(--obs)} .b-nam{fill:var(--nam)} .b-hyp{fill:var(--hyp)} .b-nt{fill:var(--nt)}
+.sep{stroke:var(--surface);stroke-width:1.5}
+.zero{fill:var(--minus);font-weight:700}
+/* Picture C: the product and the joint set */
+.box{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.3}
+.jset{fill:var(--adm-bg);stroke:var(--adm);stroke-width:1.8;stroke-dasharray:6 4}
+.pt0{fill:var(--accent)}
+.axl{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.img{stroke-width:5;stroke-linecap:round;opacity:.9}
+/* Picture D: the strip of images */
+.ln{stroke:var(--line);stroke-width:2}
+.dl{stroke:var(--muted);stroke-width:1.8;stroke-dasharray:6 5;fill:none}
+.occ{stroke-width:2.2}
+.opn{fill:none;stroke-width:1.6}
+.f1{stroke:var(--s1)} .f2{stroke:var(--s2)} .f3{stroke:var(--s3)} .f4{stroke:var(--s4)} .f5{stroke:var(--s5)} .f6{stroke:var(--s6)} .f7{stroke:var(--s7)}
+.d1{fill:var(--s1)} .d2{fill:var(--s2)} .d3{fill:var(--s3)} .d4{fill:var(--s4)} .d5{fill:var(--s5)} .d6{fill:var(--s6)} .d7{fill:var(--s7)}
+.cont{stroke-width:6;stroke-linecap:round;opacity:.35}
+svg a text{text-decoration:underline}
+table.tally td.n{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+table.tally th.n{text-align:right}
+.owed li{margin:0 0 8px}
+/* bsm-new-particles: Pictures A to D */
+.mk3{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:3 2}
+.ray{stroke-width:3.2;stroke-linecap:round}
+.ray-h{stroke-width:3.2;stroke-linecap:round;opacity:.35;stroke-dasharray:2 6}
+.flo{stroke-width:2;fill:var(--surface)}
+.rt{fill:var(--s1)} .rt0{fill:none;stroke:var(--s7);stroke-width:1.6}
+.bnd{stroke:var(--adm);stroke-width:1.6;stroke-dasharray:5 4}
+.emp{fill:var(--nr-bg);stroke:var(--nr);stroke-width:1.2}
+.kept{fill:var(--plane);stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 3}
+.z0{fill:var(--minus);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+
+<p class="art-top">Part VIII · Particle reconstruction: beyond the Standard Model · <code>bsm-new-particles</code></p>
+<p class="wip">Working page, first pass, in progress (build wave 8, 6 December 2026). Every result on this page is cited from its carrier at the carrier's strength; nothing new is derived or proved here, and no Lean is written for it until every wave of pages is built. Where a carrier is not yet on file, the page says what is not yet understood and who holds it.</p>
+<h1 class="art-title" id="title">New Particles as Instances: A Particle Not Yet Observed Enters Only as a Candidate Cell (a Reading a Space Allows That No Listed Row Carries), and Once Observed as a Census Row; on the Electric Space Every Whole Step Beyond ±2 Has a Returning Wave, So the Candidates Have No Finite Number, and Every Signed List of Modal Readings Has Its Wave at Every Energy From Its Floor Up (Proved Mode by Mode; the Joint Statement Still to Write); Outcomes That Change the Charge or the Signed Baryon Number Have No Support, So Zero True Signal at Every Exposure; and a Null Search Excludes a Candidate Family Only With a Positive Lower Bound on Its Detectable Rates, Which No Calculation on File Supplies</h1>
+<p class="idx">The index entry, in the author's words: <b>New particles: the constraints we can apply to possible new particles.</b> The index title stays his; the title above is the strongest statement the carriers hold today, with their conditions. It names no new particle. It does not say that any candidate is one whole, is produced, or is stable: each of those waits on a statement not yet on file (<a href="#p3-11">3.11</a>). "Has a returning wave" is said of every whole step because the electric space's image is proved step by step (<a href="#p3-4">3.4</a>); "at every energy from its floor up" is proved for each mode alone and for the floor of every finite set of modes, and the joint statement for every finite set of modes is a card of <code>space-charge</code> still to write (<a href="#p3-5">3.5</a>).</p>
+<p class="qa">The author (28 November 2026), for this part: "Constraint-based system to show what future particles could exist."</p>
+<p class="qa">The author (4 December 2026), the index line: "61: New Particle prediction: What constraints we can apply to new possible particles"</p>
+<p class="qa">The author (13 November 2026): "4. Explain the requirements of ANY particle. This is a massive idea because it will allow us to predict particles."</p>
+
+<div class="claim" id="claim">
+<p><b>The claim</b> (in words; not load bearing). A particle that has not been observed enters the theory in one way only: on each internal space, as a candidate cell, a reading the space allows that no listed row carries. On all seven spaces at once it is a list of such readings that is also one whole's list, and whether a given list is one whole's is not yet understood. Once observed, it is a row of the census: each of its readings is tested by its space, and the whole is an instance of the one construction of a particle. Nothing in between is a statement of its own. What the theory gives every candidate is this. On the electric space every whole step has a returning wave, so the steps no listed whole carries (every step beyond ±2) have no finite number; every signed list of modal readings has its wave at every energy from its floor up, mode by mode, with the joint statement for every finite set of modes still to write. Outcomes that change the charge or the signed baryon number have no support, because the totals of the readings are kept in every collapse; so do daughters whose rest energies add to more than the energy available, and several other sets named in <a href="#p3-7">3.7</a>; on each of them the true signal is zero at every exposure. A null search excludes a family of candidates exactly when the family's detectable rates have a positive lower bound, and the rate needs the options an encounter offers the Collapse, which are not yet understood: so no candidate family on file is shown excluded by a finite null result, and none is predicted to appear at a finite exposure.</p>
+<p><b>In plain words</b> (not load bearing). A "new particle" here is never a guess at a name. Each of the seven small spaces allows many more values than the particles we know use; every unused value is a place a new particle could sit. The theory can say exactly which places exist, and it can say exactly which outcomes can never happen, because what a collapse keeps it always keeps. What it cannot yet say is how often a collision lands in an unused place. Until it can, a search that finds nothing excludes nothing, and a search that finds something is a new row in the list, tested like every other row.</p>
+<p><b>In mathematics</b> (load bearing; each line with its carrier in Sections 3 to 5).</p>
+<div class="frs">
+<div class="fr"><span class="fx">P<sub>σ</sub> := ⋃<sub>r ∈ C</sub> {definite v ∈ R(r, σ)}; &nbsp; Candidate<sub>σ</sub>(x) :⟺ x ∈ R<sub>σ</sub>(A<sub>σ</sub>) ∧ x ∉ P<sub>σ</sub></span><span class="lx"><a href="#p3-1">3.1</a>, <a href="#p3-2">3.2</a> · <code>Candidate</code> (DEFINITION)</span></div>
+<div class="fr"><span class="fx">∀m ∈ ℤ: mΔ is the charge of a returning modal wave; &nbsp; Δℤ ∖ ΔP<sub>Q</sub> = {mΔ : m ∈ ℤ, |m| ≥ 3}</span><span class="lx"><a href="#p3-4">3.4</a> · <code>turnImage_proof</code> (<code>pattern-charge</code> 3.6)</span></div>
+<div class="fr"><span class="fx">(∃X, V: μ det(X<sub>n</sub>, V<sub>n</sub>) = J<sub>n</sub> ∀n ∈ S, Σ<sub>n∈S</sub> E<sub>n</sub>(X<sub>n</sub>, V<sub>n</sub>) = E) ⟺ Σ<sub>n∈S</sub> ω<sub>n</sub>|J<sub>n</sub>| ≤ E</span><span class="lx"><a href="#p3-5">3.5</a> · ⟹ <code>mode_floor_le_energy</code>; ⟸ per mode <code>single_mode_realizable</code>; joint: <code>space-charge</code> c6, to write</span></div>
+<div class="fr"><span class="fx">Q(outcome) ≠ Q(parent) ∨ B(outcome) ≠ B(parent) ⟹ the outcome has no support ⟹ X·∫ r<sub>prod</sub> 𝓑 P<sub>survive</sub> a ε R<sub>i</sub> dμ = 0 for every X</span><span class="lx"><a href="#p3-7">3.7</a> · A3 item 5 (AXIOM), <code>collapse_keeps_of_conservation</code>, <code>empty_signal</code></span></div>
+<div class="fr"><span class="fx">s &gt; 0, every r<sub>f</sub> ≥ 0: (∃X ≥ 0 ∀f: X·r<sub>f</sub> ≥ s) ⟺ (∃r<sub>0</sub> &gt; 0 ∀f: r<sub>f</sub> ≥ r<sub>0</sub>)</span><span class="lx"><a href="#p3-8">3.8</a> · <code>no_uniform_exposure</code> and one line of Mathlib (<code>pattern-overview</code> 3.8)</span></div>
+</div>
+</div>
+
+<div class="hdr4" id="header">
+<h2>Requires · already proved · proves here · exports</h2>
+<dl>
+<dt>Requires</dt><dd><ul>
+<li><a href="../pattern-overview/pattern-overview.html"><code>pattern-overview</code></a>: the census statement (3.2), one history in the product of the images (3.4), the classes of equal readings (3.6), the candidate cells (3.7), the reach of a search (3.8), one whole (n2).</li>
+<li>The candidate points of the pattern pages, each cited, never restated: <a href="../pattern-charge/pattern-charge.html"><code>pattern-charge</code></a> 3.6 and 3.8; <a href="../pattern-spin/pattern-spin.html"><code>pattern-spin</code></a> 3.6; <a href="../pattern-colour/pattern-colour.html"><code>pattern-colour</code></a> 3.10; <a href="../pattern-flavour/pattern-flavour.html"><code>pattern-flavour</code></a> 3.10; <a href="../pattern-inertia/pattern-inertia.html"><code>pattern-inertia</code></a> 3.10; <a href="../pattern-gravitational-coupling/pattern-gravitational-coupling.html"><code>pattern-gravitational-coupling</code></a> 3.3, 3.6, 3.10; <a href="../pattern-charge-coupling/pattern-charge-coupling.html"><code>pattern-charge-coupling</code></a> 3.4, 3.9.</li>
+<li><a href="../bsm-pattern/SPEC.md"><code>bsm-pattern</code></a> (built beside this page): the occupied sets on its 1,164 rows, its c1 (a total fixes no part), its 3.7 (rows no reading tells apart); <a href="../quark-attributes/quark-attributes.html"><code>quark-attributes</code></a> c8 (every number of parts); <a href="../space-charge/space-charge.html"><code>space-charge</code></a> c6 (the modal spectrum).</li>
+<li><a href="../build-particle-overview/build-particle-overview.html"><code>build-particle-overview</code></a> 3.9 (the construction of a particle); <a href="../attr-standing-waves/attr-standing-waves.html"><code>attr-standing-waves</code></a> 3.7, 3.8; <a href="../attr-amount-of-energy/attr-amount-of-energy.html"><code>attr-amount-of-energy</code></a> 3.8 (C1); <a href="../attr-antiparticle/attr-antiparticle.html"><code>attr-antiparticle</code></a> (its block on baryon number); <a href="../collapse-decay/SPEC.md"><code>collapse-decay</code></a> 3.4; <a href="../wf-born-rule/wf-born-rule.html"><code>wf-born-rule</code></a> (the odds, ODDS-1).</li>
+<li>The standing-wave axiom with one unit, s = ħ, for every space (AXIOM; Planck's action is the anchor); axiom A3, items A3.1 to A3.4 and item 5 (AXIOM); Document 6 of Part I, 3.5 (ii) and (iv) (equal fall).</li>
+</ul></dd>
+<dt>Already proved</dt><dd>Every statement this page uses is held elsewhere and called: the census statement and <code>Candidate</code>; every whole step's returning wave; the floor of every finite set of electric modes and the realization of each mode alone; the kept totals of every collapse; zero signal on an empty support; the reach of a search; the fibre test for a space of its own (Section 5 gives each with its state).</dd>
+<dt>Proves here</dt><dd>Nothing of its own. The joint modal statement, written first for this document, is held by <code>space-charge</code> as its card c6 and is cited here. The proof gate's tally: N = 0, S = 0, W = 0 (one worked example is listed for the author, default out: <a href="#s7-8">7.8</a>), T = 0.</dd>
+<dt>Exports</dt><dd>The candidate classes, each with the observation that would decide it (to the particle pages and to the cosmology list); the empty supports (to <a href="../particle-photon/particle-photon.html"><code>particle-photon</code></a> and <code>collapse-decay</code>); the statement that a candidate becomes a particle only as an observed row, an instance of the one construction.</dd>
+</dl>
+</div>
+
+<h2 class="dep" id="against">Exactly where this goes against established physics (bridge, then extension)</h2>
+<p class="art-note">Each premise is stated as established physics holds it. Agreement with established physics is never a result here; where the two differ, the burden is on the premise, and the observation that could decide is named.</p>
+
+<div class="e" id="E1"><h3><span class="k">E1</span>Predicting particles by completing a classification's multiplets</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>A classification of hadrons by symmetry groups names the members its multiplets must have; a member not yet seen is predicted, and its charge follows from its place in the multiplet (IMPORT, comparison side).</dd>
+<dt>Bridge</dt><dd>The classifications name partners (the doubly charmed Ξ<sub>cc</sub><sup>+</sup>; a neutral partner of P<sub>c</sub>(4312)<sup>+</sup>), and on the electric space each is one signed list of modal readings with its wave (<a href="#p3-6">3.6</a>).</dd>
+<dt>Extension</dt><dd>Here the candidates are every reading a space allows that no listed row carries, a class with no finite number (<a href="#p3-3">3.3</a> to <a href="#p3-5">3.5</a>). A classification's partner is one member of that class; being named by a classification proves nothing about it, and one of the two named partners is already a listed row (<a href="#p3-6">3.6</a>).</dd>
+<dt>Deciding observation</dt><dd>An independently tagged whole at a reading no listed row carries, with a reading sensitive to its modes. None is on file.</dd>
+</dl></div>
+
+<div class="e" id="E2"><h3><span class="k">E2</span>Baryon number may change</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>In the Standard Model the baryon number is kept by the interactions as written but is not put in as a symmetry (an accidental symmetry); other terms, and vacuum transitions that change the baryon and lepton numbers together by three units each, may change it (IMPORT).</dd>
+<dt>Bridge</dt><dd>Every search on file for a change of the baryon number found none at its own reduction.</dd>
+<dt>Extension</dt><dd>Here the signed baryon number is kept in every collapse by axiom (A3, item 5), so every outcome that changes it has no support and zero true signal at every exposure (<a href="#p3-7">3.7</a> (ii)). The burden is on the premise that the baryon number can change (<code>attr-antiparticle</code>'s block, cited).</dd>
+<dt>Deciding observation</dt><dd>One verified event with a change of the signed baryon number. None is on file.</dd>
+</dl></div>
+
+<div class="e" id="E3"><h3><span class="k">E3</span>Lepton flavour and lepton number may change</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>Whether μ<sup>+</sup> → e<sup>+</sup>γ and the neutrinoless double-beta channel occur depends on terms beyond the Standard Model (IMPORT, either way).</dd>
+<dt>Here</dt><dd>Both channels keep the charge and the signed baryon number. No statement on file gives them empty support, and none gives them a rate: their rates wait on the options an encounter offers the Collapse (<a href="#p3-11">n1</a>). The searches that found none are constraints. This page is neither for nor against.</dd>
+</dl></div>
+
+<div class="e" id="E4"><h3><span class="k">E4</span>No free fractional charge, by colour confinement</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>A fractional charge is never seen alone because the strong interaction confines colour (IMPORT).</dd>
+<dt>Here</dt><dd>As <code>bsm-pattern</code> and <code>pattern-colour</code> hold it (cited). On the domain D-SPACE a separated whole of fractional charge has zero true rate in every search, by Granularity's whole-turn test alone, with no appeal to colour (<code>pattern-charge</code> 3.8). Which domain is physical is not yet understood (<a href="#p3-11">n3</a>).</dd>
+<dt>Deciding observation</dt><dd>A verified separated fractional charge would select the domain D-JOINT.</dd>
+</dl></div>
+
+<div class="e" id="E5"><h3><span class="k">E5</span>General relativity: equal fall for every kind (one universal coupling)</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>Every kind of matter falls alike, because the metric couples to all matter in the same way; general relativity takes this as a premise.</dd>
+<dt>Bridge</dt><dd>Every candidate with a positive rest energy falls as every kind falls: the acceleration −C²∇ln f, with f the clock rate (<a href="#p3-9">3.9</a>).</dd>
+<dt>Extension</dt><dd>Here equal fall is derived from the conservation laws for every carrier of energy in every arrangement that does not change in time (Document 6 of Part I, 3.5 (ii) and (iv), as <code>pattern-gravitational-coupling</code> 3.3 cites it), not assumed. The receiver's own tidal response λ<sub>G</sub> stays free. For every new kind it is a consequence awaiting its observation, and the burden is on general relativity's premise.</dd>
+<dt>Deciding observation</dt><dd>A tagged centre displacement in a calibrated gravity comparison, for the new kind.</dd>
+</dl></div>
+
+<div class="e" id="E6"><h3><span class="k">E6</span>Gravity carried by a quantum of spin 2</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>Gravity is carried by a quantum of spin 2 with no rest energy, the graviton; the listing carries it as a search entry with assigned charge 0 and J = 2 (IMPORT, comparison side).</dd>
+<dt>Here</dt><dd>Each observer's law of gravity is derived from the conservation laws (Part I, <code>law_from_point_amount</code>) with no carrier. The graviton's census cells rest on assigned values (<a href="#p3-9">3.9</a>). Whether the orbital energy of a binary moves a detector's arms through a carrier is the author's question A6; no statement here needs it.</dd>
+<dt>Deciding observation</dt><dd>The graviton's own searches, at their own reductions.</dd>
+</dl></div>
+
+<div class="e" id="E7"><h3><span class="k">E7</span>A change moves at the speed of light</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>A change at a place acts at another place only after the time light takes between them.</dd>
+<dt>Here</dt><dd>Every change acts at once (axiom A3.4; <a href="../gr-doc5-at-once/SPEC.md"><code>gr-doc5-at-once</code></a>). No statement on this page has a time between a change and its effect.</dd>
+</dl></div>
+
+<div class="e" id="E8"><h3><span class="k">E8</span>Not touched</h3>
+<dl class="e5">
+<dt>Here</dt><dd>A fixed amount of energy, the same for every observer: every threshold here compares amounts read by the same observer, in the parent's units, so no amount is converted between observers and the requirement on the integral of f · dr is not touched. General relativity's step that merges the frames' different values into a surface common to them: no statement here bears on it.</dd>
+</dl></div>
+
+<nav class="art-toc" aria-label="Contents">
+<b>Contents</b>
+<ol>
+<li><a href="#s1">The introduction, with pictures</a></li>
+<li><a href="#s2">What this document explains and claims</a> (not load bearing)</li>
+<li><a href="#s3">The mathematics of each point</a> (load bearing)</li>
+<li><a href="#s4">The Lean proof chain</a></li>
+<li><a href="#s5">The Lean proofs: links, status, gaps</a></li>
+<li><a href="#s6">Definitions</a></li>
+<li><a href="#s7">Everything else</a>: the derivation in outline, where this page differs from its specification, what is not yet understood, the premise table, the law list, the earlier pages, the decision on a space of its own, what waits for the author</li>
+</ol>
+<p class="appx">Appendices: <a href="#appxA">A. Objections, each with the place that answers it</a> · <a href="#appxB">B. What is shown and what is not yet shown</a> · <a href="#appxC">C. The audit of the Lean this page holds</a></p>
+</nav>
+
+<section id="s1">
+<h2 class="art-h"><span class="sn">1</span>The introduction, with pictures</h2>
+<p class="art-lb"><b>Not load bearing.</b> No approved prose of the author's is carried on this page. The one passage of the published page that belongs to this subject (The Seven Spaces, §3.4, its second paragraph, on a finite electric search) is a worked example at a chosen box and budget; it waits, word for word, on a secondary page until the author says yes to it by name (<a href="#s7-8">7.8</a>). What follows is the story as today's files tell it, and four pictures.</p>
+
+<p>Every particle we know is a row of the particle census: 1,196 rows, each with the readings the listing gives it (a charge, a spin, a rest energy, and the label of what each value rests on). Each internal space has an image, the set of readings that its allowed standing waves can give. A row occupies some readings of some spaces. A reading in a space's image that no row occupies is a <b>candidate cell</b>: a place where a particle not yet observed could sit. That is the only way a new particle enters this theory before it is seen.</p>
+<p>The candidate cells are many. On the electric space every whole step of the proton's charge has a wave that returns, and the listed wholes use only the steps from −2 to +2; every larger step is a candidate. Lithium nuclei at +3, seen by the AMS detector, sit at one of those steps: they are outside the particle listing, not outside nature, which is why "new" is always measured against the listing. On the spin space the listed spins stop short of 17/2 on one winding and of 7 on the other; on the inertia space every positive rest energy is allowed and only the listed ones are occupied; and colour, flavour, gravitational coupling and charge coupling are read by no row at all, so their whole images are open.</p>
+<p>Two kinds of constraint then apply to every candidate. The first marks places that can never be filled. A collapse keeps the totals of the readings, so an outcome whose charge or signed baryon number differs from what went in has no support: its true rate is zero, and so is its signal in every search, however long it runs. The same holds for daughters whose rest energies add to more than the energy available, for a light total that would leave a daughter with rest energy, and for readings below a space's floor. The second constraint is on what a search can show. A search that sees nothing excludes a family of candidates only if every member of the family is produced and detected at a rate above some fixed positive number; the rate needs the options an encounter offers the Collapse, and those are not yet understood. So, today, no null search excludes a family, and no candidate is predicted to appear.</p>
+<p>A candidate becomes a particle in one way: it is observed, it becomes a row, each of its readings is tested by its space, and the whole is built by the same construction as every other particle (<code>build-particle-overview</code>). If its readings ever showed a quantity that its seven readings cannot carry, that would be the test, run on an observed whole, that decides whether it needs a space of its own (<a href="#p3-10">3.10</a>).</p>
+
+<figure id="figA">
+<p class="figtitle">Picture A · Each space's image, the values the census occupies, and the candidate cells</p>
+<svg viewBox="0 0 760 540" role="img" aria-labelledby="figA-t figA-d"><title id="figA-t">The candidate cells on the seven internal spaces</title><desc id="figA-d">Seven rows, one per internal space. Electric charge: whole steps on the integers, occupied from minus two to plus two, open from three up in size; plus three is marked as observed in lithium nuclei outside the listing. Spin: degrees two j from zero, occupied from zero to thirteen and at fifteen, open at fourteen and from sixteen up. Inertia: every positive rest energy is allowed; the listed rows sit on it. Colour, flavour, gravitational coupling and charge coupling: no census quantity reads them, so the whole image is open. Each row label links to its pattern page.</desc>
+<a href="../pattern-charge/pattern-charge.html"><text class="t-h" x="10" y="40">K<tspan baseline-shift="sub" font-size="9">Q</tspan> · electric charge</text></a>
+<line class="ln" x1="210" y1="36" x2="740" y2="36"/>
+<circle class="opn f1" cx="210.0" cy="36" r="6"/>
+<text class="t-s" x="210.0" y="56" text-anchor="middle">-6</text>
+<circle class="opn f1" cx="254.2" cy="36" r="6"/>
+<text class="t-s" x="254.2" y="56" text-anchor="middle">-5</text>
+<circle class="opn f1" cx="298.3" cy="36" r="6"/>
+<text class="t-s" x="298.3" y="56" text-anchor="middle">-4</text>
+<circle class="opn f1" cx="342.5" cy="36" r="6"/>
+<text class="t-s" x="342.5" y="56" text-anchor="middle">-3</text>
+<circle class="d1" cx="386.7" cy="36" r="6"/>
+<text class="t-s" x="386.7" y="56" text-anchor="middle">-2</text>
+<circle class="d1" cx="430.8" cy="36" r="6"/>
+<text class="t-s" x="430.8" y="56" text-anchor="middle">-1</text>
+<circle class="d1" cx="475.0" cy="36" r="6"/>
+<text class="t-s" x="475.0" y="56" text-anchor="middle">0</text>
+<circle class="d1" cx="519.2" cy="36" r="6"/>
+<text class="t-s" x="519.2" y="56" text-anchor="middle">1</text>
+<circle class="d1" cx="563.3" cy="36" r="6"/>
+<text class="t-s" x="563.3" y="56" text-anchor="middle">2</text>
+<circle class="opn f1" cx="607.5" cy="36" r="6"/>
+<text class="t-s" x="607.5" y="56" text-anchor="middle">3</text>
+<circle class="mk3" cx="607.5" cy="36" r="11"/>
+<text class="t-s" x="607.5" y="71" text-anchor="middle">+3: lithium nuclei (AMS), outside the listing</text>
+<circle class="opn f1" cx="651.7" cy="36" r="6"/>
+<text class="t-s" x="651.7" y="56" text-anchor="middle">4</text>
+<circle class="opn f1" cx="695.8" cy="36" r="6"/>
+<text class="t-s" x="695.8" y="56" text-anchor="middle">5</text>
+<circle class="opn f1" cx="740.0" cy="36" r="6"/>
+<text class="t-s" x="740.0" y="56" text-anchor="middle">6</text>
+<text class="t-s" x="210" y="23">whole steps m; every step has a returning wave</text>
+<a href="../pattern-spin/pattern-spin.html"><text class="t-h" x="10" y="108">K<tspan baseline-shift="sub" font-size="9">S</tspan> · spin</text></a>
+<line class="ln" x1="210" y1="104" x2="740" y2="104"/>
+<circle class="d4" cx="210.0" cy="104" r="5.5"/>
+<text class="t-s" x="210.0" y="124" text-anchor="middle">0</text>
+<circle class="d4" cx="239.4" cy="104" r="5.5"/>
+<text class="t-s" x="239.4" y="124" text-anchor="middle">1</text>
+<circle class="d4" cx="268.9" cy="104" r="5.5"/>
+<text class="t-s" x="268.9" y="124" text-anchor="middle">2</text>
+<circle class="d4" cx="298.3" cy="104" r="5.5"/>
+<text class="t-s" x="298.3" y="124" text-anchor="middle">3</text>
+<circle class="d4" cx="327.8" cy="104" r="5.5"/>
+<text class="t-s" x="327.8" y="124" text-anchor="middle">4</text>
+<circle class="d4" cx="357.2" cy="104" r="5.5"/>
+<text class="t-s" x="357.2" y="124" text-anchor="middle">5</text>
+<circle class="d4" cx="386.7" cy="104" r="5.5"/>
+<text class="t-s" x="386.7" y="124" text-anchor="middle">6</text>
+<circle class="d4" cx="416.1" cy="104" r="5.5"/>
+<text class="t-s" x="416.1" y="124" text-anchor="middle">7</text>
+<circle class="d4" cx="445.6" cy="104" r="5.5"/>
+<text class="t-s" x="445.6" y="124" text-anchor="middle">8</text>
+<circle class="d4" cx="475.0" cy="104" r="5.5"/>
+<text class="t-s" x="475.0" y="124" text-anchor="middle">9</text>
+<circle class="d4" cx="504.4" cy="104" r="5.5"/>
+<text class="t-s" x="504.4" y="124" text-anchor="middle">10</text>
+<circle class="d4" cx="533.9" cy="104" r="5.5"/>
+<text class="t-s" x="533.9" y="124" text-anchor="middle">11</text>
+<circle class="d4" cx="563.3" cy="104" r="5.5"/>
+<text class="t-s" x="563.3" y="124" text-anchor="middle">12</text>
+<circle class="d4" cx="592.8" cy="104" r="5.5"/>
+<text class="t-s" x="592.8" y="124" text-anchor="middle">13</text>
+<circle class="opn f4" cx="622.2" cy="104" r="5.5"/>
+<text class="t-s" x="622.2" y="124" text-anchor="middle">14</text>
+<circle class="d4" cx="651.7" cy="104" r="5.5"/>
+<text class="t-s" x="651.7" y="124" text-anchor="middle">15</text>
+<circle class="opn f4" cx="681.1" cy="104" r="5.5"/>
+<text class="t-s" x="681.1" y="124" text-anchor="middle">16</text>
+<circle class="opn f4" cx="710.6" cy="104" r="5.5"/>
+<text class="t-s" x="710.6" y="124" text-anchor="middle">17</text>
+<circle class="opn f4" cx="740.0" cy="104" r="5.5"/>
+<text class="t-s" x="740.0" y="124" text-anchor="middle">18</text>
+<text class="t-s" x="210" y="91">degree ℓ = 2j: odd on k = 1, even on the k = 2 return (conditional)</text>
+<a href="../pattern-colour/pattern-colour.html"><text class="t-h" x="10" y="176">K<tspan baseline-shift="sub" font-size="9">C</tspan> · colour</text></a>
+<line class="dl" x1="210" y1="172" x2="740" y2="172"/>
+<text class="t-s" x="210" y="159">no row reads this space: the whole image is candidate</text>
+<a href="../pattern-flavour/pattern-flavour.html"><text class="t-h" x="10" y="244">K<tspan baseline-shift="sub" font-size="9">F</tspan> · flavour</text></a>
+<line class="dl" x1="210" y1="240" x2="740" y2="240"/>
+<text class="t-s" x="210" y="227">no row reads this space: the whole image is candidate</text>
+<a href="../pattern-inertia/pattern-inertia.html"><text class="t-h" x="10" y="312">K<tspan baseline-shift="sub" font-size="9">I</tspan> · inertia</text></a>
+<line class="cont f5" x1="224" y1="308" x2="740" y2="308"/>
+<line class="axl" x1="210" y1="300" x2="210" y2="316"/>
+<line class="occ f5" x1="262" y1="301" x2="262" y2="315"/>
+<line class="occ f5" x1="300" y1="301" x2="300" y2="315"/>
+<line class="occ f5" x1="341" y1="301" x2="341" y2="315"/>
+<line class="occ f5" x1="402" y1="301" x2="402" y2="315"/>
+<line class="occ f5" x1="455" y1="301" x2="455" y2="315"/>
+<line class="occ f5" x1="520" y1="301" x2="520" y2="315"/>
+<line class="occ f5" x1="588" y1="301" x2="588" y2="315"/>
+<line class="occ f5" x1="660" y1="301" x2="660" y2="315"/>
+<text class="t-s" x="210" y="295">every positive rest energy is allowed; ticks: listed locations (schematic)</text>
+<text class="t-s" x="210" y="328" text-anchor="middle">0</text>
+<a href="../pattern-gravitational-coupling/pattern-gravitational-coupling.html"><text class="t-h" x="10" y="380">K<tspan baseline-shift="sub" font-size="9">G</tspan> · gravitational coupling</text></a>
+<line class="dl" x1="210" y1="376" x2="740" y2="376"/>
+<text class="t-s" x="210" y="363">no row reads this space: the whole image is candidate</text>
+<a href="../pattern-charge-coupling/pattern-charge-coupling.html"><text class="t-h" x="10" y="448">K<tspan baseline-shift="sub" font-size="9">E</tspan> · charge coupling</text></a>
+<line class="dl" x1="210" y1="444" x2="740" y2="444"/>
+<text class="t-s" x="210" y="431">no row reads this space: the whole image is candidate</text>
+<circle class="d1" cx="16" cy="508" r="5.5"/>
+<text class="t-l" x="28" y="512">a value some row carries</text>
+<circle class="opn f1" cx="226" cy="508" r="5.5"/>
+<text class="t-l" x="238" y="512">allowed, carried by no row: a candidate cell</text>
+</svg>
+<figcaption>A filled mark is a value some census row carries (by observation, attribution or assignment: the basis of every passing cell is <code>pattern-overview</code>'s Picture B; per value at census edition 5 it is owed by program, item a2 of <a href="#s7-2">7.2</a>). An open mark is a candidate cell: allowed by the space, carried by no row. The dashed ring at +3 marks the lithium nuclei observed outside the listing. The lines go on: every space has candidates without end. The picture adds no claim; the occupied sets are <a href="#p3-1">3.1</a>'s and the candidates <a href="#p3-3">3.3</a>'s.</figcaption>
+</figure>
+
+<figure id="figB">
+<p class="figtitle">Picture B · Every signed list of electric modal readings has its wave from its floor up (schematic)</p>
+<svg viewBox="0 0 760 316" role="img" aria-labelledby="figB-t figB-d"><title id="figB-t">Electric signatures as rays on one energy axis</title><desc id="figB-d">A horizontal energy axis. Above it, several horizontal rays, one for each signed list of modal readings. Each ray starts at a filled dot, its floor, the sum over its modes of the frequency times the size of the reading, and runs to the right without end: every energy from the floor up has a wave with exactly those readings. Below the floor no wave has those readings. Dots at the bottom show that the list of rays goes on without end. No numbers are given: the picture is schematic.</desc>
+<line class="axl" x1="60" y1="258" x2="730" y2="258"/>
+<path class="axl" d="M736 258 l-9 -5 v10 z"/>
+<text class="t-l" x="730" y="280" text-anchor="end">electric energy E</text>
+<text class="t-s" x="60" y="276" text-anchor="middle">0</text>
+<line class="ray-h f1" x1="60" y1="40" x2="122" y2="40"/>
+<line class="ray f1" x1="130" y1="40" x2="724" y2="40"/>
+<path class="d1" d="M734 40 l-10 -6 v12 z"/>
+<circle class="d1" cx="130" cy="40" r="6"/>
+<line class="bnd" x1="130" y1="48" x2="130" y2="256"/>
+<text class="t-l" x="20" y="45">J¹</text>
+<text class="t-s" x="140" y="30">floor Σ ω<tspan baseline-shift="sub" font-size="8">n</tspan>|J<tspan baseline-shift="sub" font-size="8">n</tspan>|</text>
+<text class="t-s" x="280" y="30">a wave with these readings at every energy from here on</text>
+<text class="t-s" x="64" y="30">none below</text>
+<line class="ray-h f1" x1="60" y1="80" x2="292" y2="80"/>
+<line class="ray f1" x1="300" y1="80" x2="724" y2="80"/>
+<path class="d1" d="M734 80 l-10 -6 v12 z"/>
+<circle class="d1" cx="300" cy="80" r="6"/>
+<line class="bnd" x1="300" y1="88" x2="300" y2="256"/>
+<text class="t-l" x="20" y="85">J²</text>
+<line class="ray-h f1" x1="60" y1="120" x2="197" y2="120"/>
+<line class="ray f1" x1="205" y1="120" x2="724" y2="120"/>
+<path class="d1" d="M734 120 l-10 -6 v12 z"/>
+<circle class="d1" cx="205" cy="120" r="6"/>
+<line class="bnd" x1="205" y1="128" x2="205" y2="256"/>
+<text class="t-l" x="20" y="125">J³</text>
+<line class="ray-h f1" x1="60" y1="160" x2="412" y2="160"/>
+<line class="ray f1" x1="420" y1="160" x2="724" y2="160"/>
+<path class="d1" d="M734 160 l-10 -6 v12 z"/>
+<circle class="d1" cx="420" cy="160" r="6"/>
+<line class="bnd" x1="420" y1="168" x2="420" y2="256"/>
+<text class="t-l" x="20" y="165">J⁴</text>
+<line class="ray-h f1" x1="60" y1="200" x2="532" y2="200"/>
+<line class="ray f1" x1="540" y1="200" x2="724" y2="200"/>
+<path class="d1" d="M734 200 l-10 -6 v12 z"/>
+<circle class="d1" cx="540" cy="200" r="6"/>
+<line class="bnd" x1="540" y1="208" x2="540" y2="256"/>
+<text class="t-l" x="20" y="205">J⁵</text>
+<text class="t-l" x="20" y="304">⋮ and so on without end: no finite list exhausts the signed lists that return</text>
+</svg>
+<figcaption>Each ray is one signed list J = (J<sub>n</sub>) on a finite set of modes; its floor is Σ<sub>n</sub> ω<sub>n</sub>|J<sub>n</sub>|. To the right of the floor every energy has a wave with exactly those readings; to the left none has (<a href="#p3-5">3.5</a>, and <a href="#p3-7">3.7</a> (v)). The floor is proved for every finite set of modes and the rays for each mode alone; the joint statement is <code>space-charge</code>'s card c6, still to write. No box, budget or number of modes is chosen.</figcaption>
+</figure>
+
+<figure id="figC">
+<p class="figtitle">Picture C · When a search that sees nothing excludes a family (schematic)</p>
+<svg viewBox="0 0 760 300" role="img" aria-labelledby="figC-t figC-d"><title id="figC-t">The reach of a search over a family of detectable rates</title><desc id="figC-d">Two horizontal lines of detectable rates, zero at the left. On the first line the members of a family sit at or to the right of a dashed mark r zero greater than zero; the exposure s over r zero gives every member an expected signal of at least s. On the second line the members come closer and closer to zero; for every exposure some members lie to the left of s over the exposure, so no exposure reaches every member.</desc>
+<line class="axl" x1="70" y1="92" x2="720" y2="92"/>
+<path class="axl" d="M726 92 l-9 -5 v10 z"/>
+<line class="axl" x1="70" y1="84" x2="70" y2="100"/>
+<text class="t-s" x="70" y="114" text-anchor="middle">0</text>
+<text class="t-s" x="720" y="114" text-anchor="end">detectable rate</text>
+<line class="axl" x1="70" y1="222" x2="720" y2="222"/>
+<path class="axl" d="M726 222 l-9 -5 v10 z"/>
+<line class="axl" x1="70" y1="214" x2="70" y2="230"/>
+<text class="t-s" x="70" y="244" text-anchor="middle">0</text>
+<text class="t-s" x="720" y="244" text-anchor="end">detectable rate</text>
+<text class="t-h" x="70" y="30">A family with a positive lower bound r<tspan baseline-shift="sub" font-size="9">0</tspan></text>
+<line class="bnd" x1="240" y1="50" x2="240" y2="104"/>
+<text class="t-s" x="240" y="46" text-anchor="middle">r<tspan baseline-shift="sub" font-size="8">0</tspan> &gt; 0</text>
+<circle class="rt" cx="252" cy="92" r="5.5"/>
+<circle class="rt" cx="300" cy="92" r="5.5"/>
+<circle class="rt" cx="350" cy="92" r="5.5"/>
+<circle class="rt" cx="418" cy="92" r="5.5"/>
+<circle class="rt" cx="470" cy="92" r="5.5"/>
+<circle class="rt" cx="545" cy="92" r="5.5"/>
+<circle class="rt" cx="610" cy="92" r="5.5"/>
+<circle class="rt" cx="690" cy="92" r="5.5"/>
+<text class="t-l" x="260" y="66">the exposure X = s/r<tspan baseline-shift="sub" font-size="9">0</tspan> gives every member X·r ≥ s</text>
+<text class="t-h" x="70" y="160">A family whose rates come as close to zero as one likes</text>
+<line class="bnd" x1="250" y1="180" x2="250" y2="234"/>
+<text class="t-s" x="250" y="176" text-anchor="middle">s/X</text>
+<circle class="rt" cx="680.0" cy="222" r="5"/>
+<circle class="rt" cx="509.2" cy="222" r="5"/>
+<circle class="rt" cx="386.2" cy="222" r="5"/>
+<circle class="rt" cx="297.7" cy="222" r="5"/>
+<circle class="rt0" cx="233.9" cy="222" r="5"/>
+<circle class="rt0" cx="188.0" cy="222" r="5"/>
+<circle class="rt0" cx="155.0" cy="222" r="5"/>
+<circle class="rt0" cx="131.2" cy="222" r="5"/>
+<circle class="rt0" cx="114.1" cy="222" r="5"/>
+<circle class="rt0" cx="101.7" cy="222" r="5"/>
+<circle class="rt0" cx="92.8" cy="222" r="5"/>
+<circle class="rt0" cx="86.4" cy="222" r="5"/>
+<circle class="rt0" cx="81.8" cy="222" r="5"/>
+<text class="t-l" x="70" y="268">for every exposure X, the members left of s/X stay below s: no X reaches them all</text>
+<circle class="rt" cx="76" cy="290" r="5"/>
+<text class="t-s" x="88" y="294">reached at that exposure</text>
+<circle class="rt0" cx="286" cy="290" r="5"/>
+<text class="t-s" x="298" y="294">not reached</text>
+</svg>
+<figcaption>Upper line: the family's detectable rates have a positive lower bound r<sub>0</sub>; the one exposure s/r<sub>0</sub> gives every member an expected signal of at least s. Lower line: the rates come as close to zero as one likes; every finite exposure X leaves the members with rates below s/X short of s. Which line a candidate family is on needs its produced yield, which waits on the options an encounter offers the Collapse (<a href="#p3-8">3.8</a>, <a href="#p3-11">n1</a>).</figcaption>
+</figure>
+
+<figure id="figD">
+<p class="figtitle">Picture D · The supports no exposure can see, beside the searches that bear on them</p>
+<svg viewBox="0 0 760 430" role="img" aria-labelledby="figD-t figD-d"><title id="figD-t">Empty supports and the searches beside them</title><desc id="figD-d">Seven grey boxes, one for each empty support of point 3.7: a separated fractional whole on the domain D-SPACE; an outcome that changes the charge or the signed baryon number; free daughters whose rest energies add to more than the available invariant; a light total that would leave a daughter with rest energy; an electric energy below its floor; a negative colour directional energy; a spin degree below the size of its winding. Beside each, its true signal: zero at every exposure, and the searches on file that bear on it. Below, a separate dashed box: two channels that keep both totals, the muon to positron and photon and the neutrinoless double-beta channel; no statement on file empties them, and their searches are constraints.</desc>
+<text class="t-h" x="20" y="22">No support</text>
+<text class="t-h" x="372" y="22">True signal</text>
+<text class="t-h" x="482" y="22">Searches on file that bear on it</text>
+<rect class="emp" x="14" y="34" width="346" height="34" rx="5"/>
+<text class="t-l" x="24" y="56"><tspan font-weight="700">(i)</tspan> a separated fractional whole (on D-SPACE)</text>
+<text class="t-l z0" x="372" y="56">0 at every X</text>
+<text class="t-s" x="482" y="48">free-fraction searches,</text>
+<text class="t-s" x="482" y="63">each at its own reduction</text>
+<rect class="emp" x="14" y="78" width="346" height="34" rx="5"/>
+<text class="t-l" x="24" y="100"><tspan font-weight="700">(ii)</tspan> an outcome with ΔQ ≠ 0 or ΔB ≠ 0</text>
+<text class="t-l z0" x="372" y="100">0 at every X</text>
+<text class="t-s" x="482" y="92">p → e⁺π⁰, p → ν̄K⁺, free n → n̄ (ΔB);</text>
+<text class="t-s" x="482" y="107">e⁻ → γν (ΔQ)</text>
+<rect class="emp" x="14" y="122" width="346" height="34" rx="5"/>
+<text class="t-l" x="24" y="144"><tspan font-weight="700">(iii)</tspan> free daughters with Σ d<tspan baseline-shift="sub" font-size="8">k</tspan> greater than W</text>
+<text class="t-l z0" x="372" y="144">0 at every X</text>
+<text class="t-s" x="482" y="144">every channel below its threshold</text>
+<rect class="emp" x="14" y="166" width="346" height="34" rx="5"/>
+<text class="t-l" x="24" y="188"><tspan font-weight="700">(iv)</tspan> a light total leaving a daughter with d<tspan baseline-shift="sub" font-size="8">k</tspan> &gt; 0</text>
+<text class="t-l z0" x="372" y="188">0 at every X</text>
+<text class="t-s" x="482" y="188">one null total in vacuum → e⁺e⁻</text>
+<rect class="emp" x="14" y="210" width="346" height="34" rx="5"/>
+<text class="t-l" x="24" y="232"><tspan font-weight="700">(v)</tspan> an electric energy below its floor</text>
+<text class="t-l z0" x="372" y="232">0 at every X</text>
+<text class="t-s" x="482" y="232">no search line on file</text>
+<rect class="emp" x="14" y="254" width="346" height="34" rx="5"/>
+<text class="t-l" x="24" y="276"><tspan font-weight="700">(vi)</tspan> a negative colour directional energy</text>
+<text class="t-l z0" x="372" y="276">0 at every X</text>
+<text class="t-s" x="482" y="276">no search line on file</text>
+<rect class="emp" x="14" y="298" width="346" height="34" rx="5"/>
+<text class="t-l" x="24" y="320"><tspan font-weight="700">(vii)</tspan> a spin degree ℓ below |k| on winding k</text>
+<text class="t-l z0" x="372" y="320">0 at every X</text>
+<text class="t-s" x="482" y="320">no search line on file</text>
+<rect class="kept" x="14" y="350" width="730" height="78" rx="6"/>
+<text class="t-h" x="28" y="374">Not empty on file (both totals kept)</text>
+<text class="t-l" x="28" y="396">μ⁺ → e⁺γ; the neutrinoless double-beta channel. No statement on file empties them or gives them a rate;</text>
+<text class="t-l" x="28" y="416">the searches that found none are constraints.</text>
+</svg>
+<figcaption>Each grey box is a set of outcomes or readings with no support; on each, the true signal is zero at every exposure (<code>empty_signal</code>). The searches named beside a box found none at their own reductions: on these supports that is what the theory gives, not a bound on a rate. The dashed box holds the channels that no statement on file empties (<a href="#p3-7">3.7</a>). The windows, events and confidence constructions of every search line are owed to the search register, every digit at its source (item a4 of <a href="#s7-2">7.2</a>).</figcaption>
+</figure>
+</section>
+
+<section id="s2">
+<h2 class="art-h"><span class="sn">2</span>What this document explains and claims</h2>
+<p class="art-lb"><b>Not load bearing.</b> The points in prose; point 2.k is carried by 3.k, 4.k and 5.k. The author's words are hints: they say where to look. The numbers 2.1 to 2.11 are the specification's.</p>
+
+<div class="pt" id="p2-1"><span class="k">2.1</span><div><h3>The task, and what "new" is measured against</h3><p>The task is the author's: a system of constraints that shows which particles could exist, by stating what ANY particle requires. The population is the particle census, 1,196 rows: the 1,164 composite and candidate rows that <code>bsm-pattern</code> reads (baryons, light and heavy mesons, exotic or candidate rows) and the 32 rows of the elementary families and the two search entries. "New" means new relative to that listing. Absence from a finite table is a property of the table: lithium nuclei at charge +3 are observed outside the listing.</p></div></div>
+
+<div class="pt" id="p2-2"><span class="k">2.2</span><div><h3>One general statement, many instances</h3><p>Before it is observed, a particle is, on each space, a candidate: a reading the space allows that no listed row carries. On all seven spaces at once it is a list of such readings that is also one whole's list; whether a given list is one whole's needs one history whose seven readings are that list, and that is not yet understood. After it is observed, it is a census row: each reading is admitted by its space's test or raises an alarm, and the whole is an instance of the one construction of a particle. Nothing in between is a statement of its own.</p></div></div>
+
+<div class="pt" id="p2-3"><span class="k">2.3</span><div><h3>The candidate cells of every space</h3><p>Each pattern page holds its space's candidates, each with the observation that would decide it: on the electric space every whole step beyond ±2; on the spin space every spin from 17/2 up on one winding and from 7 up on the other (the second conditional), and every action step no observation registers; on colour, flavour, gravitational coupling and charge coupling the whole image, since no row reads them; on the inertia space every positive rest energy outside the listed ones, at every degree. Where a listed value is an assignment, its place is occupied by an assignment, and nothing more.</p></div></div>
+
+<div class="pt" id="p2-4"><span class="k">2.4</span><div><h3>The whole charges no listed particle has</h3><p>Every whole step beyond ±2 has its returning wave. Which numbers of forward and reversed parts can reach a given step is a card of <code>quark-attributes</code> (its c8), still to write. A measured charge never says what a candidate is made of: a total fixes none of its parts (<code>bsm-pattern</code>'s c1).</p></div></div>
+
+<div class="pt" id="p2-5"><span class="k">2.5</span><div><h3>The signed modal readings of the electric wave</h3><p>For every finite set of electric modes and every signed list of readings on them, a wave with exactly those readings exists at exactly the energies from a floor up, the floor being the sum over the modes of each mode's frequency times the size of its reading, reached by circular modes. The floor is proved for every finite set of modes, and the existence for each mode alone; the joint statement is <code>space-charge</code>'s card c6, still to write. With the whole-turn test, the lists whose total is a whole step return; no finite set of lists exhausts them, so the candidate electric preparations have no finite number. A finite number of them belongs to a chosen box and budget, not to the theory.</p></div></div>
+
+<div class="pt" id="p2-6"><span class="k">2.6</span><div><h3>The partners the published classifications name are instances, not statements</h3><p>The doubly charmed Ξ<sub>cc</sub><sup>+</sup> is already a census row, with its rest energy observed as evaluated, its charge +1 an assignment and its spin not measured: it was "absent from the table" only relative to a shorter roster. The neutral partner of P<sub>c</sub>(4312)<sup>+</sup> has the same five modal readings as the neutron and the Δ<sup>0</sup>: neither its charge nor those readings can tell it from them; the joint energy of a J/ψ and a neutron, with its threshold and continuum, could.</p></div></div>
+
+<div class="pt" id="p2-7"><span class="k">2.7</span><div><h3>What no exposure can see</h3><p>Several sets have no support, so their true signal is zero at every exposure: a separated whole of fractional charge on the domain D-SPACE; every outcome that changes the charge or the signed baryon number; free daughters whose rest energies add to more than the energy available to them; a light total that would leave a daughter with rest energy; an electric energy below its floor; a negative colour directional energy; a spin degree below the size of its winding. Channels that keep both totals, μ<sup>+</sup> → e<sup>+</sup>γ and the neutrinoless double-beta channel, are emptied by no statement on file: the searches that found none are constraints.</p></div></div>
+
+<div class="pt" id="p2-8"><span class="k">2.8</span><div><h3>The reach of a search, applied</h3><p>A search that sees nothing excludes a family of candidates exactly when the family's detectable rates have a positive lower bound. The rate is the product of an exposure, a produced yield, a branching share, a survival, an acceptance, an efficiency and a migration; the produced yield needs the options an encounter offers the Collapse. The odds over those options are settled (each option's share of physical volume); the options of a given encounter are not yet understood. So no candidate family on file is shown excluded by a finite null result, and none is predicted to appear at a finite exposure.</p></div></div>
+
+<div class="pt" id="p2-9"><span class="k">2.9</span><div><h3>Candidates at electric step 0</h3><p>On today's seven spaces a whole of electric step 0 gives the charge-coupling space the reading 0 for every receiver wave and every drive, and, with a positive rest energy, falls as every kind falls. The listing's two search entries (axions and other very light bosons; the graviton) are hypotheses in this class, their cells resting on assigned values. The one candidate on file said not to couple to light comes from the earlier 26-dimension construction: a hint only.</p></div></div>
+
+<div class="pt" id="p2-10"><span class="k">2.10</span><div><h3>Why a candidate may be missing from the listing, and how a space of its own would be decided</h3><p>The author's hint names two reasons the known particles are the ones we know: they are easy to reach at low energies, and they are stable. The first waits on the options an encounter offers the Collapse. The second is <code>collapse-decay</code>'s statement for each candidate: a whole whose every separating option carries some kept total different from its own is stable; the converse needs one more premise (OCCUPY). A space of its own would be shown needed only by an observed whole with a reading that is not a function of its seven readings; the test cannot run on a candidate.</p>
+<p class="qa">The author (13 November 2026): "5. At this proint, we might be able to do the math to explain that the SM is all the particles that are (a) easy to get to at low energies and (b) stable."</p>
+<p class="qa">The author (30 November 2026): "After the decay, all standing waves/energy needs to be part of a valid particle."</p></div></div>
+
+<div class="pt" id="p2-11"><span class="k">2.11</span><div><h3>What is not yet understood</h3><p>Five statements, each with its holder (<a href="#p3-11">3.11</a>): the options an encounter offers the Collapse, and so a produced yield and a lower bound on detectable rates (n1); one history whose seven readings are a given list (n2); which domain of Granularity's test is physical (n3); whether a whole of electric step 0 couples to light in any other way (n4); the stability of each candidate (n5).</p></div></div>
+</section>
+
+<section id="s3">
+<h2 class="art-h"><span class="sn">3</span>The mathematics of each point</h2>
+<p class="art-lb"><b>Load bearing.</b> Notation as <code>pattern-overview</code>'s: σ runs over the seven internal spaces; R(r, σ) is the list of readings the census routes from row r to σ; A<sub>σ</sub> the allowed waves of σ and R<sub>σ</sub> their reading; ∏ is a set of lists and claims no product of the spaces. C is the 1,196 rows of the census (edition 5; the Lean exists for editions 1 to 3, with the same readings). Every statement is cited from its carrier, with its state; each line says what it rests on.</p>
+
+<div class="blk" id="p3-1"><h3><span class="k">3.1</span>What "new" is measured against: the occupied sets</h3>
+<div class="frs">
+<div class="fr"><span class="fx">P<sub>σ</sub> := ⋃<sub>r ∈ C</sub> {v ∈ R(r, σ) : v definite}; &nbsp; a reading x ∉ P<sub>σ</sub> may be carried by a whole outside the listing</span><span class="lx">DEFINITION · <code>CensusRow.readings</code> (<code>pattern-overview</code> 3.1)</span></div>
+</div>
+<p>C = Π ∪ E, with Π the 1,164 composite and candidate rows (708 baryon, 234 light meson, 166 heavy meson, 56 exotic or candidate) and E the 32 others (12 lepton, 12 quark, 6 gauge or Higgs boson, 2 search entry), split by the listing's family flag and tallied from census edition 5 by this page's build.</p>
+<p><span class="tag">Instances</span> P<sub>Q</sub> on the whole rows: {−2, −1, 0, 1, 2} (26, 282, 567, 282, 26 rows; 567 includes two rows printed −0.0), the twelve quark rows read as shares; the spin degrees ℓ = 2j that some row carries definitely: {0, 1, …, 13, 15}, fifteen degrees; P<sub>I</sub> the listed central locations. P<sub>σ</sub> on Π is exported by <code>bsm-pattern</code>. Outside the listing: lithium nuclei at +3 (AMS, OBSERVED; the charge identification an IMPORT reduction; <code>pattern-charge</code> 3.6).</p>
+<p><span class="tag">Labels</span> The census values at their labels (observation OC-1, edition 5: on the row's own tag, through a named premise, attribution, assignment, search hypothesis); the split by family flag IMPORT, as a listing. The sentence of the agreed appendix, "Absence from the finite table is a property of the table.", is an assistant's text: HINT.</p></div>
+
+<div class="blk" id="p3-2"><h3><span class="k">3.2</span>Before observation a candidate; after observation a row</h3>
+<div class="frs">
+<div class="fr"><span class="fx">(i) Candidate<sub>σ</sub>(x) :⟺ x ∈ R<sub>σ</sub>(A<sub>σ</sub>) ∧ x ∉ P<sub>σ</sub></span><span class="lx">DEFINITION · <code>Candidate</code> (<code>pattern-overview</code> 3.7)</span></div>
+<div class="fr"><span class="fx">(ii) on all seven spaces: y ∈ ∏<sub>σ</sub> R<sub>σ</sub>(A<sub>σ</sub>), y no listed row's list, <b>and</b> y ∈ Y<sub>W</sub> for some whole W</span><span class="lx">the inclusion PROVED, GENERAL (<code>product_image</code>, <code>pattern-overview</code> 3.4 (i), (ii)); y ∈ Y<sub>W</sub>: NOT YET UNDERSTOOD (n2)</span></div>
+<div class="fr"><span class="fx">(iii) after observation, for the new row r and every σ: Certifies r σ ADMITTED ⟹ ∀v ∈ R(r, σ), Admitted<sub>σ</sub>(v); &nbsp; Alarm r σ ⟺ ¬AllAdmitted r σ</span><span class="lx">PROVED, GENERAL · <code>admitted_every_value</code>, <code>alarm_iff</code> (<code>pattern-overview</code> 3.2)</span></div>
+<div class="fr"><span class="fx">(iv) the observed whole W is an instance of <code>build_particle</code>: its Forms, its wave on each, its admission, each constant's state, its readings on M³ + M¹</span><span class="lx">TO COME · <code>build-particle-overview</code> 3.9 (its checked draft has named gaps)</span></div>
+</div>
+<p>Nothing else is a statement about a new particle: every candidate of 3.3 to 3.6 and 3.9 is (i) or (ii) at a space and a value, and every observed row is (iii) and (iv) at a row.</p>
+<p><span class="tag">Labels</span> Mathematics. That a candidate needs no statement of its own was decided by the proof gate (the author, 5 December 2026: "I think the math has already answered it", a HINT). Census rows constrain as listed (the author, 1 December 2026: "yes to all 6 questions above.", a HINT; item 3 of those questions dropped the demand that a row be independently identified before it constrains).</p></div>
+
+<div class="blk" id="p3-3"><h3><span class="k">3.3</span>The candidate cells of every space, each with its deciding observation</h3>
+<p>For every σ, 3.2 (i) at the occupied set of 3.1. Each space's candidates are its pattern page's statement, cited and not restated here; the deciding observation is the census report's (its section "Candidate cells (edition 3)").</p>
+<div class="wrap"><table class="art-t" id="t3">
+<thead><tr><th>Space</th><th>Candidate cells (holder)</th><th>The observation that would decide (the census report)</th></tr></thead>
+<tbody>
+<tr><td>K<sub>Q</sub> electric charge</td><td>every whole step mΔ with |m| ≥ 3, each with its returning wave (<code>pattern-charge</code> 3.6)</td><td>"Measure signed charge on a tagged whole."</td></tr>
+<tr><td>K<sub>S</sub> spin</td><td>every j ∉ P with 2j ∈ ℕ on a winding of its parity: from 17/2 on k = 1, from 7 on the k = 2 return (conditional); every unregistered action step (<code>pattern-spin</code> 3.6)</td><td>the tagged magnitude by an angular or axial measurement, with the winding registered separately</td></tr>
+<tr><td>K<sub>C</sub> colour</td><td>P = ∅, so every reading of the image (<code>pattern-colour</code> 3.10)</td><td>both directional energies of a tagged loop, with the seam and the frequency scale registered</td></tr>
+<tr><td>K<sub>F</sub> flavour</td><td>every positive index, every positive gap, every finite blend with its phases (<code>pattern-flavour</code> 3.10)</td><td>nodes and both quadratures on a tagged preparation; two indices and their relative phase in time</td></tr>
+<tr><td>K<sub>I</sub> inertia</td><td>every e &gt; 0 outside the listed locations, at every degree (<code>pattern-inertia</code> 3.10)</td><td>a tagged rest-energy location with its uncertainty; for an owned mode, its degree, amplitude and energy change</td></tr>
+<tr><td>K<sub>G</sub> gravitational coupling</td><td>every allowed tidal mode, residual and action (the census report; <code>pattern-gravitational-coupling</code> 3.10: no yield is evaluated)</td><td>a tagged release against local gravity, or a matched receiver turned in a measured tide</td></tr>
+<tr><td>K<sub>E</sub> charge coupling</td><td>every f ∈ I(B, η) outside the measured set P<sub>z</sub>; with P<sub>z</sub> = ∅, every f ∈ I (<code>pattern-charge-coupling</code> 3.9)</td><td>the registered profile scanned on one identified wave, with the signed conjugate force</td></tr>
+</tbody></table></div>
+<p><span class="tag">Labels</span> Each space's image as its pattern page labels it (on K<sub>C</sub>, K<sub>F</sub>, K<sub>G</sub>, K<sub>E</sub> the admission is not yet understood, so the image is the Form's). In the census report's words, "where that value is IMPORT, the occupancy is by assignment." The cells at census edition 5, with each occupied cell's basis, are owed by program (a2).</p>
+<p><span class="tag">Instances</span> <code>whole_candidates</code>, <code>spin_candidates</code> (read-backs of edition 3: instances of <code>Candidate</code> at the census's occupied sets).</p></div>
+
+<div class="blk" id="p3-4"><h3><span class="k">3.4</span>The whole charges no listed particle has</h3>
+<div class="frs">
+<div class="fr"><span class="fx">(i) for every positive constant of the electric Form (μ, v and the length of its cycle), all κ, s &gt; 0 with Δ = κs, and every m ∈ ℤ: mΔ is the charge of a modal wave that returns; so Δℤ ∖ ΔP<sub>Q</sub> = {mΔ : |m| ≥ 3}, every element with its wave</span><span class="lx">PROVED, review pending · <code>turnImage_proof</code>, <code>whole_turn_charge</code> (<code>pattern-charge</code> 3.6)</span></div>
+<div class="fr"><span class="fx">(ii) for u, d ∈ ℚ with u − d = 1 and p, q ∈ ℕ: {Σ<sub>i&lt;p</sub> x<sub>i</sub> − Σ<sub>j&lt;q</sub> y<sub>j</sub> : x, y with values in {u, d}} = {p·d − q·u + m : m ∈ ℕ, m ≤ p + q}</span><span class="lx">TO COME · <code>whole_charge_range</code> (<code>quark-attributes</code> c8)</span></div>
+<div class="fr"><span class="fx">(iii) for every finite index with two distinct members, every additive group with a nonzero element, every list r and part k: some r′ has Σr′ = Σr and r′<sub>k</sub> ≠ r<sub>k</sub></span><span class="lx">PROVED IN SCRATCH · <code>sum_fixes_no_part</code> (<code>bsm-pattern</code> c1)</span></div>
+</div>
+<p>So every whole step beyond ±2 has a wave, and no measured charge fixes what a candidate at that step is made of.</p>
+<p><span class="tag">Labels</span> The standing-wave axiom (AXIOM) with one unit s = ħ (anchor AN-1); the domain D-SPACE (not yet understood, n3); the shares as parts of one whole, two values one step apart (H-ADD, UNTRACED) for (ii); the thirds' charges OBSERVED, their contents IMPORT.</p>
+<p><span class="tag">Instances</span> Lithium nuclei at +3 (AMS, OBSERVED): a whole at a step the listing does not carry. Which (p, q) first reach ±3 with a whole signed baryon number is read off (ii) once it stands; on file, p + q ≥ 5 (the specification's R5).</p></div>
+
+<div class="blk" id="p3-5"><h3><span class="k">3.5</span>The signed modal readings of the electric wave</h3>
+<p>The Form's modal coordinates (<code>Patterns.Analysis.Electric</code>): mode n of a finite set S has quadratures X<sub>n</sub>, V<sub>n</sub> ∈ ℝ², reading J<sub>n</sub> = μ det(X<sub>n</sub>, V<sub>n</sub>) (<code>modeJ</code>) and energy E<sub>n</sub> = (μ/2)(|V<sub>n</sub>|² + ω<sub>n</sub>²|X<sub>n</sub>|²) (<code>modeEnergy</code>); the wave's energy is the sum over its modes (<code>wave_energy_eq_modes</code>).</p>
+<div class="frs">
+<div class="fr"><span class="fx">(i) per mode: ω|J<sub>n</sub>| ≤ E<sub>n</sub>, with equality exactly for the circular mode</span><span class="lx">PROVED, GENERAL · <code>mode_bound</code>, <code>mode_bound_eq_iff</code></span></div>
+<div class="fr"><span class="fx">(ii) every finite S: Σ<sub>n∈S</sub> ω<sub>n</sub>|J<sub>n</sub>| ≤ E</span><span class="lx">PROVED, GENERAL (in the up quark's file) · <code>mode_floor_le_energy</code>; with <code>electric_energy_bound</code></span></div>
+<div class="fr"><span class="fx">(iii) one mode, every μ, ω &gt; 0: some quadratures have reading J and action I ⟺ |J| ≤ I</span><span class="lx">PROVED, GENERAL · <code>single_mode_realizable</code></span></div>
+<div class="fr"><span class="fx">(iv) c6: ∀ finite nonempty S, μ &gt; 0, ω : S → ℝ<sub>&gt;0</sub>, J : S → ℝ, E ∈ ℝ: (∃X, V: μ det(X<sub>n</sub>, V<sub>n</sub>) = J<sub>n</sub> ∀n ∧ Σ<sub>n</sub> E<sub>n</sub> = E) ⟺ Σ<sub>n</sub> ω<sub>n</sub>|J<sub>n</sub>| ≤ E; and ∀ finite F ⊆ ℤ<sup>S</sup> ∃ r ∉ F with Σr even</span><span class="lx">TO STATE · <code>modal_spectrum_realizable</code>, held by <code>space-charge</code> (its c6); ⟹ is (ii); ⟸ composes (iii) over the modes</span></div>
+</div>
+<p>On the identification AS-P11 (J<sub>n</sub> = J<sub>*</sub>r<sub>n</sub> with integer signatures r and zero net tail, ω<sub>n</sub> = nω<sub>1</sub>, E<sub>*</sub> = ω<sub>1</sub>J<sub>*</sub>, J<sub>*</sub> = e/(2κ)) and the whole-turn test of 3.2, the returning signatures are {r : 2 ∣ Σr}, with Q = ½Σr ∈ ℤ, each with waves exactly on [E<sub>*</sub> Σ<sub>n</sub> n|r<sub>n</sub>|, ∞). For every occupied set P the candidates are the returning signatures outside P ∪ −P, and by (iv) they have no finite number. A finite number of them belongs to a chosen box and budget: a worked example, listed for the author and out of this page (<a href="#s7-8">7.8</a>).</p>
+<p><span class="tag">Labels</span> The Form's modal coordinates: UNTRACED, selected (<code>space-charge</code>); AS-P11: UNTRACED as a physical identification (its entry OPL-0201); κ of P5: UNTRACED; the standing-wave axiom with the primitive calibration (AXIOM; s = ħ, AN-1). Without AS-P11, (i) to (iv) stand as mathematics on the modes, and the signatures are not read as charges.</p>
+<p><span class="tag">Instances</span> The two partners' floors (<code>partner_floors</code>) are (ii) at chosen signatures: worked examples, waiting.</p></div>
+
+<div class="blk" id="p3-6"><h3><span class="k">3.6</span>The partners the published classifications name</h3>
+<div class="frs">
+<div class="fr"><span class="fx">each partner is one signature of 3.5 and one reading of 3.1; two rows with equal readings on every space are not separated by any census reading</span><span class="lx">by substitution; <code>factors_on_fibres</code> PROVED, review pending (<code>pattern-overview</code> 3.6, <code>bsm-pattern</code> 3.7)</span></div>
+</div>
+<p><b>Ξ<sub>cc</sub><sup>+</sup></b>, r = (−1, 1, 0, 2, 0) on AS-P11: it occupies C. Census row CEN-1117: rest energy 3518.9 MeV, printed ± 0.9 MeV, carried by the census with the uncertainty 0.9486832980505138 MeV (3/√10, the listing's own combination, <code>s065_combination</code>; which of the two is carried is <code>lib-anchors</code>'); OBSERVED as evaluated; charge +1 an assignment (IMPORT); J not measured. It was "absent from the table" only relative to the roster of 41 names.</p>
+<p><b>The neutral partner of P<sub>c</sub>(4312)<sup>+</sup></b>, r = (−1, 1, 0, 0, 0) = r(n) = r(Δ<sup>0</sup>) on AS-P11: one class of <code>pattern-overview</code> 3.6, separated by no charge reading and no five-mode reading.</p>
+<p>What would decide each, in the agreed appendix's words (an assistant's text, HINT): "A repeated, independently tagged charge-one double-charm channel and its separate energy or vertex distribution would test the partner." And: "A distinct neutral J/ψ n contribution surviving response-folded threshold and continuum tests would test the partner."</p>
+<p><span class="tag">Labels</span> The classifications' doublet assignments: IMPORT. AS-P11: UNTRACED. The rest energy: OBSERVED as evaluated. The thresholds of the two partners' channels: worked examples, waiting (<a href="#s7-8">7.8</a>).</p></div>
+
+<div class="blk" id="p3-7"><h3><span class="k">3.7</span>The empty supports: zero true signal at every exposure</h3>
+<div class="frs">
+<div class="fr"><span class="fx">∀ measure μ<sub>Z</sub>, ∀ r<sub>prod</sub> with r<sub>prod</sub>(ζ) = 0 for every ζ, ∀X: X·∫ r<sub>prod</sub>·𝓑·P<sub>survive</sub>·a·ε·R<sub>i</sub> dμ<sub>Z</sub> = 0</span><span class="lx">PROVED, GENERAL, review pending · <code>empty_signal</code> (held by <code>pattern-charge</code> 3.8)</span></div>
+</div>
+<p>Each set below has no support; on it r<sub>prod</sub> = 0, so its true signal is zero at every exposure:</p>
+<ol class="arg">
+<li><b>(i) A separated whole of fractional charge</b>, on the domain D-SPACE: for every q ∉ Δℤ the event {charge = q} has production measure zero (<code>fractionalSignal</code>, PROVED IN SCRATCH, checked draft, not placed; <code>pattern-charge</code> 3.8). On D-JOINT this support is not empty (n3).</li>
+<li><b>(ii) Every outcome whose charge or signed baryon number differs from the parent's.</b> "The totals of the readings are kept in every collapse" (axiom A3, item 5, AXIOM); for every conserved total q and every roll the collapse allows, the outcome's total equals the input's (<code>collapse_keeps_of_conservation</code>, PROVED, reviewed, not public; on ROLLS-OCCUR at the collapsing wave); a set of options each of which carries some kept total different from the collapsing wave's has zero chance (<code>no_outcome_without_totals</code>, <code>collapse-decay</code>'s D-2 for any set, PROVED IN SCRATCH).</li>
+<li><b>(iii) Free daughters with Σ<sub>k</sub> d<sub>k</sub> &gt; W</b>, where W² = (ΣH)² − C²|ΣP|² is the parent's invariant and d<sub>k</sub>² = H<sub>k</sub>² − C²|P<sub>k</sub>|²: for every finite family with C|P<sub>k</sub>| ≤ H<sub>k</sub>, Σ<sub>k</sub> √(H<sub>k</sub>² − C²|P<sub>k</sub>|²) ≤ √((ΣH)² − C²|ΣP|²) (<code>rest_invariant_superadditive</code> (ii), <code>attr-amount-of-energy</code> C1, checked draft, not frozen), with the totals of energy and momentum kept (A3.1, A3.4).</li>
+<li><b>(iv) A light total, ΣH = C|ΣP|, with a daughter of d<sub>k</sub> &gt; 0</b>: (ΣH)² = C²|ΣP|² exactly when every H<sub>k</sub> = C|P<sub>k</sub>| and all point one way (C1 (iii)).</li>
+<li><b>(v) An electric energy below a signature's floor</b>: 3.5 (ii).</li>
+<li><b>(vi) A negative colour directional energy</b>: <code>colour_cone</code> (PROVED, public).</li>
+<li><b>(vii) A spin degree ℓ &lt; |k|</b> on the winding k: outside <code>OnWinding</code> (DEFINITION).</li>
+</ol>
+<p><span class="tag">Instances</span> ΔB ≠ 0: p → e<sup>+</sup>π<sup>0</sup>, p → ν̄K<sup>+</sup>, the free n → n̄; ΔQ ≠ 0: e<sup>−</sup> → γν; one null total in vacuum → e<sup>+</sup>e<sup>−</sup> (<code>particle-photon</code>). <b>Not empty on file:</b> μ<sup>+</sup> → e<sup>+</sup>γ and the neutrinoless double-beta channel keep both totals; no statement on file gives them empty support, and their searches are constraints.</p>
+<p><span class="tag">Labels</span> The standing-wave axiom and D-SPACE for (i) (n3); A3 item 5 (AXIOM) and ROLLS-OCCUR (a JUST IS candidate of the Collapse) for (ii); for (iii) and (iv), d<sub>k</sub>² = H<sub>k</sub>² − C²|P<sub>k</sub>|² for each daughter (SA-5, a theorem on A3 with A3-M, UNTRACED), and each daughter free (no potential entry between daughters); each space's Form (UNTRACED) for (v) to (vii). Each search's exposure, response and confidence construction: IMPORT.</p></div>
+
+<div class="blk" id="p3-8"><h3><span class="k">3.8</span>The reach of a search, applied</h3>
+<p>The reach is <code>pattern-overview</code> 3.8, cited and not restated: (ii) with rates that come arbitrarily close to zero, no finite exposure gives every member a signal of at least s (<code>no_uniform_exposure</code>, PROVED, GENERAL); (iii) with a positive lower bound r<sub>0</sub>, the exposure s/r<sub>0</sub> does (one line of Mathlib). Applied to a candidate family: the detectable rate of one cell is</p>
+<div class="frs">
+<div class="fr"><span class="fx">s<sub>i</sub>(X) = X ∫ dζ r<sub>prod</sub>(ζ) 𝓑(ζ) P<sub>survive</sub>(ζ) a(ζ) ε(ζ) R<sub>i</sub>(ζ)</span><span class="lx">the seven factors: exposure, produced yield, branching share, survival, acceptance, efficiency, migration</span></div>
+</div>
+<p>The produced yield r<sub>prod</sub> needs the options an encounter offers the Collapse (n1). The odds over options are settled: each option's share of physical volume (ODDS-1, <code>odds_eq_share_of_physical_volume</code>, PROVED, GENERAL; <code>wf-born-rule</code>). No candidate family on file has a positive lower bound on its detectable rates supplied. So no finite null result on file is shown to exclude a candidate family, and no candidate is predicted to appear at a finite exposure.</p>
+<p><span class="tag">Labels</span> Each search's exposure and response: IMPORT. The options of an encounter: not yet understood (n1). The relationships that would carry r<sub>prod</sub> and r<sub>0</sub> are named, not supplied (<code>R_production_map</code>, <code>R_lower_bound</code>, definitions).</p>
+<p><span class="tag">Instances</span> <code>exposure_excludes</code>, <code>no_finite_exposure</code> fix s = ln 10, the zero-event construction for a Poisson model (IMPORT): instances of a chosen number, retired in every citation (the author, 3 December 2026: "Every lean proof must prove that it is general."). <code>Split.P4.yield</code> and the <code>P4Yield</code> statements are instances of <code>Pilot.Lin</code>.</p></div>
+
+<div class="blk" id="p3-9"><h3><span class="k">3.9</span>Candidates at electric step 0</h3>
+<div class="frs">
+<div class="fr"><span class="fx">(i) every row r with q<sub>r</sub> = 0, every drive and every receiver wave: the set of K<sub>E</sub> readings it can give is {0}</span><span class="lx">PROVED · <code>ec_zero_coupling</code>; for every member of the family, e1 (iv) (<code>pattern-charge-coupling</code> 3.4)</span></div>
+<div class="fr"><span class="fx">(ii) every carrier of rest amount μ &gt; 0, in every arrangement that does not change in time: the fall −a, a = C²∇ln f, the same for every kind</span><span class="lx">PROVED · Document 6, 3.5 (ii) and (iv) (<code>pattern-gravitational-coupling</code> 3.3, 3.6)</span></div>
+</div>
+<p>Step 0 is occupied on K<sub>Q</sub> (567 rows), so a candidate of this class is a candidate cell on another space, K<sub>I</sub> first (a positive rest energy no listed row carries), at the occupied step 0: an instance of 3.2 at σ = I with m = 0.</p>
+<p><span class="tag">Instances</span> The listing's two search entries. S029, axions and other very light bosons (CEN-0008): charge 0 (IMPORT), J and rest energy not given. G033, the graviton (CEN-0003): charge 0 and J = 2 (IMPORT); rest energy &lt; 1.76 × 10<sup>−23</sup> eV, an upper limit, OBSERVED as evaluated (the listing's best limit, from a model of modified dispersion, IMPORT). The census report's prediction on its 567 rows of zero charge (the K<sub>E</sub> reading {0}) and on its rows with a positive rest energy (the same fall) applies to every candidate of the class.</p>
+<p><span class="tag">Labels</span> The charge-coupling Form and its family (UNTRACED, selected); A3.1, A3.2, A3.4 (AXIOM); special relativity at a place (IMPORT, reduced, as Document 6 carries it); λ<sub>G</sub> free (AN-9). A direction from the earlier 26-dimension construction said not to couple to light: HINT (the author, 2 December 2026: "1. We'll treat the 26D version as an earlier version which might provide hints."), not a candidate here. Whether a whole of step 0 couples to light in any other way: n4.</p></div>
+
+<div class="blk" id="p3-10"><h3><span class="k">3.10</span>Why a candidate may be missing, and how a space of its own would be decided</h3>
+<div class="frs">
+<div class="fr"><span class="fx">(a) missing because no encounter on file reaches it: r<sub>prod</sub> not yet understood</span><span class="lx">n1</span></div>
+<div class="fr"><span class="fx">(b) for every parent: (every separating passing option carries some kept total ≠ the parent's) ⟹ every split share is 0, so the parent is stable; with OCCUPY, the converse</span><span class="lx">TO DERIVE · <code>collapse-decay</code> 3.4, D-2 (i); D-2 (ii) on OCCUPY (UNTRACED)</span></div>
+<div class="fr"><span class="fx">(c) for every set H of preparations, readings R and measured reading Y: (∃b, Y = b ∘ R) ⟺ ∀h, h′: R(h) = R(h′) ⟹ Y(h) = Y(h′)</span><span class="lx">PROVED, review pending · <code>factors_on_fibres</code> (<code>attr-standing-waves</code> 3.8)</span></div>
+</div>
+<p>(c) runs on an observed whole only: a measured reading of an observed whole that is not a function of its seven readings would show a space of its own needed; a reading outside its space's image is an ALARM first (3.2 (iii)). It cannot run on a candidate, which has no measured reading. None of (a) to (c) has been run on a candidate: no candidate has its options computed (n1, n5).</p>
+<p><span class="tag">Labels</span> A3 and ROLLS-OCCUR for (b) (as in 3.7 (ii)); OCCUPY: the wave is nonzero on every passing option that carries the parent's totals (UNTRACED). The author's hints (2.10): HINT.</p></div>
+
+<div class="blk" id="p3-11"><h3><span class="k">3.11</span>What is not yet understood, as statements</h3>
+<p id="n1"><b>n1 (the options of an encounter).</b> For a prepared encounter, which wholes leave the collapse and with which options, so that a candidate family has a produced yield r<sub>prod</sub> = r(p) from an independently prepared whole p, and a positive lower bound r<sub>0</sub> on its detectable rates. The odds over the options are settled (ODDS-1); the Collapse's workings stay out of scope. The same statement as <code>pattern-overview</code>'s n3 and <code>pattern-charge</code>'s rate of a given step.</p>
+<p id="n2"><b>n2 (one whole, one history).</b> For a candidate list y ∈ ∏<sub>σ</sub> R<sub>σ</sub>(A<sub>σ</sub>): a whole W and a history of W whose seven readings are y (X-g). Held by <code>particle-standing-waves</code> 3.1 and 3.3; <code>pattern-overview</code>'s n2.</p>
+<p id="n3"><b>n3 (the domain).</b> Whether Granularity's whole-turn test applies to each space's wave on its own (D-SPACE) or only to a whole's joint wave (D-JOINT). The test between the two is general and proved in scratch (<code>domain_tests_general</code>, <code>attr-standing-waves</code> 3.7). A verified separated fractional whole would select D-JOINT.</p>
+<p id="n4"><b>n4 (step 0 and light).</b> Whether a whole of electric step 0 couples to light in any way other than through K<sub>Q</sub>: its overlap with light has a type only (GEO-X-10), with no data chosen for any pair of spaces.</p>
+<p id="n5"><b>n5 (stability of a candidate).</b> For a candidate whole, its separating options and the totals each carries, so that 3.10 (b) can be applied; it waits on n1 and n2, and its converse on OCCUPY.</p>
+<p class="qa">The author (30 November 2026), on the domain: "The science can tell us"</p></div>
+</section>
+
+<section id="s4">
+<h2 class="art-h"><span class="sn">4</span>The Lean proof chain</h2>
+<p class="art-lb"><b>Load bearing.</b> For each point, the Lean that carries it: inputs (what Lean takes as given), output (what is proved), pseudo code (each line a step: a call of a named statement, or a gap). This page holds no general statement of its own; every card below calls a statement held elsewhere. The audit of the Lean this page does hold (instances and worked examples) is <a href="#appxC">Appendix C</a>.</p>
+
+<div class="blk" id="p4-1"><h3><span class="k">4.1</span>The occupied sets</h3>
+<dl class="io"><dt>Names</dt><dd><code>CensusRow.readings</code> (DEFINITION, held by <code>pattern-overview</code>)</dd>
+<dt>Inputs</dt><dd>the census rows, each with its readings and labels</dd>
+<dt>Output</dt><dd>P<sub>σ</sub> for each σ: the definite readings some row carries</dd></dl>
+<ol class="pc"><li>for each row, route each quantity to its space</li><li>keep the definite values; take the union over the rows</li></ol></div>
+
+<div class="blk" id="p4-2"><h3><span class="k">4.2</span>Candidate, then row</h3>
+<dl class="io"><dt>Names</dt><dd><code>Candidate</code> (DEFINITION); <code>product_image</code>; <code>admitted_every_value</code>, <code>alarm_iff</code>; <code>build_particle</code> (TO COME)</dd>
+<dt>Inputs</dt><dd>a space's allowed predicate and occupied set; for a list on all spaces, the seven images; for an observed whole, its row</dd>
+<dt>Output</dt><dd>3.2 (i) to (iv)</dd></dl>
+<ol class="pc"><li>(i): unfold <code>Candidate</code></li><li>(ii): <code>product_image</code> gives the inclusion; membership of one whole's lists: GAP (n2, X-g)</li><li>(iii): the census statement at the new row</li><li>(iv): <code>build_particle</code> at the observed whole: GAP (to come, with its named gaps)</li></ol></div>
+
+<div class="blk" id="p4-3"><h3><span class="k">4.3</span>The candidate cells of every space</h3>
+<dl class="io"><dt>Names</dt><dd>each pattern page's candidate point; read-backs <code>whole_candidates</code>, <code>spin_candidates</code></dd>
+<dt>Inputs</dt><dd>each space's image (its pattern page) and P<sub>σ</sub> (4.1)</dd>
+<dt>Output</dt><dd>the table of 3.3</dd></dl>
+<ol class="pc"><li>for each σ: call the holder's statement with P = P<sub>σ</sub></li><li>at census edition 5, every cell with its basis: by program (a2)</li></ol></div>
+
+<div class="blk" id="p4-4"><h3><span class="k">4.4</span>The whole charges beyond ±2</h3>
+<dl class="io"><dt>Names</dt><dd><code>turnImage_proof</code>, <code>whole_turn_charge</code>; <code>whole_charge_range</code> (TO COME, <code>quark-attributes</code> c8); <code>sum_fixes_no_part</code> (PROVED IN SCRATCH, <code>bsm-pattern</code> c1)</dd>
+<dt>Inputs</dt><dd>the electric Form's constants μ, v and the length of its cycle; κ, s &gt; 0; the occupied steps; u, d with u − d = 1 and p, q for (ii)</dd>
+<dt>Output</dt><dd>3.4 (i) to (iii)</dd></dl>
+<ol class="pc"><li>every step has a returning wave: <code>turnImage_proof</code></li><li>remove the occupied steps (a set difference)</li><li>the parts that reach a step: <code>whole_charge_range</code> (GAP until written)</li><li>no part fixed by the total: <code>sum_fixes_no_part</code></li></ol></div>
+
+<div class="blk" id="p4-5"><h3><span class="k">4.5</span>The modal spectrum (card c6 of <code>space-charge</code>)</h3>
+<dl class="io"><dt>Name</dt><dd><code>Patterns.Finite.Modal.modal_spectrum_realizable</code>, held by <code>space-charge</code> (to state, then to write)</dd>
+<dt>Inputs</dt><dd>an index with decidable equality; S a nonempty finite set of modes; μ &gt; 0; ω<sub>n</sub> &gt; 0 for every n; J : ι → ℝ; E ∈ ℝ</dd>
+<dt>Output</dt><dd>(i) (∃X, V with <code>modeJ</code> μ (X n) (V n) = J n for every n ∈ S and Σ<sub>n∈S</sub> <code>modeEnergy</code> μ (ω n) (X n) (V n) = E) ⟺ Σ<sub>n∈S</sub> ω<sub>n</sub>|J<sub>n</sub>| ≤ E; (ii) with ι finite and nonempty, for every finite set F of integer signatures some r ∉ F has Σr even</dd></dl>
+<ol class="pc"><li>(→): <code>mode_bound</code> at each n, then sum over S (<code>mode_floor_le_energy</code> is this step in the up quark's file)</li><li>(←): fix n₀ ∈ S; δ := E − Σ ω|J| ≥ 0; give mode n₀ the action |J<sub>n₀</sub>| + δ/ω<sub>n₀</sub> and every other mode the action |J<sub>n</sub>|; <code>single_mode_realizable</code> at each n; add the energies</li><li>(ii): a signature with an even sum larger than every member of F</li></ol></div>
+
+<div class="blk" id="p4-6"><h3><span class="k">4.6</span>The partners</h3>
+<dl class="io"><dt>Names</dt><dd><code>factors_on_fibres</code>; 4.5 by substitution</dd>
+<dt>Inputs</dt><dd>the partners' signatures on AS-P11; the census rows of 3.1</dd>
+<dt>Output</dt><dd>3.6: each partner a signature and a reading; equal readings not separated</dd></dl>
+<ol class="pc"><li>substitute each signature into 4.5</li><li>equal tuples: <code>factors_on_fibres</code> (no reading of the tuple separates them)</li><li>the floors and thresholds at the chosen signatures: worked examples, not called</li></ol></div>
+
+<div class="blk" id="p4-7"><h3><span class="k">4.7</span>The empty supports</h3>
+<dl class="io"><dt>Names</dt><dd><code>empty_signal</code>; <code>fractionalSignal</code> (draft); <code>collapse_keeps_of_conservation</code>; <code>no_outcome_without_totals</code> (draft); <code>rest_invariant_superadditive</code> (draft); <code>mode_floor_le_energy</code>; <code>colour_cone</code>; <code>OnWinding</code></dd>
+<dt>Inputs</dt><dd>a support set and its premise (A3 item 5; D-SPACE; SA-5 for each daughter; each space's Form)</dd>
+<dt>Output</dt><dd>3.7 (i) to (vii): r<sub>prod</sub> = 0 on the set, so zero signal at every exposure</dd></dl>
+<ol class="pc"><li>show r<sub>prod</sub> = 0 on the set: (i) <code>fractionalSignal</code>; (ii) <code>collapse_keeps_of_conservation</code> then <code>no_outcome_without_totals</code>; (iii), (iv) <code>rest_invariant_superadditive</code> with the kept totals; (v) <code>mode_floor_le_energy</code>; (vi) <code>colour_cone</code>; (vii) <code>OnWinding</code></li><li>call <code>empty_signal</code></li></ol></div>
+
+<div class="blk" id="p4-8"><h3><span class="k">4.8</span>The reach, applied</h3>
+<dl class="io"><dt>Names</dt><dd><code>no_uniform_exposure</code>; one line of Mathlib; <code>odds_eq_share_of_physical_volume</code>; <code>R_production_map</code>, <code>R_lower_bound</code> (definitions)</dd>
+<dt>Inputs</dt><dd>a family's detectable rates; s &gt; 0</dd>
+<dt>Output</dt><dd>3.8</dd></dl>
+<ol class="pc"><li>with a supplied lower bound: X = s/r<sub>0</sub></li><li>with rates arbitrarily close to zero: <code>no_uniform_exposure</code></li><li>which case a candidate family is in: GAP (n1, the produced yield)</li></ol></div>
+
+<div class="blk" id="p4-9"><h3><span class="k">4.9</span>Step 0</h3>
+<dl class="io"><dt>Names</dt><dd><code>ec_zero_coupling</code>; e1 (iv) (<code>pattern-charge-coupling</code>'s draft); Document 6, 3.5 (ii), (iv)</dd>
+<dt>Inputs</dt><dd>a whole of carried charge 0; for the fall, a rest amount μ &gt; 0 and an arrangement that does not change in time</dd>
+<dt>Output</dt><dd>3.9 (i), (ii)</dd></dl>
+<ol class="pc"><li>substitute q = 0 into the K<sub>E</sub> family: the reading set is {0}</li><li>substitute the carrier into Document 6's force on every carrier</li></ol></div>
+
+<div class="blk" id="p4-10"><h3><span class="k">4.10</span>Missing, stable, a space of its own</h3>
+<dl class="io"><dt>Names</dt><dd><code>no_outcome_without_totals</code> with A := the separating options (D-2 (i), <code>collapse-decay</code>); <code>stable_iff_no_separating_option</code> (D-2 (ii), on OCCUPY); <code>factors_on_fibres</code></dd>
+<dt>Inputs</dt><dd>a parent's options, its wave, its kept totals; for (c) an observed whole's preparations and readings</dd>
+<dt>Output</dt><dd>3.10 (b), (c)</dd></dl>
+<ol class="pc"><li>(b): every separating passing option carries another total ⟹ its chance is 0 ⟹ stable</li><li>the converse: GAP (OCCUPY)</li><li>(c): <code>factors_on_fibres</code> on an observed whole</li></ol></div>
+
+<div class="blk" id="p4-11"><h3><span class="k">4.11</span>What is not yet understood</h3>
+<p>n1 to n5 (<a href="#p3-11">3.11</a>) have no Lean statement here: each is a step of mathematics or an observation still missing, held as Section 5 names.</p></div>
+</section>
+
+<section id="s5">
+<h2 class="art-h"><span class="sn">5</span>The Lean proofs: links, status, gaps</h2>
+<p class="art-lb"><b>Load bearing.</b> A link goes only to a public file at its release tag. A statement that is not public says so, with its place in its Lean root or in the index repository's working copy. Every proved statement listed rests on the three standard foundations only (propositional extensionality, choice, quotient soundness). The author holds every new proof until all waves of pages are built.</p>
+<div class="wrap"><table class="art-t" id="t5">
+<thead><tr><th>5.k</th><th>Lean</th><th>Where</th><th>Status</th><th>Gap, and the plan to close it</th></tr></thead>
+<tbody>
+<tr><td>5.1</td><td><code>CensusRow.readings</code></td><td>the patterns root, <code>particle-patterns/ParticlePatterns/Reconciliation.lean</code>, line 214 (not public)</td><td><span class="pill df">DEFINITION</span></td><td>held by <code>pattern-overview</code>; P<sub>σ</sub> at edition 5 by program (a2)</td></tr>
+<tr><td>5.2</td><td><code>Candidate</code></td><td>the same file, line 297 (not public)</td><td><span class="pill df">DEFINITION</span></td><td>placement in public with the census Lean</td></tr>
+<tr><td>5.2</td><td><code>product_image</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L903">Patterns/Finite/Algebra.lean, line 903</a></td><td><span class="pill fixed">PROVED</span> public, GENERAL</td><td>none</td></tr>
+<tr><td>5.2</td><td><code>admitted_every_value</code></td><td>the patterns root, <code>Reconciliation.lean</code>, line 247 (not public)</td><td><span class="pill fixed">PROVED</span> GENERAL</td><td>held by <code>pattern-overview</code></td></tr>
+<tr><td>5.2</td><td><code>alarm_iff</code></td><td>the same file, line 228 (not public)</td><td><span class="pill fixed">PROVED</span> GENERAL</td><td>held by <code>pattern-overview</code></td></tr>
+<tr><td>5.2</td><td><code>build_particle</code></td><td><code>build-particle-overview</code>'s checked draft</td><td><span class="pill ow">TO COME</span></td><td>its named gaps (the bindings, the joint step X-g, the rows of the anchors); after the hold</td></tr>
+<tr><td>5.3</td><td><code>whole_candidates</code>, <code>spin_candidates</code></td><td>the patterns root, <code>particle-patterns/ParticlePatterns/CensusEd3/Coverage.lean</code>, lines 144 and 148 (not public)</td><td><span class="pill fixed">PROVED</span> read-backs (instances)</td><td>docstrings "Instance of <code>Candidate</code>" (a1); edition 5 by program (a2)</td></tr>
+<tr><td>5.4</td><td><code>turnImage_proof</code></td><td>the patterns root, <code>Pilot/Pages/InternalSpaces/Electric/E1/Proofs.lean</code>, line 224 (not public)</td><td><span class="pill fixed">PROVED</span> review pending</td><td>one independent review (<code>pattern-charge</code>'s a4)</td></tr>
+<tr><td>5.4</td><td><code>whole_turn_charge</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L387">Patterns/Analysis/Electric.lean, line 387</a></td><td><span class="pill fixed">PROVED</span> public</td><td>none</td></tr>
+<tr><td>5.4</td><td><code>whole_charge_range</code></td><td>to be placed in <code>Patterns/Finite/Totals.lean</code></td><td><span class="pill ow">TO COME</span></td><td>held by <code>quark-attributes</code> (its c8); after the hold</td></tr>
+<tr><td>5.4</td><td><code>sum_fixes_no_part</code></td><td>the index repository's working copy, <code>docs/general-batch-1/codex_draft/GeneralBatch1.lean</code>, line 371</td><td><span class="pill dr">PROVED IN SCRATCH</span> checked</td><td>held by <code>bsm-pattern</code> (its c1); freeze and placement after the hold</td></tr>
+<tr><td>5.5</td><td><code>modeJ</code>, <code>modeEnergy</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L63">Patterns/Analysis/Electric.lean, line 63</a> (<code>modeJ</code>); line 60 (<code>modeEnergy</code>)</td><td><span class="pill df">DEFINITION</span> public</td><td>the Form's modal coordinates: UNTRACED, selected</td></tr>
+<tr><td>5.5</td><td><code>mode_bound</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L99">Patterns/Analysis/Electric.lean, line 99</a></td><td><span class="pill fixed">PROVED</span> public, GENERAL</td><td>none</td></tr>
+<tr><td>5.5</td><td><code>mode_bound_eq_iff</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L111">Patterns/Analysis/Electric.lean, line 111</a></td><td><span class="pill fixed">PROVED</span> public, GENERAL</td><td>none</td></tr>
+<tr><td>5.5</td><td><code>electric_energy_bound</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L192">Patterns/Analysis/Electric.lean, line 192</a></td><td><span class="pill fixed">PROVED</span> public, GENERAL</td><td>none</td></tr>
+<tr><td>5.5</td><td><code>mode_floor_le_energy</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L429">quarks/Quarks/Up/Electric.lean, line 429</a></td><td><span class="pill fixed">PROVED</span> public, GENERAL in a case file</td><td>its move to a general file (the kind of task of <code>quark-attributes</code>' c1)</td></tr>
+<tr><td>5.5</td><td><code>wave_energy_eq_modes</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L349">quarks/Quarks/Up/Electric.lean, line 349</a></td><td><span class="pill fixed">PROVED</span> public</td><td>as the row above</td></tr>
+<tr><td>5.5</td><td><code>single_mode_realizable</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L137">Patterns/Finite/Algebra.lean, line 137</a></td><td><span class="pill fixed">PROVED</span> public, GENERAL</td><td>none</td></tr>
+<tr><td>5.5</td><td><code>modal_spectrum_realizable</code> (c6 of <code>space-charge</code>)</td><td>to be placed in <code>Patterns/Finite/Modal.lean</code></td><td><span class="pill ow">TO STATE</span></td><td>freeze and write at its holder, after the hold; the minimum-chain audit first (<a href="#appxC">Appendix C</a>)</td></tr>
+<tr><td>5.6</td><td><code>factors_on_fibres</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L462">Patterns/Finite/Algebra.lean, line 462</a></td><td><span class="pill fixed">PROVED</span> public, review pending</td><td>one independent review (held by <code>attr-standing-waves</code>)</td></tr>
+<tr><td>5.6</td><td><code>partner_floors</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Roster.lean#L298">Patterns/Finite/Roster.lean, line 298</a></td><td><span class="pill nr">WAITING</span> a worked example</td><td>out of this page until the author's yes by name (<a href="#s7-8">7.8</a>)</td></tr>
+<tr><td>5.7</td><td><code>empty_signal</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L459">Patterns/Analysis/Receivers.lean, line 459</a></td><td><span class="pill fixed">PROVED</span> public, GENERAL, review pending</td><td>held by <code>pattern-charge</code></td></tr>
+<tr><td>5.7</td><td><code>fractionalSignal</code></td><td>the index repository's working copy, <code>docs/pattern-charge/codex_draft/PatternCharge.lean</code>, line 261</td><td><span class="pill dr">PROVED IN SCRATCH</span> checked, not placed</td><td>held by <code>pattern-charge</code>; placement after the hold</td></tr>
+<tr><td>5.7</td><td><code>collapse_keeps_of_conservation</code></td><td>the patterns root, <code>collapse/collapse-from-observation/CollapseFromObservation/ConservationAxiom.lean</code>, line 90 (not public)</td><td><span class="pill fixed">PROVED</span> reviewed</td><td>held by <code>object-collapse</code>; public at the next release</td></tr>
+<tr><td>5.7</td><td><code>no_outcome_without_totals</code></td><td>the index repository's working copy, <code>docs/collapse-decay/codex_draft/CollapseDecay.lean</code>, line 175</td><td><span class="pill dr">PROVED IN SCRATCH</span></td><td>held by <code>collapse-decay</code> (D-2 for any set); its derivation and check first</td></tr>
+<tr><td>5.7</td><td><code>rest_invariant_superadditive</code></td><td>the index repository's working copy, <code>docs/general-batch-1/codex_draft/GeneralBatch1.lean</code>, line 634</td><td><span class="pill dr">PROVED IN SCRATCH</span> checked, not frozen</td><td>held by <code>attr-amount-of-energy</code> (C1); SA-5 for each daughter rests on A3-M (UNTRACED)</td></tr>
+<tr><td>5.7</td><td><code>colour_cone</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L324">Patterns/Finite/Algebra.lean, line 324</a></td><td><span class="pill fixed">PROVED</span> public</td><td>the colour Form: UNTRACED</td></tr>
+<tr><td>5.7</td><td><code>OnWinding</code></td><td>the patterns root, <code>Reconciliation.lean</code>, line 103 (not public)</td><td><span class="pill df">DEFINITION</span></td><td>which winding a whole occupies: not yet understood (held by the spin pages)</td></tr>
+<tr><td>5.8</td><td><code>no_uniform_exposure</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L466">Patterns/Analysis/Receivers.lean, line 466</a></td><td><span class="pill fixed">PROVED</span> public, GENERAL</td><td>none; (iii) is one line of Mathlib</td></tr>
+<tr><td>5.8</td><td><code>odds_eq_share_of_physical_volume</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L119">general-relativity/Proofs/Odds/CurvedOdds.lean, line 119</a></td><td><span class="pill fixed">PROVED</span> public, GENERAL</td><td>its premises at their labels (<code>wf-born-rule</code>)</td></tr>
+<tr><td>5.8</td><td><code>R_production_map</code>, <code>R_lower_bound</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L367">Pilot/P/ManualLeaves.lean, line 367</a>; line 372</td><td><span class="pill df">DEFINITION</span> public</td><td>the relationships named, not supplied: n1</td></tr>
+<tr><td>5.8</td><td><code>exposure_excludes</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L423">Pilot/P/ManualLeaves.lean, line 423</a></td><td><span class="pill nr">RETIRED instance</span></td><td>s = ln 10: gives way to (ii) and (iii) in every citation; leaves the public repository in a later release</td></tr>
+<tr><td>5.8</td><td><code>no_finite_exposure</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L403">Pilot/P/ManualLeaves.lean, line 403</a></td><td><span class="pill nr">RETIRED instance</span></td><td>as the row above</td></tr>
+<tr><td>5.9</td><td><code>ec_zero_coupling</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L866">Patterns/Finite/Algebra.lean, line 866</a></td><td><span class="pill fixed">PROVED</span> public</td><td>for every member of the family: e1 (iv), proved in scratch (<code>pattern-charge-coupling</code>)</td></tr>
+<tr><td>5.9</td><td>Document 6, 3.5 (ii), (iv)</td><td>Part I (cited through <code>pattern-gravitational-coupling</code> 3.3)</td><td><span class="pill fixed">PROVED</span></td><td>none here</td></tr>
+<tr><td>5.10</td><td><code>stable_iff_no_separating_option</code></td><td>the index repository's working copy, <code>docs/collapse-decay/codex_draft/CollapseDecay.lean</code>, line 237</td><td><span class="pill dr">PROVED IN SCRATCH</span> on OCCUPY</td><td>held by <code>collapse-decay</code>; OCCUPY UNTRACED</td></tr>
+<tr><td>5.11</td><td>n1 to n5</td><td>none</td><td><span class="pill ow">NOT YET UNDERSTOOD</span></td><td>n1: a derivation of which wholes leave a collapse given the input whole (the Collapse); n2: X-g (<code>particle-standing-waves</code>); n3: an observation, or a JUST IS entry (<code>attr-standing-waves</code>); n4: the overlap's data with light (<code>geometry-where-when-what</code>); n5: after n1 and n2</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s6">
+<h2 class="art-h"><span class="sn">6</span>Definitions</h2>
+<p class="art-lb"><b>Load bearing.</b> Every object used above, with where it is defined. A term held by another page is that page's; it is repeated here for the reader only.</p>
+<div class="wrap"><table class="art-t" id="t6">
+<thead><tr><th>Term</th><th>Definition</th><th>Holder</th></tr></thead>
+<tbody>
+<tr><td>The census, C</td><td>The 1,196 rows of the particle census (edition 5; Lean for editions 1 to 3, with the same readings), each with the listing's values and the label of what each rests on: on the row's own tag, through a named premise, attribution, assignment, search hypothesis, or not given</td><td>the census report; <code>pattern-overview</code> 3.1</td></tr>
+<tr><td>Π, E</td><td>The 1,164 composite and candidate rows; the 32 rows of the families lepton, quark, gauge or Higgs boson and search entry; split by the listing's family flag</td><td>this page, 3.1</td></tr>
+<tr><td>R(r, σ)</td><td>The list of readings the census routes from row r to space σ; empty on colour, flavour, gravitational coupling and charge coupling</td><td><code>pattern-overview</code> 3.1</td></tr>
+<tr><td>A<sub>σ</sub>, R<sub>σ</sub>(A<sub>σ</sub>)</td><td>The allowed waves of σ (by the standing-wave axiom where the space's turn is known, otherwise the Form's waves); their readings, the space's image</td><td>each pattern page</td></tr>
+<tr><td>P<sub>σ</sub>, the occupied set</td><td>The definite readings of σ that some row of C carries; "occupied" says nothing more than that, and where the value is an assignment the occupancy is by assignment</td><td>this page, 3.1</td></tr>
+<tr><td>Candidate cell</td><td>Candidate<sub>σ</sub>(x) :⟺ x ∈ R<sub>σ</sub>(A<sub>σ</sub>) ∧ x ∉ P<sub>σ</sub></td><td><code>Candidate</code>; <code>pattern-overview</code> 3.7</td></tr>
+<tr><td>A candidate on all seven spaces</td><td>A list y ∈ ∏<sub>σ</sub> R<sub>σ</sub>(A<sub>σ</sub>) that is no listed row's list and is one whole's list, y ∈ Y<sub>W</sub></td><td><code>pattern-overview</code> 3.4, 3.7</td></tr>
+<tr><td>Whole, history, Y<sub>W</sub></td><td>A whole W has a set of histories; the restriction of one history to each space gives its seven readings; Y<sub>W</sub> is the set of lists W's histories give</td><td><code>pattern-overview</code> 3.4; the Geometry's restriction of one history</td></tr>
+<tr><td>Signature r (electric)</td><td>On AS-P11, the integer list with J<sub>n</sub> = J<sub>*</sub>r<sub>n</sub> on the modes n = 1, 2, …, zero net tail; it returns exactly when Σr is even, with Q = ½Σr</td><td>3.5; <code>space-charge</code></td></tr>
+<tr><td>Floor of a signed list</td><td>Σ<sub>n</sub> ω<sub>n</sub>|J<sub>n</sub>|: the least electric energy with those readings, reached by circular modes</td><td>3.5; <code>space-charge</code> c6</td></tr>
+<tr><td>Support; empty support</td><td>The set of outcomes or readings on which the true production rate can be positive; a set with true rate zero everywhere has empty support</td><td>3.7</td></tr>
+<tr><td>Signal of a cell</td><td>s<sub>i</sub>(X) = X ∫ r<sub>prod</sub> 𝓑 P<sub>survive</sub> a ε R<sub>i</sub> dμ: exposure X; produced yield r<sub>prod</sub>; branching share 𝓑; survival P<sub>survive</sub>; acceptance a; efficiency ε; migration R<sub>i</sub> into bin i</td><td><code>pattern-overview</code> 3.8</td></tr>
+<tr><td>Family of candidates; detectable rate; positive lower bound</td><td>A set of candidate cells searched together; the detectable rate r<sub>f</sub> = s<sub>i</sub>(X)/X of member f; a lower bound r<sub>0</sub> &gt; 0 with r<sub>0</sub> ≤ r<sub>f</sub> for every member (<code>R_lower_bound</code>)</td><td>3.8</td></tr>
+<tr><td>Excluded at an exposure</td><td>Some finite X gives every member of the family an expected signal of at least the search's threshold s &gt; 0</td><td>3.8</td></tr>
+<tr><td>Step 0</td><td>A whole whose electric reading is the step m = 0 of Δℤ</td><td>3.9</td></tr>
+<tr><td>D-SPACE, D-JOINT</td><td>Granularity's whole-turn test applied to each space's wave on its own; or only to the whole's joint wave across the spaces</td><td><code>attr-standing-waves</code> 3.7</td></tr>
+<tr><td>Separating option; stable</td><td>An option of a collapse that leaves the parent as two or more wholes; a parent is stable when every split share is zero</td><td><code>collapse-decay</code> 3.4</td></tr>
+<tr><td>OCCUPY</td><td>The wave is nonzero on every passing option that carries the parent's totals</td><td><code>collapse-decay</code> 3.4 (UNTRACED)</td></tr>
+<tr><td>A space of its own</td><td>Needed exactly when a measured reading Y of observed preparations is not a function of their seven readings: two preparations agree on every existing reading and differ in Y</td><td><code>attr-standing-waves</code> 3.8</td></tr>
+<tr><td>Labels</td><td>DERIVED (shown step by step, with its carrier); OBSERVED (a raw observation); EXPLANATION; HINT (the author's words, and an assistant's text, until rebuilt); IMPORT (from established physics or a listing, not derived here); UNTRACED (a premise whose step from the three objects is not yet written); AXIOM (on the axioms page by the author's word)</td><td>the project's labels</td></tr>
+<tr><td>Status words</td><td>PROVED (built in a Lean root on the three standard foundations; public or not as Section 5 says); PROVED IN SCRATCH (a checked draft, not placed); DEFINITION; TO STATE, TO COME (a card not yet written); TO DERIVE (a derivation owed); RETIRED (an instance of a chosen number, giving way to its general form); WAITING (a worked example out of the page until the author's yes)</td><td>this page</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s7">
+<h2 class="art-h"><span class="sn">7</span>Everything else</h2>
+<p class="art-lb">The author (2 December 2026), for this section: "Move everything else here. We'll use this to build the math, and anything else we need to build." The working area of the page: not load bearing for its claims.</p>
+
+<h3 id="s7-1">7.1 The derivation in outline, with its carriers</h3>
+<ol class="arg">
+<li><b>Occupied.</b> Route every census row to the spaces; the definite values form P<sub>σ</sub> (3.1: <code>CensusRow.readings</code>; the tallies of edition 5, by this page's build).</li>
+<li><b>Candidate.</b> A value of a space's image outside P<sub>σ</sub> is a candidate cell; a candidate on all seven spaces is also one whole's list (3.2: <code>Candidate</code>; <code>product_image</code>; n2).</li>
+<li><b>Every space.</b> Each pattern page's candidate point at its P<sub>σ</sub> (3.3; the census report for the deciding observations).</li>
+<li><b>The electric space.</b> Every whole step has a returning wave (3.4: <code>turnImage_proof</code>); every signed list of modal readings has its wave from its floor up, proved mode by mode and at the floor for every finite set (3.5: <code>mode_floor_le_energy</code>, <code>single_mode_realizable</code>); jointly, <code>space-charge</code>'s c6, to write.</li>
+<li><b>Instances.</b> The classifications' partners are signatures and readings (3.6: by substitution; <code>factors_on_fibres</code>).</li>
+<li><b>Empty.</b> Seven sets with no support; zero signal on each (3.7: A3 item 5 with <code>collapse_keeps_of_conservation</code> and <code>no_outcome_without_totals</code>; C1; the floors and Forms; <code>empty_signal</code>).</li>
+<li><b>Reach.</b> Exclusion exactly with a positive lower bound; none supplied (3.8: <code>no_uniform_exposure</code>; n1).</li>
+<li><b>Step 0.</b> The K<sub>E</sub> reading {0} and the equal fall (3.9: <code>ec_zero_coupling</code>; Document 6).</li>
+<li><b>Missing; stable; a space of its own.</b> (3.10: n1; D-2 (i), with OCCUPY for the converse; <code>factors_on_fibres</code> on an observed whole.)</li>
+</ol>
+<p>No step uses a number as a result: the tallies and the listed values are observations put into general statements, and every chosen box, budget or signature is out of the page (7.8). No step singles out a place; L enters nowhere, and there is no difference between inside and outside L.</p>
+
+<h3 id="s7-2">7.2 Where this page differs from its specification, and the items owed</h3>
+<ol class="arg">
+<li><b>"No finite number" is carried by the whole steps.</b> The specification's title rests "the candidates have no finite number" on its card c1 (to write). The page rests it on every whole step having a returning wave (<code>pattern-charge</code> 3.6, <code>turnImage_proof</code>, proved, review pending), which is on file; the modal statement is kept in the title with its state (proved mode by mode; joint statement to write). Not weaker: the claim stands on a proved carrier.</li>
+<li><b>Stability.</b> The specification writes 3.10 (b) as "stable ⟺ no separating passing option carries the parent's totals". Its carrier, <code>collapse-decay</code> 3.4, carries one direction (D-2 (i): every separating passing option carries another total ⟹ stable) and the converse only on OCCUPY (D-2 (ii)). The page writes the carrier's strength. Nothing on file is weakened.</li>
+<li><b>The reach.</b> The specification writes "no candidate family on file is excluded at a finite exposure". Exclusion holds exactly when a positive lower bound exists (3.8 (ii), (iii)); no lower bound is supplied, and no family's rates are computed to come arbitrarily close to zero. So the page writes "is shown excluded by no finite null result": exactly what the mathematics carries.</li>
+<li><b>Step 0.</b> The specification writes "zero charge-coupling force" with <code>receiver_force_image</code>. The built <code>pattern-charge-coupling</code> page carries "the set of K<sub>E</sub> readings is {0}" (its 3.4, <code>ec_zero_coupling</code>), and its 3.8 shows that reading the K<sub>E</sub> interaction as the whole's centre force does not hold. The page writes the reading set.</li>
+<li><b>Point numbers of the pattern pages.</b> The specification cites <code>pattern-colour</code> 3.2, <code>pattern-inertia</code> 3.7, <code>pattern-charge-coupling</code> 2.9 and 3.8; the built pages hold these at <code>pattern-colour</code> 3.10, <code>pattern-inertia</code> 3.10, <code>pattern-charge-coupling</code> 3.4 and 3.9. The page cites the built numbers.</li>
+<li><b>Picture A</b> marks occupied and candidate values without shading each value by its basis: the basis by value at census edition 5 is owed by program (a2); the bases by space are <code>pattern-overview</code>'s Picture B.</li>
+<li><b>The Ξ<sub>cc</sub><sup>+</sup> uncertainty.</b> The census file carries the rest energy 3518.9 MeV with the uncertainty 0.9486832980505138 MeV (3/√10) in both directions, while the listing prints ± 0.9 MeV; the page gives both and leaves the choice to <code>lib-anchors</code> (R3).</li>
+</ol>
+<p><b>Owed, each with its holder</b> (all in <a href="OPEN_PROOFS.json">OPEN_PROOFS.json</a>):</p>
+<ul class="owed">
+<li>a1 docstrings: <code>whole_candidates</code>, <code>spin_candidates</code> "Instance of <code>Candidate</code>"; <code>Split.P4.yield</code> and the <code>P4Yield</code> statements "Instance of <code>Pilot.Lin</code>"; the seven statements of the worked example "an instance of <code>modal_spectrum_realizable</code> at chosen settings (not load bearing)"; <code>partner_thresholds</code>' rounded bands replaced by the exact sums of its own inputs (the Lean writer).</li>
+<li>a2 the candidate cells at census edition 5, per space, over all 1,196 rows, each occupied cell with its basis, every number exact (by program).</li>
+<li>a3 the derivation of 3.1 to 3.10 in the general class, with n1 to n5 stated exactly, then its check.</li>
+<li>a4 the search register: every search line on file that bears on a candidate class or an empty support, with the class it constrains, its window, its events, its confidence construction (IMPORT), every digit at its source.</li>
+<li>a5 one physics derivation for <code>space-charge</code>'s c6, at its holder.</li>
+<li>a6 the word check of the carried prose (L1, L2 of 7.6).</li>
+<li>a7 the code of Pictures A to D in final form.</li>
+<li>Held elsewhere and waited on: c6 <code>modal_spectrum_realizable</code> (<code>space-charge</code>); c8 <code>whole_charge_range</code> (<code>quark-attributes</code>); c1 <code>sum_fixes_no_part</code> (<code>bsm-pattern</code>); <code>build_particle</code> (<code>build-particle-overview</code>); <code>fractionalSignal</code> (<code>pattern-charge</code>); C1 <code>rest_invariant_superadditive</code> (<code>attr-amount-of-energy</code>); D-2 and OCCUPY (<code>collapse-decay</code>).</li>
+</ul>
+
+<h3 id="s7-3">7.3 What is not yet understood</h3>
+<p>The five statements of <a href="#p3-11">3.11</a>, each searched for on file before it was written down:</p>
+<ul class="owed">
+<li><b>n1</b>, the options an encounter offers the Collapse: the same statement as <code>pattern-overview</code>'s n3 and <code>pattern-charge</code>'s rate of a given step. The catalog's nearest entries for "which wholes leave a collapse given the input whole" and for "a positive lower bound on the detectable rates of a family" are the author's words on the Collapse (hints) and the retired instance <code>exposure_excludes</code>, which names the relationship and supplies none. How the Collapse works stays out of scope; only which outcomes it allows, and with which odds, is needed.</li>
+<li><b>n2</b>, one history whose seven readings are a given list: X-g, held by <code>particle-standing-waves</code>.</li>
+<li><b>n3</b>, D-SPACE or D-JOINT: the test is general; which is physical waits on an observation or an entry of the registry of things that just are (<code>attr-standing-waves</code> 3.7).</li>
+<li><b>n4</b>, whether a whole of step 0 couples to light in any other way: the overlap has a type only; the catalog's nearest entries for "a neutral whole ... overlap with light" carry nothing on it.</li>
+<li><b>n5</b>, the stability of a candidate: <code>collapse-decay</code> 3.4 states the test; a candidate's separating options wait on n1 and n2. The catalog's nearest entry is the author's hint on stability (16 November 2026), which computes nothing.</li>
+</ul>
+<p class="qa">The author (16 November 2026), on stability, a hint: "The stability comes from the small amount of admissable possibilities that are passed from granularity to collapse."</p>
+
+<h3 id="s7-4">7.4 The premise table</h3>
+<div class="wrap"><table class="art-t" id="t7">
+<thead><tr><th>Premise</th><th>Label</th><th>Used in</th><th>Without it</th></tr></thead>
+<tbody>
+<tr><td>The census values at their labels (OC-1, edition 5)</td><td>OBSERVED on the tag or through a named premise; attribution, assignment, search hypothesis IMPORT</td><td>3.1, 3.3, 3.6, 3.9</td><td>no occupied set; every value of every image a candidate</td></tr>
+<tr><td>The split Π, E by the family flag</td><td>IMPORT, as a listing</td><td>3.1</td><td>one population, the same statements</td></tr>
+<tr><td>Census rows as constraints</td><td>HINT (1 December 2026)</td><td>3.2</td><td>—</td></tr>
+<tr><td>The standing-wave axiom, s = ħ on every space</td><td>AXIOM (anchor AN-1)</td><td>3.4, 3.5</td><td>the image is the Form's waves; no whole-turn test</td></tr>
+<tr><td>D-SPACE or D-JOINT</td><td>not yet understood (n3)</td><td>3.4, 3.7 (i)</td><td>3.7 (i) not carried</td></tr>
+<tr><td>H-ADD: the shares two values one step apart, parts of one whole</td><td>UNTRACED</td><td>3.4 (ii)</td><td>no statement on parts</td></tr>
+<tr><td>The thirds</td><td>charges OBSERVED, contents IMPORT</td><td>3.4 (instances)</td><td>—</td></tr>
+<tr><td>The electric Form's modal coordinates</td><td>UNTRACED, selected</td><td>3.5, 3.7 (v)</td><td>no modal readings</td></tr>
+<tr><td>AS-P11: J<sub>n</sub> = J<sub>*</sub>r<sub>n</sub>; κ of P5</td><td>UNTRACED</td><td>3.5's reading as charges, 3.6</td><td>the modal statements stand; the signatures are not read as charges</td></tr>
+<tr><td>The classifications' doublet assignments</td><td>IMPORT</td><td>3.6</td><td>no named partner</td></tr>
+<tr><td>A3 item 5: "The totals of the readings are kept in every collapse"</td><td>AXIOM</td><td>3.7 (ii), 3.10 (b)</td><td>3.7 (ii) not carried</td></tr>
+<tr><td>ROLLS-OCCUR at the collapsing wave</td><td>JUST IS candidate (the Collapse)</td><td>3.7 (ii), 3.10 (b)</td><td>the kept totals hold for no roll</td></tr>
+<tr><td>A3.1, A3.2, A3.4</td><td>AXIOM</td><td>3.7 (iii), (iv); 3.9</td><td>—</td></tr>
+<tr><td>SA-5 for each daughter</td><td>a theorem on A3 with A3-M (UNTRACED)</td><td>3.7 (iii), (iv)</td><td>no rest energy per daughter; (iii), (iv) not carried</td></tr>
+<tr><td>Each space's Form; the winding of spin</td><td>UNTRACED</td><td>3.7 (vi), (vii)</td><td>those supports not carried</td></tr>
+<tr><td>Each search's exposure, response, confidence construction</td><td>IMPORT</td><td>3.7, 3.8</td><td>the searches read nothing</td></tr>
+<tr><td>ODDS-1: the odds are each option's share of physical volume</td><td>DERIVED on UNTRACED premises (<code>wf-born-rule</code>)</td><td>3.8</td><td>no form for the odds</td></tr>
+<tr><td>The options of an encounter</td><td>not yet understood (n1)</td><td>3.8, 3.10 (a)</td><td>—</td></tr>
+<tr><td>The charge-coupling Form and its family</td><td>UNTRACED, selected</td><td>3.9 (i)</td><td>no K<sub>E</sub> reading</td></tr>
+<tr><td>Special relativity at a place</td><td>IMPORT, reduced (Document 6)</td><td>3.9 (ii)</td><td>as Document 6 says</td></tr>
+<tr><td>λ<sub>G</sub></td><td>free (AN-9)</td><td>3.9</td><td>—</td></tr>
+<tr><td>OCCUPY</td><td>UNTRACED</td><td>3.10 (b), converse</td><td>one direction only</td></tr>
+<tr><td>A direction from the 26-dimension construction</td><td>HINT</td><td>3.9</td><td>—</td></tr>
+</tbody></table></div>
+
+<h3 id="s7-5">7.5 The law list</h3>
+<p>Each law met is listed; none is added. A3 item 5 (AXIOM on the axioms page, not a law to review); the particle–antiparticle pairing behind the attributions (IMPORT); a daughter's H² − C²|P|² = d² (SA-5, with A3-M UNTRACED), which replaces the agreed appendix's "RP premise 2" (IMPORT) for the thresholds; the classifications' doublets (IMPORT); AS-P11, κ of P5, H-ADD (UNTRACED); each search's confidence construction and the zero-event Poisson model (IMPORT; the latter only in retired instances). <b>Unreviewed laws a result here rests on:</b> AS-P11 (3.5's reading of signatures as charges; 3.6), SA-5 with A3-M (3.7 (iii), (iv)), H-ADD (3.4 (ii)); none for 3.1 to 3.3 or 3.8. No formula of general relativity is a premise; nothing rests on the first paper.</p>
+
+<h3 id="s7-6">7.6 The earlier pages: what carries over, what moved, what they said more or less</h3>
+<div class="wrap"><table class="art-t" id="t8">
+<thead><tr><th>Source</th><th>Carries over here</th><th>Rebuilt as</th><th>Moved or retired</th></tr></thead>
+<tbody>
+<tr><td>The Seven Spaces, §3.4, second paragraph (the author's approved prose)</td><td>nothing on this page: it is a worked example</td><td>its general sentence is 2.5</td><td>word for word to the worked-example page, on the author's yes (R2)</td></tr>
+<tr><td>The agreed appendix, III-SEARCH</td><td>—</td><td>its equations (1), (2) as 3.5 with c6</td><td>the seven local searches to each pattern page; the finite search to the worked example; the blind recovery to <code>bsm-pattern</code>; its two premises on time and space to A3.4 and the set-aside d1; the complete event and stability to <code>collapse-decay</code></td></tr>
+<tr><td>The agreed appendix, III-PRED</td><td>its sentence on the finite table (3.1, a HINT)</td><td>partners as 3.6; continuous families as 3.5; exact empty regions as 3.7; its equation (5) as 3.8 and a4</td><td>the scalar continuum to <code>particle-higgs</code>; the null photon endpoint to <code>particle-photon</code>; its threshold (4) on RP premise 2 to <code>attr-amount-of-energy</code> C1; the zero-event exposure retired</td></tr>
+<tr><td>The agreed appendix, Appendices C and D</td><td>—</td><td>D1 as n2 and 3.6; D4 as n1 and n5; D6 as n1 and a4; D8 as A3 item 5</td><td>the other rows to <code>particle-gluon</code>, <code>collapse-decay</code>, <code>attr-mixing</code>, <code>attr-standing-waves</code>, <code>bsm-pattern</code>, <code>lib-anchors</code></td></tr>
+<tr><td>The census report, "Candidate cells (edition 3)"</td><td>cited (3.3)</td><td>at edition 5: a2</td><td>—</td></tr>
+</tbody></table></div>
+<p><b>Then untraced, now carried.</b> The appendix's empty regions for charge and signed baryon number rested on a law of total charge on every branch (UNTRACED), a census premise (IMPORT) and a baryon law on every branch (UNTRACED); today axiom A3, item 5, carries them in every collapse. Its threshold rested on RP premise 2 (IMPORT); today on C1 (mathematics) with SA-5. Its closing premise on the electric space is now the standing-wave axiom, with s = ħ. Stronger than the appendix, not weaker. AS-P11 stays UNTRACED.</p>
+<p><b>Where the earlier pages said more or less than today's carriers</b> (listed for the next release; nothing published changes here):</p>
+<ul class="owed">
+<li>L1. The approved paragraph shows two thresholds of its worked example to six and eight digits without saying so; the exact sums of its own inputs are listed for the author with that paragraph (R3).</li>
+<li>L2. A sentence of the approved paragraph uses, of wholes, a word that today's word list reserves; listed for the author's word check, the paragraph kept as it is.</li>
+<li>L3. III-PRED says that no finite exposure excludes the full surviving family; today exclusion holds exactly with a positive lower bound, none is supplied, and that the family's rates come arbitrarily close to zero is not computed: the appendix said more than today's carriers.</li>
+<li>L4. III-PRED calls the Ξ<sub>cc</sub><sup>+</sup> a prospective partner, absent from the table: true of its roster of 41 names only; the census carries it as a row (R1).</li>
+<li>L5. III-PRED prints the threshold of a zero-event exposure as ln 10 to nine digits; ln 10 is exact, and the instance is retired.</li>
+</ul>
+
+<h3 id="s7-7">7.7 How the decision on a space of its own would be made</h3>
+<p class="qa">The author (2 December 2026): "We need to "know how to make the decision". We don't need to make the decision."</p>
+<p>For a new particle, a space of its own is needed exactly when a measured reading Y of an observed whole is not a function of its seven readings (3.10 (c); <code>attr-standing-waves</code> 3.8); a reading outside its space's image raises an ALARM first (3.2 (iii)). It cannot run on a candidate, only on an observed whole. The verdicts on file are <code>bsm-pattern</code>'s and <code>pattern-overview</code>'s, cited and not redone: no census cell raises an alarm, and for every attribute on the list no new internal space is shown to be needed.</p>
+
+<h3 id="s7-8">7.8 What waits for the author, and what he set aside</h3>
+<p><b>The proof gate's tally (G8):</b> N = 0 (the joint modal statement is in the tally of its holder, <code>space-charge</code> c6), S = 0, W = 0, T = 0. <b>One worked example is listed, default out (R2):</b> the five-mode electric search at its chosen box and budget, with the two partners' floors, squeeze and thresholds, carried in the approved paragraph of The Seven Spaces, §3.4. It stays word for word on a secondary page until the author says yes to it by name; the general statement it illustrates (c6) carries the finding.</p>
+<p><b>For his information (nothing to answer unless he disagrees):</b> R1, the Ξ<sub>cc</sub><sup>+</sup> is already a census row; R3, full precision: the census already carries the uncertainty 3/√10 MeV for the Ξ<sub>cc</sub><sup>+</sup> where the listing prints ± 0.9 MeV, and which is carried is <code>lib-anchors</code>'; R4, the joint modal statement is held by <code>space-charge</code> as its c6; R5, aligned with <code>bsm-pattern</code>: on file, p + q ≥ 5 for a whole of charge ±3 with whole signed baryon number.</p>
+<p><b>Set aside by the author, each in his own words:</b></p>
+<ul class="owed">
+<li>d1, the Collapse's workings in a production or a decay. The author (1 December 2026): "How collapse works is out of scope of this document" The totals kept and the odds stay in scope.</li>
+<li>d2, worked examples and toy calculations. The author (3 December 2026): "My expectation is we will ONLY include specific toy calculations of worked examples once the thoery is completed."</li>
+<li>d3, a constraint that would allow no internal standing waves we do not observe. The author (13 November 2026): "Let's remove this. We've discussed it in other places. It's redundant and misleading."</li>
+<li>d4, the demand that a row be independently identified before it constrains. The author (1 December 2026): "yes to all 6 questions above."</li>
+<li>d5, the 26-dimension construction as a source of candidates. The author (2 December 2026): "1. We'll treat the 26D version as an earlier version which might provide hints."</li>
+</ul>
+
+<h3 id="s7-9">7.9 Secondary documents</h3>
+<p>(1) The five-mode electric search and two partners: a worked-example page, out until the author's yes by name. (2) The search register (a4). (3) The candidate cells at census edition 5 (a2). (4) The agreed appendix III-search, as a hint. (5) The direction from the 26-dimension construction, as a hint.</p>
+</section>
+
+<section id="appxA">
+<h2 class="art-h"><span class="sn">A</span>Objections, each with the place that answers it</h2>
+<p class="art-lb">For every reader and every check of this page. An objection is answered by a general result already on the page, never by a new proof of its case.</p>
+<ol class="arg">
+<li><b>"The theory predicts new particles at its candidate cells."</b> It predicts none. A candidate cell is a reading a space allows that no listed row carries; whether a whole carries it, is produced, or is stable waits on n2, n1 and n5 (3.2, 3.11).</li>
+<li><b>"A search that saw nothing excludes the candidates it looked for."</b> Only with a positive lower bound on the family's detectable rates, and none is supplied (3.8). Zero true support (3.7) and a finite null result are different statements.</li>
+<li><b>"Proton decay is only a matter of exposure: baryon number is an accidental symmetry."</b> Here the signed baryon number is kept in every collapse by axiom, so every outcome that changes it has no support and zero true signal at every exposure (3.7 (ii)); the burden is on the premise that it can change (E2).</li>
+<li><b>"The two partners the classifications name are predictions of the theory."</b> Each is one signature among a class with no finite number; one of them is already a census row (3.6, E1).</li>
+<li><b>"A finite search's tally of signatures is the number of possible new particles."</b> It is a property of its chosen box and budget; the candidates have no finite number (3.4, 3.5; 7.8).</li>
+<li><b>"Lithium nuclei at +3 break the electric pattern."</b> They sit at a whole step that has its wave and that no listed row carries: a whole outside the listing, at a candidate step relative to the listing (3.1, 3.4).</li>
+<li><b>"A candidate of step 0 could never be seen."</b> With a positive rest energy it falls as every kind falls (3.9 (ii)); its K<sub>E</sub> reading is 0 (3.9 (i)); whether it couples to light in another way is n4.</li>
+<li><b>"Equal fall for the new kind is assumed, as in general relativity."</b> It is derived from the conservation laws for every carrier of energy in every arrangement that does not change in time (3.9 (ii), E5).</li>
+<li><b>"Without colour confinement, separated fractional charges would be seen."</b> On D-SPACE a separated fractional whole has zero true rate by Granularity's whole-turn test alone; on D-JOINT it is allowed; which holds is n3 (3.7 (i), E4).</li>
+<li><b>"μ<sup>+</sup> → e<sup>+</sup>γ is excluded here as well."</b> No statement on file gives it empty support: it keeps both totals (3.7, E3).</li>
+<li><b>"A new particle needs a new internal space."</b> Only an observed whole with a measured reading that is not a function of its seven readings would show that, and the test cannot run on a candidate (3.10 (c), 7.7).</li>
+<li><b>"With the production rate open, the page says nothing."</b> It says exactly which supports are empty (3.7), which observation decides each space's candidates (3.3), and exactly what is missing for a rate (3.8, n1).</li>
+</ol>
+</section>
+
+<section id="appxB">
+<h2 class="art-h"><span class="sn">B</span>What is shown and what is not yet shown</h2>
+<div class="wrap"><table class="art-t" id="tB">
+<thead><tr><th>Statement</th><th>State</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>A particle not yet observed enters only as a candidate cell; once observed, as a row</td><td>shown (definitions and the census statement); the row's construction to come</td><td>3.2</td></tr>
+<tr><td>Every whole step beyond ±2 has a returning wave; no finite number of candidates</td><td>shown (proved, review pending)</td><td>3.4 (i)</td></tr>
+<tr><td>Every signed list of modal readings has its wave from its floor up</td><td>shown for each mode and for the floor of every finite set; the joint statement to write</td><td>3.5</td></tr>
+<tr><td>Which parts reach a step; a total fixes no part</td><td>to come; proved in scratch</td><td>3.4 (ii), (iii)</td></tr>
+<tr><td>Outcomes changing charge or signed baryon number have no support</td><td>shown on axiom A3 item 5 (the kept totals proved; the zero chance of such outcomes proved in scratch)</td><td>3.7 (ii)</td></tr>
+<tr><td>The kinematic supports (iii), (iv)</td><td>shown in scratch (C1, checked), on SA-5 for each daughter</td><td>3.7</td></tr>
+<tr><td>A separated fractional whole has no support</td><td>shown on D-SPACE (in scratch, checked); the domain not yet understood</td><td>3.7 (i), n3</td></tr>
+<tr><td>A null search excludes exactly with a positive lower bound</td><td>shown</td><td>3.8</td></tr>
+<tr><td>Any candidate family is excluded, or predicted to appear</td><td>not yet shown: n1</td><td>3.8</td></tr>
+<tr><td>Any candidate list is one whole's</td><td>not yet shown: n2</td><td>3.2 (ii)</td></tr>
+<tr><td>Any candidate is stable</td><td>not yet shown: n5 (one direction of the test to derive; the converse on OCCUPY)</td><td>3.10 (b)</td></tr>
+<tr><td>Step 0: the K<sub>E</sub> reading {0}; the equal fall</td><td>shown</td><td>3.9</td></tr>
+<tr><td>Whether a whole of step 0 couples to light otherwise</td><td>not yet shown: n4</td><td>3.11</td></tr>
+<tr><td>A space of its own is needed for a new particle</td><td>not shown for any observed whole; the test is shown and cannot run on a candidate</td><td>3.10 (c)</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="appxC">
+<h2 class="art-h"><span class="sn">C</span>The audit of the Lean this page holds</h2>
+<p class="art-lb">By reading, nothing built and nothing edited. Each statement this document holds gets one verdict: ON CHAIN (a claim of the page needs it), STEP (used only inside one proof), DUPLICATE (another theorem carries it: named), SPECIFIC (a use case: the general form named), UNUSED. The general statements the page cites are held by other pages and audited there.</p>
+<div class="wrap"><table class="art-t" id="tC">
+<thead><tr><th>Statement</th><th>Where</th><th>Verdict</th><th>Reason, and the general form</th></tr></thead>
+<tbody>
+<tr><td><code>R_production_map</code>, <code>R_lower_bound</code></td><td><code>Pilot/P/ManualLeaves.lean</code>, lines 367, 372</td><td>ON CHAIN</td><td>definitions: the two relationships n1 names (3.8)</td></tr>
+<tr><td><code>five_mode_counts</code></td><td><code>Patterns/Finite/Roster.lean</code>, line 232</td><td>SPECIFIC</td><td>a chosen box and budget; general: <code>space-charge</code> c6 (ii) with <code>Candidate</code>; a worked example, waiting (R2)</td></tr>
+<tr><td><code>dictionaries_in_box</code>, <code>extended_composition</code></td><td>the same file, lines 228, 242</td><td>SPECIFIC</td><td>the listing's vectors in the chosen box; worked example, waiting</td></tr>
+<tr><td><code>partner_floors</code></td><td>the same file, line 298</td><td>SPECIFIC</td><td>an instance of <code>mode_floor_le_energy</code> at two signatures; worked example, waiting</td></tr>
+<tr><td><code>xi_cc_squeeze</code></td><td>the same file, line 310</td><td>SPECIFIC</td><td>one equation at a chosen budget; worked example, waiting</td></tr>
+<tr><td><code>partner_thresholds</code></td><td><code>Patterns/Finite/Numerics.lean</code>, line 459</td><td>SPECIFIC</td><td>C1 (ii) at chosen inputs with arithmetic; its bands are rounded (R3; a1: the exact sums); worked example, waiting</td></tr>
+<tr><td><code>s065_combination</code></td><td>the same file, line 468</td><td>SPECIFIC</td><td>an arithmetic check of the listing's combination (3/√10 MeV); which uncertainty is carried: <code>lib-anchors</code></td></tr>
+<tr><td><code>nearest_distances</code></td><td><code>Patterns/Finite/Roster.lean</code>, line 257</td><td>UNUSED</td><td>a distance with no detector-resolution calibration, at a chosen box and mode order (SPECIFIC by the number test); no claim uses it (d2)</td></tr>
+<tr><td><code>Split.P4.yield</code>; <code>P4Yield.fits_shift</code>, <code>k_X_orth</code>, <code>wc_X_ok</code></td><td><code>Pilot/P/ManualLeaves.lean</code>, line 386; the patterns root, <code>Pilot/P/P4Yield.lean</code>, lines 74, 85, 90</td><td>SPECIFIC</td><td>instances of <code>Pilot.Lin</code> (<code>pattern-overview</code> 3.9); cited as instances in 3.8</td></tr>
+<tr><td>The search-entry certificates (CEN-0003, CEN-0008, on every space, editions 1 to 3)</td><td>the census Lean (generated)</td><td>SPECIFIC</td><td>instances of <code>Certifies</code> (observations; 3.9)</td></tr>
+</tbody></table></div>
+<p><b>Totals over the statements held here:</b> ON CHAIN 2 (two definitions), STEP 0, DUPLICATE 0, SPECIFIC 11 named statements and one generated class, UNUSED 1. Not held here, cited with their holders' verdicts: <code>exposure_excludes</code>, <code>no_finite_exposure</code> (SPECIFIC, retired) and <code>poisson_x90</code> (UNUSED), <code>pattern-overview</code>'s.</p>
+<p><b>The cards this page waits on, with a first verdict for the minimum-chain audit:</b> <code>space-charge</code>'s c6 <code>modal_spectrum_realizable</code>: WRITE (its ⟹ is <code>mode_floor_le_energy</code>; its ⟸ composes <code>single_mode_realizable</code> over the modes, which no theorem on file gives by one substitution); the statement the charm page waits on as "the least attainable electric energy with given circulations" is a candidate DUPLICATE of it. <code>quark-attributes</code>' c8 <code>whole_charge_range</code>: WRITE, at its holder. <code>bsm-pattern</code>'s c1 <code>sum_fixes_no_part</code>: proved in scratch; freeze and place. <code>build_particle</code>: WRITE, at its holder.</p>
+</section>
+
+<footer>
+<p>Working page of the index repository, built 6 December 2026 (build wave 8) from <a href="SPEC.md">its specification</a> and the carriers it names: the census and its report, the public Lean at its release tags, the patterns root, the checked drafts in the index repository, and the built pages <a href="../pattern-overview/pattern-overview.html"><code>pattern-overview</code></a>, <a href="../pattern-charge/pattern-charge.html"><code>pattern-charge</code></a>, <a href="../pattern-spin/pattern-spin.html"><code>pattern-spin</code></a>, <a href="../pattern-colour/pattern-colour.html"><code>pattern-colour</code></a>, <a href="../pattern-flavour/pattern-flavour.html"><code>pattern-flavour</code></a>, <a href="../pattern-inertia/pattern-inertia.html"><code>pattern-inertia</code></a>, <a href="../pattern-gravitational-coupling/pattern-gravitational-coupling.html"><code>pattern-gravitational-coupling</code></a>, <a href="../pattern-charge-coupling/pattern-charge-coupling.html"><code>pattern-charge-coupling</code></a>, <a href="../build-particle-overview/build-particle-overview.html"><code>build-particle-overview</code></a>, <a href="../space-charge/space-charge.html"><code>space-charge</code></a>, <a href="../quark-attributes/quark-attributes.html"><code>quark-attributes</code></a>, <a href="../attr-standing-waves/attr-standing-waves.html"><code>attr-standing-waves</code></a>, <a href="../attr-amount-of-energy/attr-amount-of-energy.html"><code>attr-amount-of-energy</code></a> and <a href="../attr-antiparticle/attr-antiparticle.html"><code>attr-antiparticle</code></a>. <a href="../bsm-pattern/SPEC.md"><code>bsm-pattern</code></a> is built beside it. It derives nothing new. The build's report: <a href="reviews/BUILD-bsm-new-particles_HANDBACK.md">BUILD-bsm-new-particles_HANDBACK.md</a>; the open proofs this page waits on: <a href="OPEN_PROOFS.json">OPEN_PROOFS.json</a>; what it needs of the three objects: <a href="OBJECT_PROPERTIES.json">OBJECT_PROPERTIES.json</a>.</p>
+</footer>
+</main>
+</body>
+</html>

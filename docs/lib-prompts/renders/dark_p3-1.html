@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Prompts: The Instructions Given to the AI Assistants That Wrote, Checked and Reviewed the Documents</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e; --minus-bg:#f8e7e3;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481; --minus-bg:#3a2320;
+    --rp:#c3b5f0; --rp-bg:#2b2540;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481; --minus-bg:#3a2320;
+  --rp:#c3b5f0; --rp-bg:#2b2540;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:32px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+table.files{font-size:13.5px}
+table.files code{font-size:12px}
+#t-files{table-layout:fixed}
+#t-files th:nth-child(1){width:27%}
+#t-files th:nth-child(2){width:13%}
+#t-files th:nth-child(3){width:31%}
+#t-files th:nth-child(4){width:10%}
+#t-files th:nth-child(5){width:19%}
+#t-files td:nth-child(1) code,#t-files td:nth-child(2) code{word-break:break-all;padding:0 2px}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.bh{background:var(--minus-bg);color:var(--minus);border:1px solid var(--minus)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card h4{margin:2px 0 4px}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:4px 0 6px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+ol.items{padding-left:26px}
+ol.items li{margin:0 0 10px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-txt{fill:var(--ink);font:12.5px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-h{font:700 13.5px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--accent)}
+.sv-txt.sv-mono{font:12px Consolas,"Cascadia Mono",Menlo,monospace}
+.sv-txt.sv-red{fill:var(--minus)}
+.sv-txt.sv-grn{fill:var(--fixed)}
+tspan.sv-red{fill:var(--minus)}
+tspan.sv-grn{fill:var(--fixed);font-weight:700}
+.sv-task{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-common{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-docs{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.sv-stop{fill:var(--minus-bg);stroke:var(--minus);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-frame{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.sv-cut{fill:none;stroke:var(--minus);stroke-width:1.6}
+.sv-arrow{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-head{fill:var(--ink2)}
+.sv-brace{fill:none;stroke:var(--fixed);stroke-width:1.6}
+.small{font-size:14.5px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<main>
+<div class="blk" id="p3-1">
+<p class="lab">3.1 What is published</p>
+<p>The published set is <span class="math">𝒫 = 𝒮 ∪ 𝒯 ∪ 𝒟</span>: <span class="math">𝒮</span> the standing instructions (ten files), <span class="math">𝒯</span> the step templates (six files), and <span class="math">𝒟</span> the messages of each debate with an AI reviewer, each published with its debate (<a href="#p3-4">3.4</a>). Each is published as <span class="math">c(s)</span>, cleaned (<a href="#p3-3">3.3</a>). The last column says how the copies made on 4 December stand against today's file: “the same” where the cleaning of today's file gives the copy's lines exactly.</p>
+<table class="files" id="t-files">
+<tr><th>File</th><th>Place</th><th>What it is</th><th>Last changed</th><th>The copy of 4 December</th></tr>
+<tr><td><code>PHYSICS_RULES.md</code></td><td><code>STANDING\</code></td><td>the physics instructions: items 7 to 14, with the standing notes (the first paper; statements known to be false)</td><td>4 December 2026</td><td><span class="pill bh">BEHIND</span> 13 lines: item 14 missing, item 8 in its earlier wording, the opening line naming items 7 to 11</td></tr>
+<tr><td><code>PREMISE_RULE.md</code></td><td><code>STANDING\</code></td><td>no smuggling; every law a red flag; one label for each premise and each law</td><td>12 November 2026</td><td>the same</td></tr>
+<tr><td><code>PROOF_GATE.md</code></td><td><code>STANDING\</code></td><td>the fewest proofs, each in the general case; the number test; ten tests for each proof</td><td>3 December 2026</td><td>the same</td></tr>
+<tr><td><code>GR_PROMPT.md</code></td><td><code>STANDING\</code></td><td>which definition of conservation general relativity was built on, what it covers, and the definition every computation here uses; read before any work on general relativity</td><td>4 December 2026</td><td>the same</td></tr>
+<tr><td><code>PHYSICS_FRAMING.md</code></td><td><code>STANDING\</code></td><td>bridge, then extension, at every meeting point with established physics; its block for every brief and every message to Codex</td><td>4 December 2026</td><td><span class="pill tc">NOT AMONG THEM</span></td></tr>
+<tr><td><code>PHYSICS_IRON_MAN_PROTOCOL.md</code></td><td><code>STANDING\</code></td><td>the author's text: build the strongest possible argument; for every writer and every reviewer of physics</td><td>28 November 2026</td><td>the same</td></tr>
+<tr><td><code>PHYSICS_CODEX_WRITING_GUARDRAILS.md</code></td><td><code>STANDING\</code></td><td>the author's text, G.1 and G.2, in every prompt that asks Codex to write content</td><td>28 November 2026</td><td><span class="pill tc">NOT AMONG THEM</span></td></tr>
+<tr><td><code>PHYSICS_FINAL_REVIEW_PROMPT.md</code></td><td><code>STANDING\</code></td><td>the author's audit text: the final pass by a Claude agent before a document goes out, and the audit of all content Codex writes</td><td>28 November 2026</td><td>the same</td></tr>
+<tr><td><code>PHYSICS_KNOWN_FALSE.md</code></td><td><code>STANDING\</code></td><td>statements known to be false, each with its checked proof; never set out to prove one</td><td>29 November 2026</td><td>the same</td></tr>
+<tr><td><code>CODEX_CLAUDE_DIVISION.md</code></td><td><code>STANDING\</code></td><td>who writes what; its section 1, the test, goes into every message to Codex</td><td>4 December 2026</td><td><span class="pill tc">NOT AMONG THEM</span></td></tr>
+<tr><td><code>THEORY_STEP_BRIEFS.md</code></td><td><code>TR\specs\</code></td><td>the step templates of the documents of the index (T0 to T9, T-GAP), with their standing additions</td><td>6 December 2026</td><td><span class="pill bh">BEHIND</span> 40 lines</td></tr>
+<tr><td><code>THEORY_COMMON.md</code></td><td><code>TR\specs\</code></td><td>what binds every assistant on the documents of the index; its read-first list</td><td>5 December 2026</td><td><span class="pill bh">BEHIND</span> 9 lines</td></tr>
+<tr><td><code>SERIES_STAGE_BRIEFS_2026-12-04.md</code></td><td><code>GR\specs\</code></td><td>the templates of the relativity series (check, Lean writer, Lean review, physics proofs, builder, review, edit)</td><td>4 December 2026</td><td>the same</td></tr>
+<tr><td><code>COMMON_RULES.md</code></td><td><code>GR\specs\</code></td><td>what binds every assistant of the relativity series; its section on words</td><td>3 December 2026</td><td>the same</td></tr>
+<tr><td><code>SERIES_COMMON_2026-12-04.md</code></td><td><code>GR\specs\</code></td><td>what binds every assistant of the series of 4 December</td><td>4 December 2026</td><td><span class="pill tc">NOT AMONG THEM</span></td></tr>
+<tr><td><code>TONE_2026-12-04.md</code></td><td><code>GR\specs\</code></td><td>the softer tone on every public page; it changes no mathematics</td><td>4 December 2026</td><td><span class="pill tc">NOT AMONG THEM</span></td></tr>
+<tr><td><code>ROUND_1_MESSAGE.md</code></td><td><code>GR\AI-reviews\document-1\</code></td><td>the message of round 1 for Document 1: the review request, the Lean statements word for word, the author's standing protocol; written, not sent</td><td>3 December 2026</td><td>the request alone (<code>PROMPT_ROUND_1.md</code>), without the Lean statements of its section 6 and without its section 7</td></tr>
+</table>
+<p class="carried">Carried by: the specification's T.1, which applies the default of the author's question B12 (“the standing instructions and templates only”; <a href="#s7-author">7.3</a>); the dates, read at the files on 6 December 2026; the last column, by a run of the cleaning program's own functions in memory on today's files, compared line by line with the copies (nothing written; <a href="#s5">Section 5</a>). What is not published, and why: <a href="#s7-not">7.1</a>.</p>
+</div>
+</main></body></html>

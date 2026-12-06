@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The physics proofs</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:900px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+blockquote.author{margin:10px 0 14px;padding:8px 14px;border-left:4px solid var(--fixed);background:var(--fixed-bg);border-radius:4px}
+blockquote.author .who,blockquote.file .who{display:block;font:600 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fixed);margin-bottom:4px}
+blockquote.file{margin:10px 0 14px;padding:8px 14px;border-left:4px solid var(--plane-line);background:var(--plane);border-radius:4px}
+blockquote.file .who{color:var(--ink2)}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+table.idx{font-size:13px}
+table.idx td{overflow-wrap:anywhere}
+table.idx code{font-size:12px}
+td.n,th.n{text-align:right;white-space:nowrap}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.gen{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.ins{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.mov{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.owe{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-mono{fill:var(--ink);font:12px Consolas,"Cascadia Mono",Menlo,monospace}
+.sv-mono.sv-mut{fill:var(--muted)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.4}
+.sv-boxA{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-boxF{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.4}
+.sv-boxO{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-boxP{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.sv-link{stroke:var(--accent);stroke-width:1.8;fill:none}
+.sv-arrow{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-head{fill:var(--ink2)}
+.sv-headA{fill:var(--accent)}
+.small{font-size:14.5px;color:var(--ink2)}
+ol.points>li{margin-bottom:10px}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Part XI · The library · id <code>lib-physics-proofs</code></p>
+<h1>The physics proofs</h1>
+<p class="sub" id="worktitle">Working title, the strongest statement its carriers hold: The Physics Proofs: Beside Each Lean Proof of the Smallest Set, at the Lean File's Own Path, the Same Derivation Written in Physics, Bare Bones and Not Load Bearing</p>
+<div class="state" id="state"><b>State:</b> working page, first pass, built Sunday 6 December 2026 (from 14:45 PST) from what is on file that day. A library entry in the reference form, beside <a class="wc" href="../lib-lean/SPEC.md"><code>lib-lean</code></a> (where each Lean file lives) and <a class="wc" href="../lib-requirements/SPEC.md"><code>lib-requirements</code></a> (what a proof must meet). It states no physics, holds no Lean and proves nothing: new proofs N = 0, specific S = 0, worked examples W = 0, toy calculations T = 0. It writes no physics proof: the author has held every proof until all the articles are built (6 December 2026). Every number below is read by program from the two public repositories at the release tag <code>gr-site-v2.26.0</code> (<a class="wc" href="tools/read_index.py"><code>tools/read_index.py</code></a>; its output <a class="wc" href="reviews/BUILD-lib-physics-proofs_INDEX_READING.json"><code>BUILD-lib-physics-proofs_INDEX_READING.json</code></a>). No independent review and no round of editing yet. Why the working title is that strong: "beside each Lean proof of the smallest set" is the requirement R24 of <code>lib-requirements</code> with the proof gate's point 7, not a statement that every page is written (56 of the 104 Lean files of the one project folder have no page today: Section 5); "the same derivation" and "not load bearing" are the repository's own words; "at the Lean file's own path" is read file by file below. The index title above is the author's.</div>
+
+<div class="claim" id="claim">
+<p class="lab">The claim in words (not load bearing)</p>
+<p class="words">Beside each Lean proof that the documents need stands, or is owed, one short proof in physics: what is given, the steps, the result, and what it means. It is bare bones on purpose. It is not load bearing: the Lean proof carries the result, because a computer has checked it, and where the two differ the Lean proof leads. The physics proof is there so that people and AI assistants can follow the logic and the physics. It lives in the repository <code>physics-proofs</code> at the same path as its Lean file in <code>lean-proofs</code>, with one section under each result's own Lean name. A page whose Lean is not general has moved: it keeps its address and points each old result to its general proof. For readers, the physics proofs take the place of the working reports.</p>
+<p class="lab">The claim as the index reads it (load bearing for the index; carried by the files, read by program; no physics)</p>
+<p><b>(C1) The path.</b> For every project folder P and every Lean file at path p under <code>lean-proofs/P/</code>, its physics page is the file <code>physics-proofs/P/p′</code>, p′ being p with <code>.md</code> for <code>.lean</code>; one section per named result of the file, headed by its Lean name and linked to its line at the release tag; a lemma that serves a named result is a step inside that result's section (R24; the proof gate, point 7).</p>
+<p><b>(C2) The state.</b> Each page has one state, GENERAL, INSTANCE or MOVED, written in its project folder's README table; a Lean file with no page is owed, unless the proof gate takes it out of the smallest set (G9).</p>
+<p><b>(C3) The strength.</b> A section is never weaker or stronger than its Lean statement: every hypothesis of the Lean is a line of "given", with its holder's label (R15, R16); the page carries no load, and where the two differ the Lean leads.</p>
+<p><b>(C4) Today</b> (both repositories at <code>gr-site-v2.26.0</code>). One project folder, <code>general-relativity</code>: 104 Lean files (and 2 root files that only import the others); 48 pages, every one at the path of an existing Lean file: 28 GENERAL, 7 INSTANCE, 13 MOVED; 56 Lean files without a page (30 in <code>Gemini/</code>, 26 in <code>Proofs/</code>); 95 links reading "Lean proof to come" in 16 pages, all to 6 files that now exist. The Lean of the internal spaces, the Collapse, the forces and the particles: 149 public files in <code>particle-reconstruction-lean-proofs</code> at <code>v1.2.0</code>, and no page beside any of them.</p>
+<dl class="dep" id="header">
+<dt>Requires</dt><dd><a class="wc" href="../lib-lean/SPEC.md"><code>lib-lean</code></a> (each Lean file's repository and path); <a class="wc" href="../lib-requirements/SPEC.md"><code>lib-requirements</code></a> R24 ("Each Lean proof of the smallest set has one physics proof: bare bones, marked NOT load bearing, in the same folders; a lemma is a step inside its proof's physics proof") and R25 (a readme in every folder); step T6 of the step briefs; <code>plan/PROOFS.json</code>.</dd>
+<dt>Already proved (called)</dt><dd>None.</dd>
+<dt>Proves here</dt><dd>None (N = 0, S = 0, W = 0, T = 0).</dd>
+<dt>Exports</dt><dd>The index of pages (Section 5); the owed list for each holder's step T6 (Section 5.3 and <a class="wc" href="OPEN_PROOFS.json"><code>OPEN_PROOFS.json</code></a>).</dd>
+</dl>
+</div>
+
+<nav class="toc" id="contents"><b>Contents</b>
+<ol start="0">
+<li><a href="#against">Exactly where this goes against established physics</a></li>
+<li><a href="#s1">Introduction, with pictures</a></li>
+<li><a href="#s2">The points, in prose</a></li>
+<li><a href="#s3">The statement of each point</a></li>
+<li><a href="#s4">The Lean proof chain</a></li>
+<li><a href="#s5">The index: pages, links and status, with the gaps and the plan to close each</a></li>
+<li><a href="#s6">Definitions</a></li>
+<li><a href="#s7">Everything else</a></li>
+</ol>
+Appendices: <a href="#appxA">A. Objections</a> · <a href="#appxB">B. What is shown and what is not yet shown</a></nav>
+
+<h2 id="against">Exactly where this goes against established physics</h2>
+<div class="blk">
+<p><b>This entry states no physics.</b> It is the index of the physics proofs and the account of how they are written and where they live. No premise of general relativity, and no premise of any other established theory, is used, tested or set aside on this page.</p>
+<p><b>What each physics proof carries instead.</b> Each page carries the block its Lean holder gives: where its Lean meets general relativity's own setting, the page says so in that setting's terms first (the bridge), then states the general result past the premise; the premise of general relativity the result touches is written as a premise, with its label, and the burden stays on that premise. A page never fills a step with a textbook law that its Lean does not use: such a step would be an IMPORT the Lean does not carry, and it is a finding of the page's check, never a repair (a gap stays a gap). A page whose Lean is not general says so by moving (point 2.5) and names the general proof, so that the burden stays on the premise the special case assumed.</p>
+<p><b>The observation that could decide:</b> each holder's, on its own page. <b>Premises of physics on this page:</b> none. <b>Law list:</b> none. <b>Unreviewed laws and imports this entry rests on:</b> none.</p>
+</div>
+
+<section id="s1">
+<h2>1. Introduction, with pictures</h2>
+<p>A Lean proof is checked by a computer, line by line, down to the axioms. That is why it carries the result. It is also hard to read: the steps a physicist would take are there, but written for the machine. So beside each Lean proof stands a short proof in physics: what is given, the steps, the result, and what it means. It is bare bones on purpose, and it carries nothing. If it ever says something the Lean does not, the Lean leads.</p>
+<p>The physics proofs live in one public repository, <a href="https://github.com/ChrisBergstromBeamish/physics-proofs/tree/gr-site-v2.26.0"><code>physics-proofs</code></a>, laid out exactly like the Lean repository, <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/tree/gr-site-v2.26.0"><code>lean-proofs</code></a>. To find the physics proof of a Lean file, take the Lean file's path, change the repository's name and the ending, and you are there (picture P1). Each page has the same six parts (picture P2). A new Lean file gets its page only after the file has been reviewed and corrected, so that the page explains the statement that is published (picture P3).</p>
+<p>This entry is the index of those pages: which Lean file has its page, in which state, and which pages are still owed, with the holder of each.</p>
+
+<figure class="fig" id="fig1">
+<svg viewBox="0 0 860 340" role="img" aria-labelledby="fig1t fig1d">
+<title id="fig1t">P1. One Lean file and its page side by side</title>
+<desc id="fig1d">On the left, the Lean file SameClock.lean in lean-proofs with its four theorems and their lines; on the right, the page SameClock.md in physics-proofs at the same path, with a banner saying it is not load bearing and one section for each of two theorems. Lines join each of those two theorems to its section; the other two theorems have no section today.</desc>
+<text class="sv-txt sv-b" x="20" y="24">lean-proofs</text>
+<text class="sv-mono sv-mut" x="20" y="44">general-relativity/Proofs/FieldEquations/</text>
+<text class="sv-mono" x="20" y="60">SameClock.lean</text>
+<text class="sv-txt sv-b" x="470" y="24">physics-proofs</text>
+<text class="sv-mono sv-mut" x="470" y="44">general-relativity/Proofs/FieldEquations/</text>
+<text class="sv-mono" x="470" y="60">SameClock.md</text>
+<text class="sv-txt sv-acc" x="430" y="52" text-anchor="middle">same path</text>
+<rect class="sv-box" x="20" y="80" width="390" height="236" rx="6"/>
+<rect class="sv-boxA" x="32" y="94" width="366" height="38" rx="4"/>
+<text class="sv-mono sv-mut" x="42" y="110">line 54</text>
+<text class="sv-mono" x="42" y="125">clock_ratio_eq_fdr_integral</text>
+<rect class="sv-boxA" x="32" y="146" width="366" height="38" rx="4"/>
+<text class="sv-mono sv-mut" x="42" y="162">line 72</text>
+<text class="sv-mono" x="42" y="177">same_clock_iff_fdr_integral_zero</text>
+<rect class="sv-boxP" x="32" y="198" width="366" height="38" rx="4"/>
+<text class="sv-mono sv-mut" x="42" y="214">line 103</text>
+<text class="sv-mono" x="42" y="229">tendsto_fdr_integral_atTop</text>
+<rect class="sv-boxP" x="32" y="250" width="366" height="38" rx="4"/>
+<text class="sv-mono sv-mut" x="42" y="266">line 126</text>
+<text class="sv-mono" x="42" y="281">clock_one_iff_fdr_integral_to_infinity_zero</text>
+<text class="sv-txt sv-mut" x="32" y="306">theorems, each at its line</text>
+<rect class="sv-box" x="470" y="80" width="370" height="236" rx="6"/>
+<rect class="sv-boxF" x="482" y="92" width="346" height="26" rx="4"/>
+<text class="sv-txt sv-b" x="492" y="110">NOT load bearing: the Lean proof leads</text>
+<rect class="sv-boxA" x="482" y="130" width="346" height="44" rx="4"/>
+<text class="sv-mono" x="492" y="148">## clock_ratio_eq_fdr_integral</text>
+<text class="sv-txt sv-mut" x="492" y="166">link to line 54 · the six parts</text>
+<rect class="sv-boxA" x="482" y="184" width="346" height="44" rx="4"/>
+<text class="sv-mono" x="492" y="202">## same_clock_iff_fdr_integral_zero</text>
+<text class="sv-txt sv-mut" x="492" y="220">link to line 72 · the six parts</text>
+<rect class="sv-boxO" x="482" y="244" width="346" height="44" rx="4"/>
+<text class="sv-txt" x="492" y="262">no section today for lines 103 and 126</text>
+<text class="sv-txt sv-mut" x="492" y="280">(Section 5.3: one of them is owed)</text>
+<path class="sv-link" d="M398 113 C 440 113, 440 152, 482 152"/>
+<path class="sv-link" d="M398 165 C 440 165, 440 206, 482 206"/>
+<path class="sv-arrow" stroke-dasharray="5 4" d="M398 217 C 440 217, 440 262, 482 262"/>
+<path class="sv-arrow" stroke-dasharray="5 4" d="M398 269 C 440 269, 440 270, 482 270"/>
+</svg>
+<figcaption><b>P1.</b> One Lean file and its page, side by side, both read at the tag <code>gr-site-v2.26.0</code>: <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/FieldEquations/SameClock.lean"><code>SameClock.lean</code></a> and <a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/FieldEquations/SameClock.md"><code>SameClock.md</code></a>. The path is the same; only the repository and the ending differ. Each section is headed by its Lean name and links its line. Two of the file's four theorems have a section today; for the other two <code>plan/PROOFS.json</code> marks none, and one of them, <code>clock_one_iff_fdr_integral_to_infinity_zero</code>, is a named result (Section 5.3).</figcaption>
+</figure>
+
+<figure class="fig" id="fig2">
+<svg viewBox="0 0 860 330" role="img" aria-labelledby="fig2t fig2d">
+<title id="fig2t">P2. The six parts of a page</title>
+<desc id="fig2d">A page drawn as a sheet: a banner saying the physics proofs are not load bearing, then a section headed by a Lean name with a link to its line, then six numbered parts: what it proves, the symbols, what is given with each line's Lean name, the derivation in numbered steps, the result, and what it means. Beside it, two notes: an instance page opens with "an instance of" and links its general page; a moved page holds a table from each old result to its general proof.</desc>
+<rect class="sv-box" x="20" y="12" width="520" height="306" rx="6"/>
+<rect class="sv-boxF" x="34" y="24" width="492" height="28" rx="4"/>
+<text class="sv-txt sv-b" x="46" y="43">NOT load bearing: the Lean proofs carry every result.</text>
+<text class="sv-mono" x="46" y="76">## lean_name</text>
+<text class="sv-txt sv-acc" x="190" y="76">link to its line, at the release tag</text>
+<rect class="sv-boxA" x="34" y="88" width="492" height="30" rx="4"/>
+<text class="sv-txt" x="46" y="108">1  What it proves, in one or two sentences</text>
+<rect class="sv-boxA" x="34" y="124" width="492" height="30" rx="4"/>
+<text class="sv-txt" x="46" y="144">2  The symbols</text>
+<rect class="sv-boxA" x="34" y="160" width="492" height="30" rx="4"/>
+<text class="sv-txt" x="46" y="180">3  What is given, each line with its name in the Lean and its label</text>
+<rect class="sv-boxA" x="34" y="196" width="492" height="30" rx="4"/>
+<text class="sv-txt" x="46" y="216">4  The derivation, in numbered steps (a helper lemma is a step)</text>
+<rect class="sv-boxA" x="34" y="232" width="492" height="30" rx="4"/>
+<text class="sv-txt" x="46" y="252">5  The result</text>
+<rect class="sv-boxA" x="34" y="268" width="492" height="30" rx="4"/>
+<text class="sv-txt" x="46" y="288">6  What it means</text>
+<rect class="sv-boxP" x="566" y="60" width="276" height="96" rx="6"/>
+<text class="sv-txt sv-b" x="578" y="82">An INSTANCE page</text>
+<text class="sv-txt" x="578" y="102">opens with "an instance of"</text>
+<text class="sv-txt" x="578" y="120">and links the general page;</text>
+<text class="sv-txt" x="578" y="138">its sections are the same six parts</text>
+<rect class="sv-boxP" x="566" y="176" width="276" height="114" rx="6"/>
+<text class="sv-txt sv-b" x="578" y="198">A MOVED page</text>
+<text class="sv-txt" x="578" y="218">keeps its address and holds a table:</text>
+<text class="sv-txt" x="578" y="236">each old result, the case it was for,</text>
+<text class="sv-txt" x="578" y="254">and its general proof, or "Lean proof</text>
+<text class="sv-txt" x="578" y="272">to come" with the file it will have</text>
+</svg>
+<figcaption><b>P2.</b> The six parts of every section, in the form the repository's README sets out. The two notes are the other two states of a page. The author (3 December 2026), on the sample page he asked to see: “The layout is good.”</figcaption>
+</figure>
+
+<figure class="fig" id="fig3">
+<svg viewBox="0 0 860 200" role="img" aria-labelledby="fig3t fig3d">
+<title id="fig3t">P3. What a new Lean file passes before its page is written</title>
+<desc id="fig3d">Six boxes in a row joined by arrows: the statement frozen; the Lean written and built; one independent review; one round of corrections; the physics proof written; one release with the same tag on both repositories. Under the physics proof, a note that every proof is held until all the articles are built.</desc>
+<defs><marker id="fig3h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="sv-head" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<rect class="sv-boxP" x="10" y="30" width="122" height="62" rx="6"/>
+<text class="sv-txt sv-b" x="71" y="54" text-anchor="middle">T3</text>
+<text class="sv-txt" x="71" y="74" text-anchor="middle">statement frozen</text>
+<rect class="sv-boxP" x="152" y="30" width="122" height="62" rx="6"/>
+<text class="sv-txt sv-b" x="213" y="54" text-anchor="middle">T4</text>
+<text class="sv-txt" x="213" y="74" text-anchor="middle">Lean written, built</text>
+<rect class="sv-boxP" x="294" y="30" width="122" height="62" rx="6"/>
+<text class="sv-txt sv-b" x="355" y="54" text-anchor="middle">T5</text>
+<text class="sv-txt" x="355" y="74" text-anchor="middle">independent review</text>
+<rect class="sv-boxP" x="436" y="30" width="122" height="62" rx="6"/>
+<text class="sv-txt sv-b" x="497" y="54" text-anchor="middle">one round</text>
+<text class="sv-txt" x="497" y="74" text-anchor="middle">of corrections</text>
+<rect class="sv-boxF" x="578" y="30" width="122" height="62" rx="6"/>
+<text class="sv-txt sv-b" x="639" y="54" text-anchor="middle">T6</text>
+<text class="sv-txt" x="639" y="74" text-anchor="middle">physics proof</text>
+<rect class="sv-boxA" x="720" y="30" width="130" height="62" rx="6"/>
+<text class="sv-txt sv-b" x="785" y="54" text-anchor="middle">one release</text>
+<text class="sv-txt" x="785" y="74" text-anchor="middle">same tag on both</text>
+<path class="sv-arrow" marker-end="url(#fig3h)" d="M132 61 L150 61"/>
+<path class="sv-arrow" marker-end="url(#fig3h)" d="M274 61 L292 61"/>
+<path class="sv-arrow" marker-end="url(#fig3h)" d="M416 61 L434 61"/>
+<path class="sv-arrow" marker-end="url(#fig3h)" d="M558 61 L576 61"/>
+<path class="sv-arrow" marker-end="url(#fig3h)" d="M700 61 L718 61"/>
+<rect class="sv-boxO" x="520" y="116" width="238" height="58" rx="6"/>
+<text class="sv-txt" x="639" y="140" text-anchor="middle">held, with every other proof,</text>
+<text class="sv-txt" x="639" y="160" text-anchor="middle">until all the articles are built</text>
+<path class="sv-arrow" stroke-dasharray="4 4" d="M639 92 L639 116"/>
+</svg>
+<figcaption><b>P3.</b> What a new Lean file passes before its page is written (Section 7.1): the page derives the statement that is published, never one that may still change. Today the physics proof waits also on the author's hold (6 December 2026): no proof of any kind is written until every article is built.</figcaption>
+</figure>
+</section>
+
+<section id="s2">
+<h2>2. The points, in prose (not load bearing)</h2>
+<ol class="points">
+<li id="p2-1"><b>2.1 One physics proof beside each Lean proof, bare bones and not load bearing.</b> The author asked for it in these words, and they set the whole form of this library:
+<blockquote class="author"><span class="who">The author, word for word</span>The author (3 December 2026): “Each lean proof should have a corresponding derivation (physics proof). The physics proof will be bare bones (just the physics proof). Also, we'll make a note that the physics proof is NOT load bearing. This is just so AI and humans can understand the logic and physics better.” And: “We can organize the physics proofs in the same way we organize the lean docs.”</blockquote>
+Since the proof gate of the same day, "each Lean proof" is read as each Lean proof of the smallest set that carries the documents; a lemma that serves a proof is a step inside that proof's physics proof.</li>
+<li id="p2-2"><b>2.2 For readers, the physics proofs take the place of the working reports.</b> The working reports behind a Lean file are not published beside it; its physics proofs are. The author's answer to that sentence:
+<blockquote class="author"><span class="who">The author, word for word</span>The author (3 December 2026): “This is exactly how we want to do it now, and in the future.”</blockquote></li>
+<li id="p2-3"><b>2.3 The same path.</b> A Lean file and its physics page have the same path; only the repository and the ending differ. Inside a page there is one section for each named result, under its Lean name, with a link to its line; a helper lemma is a step inside its result's section.
+<blockquote class="author"><span class="who">The author, word for word</span>The author (3 December 2026): “I think you can figure out the sub folders. They'll just match the directory structure we use elsewhere.”</blockquote></li>
+<li id="p2-4"><b>2.4 Where the two differ, the Lean proof leads.</b> The repository says so at its top, in these words:
+<blockquote class="file" id="q-readme"><span class="who">The README of <code>physics-proofs</code>, at <code>gr-site-v2.26.0</code></span>A physics proof is NOT load bearing. The Lean proof carries the result, because a computer has checked it. The physics proof is there so that people and AI assistants can follow the logic and the physics. Where the two differ, the Lean proof leads.</blockquote></li>
+<li id="p2-5"><b>2.5 A page whose Lean is not general has moved.</b> It keeps its address, so that no link to it breaks, and it holds a table that takes each old result to its general proof, or to the general proof still to come with the file it will have. The author's words that set this:
+<blockquote class="author"><span class="who">The author, word for word</span>The author (3 December 2026): “Every lean proof must prove that it is general. If it is NOT general, then we need to (a) find all the references to it, (b) find the general proof, (c) replace (a) with (b) and then (c) scrub this lean proof and all references to it from our documents.”</blockquote></li>
+</ol>
+</section>
+
+<section id="s3">
+<h2>3. The statement of each point</h2>
+<p class="small">This entry has no mathematics of its own. Each point below is stated as the index uses it, with what carries it. Its premises are decisions of the author on the form of the library, each labelled HINT where his words set it and EXPLANATION where the repository's text sets it (Section 7.4); none is a premise of physics. Every number is a reading of the files at <code>gr-site-v2.26.0</code> (Section 5).</p>
+
+<div class="blk" id="p3-1">
+<h3>3.1 Which Lean proofs get a physics proof</h3>
+<p>For every Lean proof <i>q</i> of the smallest set that carries the documents (the proof gate, G9): exactly one section, on the page of <i>q</i>'s file, headed by <i>q</i>'s Lean name. For every lemma <i>l</i> that serves a named result <i>q</i>: no section of its own; <i>l</i> is a step of <i>q</i>'s section, linked to its line. Each page opens with "NOT load bearing".</p>
+<p class="carried">Carried by: <a class="wc" href="../lib-requirements/SPEC.md"><code>lib-requirements</code></a> R24 (from the author's words of 2.1 and the proof gate's point 7: "A physics proof is written only for a proof in the minimum set. A lemma that serves a proof is a step inside it."); the folder's README at <code>gr-site-v2.26.0</code>: "A physics proof is written only for a Lean proof in the smallest set of proofs that carries the documents, and it is as general as its Lean proof." Which theorems are named results, and which are steps, is read today in two ways that do not give the same list (Section 5.3, item a4; finding KP4 in Section 7.5).</p>
+</div>
+
+<div class="blk" id="p3-2">
+<h3>3.2 What the physics proofs replace for readers</h3>
+<p>For every Lean file published in <code>lean-proofs</code> (or in the Lean repository of its root): its working reports and the derivation files it was written from are not published beside it; its page in <code>physics-proofs</code> is. The page is written from the frozen statement, its derivation and its check, and says no more and no less than the Lean (3.4).</p>
+<p class="carried">Carried by: the author's words of 2.2 (HINT, a decision of form). The working copies of the documents themselves, their derivations and reviews among them, are a different thing: they are public in progress in the index repository. The author (6 December 2026): “You can keep it public. It's fine if people see docs that are still in progress.”</p>
+</div>
+
+<div class="blk" id="p3-3">
+<h3>3.3 The path</h3>
+<p class="eq">page(<code>lean-proofs/P/p.lean</code>) = <code>physics-proofs/P/p.md</code>, for every project folder P and every path p</p>
+<p>Inside the page, the section of a named result <i>q</i> declared at line <i>k</i> of the file is headed <code>## `q`</code> and links <code>lean-proofs/blob/&lt;tag&gt;/P/p.lean#Lk</code>, the tag being the release that holds both. Today: every one of the 48 pages sits at the path of an existing Lean file (0 pages without one).</p>
+<p class="carried">Carried by: the author's words of 2.1 and 2.3 (HINT); the README of <code>physics-proofs</code> ("A Lean file and its physics proofs have the same path. Only the repository and the ending differ"; EXPLANATION); read file by file by <code>tools/read_index.py</code>. For the Lean of the internal spaces, the Collapse, the forces and the particles, the project folder P is not yet settled (Section 7.1, item 3).</p>
+</div>
+
+<div class="blk" id="p3-4">
+<h3>3.4 The strength of a section</h3>
+<p>For every section of <i>q</i>: each hypothesis of <i>q</i>'s Lean statement is one line of "given", with its name in the Lean and its holder's label; the result is <i>q</i>'s conclusion, neither weaker nor stronger; no step uses a law the Lean does not use. Where the section and the Lean differ, the Lean leads, and the difference is a finding against the page.</p>
+<p class="carried">Carried by: <a class="wc" href="../lib-requirements/SPEC.md"><code>lib-requirements</code></a> R15 and R16, as the SPEC's T.2 cites them; the README's words in 2.4 (EXPLANATION); the author's "NOT load bearing" (2.1, HINT). The word list of the project applies on every page; Lean names stay as code.</p>
+</div>
+
+<div class="blk" id="p3-5">
+<h3>3.5 Moved pages</h3>
+<p>For every page whose Lean file is not general: the page stays at its address; it holds a table, one row for each of its old results: the old result's Lean name, the specific case it was for, and either the general proof that serves its claims (a link to its line) or "Lean proof to come" with the file it will have. Today: 13 MOVED pages; 95 links reading "Lean proof to come", in 16 pages (12 of them MOVED), pointing to 6 files, every one of which now exists at <code>gr-site-v2.26.0</code>. Whether each file now holds the statement its link promised is not yet read, link by link (Section 5.3, item a1).</p>
+<p class="carried">Carried by: the author's words of 2.5 (HINT); the README of the folder ("Each moved page keeps its address and holds a table that links every old result to its general proof, or to the general proof to come"; EXPLANATION); read by <code>tools/read_index.py</code>.</p>
+</div>
+</section>
+
+<section id="s4">
+<h2>4. The Lean proof chain</h2>
+<p>This entry holds no Lean and calls none: it proves nothing, and none of its points needs a Lean statement. Its one card is a program, which judges no physics. It is owed (Section 5.3, item a7); until it exists, the numbers on this page come from a smaller reading, <code>tools/read_index.py</code>, which reads the files at one tag and writes nothing into either repository.</p>
+<div class="fn-card" id="card-pp1">
+<h4>Card P-P1 · <code>tools/make_physics_index.py</code> (software; owed)</h4>
+<dl>
+<dt>Inputs</dt><dd><code>plan/PROOFS.json</code>; the Lean index of <code>lib-lean</code> (<code>LEAN_INDEX.json</code>); the clone of <code>physics-proofs</code> (its pages and README tables); each read with its sha256.</dd>
+<dt>Output</dt><dd><code>PHYSICS_INDEX.json</code> in this entry's folder: one row per Lean file, with its page or "owed", its state (GENERAL, INSTANCE, MOVED, owed), its named results with and without a section, and each "Lean proof to come" link with whether its file and its statement now exist; the README tables made again for a release.</dd>
+<dt>Pseudo code</dt><dd>read each input with its sha256; match Lean files and pages by path; a named result is a theorem with a row in <code>lib-functions</code> or a docstring of its own, the rest are steps; write the output; print the owed list by holder.</dd>
+<dt>Test</dt><dd>Section 5's numbers come out (48 pages: 28, 7, 13; 56 files without a page; 95 links in 16 pages); a second run on unchanged inputs writes the same bytes.</dd>
+</dl>
+</div>
+<p class="small">Its pseudo code's reading of "named result" (a docstring of its own) and R24's (a lemma is a step of its result's section) give different lists for some theorems; one reading is owed before the program runs (finding KP4, Section 7.5).</p>
+</section>
+
+<section id="s5">
+<h2>5. The index: pages, links and status, with the gaps and the plan to close each</h2>
+<p class="small">Everything in this section is read by <code>tools/read_index.py</code> at one tag on each repository: <code>lean-proofs</code> and <code>physics-proofs</code> at <code>gr-site-v2.26.0</code> (commits a58d2f8 and d2a2ff8), <code>particle-reconstruction-lean-proofs</code> at <code>v1.2.0</code> (commit 0de9212); <code>plan/PROOFS.json</code> as made by <code>tools/make_proofs.py</code> at 2026-12-06T04:18:04-08:00. Every link opens the file at that tag.</p>
+
+<h3 id="s5-1">5.1 The repositories</h3>
+<table>
+<tr><th>Repository</th><th>What it holds</th><th>Releases</th><th>Pages beside its Lean</th></tr>
+<tr><td><a href="https://github.com/ChrisBergstromBeamish/physics-proofs/tree/gr-site-v2.26.0"><code>physics-proofs</code></a></td><td>the physics proofs; one folder per project: today 1 (<code>general-relativity</code>); licence CC BY 4.0</td><td>v1.0.0 of 3 December 2026 (<a href="https://doi.org/10.5281/zenodo.24789761">10.5281/zenodo.24789761</a>; all versions <a href="https://doi.org/10.5281/zenodo.24789760">10.5281/zenodo.24789760</a>); the tags <code>gr-site-v2.22.0</code> to <code>gr-site-v2.26.0</code>, the same tag names as on <code>lean-proofs</code></td><td>—</td></tr>
+<tr><td><a href="https://github.com/ChrisBergstromBeamish/lean-proofs/tree/gr-site-v2.26.0"><code>lean-proofs</code></a>, folder <code>general-relativity</code></td><td>the Lean of the relativity documents: 104 files, and 2 root files that only import the others</td><td>as above (<a class="wc" href="../lib-lean/SPEC.md"><code>lib-lean</code></a> T.1)</td><td>48 of 104 files</td></tr>
+<tr><td><a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/tree/v1.2.0"><code>particle-reconstruction-lean-proofs</code></a></td><td>the Lean of the internal spaces, the Collapse, the forces and the particles: 149 public files at <code>v1.2.0</code>; 235 more modules not yet public (<a class="wc" href="../lib-lean/SPEC.md"><code>lib-lean</code></a> T.2)</td><td>v1.0.0, v1.1.0, v1.2.0 (<a class="wc" href="../lib-lean/SPEC.md"><code>lib-lean</code></a> T.1)</td><td>none</td></tr>
+</table>
+
+<h3 id="s5-2">5.2 The pages of <code>general-relativity</code></h3>
+<p>48 pages: 28 GENERAL, 7 INSTANCE, 13 MOVED, each a row of the folder's README table at <code>gr-site-v2.26.0</code>. "Sections" are the sections headed by a Lean name; on 4 GENERAL pages, 16 of them open "This result covered a specific case" and link the general proof. A MOVED page has no such sections; its table's rows are its old results.</p>
+<table class="idx" id="t-pages">
+<tr><th class="n">#</th><th>Path under <code>general-relativity/Proofs/</code></th><th>State</th><th>The page · the Lean file</th><th class="n">Sections</th><th class="n">On a specific case</th><th class="n">Rows of the moved table</th><th class="n">"Lean proof to come"</th></tr>
+<tr><td class="n">1</td><td><code>AnyClock</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/AnyClock.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/AnyClock.lean">.lean</a></td><td class="n">4</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">2</td><td><code>BianchiGeneral</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/BianchiGeneral.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/BianchiGeneral.lean">.lean</a></td><td class="n">4</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">3</td><td><code>ConservationGeneral</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/ConservationGeneral.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/ConservationGeneral.lean">.lean</a></td><td class="n">15</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">4</td><td><code>FieldEquations/SameClock</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/FieldEquations/SameClock.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/FieldEquations/SameClock.lean">.lean</a></td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">5</td><td><code>General/AtOnce</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean">.lean</a></td><td class="n">9</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">6</td><td><code>General/AtOnceCycles</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnceCycles.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnceCycles.lean">.lean</a></td><td class="n">12</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">7</td><td><code>General/Beyond</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Beyond.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Beyond.lean">.lean</a></td><td class="n">14</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">8</td><td><code>General/CausalBoundary</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CausalBoundary.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CausalBoundary.lean">.lean</a></td><td class="n">4</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">9</td><td><code>General/Circumstances</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Circumstances.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Circumstances.lean">.lean</a></td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">10</td><td><code>General/CircumstancesCounterexamples</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CircumstancesCounterexamples.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CircumstancesCounterexamples.lean">.lean</a></td><td class="n">5</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">11</td><td><code>General/Clock</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Clock.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Clock.lean">.lean</a></td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n">1</td></tr>
+<tr><td class="n">12</td><td><code>General/Curvature</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Curvature.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Curvature.lean">.lean</a></td><td class="n">4</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">13</td><td><code>General/CurvatureAlongPaths</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CurvatureAlongPaths.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CurvatureAlongPaths.lean">.lean</a></td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">14</td><td><code>General/DoesNotImply</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/DoesNotImply.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/DoesNotImply.lean">.lean</a></td><td class="n">16</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">15</td><td><code>General/FieldEquations</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/FieldEquations.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/FieldEquations.lean">.lean</a></td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">16</td><td><code>General/FieldEquationsCompared</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/FieldEquationsCompared.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/FieldEquationsCompared.lean">.lean</a></td><td class="n">8</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">17</td><td><code>General/Members</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Members.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Members.lean">.lean</a></td><td class="n">4</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">18</td><td><code>General/Merge</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Merge.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Merge.lean">.lean</a></td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">19</td><td><code>General/Motion</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Motion.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Motion.lean">.lean</a></td><td class="n">7</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">20</td><td><code>General/PathConstant</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/PathConstant.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/PathConstant.lean">.lean</a></td><td class="n">7</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">21</td><td><code>General/RulersAll</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/RulersAll.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/RulersAll.lean">.lean</a></td><td class="n">17</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">22</td><td><code>General/Scale</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Scale.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Scale.lean">.lean</a></td><td class="n">6</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">23</td><td><code>General/Source</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Source.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Source.lean">.lean</a></td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">24</td><td><code>General/StillSolutions</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/StillSolutions.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/StillSolutions.lean">.lean</a></td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">25</td><td><code>HiddenStaticConstant/Basic</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/Basic.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/Basic.lean">.lean</a></td><td class="n">13</td><td class="n">8</td><td class="n">0</td><td class="n">6</td></tr>
+<tr><td class="n">26</td><td><code>HiddenStaticConstant/CountFromConservation</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/CountFromConservation.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/CountFromConservation.lean">.lean</a></td><td class="n">3</td><td class="n">2</td><td class="n">0</td><td class="n">1</td></tr>
+<tr><td class="n">27</td><td><code>HiddenStaticConstant/InverseSquare</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/InverseSquare.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/InverseSquare.lean">.lean</a></td><td class="n">9</td><td class="n">5</td><td class="n">0</td><td class="n">5</td></tr>
+<tr><td class="n">28</td><td><code>HiddenStaticConstant/WorkedFall</code></td><td><span class="pill gen">GENERAL</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/WorkedFall.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/WorkedFall.lean">.lean</a></td><td class="n">5</td><td class="n">1</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">29</td><td><code>Instances/BeyondExamples</code></td><td><span class="pill ins">INSTANCE</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Instances/BeyondExamples.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Instances/BeyondExamples.lean">.lean</a></td><td class="n">10</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">30</td><td><code>Instances/FieldEquationsCompared</code></td><td><span class="pill ins">INSTANCE</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Instances/FieldEquationsCompared.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Instances/FieldEquationsCompared.lean">.lean</a></td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">31</td><td><code>Instances/Machine</code></td><td><span class="pill ins">INSTANCE</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Instances/Machine.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Instances/Machine.lean">.lean</a></td><td class="n">2</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">32</td><td><code>Instances/OwnSurfaces</code></td><td><span class="pill ins">INSTANCE</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Instances/OwnSurfaces.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Instances/OwnSurfaces.lean">.lean</a></td><td class="n">7</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">33</td><td><code>Instances/RealSystems</code></td><td><span class="pill ins">INSTANCE</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Instances/RealSystems.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Instances/RealSystems.lean">.lean</a></td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">34</td><td><code>Instances/RoundStar</code></td><td><span class="pill ins">INSTANCE</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Instances/RoundStar.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Instances/RoundStar.lean">.lean</a></td><td class="n">7</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">35</td><td><code>Instances/Schwarzschild</code></td><td><span class="pill ins">INSTANCE</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Instances/Schwarzschild.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Instances/Schwarzschild.lean">.lean</a></td><td class="n">8</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+<tr><td class="n">36</td><td><code>ConservationDoesNotImplyEinstein</code></td><td><span class="pill mov">MOVED</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/ConservationDoesNotImplyEinstein.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/ConservationDoesNotImplyEinstein.lean">.lean</a></td><td class="n">0</td><td class="n">0</td><td class="n">18</td><td class="n">15</td></tr>
+<tr><td class="n">37</td><td><code>EinsteinCorrected</code></td><td><span class="pill mov">MOVED</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/EinsteinCorrected.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/EinsteinCorrected.lean">.lean</a></td><td class="n">0</td><td class="n">0</td><td class="n">5</td><td class="n">4</td></tr>
+<tr><td class="n">38</td><td><code>FieldEquations/TwoBodyCount</code></td><td><span class="pill mov">MOVED</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/FieldEquations/TwoBodyCount.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/FieldEquations/TwoBodyCount.lean">.lean</a></td><td class="n">0</td><td class="n">0</td><td class="n">11</td><td class="n">11</td></tr>
+<tr><td class="n">39</td><td><code>GRConservation</code></td><td><span class="pill mov">MOVED</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/GRConservation.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/GRConservation.lean">.lean</a></td><td class="n">0</td><td class="n">0</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td class="n">40</td><td><code>GRConservationLong</code></td><td><span class="pill mov">MOVED</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/GRConservationLong.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/GRConservationLong.lean">.lean</a></td><td class="n">0</td><td class="n">0</td><td class="n">22</td><td class="n">10</td></tr>
+<tr><td class="n">41</td><td><code>GRConservationQuadrupole</code></td><td><span class="pill mov">MOVED</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/GRConservationQuadrupole.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/GRConservationQuadrupole.lean">.lean</a></td><td class="n">0</td><td class="n">0</td><td class="n">3</td><td class="n">3</td></tr>
+<tr><td class="n">42</td><td><code>HiddenStaticConstant/AgreementIsNotConfirmation</code></td><td><span class="pill mov">MOVED</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/AgreementIsNotConfirmation.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/AgreementIsNotConfirmation.lean">.lean</a></td><td class="n">0</td><td class="n">0</td><td class="n">2</td><td class="n">0</td></tr>
+<tr><td class="n">43</td><td><code>HiddenStaticConstant/CountPower</code></td><td><span class="pill mov">MOVED</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/CountPower.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/CountPower.lean">.lean</a></td><td class="n">0</td><td class="n">0</td><td class="n">12</td><td class="n">11</td></tr>
+<tr><td class="n">44</td><td><code>HiddenStaticConstant/Damage</code></td><td><span class="pill mov">MOVED</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/Damage.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/Damage.lean">.lean</a></td><td class="n">0</td><td class="n">0</td><td class="n">11</td><td class="n">11</td></tr>
+<tr><td class="n">45</td><td><code>HiddenStaticConstant/FunctionPutBack</code></td><td><span class="pill mov">MOVED</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/FunctionPutBack.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/FunctionPutBack.lean">.lean</a></td><td class="n">0</td><td class="n">0</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td class="n">46</td><td><code>HiddenStaticConstant/Schwarzschild</code></td><td><span class="pill mov">MOVED</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/Schwarzschild.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/Schwarzschild.lean">.lean</a></td><td class="n">0</td><td class="n">0</td><td class="n">8</td><td class="n">7</td></tr>
+<tr><td class="n">47</td><td><code>HiddenStaticConstant/SchwarzschildRulers</code></td><td><span class="pill mov">MOVED</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/SchwarzschildRulers.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/SchwarzschildRulers.lean">.lean</a></td><td class="n">0</td><td class="n">0</td><td class="n">2</td><td class="n">2</td></tr>
+<tr><td class="n">48</td><td><code>HiddenStaticConstant/StaticConstant</code></td><td><span class="pill mov">MOVED</span></td><td><a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/StaticConstant.md">.md</a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/StaticConstant.lean">.lean</a></td><td class="n">0</td><td class="n">0</td><td class="n">5</td><td class="n">1</td></tr>
+</table>
+
+<h3 id="s5-3">5.3 What is owed, and the plan to close each</h3>
+<p>None of these is written now: the author has held every proof until all the articles are built. Each item names its holder and the step that closes it. The rows that wait on a proof are also in <a class="wc" href="OPEN_PROOFS.json"><code>OPEN_PROOFS.json</code></a>.</p>
+
+<h4 id="a1">a1 · The 95 links that read "Lean proof to come"</h4>
+<p>They stand in 16 pages (12 MOVED and 4 others) and point to 6 files, every one of which now exists:</p>
+<table class="idx" id="t-tocome">
+<tr><th>The file a link names</th><th class="n">Links</th><th>The file at the tag</th><th>The statement each link promised</th></tr>
+<tr><td><a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Clock.lean"><code>Proofs/General/Clock.lean</code></a></td><td class="n">26</td><td>exists</td><td>not yet read, link by link (a1)</td></tr>
+<tr><td><a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/DoesNotImply.lean"><code>Proofs/General/DoesNotImply.lean</code></a></td><td class="n">22</td><td>exists</td><td>not yet read, link by link (a1)</td></tr>
+<tr><td><a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Source.lean"><code>Proofs/General/Source.lean</code></a></td><td class="n">22</td><td>exists</td><td>not yet read, link by link (a1)</td></tr>
+<tr><td><a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/FieldEquations.lean"><code>Proofs/General/FieldEquations.lean</code></a></td><td class="n">16</td><td>exists</td><td>not yet read, link by link (a1)</td></tr>
+<tr><td><a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean"><code>Proofs/General/AtOnce.lean</code></a></td><td class="n">7</td><td>exists</td><td>not yet read, link by link (a1)</td></tr>
+<tr><td><a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Scale.lean"><code>Proofs/General/Scale.lean</code></a></td><td class="n">2</td><td>exists</td><td>not yet read, link by link (a1)</td></tr>
+</table>
+<p class="small">The pages holding them, with the number of links on each: <a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/ConservationDoesNotImplyEinstein.md"><code>ConservationDoesNotImplyEinstein.md</code></a> (15), <a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/EinsteinCorrected.md"><code>EinsteinCorrected.md</code></a> (4), <a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/FieldEquations/TwoBodyCount.md"><code>TwoBodyCount.md</code></a> (11), <a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/GRConservation.md"><code>GRConservation.md</code></a> (3), <a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/GRConservationLong.md"><code>GRConservationLong.md</code></a> (10), <a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/GRConservationQuadrupole.md"><code>GRConservationQuadrupole.md</code></a> (3), <a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Clock.md"><code>Clock.md</code></a> (1), <a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/Basic.md"><code>Basic.md</code></a> (6), <a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/CountFromConservation.md"><code>CountFromConservation.md</code></a> (1), <a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/CountPower.md"><code>CountPower.md</code></a> (11), <a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/Damage.md"><code>Damage.md</code></a> (11), <a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/FunctionPutBack.md"><code>FunctionPutBack.md</code></a> (4), <a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/InverseSquare.md"><code>InverseSquare.md</code></a> (5), <a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/Schwarzschild.md"><code>Schwarzschild.md</code></a> (7), <a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/SchwarzschildRulers.md"><code>SchwarzschildRulers.md</code></a> (2), <a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/StaticConstant.md"><code>StaticConstant.md</code></a> (1).</p>
+<p><b>Plan.</b> Read each link against its file: where the file now holds the statement the link promised, the link names that theorem and its line; where it does not, the link stays and names the statement still to come. Holder: this entry, for the relativity pages (the content is general relativity). The folder's README already says: "The links on the moved pages will be fixed for good in an audit after all the pages are built."</p>
+
+<h4 id="a2">a2 · Pages for the 26 files of <code>Proofs/</code> without one</h4>
+<table class="idx" id="t-owed-proofs">
+<tr><th>Folder</th><th class="n">Files</th><th>The Lean files with no page</th><th>Plan</th></tr>
+<tr><td><code>Proofs/CausalBoundary/</code></td><td class="n">1</td><td><a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/CausalBoundary/SpeedCeiling.lean"><code>SpeedCeiling.lean</code></a></td><td>a2: its gate verdict first; GENERAL page or MOVED page</td></tr>
+<tr><td><code>Proofs/FieldEquations/</code></td><td class="n">5</td><td><a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/FieldEquations/BeyondL.lean"><code>BeyondL.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/FieldEquations/CurvatureForm.lean"><code>CurvatureForm.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/FieldEquations/Moving.lean"><code>Moving.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/FieldEquations/OneBody.lean"><code>OneBody.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/FieldEquations/SeveralBodies.lean"><code>SeveralBodies.lean</code></a></td><td>a2: its gate verdict first; GENERAL page or MOVED page</td></tr>
+<tr><td><code>Proofs/Frames/</code></td><td class="n">3</td><td><a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Frames/FrameSize.lean"><code>FrameSize.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Frames/FrameSizeND.lean"><code>FrameSizeND.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Frames/GlobalForms.lean"><code>GlobalForms.lean</code></a></td><td>a2: its gate verdict first; GENERAL page or MOVED page</td></tr>
+<tr><td><code>Proofs/</code></td><td class="n">2</td><td><a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/GRConservationValues.lean"><code>GRConservationValues.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Spine.lean"><code>Spine.lean</code></a></td><td>a2: its gate verdict first; GENERAL page or MOVED page</td></tr>
+<tr><td><code>Proofs/General/</code></td><td class="n">6</td><td><a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Base.lean"><code>Base.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/PastZero.lean"><code>PastZero.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/PastZero2.lean"><code>PastZero2.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/PastZero3.lean"><code>PastZero3.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/PastZero4.lean"><code>PastZero4.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/PastZero5.lean"><code>PastZero5.lean</code></a></td><td>a2: its gate verdict first; GENERAL page or MOVED page</td></tr>
+<tr><td><code>Proofs/Math/</code></td><td class="n">5</td><td><a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Math/B10_LevelSet.lean"><code>B10_LevelSet.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Math/GL1_Fourier.lean"><code>GL1_Fourier.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Math/GL2_Curves.lean"><code>GL2_Curves.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Math/GL3_Periodic.lean"><code>GL3_Periodic.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Math/GL5_Kernels.lean"><code>GL5_Kernels.lean</code></a></td><td>a2: its gate verdict first; GENERAL page or MOVED page</td></tr>
+<tr><td><code>Proofs/Odds/</code></td><td class="n">2</td><td><a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean"><code>CurvedOdds.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/OddsForm.lean"><code>OddsForm.lean</code></a></td><td>a2: its gate verdict first; GENERAL page or MOVED page</td></tr>
+<tr><td><code>Proofs/SR/</code></td><td class="n">2</td><td><a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/SR/FromConservation.lean"><code>FromConservation.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/SR/LightInertia.lean"><code>LightInertia.lean</code></a></td><td>a2: its gate verdict first; GENERAL page or MOVED page</td></tr>
+</table>
+<p><b>Plan.</b> First the files that are GENERAL by the proof gate; a file that is not general gets a MOVED page with its table, as the 13 do. Each waits on its gate verdict (<a class="wc" href="../lib-functions/SPEC.md"><code>lib-functions</code></a> T.5) and on the minimum-chain audit of the proof batch (a file none of whose results a claim needs gets no page, G9). Holder: this entry (general relativity).</p>
+
+<h4 id="a3">a3 · The 30 files of <code>Gemini/</code></h4>
+<table class="idx" id="t-owed-gemini">
+<tr><th>Folder</th><th class="n">Files</th><th>The Lean files with no page</th><th>Plan</th></tr>
+<tr><td><code>Gemini/A/</code></td><td class="n">21</td><td><a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/A/Agreement.lean"><code>Agreement.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/A/Curv.lean"><code>Curv.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/A/CurvExterior.lean"><code>CurvExterior.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/A/CurvStatic.lean"><code>CurvStatic.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/A/Defs.lean"><code>Defs.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/A/GRClosure.lean"><code>GRClosure.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/A/GRCurv.lean"><code>GRCurv.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/A/GRCurv2.lean"><code>GRCurv2.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/A/GRCurvFLRW.lean"><code>GRCurvFLRW.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/A/Lemmas.lean"><code>Lemmas.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/A/Numbers.lean"><code>Numbers.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/A/Relay.lean"><code>Relay.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/A/RelayLead.lean"><code>RelayLead.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/A/SameT.lean"><code>SameT.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/A/Targets.lean"><code>Targets.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/A/WaveCore.lean"><code>WaveCore.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/A/WorkIntegral.lean"><code>WorkIntegral.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/A/WorkIntegralCurv.lean"><code>WorkIntegralCurv.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/A/WorkIntegralKretschmann.lean"><code>WorkIntegralKretschmann.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/A/WorkIntegralNum.lean"><code>WorkIntegralNum.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/A/WorkIntegralStatic.lean"><code>WorkIntegralStatic.lean</code></a></td><td>a3: after the gate audit and B10</td></tr>
+<tr><td><code>Gemini/B/</code></td><td class="n">8</td><td><a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/B/BornExponent.lean"><code>BornExponent.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/B/Coverage.lean"><code>Coverage.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/B/Data.lean"><code>Data.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/B/JointMetric.lean"><code>JointMetric.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/B/OverlapCurved.lean"><code>OverlapCurved.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/B/OverlapCurvedTargets.lean"><code>OverlapCurvedTargets.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/B/Reconstruction.lean"><code>Reconstruction.lean</code></a> · <a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/B/Targets.lean"><code>Targets.lean</code></a></td><td>a3: after the gate audit and B10</td></tr>
+<tr><td><code>Gemini/</code></td><td class="n">1</td><td><a class="lf" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Gemini/Basic.lean"><code>Basic.lean</code></a></td><td>a3: after the gate audit and B10</td></tr>
+</table>
+<p><b>Plan.</b> These are the proof blocks of the earlier manuscript. After their gate audit (<a class="wc" href="../lib-lean/SPEC.md"><code>lib-lean</code></a> a9) and the author's answer to B10 (its default: "hints only; no move until you answer"), the same choice as a2.</p>
+
+<h4 id="a4">a4 · Named results with no section of their own</h4>
+<p><code>plan/PROOFS.json</code> marks a physics section as present for 226 declarations of the relativity Lean and absent for 2,113 (theorems, lemmas and goals, the helpers among them), and absent for all 2,259 of the other Lean root. By R24 a lemma is a step of its result's section, so the owed list holds named results only. Six GENERAL statements are named for this entry in <code>plan/LISTS.md</code>; each lost its section when its page moved, and each still has its own row in its moved page's table. Read today:</p>
+<table class="idx" id="t-six">
+<tr><th style="width:24%">Lean name, file, line</th><th>Called in the Lean (the theorem around each use)</th><th>Where the pages cite it</th><th>Gate in <code>plan/PROOFS.json</code>; first verdict</th><th>Reading, for the batch's audit</th></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/ConservationDoesNotImplyEinstein.lean#L431"><code>covDiv_zero</code></a><br><span class="small">ConservationDoesNotImplyEinstein.lean, line 431</span></td><td><code>conservation_and_bianchi_do_not_imply_einstein</code> (ConservationDoesNotImplyEinstein.lean:457); <code>conservation_and_bianchi_do_not_imply_einstein_lambda</code> (ConservationDoesNotImplyEinstein.lean:514); <code>conservation_and_bianchi_do_not_imply_einstein_lorentzian</code> (ConservationDoesNotImplyEinstein.lean:526); <code>continued_source_zero</code> (GRConservation.lean:995); <code>grConserves_zero_iff</code> (GRConservationValues.lean:92); <code>gr_conservation_passes_for_every_power</code> (GRConservationLong.lean:435); <code>kappa_zero_refutes_class</code> (General/DoesNotImply.lean:864); <code>kappa_zero_refutes_class_lorentzian</code> (General/DoesNotImply.lean:879)</td><td>ConservationDoesNotImplyEinstein.md (table row); General/DoesNotImply.md (step of section kappa_zero_refutes_class)</td><td>GENERAL; GENERAL CANDIDATE: every metric on the coordinates</td><td>Stands as step 2 of the section <code>kappa_zero_refutes_class</code> (DoesNotImply.md), the GENERAL theorem that calls it; a section of its own waits on KP4.</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/ConservationDoesNotImplyEinstein.lean#L436"><code>lower_zero</code></a><br><span class="small">ConservationDoesNotImplyEinstein.lean, line 436</span></td><td><code>conservation_and_bianchi_do_not_imply_einstein</code> (ConservationDoesNotImplyEinstein.lean:458); <code>conservation_and_bianchi_do_not_imply_einstein_lambda</code> (ConservationDoesNotImplyEinstein.lean:515); <code>conservation_and_bianchi_do_not_imply_einstein_lorentzian</code> (ConservationDoesNotImplyEinstein.lean:527); <code>continued_source_zero</code> (GRConservation.lean:994); <code>einstein_fails_at_every_point</code> (ConservationDoesNotImplyEinstein.lean:471); <code>grConserves_zero_iff</code> (GRConservationValues.lean:89, 91); <code>gr_conservation_passes_for_every_power</code> (GRConservationLong.lean:434); <code>kappa_zero_refutes_class</code> (General/DoesNotImply.lean:867); <code>kappa_zero_refutes_class_lorentzian</code> (General/DoesNotImply.lean:882); <code>ricci_zero_of_vacuum</code> (GRConservationLong.lean:352)</td><td>ConservationDoesNotImplyEinstein.md (table row); General/DoesNotImply.md (step of section kappa_zero_refutes_class)</td><td>GENERAL; GENERAL CANDIDATE</td><td>Stands as step 4 of the same section; a section of its own waits on KP4.</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/GRConservationLong.lean#L305"><code>einstein_zero_of_ricci_zero</code></a><br><span class="small">GRConservationLong.lean, line 305</span></td><td><code>gr_conservation_passes_for_every_power</code> (GRConservationLong.lean:433)</td><td>GRConservationLong.md (table row)</td><td>GENERAL; GENERAL CANDIDATE</td><td>One use, inside a result of a MOVED page; no document read cites it. Whether a claim needs it: the batch's audit (G7, G9).</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/GRConservationLong.lean#L311"><code>grSource_zero_of_ricci_zero</code></a><br><span class="small">GRConservationLong.lean, line 311</span></td><td><code>gr_conservation_passes_for_every_power</code> (GRConservationLong.lean:445)</td><td>GRConservationLong.md (table row)</td><td>GENERAL; GENERAL CANDIDATE</td><td>As the row above.</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/Schwarzschild.lean#L169"><code>one_scale_loophole</code></a><br><span class="small">HiddenStaticConstant/Schwarzschild.lean, line 169</span></td><td>none</td><td>HiddenStaticConstant/Schwarzschild.md (table row)</td><td>GENERAL; READ</td><td>No caller in the Lean, no step on a page, no citation in a document read. Whether a claim needs it: the batch's audit.</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/StaticConstant.lean#L79"><code>static_constant_missing_share</code></a><br><span class="small">HiddenStaticConstant/StaticConstant.lean, line 79</span></td><td>none</td><td>HiddenStaticConstant/StaticConstant.md (table row)</td><td>GENERAL; NOT GENERAL</td><td>As the row above; and two holders read its generality differently (KP9).</td></tr>
+</table>
+<p>One more named result with no section of its own, not among the six because its row in <code>plan/PROOFS.json</code> does not name this entry: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/FieldEquations/SameClock.lean#L126"><code>clock_one_iff_fdr_integral_to_infinity_zero</code></a> (its docstring: with the clock step, f &gt; 0, the integrand continuous from <i>a</i> outward and f → 1 out to infinite distance along the path, "the clock at the place <code>a</code> runs at the rate of the observer at infinite distance, <code>f(a) = 1</code>, exactly when the integral of f · dr from <code>a</code> out to infinite distance is zero"; GENERAL; tied in <code>plan/PROOFS.json</code> to four documents and to <code>lib-functions</code>), on <a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/FieldEquations/SameClock.md"><code>SameClock.md</code></a> (picture P1). So the six are a lower bound: the full list waits on one reading of "named result" (finding KP4) and card P-P1.</p>
+<p><b>Plan.</b> For each: the minimum-chain audit of the batch gives its verdict (a section of its own, a step of the section that calls it, or not needed); then its section on a staying page, after the hold. Holder: this entry (general relativity).</p>
+
+<h4 id="a5">a5 · Pages for the Lean of the internal spaces, the Collapse, the forces and the particles</h4>
+<p>None of the 149 public files of <code>particle-reconstruction-lean-proofs</code> has a page, nor any of the modules not yet public. <b>Plan.</b> A page for each file as its holder's independent review and its corrections are done, in the order of <code>plan/BUILD_ORDER.md</code>, at the path of Section 7.1, item 3; only the files whose results the smallest set needs (G9). Holder: each document's step T6, by the division of work in <code>CODEX_CLAUDE_DIVISION.md</code> (P7), with one check of each page.</p>
+
+<h4 id="a6">a6 · The Lean the documents of the theory build will add</h4>
+<p><b>Plan.</b> One step T6 for each document, after its Lean's independent review and its one round of corrections (Section 7.1). Holder: each document.</p>
+
+<h4 id="a7">a7 · Card P-P1</h4>
+<p><b>Plan.</b> The program of Section 4, written by the division of work (P7: software), then run; its test is this section. Holder: this entry.</p>
+
+<h4 id="a8">a8 · The readmes</h4>
+<p><b>Plan.</b> The repository README's sentence "The folders here are the folders of the repository lean-proofs" is widened when the second project folder is added, and each new folder gets its readme pointing to the requirements (R25). Holder: this entry, at that release.</p>
+</section>
+
+<section id="s6">
+<h2>6. Definitions</h2>
+<table>
+<tr><th>Term</th><th>As this entry uses it</th></tr>
+<tr><td>Physics proof</td><td>The derivation behind one Lean proof, written the way a physicist would write it, in the six parts of picture P2. Not load bearing.</td></tr>
+<tr><td>Page</td><td>The Markdown file of <code>physics-proofs</code> at the path of one Lean file, holding the physics proofs of that file's named results.</td></tr>
+<tr><td>Section</td><td>The part of a page headed by one named result's Lean name, linked to its line at the release tag.</td></tr>
+<tr><td>Named result</td><td>Read today in two ways, not yet made one (finding KP4): by card P-P1, a theorem with a row in <code>lib-functions</code> or a docstring of its own; by R24 and the proof gate (G9), a proof of the smallest set, its lemmas being steps.</td></tr>
+<tr><td>Step</td><td>A lemma that serves a named result: written as a numbered step inside that result's section, linked to its line, with no section of its own.</td></tr>
+<tr><td>Not load bearing</td><td>Nothing rests on it: the Lean proof carries the result. Where a page and its Lean differ, the Lean leads and the page is corrected.</td></tr>
+<tr><td><span class="pill gen">GENERAL</span> page</td><td>A page whose sections derive general results, each for the whole class its claim is about (the proof gate, G3); a section on a result for a specific case links the general proof.</td></tr>
+<tr><td><span class="pill ins">INSTANCE</span> page</td><td>The page of a Lean file of instances: it opens with "an instance of" and links the general page; each of its sections is a substitution into a general result.</td></tr>
+<tr><td><span class="pill mov">MOVED</span> page</td><td>The page of a Lean file that is not general: it keeps its address and holds a table from each old result to its general proof, or to "Lean proof to come" with the file it will have.</td></tr>
+<tr><td><span class="pill owe">owed</span></td><td>A Lean file of the smallest set with no page, or a named result with no section.</td></tr>
+<tr><td>"Lean proof to come"</td><td>A link on a page to the Lean file that will hold the general proof of an old result.</td></tr>
+<tr><td>Project folder</td><td>A top folder of both repositories, the same name on each: today <code>general-relativity</code> only.</td></tr>
+<tr><td>Release tag</td><td>One tag name set on both repositories in the same release (today <code>gr-site-v2.22.0</code> to <code>gr-site-v2.26.0</code>); every line link is pinned to it.</td></tr>
+<tr><td>The smallest set</td><td>The Lean proofs that carry the documents' claims and that pass the proof gate's ten tests (G1 to G10); a physics proof is written for these only (G9).</td></tr>
+</table>
+</section>
+
+<section id="s7">
+<h2>7. Everything else</h2>
+
+<div class="blk" id="s7-1">
+<h3>7.1 How the physics proofs of new Lean join the repository</h3>
+<ol>
+<li><b>When.</b> After the Lean file's independent review (T5) and its one round of corrections, so that the statement the page derives is the one published; never before the statement is frozen (T3). Pages for published general statements that will not change could be written at once; today every proof waits on the author's hold until all the articles are built.</li>
+<li><b>Who.</b> Step T6 of the document that holds the Lean, by the division of work in <code>CODEX_CLAUDE_DIVISION.md</code> (P7: <code>Codex</code> where the content is not general relativity and goes against no textbook physics, Claude otherwise), with one check by Claude of each page so written.</li>
+<li><b>Where.</b> At the Lean file's own path, with <code>.md</code> for <code>.lean</code>. The relativity Lean: <code>physics-proofs/general-relativity/</code>. The Lean of the internal spaces, the Collapse, the forces and the particles, published in <code>particle-reconstruction-lean-proofs</code>: by the author's layout of 3 December 2026 for the relativity repository (<code>general-relativity-lean-proofs</code> became <code>lean-proofs/general-relativity/</code> and <code>physics-proofs/general-relativity/</code>), the reading is <code>physics-proofs/particle-reconstruction/</code> with the Lean repository's own paths below it; that folder is to be confirmed before the first such page is published (finding KP3), and if the author's answer to B10 moves that Lean into <code>lean-proofs</code>, the pages move with it. The pages are written either way; only their folder waits.</li>
+<li><b>With what.</b> Each new folder has a readme pointing to the requirements (R25) and a row in its project folder's README table for each page; the Lean folder's readme links each file to its page.</li>
+<li><b>Release.</b> In the same release as its Lean file, under the same tag name on both repositories (as <code>gr-site-v2.22.0</code> to <code>gr-site-v2.26.0</code> are today); each section's line link pinned to that tag.</li>
+<li><b>Not published beside the Lean.</b> The working reports and derivation files a page is written from: for readers of the Lean, the page takes their place (2.2). The working copies of the documents are a separate matter: they are public, in progress, in the index repository (3.2).</li>
+</ol>
+</div>
+
+<div class="blk" id="s7-2">
+<h3>7.2 Worked examples and toy calculations</h3>
+<p>A page adds no worked example beyond the instance files its Lean already holds. The author (3 December 2026): “My expectation is we will ONLY include specific toy calculations of worked examples once the thoery is completed.” A toy calculation inside a counterexample stays in its box, marked not load bearing, as on the published page <a class="pp" href="https://github.com/ChrisBergstromBeamish/physics-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/WorkedFall.md"><code>WorkedFall.md</code></a>. This entry carries none.</p>
+</div>
+
+<div class="blk" id="s7-3">
+<h3>7.3 What is not yet understood, and what waits</h3>
+<p>No statement of physics is on this page, so no statement of physics is open here. What waits:</p>
+<ul>
+<li><b>The folder of the pages for the Lean of Parts II to VIII</b> waits on the author's question B10, with him (where that Lean lives, and whether its physics proofs go to <code>physics-proofs</code>; default "hints only; no move until you answer"); and B4 (where the new documents live) bears on the documents' links to the pages, not on the pages. Both are in full in <a class="wc" href="../../plan/04_QUESTIONS_FOR_CHRIS.md"><code>plan/04_QUESTIONS_FOR_CHRIS.md</code></a>.</li>
+<li><b>One reading of "named result"</b> (finding KP4): until it is one, the owed list of a4 is a lower bound.</li>
+<li><b>One gate verdict read two ways:</b> for <code>static_constant_missing_share</code>, the first verdict in <code>LEAN_GENERALITY_VERDICTS.md</code> (3 December, "Every verdict is to be confirmed by reading") reads NOT GENERAL, while its moved page's row reads "General (algebra at any place where f ≠ 0)", which <code>plan/PROOFS.json</code> takes as its gate. Both holders are cited; neither is chosen here (finding KP9).</li>
+</ul>
+</div>
+
+<div class="blk" id="s7-4">
+<h3>7.4 Premise table and law list</h3>
+<table>
+<tr><th>#</th><th>Premise</th><th>Label</th><th>Where it is on file</th><th>Could Granularity or the Collapse carry it?</th></tr>
+<tr><td>P1</td><td>Each Lean proof of the smallest set has one physics proof, bare bones; a lemma is a step of its result's section</td><td><span class="label">HINT</span></td><td>the author's words of 2.1; the proof gate, point 7 and G9; R24</td><td>No: a decision on the library's form, not a statement of physics; nothing of either object is needed</td></tr>
+<tr><td>P2</td><td>A physics proof is not load bearing; where it differs from its Lean, the Lean leads</td><td><span class="label">HINT</span> and <span class="label">EXPLANATION</span></td><td>the author's "NOT load bearing" (2.1); the README's sentence (2.4)</td><td>No, as P1</td></tr>
+<tr><td>P3</td><td>The page sits at its Lean file's path; only the repository and the ending differ</td><td><span class="label">HINT</span></td><td>the author's words of 2.1 and 2.3</td><td>No, as P1</td></tr>
+<tr><td>P4</td><td>For readers, the physics proofs take the place of the working reports</td><td><span class="label">HINT</span></td><td>the author's words of 2.2</td><td>No, as P1</td></tr>
+<tr><td>P5</td><td>The six parts of a section</td><td><span class="label">EXPLANATION</span></td><td>the README's form, and the sample page the author asked to see. The author (3 December 2026): “The layout is good.”</td><td>No, as P1</td></tr>
+<tr><td>P6</td><td>A page whose Lean is not general moves, keeps its address and links the general proof</td><td><span class="label">HINT</span></td><td>the author's words of 2.5; R10</td><td>No, as P1</td></tr>
+<tr><td>P7</td><td>A page is written after its Lean's review and one round of corrections</td><td><span class="label">UNTRACED</span></td><td>the order of the step briefs (T5, then T6), taken from the author's software workflow; not traced here to words of his that place it</td><td>No, as P1</td></tr>
+<tr><td>P8</td><td>No proof of any kind is written until all the articles are built</td><td><span class="label">HINT</span></td><td>The author (6 December 2026): “Let's hold off on any proofs until all waves are built.”</td><td>No: a decision of timing</td></tr>
+</table>
+<p><b>Law list:</b> none. No law of physics is used, stated or implied by this entry. <b>Unreviewed laws and imports it rests on:</b> none.</p>
+</div>
+
+<div class="blk" id="s7-5">
+<h3>7.5 Findings for the project manager</h3>
+<ol>
+<li id="kp1"><b>KP1.</b> The plan's "109 links … to files that now exist" in 13 MOVED pages reads today 95 links in 16 pages (12 MOVED and 4 others; one MOVED page, <code>AgreementIsNotConfirmation</code>, has none).</li>
+<li id="kp2"><b>KP2.</b> The plan's "34 pages, 21 GENERAL and 13 MOVED" reads today 48 pages: 28 GENERAL, 7 INSTANCE, 13 MOVED.</li>
+<li id="kp3"><b>KP3.</b> The folder <code>physics-proofs/particle-reconstruction/</code> (7.1, item 3) is read from the author's layout of 3 December; to be confirmed before the first such page is published.</li>
+<li id="kp4"><b>KP4.</b> <code>plan/PROOFS.json</code> marks helper lemmas and definitions as owed, and card P-P1's "a docstring of its own" would make some steps named results: <code>covDiv_zero</code> and <code>lower_zero</code> have docstrings of their own and already stand as steps 2 and 4 of the section <code>kappa_zero_refutes_class</code>, the GENERAL theorem that calls them (a4). One reading of "named result" is owed, for P-P1 and for the programs that make the plan's lists.</li>
+<li id="kp5"><b>KP5.</b> The plan's wait for this entry, "LEAN-W3's hand-back and REV-14 for the new files", is met on file; later files wait on their own reviews.</li>
+<li id="kp6"><b>KP6.</b> The folder README's "163 general physics proofs stand, in 28 pages" is not reproduced by a reading of headings: the 28 GENERAL pages hold 187 sections headed by a Lean name, 16 of which open "This result covered a specific case"; <code>plan/PROOFS.json</code>'s 226 present marks are 187 + 39. The README's 163 was 149 at <code>gr-site-v2.24.0</code> plus the 14 sections of <code>Beyond.md</code>; its own method is not written down. P-P1's reading settles it.</li>
+<li id="kp7"><b>KP7.</b> Two README sentences say more than today's reading: <code>physics-proofs</code>' "One physics proof for each Lean proof, one folder for each project." and <code>lean-proofs</code>' "Each Lean proof has a physics proof" (R24 and G9 say "of the smallest set"; 56 files have no page). And one says less: <code>physics-proofs</code>' "The state of every page, GENERAL or MOVED, is in the table" names two of the table's three states. For the next release; nothing published changes here (7.6).</li>
+<li id="kp8"><b>KP8.</b> The SPEC's T.3, item 6 ("Not published: the working reports and derivation files … (<code>docs\*\derive\</code>, <code>reviews\</code>)") reads today as "not published beside the Lean": since the author's word of 6 December the index repository, working copies included, is public in progress (3.2, 7.1).</li>
+<li id="kp9"><b>KP9.</b> <code>static_constant_missing_share</code>: two holders read its generality differently (7.3); the minimum-chain audit of the batch reads it once. Neither it nor <code>one_scale_loophole</code> has a caller in the Lean, a step on any page, or a citation in any document read (a4).</li>
+</ol>
+</div>
+
+<div class="blk" id="s7-6">
+<h3>7.6 Rebuilt from the earlier form</h3>
+<p>The earlier form of this entry is the repository itself: its README and the README of <code>general-relativity</code>, at <code>gr-site-v2.26.0</code>. Carried unchanged: "A physics proof is NOT load bearing. The Lean proof carries the result … Where the two differ, the Lean proof leads." (2.4) and the six parts (P2). Places where the earlier form says more or less than today's carriers, for the next release (nothing published changes here): KP6, KP7. The plan's own earlier numbers: KP1, KP2.</p>
+</div>
+
+<div class="blk" id="s7-7">
+<h3>7.7 The open-proofs list and the objects</h3>
+<p><a class="wc" href="OPEN_PROOFS.json"><code>OPEN_PROOFS.json</code></a>: 12 rows, one for each physics proof or group of pages the index waits on (a2 to a6), each with what blocks it. <a class="wc" href="OBJECT_PROPERTIES.json"><code>OBJECT_PROPERTIES.json</code></a>: no row; the index needs no property of the Collapse, the Granularity or the Geometry, and states none.</p>
+</div>
+</section>
+
+<section id="appxA">
+<h2>Appendix A. Objections, and where this page answers each</h2>
+<table>
+<tr><th>#</th><th>Objection</th><th>Where it is answered</th></tr>
+<tr><td>A1</td><td>A proof that carries nothing is not worth writing.</td><td>2.1: it is written so that people and AI assistants can follow the logic and the physics, in the author's words; 2.2: for readers it takes the place of the working reports.</td></tr>
+<tr><td>A2</td><td>Where a page is missing, the result is not proved.</td><td>C3 and 3.4: the Lean proof carries the result; the page carries nothing. A missing page is listed as owed (5.3), never as a gap in the result.</td></tr>
+<tr><td>A3</td><td>A page could say more than its Lean, and be read as a result.</td><td>3.4: each hypothesis of the Lean is a line of "given", the result is the Lean's conclusion, neither weaker nor stronger; where the two differ, the Lean leads and the difference is a finding against the page.</td></tr>
+<tr><td>A4</td><td>Every lemma needs a section of its own.</td><td>3.1 and R24: a lemma is a step inside its result's section; finding KP4 for the one reading still owed.</td></tr>
+<tr><td>A5</td><td>A page whose Lean is not general should be deleted.</td><td>2.5 and 3.5: it keeps its address, so that no link breaks, and takes each old result to its general proof; the author's steps (a) to (c) scrub the specific Lean from the documents, and the moved page is where a reader is sent.</td></tr>
+<tr><td>A6</td><td>A page may fill a step with a textbook law, to be easier to read.</td><td>The block on established physics: such a step would be an IMPORT the Lean does not carry; it is a finding of the page's check, never a repair.</td></tr>
+<tr><td>A7</td><td>Worked examples would make the pages easier to follow.</td><td>7.2: none beyond the instance files the Lean already holds, until the theory is complete, in the author's words.</td></tr>
+</table>
+</section>
+
+<section id="appxB">
+<h2>Appendix B. What is shown and what is not yet shown</h2>
+<table>
+<tr><th>Shown (read from the files at the tags named in Section 5)</th><th>Not yet shown</th></tr>
+<tr><td>The numbers of C4: 104 Lean files, 48 pages (28, 7, 13), 56 files without a page, 95 "Lean proof to come" links in 16 pages.</td><td>Whether each of the 95 links' files now holds the statement the link promised (a1).</td></tr>
+<tr><td>Every page sits at the path of an existing Lean file; every file a "Lean proof to come" link names exists.</td><td>The full list of named results with no section (KP4; card P-P1). The six of a4 and <code>clock_one_iff_fdr_integral_to_infinity_zero</code> are a lower bound.</td></tr>
+<tr><td>Where the six statements of a4 are called in the Lean and cited on the pages.</td><td>The gate verdicts of the 26 files of <code>Proofs/</code> and the 30 of <code>Gemini/</code> without a page (a2, a3), and which of them the smallest set needs.</td></tr>
+<tr><td>No page stands beside the 149 public files of <code>particle-reconstruction-lean-proofs</code>.</td><td>The folder their pages will have (B10; KP3).</td></tr>
+<tr><td>—</td><td>The method behind the folder README's "163 general physics proofs" (KP6).</td></tr>
+</table>
+</section>
+
+<p class="small" id="foot">Working page of the index repository, first pass, 6 December 2026. Built by <code>tools/build.py</code> from <code>parts/</code> and the reading of <code>tools/read_index.py</code>; checked by <code>tools/check.py</code> and <code>tools/check_quotes.py</code>.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmology on the Conservation Laws, the List Proposed (cosmology-list, first pass)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#77756f;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#c9d2db;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf;
+  --plus:#2f5d8a; --minus:#b0412e; --zero:#6f6d67; --owed:#8a5a12;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+    --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a; --owed:#e6b86a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+  --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a; --owed:#e6b86a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+p{margin:0 0 14px}
+.art-top{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.art-index{font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin:0 0 10px}
+.art-title{font-size:27px;line-height:1.25;margin:0 0 14px;font-weight:700}
+.sub{color:var(--ink2);margin:0 0 22px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--open);background:var(--open-bg);border-radius:6px;padding:8px 12px;margin:0 0 22px}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:18px 22px 12px;font-size:17px;margin:0 0 14px}
+.claim p{margin:0 0 10px}
+ol.arg{margin:0 0 10px;padding-left:24px}
+ol.arg li{margin:0 0 8px}
+.m{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.scope{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:14px 0 6px;font-size:15px;color:var(--ink2)}
+dl.scope dt{font:600 12.5px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+dl.scope dd{margin:0}
+nav.art-toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px;font-size:15.5px;margin:28px 0 34px}
+nav.art-toc ol{margin:6px 0 0;padding-left:22px}
+nav.art-toc li{margin:2px 0}
+h2.art-h{display:block;font:700 25px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;color:var(--ink);border-top:3px solid var(--accent);padding-top:16px;margin:60px 0 6px}
+h2.art-h .sn{color:var(--accent);margin-right:10px}
+.art-lb{font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+h3{font:600 16.5px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:22px 0 8px;color:var(--ink)}
+.pt{display:grid;grid-template-columns:50px 1fr;gap:4px 12px;margin:0 0 16px}
+.pt .k{font:700 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent)}
+.pt h3{margin:0 0 4px}
+.pt p{margin:0 0 8px}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px 8px;margin:0 0 20px}
+.blk>h3{margin:0 0 10px;font-size:17px}
+.blk>h3 .k{color:var(--accent);margin-right:8px}
+.lbl{font-size:15px;color:var(--ink2);margin:0 0 10px}
+.label{font:600 11.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 5px;white-space:nowrap}
+.owed{color:var(--owed);font-weight:600}
+h2.dep{font:700 22px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;color:var(--ink);display:block;margin:34px 0 6px;border-top:3px solid var(--minus);padding-top:14px}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 16px 4px;margin:0 0 14px}
+.e>h3{margin:0 0 8px;font-size:16.5px}
+.e>h3 .k{color:var(--minus);margin-right:8px}
+dl.e5{display:grid;grid-template-columns:170px 1fr;gap:6px 14px;margin:0 0 8px;font-size:15.5px}
+dl.e5 dt{font:600 12.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted)}
+dl.e5 dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0 0 18px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:600 12px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+.wrap{overflow-x:auto}
+.io{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;margin:0 0 10px;font-size:15.5px}
+.io>dt{font:600 12.5px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.io>dd{margin:0;min-width:0}
+ol.pc{font:14px/1.55 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px 10px 38px;margin:4px 0 14px;overflow-x:auto}
+ol.pc li{margin:0 0 3px}
+code{font:13.5px ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;overflow-wrap:anywhere}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px 6px;min-width:0;margin:0 0 16px}
+.card h3{margin:0 0 6px;overflow-wrap:anywhere;font:600 14.5px/1.4 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+.card .gl{font-size:14.5px;color:var(--ink2);margin:0 0 6px}
+.card .cp{margin:0 0 8px;font-size:14.5px;overflow-wrap:anywhere}
+pre.src{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 6px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font:12.5px/1.45 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+ul.plain{padding-left:20px;margin:0 0 14px}
+ul.plain li{margin:0 0 8px}
+ol.steps{padding-left:28px;margin:0 0 14px}
+ol.steps li{margin:0 0 8px}
+p.obj{font-style:italic;margin:0 0 4px}
+.ans{margin:0 0 16px;font-size:15.5px}
+.pill{display:inline-block;font:600 11.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.pill.fixed{color:var(--fixed);background:var(--fixed-bg)}
+.pill.open{color:var(--open);background:var(--open-bg)}
+.note{font-size:15px;color:var(--ink2)}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+/* drawing classes */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:11.5px;opacity:.85}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1;fill:none}
+.ink{stroke:var(--ink);fill:none;stroke-width:1.4}
+.thin{stroke:var(--ink);fill:none;stroke-width:1}
+.dash{stroke:var(--owed);fill:none;stroke-width:1.6;stroke-dasharray:6 5}
+.box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.2}
+.boxo{fill:var(--open-bg);stroke:var(--owed);stroke-width:1.4;stroke-dasharray:6 4}
+.boxc{fill:var(--bg);stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3}
+.wp{fill:var(--plus);fill-opacity:.16;stroke:var(--plus);stroke-width:1.4}
+.wm{fill:var(--minus);fill-opacity:.16;stroke:var(--minus);stroke-width:1.4}
+.wr{fill:var(--accent);fill-opacity:.10;stroke:var(--accent);stroke-width:1.8}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-acc{fill:var(--accent)} .f-ink{fill:var(--ink)} .f-owed{fill:var(--owed)}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-acc{stroke:var(--accent)}
+.arr{stroke:var(--accent);stroke-width:2.4;fill:none;stroke-linecap:round}
+.arrp{stroke:var(--plus);stroke-width:2.4;fill:none;stroke-linecap:round}
+.arrm{stroke:var(--minus);stroke-width:2.4;fill:none;stroke-linecap:round}
+.arrk{stroke:var(--ink);stroke-width:2.6;fill:none;stroke-linecap:round}
+.band{fill:var(--fixed);fill-opacity:.14;stroke:var(--fixed);stroke-width:1;stroke-dasharray:4 3}
+.dot{fill:var(--accent)}
+.hollow{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.still{display:none}
+.tl{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.lt{stroke:var(--fixed);stroke-width:2.2;fill:none;stroke-dasharray:3 4}
+.lvl{stroke:var(--accent);stroke-width:1.6;fill:none}
+@media (prefers-reduced-motion: reduce){ .anim{display:none} .still{display:inline} }
+@media (max-width:640px){
+  .art-title{font-size:23px}
+  dl.scope,dl.e5,.io{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main>
+
+<p class="art-top">Part IX · Cosmology · <code>cosmology-list</code></p>
+<p class="art-index">Index entry: <b>69 onward.</b> <i>The list of documents is to be decided.</i></p>
+<h1 class="art-title" id="title">Cosmology on the Conservation Laws, the List Proposed: What Each Observer Registers, What Shifts It, Where It Starts, and What Acts Without Being Registered</h1>
+<p class="sub">What decides each entry of Part IX, what Part I already carries for cosmology, and the general statement each proposed document must derive. The list is the author's to decide: this page proposes it and decides nothing.</p>
+<p class="state" id="state">Working document, first pass, Sunday 6 December 2026. Built from the specification (<a href="SPEC.md">SPEC.md</a>) and from the pages, derivations and Lean it cites. Nothing is derived new here, and no proof of any kind is written: the author holds every proof until every article of the index is built. No review of this page and no edit round yet.</p>
+
+<div class="claim" id="claim">
+<p><b>The claim</b> (in words; not load bearing). Part IX would hold four documents, each calling the one before it: (1) what each observer registers: an edge at a finite value of the integral of f · dr, set by the quantum's own energy, each observer's own, and shared exactly where the integral of f · dr between observers is zero, even by observers who share a time; (2) what shifts every frequency and every duration an observer receives: one factor for each sender and receiver, with no filter of what is registered moving a line; (3) where what each observer registers starts, along every light path into the past, at a depth on the observer's own clock; (4) what every observer's law holds that no quantum it registers shows, set beside the observed accelerations. Each entry is proposed for a general statement that no published document carries. What it calls is carried today by Part I (Documents 3, 5, 6, 10 and 11) and by checked derivations that no document holds yet. Each entry names the premise of general relativity it touches, where that premise stops holding, and the observation that could decide. The page states what decides each entry; the author decides the list.</p>
+<p><b>Exactly</b> (load bearing; the labels are those of the carriers):</p>
+<ol class="arg">
+<li><a href="#p3-1">3.1</a> (the author's method, HINT; not physics) A Part IX document exists only for a general result that no published document carries (D1); it names the premise of general relativity it touches, where it stops holding and the observation that could decide (D2); only mathematics and raw observations are load bearing (D3); its title is the strongest statement its carriers hold (D4); each result has one holder (D5); the order is by what calls what (D6); the core statement comes first (D7).</li>
+<li><a href="#p3-2">3.2</a> (called; PROVED, public) For every arrangement every part of which is still, every observer P on a platform or in any motion and every place x: what P receives from x is the reading there times a power of the share s = exp(−W<sub>T</sub>(P, x)/C²)·D<sub>P</sub>/D<sub>O</sub>; P's own surface lies at a finite value of the integral of f · dr; on the registration statement D8, the edge of what P registers lies at W/C² = ln(E₀/ε) for a quantum of own energy E₀, the same for P and Q where the integral between them is zero and with no place in common where it is not; the surfaces of observers are the same for every amount exactly where that integral is zero; one fixed number is the amount in every member's law exactly where the integral between every members, the work that changes their motion included, is zero; every change acts at once.</li>
+<li><a href="#p3-3">3.3</a> (cited; checked; proved in scratch, not public) For clock rates that differ, one edge and one own floor exclude each other, whatever fixes the floors; members of a free family share its time T and have one edge exactly where the clock rates at their places are equal; the overlap route and the registration edge are one statement; the edge and the own surface coincide exactly where Λ<sub>x</sub>/R(x) = E<sub>cap</sub>/ε where they lie; the overlap alone gives a falling chance and never an edge.</li>
+<li><a href="#p3-4">3.4</a> (proposed; to derive: IX-1, <code>cosmo-registered-edge</code>) Statements (i) to (vi) of the edge of what each observer registers, in the general case, at every moment at which the share along the quantum's path is given.</li>
+<li><a href="#p3-5">3.5</a> (proposed: IX-2, <code>cosmo-shift</code>) ln(1/s) = W<sub>T</sub>(P, x)/C² + ln D<sub>O</sub> − ln D<sub>P</sub> for every frequency and the same factor for every duration (called); a filter t ≥ 0 moves no line (pure mathematics, to state); how that integral grows with distance in an arrangement whose parts move apart (to derive; it waits on the law each observer writes at every moment of an arrangement that changes).</li>
+<li><a href="#p3-6">3.6</a> (proposed: IX-3, <code>cosmo-earliest-registered</code>) The depth T*(P, E₀) on P's own clock at which E₀·s<sub>γ</sub> = ε along a light path into the past; under D8 the same start, as a set of sending places and moments, exactly where the integral of f · dr between observers is zero; their depths on their own clocks are equal, in addition, exactly when the light times from it to each of them are equal.</li>
+<li><a href="#p3-7">3.7</a> (proposed: IX-4, <code>cosmo-unregistered-amounts</code>) Every amount inside enters every observer's law as that observer reads it, whatever its quanta (called); an amount sends P no registered quantum exactly when every quantum it sends has E₀·s<sub>γ</sub> &lt; ε (from IX-1); a computation against the observed accelerations, each read in the observer's own units (to do).</li>
+<li><a href="#p3-8">3.8</a> Candidates on file that are not proposed, and where each is held.</li>
+<li><a href="#p3-9">3.9</a> Where each of the author's cosmology hints points, and its state on file (HINT; nothing rests on them).</li>
+</ol>
+</div>
+
+<dl class="scope" id="header">
+<dt>Requires</dt><dd>Axiom A3, items A3.1 to A3.4 (the amount of energy as each observer reads it; changes act at once); the registration statement D8 (HINT), held by Granularity and the Collapse; ε, the smallest transition, OBSERVED and used as the anchor (Planck's constant); 𝓜<sub>max</sub>, a DEFINITION; special relativity at a place, IMPORT reduced to its anchors.</dd>
+<dt>Already proved</dt><dd>Called, never proved again: Document 6, 3.6 (a) to (c); Document 10; Document 3's one fixed number; Document 5; Document 11 (<a href="#p3-2">3.2</a>, <a href="#s4-1">4.1</a>).</dd>
+<dt>Cited</dt><dd>Checked derivations in no published document yet: EDGE-CLOCK, OVERLAP-EDGE, COLLAPSE-DOMAIN, COSMO-CLOSURE (<a href="#p3-3">3.3</a>), held by <a class="wc" href="../unify-gravity/unify-gravity.html"><code>unify-gravity</code></a> where they have Lean.</dd>
+<dt>Proves here</dt><dd>Nothing. New general proofs 0, specific proofs 0, worked examples 0, toy calculations 0. The four proposed documents prove.</dd>
+<dt>Exports</dt><dd>The list proposed, the criteria D1 to D7 and the inventory, to <code>cosmo-registered-edge</code>, <code>cosmo-shift</code>, <code>cosmo-earliest-registered</code> and <code>cosmo-unregistered-amounts</code>; the deciding observations, to <code>lib-anchors</code> as constraints; the owed items, to <code>hk-gaps</code>.</dd>
+</dl>
+
+<nav class="art-toc"><b>Contents</b>
+<ol>
+<li><a href="#against">Exactly where this goes against established physics</a></li>
+<li><a href="#s1">1 · Introduction</a></li>
+<li><a href="#s2">2 · What the list proposes, point by point</a></li>
+<li><a href="#s3">3 · The mathematics of each point</a></li>
+<li><a href="#s4">4 · The Lean proof chain</a></li>
+<li><a href="#s5">5 · The Lean proofs: links, status, gaps and plans</a></li>
+<li><a href="#s6">6 · Definitions</a></li>
+<li><a href="#s7">7 · Everything else</a></li>
+<li><a href="#appxA">Appendix A · Objections, and where the page answers each</a></li>
+<li><a href="#appxB">Appendix B · What is shown and what is not yet shown</a></li>
+</ol>
+</nav>
+
+
+<h2 class="dep" id="against">Exactly where this goes against established physics</h2>
+<p class="lbl">One block for each point of the list that touches a premise of general relativity. Each states the premise as general relativity holds it (IMPORT, the comparison side), what the list says (the bridge first, then the extension), the mathematics on file that carries it, why the burden is on the premise, and the observation that would decide. Agreement with general relativity is never a result here. Each proposed document writes its own block after its derivation is finished; these blocks say only what is on file today. The author (3 December 2026), on comparing while deriving: "Don't even compare. If you do that, you might drift."</p>
+<p class="lbl">The step in focus is the merge: general relativity lays the same value over observers whose own values differ. In cosmology it takes the form of one bound, one beginning and one density laid over every member of a family that shares a time. Documents 10 and 11 carry their own blocks for the merge of causal boundaries and for what lies past the zero of the clock rate; they are called here, not restated.</p>
+
+<div class="e" id="E1"><h3><span class="k">E1</span>The same bound on what is received, for every member of a family that shares a time (IX-1 (iii))</h3><dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> Every comoving observer at a given cosmic time has the same surface bounding what it can receive: the same value is laid over every observer of the family.</dd>
+<dt>2. This document says</dt><dd>Bridge: members of a free family do share the family's time T; each member's own clock reads T. Extension: they share an edge of what they register exactly where the clock rates at their places are equal; elsewhere, with the floor ε the same number in every observer's own units, one edge and one own floor exclude each other.</dd>
+<dt>3. Our mathematics</dt><dd><code>free_family_edges</code> (Tm) and <code>clock_map</code> (X) (EDGE-CLOCK, checked; proved in scratch; <a href="#p3-3">3.3</a>); on a platform, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CausalBoundary.lean#L386">registration_edge_of_every_observer</a> (I1), (I2) (public).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The premise lays one bound over members whose clock rates differ. On file, for such observers one edge and one own floor exclude each other (<code>clock_map</code> (X)), and one fixed number is the amount in every member's law exactly where the integral of f · dr between every members, the work that changes their motion included, is zero (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Circumstances.lean#L419">fixed_amount_conserved_iff_fdr_zero</a>). Between members of a free family that integral is I = 2W, twice the integral between their places (still arrangements). The premise has to show that the integral is zero between the members, or say which it gives up: D8's floor, the same in every observer's own units, or each observer's own reading of the energy a quantum brings.</dd>
+<dt>5. What would decide</dt><dd>The smallest own energy that each observer registers, compared between observers at different clock rates: one number under D8; in inverse proportion to the clock rates under a merge (EDGE-CLOCK). No such pair of readings is on file.</dd>
+</dl></div>
+
+<div class="e" id="E2"><h3><span class="k">E2</span>What an observer can receive is limited by the paths of light alone (IX-1 (ii))</h3><dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> What an observer can receive from a place is limited only by the paths of light: a quantum of any own energy sent from inside the bounding surface can be received; no smallest transition enters.</dd>
+<dt>2. This document says</dt><dd>Bridge: the observer's own causal boundary holds no energy of any quantum (Document 6, 3.6 (b)). Extension: the edge of what it registers is a second surface, set for each quantum by its own energy, at W/C² = ln(E₀/ε); a quantum of larger own energy registers from deeper places.</dd>
+<dt>3. Our mathematics</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CausalBoundary.lean#L386">registration_edge_of_every_observer</a> (public), on D8 (HINT) with ε OBSERVED; <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CausalBoundary.lean#L678">own_length_surface_of_every_observer</a> (public).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The premise reads an observation of any own energy at any share of it. The smallest transition is observed (Planck's constant is its anchor); a premise with no floor has to say why a quantum whose energy in the observer's own units lies below the smallest transition is registered at all.</dd>
+<dt>5. What would decide</dt><dd>The largest redshift factor at which a quantum of identified own energy (a line) is registered, for lines of different own energy, at the same receiver. None is on file.</dd>
+</dl></div>
+
+<div class="e" id="E3"><h3><span class="k">E3</span>Nothing beyond the bounding surface acts on the observer (IX-1 (v))</h3><dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> Nothing beyond the surface that bounds what an observer can receive acts on it: the surface is a cut-off (compare Document 10's own block on its merge).</dd>
+<dt>2. This document says</dt><dd>Bridge: an edge exists for what is registered. Extension: the overlap alone falls with distance and never ends; an edge comes only with D8's threshold, and every amount inside a surface enters every observer's law whether or not it sends a registered quantum (IX-4).</dd>
+<dt>3. Our mathematics</dt><dd>COLLAPSE-DOMAIN (checked; no Lean): the overlap is positive at every finite separation, so it gives a falling chance and no edge; OE-3 <code>boundary_from_total_overlap</code> (OVERLAP-EDGE, checked; proved in scratch): with a threshold the overlap route and the registration edge are one statement.</dd>
+<dt>4. Why the burden is on the premise</dt><dd>A cut-off is a threshold. The premise holds one with no threshold named; on file, an edge without a threshold is not given by the mathematics.</dd>
+<dt>5. What would decide</dt><dd>None is named yet.</dd>
+</dl></div>
+
+<div class="e" id="E4"><h3><span class="k">E4</span>The shift of light from distant sources is the ratio of a scale factor (IX-2 (i))</h3><dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> The shift of light from distant sources is the ratio of one scale factor at reception and at emission, a(t<sub>r</sub>)/a(t<sub>e</sub>), on one cosmic time: a cause apart from motion and from clock rates.</dd>
+<dt>2. This document says</dt><dd>Bridge: every line of a spectrum is shifted by the same factor, and every duration by that factor too. Extension: the factor is one for each pair of sender and receiver, the exponential of the integral of f · dr between them with the motion's terms; where that factor is one ratio for every sender and receiver is not yet derived (c5).</dd>
+<dt>3. Our mathematics</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CausalBoundary.lean#L964">what_an_observer_receives</a> and <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CausalBoundary.lean#L1076">what_an_observer_receives_along_paths</a> (public; still arrangements, moving parts through the direction factors); the chain multiplies link by link (Document 10, 3.6).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The premise carries one time over every observer of the family; that is the merge, which holds for clock rates only where the integral of f · dr between the observers is zero (Document 10). Its scale factor is a further entry that the conservation laws, read by each observer, have not been shown to need.</dd>
+<dt>5. What would decide</dt><dd>One shift at every wavelength (CO-14) and durations stretched by the same factor (CO-10 to CO-13) are given by both and decide nothing. What would have to be computed: c5 set beside the redshift–distance rows CO-01 to CO-03 and CO-05, read without a model inside them (CO-04 and CO-25 carry one).</dd>
+</dl></div>
+
+<div class="e" id="E5"><h3><span class="k">E5</span>One density for every comoving observer (IX-2 (iii))</h3><dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> The same density for every comoving observer, homogeneous and isotropic, and Friedmann's equations from Einstein's with Λ (comparison side; Einstein's equations are never a premise here).</dd>
+<dt>2. This document says</dt><dd>Bridge: a family of observers with one time exists. Extension: one number is the amount in every member's law exactly where the integral of f · dr between every members is zero; whether it is zero between members of an arrangement whose parts move apart is not yet understood (c3, c5).</dd>
+<dt>3. Our mathematics</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Circumstances.lean#L419">fixed_amount_conserved_iff_fdr_zero</a> and <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Circumstances.lean#L194">conservedAmong_fixed_iff</a> (public).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The premise lays one density over the members; the conservation laws, as each member reads them, give one number only where the integral between them is zero. The premise has to show that it is zero there.</dd>
+<dt>5. What would decide</dt><dd>The holding accelerations and area radii read on platforms of different clock rate (Document 10's own block) in an arrangement whose parts move apart. None is on file.</dd>
+</dl></div>
+
+<div class="e" id="E6"><h3><span class="k">E6</span>A beginning of the whole universe at one cosmic time (IX-3)</h3><dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> The whole universe begins at one cosmic time, and every comoving observer has the same past boundary.</dd>
+<dt>2. This document says</dt><dd>Bridge: what an observer registers has a start in the past along every light path. Extension: the start of what each observer registers lies at its own depth on its own clock; under D8 observers share a start, as a set of sending places and moments, exactly where the integral of f · dr between them is zero, and their depths are equal, in addition, only where their light times from it are equal; every reading that gives every observer the same start gives up D8.</dd>
+<dt>3. Our mathematics</dt><dd><code>clock_map</code> (X) and <code>own_depth_reading</code> (O4) (EDGE-CLOCK, checked; proved in scratch); the COSMO-CLOSURE alarm: reading the start as each observer's depth on one shared time is the merge.</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The same past boundary for every observer is the same value laid over observers whose clock rates differ; on file that excludes one own floor for all of them.</dd>
+<dt>5. What would decide</dt><dd>The largest redshift factor at which an identified line is registered, compared between receivers at different clock rates. None is on file.</dd>
+</dl></div>
+
+<div class="e" id="E7"><h3><span class="k">E7</span>The amount of a galaxy is one number, and the missing acceleration needs a new kind of matter (IX-4)</h3><dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> The amount of energy of a galaxy or a cluster is one number for every observer (Einstein fixed his amount "für eine erste Näherung"), and the acceleration the seen matter does not give needs a kind of matter outside the known particles.</dd>
+<dt>2. This document says</dt><dd>Bridge: the accelerations of CO-20 to CO-24 are observed. Extension: every amount inside enters every observer's law as that observer reads it, 𝓜<sub>inside</sub>/f<sub>P</sub>, whether or not its quanta register; whether the registered amounts in each observer's own units, with the amounts that send no registered quantum, meet CO-20 to CO-24 is not computed.</dd>
+<dt>3. Our mathematics</dt><dd>Document 12: Mercury and Cassini exclude the one fixed number in every observer's law (published); A3.3 with <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Source.lean#L387">law_from_point_amount</a> (public); IX-1 (ii) for what is not registered.</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The first half of the premise is the one fixed number, which Document 12 excludes on two observations; the second half rests on it.</dd>
+<dt>5. What would decide</dt><dd>CO-20 to CO-24, each read in the observer's own units: the computation of IX-4 (iv). Every radius of those rows holds a distance read from the angle and the brightness received, labelled IMPORT until it is derived (<code>units-distance-velocity</code>, 3.8).</dd>
+</dl></div>
+
+
+<h2 class="art-h" id="s1"><span class="sn">1</span>Introduction</h2>
+<p class="art-lb">Not load bearing. The idea in plain words, with pictures; each picture adds no claim.</p>
+
+<p>Cosmology asks four questions of the whole: what can an observer see of it, what shifts the light it sees, where does what it sees begin, and what acts on it without being seen. On the conservation laws each of these questions has an observer in it. Part I showed that every observer reads the amount of energy in its own units, through its own clock rate, and that the clock rates of observers at different places are related by the integral of f · dr between them. It also showed where general relativity's habit of laying the same value over every observer holds: exactly where that integral is zero (Document 10 for the causal boundary, Document 3 for the amount of energy). Cosmology is where general relativity takes that step most widely. It gives every member of a family that shares a time one bound on what it can receive, one beginning and one density.</p>
+
+<p>This page does not do cosmology. It proposes the documents that will, and says what decides each one. The test is the author's: a document of Part IX exists only for a general result that no published document carries; a case of a published result is one sentence in a list of common specific cases. The author (3 December 2026): "We can create a list of common, specific cases. Each item on the list can have a one sentence explanation of how this specific case has been solved by the general case." The order is the author's too: the core principle first. The author (4 December 2026): "This time, we need to understand the core principle first  - and I think it will be a AXIOM or core property of granularity and collapse."</p>
+
+<figure id="fig1">
+<div class="figtitle">Figure 1 · What the list calls, and in what order</div>
+<svg viewBox="0 0 820 440" role="img" aria-labelledby="fig1t fig1d">
+<title id="fig1t">The four proposed documents and what each calls</title>
+<desc id="fig1d">At the top, the published documents of Part I that the list calls; below them, the checked derivations that no document holds yet; then the four proposed documents in a row, each calling the one before, the fourth calling the first; at the bottom, dashed, what each one still waits on.</desc>
+<rect class="box" x="20" y="14" width="780" height="88" rx="6"/>
+<text class="t-h" x="34" y="34">Part I, published · called, never proved again</text>
+<text class="t-l" x="34" y="54">Document 3 · one fixed number, exactly where ∫ f · dr = 0   ·   Document 5 · every change acts at once</text>
+<text class="t-l" x="34" y="74">Document 6, 3.6 · what an observer receives, its own surface, its edge</text><text class="t-l" x="34" y="94">Document 10 · the same surface where ∫ f · dr = 0   ·   Document 11 · past the zero of the clock rate</text>
+<rect class="boxc" x="20" y="114" width="780" height="54" rx="6"/>
+<text class="t-h" x="34" y="136">Checked derivations in no document yet · cited</text>
+<text class="t-l" x="34" y="157">EDGE-CLOCK   ·   OVERLAP-EDGE   ·   COLLAPSE-DOMAIN   ·   COSMO-CLOSURE</text>
+<path class="arrk" d="M410 170 L410 196"/><path class="f-ink" d="M404 192 L410 202 L416 192 Z"/>
+<rect class="box" x="20" y="206" width="180" height="86" rx="6"/>
+<text class="t-h" x="32" y="228">IX-1 · the core</text>
+<text class="t-s" x="32" y="248">cosmo-registered-edge</text>
+<text class="t-l" x="32" y="268">what each observer</text>
+<text class="t-l" x="32" y="284">registers</text>
+<rect class="box" x="220" y="206" width="180" height="86" rx="6"/>
+<text class="t-h" x="232" y="228">IX-2</text>
+<text class="t-s" x="232" y="248">cosmo-shift</text>
+<text class="t-l" x="232" y="268">what shifts what</text>
+<text class="t-l" x="232" y="284">it receives</text>
+<rect class="box" x="420" y="206" width="180" height="86" rx="6"/>
+<text class="t-h" x="432" y="228">IX-3</text>
+<text class="t-s" x="432" y="248">cosmo-earliest-registered</text>
+<text class="t-l" x="432" y="268">where what it</text>
+<text class="t-l" x="432" y="284">registers starts</text>
+<rect class="box" x="620" y="206" width="180" height="86" rx="6"/>
+<text class="t-h" x="632" y="228">IX-4</text>
+<text class="t-s" x="632" y="248">cosmo-unregistered-amounts</text>
+<text class="t-l" x="632" y="268">what acts without</text>
+<text class="t-l" x="632" y="284">being registered</text>
+<path class="arr" d="M200 249 L214 249"/><path class="dot" d="M210 244 L219 249 L210 254 Z"/>
+<path class="arr" d="M400 249 L414 249"/><path class="dot" d="M410 244 L419 249 L410 254 Z"/>
+<path class="arr" d="M110 292 C110 318 710 318 710 298"/><path class="dot" d="M705 300 L710 292 L715 300 Z"/>
+<text class="t-s" x="520" y="328">IX-4 calls IX-1's (ii)</text>
+<rect class="boxo" x="20" y="334" width="180" height="94" rx="6"/>
+<text class="t-l f-owed" x="30" y="354">a1 · owed</text>
+<text class="t-s" x="30" y="372">the general derivation</text>
+<text class="t-s" x="30" y="388">of (i) to (vi), with the</text>
+<text class="t-s" x="30" y="404">test of a point amount</text>
+<text class="t-s" x="30" y="420">that represents N</text>
+<rect class="boxo" x="220" y="334" width="180" height="94" rx="6"/>
+<text class="t-l f-owed" x="230" y="354">c5 · owed</text>
+<text class="t-s" x="230" y="372">∫ f · dr against distance,</text>
+<text class="t-s" x="230" y="388">parts moving apart; waits</text>
+<text class="t-s" x="230" y="404">on the law at every moment</text>
+<text class="t-s" x="230" y="420">of a changing arrangement</text>
+<rect class="boxo" x="420" y="334" width="180" height="94" rx="6"/>
+<text class="t-l f-owed" x="430" y="354">c5, b1, b2</text>
+<text class="t-s" x="430" y="372">the depth's value needs</text>
+<text class="t-s" x="430" y="388">c5, a definition of T_H</text>
+<text class="t-s" x="430" y="404">and the value of E_cap</text>
+<text class="t-s" x="430" y="420">(both with the author)</text>
+<rect class="boxo" x="620" y="334" width="180" height="94" rx="6"/>
+<text class="t-l f-owed" x="630" y="354">a4 · owed</text>
+<text class="t-s" x="630" y="372">the observation rows</text>
+<text class="t-s" x="630" y="388">re-read at their sources;</text>
+<text class="t-s" x="630" y="404">distances from angle and</text>
+<text class="t-s" x="630" y="420">brightness (IMPORT)</text>
+<path class="dash" d="M310 334 L310 296"/><path class="dash" d="M510 334 L510 296"/>
+</svg>
+<figcaption>Solid: carried today. Dashed: owed, each with its holder (<a href="#s5">Section 5</a>). The order is by what calls what (D6), with the core statement first (D7). The picture carries nothing.</figcaption>
+</figure>
+
+<h3>The first document: what each observer registers</h3>
+<p>A quantum sent from a place reaches an observer with a share of its own energy: in an arrangement every part of which is still, the ratio of the clock rates of the place and of the observer, with a factor for each one's motion. Granularity and the Collapse set a floor, ε, the smallest transition, the same number in every observer's own units (Planck's constant is its anchor). An observer registers a quantum exactly when its energy in the observer's own units reaches ε. So the edge of what an observer registers lies at a finite value of the integral of f · dr, set by the quantum's own energy, and each observer has its own. Observers share an edge exactly where the integral of f · dr between them is zero. Sharing a time is not enough: members of a free family all read the family's time T on their own clocks, and still have different edges wherever their clock rates differ. That is the first place where general relativity's one bound for every member of a family stops holding (<a href="#E1">E1</a>).</p>
+
+<figure id="fig2">
+<div class="figtitle">Figure 2 · Each observer's edge, and where observers share one</div>
+<svg viewBox="0 0 820 340" role="img" aria-labelledby="fig2t fig2d">
+<title id="fig2t">Observers at different clock rates have different edges</title>
+<desc id="fig2d">A depth axis points down to lower clock rates. Observers P and P prime sit at the same clock rate, joined by a path with zero integral of f dot dr, and share one edge for a quantum of own energy E zero, drawn as a dashed line a fixed integral below them. Observer Q sits deeper, joined to P only with a net force, and its edge lies deeper by exactly the integral between them. All three read the same time T. A side panel says the own causal boundary holds no E zero and is a separate surface.</desc>
+<path class="arrk" d="M40 40 L40 318"/><path class="f-ink" d="M34 312 L40 324 L46 312 Z"/>
+<text class="t-s" x="50" y="40">higher clock rate</text>
+<text class="t-s" x="50" y="320">lower clock rate (deeper)</text>
+<circle class="dot" cx="140" cy="80" r="7"/><text class="t-h" x="126" y="66">P</text>
+<circle class="dot" cx="260" cy="80" r="7"/><text class="t-h" x="250" y="66">P′</text>
+<path class="lt" d="M148 80 L252 80"/><text class="t-s" x="160" y="100">∫ f · dr = 0</text>
+<circle class="dot" cx="420" cy="150" r="7"/><text class="t-h" x="432" y="146">Q</text>
+<path class="arrm" d="M268 86 L412 146"/><text class="t-s" x="318" y="76">a net force is needed:</text><text class="t-s" x="318" y="90">∫ f · dr ≠ 0</text>
+<text class="t-s" x="150" y="128">each clock reads T</text>
+<text class="t-s" x="440" y="168">its clock reads T too</text>
+<path class="dash" d="M90 230 L320 230"/><text class="t-l" x="92" y="250">edge of P and P′ for E₀</text>
+<path class="thin" d="M140 88 L140 226"/><text class="t-s" x="146" y="170">C²·ln(E₀/ε)</text>
+<path class="dash" d="M360 300 L520 300"/><text class="t-l" x="362" y="320">edge of Q for E₀</text>
+<path class="thin" d="M420 158 L420 296"/><text class="t-s" x="426" y="240">C²·ln(E₀/ε)</text>
+<rect class="boxc" x="560" y="40" width="244" height="270" rx="6"/>
+<text class="t-h" x="572" y="64">Beside each edge</text>
+<text class="t-s" x="572" y="88">Each observer's own causal</text>
+<text class="t-s" x="572" y="106">boundary (Document 6, 3.6 (b))</text>
+<text class="t-s" x="572" y="124">holds no E₀: it is set by the</text>
+<text class="t-s" x="572" y="142">arrangement, R(x) = Λ_P(x).</text>
+<text class="t-s" x="572" y="172">The edge holds E₀: a quantum</text>
+<text class="t-s" x="572" y="190">of larger own energy registers</text>
+<text class="t-s" x="572" y="208">from deeper places.</text>
+<text class="t-s" x="572" y="238">They are the same surface</text>
+<text class="t-s" x="572" y="256">exactly where Λ_x/R(x) = E_cap/ε</text>
+<text class="t-s" x="572" y="274">where they lie (OE-4); nothing</text>
+<text class="t-s" x="572" y="292">on file supplies that relation.</text>
+</svg>
+<figcaption>The depths are drawn in the integral of f · dr. The picture draws P, P′ and Q; it stands for N observers on platforms or in motion, in every arrangement, and carries nothing (<a href="#p3-4">3.4</a>).</figcaption>
+</figure>
+
+<h3>The second: what shifts what an observer receives</h3>
+<p>Every frequency and every duration an observer receives from a place is shifted by one factor, the share, set by the integral of f · dr between sender and receiver with the terms of their motion; along a chain of observers the factors multiply. A filter of what is registered cannot do this: a filter multiplies a spectrum, so it changes how bright each line is and moves none of them. Why the factor grows with distance, for an arrangement whose parts move apart, is the one statement this document still has to derive.</p>
+
+<figure id="fig3">
+<div class="figtitle">Figure 3 · One factor moves every line; a filter moves none</div>
+<svg viewBox="0 0 820 330" role="img" aria-labelledby="fig3t fig3d">
+<title id="fig3t">A shifted line list and a filtered one</title>
+<desc id="fig3d">Three strips on a logarithmic frequency axis. Top: lines at the sender's own frequencies. Middle: the same lines as received, every one moved by the same amount, the logarithm of one over the share. Bottom: the received lines under a filter's transmission curve: the heights change and no line moves.</desc>
+<text class="t-h" x="20" y="24">at the sender: lines at its own frequencies</text>
+<path class="tl" d="M20 96 L800 96"/><text class="t-s" x="770" y="114">ln ν</text>
+<path class="arrp" d="M470 96 L470 40"/><path class="arrp" d="M560 96 L560 56"/><path class="arrp" d="M690 96 L690 48"/>
+<text class="t-h" x="20" y="138">received by P: every line moved by the same ln(1/s)</text>
+<path class="tl" d="M20 210 L800 210"/>
+<path class="arrp" d="M330 210 L330 154"/><path class="arrp" d="M420 210 L420 170"/><path class="arrp" d="M550 210 L550 162"/>
+<path class="thin" d="M470 98 L330 152"/><path class="thin" d="M560 98 L420 168"/><path class="thin" d="M690 98 L550 160"/>
+<text class="t-s" x="600" y="196">ln(1/s), the same for every line</text>
+<text class="t-h" x="20" y="252">through a filter t(ν) ≥ 0: heights change, no line moves</text>
+<path class="tl" d="M20 320 L800 320"/>
+<path class="lt" d="M20 300 C200 300 300 268 420 262 C520 258 600 296 800 304"/>
+<text class="t-s" x="640" y="284">t(ν)</text>
+<path class="arrm" d="M330 320 L330 284"/><path class="arrm" d="M420 320 L420 284"/><path class="arrm" d="M550 320 L550 292"/>
+<path class="thin" d="M330 212 L330 226"/><path class="thin" d="M420 212 L420 226"/><path class="thin" d="M550 212 L550 226"/>
+</svg>
+<figcaption>A multiplication by t(ν) ≥ 0 is zero wherever the spectrum is zero, so it moves no line; for lines of finite width, the centre of each moves at most across the line's width (<code>cosmo-shift</code>, its card c4). The picture draws three lines; it stands for every spectrum and carries nothing (<a href="#p3-5">3.5</a>).</figcaption>
+</figure>
+
+<h3>The third: where what an observer registers starts</h3>
+<p>Along a light path into the past, the share of a quantum on its way falls, and at some depth on the observer's own clock its energy in the observer's units reaches ε. That depth is where what the observer registers starts, for that quantum; for every quantum it is where E<sub>cap</sub>·s<sub>γ</sub> = ε. Under D8 observers share a start, as a set of sending places and moments, exactly where the integral of f · dr between them is zero, and even then their depths on their own clocks are equal only where their light times from it are equal. Whether the share falls to ε at a finite depth waits on the second document's c5; the value of the depth waits also on two items that are with the author.</p>
+
+<figure id="fig4">
+<div class="figtitle">Figure 4 · The depth at which what an observer registers starts</div>
+<svg viewBox="0 0 820 340" role="img" aria-labelledby="fig4t fig4d">
+<title id="fig4t">The share falling with depth along a light path into the past</title>
+<desc id="fig4d">The horizontal axis is the depth on the observer's own clock along a light path into the past, with the observer's here and now at the left. The vertical axis is the logarithm of one over the share. A dashed rising curve, drawn and not derived, crosses three levels: the logarithm of E zero over epsilon, of a larger E zero prime over epsilon, and of E cap over epsilon. Each crossing marks the start for that quantum; a quantum of larger own energy starts deeper.</desc>
+<path class="arrk" d="M80 290 L790 290"/><path class="f-ink" d="M784 284 L796 290 L784 296 Z"/>
+<text class="t-s" x="430" y="332">depth on P's own clock along a light path into the past</text>
+<path class="arrk" d="M80 290 L80 30"/><path class="f-ink" d="M74 36 L80 24 L86 36 Z"/>
+<text class="t-s" x="90" y="30">ln(1/s_γ)</text>
+<text class="t-s" x="56" y="306">P, now</text>
+<path class="dash" d="M80 290 C300 280 460 200 760 50"/>
+<path class="lvl" d="M80 210 L780 210"/><text class="t-l" x="90" y="204">ln(E₀/ε)</text>
+<path class="lvl" d="M80 150 L780 150"/><text class="t-l" x="90" y="144">ln(E₀′/ε), E₀′ &gt; E₀</text>
+<path class="lvl" d="M80 90 L780 90"/><text class="t-l" x="90" y="84">ln(E_cap/ε): every quantum</text>
+<path class="thin" d="M459 210 L459 290"/><text class="t-s" x="463" y="306">T*(P, E₀)</text>
+<path class="thin" d="M582 150 L582 290"/><text class="t-s" x="586" y="306">T*(P, E₀′)</text>
+<path class="thin" d="M688 90 L688 290"/><text class="t-s" x="692" y="306">every quantum</text>
+<text class="t-s" x="110" y="232">registered below each level; not above</text>
+</svg>
+<figcaption>The curve is drawn, not derived: its form waits on c5, and the depth's value on b1 and b2. The picture stands for every observer, every direction and every quantum, and carries nothing (<a href="#p3-6">3.6</a>).</figcaption>
+</figure>
+
+<h3>The fourth: what acts without being registered</h3>
+<p>Every amount of energy inside a surface enters every observer's law of gravity as that observer reads it, whatever its quanta are and whether or not any of them is registered. Two kinds send an observer no registered quantum: amounts whose quanta lie beyond its edge, and wholes that do not couple to light at all. Set beside the observed accelerations of galaxies and clusters, each read in the observer's own units, they are the last document of the list; its computation has not been done.</p>
+
+<figure id="fig5">
+<div class="figtitle">Figure 5 · What each observer's law holds, and what it registers</div>
+<svg viewBox="0 0 820 320" role="img" aria-labelledby="fig5t fig5d">
+<title id="fig5t">The amount inside a surface and the part an observer registers</title>
+<desc id="fig5d">A closed surface around an arrangement of bodies. Filled bodies send quanta that observer P registers; hollow ones send quanta whose share falls below the floor at P; hatched ones do not couple to light. Observers P and Q outside each hold the whole amount inside in their law, each in its own units.</desc>
+<ellipse class="wr" cx="290" cy="160" rx="250" ry="130"/>
+<text class="t-s" x="40" y="22">a surface of the arrangement</text>
+<circle class="dot" cx="200" cy="120" r="14"/><circle class="dot" cx="330" cy="100" r="10"/><circle class="dot" cx="260" cy="190" r="12"/>
+<circle class="hollow" cx="140" cy="190" r="12"/><circle class="hollow" cx="400" cy="200" r="11"/><circle class="hollow" cx="180" cy="240" r="9"/>
+<rect class="boxo" x="360" y="120" width="22" height="22"/><rect class="boxo" x="300" y="230" width="18" height="18"/><rect class="boxo" x="440" y="150" width="20" height="20"/>
+<circle class="dot" cx="680" cy="110" r="7"/><text class="t-h" x="694" y="114">P</text>
+<circle class="dot" cx="720" cy="240" r="7"/><text class="t-h" x="734" y="244">Q</text>
+<path class="arr" d="M344 100 L670 110"/>
+<path class="dash" d="M412 200 L672 116"/>
+<text class="t-s" x="560" y="40">P's law holds 𝓜_inside/f_P:</text>
+<text class="t-s" x="560" y="58">the whole amount inside</text>
+<text class="t-s" x="560" y="290">Q's law holds 𝓜_inside/f_Q</text>
+<circle class="dot" cx="40" cy="296" r="6"/><text class="t-s" x="52" y="300">registered at P</text>
+<circle class="hollow" cx="180" cy="296" r="6"/><text class="t-s" x="192" y="300">share below ε/E₀ at P</text>
+<rect class="boxo" x="356" y="290" width="12" height="12"/><text class="t-s" x="374" y="300">no coupling to light</text>
+</svg>
+<figcaption>Solid line: a registered quantum. Dashed: a quantum that reaches P with a share below the floor. The picture stands for every arrangement and N observers, and carries nothing (<a href="#p3-7">3.7</a>).</figcaption>
+</figure>
+
+<p>Two of the author's hints set the limits of this work. Nothing is made up to name what is not understood, and nothing is forced: the author (4 December 2026): "we don't want to force a solution of explanation". And what lies beyond an edge is not fixed by what is read on the near side. The author (5 December 2026): "The only wrinkle is that outside the causual boundary, there can be more then one solution. The same will probably apply here."</p>
+
+
+<h2 class="art-h" id="s2"><span class="sn">2</span>What the list proposes, point by point</h2>
+<p class="art-lb">Not load bearing. The points in prose; 2.k and 3.k are the same point.</p>
+
+<div class="pt" id="p2-1"><div class="k">2.1</div><div><h3>What decides the list</h3>
+<p>Seven things decide whether a cosmology result gets a document of its own, and where it goes. A document exists only for a general result that no published document carries; a case of a published result is one sentence in a list of common specific cases (D1). Each document names the premise of general relativity it touches, first the step that lays the same value over observers whose own values differ, then where that premise stops holding and the observation that could decide (D2). Only the axioms, the objects of the theory (the Geometry, Granularity and the Collapse), raw observations and what is derived from them are load bearing; the author's words are hints, and the older drafts are imports until rebuilt (D3). A title says the strongest statement its carriers hold, and no word for what is not derived (D4). Each result has one holder (D5). The order follows what calls what (D6), with the core statement first (D7).</p></div></div>
+
+<div class="pt" id="p2-2"><div class="k">2.2</div><div><h3>What Part I already carries for cosmology</h3>
+<p>For every arrangement every part of which is still, what an observer receives from a place is the reading there times a power of the share of the clock rates (with a factor for each one's motion); each observer has its own causal boundary at a finite value of the integral of f · dr; and, on the registration statement, each observer has an edge of what it registers, one for each quantum's own energy, shared with another observer exactly where the integral of f · dr between them is zero. Observers' surfaces are the same for every amount exactly where that integral is zero. One fixed number is the amount in every observer's law exactly where the integral between them, the work that changes their motion included, is zero. Every change acts at once. What lies past the zero of the clock rate is Document 11's. The list calls all of these and proves none of them again.</p></div></div>
+
+<div class="pt" id="p2-3"><div class="k">2.3</div><div><h3>What is checked on file and in no document yet</h3>
+<p>Four derivations carry the edge further, each with an independent check: for observers whose clock rates differ, one edge and one own floor exclude each other, whatever fixes the floors; members of a free family share a time and still have different edges where their clock rates differ; the edge's depth on each observer's own clock along the light's path; the overlap route and the registration edge are one statement; the edge and the own surface coincide only under a relation nothing on file supplies; the overlap alone never gives an edge; and a candidate for where what is registered starts closes in form for some items only, on premises not on file. Where they have Lean, it is proved in scratch and held by the document that unifies gravity, and it is not public yet.</p></div></div>
+
+<div class="pt" id="p2-4"><div class="k">2.4</div><div><h3>IX-1, the core: what each observer registers (proposed: <code>cosmo-registered-edge</code>)</h3>
+<p>Each observer's edge of what it registers lies at a finite value of the integral of f · dr set by the quantum's own energy; observers, even observers who share a time, share an edge exactly where the integral of f · dr between them, the work that changes their motion included, is zero. The statement holds the smallest transition as the same number in every observer's own units, and holds at every moment at which the share along the quantum's path is given. The edge is never called the causal boundary; it is a second surface beside the observer's own causal boundary. It can start now.</p></div></div>
+
+<div class="pt" id="p2-5"><div class="k">2.5</div><div><h3>IX-2: what shifts what is received (proposed: <code>cosmo-shift</code>)</h3>
+<p>Every frequency and every duration an observer receives from a place is shifted by one factor, set by the integral of f · dr between sender and receiver with the work that changes their motion, and no filter of what is registered moves a line. Why that integral grows with distance for an arrangement whose parts move apart waits on the law each observer writes at every moment of an arrangement that changes. Without it the document stands as a working document holding the shift, the filter and its block on established physics.</p></div></div>
+
+<div class="pt" id="p2-6"><div class="k">2.6</div><div><h3>IX-3: where what each observer registers starts (proposed: <code>cosmo-earliest-registered</code>)</h3>
+<p>Along every light path into the past there is a depth on the observer's own clock at which the share reaches the smallest transition over the quantum's own energy. Observers share that start, as a set of sending places and moments, exactly where the integral of f · dr between them is zero; their depths on their own clocks are equal, in addition, exactly when the light times from it to each of them are equal. It waits on IX-2's growth with distance and on a definition of T<sub>H</sub> and the value of E<sub>cap</sub>, both with the author.</p></div></div>
+
+<div class="pt" id="p2-7"><div class="k">2.7</div><div><h3>IX-4: what acts without being registered (proposed: <code>cosmo-unregistered-amounts</code>)</h3>
+<p>What every observer's law holds that no quantum it registers shows: amounts whose quanta lie beyond its edge and wholes that do not couple to light, each read in that observer's own units, set beside the observed accelerations. Its general statements can be written now; its computation waits on the observation rows re-read at their sources and on how a distance is read from the angle and the brightness received.</p></div></div>
+
+<div class="pt" id="p2-8"><div class="k">2.8</div><div><h3>What is on file and not proposed</h3>
+<p>An earlier survey proposed eight cosmology documents. Four survive the test: what an observer can observe is carried by Documents 6 and 10, and only its new part, the edge of what is registered, is proposed (IX-1); what lies beyond an observer's causal boundary is Document 11, which stays in Part I; the observable universe by temperature is IX-1 for each quantum, a temperature needing a spectrum; gravity over the whole at every moment belongs to Part I, with its cosmological part in IX-2; the energy of empty space is Granularity's, and the one joint state rests on how the Collapse works, which is out of scope.</p></div></div>
+
+<div class="pt" id="p2-9"><div class="k">2.9</div><div><h3>Where the author's cosmology hints point</h3>
+<p>The author's words on cosmology, from November and December, each point to a place on this list: each observer its own surface; the case where the edge and the causal boundary are one; what lies past the edge; the observable universe at infinite redshift; the big bang as the start of what is observed; the observable universe by temperature; the cause of the shift; cool matter; and the causal boundary on space and time together. They are hints: they say where to look, and nothing on this page rests on them.</p></div></div>
+
+
+<h2 class="art-h" id="s3"><span class="sn">3</span>The mathematics of each point</h2>
+<p class="art-lb"><b>Load bearing.</b> Each statement keeps the label and every condition of its carrier. Class of every statement unless it says otherwise: an arbitrary distribution of energy (N bodies of any form is an instance), every moment named on the clock of a stated observer, every observer on a platform or in any motion, every place, every quantum of own energy 0 &lt; E₀ ≤ E<sub>cap</sub>, every 0 &lt; ε ≤ E<sub>cap</sub>; no place singled out and nothing replaced by an estimate. L = 2G𝓜/C² is a length: there is no difference between inside and outside L, and it enters no statement here. Symbols: <a href="#s6">Section 6</a>.</p>
+
+<div class="blk" id="p3-1"><h3><span class="k">3.1</span>The test that decides each entry (D1 to D7)</h3>
+<p class="lbl"><span class="label">METHOD</span> the author's words (HINT) and the proof gate's tests G2 and G7; not physics, and no result rests on it.</p>
+<p><b>D1, the gate.</b> A document D of Part IX is proposed for a general statement S only if no published result gives S alone, by substitution or with others (G2), and some claim of the index is left unproved without S (G7). A case of a published result is one sentence in D's list of common specific cases, naming the general result that solves it. The author (3 December 2026): "We can create a list of common, specific cases. Each item on the list can have a one sentence explanation of how this specific case has been solved by the general case." Documents 5, 6, 10 and 11 are called, never proved again.</p>
+<p><b>D2, the job.</b> D names the premise of general relativity S touches, first the merge of the observers' different values into one, where it stops holding, and the observation that could decide. Agreement with general relativity is never a result.</p>
+<p><b>D3, the sources.</b> Load bearing: A3.1 to A3.4, the objects of the theory, raw observations and what is derived from them. HINT: the author's words. IMPORT or UNTRACED until rebuilt: the earlier appendices on the early universe and on the observations, the cosmology ideas draft of 13 November, the earlier manuscript's chapter 13 and the cosmology handoff of 5 November. Never a source: the first paper and the work built on it (d1); the author's own words quoted there stay hints.</p>
+<p><b>D4, the title.</b> The strongest statement the carriers would hold, with every hypothesis of S in the claim, and no word for what is not derived: "big bang", "dark matter" and "expansion" stay out of titles until derived.</p>
+<p><b>D5, the holders.</b> How the Collapse works is out of scope (d3). Granularity's and the Geometry's own results belong to Part IV, and the field equations for every arrangement to Part I. Part IX holds what bears on cosmological observations.</p>
+<p><b>D6, the order.</b> By what calls what (<a href="#fig1">Figure 1</a>).</p>
+<p><b>D7, the method.</b> The core statement, what an observer registers, comes first. The author (4 December 2026): "This time, we need to understand the core principle first  - and I think it will be a AXIOM or core property of granularity and collapse." And: The author (4 December 2026): "we don't want to force a solution of explanation"</p>
+</div>
+
+<div class="blk" id="p3-2"><h3><span class="k">3.2</span>What is carried today (called; never proved again)</h3>
+<p class="lbl">Each row is published, its Lean public and reviewed; each is called at its own strength and class. Notation: W<sub>T</sub>(P, x) = ∫ f · dr from x up to P at the moment T, f there the force; f the clock rate of the observer on a platform, as a share of A's (A the observer at infinite distance); D = γ(1 − u·n/C).</p>
+<div class="wrap"><table>
+<tr><th>Carrier</th><th>Statement</th><th>Lean (public)</th><th>Class</th></tr>
+<tr><td>Document 6, 3.6 (a)</td><td>Every energy, frequency, amount and duration P receives from x is the reading at x times a power of the share s = exp(−W<sub>T</sub>(P, x)/C²)·D<sub>P</sub>/D<sub>O</sub>; along a chain of places the shares multiply link by link (Document 10, 3.6); a test of W by a limiting value gives every observer the same set.</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CausalBoundary.lean#L964">what_an_observer_receives</a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CausalBoundary.lean#L1076">what_an_observer_receives_along_paths</a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CausalBoundary.lean#L1114">limiting_tests_of_W</a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CausalBoundary.lean#L1168">share_limit_same</a></td><td>GENERAL: arrangements every part of which is still; parts in motion through the direction factors</td></tr>
+<tr><td>Document 6, 3.6 (b)</td><td>R(x) ≤ Λ<sub>P</sub>(x) ⟺ f<sub>P</sub>·R(x) ≤ 2G·𝓜<sub>inside</sub>(x)/C², and, for a positive amount inside, ⟺ W(x → P)/C² ≤ ln(2ā(x)R(x)/C²): each observer's own surface, at a finite value; where f<sub>P</sub> ≠ f<sub>Q</sub> the surfaces have no place in common. Read as the observer's causal boundary on the author's hint (L11).</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CausalBoundary.lean#L678">own_length_surface_of_every_observer</a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CausalBoundary.lean#L823">own_length_surface_equality</a></td><td>GENERAL</td></tr>
+<tr><td>Document 6, 3.6 (c)</td><td>On D8 (HINT): P registers a quantum of own energy E₀ from x exactly when E₀·s ≥ ε. The edge for E₀ lies at W(x → P)/C² = ln(E₀/ε); for every quantum, at κ = ln(E<sub>cap</sub>/ε), finite for every E<sub>cap</sub> that is not infinite. (I1) A zero integral between P and Q gives them the same surface of (b) and the same edges. (I2) Where f<sub>P</sub> ≠ f<sub>Q</sub>, the edges f = (ε/E₀)·f<sub>P</sub> and f = (ε/E₀)·f<sub>Q</sub> have no place in common for every E₀, the deeper observer's deeper by exactly the integral between them. (M) observers in motion. (Z) with no bound on the own energies of a quantum the edge would be where the clock rate reaches zero, the same for every observer.</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CausalBoundary.lean#L386">registration_edge_of_every_observer</a></td><td>GENERAL (D8 its hypothesis)</td></tr>
+<tr><td>Document 10</td><td>Observers i, j have the same own surface for every amount and radius exactly when α<sub>i</sub>/β<sub>i</sub> = α<sub>j</sub>/β<sub>j</sub>; with A3.3 and the bridge, exactly when the integral of f · dr between them is zero.</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Merge.lean#L149">merge_of_own_surfaces</a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Merge.lean#L332">own_surfaces_one_iff_fdr_zero</a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Merge.lean#L379">own_surface_at_own_place</a></td><td>GENERAL</td></tr>
+<tr><td>Document 3</td><td>One fixed number is the amount in every observer's law exactly when, between every observers O and O′ of the calculation, I(O, O′) = W/C² − ln(γ′/γ) = 0: the integral of f · dr, the work that changes their motion included, is zero.</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Circumstances.lean#L419">fixed_amount_conserved_iff_fdr_zero</a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Circumstances.lean#L194">conservedAmong_fixed_iff</a></td><td>GENERAL</td></tr>
+<tr><td>Document 5</td><td>Every change acts at once (A3.4). Every law in which a change acts on the other bodies only after the time light takes breaks the amount of energy, wherever the change alters, by more than one common acceleration, what the present arrangement gives the parts of another body (Theorem B), on its hypothesis that only the bodies and light hold energy, the potential energy a function of the places at that moment.</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L595">delayed_law_breaks_energy</a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L484">at_once_from_energy</a></td><td>GENERAL, with Theorem B's hypothesis</td></tr>
+<tr><td>Document 11</td><td>A's time along a body in free motion has no bound where the clock rate reaches zero (Z); past Z, on its named hypotheses (HC, HP, HZ, HV, HB), A's time runs the other way, the body is at distinct places at the same value of A's time, and the continuation is not unique (a whole function's worth, alike in every reading on A's side).</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Beyond.lean#L379">time_without_bound_at_simple_zero</a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Beyond.lean#L212">two_places_one_value</a>; the files PastZero to PastZero5</td><td>GENERAL, with its flagged classes</td></tr>
+</table></div>
+<p class="note">Carried by: the published Documents 3, 5, 6, 10 and 11 (<a href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html">Document 6</a>, <a href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_10_One_Causal_Boundary_for_Every_Observer_Holds_Exactly_Where_the_Integral_of_f_dr_Between_Them_Is_Zero.html">Document 10</a>, <a href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_11_As_Time_Along_a_Body_Has_No_Bound_Where_the_Clock_Rate_Is_Zero_and_Runs_the_Other_Way_Past_It_in_Every_Continued_Account_of_an_Observer_in_Free_Motion.html">Document 11</a>, <a href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_3_The_Two_Circumstances_in_Which_Einsteins_Definition_of_Conservation_Holds.html">Document 3</a>, <a href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_5_Conservation_Requires_That_Changes_Are_Instantaneous.html">Document 5</a>). The central insights 1 and 2 (conservation as each observer reads it; each observer has its own causal boundary) are these rows.</p>
+</div>
+
+<div class="blk" id="p3-3"><h3><span class="k">3.3</span>What is checked on file and in no document yet (cited)</h3>
+<p class="lbl">Each is a derivation with one independent check, its corrections stated in the check; where it has Lean, the Lean is proved in scratch (three standard axioms), held by <a class="wc" href="../unify-gravity/unify-gravity.html"><code>unify-gravity</code></a> (its cards UG-1 and UG-2), and not public. The check's verdicts lead.</p>
+<div class="wrap"><table>
+<tr><th>Derivation</th><th>Statement, at the check's strength</th><th>Lean (scratch)</th></tr>
+<tr><td><a href="../cosmo-closure/derive/EDGE_CLOCK.md">EDGE-CLOCK</a> (<a href="../cosmo-closure/reviews/CHECK-EDGE-CLOCK.md">its check</a>: of 7 theorems, 4 agree and 3 agree after correction)</td><td>(X) For every index set of observers with clock rates φ<sub>i</sub> &gt; 0 in A's units that differ, one edge and one own floor exclude each other, for every assignment of own floors (the docstring narrower than the statement, corrected). (Tm) Members of a free family share the family's time T and have one edge exactly when the clock rates at their places are equal; between members, the integral of f · dr with the work that changes their motion is I = 2W (arrangements every part of which is still); its conjunct (J) is empty and is dropped. (O4) With one light time per observer (a HYPOTHESIS), their depths on their own clocks are equal exactly when, in addition, those light times are equal. (D), (P): definitional on a depth convention; which convention is "the depth" is not fixed on file. (E): an edge set by an energy times a duration on the receiver's own clock, against ħ, removes the one-for-one shift by the integral between observers (central insight 30).</td><td><a class="wc" href="../../docs/cosmo-closure/derive/EdgeClock.lean"><code>clock_map</code></a>, <a class="wc" href="../../docs/cosmo-closure/derive/EdgeClock.lean"><code>free_family_edges</code></a>, <a class="wc" href="../../docs/cosmo-closure/derive/EdgeClock.lean"><code>own_depth_reading</code></a>, <a class="wc" href="../../docs/cosmo-closure/derive/EdgeClock.lean"><code>depth_on_own_clock</code></a></td></tr>
+<tr><td><a href="../overlap-edge/derive/OVERLAP_EDGE.md">OVERLAP-EDGE</a> (<a href="../overlap-edge/reviews/CHECK-OVERLAP-EDGE.md">its check</a>: every step holds)</td><td>OE-1: C·τ<sub>P</sub> = ∫ exp(W<sub>T</sub>(P, x(T))/C²) dℓ<sub>T</sub>, P's own time along the light's path, each step of rods' length dℓ<sub>T</sub> multiplied by f<sub>P</sub>/f at the moment the light takes it. OE-2: the share along the path, s<sub>γ</sub> = f(T<sub>s</sub>, x)/f<sub>P</sub>(T<sub>r</sub>) where the quantum exchanges nothing, and in general up to its exchange with the entries that change. OE-3: with the total response overlap U = 1 − f, the overlap route and the registration edge are one statement (central insight 31: the overlap route is the f · dr route in other variables). OE-4: Document 6's surfaces coincide exactly when Λ<sub>x</sub>/R(x) = E<sub>cap</sub>/ε at every place where they lie, with the sides reversed; nothing on file supplies that relation. OE-5: the response-overlap threshold and the registration edge.</td><td><a class="wc" href="../../docs/overlap-edge/derive/OverlapEdge.lean"><code>viewer_depth_along_light_path</code></a>, <a class="wc" href="../../docs/overlap-edge/derive/OverlapEdge.lean"><code>moment_updated_share</code></a>, <a class="wc" href="../../docs/overlap-edge/derive/OverlapEdge.lean"><code>boundary_from_total_overlap</code></a>, <a class="wc" href="../../docs/overlap-edge/derive/OverlapEdge.lean"><code>own_length_and_registration</code></a>, <a class="wc" href="../../docs/overlap-edge/derive/OverlapEdge.lean"><code>response_overlap_threshold_and_registration</code></a></td></tr>
+<tr><td><a href="../collapse-domain/derive/COLLAPSE_DOMAIN_DERIVATION.md">COLLAPSE-DOMAIN</a> (checked; its edit round applied)</td><td>The overlap alone gives a chance that falls with distance and never an edge; an edge needs a threshold. The loop κ ≤ ln(n<sub>max</sub>·ω<sub>max</sub>·T<sub>H</sub>).</td><td>none</td></tr>
+<tr><td>COSMO-CLOSURE (<a href="../cosmo-closure/derive/PART_A_RECOVERY.md">part A</a>, <a href="../cosmo-closure/derive/PART_B_CLOSURE.md">part B</a>; <a href="../cosmo-closure/reviews/CHECK-COSMO-CLOSURE.md">its check</a>)</td><td>The candidate s(T)·T = T<sub>min</sub> (UNTRACED) closes in form for items 1 and 5 only, on two premises not on file; its value needs E<sub>cap</sub> and s<sub>P</sub>(T). ALARM: T<sub>H</sub> read as each observer's depth on one shared time is the merge.</td><td>none</td></tr>
+</table></div>
+<p class="note">Also frozen, held by <code>gr-doc10-causal-boundary</code>: <code>join_of_own_surface_and_registration_edge</code> (JOIN-1; proved in scratch), the general form of how an observer's own surface and its edge meet, for every type of places and every set of observers. IX-1's test of the author's hint of 13 November calls it.</p>
+</div>
+
+<div class="blk" id="p3-4"><h3><span class="k">3.4</span>IX-1, the core (proposed: <a href="../cosmo-registered-edge/SPEC.md"><code>cosmo-registered-edge</code></a>)</h3>
+<p class="lbl"><span class="label">TO DERIVE</span> (a1; the general derivation, then its check). Working title: <i>Each Observer's Edge of What It Registers Lies at a Finite Value of the Integral of f · dr Set by the Quantum's Own Energy, and Observers, Even Observers Who Share a Time, Share an Edge Exactly Where the Integral of f · dr Between Them, the Work That Changes Their Motion Included, Is Zero</i> (with the smallest transition the same in every observer's own units; at every moment at which the share along the quantum's path is given). It can start now.</p>
+<p><b>(G)</b> For every arrangement of energy, every moment, every observer P on a platform or in any motion, every place x and every quantum of own energy E₀ ≤ E<sub>cap</sub>:</p>
+<ol class="steps">
+<li><b>(i)</b> P registers it exactly when E₀·s<sub>γ</sub> ≥ ε, with s<sub>γ</sub> its share along its own path (D8, HINT). Where every part is still, s<sub>γ</sub> = exp(−W<sub>T</sub>/C²)·D<sub>P</sub>/D<sub>O</sub> (called, 3.2). At a moment of an arrangement that changes, s<sub>γ</sub> = f(T<sub>s</sub>, x)/f<sub>P</sub>(T<sub>r</sub>) where the quantum exchanges nothing, and in general up to its exchange with the entries that change (OE-2; STUB-AT-ONCE-5, not on file).</li>
+<li><b>(ii)</b> The edge for each quantum lies at a finite W, W/C² = ln(E₀/ε); it depends on E₀, while the observer's own causal boundary (Document 6, 3.6 (b)) holds no E₀.</li>
+<li><b>(iii)</b> P and Q have one edge exactly when their clock rates are equal, that is exactly where the integral of f · dr between them, the work that changes their motion included, is zero; sharing a time does not give one edge (<code>free_family_edges</code> (Tm)); for clock rates that differ, one edge and one own floor exclude each other (<code>clock_map</code> (X)).</li>
+<li><b>(iv)</b> The depth of the edge on P's own clock along the light's path (OE-1).</li>
+<li><b>(v)</b> The overlap route and the registration edge are one statement (OE-3); the edge and the own surface are the same surface exactly when Λ<sub>x</sub>/R(x) = E<sub>cap</sub>/ε where they lie (OE-4), tested for a point amount that represents N point amounts, the case the author's hint of 13 November names.</li>
+<li><b>(vi)</b> (i) to (iii) once more with the bridge's ratio f<sub>Q</sub>/f<sub>P</sub> = exp(−W/C²) between the observers only, so that no reading needs an observer at infinite distance where f → 1 (its card c1, a citation here as c3): the class of Document 6 is stated with one, and whether an arrangement with energy at every distance has one is not on file.</li>
+</ol>
+<div class="wrap"><table>
+<tr><th>Hypothesis</th><th>Label</th></tr>
+<tr><td>A3.1 to A3.4</td><td>AXIOM; DERIVED where Part I derives (the clock step, the bridge)</td></tr>
+<tr><td>D8, the registration statement</td><td>HINT (the author's words of 17 and 18 November 2026), held by Granularity and the Collapse (<a class="wc" href="../object-granularity/object-granularity.html"><code>object-granularity</code></a> 3.9)</td></tr>
+<tr><td>ε, the smallest transition, the same number in every observer's own units</td><td>OBSERVED, used as the anchor (Planck's constant); one property of Granularity and the Collapse together (central insight 29)</td></tr>
+<tr><td>𝓜<sub>max</sub>, E<sub>cap</sub> = 𝓜<sub>max</sub>·C², not infinite</td><td>DEFINITION (<a class="wc" href="../object-collapse/object-collapse.html"><code>object-collapse</code></a> 3.10)</td></tr>
+<tr><td>special relativity at a place</td><td>IMPORT, reduced to its anchors</td></tr>
+<tr><td>where the arrangement changes: the slices, f through the flight, the rods in time, the light's path in time, the exchange (GAP-1 to GAP-5 of OVERLAP-EDGE)</td><td>not on file (owed)</td></tr>
+</table></div>
+<p class="note">Not used: ε = ħ/T<sub>H</sub> (HINT, needed only for a value) and T<sub>H</sub> as the depth of the edge (UNTRACED). The edge is never called the causal boundary.</p>
+</div>
+
+<div class="blk" id="p3-5"><h3><span class="k">3.5</span>IX-2 (proposed: <a href="../cosmo-shift/SPEC.md"><code>cosmo-shift</code></a>)</h3>
+<p class="lbl"><span class="label">CALLED + TO STATE + TO DERIVE</span> Working title: <i>Every Frequency and Every Duration an Observer Receives from a Place Is Shifted by One Factor, Set by the Integral of f · dr Between Sender and Receiver with the Work That Changes Their Motion, and No Filter of What Is Registered Moves a Line</i> (every arrangement every part of which is still; the moving parts as probes). Widened only when c5 is derived: "…; in an Arrangement Whose Parts Move Apart, That Integral Grows with Distance as [the law c5 gives]". Without c5 it stands as a working document holding the shift, the filter and its block on established physics.</p>
+<ol class="steps">
+<li><b>(i)</b> (called) ln(1/s) = W<sub>T</sub>(P, x)/C² + ln D<sub>O</sub> − ln D<sub>P</sub> for every frequency, and the same factor for every duration (Document 6, 3.6 (a), (M)); along a chain the factors multiply (Document 10, 3.6). The author's "I think it's both." reads in it as the two terms of one exponent (HINT).</li>
+<li><b>(ii)</b> (pure mathematics, to state; held by <code>cosmo-shift</code>, its card c4) For every t ≥ 0 and every spectrum S, (t·S)(ν) = 0 wherever S(ν) = 0, so a filter moves no line; for every s &gt; 0 the shifted spectrum's zero set is s times S's. Widened there to lines of finite width: under a filter the mean frequency over any interval stays inside that interval, so a line's centre moves at most across its width, and a shift moves the mean of every line by the factor s.</li>
+<li><b>(iii)</b> (to derive; held by <code>cosmo-shift</code>, its card c5) For an arrangement whose parts move apart, W along the light's path, read moment by moment, as a function of the distance on the receiver's rulers. It needs the law each observer writes at every moment of an arrangement that changes (GAP-6 of OVERLAP-EDGE; a Part I task), STUB-AT-ONCE-5, and the arrangement's amounts and velocities at one moment as data, OBSERVED and used as anchors. The author (27 November 2026), on observations: "observations that can be used as anchors to fully numerically define the geometry"</li>
+</ol>
+<p class="note">The author's sentence of 18 November, "it is this way because we won't be able to observe a universe that wasn't this way", is an EXPLANATION; nothing rests on it. The data of (iii): the exact data will be provided with the output of lean proof shift_with_distance.</p>
+</div>
+
+<div class="blk" id="p3-6"><h3><span class="k">3.6</span>IX-3 (proposed: <a href="../cosmo-earliest-registered/SPEC.md"><code>cosmo-earliest-registered</code></a>)</h3>
+<p class="lbl"><span class="label">TO DERIVE</span> (its form; its value waits on c5, b1 and b2). Working title: <i>Where What Each Observer Registers Starts: Along Every Light Path into the Past, the Depth on the Observer's Own Clock at Which the Share Reaches the Smallest Transition over the Quantum's Own Energy, the Same for Observers Exactly Where the Integral of f · dr Between Them Is Zero</i> (the same start, as a set of sending places and moments; the depths on the observers' own clocks are equal, in addition, exactly when the light times from it to each of them are equal). "The Same" names the start, never the depth.</p>
+<ol class="steps">
+<li><b>(G)</b> For every observer P, every direction and every quantum: the depth T*(P, E₀) on P's own clock along the light's path into the past at which E₀·s<sub>γ</sub>(T*) = ε; for every quantum, where E<sub>cap</sub>·s<sub>γ</sub> = ε. A finite T* needs s<sub>γ</sub>(T) to fall to ε/E₀ at a finite depth: c5.</li>
+<li><b>Between observers.</b> Under D8, observers registering at the same moment have one start, as a set of sending places and moments, exactly where the integral of f · dr between them, the work that changes their motion included, is zero (IX-1 (iii); while the arrangement changes, their clock rates at the moment of registration). Their depths on their own clocks are equal, in addition, exactly when the light times from that start to each of their places are equal (<code>own_depth_reading</code> (O4), with one light time per observer, a HYPOTHESIS); the zero integral does not fix that. Every reading that gives every observer the same start gives up D8 (<code>clock_map</code> (X); the COSMO-CLOSURE alarm).</li>
+<li><b>The depth.</b> Two conventions are on file and neither is fixed as "the depth": every duration converted with P's clock rate at registration (<code>depth_on_own_clock</code> (D)), or P's own time elapsed over the light's path (OE-1); they are equal where P's clock rate does not change during the light's path.</li>
+<li><b>Its value</b> needs E<sub>cap</sub> and a definition of T<sub>H</sub> (b1, b2; both with the author).</li>
+<li><b>A common specific case</b> (one sentence, D1): parts of the sky that never shared a light path look alike (CO-19); the premise that they never acted on each other is a delayed law, which Document 5 removes (Theorem B, with its hypothesis; A3.4); that they come out alike is not derived.</li>
+<li><b>The future half</b>, whether anything ahead on P's clock is registered, is held by <code>cosmo-earliest-registered</code> (its w4, the mirror of its start), cited; the reading that nothing is received from there rests on light at C on each observer's own instruments (IMPORT) and on the reading that a registered quantum was sent at an earlier moment (UNTRACED).</li>
+</ol>
+</div>
+
+<div class="blk" id="p3-7"><h3><span class="k">3.7</span>IX-4 (proposed: <a href="../cosmo-unregistered-amounts/SPEC.md"><code>cosmo-unregistered-amounts</code></a>)</h3>
+<p class="lbl"><span class="label">CALLED + TO COMPUTE</span> Working title: <i>What Every Observer's Law Holds That No Quantum It Registers Shows: Amounts Whose Quanta Lie Beyond Its Edge and Wholes That Do Not Couple to Light, Each Read in That Observer's Own Units, Set Beside the Observed Accelerations</i>. Its general statements can start now, on Document 6 and IX-1's return; its computation after a4 and, in its general form, after its own owed items.</p>
+<ol class="steps">
+<li><b>(i)</b> (called) Every amount inside enters every observer's law as that observer reads it, 𝓜<sub>inside</sub>/f<sub>P</sub>, whatever its quanta (A3.1 <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Source.lean#L130">complete_amount</a>, A3.3, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Source.lean#L387">law_from_point_amount</a>).</li>
+<li><b>(ii)</b> (from IX-1) An amount sends P no registered quantum exactly when every quantum it sends has E₀·s<sub>γ</sub> &lt; ε.</li>
+<li><b>(iii)</b> (cited from <a href="../bsm-new-particles/SPEC.md"><code>bsm-new-particles</code></a> 3.9) A whole of electric step 0 with positive rest energy has a charge-coupling force of zero and falls as every kind falls.</li>
+<li><b>(iv)</b> (a computation, at full precision, to do) The accelerations of CO-20 to CO-24, each read in the observer's own units, set beside the registered amounts with (ii) and (iii). Every radius of these rows holds a distance read from the angle and the brightness received: held by <a class="wc" href="../units-distance-velocity/units-distance-velocity.html#p3-8"><code>units-distance-velocity</code> 3.8</a>; until it is derived, each row's distance stays labelled IMPORT. No number enters a general statement.</li>
+</ol>
+<p class="note">A composition of called results needs no Lean statement of its own. The author (18 November 2026): "Also, talk about dark matter, and how, if it's cool, it would be impossible for us to observe it as the distance increases." And: The author (21 November 2026): "I think we'll need geometry and granularity to make the math work"</p>
+</div>
+
+<div class="blk" id="p3-8"><h3><span class="k">3.8</span>Candidates on file that are not proposed (D1, D5)</h3>
+<p class="lbl"><span class="label">METHOD</span> Where each of the earlier survey's eight proposals goes; called, not repeated.</p>
+<div class="wrap"><table>
+<tr><th>The earlier proposal</th><th>Where it goes</th></tr>
+<tr><td>What an observer can observe; each observer's own causal boundary</td><td>Carried by Document 10 and Document 6, 3.6 (b); the new part, the edge of what is registered, is IX-1.</td></tr>
+<tr><td>Beyond an observer's causal boundary</td><td>Document 11, in Part I. The author (4 December 2026), on Part I as their place: "That's a good place for them"</td></tr>
+<tr><td>What shifts a known spectrum</td><td>IX-2.</td></tr>
+<tr><td>What can be observed depends on the energy; the observable universe by temperature</td><td>IX-1 for each quantum; a temperature needs a spectrum, so it is a worked example, set aside until the theory is complete (d5).</td></tr>
+<tr><td>The earliest accessible collapses</td><td>IX-3.</td></tr>
+<tr><td>Cool matter and dark matter</td><td>IX-4.</td></tr>
+<tr><td>Gravity over the whole, and the law of expansion</td><td>Its general law is the field equations at every moment of an arrangement that changes (Part I's holder); its cosmological part is IX-2's c5.</td></tr>
+<tr><td>The energy of empty space, and the one joint state</td><td>Not proposed: the energy of empty space is Granularity's (Part IV); the one joint state rests on how the Collapse works (d3). Proposed again only when a Part IV result bears on an observation through IX-2.</td></tr>
+</table></div>
+</div>
+
+<div class="blk" id="p3-9"><h3><span class="k">3.9</span>Where the author's cosmology hints point</h3>
+<p class="lbl"><span class="label">HINT</span> Each says where to look; nothing here is derived by them, and nothing on this page rests on them.</p>
+<div class="wrap"><table>
+<tr><th>The author's words</th><th>Where they point</th><th>State on file</th></tr>
+<tr><td>The author (19 November 2026): "The causal boundary is dependend of the frame of reference."</td><td>Each observer its own surface.</td><td>CARRIED: Document 10 (the same surface exactly where the integral is zero); Document 6, 3.6 (b), (c).</td></tr>
+<tr><td>The author (13 November 2026): "On the special case of a point mass black hole, the observable universe and event horizone of the black hole share the same boundary, but this is the only case."</td><td>Where the edge and the own surface are one.</td><td>OE-4: the same surface exactly when Λ<sub>x</sub>/R(x) = E<sub>cap</sub>/ε where they lie; the hint points to that condition for a point amount; not derived (a1).</td></tr>
+<tr><td>The author (18 November 2026): "You can determine what happens at a singularity in our frame of reference by changing the frame of referene."</td><td>Past the zero: A's clock, ruler and energy scales, through intermediate observers.</td><td>CARRIED: Document 11, with its named hypotheses.</td></tr>
+<tr><td>The author (17 November 2026): "I think that what we'll show it that the photon  will only be able to observe hotter and hotter objects and then the universe will rapidly cool off and time will have no meaning."</td><td>Only quanta of larger own energy register from deeper places.</td><td>IX-1 for each quantum, with Document 10, 3.6 (the chain) and Document 11, 3.8. The photon's own frame and scale are retired (first paper).</td></tr>
+<tr><td>The author (17 November 2026): "We want to show that as we observe the past, our ruler grows. As it grows, the observable universe shrinks and gets hotter. Eventually, it rapidly goes to zero."</td><td>The start of what an observer registers, at a finite depth on its own clock.</td><td>IX-3. The candidate s(T)·T = T<sub>min</sub> is UNTRACED (COSMO-CLOSURE).</td></tr>
+<tr><td>The author (5 December 2026): "Granularity is smallest at the persent, and grows in the past and future."</td><td>The start and its mirror ahead.</td><td>IX-3; the future half is held by <code>cosmo-earliest-registered</code> (its w4).</td></tr>
+<tr><td>The author (13 November 2026): "the size of the observable universe is bigger for hot particles then low ones"</td><td>The edge depends on the quantum's own energy.</td><td>IX-1. The observer's own causal boundary does not: Document 6, 3.6 (b) holds no E₀ (and the author's later words on the photon, 16 November 2026, below).</td></tr>
+<tr><td>The author (16 November 2026): "My memory says that for a photon, the event horizon is independent of photon energy because the decrease in energy as a percentage of the f.dr and is independent of the energy."</td><td>The own causal boundary holds no E₀.</td><td>CARRIED: Document 6, 3.6 (b).</td></tr>
+<tr><td>The author (18 November 2026): "I think it's both."</td><td>One factor: clock rates and motion.</td><td>IX-2 (i): one exponent, two terms; why it grows with distance is c5.</td></tr>
+<tr><td>The author (18 November 2026): "The problem with the filter idea is that we have records of decay, and we know the spectrum of the decay. The spectum is red shifted."</td><td>A filter does not shift a known spectrum.</td><td>IX-2 (ii), pure mathematics (to state).</td></tr>
+<tr><td>The author (18 November 2026): "Also, talk about dark matter, and how, if it's cool, it would be impossible for us to observe it as the distance increases."</td><td>Matter not registered at distance.</td><td>IX-4, last.</td></tr>
+<tr><td>The author (5 December 2026): "The only wrinkle is that outside the causual boundary, there can be more then one solution. The same will probably apply here."</td><td>What lies beyond an edge is not fixed by what is read on the near side.</td><td>CARRIED at Z by Document 11; for the registration edge, not derived (a common case for IX-3 if a1 finds it an instance).</td></tr>
+<tr><td>The author (4 December 2026): "We need to express the causal boundary in 4 dimensions instead of three."</td><td>The edge on space and time together; the core principle first.</td><td>IX-1 on the four-dimensional set; COLLAPSE-DOMAIN; OVERLAP-EDGE.</td></tr>
+<tr><td>The author (4 December 2026): "One of the key insights is that collapse happens over the entire causual boundary, and the causal boundary extends forwards and backwards."</td><td>The Collapse's domain, past, present and future.</td><td><code>object-collapse</code> 3.7 holds the domain; its edge's complete definition is set aside until this work (IX-1, IX-3 export to it).</td></tr>
+<tr><td>The author (4 December 2026): "I feel like we should to that calculation first, because it might reveal something fundamental that we completely missed."</td><td>How long light takes from A to B in our own description, first.</td><td>OE-1 gives P's own time along the light's path (cited); IX-1 (iv) and IX-3's depth call it.</td></tr>
+</table></div>
+</div>
+
+
+<h2 class="art-h" id="s4"><span class="sn">4</span>The Lean proof chain</h2>
+<p class="art-lb"><b>Load bearing.</b> The short function cards: inputs (what Lean takes as given), output (what is proved), pseudo code. This page holds no Lean statement of its own: every card is called from Part I, cited from a checked derivation, or held by the document that will carry it. The longer cards are in each holder's specification.</p>
+
+<h3 id="s4-1">4.1 Called from Part I (public, reviewed)</h3>
+<div class="card"><h3>registration_edge_of_every_observer</h3>
+<p class="gl">Document 6, 3.6 (c); used by 3.2, IX-1, IX-3, IX-4.</p>
+<dl class="io"><dt>Inputs</dt><dd>a space of places; clock rates f &gt; 0 of the observers on platforms; observers P, Q with their clock rates (and, in motion, their direction factors); 0 &lt; ε ≤ E<sub>cap</sub>; a quantum's own energy 0 &lt; E₀ ≤ E<sub>cap</sub>; D8 as the hypothesis that defines "registers".</dd>
+<dt>Output</dt><dd>(R) the edge E₀·s = ε at W/C² = ln(E₀/ε); (I1) the same edges where f<sub>P</sub> = f<sub>Q</sub>; (I2) no place in common where f<sub>P</sub> ≠ f<sub>Q</sub>, moved one for one with the integral between them; (M) observers in motion; (Z) the zero kind.</dd>
+<dt>Pseudo code</dt><dd><ol class="pc"><li>share s = f(x)/f<sub>P</sub> (with D in motion)</li><li>E₀·s ≥ ε ⟺ ln(f<sub>P</sub>/f(x)) ≤ ln(E₀/ε)</li><li>compare the sets for f<sub>P</sub>, f<sub>Q</sub></li></ol></dd></dl></div>
+<div class="card"><h3>own_length_surface_of_every_observer · what_an_observer_receives · merge_of_own_surfaces · fixed_amount_conserved_iff_fdr_zero · delayed_law_breaks_energy</h3>
+<p class="gl">Document 6, 3.6 (a), (b); Document 10; Document 3; Document 5 (3.2). Their cards are in those documents; they are called here at their own classes, never restated.</p></div>
+
+<h3 id="s4-2">4.2 Cited from checked derivations (proved in scratch; held by <code>unify-gravity</code>)</h3>
+<div class="card"><h3>clock_map · free_family_edges · own_depth_reading · depth_on_own_clock (UG-2)</h3>
+<p class="gl">EDGE-CLOCK, with its check's corrections; used by IX-1 (iii), (iv) and IX-3.</p>
+<dl class="io"><dt>Inputs</dt><dd>an index set of observers; clock rates φ<sub>i</sub> &gt; 0 in A's units; ħ &gt; 0, E<sub>cap</sub> &gt; 0; own floors ε<sub>i</sub>; for a free family, its energy factor and its time T; light times per observer (a hypothesis of (O4)).</dd>
+<dt>Output</dt><dd>(X) where the φ<sub>i</sub> differ, one edge and one own floor exclude each other; (Tm) one edge among members of a free family exactly when the clock rates at their places are equal; (O4) equal depths on own clocks exactly when, in addition, the light times are equal; (D), (P) definitional on a depth convention.</dd>
+<dt>Pseudo code</dt><dd><ol class="pc"><li>edge of i: E<sub>cap</sub>·σ<sub>i</sub> = ε<sub>i</sub> in i's own units</li><li>convert to A's units with φ<sub>i</sub></li><li>same edge and same own floor ⟹ φ<sub>i</sub> = φ<sub>j</sub></li></ol></dd></dl></div>
+<div class="card"><h3>OE-1 to OE-5 (UG-1)</h3>
+<p class="gl">OVERLAP-EDGE; used by IX-1 (i), (iv), (v) and IX-3. <code>viewer_depth_along_light_path</code>, <code>moment_updated_share</code>, <code>boundary_from_total_overlap</code>, <code>own_length_and_registration</code>, <code>response_overlap_threshold_and_registration</code>.</p>
+<dl class="io"><dt>Inputs</dt><dd>the shares, clock rates and rods' rate along the path as named hypotheses; ε, E<sub>cap</sub>, Λ<sub>x</sub>, R(x).</dd>
+<dt>Output</dt><dd>the depth on P's own clock; the share along the path at moments of an arrangement that changes (no exchange); the overlap route as the registration edge; the coincidence of the surfaces exactly when Λ<sub>x</sub>/R(x) = E<sub>cap</sub>/ε.</dd></dl></div>
+
+<h3 id="s4-3">4.3 Frozen, held by <code>gr-doc10-causal-boundary</code></h3>
+<div class="card"><h3>join_of_own_surface_and_registration_edge (JOIN-1)</h3>
+<p class="gl">Proved in scratch; frozen. IX-1 (v)'s test of the author's hint of 13 November calls it.</p>
+<dl class="io"><dt>Inputs</dt><dd>a type of places with a topology; φ, ψ the readings that define the own surface and the edge; a set of observers.</dd>
+<dt>Output</dt><dd>where an observer's own surface and its edge meet; when they are the same surface for every observer of the set; the reversed reading; the meeting exists by intermediate values on a preconnected set.</dd></dl></div>
+
+<h3 id="s4-4">4.4 Held by the proposed documents (each a citation here)</h3>
+<div class="card"><h3>registered_edge_in_bridge_ratios (c3; <code>cosmo-registered-edge</code>, its card c1)</h3>
+<dl class="io"><dt>Inputs</dt><dd>the clock rates of P and Q; W between them; E₀, ε; D8 as hypothesis.</dd>
+<dt>Output</dt><dd>IX-1 (i) to (iii) with only the ratio f<sub>Q</sub>/f<sub>P</sub> = exp(−W/C²) between the observers (no f → 1).</dd>
+<dt>Pseudo code</dt><dd><ol class="pc"><li>call registration_edge_of_every_observer (I1), (I2)</li><li>divide out the observer at infinite distance</li><li>call clock_map (X)</li></ol></dd>
+<dt>State</dt><dd>written there only if its gate search finds it is not given by substitution; freezable after that.</dd></dl></div>
+<div class="card"><h3>filter_moves_no_line (c4; <code>cosmo-shift</code>, its card c4)</h3>
+<dl class="io"><dt>Inputs</dt><dd>t : ℝ → ℝ with t ≥ 0; a spectrum S ≥ 0; s &gt; 0; an interval [a, b].</dd>
+<dt>Output</dt><dd>(t·S)(ν) = 0 wherever S(ν) = 0; the shifted spectrum's zero set is s times S's; the mean frequency over an interval stays in it under a filter; a shift moves every line's mean by s.</dd>
+<dt>State</dt><dd>pure mathematics; freezable now (frozen there once).</dd></dl></div>
+<div class="card"><h3>shift_with_distance (c5; <code>cosmo-shift</code>, its card c5)</h3>
+<dl class="io"><dt>Output</dt><dd>W along the light's path, read moment by moment, against the receiver's ruler distance, for an arrangement whose parts move apart.</dd>
+<dt>State</dt><dd>not freezable: it waits on the law each observer writes at every moment of an arrangement that changes (GAP-6, a Part I task) and on STUB-AT-ONCE-5.</dd></dl></div>
+<div class="card"><h3>earliest_registered_depth (c6; <code>cosmo-earliest-registered</code>, its card c6)</h3>
+<dl class="io"><dt>Output</dt><dd>for every s<sub>γ</sub>(T) given as a function of depth, T* exists and is unique where s<sub>γ</sub> is continuous and strictly falling through ε/E₀. Its card holds no statement between observers (3.6).</dd>
+<dt>State</dt><dd>written there only if its gate search finds it is not a substitution; its value waits on c5, b1 and b2.</dd></dl></div>
+
+<h3 id="s4-5">4.5 What this page adds</h3>
+<p>New general proofs 0, specific proofs 0, worked examples 0, toy calculations 0 (the proof gate's G8). IX-4 is a composition of called results and needs no Lean statement of its own. No proof of any kind is written now: the author (6 December 2026): "Let's hold off on any proofs until all waves are built. The reason is that there might be additional hints or context in the remaining waves"</p>
+
+
+<h2 class="art-h" id="s5"><span class="sn">5</span>The Lean proofs: links, status, gaps and plans</h2>
+<p class="art-lb"><b>Load bearing.</b> Every statement this page uses, where it is, its status, and for each that is not complete the gap and the plan. Public links point to a release tag. A working copy in the index repository is linked as such and is not public Lean. No Lean was built for this page. Every plan below waits for the one batch that follows the building of every article (the minimum-chain audit first, then writing only what a claim needs).</p>
+
+<div class="wrap"><table id="s5-table">
+<tr><th>Statement</th><th>Point</th><th>Where</th><th>Status</th><th>Gap, and the plan to close it</th></tr>
+<tr><td><code>registration_edge_of_every_observer</code>, <code>own_length_surface_of_every_observer</code>, <code>own_length_surface_equality</code>, <code>what_an_observer_receives</code>, <code>what_an_observer_receives_along_paths</code>, <code>limiting_tests_of_W</code>, <code>share_limit_same</code></td><td>3.2</td><td>lean-proofs, General/CausalBoundary.lean (public; links in 3.2)</td><td>PROVED</td><td>none for this page</td></tr>
+<tr><td><code>merge_of_own_surfaces</code>, <code>own_surfaces_one_iff_fdr_zero</code>, <code>own_surface_at_own_place</code></td><td>3.2</td><td>lean-proofs, General/Merge.lean (public)</td><td>PROVED</td><td>none for this page</td></tr>
+<tr><td><code>fixed_amount_conserved_iff_fdr_zero</code>, <code>conservedAmong_fixed_iff</code></td><td>3.2, E1, E5</td><td>lean-proofs, General/Circumstances.lean (public)</td><td>PROVED</td><td>none for this page</td></tr>
+<tr><td><code>delayed_law_breaks_energy</code>, <code>at_once_from_energy</code></td><td>3.2, 3.6</td><td>lean-proofs, General/AtOnce.lean (public)</td><td>PROVED</td><td>none for this page</td></tr>
+<tr><td><code>time_without_bound_at_simple_zero</code>, <code>two_places_one_value</code>; PastZero to PastZero5</td><td>3.2</td><td>lean-proofs, General/Beyond.lean and the PastZero files (public)</td><td>PROVED</td><td>none for this page</td></tr>
+<tr><td><code>complete_amount</code>, <code>law_from_point_amount</code></td><td>3.7, E7</td><td>lean-proofs, General/Source.lean (public)</td><td>PROVED</td><td>none for this page</td></tr>
+<tr><td>UG-2: <code>clock_map</code>, <code>free_family_edges</code>, <code>own_depth_reading</code>, <code>depth_on_own_clock</code></td><td>3.3, 3.4, 3.6</td><td><a class="wc" href="../../docs/cosmo-closure/derive/EdgeClock.lean">EdgeClock.lean</a> (working copy, not public)</td><td>PROVED IN SCRATCH; checked</td><td>the check's corrections to the docstrings, and (J) dropped; placement by <code>unify-gravity</code>'s card UG-2 in the batch</td></tr>
+<tr><td>UG-1: OE-1 to OE-5</td><td>3.3, 3.4, 3.6</td><td><a class="wc" href="../../docs/overlap-edge/derive/OverlapEdge.lean">OverlapEdge.lean</a> (working copy, not public)</td><td>PROVED IN SCRATCH; checked</td><td>placement by <code>unify-gravity</code>'s card UG-1 in the batch</td></tr>
+<tr><td><code>join_of_own_surface_and_registration_edge</code></td><td>3.3, 3.4 (v)</td><td>held by <code>gr-doc10-causal-boundary</code></td><td>FROZEN; proved in scratch</td><td>placement and review in the batch</td></tr>
+<tr><td><code>registered_edge_in_bridge_ratios</code> (c3)</td><td>3.4 (vi)</td><td>held by <code>cosmo-registered-edge</code> (its c1)</td><td>TO COME, only if not a substitution</td><td>its gate search (its a2), then a freeze</td></tr>
+<tr><td><code>filter_moves_no_line</code> (c4)</td><td>3.5 (ii)</td><td>held by <code>cosmo-shift</code> (its c4)</td><td>TO COME; freezable now</td><td>pure mathematics: freeze, then write in the batch</td></tr>
+<tr><td><code>shift_with_distance</code> (c5)</td><td>3.5 (iii), 3.6</td><td>held by <code>cosmo-shift</code> (its c5)</td><td>OWED DERIVATION; not freezable</td><td>first the law each observer writes at every moment of an arrangement that changes (a Part I task) and STUB-AT-ONCE-5; then the derivation and its check</td></tr>
+<tr><td><code>earliest_registered_depth</code> (c6)</td><td>3.6</td><td>held by <code>cosmo-earliest-registered</code> (its c6)</td><td>TO COME, only if not a substitution</td><td>its gate search; its value after c5, b1, b2</td></tr>
+<tr><td>IX-1 (i) to (vi), the general derivation (a1)</td><td>3.4</td><td>held by <code>cosmo-registered-edge</code></td><td>OWED DERIVATION</td><td>the derivation and one independent check, from the files of 3.3 at their checked states; it starts when the author's hold on proofs ends</td></tr>
+<tr><td>ε as one property of Granularity and the Collapse (EPS-FLOOR)</td><td>3.4</td><td>held by <code>object-granularity</code> 3.9 with <code>object-collapse</code></td><td>OWED DERIVATION</td><td>its statement in mathematics as a property of Granularity and the Collapse, or the author's decision that it just is</td></tr>
+<tr><td>IX-4 (iv), the computation</td><td>3.7</td><td>held by <code>cosmo-unregistered-amounts</code></td><td>TO DO</td><td>the observation rows re-read at their sources (a4); distances from the angle and the brightness (<code>units-distance-velocity</code> 3.8)</td></tr>
+</table></div>
+
+
+<h2 class="art-h" id="s6"><span class="sn">6</span>Definitions</h2>
+<p class="art-lb"><b>Load bearing.</b> Every symbol and term the page uses, as its carrier defines it.</p>
+<div class="wrap"><table>
+<tr><th>Term</th><th>Definition</th><th>Where</th></tr>
+<tr><td>A</td><td>The observer at infinite distance. Its clock rate is 1; another observer's clock rate is 1 only at infinity or where the integral of f · dr along a path to A is zero.</td><td>Document 6</td></tr>
+<tr><td>f, f<sub>P</sub></td><td>The clock rate of the observer on a platform at a place, as a share of A's; f<sub>P</sub> is P's (f/γ for an observer in motion).</td><td>Document 6; <code>moving_observer_reads</code></td></tr>
+<tr><td>W<sub>T</sub>(P, x)</td><td>∫ f · dr from x up to P at the moment T, with f there the force; W/C² = ln(f<sub>P</sub>/f(T, x)) for an arrangement every part of which is still.</td><td>Document 6, the bridge</td></tr>
+<tr><td>I(O, O′)</td><td>The integral of f · dr between observers O and O′ with the work that changes their motion: W/C² − ln(γ′/γ).</td><td>Document 3</td></tr>
+<tr><td>D</td><td>The direction factor of an observer in motion, γ(1 − u·n/C).</td><td>Document 6</td></tr>
+<tr><td>s, s<sub>γ</sub></td><td>The share of a quantum's own energy that P receives from x: s = exp(−W<sub>T</sub>(P, x)/C²)·D<sub>P</sub>/D<sub>O</sub> where every part is still; s<sub>γ</sub>, the share along the quantum's own path, at moments of an arrangement that changes.</td><td>Document 6, 3.6 (a); OE-2</td></tr>
+<tr><td>ε</td><td>The smallest transition, Granularity's; the same number in every observer's own units; anchored by Planck's constant (OBSERVED, used as the anchor).</td><td><code>object-granularity</code> 3.9</td></tr>
+<tr><td>D8</td><td>The registration statement: an observer registers a quantum of own energy E₀ exactly when E₀·s ≥ ε (HINT, held by Granularity and the Collapse).</td><td><code>object-granularity</code> 3.9</td></tr>
+<tr><td>𝓜<sub>max</sub>, E<sub>cap</sub></td><td>The largest own amount of energy of a quantum, a defined symbol that is not infinite; E<sub>cap</sub> = 𝓜<sub>max</sub>·C².</td><td><code>object-collapse</code> 3.10</td></tr>
+<tr><td>κ</td><td>ln(E<sub>cap</sub>/ε): the edge for every quantum together, in W/C².</td><td>Document 6, 3.6 (c)</td></tr>
+<tr><td>The edge of what P registers</td><td>For a quantum of own energy E₀, the places x from which E₀·s<sub>γ</sub> = ε; P's own, set by E₀; never called the causal boundary.</td><td>Document 6, 3.6 (c)</td></tr>
+<tr><td>P's own causal boundary</td><td>P's own length surface, R(x) = Λ<sub>P</sub>(x), at a finite value of the integral of f · dr; it holds no E₀. Reading it as the causal boundary is the author's (L11).</td><td>Document 6, 3.6 (b); Document 10</td></tr>
+<tr><td>Λ<sub>P</sub>(x), R(x), ā(x)</td><td>Λ<sub>P</sub>(x) = 2G·𝓜<sub>inside</sub>(x)/(C²f<sub>P</sub>); R(x), the area radius of the surface of equal clock rate through x; ā(x), the mean over that surface of a·ν, the acceleration along its outward normal on the rulers, as Document 6 defines it.</td><td>Document 6, 3.6 (b)</td></tr>
+<tr><td>Z</td><td>The places where the clock rate reaches zero.</td><td>Document 11</td></tr>
+<tr><td>A free family, T</td><td>Observers in free motion that share the family's time T: each member's own clock reads T.</td><td>EDGE-CLOCK</td></tr>
+<tr><td>The start, T*(P, E₀)</td><td>The depth on P's own clock along a light path into the past at which E₀·s<sub>γ</sub> = ε; two conventions for "the depth" are on file (3.6).</td><td>IX-3</td></tr>
+<tr><td>U</td><td>The total response overlap, U = 1 − f (a reading of the author's overlap, UNTRACED).</td><td>OE-3</td></tr>
+<tr><td>T<sub>H</sub></td><td>Not defined on file in a form that does not wait on what is observed (b1).</td><td>with the author</td></tr>
+<tr><td>The merge</td><td>The step by which general relativity lays the same value over observers whose own values differ.</td><td>Document 10</td></tr>
+<tr><td>L</td><td>L = 2G𝓜/C² is a length: there is no difference between inside and outside L. It enters no statement here.</td><td>Document 6</td></tr>
+</table></div>
+
+
+<h2 class="art-h" id="s7"><span class="sn">7</span>Everything else</h2>
+<p class="art-lb">The working area: how the list was assembled, what is not yet understood, the premises and the laws, what is set aside, and what is for the author.</p>
+
+<h3 id="p7-1">7.1 How the list was assembled</h3>
+<p>No derivation: the list is the test of 3.1 applied to what is on file. Each candidate on file (the earlier survey's eight, the author's hints, the checked derivations of 3.3) was asked three questions: does a published document already carry its general statement (then it is called, or it is one sentence in a list of common specific cases); which object or Part holds it (D5); and what it calls (D6). Four entries are left, each with one general statement that nothing published carries, and they are ordered so that each calls only what comes before it, with the core statement first (D7).</p>
+
+<h3 id="p7-2">7.2 Worked examples</h3>
+<p>None. The author (3 December 2026): "My expectation is we will ONLY include specific toy calculations of worked examples once the thoery is completed." The temperature tables, the moving-apart picture of 18 November, the floor at the background light's temperature and the cap on temperature are set aside under that word (d5).</p>
+
+<h3 id="p7-3">7.3 What is not yet understood</h3>
+<ul class="plain">
+<li><b>The law each observer writes at every moment of an arrangement that changes</b> (GAP-6), and the quantum's exchange with the entries that change (STUB-AT-ONCE-5). IX-2's growth with distance (c5) and IX-3's finite depth wait on both. Holder: Part I (<code>gr-field-equations</code>, Document 6's next edition) or Document 5.</li>
+<li><b>Whether an arrangement with energy at every distance has an observer at infinite distance</b>, whose clock rate is A's. IX-1 (vi) restates the edge without one; the law itself needs the same restatement in Part I.</li>
+<li><b>A definition of T<sub>H</sub></b> that does not wait on what is observed and is one own reading for every observer (b1). It stops IX-3's value only; IX-1's edge needs only ε. It is with the author, for him to think about.</li>
+<li><b>What "small" is</b>: Granularity's top frequency, and with it the value of E<sub>cap</sub> (b2). The form of every statement needs only that 𝓜<sub>max</sub> is not infinite. The author (3 December 2026): "I think we can just define Mmax (maximum mass) and show that the formulas work as long as Mmax is not infinite."</li>
+<li><b>How the edge and the own causal boundary are one statement</b> (Document 10's open item): on file they coincide exactly when Λ<sub>x</sub>/R(x) = E<sub>cap</sub>/ε where they lie, and nothing supplies that relation.</li>
+<li><b>Which convention is "the depth"</b> on an observer's own clock (3.6).</li>
+<li><b>Whether the integral of f · dr between members of an arrangement whose parts move apart is zero</b> (E5): what one number for every member's amount would need.</li>
+<li><b>That the background light's parts come out alike</b> where they never shared a light path (CO-19): the delay is removed by Document 5; the likeness is not derived.</li>
+<li><b>The core property of Granularity and the Collapse</b> the author expects under the edge (D7): what is needed of it is listed in this document's object properties; its statement in mathematics is owed.</li>
+</ul>
+
+<h3 id="p7-4">7.4 The premise table</h3>
+<div class="wrap"><table>
+<tr><th>Premise</th><th>Label</th><th>Used in</th></tr>
+<tr><td>A3.1 to A3.4: the complete amount; readings belong to their observer; each observer's law holds the amount as it reads it; momentum kept and changes at once</td><td>AXIOM; their consequences DERIVED (the clock step, the bridge)</td><td>3.2 to 3.7</td></tr>
+<tr><td>D8, the registration statement</td><td>HINT (the author's words of 17 and 18 November 2026); held by Granularity and the Collapse</td><td>3.2 (c), 3.4, 3.6, 3.7</td></tr>
+<tr><td>ε the same number in every observer's own units</td><td>OBSERVED, used as the anchor (Planck's constant)</td><td>3.2 (c), 3.4, 3.6</td></tr>
+<tr><td>𝓜<sub>max</sub> not infinite</td><td>DEFINITION</td><td>3.2 (c), 3.4, 3.6</td></tr>
+<tr><td>Special relativity at a place</td><td>IMPORT, reduced to its anchors</td><td>3.2, 3.4</td></tr>
+<tr><td>Reading the own surface as the causal boundary</td><td>HINT (L11)</td><td>3.2 (b)</td></tr>
+<tr><td>One light time per observer</td><td>HYPOTHESIS of <code>own_depth_reading</code></td><td>3.3, 3.6</td></tr>
+<tr><td>U = 1 − f as the author's overlap</td><td>UNTRACED</td><td>3.3 (OE-3)</td></tr>
+<tr><td>s(T)·T = T<sub>min</sub></td><td>UNTRACED (a candidate)</td><td>3.3 (COSMO-CLOSURE)</td></tr>
+<tr><td>ε = ħ/T<sub>H</sub></td><td>HINT, needed only for a value; not used</td><td>3.4</td></tr>
+<tr><td>Light at C on each observer's own instruments, for the future half</td><td>IMPORT</td><td>3.6</td></tr>
+<tr><td>A registered quantum was sent at an earlier moment</td><td>UNTRACED</td><td>3.6</td></tr>
+<tr><td>Only the bodies and light hold energy, with the potential energy a function of the places at that moment</td><td>HYPOTHESIS of Theorem B</td><td>3.2, 3.6</td></tr>
+<tr><td>The distance of each observation row, read from the angle and the brightness received</td><td>IMPORT until <code>units-distance-velocity</code> 3.8 is derived</td><td>3.7, E7</td></tr>
+<tr><td>The observation rows CO-01 to CO-29</td><td>OBSERVED, each to be re-read at its source; CO-04 and CO-25 carry a model inside</td><td>E4 to E7, 3.7</td></tr>
+<tr><td>The author's cosmology words</td><td>HINT</td><td>3.9</td></tr>
+</table></div>
+
+<h3 id="p7-5">7.5 The law list</h3>
+<ul class="plain">
+<li>D8 (HINT): a statement about what registers, used as a hypothesis everywhere it appears; held by Granularity and the Collapse, to be stated in mathematics as their property (EPS-FLOOR, owed).</li>
+<li>Special relativity at a place (IMPORT): reduced to its anchors in Part I; named wherever it enters.</li>
+<li>The candidate s(T)·T = T<sub>min</sub> (UNTRACED): not used by any statement; listed for review.</li>
+<li>Einstein's equations, Friedmann's equations and the scale factor: comparison side only (<a href="#against">E4, E5</a>); never a premise.</li>
+<li>Unreviewed laws and imports this page rests on: special relativity at a place, reduced; the distances of the observation rows, for IX-4's computation only. Nothing else.</li>
+</ul>
+
+<h3 id="p7-6">7.6 Set aside by the author's word</h3>
+<ul class="plain">
+<li><b>d1, the first paper and the cosmology built on it.</b> The author (25 November 2026): "Ignore paper number 1. Please make a note somewhere so we stop referring to it. Paper #1 has errors." The observation rows stay: they are data.</li>
+<li><b>d2, the 26-dimension construction.</b> The author (2 December 2026): "We'll treat the 26D version as an earlier version which might provide hints."</li>
+<li><b>d3, how the Collapse works</b>, beyond what conservation requires of it. The author (1 December 2026), on a note to add: "How collapse works is out of scope of this document"</li>
+<li><b>d4, names made up for what is not understood, and forced models.</b> The author (4 December 2026): "we don't want to force a solution of explanation"</li>
+<li><b>d5, worked examples and toy calculations</b> (7.2).</li>
+</ul>
+
+<h3 id="p7-7">7.7 What exists and what must change</h3>
+<ul class="plain">
+<li><b>The earlier survey's eight proposals become four</b> (3.8): two go to Part I, one to Part IV and the Collapse's out-of-scope workings, and one is an instance.</li>
+<li><b>The cosmology reopened.</b> The author reopened the cosmology on 4 December and set its method (D7); an earlier verdict that the mathematics did not meet the observations was given on the first paper's mathematics (d1), and its own words point where to rebuild: the author (21 November 2026): "I think we'll need geometry and granularity to make the math work"</li>
+<li><b>The earlier manuscript's chapter 13 and the cosmology ideas draft</b>: HINT in the author's quoted words only; their own sentences UNTRACED. Superseded there: the sentence of 7 November that the boundary depends on the photon's energy, by the author's later words of 16 November (3.9).</li>
+<li><b>The earlier appendices on the early universe and the observations</b>: assistant-written, resting on the second paper's photon journey; IMPORT until rebuilt; their retired words go. Their two-clock mathematics is rebuilt as IX-2 (ii) on Document 6's share; their claim that different first collapses can leave the same observations now enters IX-3 only if it is rebuilt without the Collapse's workings.</li>
+<li><b>The Lean.</b> GENERAL and called: Merge, Beyond, PastZero to PastZero5, CausalBoundary. To place: EdgeClock and OverlapEdge (through <code>unify-gravity</code>). Comparison side only, never a carrier: the textbook cosmological metrics in the older Lean root.</li>
+<li><b>Older published pages</b> ("What Comes After Forever?", the page of high-redshift observations): they stay where they are, as hints for IX-1 and IX-3. This item rebuilds no published page.</li>
+<li><b>The index line</b> stays "The list of documents is to be decided" until the author's yes; each of the four is shown in the index only at its publication, which he can stop.</li>
+</ul>
+
+<h3 id="p7-8">7.8 The supports of this document</h3>
+<p>Secondary documents: the observation rows re-read and labelled (a4); the author's cosmology words, word for word (a6); the lists of common specific cases of IX-1 and IX-3 (a5); the derivations EDGE-CLOCK, OVERLAP-EDGE, COLLAPSE-DOMAIN and COSMO-CLOSURE with their checks (3.3). Lean proofs and physics derivations: this page has none of its own; each proposed document links its own.</p>
+
+<h3 id="p7-9">7.9 For the author</h3>
+<p><b>A proposal; the work goes on without an answer.</b> Part IX would hold four documents, in this order: (1) what each observer registers, and that observers share an edge exactly where the integral of f · dr between them is zero, even when they share a time; (2) what shifts every spectrum an observer receives, and, once the field equations are written at every moment of an arrangement that changes, why the shift grows with distance; (3) where what each observer registers starts in the past, on its own clock; (4) what acts through the clocks and rulers without sending a registered quantum, set beside the observed accelerations. Documents 10 and 11 stay in Part I, where the author placed them, and are called. Until he decides, the default on file is: the four are built under their working ids, the first starts first, and each is shown in the index only at its publication, which he can stop. Say no, or a fix, to any of them.</p>
+<p><b>Reports</b> (nothing to answer unless he disagrees).</p>
+<ul class="plain">
+<li><b>His words of 4 December reopened the cosmology</b>: the ideas are rebuilt on the conservation laws and the objects of the theory, and the mathematics says again whether they meet the observations. Cool matter comes last, after the core principle.</li>
+<li><b>"Observable universe" names two different things in his words.</b> On 13 November its size is set by the particle, bigger for hot particles than for cool ones, and on 18 November he asked for it as a function of temperature; on 16 November, for a photon, the boundary is independent of its energy, and on 20 November the directly observable universe is the causal boundary. The mathematics keeps them apart: each observer's own causal boundary (no quantum's energy in it) and the edge of what it registers (for each quantum). IX-1 states when they are the same surface (OE-4).</li>
+<li><b>One of his hints is a test.</b> The hint of 13 November says the edge and the causal boundary coincide only for a point source; on file they coincide exactly when Λ<sub>x</sub>/R(x) = E<sub>cap</sub>/ε where they lie; IX-1 tests it for a point amount that represents N point amounts.</li>
+<li><b>IX-3's working title reads two ways.</b> "The Same for Observers" names the start, as a set of sending places and moments, not the depth on each observer's own clock; the depths are equal only where, in addition, the light times from the start are equal. A wording that cannot be read the stronger way is his to choose.</li>
+</ul>
+<p><b>Questions: none new.</b> b1 (T<sub>H</sub>) and b2 (what small is) are already with him.</p>
+
+
+<h2 class="art-h" id="appxA"><span class="sn">A</span>Objections, and where the page answers each</h2>
+<p class="art-lb">Each objection a reader of general relativity may raise, with the place on this page that answers it. An objection is never a new proof: each is a case of a general statement named here.</p>
+
+<p class="obj">"Cosmology needs one cosmic time and one bound on what is received for every comoving observer; a list built on each observer's own edge leaves no common picture."</p>
+<p class="ans">Members of a free family do share one time T (3.3, <code>free_family_edges</code>); sharing a time does not give one edge. One bound for every member is the merge, which holds exactly where the integral of f · dr between them is zero (3.2, Document 10; <a href="#E1">E1</a>). What is common to every observer is the condition, set in each observer's own units, not one distance.</p>
+
+<p class="obj">"The redshift of distant sources is the expansion of space, not an integral of f · dr between sender and receiver."</p>
+<p class="ans">For every arrangement every part of which is still, the shift is one factor for each pair of sender and receiver (3.2, 3.5 (i)); for an arrangement whose parts move apart, how that factor grows with distance is c5, owed (3.5 (iii)). One shift at every wavelength and durations stretched by the same factor are given by both accounts and decide nothing (<a href="#E4">E4</a>).</p>
+
+<p class="obj">"A filter of what can be observed could explain the redshift."</p>
+<p class="ans">A filter multiplies a spectrum: it is zero wherever the spectrum is zero, so it moves no line, and for lines of finite width it moves each centre at most across its width (3.5 (ii)). The author made the same point on 18 November (3.9).</p>
+
+<p class="obj">"Nothing limits what an observer can receive except the paths of light."</p>
+<p class="ans">The smallest transition is observed (Planck's constant is its anchor); on D8 a quantum whose energy in the observer's own units lies below it is not registered, so the edge is set by each quantum's own energy (3.2 (c), <a href="#E2">E2</a>).</p>
+
+<p class="obj">"The edge of what is registered is just the causal boundary under another name."</p>
+<p class="ans">The own causal boundary holds no energy of any quantum; the edge holds E₀. They are the same surface exactly when Λ<sub>x</sub>/R(x) = E<sub>cap</sub>/ε where they lie, and nothing on file supplies that relation (3.3, OE-4). The edge is never called the causal boundary (3.4).</p>
+
+<p class="obj">"IX-3 says every observer sees the same beginning at the same depth."</p>
+<p class="ans">No. Observers share a start, as a set of sending places and moments, exactly where the integral of f · dr between them is zero; their depths on their own clocks are equal, in addition, only where the light times from it are equal; and every reading that gives every observer the same start gives up D8 (3.6, <a href="#E6">E6</a>).</p>
+
+<p class="obj">"The rotation of galaxies needs a new kind of matter."</p>
+<p class="ans">Every amount inside enters every observer's law as that observer reads it, whether or not its quanta register (3.7 (i), (ii)); the one fixed number of the premise is excluded by Mercury and Cassini (Document 12; <a href="#E7">E7</a>). Whether the amounts, each read in the observer's own units, meet the observed accelerations is not computed: that is IX-4 (iv).</p>
+
+<p class="obj">"A page that proposes a list should decide it."</p>
+<p class="ans">The list is the author's to decide (7.9); this page states what decides each entry (3.1) and what is carried, and the work on the first entry goes on without an answer.</p>
+
+<h2 class="art-h" id="appxB"><span class="sn">B</span>What is shown, and what is not yet shown</h2>
+<p class="art-lb">At the strength of each carrier.</p>
+<div class="wrap"><table>
+<tr><th>Statement</th><th>State</th><th>Carrier</th></tr>
+<tr><td>What an observer receives; its own surface; its edge on D8, shared exactly where the integral of f · dr between observers is zero (arrangements every part of which is still)</td><td><span class="pill fixed">SHOWN</span></td><td>Document 6, 3.6 (a) to (c); Lean public</td></tr>
+<tr><td>The same own surface for every amount exactly where the integral between observers is zero</td><td><span class="pill fixed">SHOWN</span></td><td>Document 10</td></tr>
+<tr><td>One fixed number is the amount in every observer's law exactly where the integral between them, with the work that changes their motion, is zero</td><td><span class="pill fixed">SHOWN</span></td><td>Document 3</td></tr>
+<tr><td>Every change acts at once; every delayed law breaks the amount of energy (Theorem B's hypothesis)</td><td><span class="pill fixed">SHOWN</span></td><td>Document 5</td></tr>
+<tr><td>For clock rates that differ, one edge and one own floor exclude each other; members of a free family share a time and have one edge exactly where their clock rates are equal</td><td><span class="pill fixed">SHOWN</span> (checked; Lean in scratch, not public)</td><td>EDGE-CLOCK</td></tr>
+<tr><td>The depth on an observer's own clock; the share along the path with no exchange; the overlap route; the coincidence condition of the surfaces</td><td><span class="pill fixed">SHOWN</span> (checked; Lean in scratch, not public)</td><td>OVERLAP-EDGE</td></tr>
+<tr><td>The overlap alone gives no edge</td><td><span class="pill fixed">SHOWN</span> (checked; no Lean)</td><td>COLLAPSE-DOMAIN</td></tr>
+<tr><td>IX-1 (i) to (vi) in the general case, as one statement</td><td><span class="pill open">NOT YET SHOWN</span></td><td>owed: a1</td></tr>
+<tr><td>A filter moves no line</td><td><span class="pill open">NOT YET STATED IN LEAN</span> (pure mathematics)</td><td><code>cosmo-shift</code>, c4</td></tr>
+<tr><td>How the integral of f · dr grows with distance when the parts move apart</td><td><span class="pill open">NOT YET SHOWN</span></td><td>owed: c5, after the law at every moment of an arrangement that changes</td></tr>
+<tr><td>A finite depth where what an observer registers starts; its value</td><td><span class="pill open">NOT YET SHOWN</span></td><td>owed: c5; b1, b2 with the author</td></tr>
+<tr><td>Whether the amounts in each observer's own units meet the observed accelerations</td><td><span class="pill open">NOT YET COMPUTED</span></td><td>owed: IX-4 (iv), after a4</td></tr>
+<tr><td>ε and D8 stated in mathematics as one property of Granularity and the Collapse</td><td><span class="pill open">NOT YET SHOWN</span></td><td>owed: EPS-FLOOR</td></tr>
+</table></div>
+
+
+<footer id="foot">
+<p>Working files of this document: <a href="SPEC.md">the specification</a>; the list of the proofs and derivations this page waits on, <a href="OPEN_PROOFS.json">OPEN_PROOFS.json</a>; what the page needs of the objects of the theory, <a href="OBJECT_PROPERTIES.json">OBJECT_PROPERTIES.json</a>. The proposed documents' specifications: <a href="../cosmo-registered-edge/SPEC.md"><code>cosmo-registered-edge</code></a>, <a href="../cosmo-shift/SPEC.md"><code>cosmo-shift</code></a>, <a href="../cosmo-earliest-registered/SPEC.md"><code>cosmo-earliest-registered</code></a>, <a href="../cosmo-unregistered-amounts/SPEC.md"><code>cosmo-unregistered-amounts</code></a>. The central insights this page uses (1, 2, 29, 30, 31): <a href="../../library/CENTRAL_INSIGHTS_v0.5.md">the list of central insights</a>. The public Lean library: <a href="https://github.com/ChrisBergstromBeamish/lean-proofs">lean-proofs</a>; its physics proofs: <a href="https://github.com/ChrisBergstromBeamish/physics-proofs">physics-proofs</a>; <a href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/The_Requirements_of_the_Proofs.html">the requirements of the proofs</a>.</p>
+<p>First pass, built Sunday 6 December 2026. A working document in progress: no review of this page and no edit round yet.</p>
+</footer>
+</main>
+</body>
+</html>

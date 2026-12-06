@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Prompts: The Instructions Given to the AI Assistants That Wrote, Checked and Reviewed the Documents</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e; --minus-bg:#f8e7e3;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481; --minus-bg:#3a2320;
+    --rp:#c3b5f0; --rp-bg:#2b2540;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481; --minus-bg:#3a2320;
+  --rp:#c3b5f0; --rp-bg:#2b2540;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:32px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+table.files{font-size:13.5px}
+table.files code{font-size:12px}
+#t-files{table-layout:fixed}
+#t-files th:nth-child(1){width:27%}
+#t-files th:nth-child(2){width:13%}
+#t-files th:nth-child(3){width:31%}
+#t-files th:nth-child(4){width:10%}
+#t-files th:nth-child(5){width:19%}
+#t-files td:nth-child(1) code,#t-files td:nth-child(2) code{word-break:break-all;padding:0 2px}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.bh{background:var(--minus-bg);color:var(--minus);border:1px solid var(--minus)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card h4{margin:2px 0 4px}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:4px 0 6px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+ol.items{padding-left:26px}
+ol.items li{margin:0 0 10px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-txt{fill:var(--ink);font:12.5px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-h{font:700 13.5px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--accent)}
+.sv-txt.sv-mono{font:12px Consolas,"Cascadia Mono",Menlo,monospace}
+.sv-txt.sv-red{fill:var(--minus)}
+.sv-txt.sv-grn{fill:var(--fixed)}
+tspan.sv-red{fill:var(--minus)}
+tspan.sv-grn{fill:var(--fixed);font-weight:700}
+.sv-task{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-common{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-docs{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.sv-stop{fill:var(--minus-bg);stroke:var(--minus);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-frame{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.sv-cut{fill:none;stroke:var(--minus);stroke-width:1.6}
+.sv-arrow{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-head{fill:var(--ink2)}
+.sv-brace{fill:none;stroke:var(--fixed);stroke-width:1.6}
+.small{font-size:14.5px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<main>
+<section id="s7">
+<h2>7. Everything else: what is not published, what is set aside, the premises</h2>
+
+<h3 id="s7-not">7.1 What is not published, and why</h3>
+<ul class="plain">
+<li><strong>The individual briefs.</strong> One file for each task of each assistant; on 6 December 2026 the folders that hold them held 174 files in <code>GR\specs\</code>, 58 in <code>TR\specs\</code>, 30 assembled messages to Codex in <code>TR\codex\</code>, and 14 in the dispatch folder of the pattern work. They carry agent ids, paths and working detail, and each is an instance of a template of <a href="#p3-1">3.1</a>. Whether they are published too is the open part of the author's question B12 (<a href="#s7-author">7.3</a>).</li>
+<li><strong>The run builders, the plans and the audit sequences.</strong> Working detail, by the default of B12.</li>
+<li><strong>The prompts of the first paper</strong> and its audit prompts (<a href="#s7-set">7.2</a>).</li>
+<li><strong>The audit prompt of the second paper.</strong> Already public, in its Section 20; it stays where it is, linked as published, never a source.</li>
+</ul>
+
+<h3 id="s7-set">7.2 Set aside by the author's word</h3>
+<ul class="plain">
+<li><strong>Debates before a document is ready.</strong> The author (3 December 2026): “We'll do all the physics before we ask for the Codex reviews. We'll only do the codex reviews where we're ready to have people review it.” A debate's messages are published with that debate, once it is run.</li>
+<li><strong>The first paper.</strong> The author (25 November 2026): “Ignore paper number 1. Please make a note somewhere so we stop referring to it. Paper #1 has errors.” Its prompts and its audit prompts are not published here; the standing note stays in <code>PHYSICS_RULES.md</code> as it was sent.</li>
+</ul>
+
+<h3 id="s7-author">7.3 With the author</h3>
+<p>No new question. Two questions are with him, each in full in the index's list of questions for the author (in <code>TR\plan\</code>); this page applies their defaults and changes nothing published.</p>
+<ul class="plain">
+<li><strong>B12.</strong> Do the pages of Part 0 and Part XI take the seven-section template or their own reference form? Which prompts are published: the standing instructions and the step templates, cleaned, or the individual briefs too? Its defaults: a reference form, and <q class="fq">the standing instructions and templates only</q>. This page keeps the template's seven sections, which hold the reference form's index (<a href="#p3-1">3.1</a>), so that either reading can be seen.</li>
+<li><strong>B16.</strong> Does the page on how to test name the AI products in each role? Its default: Codex named where the published debate is shown, and no product for the other roles. The prompts themselves keep the products' names as they were sent.</li>
+</ul>
+
+<h3 id="s7-nyu">7.4 What is not yet understood</h3>
+<p>Nothing of physics: this document states none. What is not yet done is listed in <a href="#s5">Section 5</a> (a1 to a6), each with its holder.</p>
+
+<h3 id="s7-earlier">7.5 The earlier form, and where it says more or less than today's files</h3>
+<p>No earlier page was published: the index's line for this document reads “To be written”. The earlier form is the set of copies of 4 December, which was never published. Where it says more or less than today's files (for the list of the next publication; nothing published changes here):</p>
+<ol>
+<li>Its <code>PHYSICS_RULES.md</code> holds items 7 to 13 and names items 7 to 11 in its opening line; today's file holds items 7 to 14. Its item 8 is in the earlier wording; the present wording is the one the author approved. The author (4 December 2026): “yes, that's much better.”</li>
+<li>Its <code>THEORY_STEP_BRIEFS.md</code> and <code>THEORY_COMMON.md</code> are behind today's files, by 40 lines and 9 lines.</li>
+<li>Five files of today's set are not among its sources (<a href="#p3-1">3.1</a>).</li>
+<li>Its index calls the request of round 1 “the published review prompt”; the round is not run and the request is not published. And its copy is the request alone, without the Lean statements of its section 6 and without the standing protocol that the message of round 1 carries.</li>
+</ol>
+
+<h3 id="premises">7.6 The premises and the law list</h3>
+<table>
+<tr><th>Premise</th><th>Label</th><th>Used in</th><th>Could Granularity or the Collapse carry it?</th></tr>
+<tr><td>The standing files and the templates say what <a href="#p3-1">3.1</a> and <a href="#p3-2">3.2</a> say, at the dates given.</td><td><span class="label">OBSERVED</span> read at each file on 6 December 2026 (here “observed” means read at the named file and checked by a program, not a measurement)</td><td>3.1, 3.2</td><td>Neither: a statement about text; no object of the theory enters.</td></tr>
+<tr><td>The cleaning program does what <a href="#p3-3">3.3</a> says.</td><td><span class="label">OBSERVED</span> its code read; its <code>--check</code> run; its functions run in memory on today's files</td><td>3.3, 4.1, 5</td><td>Neither.</td></tr>
+<tr><td>The message builder puts the block together in the order of <a href="#p3-2">3.2</a> and stops on its private pattern.</td><td><span class="label">OBSERVED</span> read whole</td><td>3.2, 4.3</td><td>Neither.</td></tr>
+<tr><td>A Claude agent receives items 7 to 14 and the standing notes at its start.</td><td><span class="label">OBSERVED</span> received at the start of this page's build</td><td>3.2</td><td>Neither.</td></tr>
+<tr><td>Which prompts are published, and in which form.</td><td><span class="label">UNTRACED</span> the default of question B12, with the author</td><td>3.1, 7.1</td><td>Neither.</td></tr>
+<tr><td>The products' names are kept in the prompts.</td><td><span class="label">UNTRACED</span> the default of question B16 and the reading notes, with the author</td><td>6</td><td>Neither.</td></tr>
+<tr><td>The author's quoted words.</td><td><span class="label">HINT</span> each checked word for word against his archive</td><td>2, 3.2, 7.2, 7.5</td><td>Neither.</td></tr>
+</table>
+<p><strong>Law list:</strong> none. <strong>Unreviewed laws and imports this page rests on:</strong> none.</p>
+</section>
+</main></body></html>

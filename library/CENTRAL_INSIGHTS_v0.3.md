@@ -1,0 +1,963 @@
+# The central insights, version 0.3: the list the open Lean proofs will be checked against
+
+**Written** Sunday 6 December 2026, 07:12 to 07:27 PST (times by `date`), by CENTRAL-INSIGHTS-1, for stage D of the author's open-proofs workflow (`TR\specs\OPEN_PROOFS_WORKFLOW.md`). The author agreed to this list on 6 December 2026 (msg_1443, "agreed. Let's do that. Thanks!"). The starting list is the project manager's; this file sources it, corrects it and completes it from what is on file. **Nothing here is derived new.** Every insight sentence is the session's (a restatement at the strength its carrier gives); the author's words are quoted exactly, with their message numbers, and they are hints. This file judges no open proof: whether an insight resolves a row is stage D's question.
+
+**Version 0.2** (WAVE-PASS-3, Sun Dec  6 12:31:31 PST 2026, by `date`): this file is version 0.1 copied whole, with the first wave pass's additions (`TR\specs\WAVE_PASS_BRIEF.md`, step 3): six new central insights (9 to 14), two supporting entries (S8, S9), and, in the section "Additions from wave 3 and the fifteen earlier pages", each candidate insight that is the same as an entry of version 0.1, one line each under that entry. Sources added: the ten hand-backs of wave 3 (Part III: `docs\<id>\reviews\BUILD-<id>_HANDBACK.md`, their sections "Candidate insights" and "Lean audit") with their `OBJECT_PROPERTIES.json`, and the fifteen earlier hand-backs' premise tables (Parts II and IV). Each new insight is applied to the whole register in `plan\OPEN_PROOFS_REGISTER.json` (columns `after_trip_domain`, `after_one_whole`, `after_body_clock`, `after_floor`, `after_selectors`, `after_a3m`). Nothing here is derived new; where an entry says DERIVED it names the carrier on file; every insight sentence is the session's (IMPORT until traced), and the author's words are quoted exactly with their message numbers or dates. No proof of any kind was written or launched (the author, msg_1449: "Let's hold off on any proofs until all waves are built.").
+
+**Version 0.3** (WAVE-PASS-4, Sun Dec  6 13:07:35 PST 2026, by `date`): this file is version 0.2 copied whole, with the second wave pass's additions (`TR\specs\WAVE_PASS_BRIEF.md`, step 3): nine new central insights (15 to 23), each applied to the whole register in `plan\OPEN_PROOFS_REGISTER.json` (columns `after_p7_f6b`, `after_round_spectrum`, `after_cb_inside`, `after_compare`, `after_least_step`, `after_history`, `after_decoders`, `after_joint_wave`, `after_one_rate`), and, in the section "Additions from wave 4", each candidate insight of wave 4 that is the same as an entry already on this list, one line under that entry, with wave 4's Lean-audit totals under S1. Sources added: the ten hand-backs of wave 4, rebuilds in the new form (unit-electric-charge, attr-exclusion, attr-handedness, attr-magnetism, attr-mixing, attr-antiparticle, attr-amount-of-energy, collapse-minimum-step, geometry-baryon-constraints, units-distance-velocity: `docs\<id>\reviews\BUILD-<id>_HANDBACK.md`, their sections "Candidate insights", the Lean audit and the comparison with the earlier published page), and their `OBJECT_PROPERTIES.json` (merged into the three ledgers, version 2). Two earlier lines are corrected by addition, not by editing them: entry 5's line on the minimum step is weaker than today's carriers (insight 19 states it at their strength), and version 0.2's line under entry 5 that Granularity's E = n s* ω could carry ONE-RATE is narrowed by insight 23 (Granularity fixes E/ω, not E). Nothing here is derived new; every insight sentence is the session's (IMPORT until traced); the author's words are quoted exactly with their message numbers or dates. No proof of any kind was written or launched (the author, msg_1449: "Let's hold off on any proofs until all waves are built.").
+
+**Labels.** DERIVED (a derivation, theorem or page carries it, named with its check); HINT (the author's words only); JUST IS (an entry of the registry `THINGS_THAT_JUST_ARE.md`, v0.7); OBSERVATION (an anchor or a constraint). Where an entry is mixed, each part carries its own label. UNTRACED marks a statement whose carrier this reading did not find.
+
+**Sources read.** `PHYSICS_RULES.md` and `PHYSICS_KNOWN_FALSE.md` (U-1, U-2); `ROOT_IDEAS_v1.0.md`; the registry v0.7; the axioms v0.6 (`A3_AND_P0_v0.6.md`) and the edition-1 candidate (`library\edition1_candidate\A3_AND_P0_v0.7_candidate.md`, `PRINCIPLES_DRAFT_v0.7_candidate.md`: G1 to G4, C1 to C5, F1, central results 5, 10 to 14); `GR_PROMPT.md`; the eight `OPEN_PROOFS.json` files under `TR\docs\` at 07:21 PST; `GR\HANDOFF.md` lines 1445 to 1484 (the last 40 entries); the author's words in ARCH (`wp10_gr\chris_words_2026-11-12\`), each quoted below from its file; `docs\wf-curvature\wf-curvature.html` and its hand-back (P3, on the project manager's correction received during this run); `docs\gr-doc10-causal-boundary\derive\DERIVE-OWN-SURFACE-GENERAL.md` (its opening statements).
+
+**How an open proof is named here.** `FCE05` is row 5, in file order, of `docs\force-carrying-excitation\OPEN_PROOFS.json` as read at 07:21 PST. The files: FCE force-carrying-excitation (14 rows), FEO force-electrostatic-overlap (43), FGO force-gravity-overlap (14), FSO force-strong-overlap (19), FWO force-weak-overlap (20), GEO geometry-where-when-what (32), WFB wf-born-rule (41), WFC wf-curvature (7): 190 rows. `HO-…` names a pending card named in HANDOFF.md's last 40 entries (listed at the end, section "The pending cards from HANDOFF.md"). A row may bear on several insights; it is listed under each.
+
+## The list at a glance
+
+| No. | Central insight (a few words) | Status, in one word | Author's words (message) | Open proofs it touches |
+|---|---|---|---|---|
+| 1 | Conservation as each observer reads it; the integral of f · dr gives the clocks, the amounts read and the rulers | DERIVED | msg_1162, msg_1228, msg_1192 | 35 |
+| 2 | Each observer has its own causal boundary | DERIVED + HINT | msg_1240, msg_1243, msg_1215, msg_1407 | 4 |
+| 3 | Changes act at once | DERIVED (on H1) + HINT | msg_1206, msg_1442, msg_1249 | 17 |
+| 4 | A force is the offset of the Collapse's odds; momentum by Granularity's filter; higher curvature, likelier collapse | DERIVED + HINT | msg_925, msg_1331, msg_1095, msg_1096 | 72 |
+| 5 | Granularity is the Geometry's admissible standing waves: whole turns, the unit fixed by Planck's action | DERIVED + OBSERVATION | RL-593, msg_989, msg_1042, msg_1047, RL-580, msg_1241 | 26 |
+| 6 | The Collapse occurs, keeps every conserved total, acts at all times on the options Granularity leaves; how it works is out of scope | JUST IS + DERIVED | msg_892, msg_955, msg_871, msg_1102 | 78 |
+| 7 | Curvature is the mathematical curvature on M3,1, a function of M3,1 only | DERIVED | msg_1223, msg_888, msg_887 (earlier: RL-794) | 25 |
+| 8 | The overlap, in M3,1, of the particle observing and the particle observed; every particle overlaps every other | HINT | msg_1378, msg_1381, msg_1073, msg_1374 | 27 |
+| 9 | Granularity's domain on every internal space: which waves make their own trips (TRIP-DOMAIN) and which closed cycle the axiom compares (READ-TURN) | candidate + DERIVED (the test) + OBSERVATION decides | 30 November 2026 ("The science can tell us"), msg_1042 | 12 |
+| 10 | One whole, one preparation read on every space; what a share of a whole is | candidate | none traced | 9 |
+| 11 | The clock belongs to the body: every internal wave of a whole keeps the whole's clock | DERIVED (parts) + owed (a3) | msg_1162 | 10 |
+| 12 | The attribute sets a floor, not the energy | DERIVED on four spaces + candidate (one statement) | none traced | 3 |
+| 13 | The targets select no Form alone; only an observation read through a forward map, or a constraint, selects | DERIVED on K_Q + candidate | 2 December 2026 ("using a consraint based approach") | 7 |
+| 14 | A3-M: one momentum step, P = HV/C², under every store and every body | candidate (NOT YET UNDERSTOOD) | msg_1095, msg_1096 | 5 |
+| 15 | P7 and route F6b: one cross block may carry the electric force and magnetism | candidate (not checked) | 6 December 2026 ("We assume possibilities exist unless we can prove they can't.") | 5 |
+| 16 | One Mathlib gap: the round three-sphere's spectrum for every winding | DERIVED in part (odd degrees) + mathematics owed | none traced | 5 |
+| 17 | CB-INSIDE is the positivity of every reader's frequencies | DERIVED (the equivalence) + owed (A2 for interacting patterns) | none traced | 2 |
+| 18 | What the Collapse compares, and when it registers a change | candidate (NOT YET UNDERSTOOD) | msg_1447 | 6 |
+| 19 | The least collapse step at today's carriers | DERIVED | msg_1162 | 5 |
+| 20 | Kept on every history | DERIVED (scratch) | none traced | 2 |
+| 21 | The decoders on continued coordinates | candidate | none traced | 3 |
+| 22 | One construction of the wave of several patterns | candidate + DERIVED (parts) | none traced | 5 |
+| 23 | ONE-RATE rests on the Geometry's row X-m | DERIVED (Granularity's half; the counterexample) + candidate | msg_1162 | 4 |
+
+The last column gives, for entries 1 to 8, the number of row names and HO cards listed under each entry in version 0.1 (by script, at 07:24 PST); for entries 9 to 14, the number of register rows whose insights list names the entry (WAVE-PASS-3, by script); for entries 15 to 23, the same number after wave 4 (WAVE-PASS-4, by script); a row listed under several entries is in each number. Of the 190 rows, 175 are listed under at least one of the eight; the other 15 are named in the section "Rows no entry on this list bears on directly". Supporting entries S1 to S7 follow the eight.
+
+## What changed from the starting list (the project manager's twelve)
+
+- **Entry 8 corrected** (the project manager's correction received during this run says the same): curvature is on M3,1 only. The author's later words lead (msg_887, msg_888 of 30 November; msg_1223 of 3 December); his earlier answer of 10 November (RL-794, "Internal spaces too", picked from options the session wrote, on K-176), his words of 13 November ("Let's just see what the math says here. I'm not convinced.") and of 27 November (the overlap as "curvature in the internal dimensions") are kept beside them as the earlier words, as `wf-curvature.html` 7.4 keeps them. Now central insight 7.
+- **Entries 4 and 5 merged** into central insight 4: on file one formula carries both, the offset of the odds under the factor v = w·g (w the curvature's local factor, g Granularity's filter; FWO01's statement).
+- **Entries 6, 9 and 10 merged** into central insight 5 (Granularity, the standing-wave axiom, the anchor ħ).
+- **Entry 1 widened to its source:** the clock step and the bridge are derived from A3, the conservation laws as each observer reads them (GR_PROMPT section 4), so A3 enters insight 1.
+- **Entry 2 at its carrier's strength:** "clock rate zero in its own one-number calculation" holds where P's one-number calculation has no bound on its integral of f · dr; that this is P's own surface holds in the round class with all the amount inside (T1.5), and with amount outside it stops further out (DERIVE-OWN-SURFACE-GENERAL, statement 8 and the fix of 06:31 PST).
+- **Entry 3 finding:** the axioms page already carries "Changes are at once." inside A3 item 4 (v0.6 and the v0.7 candidate), its carrier pointed to Document 5 (stub "at-once"); Document 5 derives it on the hypothesis H1. Both are reported in insight 3; stage D decides what the Collapse and the Granularity add.
+- **Entry 7 by part:** that the Collapse affects everything is principle C2, labelled HINT, PROSE ONLY on file (its mathematics: to define).
+- **Entries 11 and 12 moved to the supporting list** (S2, S1): entry 11 is a part of insight 1 (any observer's readings convert by f and γ); entry 12 is a method that governs every row.
+- **Added as central:** insight 8, the overlap. Its definition in mathematics is the missing item that the most rows of the forces documents name (FIELDS.md T-30: "no definition yet").
+- **Added as supporting:** S3 (the values that are fixed), S4 (the fundamental attributes), S5 (free motion the same forwards and backwards), S6 (a particle is a standing wave; decays), S7 (every wave is everywhere).
+
+---
+
+## 1. Conservation as each observer reads it, and the integral of f · dr
+
+**The insight (the session's sentence).** Conservation as each observer reads it (A3: every energy added in once; a reading belongs to its observer and comes to f · E in the units of the observer at infinite distance) gives, at every place where an observer is on a platform, the clock step C²∇f = f·w; between any places P and Q the integral of f · dr, W, gives the ratio of the clock rates and of the amounts read and the factor of the rulers along the relative motion, Γ = exp(−W/C²); two clock rates agree exactly when that integral along a path between them is zero, and a clock rate is 1 only in the limit at infinite distance or at a place joined to it by a path along which the integral is zero.
+
+**The author's words.**
+- msg_1162 (3 December 2026): "N=1 ONLY in the special case at infinity or where there is a path of f dot dr where the integral is zero"
+- msg_1228 (3 December 2026), to the session's "Not yet understood: the relations that fix the rulers for an arbitrary distribution, beyond the one for round arrangements.": "We already showed this, it's just f dot dr."
+- msg_1192 (3 December 2026): "In both instances, it's just f dot dr. Also, we shouldn't have one body, or two bodies. It should always by N bodies."
+
+**Status, by part.**
+- A3.1 to A3.3, the conservation laws as each observer reads them: an axiom of the axioms page (v0.6, A3 and its note, msg_976); the conservation laws are allowed laws anchored on observation (root ideas E6; registry 2.1 on msg_963). Label: OBSERVATION (anchor); the axioms page labels A3.1 to A3.3 DEFINITION.
+- The clock step: DERIVED, `clockStep_from_conservation` and `clock_paths_from_conservation` (`Proofs/General/Clock.lean`; kernel-checked; independent review pending, central result 12). "At the moment T" is carried by the stub "at-once" (insight 3).
+- The bridge, Γ = exp(−W/C²), for the clock rates, the amounts read and the rulers: DERIVED, `bridge_between_two_places` (`Proofs/General/Scale.lean`; reviewed, REV-9: GENERAL for arrangements that do not change in time); the work step DERIVED for still arrangements (`free_amount_constant_from_conservation`, review pending); along a free path through an arrangement that changes in time it waits on insight 3; the energy factor of the speed is special relativity at a place (IMPORT reduced to its anchors, SR-1).
+- Same clock exactly when the integral is zero: DERIVED, `same_clock_iff_fdr_integral_zero` (reviewed), `clock_eq_exp_neg_fdr_integral_path` (reviewed, REV-7), `clock_one_iff_fdr_integral_to_infinity_zero`.
+- An observer in motion: DERIVED, `moving_observer_reads` (`Proofs/General/Motion.lean`; proved, review pending): clock rate f/γ, every amount read at γ times.
+- The rulers for an arbitrary distribution by the integral taken step by step with the arrangement modelled as point amounts (msg_1213's method): DERIVED for the bridge and the round class; the general computation is owed (GEO26, WFC05, FGO12). Published "not yet understood" sentences on the rulers between places are queued as a watering down against msg_1228 (HANDOFF queues C13-5 NR-8 and C14-2 N6).
+
+**What it is not.**
+- U-2 of the known-false list: one amount of energy fixed at infinite distance and the same for every observer, with one metric and one static clock for every observer (proof: PROOF-2 and PROOF-3, `Proofs/HiddenStaticConstant/`). Never carry one number for the amount from one observer to another (GR_PROMPT section 3).
+- A clock rate of 1 at a large but finite distance: msg_1162 names that wording as the weakening.
+- ∇_μT^μν = 0 as a test that energy is conserved: it passes for every metric (`gr_test_passes_every_metric`).
+- "Not yet understood" of the rulers between places (msg_1228; the queues above).
+
+**Open proofs it bears on.**
+- FCE03 · DERIVE-INVENTORY (totals across collapses, every amount in a named observer's units, γ/f for a holder in motion) · the totals are A3's readings converted by f and γ.
+- FCE04 · `holders_inventory_across_collapses` (card X-2) · kept quantities in one observer's units: A3.2's conversion.
+- FCE05 · DERIVE-INFLIGHT (an excitation's energy in A's units along a free path) · the free-path step is the bridge's work step.
+- FCE06 · `excitation_amount_in_flight` (card X-3) · its test reduces to the redshift reading, Γ between emission and taking up.
+- FCE07 · the work step in its moving form · the bridge's work step where the clock rate changes in time (also insight 3).
+- FCE09, FWO07, FSO10, FGO08 · `overlap_gives_clock_rate` (F-6) · in the clock-rate case w = 1/f; FWO07 names "the rulers by the author's f . dr method, step by step" as its step.
+- FEO26, FSO02, FGO02 · `local_factor_is_inverse_clock` (C2) · w = √det h = 1/f from Document 6's bridge where the family shares a time with the platforms.
+- FGO03 · `acceleration_zero_where_clock_least` (F-5) · a(x0) = C² grad ln f: the clock step.
+- FGO04 · `acceleration_candidate_held_eq_hold` restated on the clock step · replaces the second paper's premise 3 by the derived clock step.
+- FGO05 · P-LOCAL-READ from A3.2 · which observer reads the offset and the spread: A3.2.
+- FGO09 · H-P (the curvature inside a region fixed by the complete amount inside) · A3.1's complete amount (also insight 7).
+- FGO12 · the rulers where the family does not share a time · "it's just f dot dr": the integral step by step (msg_1228).
+- FGO14 · a positive clock rate for every distribution of bounded density · existence for the clock step.
+- GEO02, FSO06, FSO17 · `centre_smul` (c1 widened) and FSO17's call-chain check against it · the centre is the same for every factor of an observer's units (A3.2).
+- FSO08, GEO07 · `oneSupport_factor` · ONE-SUPPORT kept under an observer's factor (A3.2).
+- GEO26 · the length of one curve read by two observers at different values of the integral · msg_1228 and msg_1192 name the method.
+- GEO28 · the gate audit with the SPECIFIC `warped_countermodel`, `warped_example` · they leave the page for `same_clock_iff_fdr_integral_zero` (also S1).
+- GEO30 · `moving_observer_reads` (review to come) · an observer in any motion (also S2).
+- WFB34 · how the profile changes with the measure of the observer who reads it · A3.2 converts each reading.
+- WFB38 · the offset against the outcomes across a difference of clock rates · clock rates by the integral (also insight 4).
+- WFC02 · identical standing waves have one ω₀ on the own clock · its named route is A3.2 with E = n s* ω.
+- WFC05 · the lengths between places for an arrangement that is not round · the author's method, the integral step by step (msg_1228).
+- HO-MOMENTUM-UNITS · MU-1 (E_A = fE; the momentum takes no clock factor), MU-2, MU-3, BN-1, BN-3 · A3.2's conversion at N clock rates.
+- HO-FREE-FAMILY · FF-0 to FF-4 (one e per family sharing a time) · the families of free observers the bridge's rulers use.
+- HO-THEOREM-A-N · `at_once_at_N_clock_rates`, `clock_term_absorbed` · the leftover is zero where the integral between exchanging parts does not change at that moment.
+- HO-MOM-EVERY-N · C-A, C-B in the general case (stopped at 06:27) · N bodies (msg_1192).
+- HO-C7 · DERIVE-RB-SLOPE card c7 (Document 12, every slope; Mercury and Cassini flagged as instances) · the one fixed number against every observer's own reading.
+
+---
+
+## 2. Each observer has its own causal boundary
+
+**The insight (the session's sentence).** Each observer P has its own surface: P's one-number calculation (every amount read in P's number, 1/f_P) stops exactly where its integral of f · dr has no bound, so its clock rate there is zero; in the round class with all the amount inside, that is the surface where P's own length for the amount inside, 2G𝓜_inside/(C²f_P), equals the area radius of the surface of equal clock rate, and with amount outside it stops further out; observers joined by a path along which the integral of f · dr is zero have the same surface, and observers between whom a net force is needed have different ones; reading that surface as P's causal boundary is the author's word (L11).
+
+**The author's words.**
+- msg_1240 (3 December 2026): "The definition of the causual boundary is where the math breaks down. So, this result is expected"
+- msg_1243 (3 December 2026), to "Which surface is "where the math breaks down": "The causal boudary of the frame of reference we're doing the calculations in."
+- msg_1215 (3 December 2026), to the session's lines "observers joined by a path along which the integral is zero have the same boundary; observers between whom a net force is needed have different ones": "This statement is true."
+- msg_1407 (5 December 2026), to the session's (B), the boundary "comes out the same whichever route is taken … and it is set by the same condition in each observer's own units; not that every observer gets the same distance": "yes to both questions above"
+
+**Status, by part.**
+- Each observer's own surface at a finite value of the integral: DERIVED, `own_length_surface_of_every_observer` (`Proofs/General/CausalBoundary.lean`, public); for an arbitrary distribution, where P's one-number calculation stops (S1 to S4 of DERIVE-OWN-SURFACE-GENERAL: checked 05:51 PST, fixed 06:31 PST on 6 December; ten theorems in scratch, standard axioms); the zero-set headline has no Lean theorem yet (HO-ZERO-SET).
+- In the round class with all the amount inside: DERIVED (T1.5, published in Document 11, v2.26.0, 3.1 (v), 7.2).
+- The two cases of msg_1215: DERIVED as instances of the one condition on a finite value of the integral (Document 6, result 6.6).
+- The reading of the own surface as the causal boundary: HINT (L11, the law list of Document 6, 7.5; msg_1240, msg_1243).
+
+**What it is not.**
+- One causal boundary shared by every observer (the merge that the physics instructions, item 8, put in focus; the one static clock for every observer of U-2).
+- "No finite value": each observer's surface is at a finite value of the integral.
+- The sentence "each observer's causal boundary is its own surface, where the clock rate of its own one-number calculation is zero, in the round class" without "all the amount inside": wider than its carrier T1.5 (a narrowing on file, told; SPEC gr-doc10 N4, 2.7; Document 10 3.5 (iii) on the next-release list).
+
+**Open proofs it bears on.**
+- HO-ZERO-SET · `one_number_account_zero_set`, the zero-set headline of Document 10's O1 (listed, not launched) · the surface where P's one-number calculation stops, for every distribution.
+- HO-OWN-SURFACE-GENERAL · the cards of DERIVE-OWN-SURFACE-GENERAL (S1 to S4), held for freeze round 4 · the own surface for an arbitrary distribution.
+- HO-RE-1 · `own_surface_along_quantum_path` (Document 11, card RE-1, Lean to come) · the own surface of the frame a quantum is with.
+- HO-MC · MC-3 and MC-5 of DERIVE-MEETING-CLASS (cards A and B) · an object in free motion reaches its own surface at a finite own time.
+
+---
+
+## 3. Changes act at once
+
+**The insight (the session's sentence).** On the hypothesis H1 (only the bodies and light hold energy, the potential energy a function of the places at that moment), every law in which a change of one body acts on the others only after the time light takes leaves the amount of energy not the same at every moment after a change that the earlier state does not fix, wherever that change alters, by more than one common acceleration, what the arrangement gives the parts of another body (Theorem B); so the conservation laws, with H1, require changes to act at once. Whether the same follows from the Collapse and the Granularity themselves, without H1, is the open candidate that stage D tests first.
+
+**The author's words.**
+- msg_1206 (3 December 2026): "The idea that the changes propagate instantaneously goes against establish physics." And: "We need to explicitly say that this goes against established physics and explain why."
+- msg_1442 (6 December 2026), on the example premise (the clocks and rulers given energy of their own): "In the example premise above, I think we're missing granularity and collapse."
+- msg_1249 (3 December 2026), to "is "nothing changes during the time light takes between the parts" the case you mean?": "Yes, which implies nothing can change (their can be no motion). But, let's prove it."
+- On the Collapse acting at all times: msg_871 (30 November 2026): "Finally, remember that it happens in all times as well. This is how motion is carried to the next frame (t+1)."
+
+**Status, by part.**
+- Theorem B (every delayed law breaks the amount of energy, with Theorem B's condition) and Theorem B2: DERIVED on H1, `delayed_law_breaks_energy`, `delayed_law_leaves_no_potential_coupling`, `delayed_law_breaks_momentum`, `at_once_from_energy` (`Proofs/General/AtOnce.lean`; reviewed, REV-11); derivation `doc5/derive/ATONCE_GENERAL.md`, checked. H1 itself: a HYPOTHESIS, never written as settled (GR_PROMPT section 2).
+- Theorem S (if nothing changes during the time light takes, no part moves): DERIVED with no hypothesis of physics, `circumstance_implies_no_motion` (msg_1249's implication).
+- "Changes are at once" as the text of A3 item 4 on the axioms page (v0.6 and the v0.7 candidate), its carrier pointed to Document 5: on file as part of the axiom; its derivation is Document 5's.
+- From the Collapse and the Granularity: HINT. Principle C1, "the collapse collapses every wave function, past and future, at once" (msg_46, msg_871; registry 2.3): JUST IS for "it happens at all times"; its mathematics, what a collapse at T sets at t + 1, is "math: to define" (COL-17, PROSE ONLY; M-12, NOT FIXED). The candidate is open.
+
+**What it is not.**
+- "Nothing changes during the time light takes between the parts" (Einstein's circumstance 2): it implies no motion (Theorem S); it is not the at-once claim.
+- "Nothing acts between bodies" without naming the hypothesis that what acts does not depend on the present velocities (GR_PROMPT section 2).
+- `delayed_force_changes_momentum` as a general result: it is one arrangement.
+- A change that "arrives" or is "late": changes are at once.
+- The sentence "General relativity keeps changes spreading at light speed only by giving the clocks and rulers energy and momentum of their own": the author says it leaves out the Granularity and the Collapse (msg_1442; the workflow's first candidate).
+
+**Open proofs it bears on.**
+- FCE03, FCE04, FSO14 · DERIVE-INVENTORY and `holders_inventory_across_collapses` on HOLD (H1, HOLD-P) with A3.4 · they rest on H1 and the at-once total.
+- FCE05 · DERIVE-INFLIGHT · "the at-once result that sets f(T, .)".
+- FCE06 · `excitation_amount_in_flight` · part (ii) takes f(T, .) fixed by the arrangement at T.
+- FCE07 · the work step in its moving form (Document 5's NU-15) · the clock rate changing in time.
+- FCE08 · Theorem A's H4 (Document 5's NU-5) · the outcomes of a change span every direction.
+- FCE14 · what bodies turning about each other send out, under the at-once law and H1 (NU-14) · rests on the at-once law.
+- FGO07 · `acceleration_from_offset` (F-4) · "DERIVABLE from registry 2.3 with A3.4".
+- GEO31 · COL-10, the moment shared by separated bodies · "at one moment" needs it (EVENT-FORM).
+- WFC04 · the curvature of an arrangement that changes in time · waits on Document 5's at-once proof.
+- HO-ONSET · the cards of DERIVE-ONSET (13 statements), held for freeze round 4 · the onset of a change at its own moment.
+- HO-FREE-FAMILY · FF-0 to FF-4, held · the families whose moments carry T_C.
+- HO-THEOREM-A-N · `at_once_at_N_clock_rates`, `clock_term_absorbed`, held · Theorem A at N clock rates.
+- HO-MOMENTUM-UNITS · MU-1 to MU-3, BN-1, BN-3, held · every law that waits for light breaks momentum just after a change where grad ln f differs across a body's parts.
+- HO-THEOREM-T-FAMILIES · in check · Document 5's a5.
+- HO-MOM-EVERY-N · C-A, C-B (stopped) · momentum at every N.
+
+---
+
+## 4. A force is the offset of the Collapse's odds; momentum comes from Granularity's filter
+
+**The insight (the session's sentence).** A force on a wave is the offset of the centre of the Collapse's odds from the wave's own centre: the odds are the wave's share times a factor v = w·g, where w is the curvature's local factor (w = √det h = 1/f where the platforms share a time, so the slower clock has the greater odds and the offset points toward the body) and g is Granularity's filter; a factor that is the same at every occupied option gives no offset; at an overlap the filter removes the overlapped options and each body's centre moves directly away from the overlap's mean place, and the centre of energy and the moment about every point are kept by one condition (linear and angular momentum by the same logic); how an offset per collapse becomes an acceleration is not yet understood.
+
+**The author's words.**
+- msg_925 (30 November 2026): "This wording seems strange to me. Energy is always conserved. It can't be released." (The next sentence of msg_925 states a force as the centre of a probability density function not in the same place as the wave's own centre; it is not quoted here because it uses a word this list does not write. The restatement is the session's; the sentence is in ARCH, msg_925.)
+- msg_1331 (4 December 2026): "The higher the curvature, the more likely the collapse. We've already discussed this."
+- msg_1095 (2 December 2026): "Personally, it think it is a natural consequence of collapse and granularity." And: "Basically, there will be virtually zero valid collapse options where the particles overlap. So, we can derive momentum from what we already have."
+- msg_1096 (2 December 2026): "I forgot that there are two types of momentum. Both using the same logic."
+
+**Status, by part.**
+- The offset formula, centre(p, w) − c = Cov_p(x, w)/E_p[w], and "no offset where the factor is constant": DERIVED as mathematics (`offset_eq`, `filtered_mean`, proved; F-2's general form to come; `offset_zero_on_region_iff_factor_const` proved in scratch).
+- The odds as the share of physical volume, p_i w_i/Σ p_j w_j: DERIVED on P-AA-SAMPLE or REGION-ACTION and the three chance premises (`odds_eq_share_of_physical_volume`, `c3_odds_eq_f1_odds_iff`, `filtered_odds`); those premises are UNTRACED (FWO11, FGO11).
+- w = 1/f where the platforms share a time: DERIVED from Document 6's bridge (`held_volume_factor`; card C2 a call chain to write).
+- Higher curvature, likelier collapse: HINT (msg_1331), carried in mathematics by `odds_greater_in_curved_space` (`curved_odds_gt_flat`) on P-AA-SAMPLE.
+- The filter and momentum (MOMENTUM-1): DERIVED on its labelled hypotheses (`skew_away`, `one_condition`, `centre_of_energy_shift`; PRODUCT-ODDS and APART-PASSES UNTRACED); what gives the condition x_ov = X₀ is not yet understood (central result 11).
+- From offset to acceleration: not yet understood (DT-16; the Collapse file's M-6, NOT FIXED; P-TICK2, P-SPREAD-TICK UNTRACED; P-SPREAD-TICK an OBSERVATION as a constraint, FGO06).
+- The electric local factor and its dependence on the two charges: not yet understood (X-2; FEO19 to FEO21, with OBSERVATION E-4 and DO-11 to decide).
+
+**What it is not.**
+- Energy "released" or "stored" (msg_925).
+- The force as minus the gradient of a pair energy: the eleven DIST-1 and PROJ-1 results that use −dU/dd are not carried until they are restated through the offset (EP-15; FEO23); the tube and string energy of colour are IMPORT (FSO19).
+- An inverse square down to every separation: only beyond the waves' spread (EP-14).
+- Momentum added as a law (msg_1095, msg_1096).
+- A field taken as an entity of its own (see insight 8).
+
+**Open proofs it bears on.**
+- FCE01 · `emission_outcome_admitted` (X-1) · its filter premise is FILTER-ODDS from the Collapse's odds.
+- FCE02 · FILTER-ODDS · the odds after the filter, without REGION-ACTION.
+- FCE09, FWO07, FSO10, FGO08 · `overlap_gives_clock_rate` (F-6) · the local factor w that the offset uses.
+- FCE10, FEO17, FWO01, FSO01, FGO01 · `odds_centre_offset_every_wave` (F-2) · the offset itself (FWO01 with v = w·g).
+- FCE12 · whether a force whose overlaps admit no whole acts at all · joins the offset (w) to the filter (g).
+- FEO01, FGO10 · `offset_zero_on_region_iff_factor_const` · no offset exactly where the factor is constant (the shell null).
+- FEO07 to FEO11 · `parity_decomposition`, `e4i_iff_parity`, `e4i_parity_necessary`, `e4i_parity_sufficient`, `equal_sizes_iff_parity` · the signs of the offsets for like and unlike charges, with OBSERVATION E-4.
+- FEO12 · `route_a_reversal_iff` · offsets of opposite sign under the two factors.
+- FEO16, FEO24 · `tilted_mean_mono` and its strict form (RA-4) · the tilted mean grows with the tilt.
+- FEO18 · `electric_offset_every_wave` (E-1) · F-2 with the electric factor.
+- FEO19 · `electric_local_factor` (E-3) · the factor the overlap of the charges' waves sets.
+- FEO20, FEO21 · E-4 structure and selection · which candidate factor meets the observed targets.
+- FEO22 · `offset_bounded_every_separation` (E-5) · the offset never exceeds the wave's reach.
+- FEO23 · the eleven DIST-1 and PROJ-1 results restated with the force as the offset · no pair-energy gradient.
+- FEO25, FWO08, FSO13, FGO07 · `acceleration_from_offset` (F-4) · from offset to acceleration.
+- FEO26, FSO02, FGO02 · `local_factor_is_inverse_clock` (C2) · w = 1/f.
+- FEO27 · `receiver_centre_fixed_controls` · no interaction of the family moves a centre.
+- FEO29 · M-1, M-2 · overlapped phases null; removing a share moves the centre away (the momentum filter).
+- FEO30 · OPT-JOINT · whether overlapped wholes are tested one by one or as one wave.
+- FEO31 · LF-C1's A and R · the sizes of the two offsets.
+- FEO40 · DO-11 · how the force depends on the sizes of the charges (OBSERVATION).
+- FEO41 · the sources E1 to E6 · the observations the offsets must meet.
+- FEO42 · the gate audit of the 77 forces theorems · names the eleven −dU/dd results (also S1).
+- FEO43 · the separation statements of 3.8 · Ω₀ is an IMPORT as a force reading.
+- FGO03 · `acceleration_zero_where_clock_least` · no acceleration where the clock rate is least.
+- FGO04 · `acceleration_candidate_held_eq_hold` on the clock step · the held acceleration from the offset.
+- FGO05 · P-LOCAL-READ · which observer reads the offset.
+- FGO06 · P-SPREAD-TICK · the spread against the tick (OBSERVATION as a constraint).
+- FGO11, FWO11 · the odds' premises (P-AA-SAMPLE, or REGION-ACTION with the chance premises) · the odds the offset is taken of.
+- FGO13 · the reviews of the called Lean (CurvedOdds, `offset_eq`, `held_volume_factor`, `filtered_mean`, …) · the offset's carriers.
+- FSO04, FSO18 · `lone_share_odds_zero` (S-1) · the filter gives a lone share zero odds.
+- FSO12 · `strong_overlap_local_factor` (S-5) · the strong factor for the offset.
+- FSO15 · 3.2 in the general case (the places of the offset are M3,1's) · where the offset lives.
+- FSO19 · the colour D7 restated · the offset in place of a pair-energy gradient.
+- FWO02 · `overlapped_options_null` · overlapped options pass on a null set of phases.
+- FWO03 · `filtered_centre_every_body` · every body's centre moves away from the removed options.
+- FWO09 · STUB force-from-odds (`Proofs/General/ForceFromOdds.lean`) · F-2 with F-4.
+- FWO12 · FILTER-ODDS-G · the odds after the filter for a pass share between 0 and 1.
+- FWO13 · ONE-MODE and PHASE-DENSITY · the premises of the null set.
+- FWO16 · which route (curvature or the filter) leads at which separation · w against g.
+- FWO17 · `nucleus_held_by_overlap` (U-2 of unify-weak) · the factor under which separated options have zero odds.
+- WFB15 to WFB18 · `share_lt_share_iff`, `volumeOdds_const_mul`, `volumeOdds_sub`, `odds_from_local_rulers` · the odds under the local factor.
+- WFB19 · `odds_join_iff_filtered` · the filter in the odds.
+- WFB37 · the local factor of an option whose wholes stand at different places · the factor the offset needs.
+- WFB38 · `offset_eq` against where the outcomes of one prepared wave fall · the observation that decides.
+- HO-MOMENTUM-UNITS · BN-3 · the force on law (F)'s class depends on the part's own energy and speed.
+- HO-MOM-EVERY-N · C-A, C-B of MOMENTUM_GENERAL, general N · the momentum filter at N bodies.
+- HO-ROUND3-GAPS · `tilted_mean_mono` (with `internal_readInside`, `commensurate_return`), stopped · the strict tilted mean.
+
+---
+
+## 5. Granularity is the Geometry's admissible standing waves
+
+**The insight (the session's sentence).** Granularity is the set of standing waves the Geometry admits: a wave exists exactly when one trip round its turn multiplies it by a whole turn, e^(2πiJ/s) = 1 ⟺ J = n·s (the standing-wave axiom); the values Granularity allows are derived, Q = n s*, with the unit s* fixed by Planck's action ħ, an observation used as the anchor; every step between successive collapse configurations is strictly longer than (1 − η_max)sc/cap, and the smallest transition is held by Granularity and the Collapse.
+
+**The author's words.**
+- RL-593 (7 November 2026, as `ROOT_IDEAS_v1.0.md` D1 quotes it; confirmed 12 November): "Granularity comes from geometry. We already discussed this. You can check this. It's the admissable standing waves."
+- msg_989 (1 December 2026): "We've already discussed and derived this. Granularity is derived. I think we used planks constant to fix it. Also, Granularity is a tensor."
+- msg_1042 (2 December 2026), to "why one trip adds exactly that phase": "If it didn't, the wave would interfere with itself. This is essentially one of our most fundanental premises AXIOM (which we can prove with geometry)."
+- msg_1047 (2 December 2026), to the session's wording of the standing-wave axiom ("Only standing waves exist. … The wave exists ⟺ e^(2πiJ/s) = 1 ⟺ J = n·s."): "yes"
+- RL-580 (7 November 2026, as `ROOT_IDEAS_v1.0.md` E3 quotes it): "It's not a proof. It's anchored. I said it's anchored by planks constant."
+- msg_1241 (3 December 2026), on the smallest transition: "This is held by granularity and collapse."
+
+**Status, by part.**
+- The standing-wave axiom (ROUTE-TURN, TRIP-PHASE, EXIST-READING): an axiom of the axioms page on the author's word (msg_1047), "which we can prove with geometry" (msg_1042): HINT for its proof from the Geometry; TRIP-PHASE's no-loss DERIVED (COLLAPSE-DEF D3).
+- Granularity's values Q = n s*: DERIVED (`wholeTurn_iff`, G20; `wave_exists_iff_wholeTurn`; registry 3.4, "Granularity's values are derived, not fixed").
+- The unit s* = ħ: OBSERVATION used as the anchor (registry 3.1; msg_874, the author's choice of the label "OBSERVED, used as the anchor").
+- The minimum collapse step: DERIVED at its proved strength, MS (26), r + c|Δt| ≥ (1 − η_max)ħc/E_cap, scoped to one observer's accessible class (published Bridge/Minimum-Collapse-Step v1.0); strict, `least_step_bound` (on SUCC-OPT, UNTRACED); a common minimum for every observer and epoch is not derived (MS 6.3).
+- The tensor 𝖦_Q itself (G05 to G14): proof to write. Whole-action closing on colour, flavour, inertia and the couplings: not yet derived (G2).
+
+**What it is not.**
+- Granularity's values as fixed constants (registry 3.4 moved them out of "The values that are fixed", msg_989).
+- A list of admissible waves written by hand: the Geometry decides which ones are possible (root ideas B2).
+- "No standing wave finer than an internal space" as shown: it has no mathematics on file (G2, D-SPACE or D-JOINT).
+- A common minimum step for every observer and epoch (MS 6.3).
+
+**Open proofs it bears on.**
+- FCE01 · `emission_outcome_admitted` · the whole-turn test on every internal space, s = ħ (AN-1).
+- FCE12 · a force whose overlaps admit no whole · the admission of emitted wholes.
+- FCE13 · for light, what makes each emitted amount whole · where to look: collapse-minimum-step.
+- FEO05 · `circular_floor` (ω|J| = E) · ties the energy to the reading J that the whole-turn test makes whole.
+- FEO29 · M-1 · the phases at which the joined turning passes the whole-turn test.
+- FEO30 · OPT-JOINT · the admission at an option where several wholes' waves overlap.
+- FSO03, FWO05, GEO19 · `whole_reading_parts_plus_overlap` (S-3) · the reading whose wholeness the test checks, with its cross terms.
+- FSO04, FSO18 · `lone_share_odds_zero` · D-SPACE: a lone share whose reading is not whole.
+- FSO05 · `domain_tests_general` (C3) · D-SPACE against D-JOINT over every finite set of spaces.
+- FWO02 · `overlapped_options_null` · the whole-turn test on overlapped waves.
+- FWO10 · `survival_product` · "stable" (root ideas B5).
+- FWO13 · ONE-MODE · the turning |Σ a_k e^{iφ_k}|² s.
+- FWO14 · OCCUPY · stable exactly when no separating option passes.
+- GEO04 · c3, Whole := Complete (the whole-turn test) · the definitions of where, when and what.
+- GEO20 · DERIVE-WWW · "the test that draws the line: what passes alone is a whole".
+- GEO23 · whether "apart" follows from Granularity's test of the daughters · derivable candidate.
+- GEO29 · `separated_electric` (SPECIFIC by the number 3) · its general form is C3's first equivalence (also S1).
+- WFB20 · `chance_eq_share_of_sumOne` and `chanceRule_goal` · whole units.
+- WFB22 · `action_of_restriction` (OPT-3) · the options and the packet action.
+- WFB33 · `one_unit_outcome_is_placement` · a unit lands whole (the standing-wave axiom, FIBRE-DATA).
+- WFB40 · B24's D1 and D2 · the packet action kept.
+- WFC02 · one own rate ω₀ for identical standing waves · Granularity's E = n s* ω.
+- WFC03 · one own wave number k₀ · standing waves in whole units on the rulers.
+
+---
+
+## 6. The Collapse
+
+**The insight (the session's sentence).** The Collapse occurs, and how it works is out of scope; with the conservation axiom it moves content and never removes it, so a wave spans only options with the same conserved totals; it draws only among the options the wave occupies and Granularity passes, with one common label at all history times, past and future; and it acts as finely as Granularity allows, taking the least passing step.
+
+**The author's words.**
+- msg_892 (30 November 2026): "This is probably just one of the misteries of the universe." And: "There are some fundamental things that "just are"."
+- msg_955 (1 December 2026): "Conservation laws require collapse to moves content and never removes it. --> Collapse obeys conservation." And: "Personally, I think this (explaining collapse) is where mysticism enters into the picture. At the very least, it's not something we can or should attempt to solve as we build these papers."
+- msg_871 (30 November 2026): "Finally, remember that it happens in all times as well. This is how motion is carried to the next frame (t+1)."
+- msg_1102 (2 December 2026), on the least step: "If we can't prove it, we will just have to label it as "An AXIOM that cannot be proven true or false. It is something that just is". Either way, it's one of our fundamental axioms."
+- On its reach: msg_1381 (insight 8).
+
+**Status, by part.**
+- That the Collapse occurs, and that how it works is out of scope: JUST IS (registry 2.1).
+- It keeps every conserved total: DERIVED from the conservation axiom (`collapse_keeps_of_conservation`, `faces_agree_of_conservation`); not from the dice premise alone (`dice_does_not_imply_keeps`).
+- It draws among the options Granularity leaves: DERIVED (`positive_odds_iff`, COLLAPSE-DEF's `Choice`).
+- At all times: JUST IS (registry 2.3); its mathematics, what the collapse at T sets at t + 1, is "math: to define" (C1; COL-17, PROSE ONLY; M-12, NOT FIXED).
+- As finely as Granularity allows, NEAREST (the least step d = ‖x‖ + c|t|): JUST IS (registry 2.2, the author's label, msg_1102, adopted msg_1107); `least_step`, `least_step_exists` on SUCC-OPT and A8 (UNTRACED).
+- It makes everything in the observable universe dependent (C2): HINT, PROSE ONLY (insight 8).
+- The odds' form (P-AA-SAMPLE, REGION-ACTION, the chance premises, CHANCE-LOCAL): UNTRACED; CHANCE-LOCAL is filed as a JUST IS candidate for the author's word (WFB32).
+- The collapse that changes one part's energy alone: JUST IS, "probably" (registry 2.4).
+
+**What it is not.**
+- An account of how the Collapse works (out of scope, msg_955).
+- A thing apart from the Geometry, or a separate law.
+- Totals kept by the dice premise alone (`dice_does_not_imply_keeps`).
+
+**Open proofs it bears on.**
+- FCE02 · FILTER-ODDS · the Collapse's own odds after the filter.
+- FCE03, FCE04, FSO14 · the inventory across collapses · registry 2.1: a collapse moves content and never removes it.
+- FEO25, FWO08, FSO13, FGO07 · `acceleration_from_offset` · "one collapse per tick, registry 2.3".
+- FEO39 · which reading of the odds holds at the moment of a collapse (P-WAVE-KEPT or MEASURE-KEPT; the author's A4) · the Collapse's odds.
+- FGO06 · P-SPREAD-TICK · the tick of the Collapse.
+- FGO11, FWO11 · the odds' premises · DERIVABLE candidates from the Collapse and Granularity, or JUST IS.
+- FWO10 · `survival_product` · the share after each collapse.
+- FWO12 · FILTER-ODDS-G · the odds on whole-history options.
+- FWO14 · OCCUPY · the Collapse object's C2 (every object's wave nonzero everywhere in the observable universe).
+- GEO01, GEO02, GEO05 to GEO18 · c1 and the frozen AP-1 and AP-2 rows (`share_centre_eq_whole_centre`, `centre_smul`, `distinct_own`, `far_distinct`, `oneSupport_factor`, `oneSupport_equiv`, `disjoint_factor`, `disjoint_equiv`, `distinct_within`, `far_within`, `disjoint_own_either`, `candidate_own_of_withinW`, `not_candidate_of_one_supportW`, `disjoint_withinW`, `ownBoundary_withinOwn`, WITHIN-OWN) · pure mathematics on the candidates for "apart" among the outcomes of a collapse (Decay.Candidate).
+- FSO07, FSO09 · `distinct_own`, `not_candidate_of_one_supportW` · the same candidates, at force-strong-overlap.
+- GEO20 · DERIVE-WWW · Candidate and `one_or_several` read with the definitions.
+- GEO23 · "apart" from the Collapse's event form · derivable candidate.
+- GEO24 · which density c5's slot is · through momentum's centre of energy (the Collapse and Granularity).
+- GEO25 · ONE-SUPPORT and FACTOR as statements about waves · collapses that put internal spaces apart separate a particle (the author, 1 December 2026, as the row cites it).
+- GEO31 · COL-10 · one event time for every block (EVENT-FORM).
+- WFB01 to WFB14, WFB26 · the pure-mathematics lemmas of the odds (C1 to C8: `div_sum_lt_div_sum_iff`, …, `integral_dilation_mul_periodic_log`, `total_kept_by_dilation`) · the Collapse's odds as a share.
+- WFB15 to WFB19 · the odds under the local factor and the filter · the Collapse's odds.
+- WFB20, WFB21, WFB22, WFB23 · the chance statement (`chanceRule_goal`), REGION-ACTION from one reading, OPT-3, the square from dispersion · the Collapse's odds from its options.
+- WFB24, WFB25, WFB27, WFB40, WFB41 · the motion between collapses (Schrödinger's, IMPORT; B24's) · what registry 2.3 carries between collapses.
+- FCE11 · the wave law of an excitation between its emission and its taking up (for light ω = C|k|; the author's question A4) · the motion between collapses; OBSERVATION decides, or a JUST IS candidate.
+- WFB28 to WFB32 · REGION-ACTION's volume half, P-WAVE-KEPT or MEASURE-KEPT, LT-P17a and b, REG0, CHANCE-LOCAL · the premises of the odds.
+- WFB33 · the exclusivity of outcomes · registry 2.1.
+- WFB36 · the comparison that would decide E1 under B24's motion · the odds against spreading preparations (OBSERVATION).
+- WFB37, WFB38 · the local factor of an outcome's wholes; where the outcomes fall · the Collapse's outcomes.
+- WFB39 · van der Corput's lemma at its source · a step of the motion between collapses (WFB25).
+
+---
+
+## 7. Curvature is the mathematical curvature on M3,1
+
+**The insight (the session's sentence).** Curvature is the Riemann curvature, by its mathematical definition, of the metric −C²f²dT² + h that the clock rate and the rulers make on M3,1, a function of M3,1 only; for every arrangement every part of which is still, its time part is the clock rate's covariant second derivative and its space part is the rulers', and the ratio of the clock rates between two places is this curvature integrated along a straightest path of the rulers (not a second definition).
+
+**The author's words.**
+- msg_1223 (3 December 2026): "It's just the mathematical definition of curvature on m3,1."
+- msg_888 (30 November 2026): "I don't thibk so, because curvature is a function of m3,1 not m3,m1,<internal spaces>"
+- msg_887 (30 November 2026): "GR just effects curvature on m3,1. I don't think the internal spaces are effected the same way."
+- The earlier words, kept beside them (the later words lead): RL-794 (10 November 2026), "Internal spaces too", picked from options the session wrote (on K-176); 13 November 2026, "Let's just see what the math says here. I'm not convinced."; 27 November 2026, "Show how the strong and weak nuclear force arise form the overlap (curvature in the internal dimensions)." (the last two as `wf-curvature.html` 7.4 quotes them; their message numbers are not traced in this reading).
+
+**Status, by part.**
+- The definition: mathematics, DEFINITION (`christoffel`, `riemann`, `ricci`, `scalarCurv`; central result 14, no HINT, no UNTRACED, no OBSERVED premise, REV-9).
+- For every arrangement every part of which is still: DERIVED, `still_metric_curvature` with `clock_curv` (`Proofs/General/Curvature.lean`; reviewed, REV-9).
+- Along a straightest path, tied to the bridge: DERIVED, `clock_along_straightest_path`, `clock_curv_from_factor` (`Proofs/General/CurvatureAlongPaths.lean`; kernel-checked; review pending).
+- Conservation as a condition on the curvature, region by region: DERIVED, `conserved_iff_clock_curvature_totals` (with `law_from_point_amount`, on the author's hint that the curvature inside a region is determined by the complete amount inside it: HINT, H-P).
+- Arrangements that change in time, or with a term joining the time and a place: not covered by the derived class (REV-9 3.4; WFC04).
+- That curvature makes the collapse likelier: insight 4 (msg_1331).
+
+**What it is not.**
+- A curvature of the internal spaces: the later words set it aside (msg_887, msg_888); whether a curvature of the internal spaces enters is a question nothing on file derives (`wf-curvature` hand-back, P3).
+- Curvature reached only through field equations with a source (the premise of general relativity result 14 touches).
+- U-1 of the known-false list: Einstein's field equations follow from the conservation laws alone (proof PROOF-1).
+
+**Open proofs it bears on.**
+- WFC01 · `curvature_read_by_waves` · the curvature as standing waves read it.
+- WFC02, WFC03 · one ω₀ and one k₀ for identical standing waves (HW-1, HW-2) · the readings the curvature is computed from.
+- WFC04 · the curvature of an arrangement that changes in time · outside the derived class.
+- WFC05 · the lengths between places for an arrangement that is not round · the rulers the curvature needs.
+- WFC06 · moving the definitions into a general file · the definition itself.
+- WFC07 · the steps of `CurvatureAlongPaths.lean`, second reader · the path form.
+- FGO09 · H-P · the curvature inside a region from the complete amount inside.
+- FCE09, FWO07, FSO10, FGO08 · `overlap_gives_clock_rate` · "the curvature of M3,1 through law (T)".
+- FEO26, FSO02, FGO02 · `local_factor_is_inverse_clock` · the curvature's local factor w = √det h.
+- FEO35 · a Form of K_E that changes with the place · a place-dependence on an internal space.
+- FEO37 · an internal measure on K_Q or K_E that changes with the place · msg_888 bears: curvature is a function of M3,1.
+- FSO11 · `factor_from_internal_overlap` (W-2) · the overlap and the curvature of M3,1.
+- FSO16 · DERIVE-STRONG-FACTOR · the internal spaces' Forms and measures; the curvature of M3,1.
+- FWO15 · OVERLAP-ENERGY (W-2) · the overlap's energy and M3,1's curvature.
+- FWO16 · which route, curvature or the filter, leads at which separation.
+- WFB04, WFB05, WFB18 · `sqrt_det_…` and `odds_from_local_rulers` · the physical volume on the local rulers.
+- WFB35 · OWN-ON-RULERS · the wave's own volume and the other bodies' rulers as one metric γ.
+
+---
+
+## 8. The overlap, in M3,1
+
+**The insight (the session's sentence).** The overlap is the overlap, in M3,1, of the particle observing and the particle being observed; every particle has an overlap with every other particle within the causal boundary, past and future included, so when a particle collapses the overlap of every other particle in the observable universe changes by an amount that is tiny and not zero; forces come from overlaps through the Collapse's odds, and a field is a result of curvature and overlaps; the overlap as a quantity has no definition in mathematics on file.
+
+**The author's words.**
+- msg_1378 (4 December 2026), to "the overlap itself, as a quantity": "the overlap of the particle observing, and the particle being observed in m3,1."
+- msg_1381 (5 December 2026): "The first thing to note is that every particle has an overlap with every other particle within the causal boundary (this includes in the past and future). That's what makes them all connected - they literally are connected in m3,1." And: "The effect is incredibly tiny, but it is non-zero. The fact that it's non-zero is important."
+- msg_1073 (2 December 2026): "We need to make the connection how we don't need the concept of a field. Field --> A result of Curvature and overlaps, but make sure the math agrees with my framing/understanding"
+- msg_1374 (4 December 2026): "What you can observe depends on the strength of the overlap."
+- msg_1439 (6 December 2026), the titles he set: "How gravity flows naturally from the overlap." "How the electrostatic force flows naturally from the overlap."
+
+**Status, by part.**
+- The overlap as a quantity: HINT (msg_1378); its definition is owed to the Geometry (FIELDS.md T-30; WHO_HOLDS_WHAT item 22; GEO21, FWO06).
+- Every wave nonzero everywhere in the observable universe, so a collapse of one wave changes the odds of every wave it overlaps (C2): HINT, PROSE ONLY; "math: to define".
+- Pieces of mathematics on file: the joint wave and its cross term (`joint`, `cross_term_eq_zero_iff`, Joint.lean: DERIVED); `overlap_factorizes` (c2, proved in scratch, on FACTOR, UNTRACED); S-3 (to come); with no overlap there is no force (`no_overlap_no_force`, CollapseOffset.lean: DERIVED); an overlap falling off as 1/d gives an inverse square beyond the waves' spread (`inverse_square_from_inverse_distance`, mathematics).
+- The overlap's energy as a function of the overlap (OVERLAP-ENERGY): no route on file; where a potential energy's rest-energy equivalent sits is set aside by the author's word ("For now, we don't know how the universe encodes the rest energy.", 3 December 2026, as FEO33 quotes it).
+
+**What it is not.**
+- A field taken as an entity of its own (msg_1073: a result of curvature and overlaps).
+- An overlap only above a threshold: every particle overlaps every other within the causal boundary (msg_1381, the answer to that question).
+- The textbook pair energy as the overlap's energy: IMPORT (FEO32).
+
+**Open proofs it bears on.**
+- FCE09, FWO07, FSO10, FGO08 · `overlap_gives_clock_rate` (F-6) · "the overlap as a quantity has no definition in mathematics yet".
+- FCE12 · a force whose overlaps admit no whole · the overlap admitted or not.
+- FEO19 · `electric_local_factor` (E-3) · the factor the overlap of the charges' waves sets.
+- FEO30 · OPT-JOINT · several wholes' waves overlapping at an option.
+- FEO32 · OVERLAP-ENERGY · the amount the pair entries hold.
+- FEO33 · d1 · where a potential energy's rest-energy equivalent sits (set aside).
+- FEO38 · the overlap of the particle observing and the particle observed, as a quantity · msg_1378 in words; its mathematics owed.
+- FSO03, FWO05, GEO19 · `whole_reading_parts_plus_overlap` (S-3) · "that the cross terms are the overlap is the Geometry's definition to write".
+- FSO11, FWO15 · `factor_from_internal_overlap` (W-2) · OVERLAP-QUANTITY and OVERLAP-ENERGY.
+- FSO12, FSO16 · the strong factor and its derivation · the overlap inside a particle.
+- FWO04, GEO03 · `overlap_factorizes` (c2) · the overlap integral on M3,1 times an internal space.
+- FWO06 · the overlap on space a, O_ab, and "Between" · the definitions to test.
+- FWO14 · OCCUPY · C2: every wave nonzero everywhere in the observable universe.
+- FWO16 · the fall-off and the reach of the overlap's effect.
+- FWO17 · `nucleus_held_by_overlap` · nuclei held by the overlap between particles.
+- FWO18 · `hand_from_cross_space_overlap` (W-4) · an overlap joining K_S and M3,1.
+- GEO21 · DERIVE-OVERLAP-DATA · the overlap's data on an internal space in the general case.
+- GEO25 · ONE-SUPPORT and FACTOR as statements about waves · how an internal wave depends on the place in M3,1.
+- WFB29 · which share other bodies leave · a wave's motion beside other bodies.
+
+---
+
+## 9. Granularity's domain on every internal space: which waves make their own trips, and which closed cycle the axiom compares
+
+**The insight (the session's sentence).** One premise of Granularity, in two parts, stands behind the admission on every internal space: which waves make their own trips (TRIP-DOMAIN: each space's wave on its own, D-SPACE, or only a whole's joint wave across the seven spaces, D-JOINT) and which closed cycle of each Form the standing-wave axiom compares (READ-TURN, with what one trip is on a turn that returns the wave reversed); the general test between the two domains is proved for every finite set of spaces, and one observation (EP-12) or one derivation would settle the admission on the five spaces C, F, I, G, E at once.
+
+**The author's words.**
+- 30 November 2026, as space-colour (its row SCO13) and space-inertia (SIN18) quote him, on which domain: "The science can tell us".
+- msg_1042 (2 December 2026), on why one trip adds exactly that phase: "If it didn't, the wave would interfere with itself. This is essentially one of our most fundanental premises AXIOM (which we can prove with geometry)."
+- msg_919, as geometry-where-when-what's premise table quotes it: "collapse can only choose between options that granularity provides".
+
+**Status, by part.**
+- The general test: DERIVED as mathematics, `domain_tests_general` (attr-standing-waves C3, proved in scratch; R264, now in group W): D-SPACE implies D-JOINT; D-JOINT and not D-SPACE exactly when the sum is whole and some part is not; over every finite index of spaces.
+- The closings on a twisted turn: DERIVED as arithmetic, `trip_readings` (T1 and T2 disjoint, each implies T3, T3 exactly when T1 or T2; scratch, R484 TRIP-READINGS).
+- TRIP-DOMAIN: a JUST IS candidate, or an OBSERVATION decides (EP-12: a found fractional charge whose opposite phase another space carries); the author's words above point to the observation.
+- READ-TURN: UNTRACED; on READ-TURN, K_C's only turn is going round the loop and K_F has none (DERIVE-COLOUR-C6 Step 4 (ii)); one test is on file, the electric turn, which it passes with two other readings (space-colour candidate 1).
+- With the Collapse: whether the Collapse acts on each internal space separately (registry 2.2's second clause; TRIP-WHOLE; SEPARATE; the basis question of A2's footnote) is the same question (quark-attributes candidate 4): candidate. Ledgers: Granularity G09, G10; Collapse C08, C09.
+
+**What it is not.**
+- A list of admitted waves written by hand (root ideas B2: the Geometry decides which are possible).
+- A choice imposed from outside: where the derivation stops, the domain is not yet understood, and an observation or a derivation decides.
+- A statement about the angle between spaces.
+
+**Open proofs it bears on** (column `after_trip_domain`). NARROWED: R045 ADMISSION-5 (the five per-space admissions of wave 3 merged into it), R055 TURN-5, R054 TRIP-WHOLE, R051 SEPARATE, R052 TIE-FILTER, R046 FUSION-ADMIT, R479 PACKET-SEVERAL. Its own premise: R053 TRIP-DOMAIN (seven documents). Beside it: R264 C3-DOMAIN, R484 TRIP-READINGS, R457 R-BN, R477 SPIN-WINDING, R501 INERTIA-ADMITTED, R431 JOINT-COPIES.
+
+---
+
+## 10. One whole, one preparation read on every space
+
+**The insight (the session's sentence).** A particle's description is one history through M3,1 with, on each internal space, the wave that history carries, all on the whole's clock and passing Granularity's test at every moment; the step missing in five places is one common preparation read on every space (X-g: a named whole's history set and its realized restriction on each space), and under the quark pages lies one missing definition, what a share of a whole is as a statement about the whole's wave on each space.
+
+**The author's words.** None traced in this reading for the step itself.
+
+**Status, by part.**
+- The description's types: DERIVED as definitions (the restriction ρ_a, OPL-0022; c3 Whole, frozen; the place c5, frozen; WholeAcrossSpaces to write with its inputs frozen, R433 WHOLE-DESC).
+- That for all 31 measured attributes no one needs a further space: carried at attr-standing-waves 3.8 and particle-standing-waves 3.4 (their claims, at their carriers' strength).
+- X-g: NOT YET UNDERSTOOD (NOT FIXED; the named observation is selective loading). That X-g, `build_particle`'s joint GAP, pattern-overview n2, The Seven Spaces' D2 ("one whole") and attr-standing-waves 3.8 are one step: candidate (particle-standing-waves candidate 1).
+- That the history set H_W of a whole is the options a Collapse event's label selects among (registry 2.3 read formally, R025): candidate (particle-standing-waves candidate 2).
+- One definition of a share under SHARES, H-ADD's identified modes, ROLE-EXTENSION, colour's row Q and R-PROBE: candidate (quark-attributes candidate 1). Ledgers: Collapse C25, C29; Granularity G17; Geometry Y26.
+
+**What it is not.**
+- A whole's state on all seven spaces: none has yet been given one (attr-standing-waves 3.8).
+- The other half of "completely": that every attribute is read from this one description waits on X-g.
+- The Gell-Mann–Nishijima relation as a law: it is on the law list, a red flag (R459 GMN).
+
+**Open proofs it bears on** (column `after_one_whole`). NARROWED: R437 COMPLETE-31, R441 BUILD-PARTICLE, R456 SHARES, R455 SHARE-PREMISES, R077 SHARE-HISTORY. Its own step: R436 X-G. Beside it: R435 DERIVE-WHOLE, R433 WHOLE-DESC, R459 GMN, R461 QUARK-TABLE (SPECIFIC), R025.
+
+---
+
+## 11. The clock belongs to the body: every internal wave of a whole keeps the whole's clock
+
+**The insight (the session's sentence).** No Form holds a clock: each internal wave of a whole keeps the clock of the whole that carries it, and a clock belongs to a body, not to an event (one clock rate per event fails wherever bodies pass an event at different speeds); one statement already reads every internal space's energies times f with every action unchanged, one owed statement (a3) would identify that clock for every internal space at once with the clock of the observer on a platform at the whole's place (f/γ in motion), and no reading of a whole's motion decides which of its stores keeps which clock.
+
+**The author's words.**
+- msg_1162 (3 December 2026): "N=1 ONLY in the special case at infinity or where there is a path of f dot dr where the integral is zero"
+- His hint of 30 November 2026 on the clock of a particle's parts is cited in paraphrase by space-flavour (candidate 4) and particle-standing-waves (C1); its exact words are not traced in this reading. His hint of the same day on the clock of a created pair is quoted in space-inertia's hand-back (candidate 5).
+
+**Status, by part.**
+- No Form holds a clock; a wave keeps the clock of its whole: DERIVED as a definition (FREEZE-GEO-DEFS correction C3, frozen).
+- The clock belongs to the body, not to the event: DERIVED (DERIVE-INERTIA-A1 (W), checked); each body's clock k = f/γ(V/f), a substitution into `moving_observer_reads`.
+- Parts of one whole at P and Q run on one clock exactly when the integral of f · dr between them is zero: DERIVED (`same_clock_iff_fdr_integral_zero`, reviewed).
+- Every internal space's energies read times f, every action and the degree unchanged: DERIVED (`modal_totals_kept`, object-geometry c1 (ii), proved in scratch, checked; R221); `clockChange_modal` (K_Q, placed) and `clock_registration` (R296, SPECIFIC) are its instances (space-charge candidate 6, space-colour candidate 6, space-gravitational-coupling candidate 7).
+- No reading of the whole's motion decides which store keeps which clock: DERIVED (DERIVE-ENERGY-C3, one function K = Σ e_i k_i; space-inertia candidate 3).
+- a3 (DT-5) on every internal space: NOT YET UNDERSTOOD (UNTRACED today; R097 is now one row for K_Q, K_S, K_C, K_F, K_G and K_E). Ledger: Geometry Y15 to Y19.
+
+**What it is not.**
+- One clock rate per event, or per place, for bodies in different motions (DERIVE-INERTIA-A1 (W)).
+- A clock that belongs to an internal space.
+- A clock rate of 1 at any finite place (msg_1162).
+
+**Open proofs it bears on** (column `after_body_clock`). NARROWED: R097 WHOLE-CLOCK, R433 WHOLE-DESC, R503 EXT-CLOCK, R500 CARRIED-STORE, R502 GAMMA-STORE, R468 MOVING-READ. Beside it: R221 (W), R296 (SPECIFIC), R499 TIMELIKE, R511 CLOCK-NONREAL, R096 OMEGA0.
+
+---
+
+## 12. The attribute sets a floor, not the energy
+
+**The insight (the session's sentence).** On every internal space whose readings have the modal form J_n = μ ε(X_n, V_n) with quadratic modal energies, the attribute bounds the energy from below and every energy above that floor occurs with the same attribute, so the attribute does not set the energy: on K_Q the charge sets only a floor for the electric energy, and the same holds by each space's own carrier on colour, flavour and inertia; as one statement over the quadratic class it is a candidate.
+
+**The premise of general relativity it touches.** Einstein–Maxwell's premise that the charge sets the electric energy: on K_Q that premise carries the burden, and DO-8 would decide (space-charge's strongest result for general relativity).
+
+**The author's words.** None traced for this result in this reading.
+
+**Status, by part.**
+- K_Q: DERIVED (space-charge A.43, the floor, and A.48, its realization; Electric.lean's `electric_energy_bound`, `electric_equality_case`); the joint statement over every finite set of modes, `modal_spectrum_realizable`, is to write (R463 MODAL-REALIZABLE).
+- K_C: DERIVED in scratch (`colour_wave_cone`: ν|J| ≤ E, equality exactly when one sense is empty; `line_count_iff`: every energy, reading and number of lines with ν|j| ≤ e occurs, checked).
+- K_F: DERIVED (`every_index_every_reading`, `amplitude_scaling`, `no_least_action`: every index at every energy and action).
+- K_I: DERIVED (every positive energy at every degree; E_I ≥ ν_I I_I, GRN-60).
+- K_S: the floor E ≥ ω_|k| Q on S-POS (`spin_modal_minimum`); its realization half not read in this pass.
+- One statement over the quadratic class: candidate (space-charge candidate 3; space-flavour candidate 2: `amplitude_symmetry`, public v1.2.0, may carry the scaling part).
+- With the standing-wave axiom the floor becomes the admitted image's floor (H-FLOOR(a): DERIVED on spin and on electric J ≠ 0, MISSING elsewhere, object-granularity). Ledgers: Granularity G07, G08; Geometry Y13.
+
+**What it is not.**
+- A whole's energy fixed by its attribute: that is the premise the result shows does not hold on K_Q.
+- A least positive energy from the wave's own motion: whole units come only from the axiom.
+
+**Open proofs it bears on** (column `after_floor`). ADDED WORK: R463 MODAL-REALIZABLE, R481 COLOUR-CONE. NARROWED: R467 DT7-SHARPEN. Beside it: R501 INERTIA-ADMITTED, R001 D1-REST.
+
+---
+
+## 13. The targets select no Form alone; an observation read through a forward map, or a constraint, selects
+
+**The insight (the session's sentence).** The selectors' targets on file hold for every spectrum with a positive least lowest frequency, so on K_Q they select no Form by themselves (only an observation of frequency ratios, or a constraint outside the list, can), and the same is a candidate on the six other spaces; and no space but K_Q has a forward map from its wave to what an instrument registers, so where no observation reads an attribute through a forward map a selector returns "sufficient, not unique".
+
+**The author's words.** 2 December 2026, as space-charge's row SCH02 quotes him: "using a consraint based approach".
+
+**Status, by part.**
+- K_Q: DERIVED (`formTargets_of_spectrum`: T1 to T9 hold for every inertia and every spectrum with a positive least lowest frequency; placed, reviewed); SEL-01 is "sufficient, not unique".
+- K_C: no observation on file reads a colour value through any equation of the theory, so the twisted loop is enough and not the only choice (space-colour's selector); any number of lines carries a colour reading (`line_count_iff`), so three does not belong to a reading.
+- One statement over the class in place of one inventory per space: candidate (space-colour candidate 4).
+- The forward maps (a production and detection equation from a colour wave; a comparison between a laboratory instrument and K_E's receiver): NOT YET UNDERSTOOD; each needs Granularity and the Collapse (group FORWARD). Ledger: Geometry Y07.
+
+**What it is not.**
+- A Form chosen by hand.
+- A claim that any selected Form is the only one.
+
+**Open proofs it bears on** (column `after_selectors`). NARROWED: R102 FORM-SELECT (eight per-space selector rows of wave 3 merged into it), R458 COLOUR-THREE. Its missing step: R486 FORWARD-COLOUR, R491 COLOUR-EXCHANGE-DEF, R530 CC2. Beside it: R453 THIRDS-SIZE, R454 WHICH-M.
+
+---
+
+## 14. A3-M: one momentum step under every store and every body
+
+**The insight (the session's sentence).** That the momentum of an energy H moving at V is HV/C² for every body and every store (Π = Σ E_a v_a/C²) is one missing step under SA-5's energy, each store's own invariant (INV-STORE), the γ that `moving_observer_reads` uses through SR-L19's hFE, and collapse-velocity's gap D-2; momentum, linear and angular, is derived from the Collapse and Granularity (insight 4), and this form of it is not yet traced to them.
+
+**The author's words.**
+- msg_1095 (2 December 2026): "Personally, it think it is a natural consequence of collapse and granularity."
+- msg_1096 (2 December 2026): "I forgot that there are two types of momentum. Both using the same logic."
+
+**Status, by part.**
+- A3-M: NOT YET UNDERSTOOD (gap D-2). A3's balances at a meeting with (L), A-2, O-MERGE and O-MOTION do not give it (DERIVE-ENERGY-C3 section 5); the Collapse's route waits on four statements not on file.
+- That it is the one step under the three owed items: candidate (space-inertia candidate 1; collapse-velocity's premise table, "the Collapse and Granularity (momentum is derived from them; this definition is not yet traced)"). Ledger: Collapse C17.
+
+**What it is not.**
+- A law added: momentum is derived from the Collapse and Granularity, never added.
+- Special relativity at a place taken as given.
+
+**Open proofs it bears on** (column `after_a3m`). Its own step: R022 MOMENTUM-DEF (space-inertia's A3-M merged into it). NARROWED: R504 INV-STORE, R500 CARRIED-STORE, R113 SR-AT-PLACE. Beside it: R442 OWNERSHIP, R505 NONNEG-BIND, R386 and R404 (ALREADY rows that name A3-M).
+
+---
+
+## 15. P7 and route F6b: one cross block may carry the electric force and magnetism
+
+**The insight (the session's sentence).** Magnetism's path comparison P7, A = Ω dt − a · dX, has the form of the overlap derivation's cross block between an internal direction and M3,1 (route F6b: D_μu = ∂_μu − X_μRu on K_Q's value plane), so one law of change of that cross block (D3) may carry P7, its premises STATIC and COMMON-ANGLE, the electric local factor's route F6b and the magnetic term together; if it does, the electric force and magnetism are one structure.
+
+**The author's words.**
+- 6 December 2026, on the angle between spaces, as unit-electric-charge's hand-back quotes him: "We assume possibilities exist unless we can prove they can't." and "We haven't determined the answer."
+- 16 November 2026, on the whole-history overlap of a moving pair (attr-magnetism's row AMG14 cites it as a HINT; the exact words are not traced in this reading).
+
+**Status, by part.**
+- The centre variation on P7, J[−∇Ω − ∂ₜa + V × (∇ × a)] at every speed, with the gauge, the impulse and the loop: DERIVED as mathematics (`path_comparison_centre_force`, `calibrated_momentum_rate`, `m1_gauge`, `uniform_drive_impulse`, `path_angle_loop`, proved in scratch); P7 itself UNTRACED, under test.
+- That P7 has F6b's form: a reading by the builder, marked not load bearing on the page (attr-magnetism 3.3 and 7.4); not checked (attr-magnetism candidate 1).
+- F6b able in form to carry the charge's sign through energy and motion: DERIVE-OVERLAP section 4, as RETRIAGE-OVERLAP reads it.
+- The cross block's law of change (D3): NOT YET UNDERSTOOD; it is the one question RETRIAGE-OVERLAP named for F6a and F6b. Which pairing the Geometry has is not determined. Ledgers: Geometry Y43, Y22; Collapse C47.
+
+**What it is not.**
+- A statement that the Geometry has this cross block, or any tilt: the angle and the pairing between spaces stay open.
+- A new internal space for magnetism: none is shown to be needed (attr-magnetism's title, at its carriers' strength).
+- A force from a pair energy: a force stays the offset of the Collapse's odds (insight 4); F6b is one candidate route for the local factor.
+
+**Open proofs it bears on** (column `after_p7_f6b`). Its own question: R595 P7-F6B. NARROWED: R584 M2-UNIFORM-SOURCE, R594 MOVING-PAIR-OVERLAP, R104 KE-PLACE. ADDED WORK: R002 E3 (a derivation of D3 has to give the electric local factor and the magnetic term from one cross block). Beside it: R582 P7-CENTRE-FORCE (W), R107 PAIRING, R003 E4-SELECT.
+
+---
+
+## 16. One Mathlib gap: the round three-sphere's spectrum for every winding
+
+**The insight (the session's sentence).** One statement of pure mathematics, the spectrum of the round three-sphere's Laplacian on the waves of every winding k (eigenvalues ℓ(ℓ + 2), ℓ = |k| + 2h, each eigenspace of dimension ℓ + 1), blocks three documents at once: attr-exclusion's 3.6 (the even k and the multiplicities), space-spin S1's every-k form, and pattern-spin's packets of whole-number spin; it waits on one gap in Mathlib, a Laplace–Beltrami operator on S3.
+
+**The author's words.** None traced in this reading (pure mathematics).
+
+**Status, by part.**
+- The eigenvalues of the odd degrees: DERIVED (GRN-40, on the spin space's A1 to A3 and S-POS, UNTRACED premises); the even k and the multiplicities: NOT YET UNDERSTOOD in Lean (goals frozen, public v1.2.0: `round_character_spectrum_goal` and its companions).
+- The route: space-spin's reduction and the Fischer decomposition (version 0.2's S1 line: one Peter–Weyl/Fischer derivation closes spin's GAPs 2 to 4 and R275); its first step is R475 (no Laplace–Beltrami operator in Mathlib). Ledger: Geometry Y09 (attr-exclusion's EXC-P12 placed there).
+
+**What it is not.**
+- A premise of physics: pure mathematics (group MATH).
+- A selection of the spin Form: the Form is the selected one (S0); its selection stays insight 13's question.
+
+**Open proofs it bears on** (column `after_round_spectrum`). Its own statement: R275 MEMBER-SPHERE (attr-exclusion's row merged). NARROWED: R475 LAPLACE-BELTRAMI, R470 SPIN-MULTIPLET, R477 SPIN-WINDING, R560 INTEGER-SPIN-PACKETS.
+
+---
+
+## 17. CB-INSIDE is the positivity of every reader's frequencies
+
+**The insight (the session's sentence).** On the change at a place, CB-INSIDE (every mode of a physical packet has ω_j² − C²‖k_j‖² ≥ 0 on M3,1) is exactly the statement that every reader at the place reads every mode at a frequency that is not negative; so wherever A2's "every ω_j ≥ 0" holds in every reader's units, CB-INSIDE follows, and with it the space part of every floor in collapse-minimum-step, object-granularity and the grain.
+
+**The author's words.** None traced in this reading.
+
+**Status, by part.**
+- The equivalence: DERIVED (`every_reader_nonneg_iff_inside`, frozen, proved in scratch: R164).
+- A2's ω_j ≥ 0 held in every reader's units by (L), so CB-INSIDE follows: DERIVED (DERIVE-SHARE-M sections 2 and 12, checked by CHECK-DERIVE-SHARE-M).
+- A2 for an interacting pattern (E = ∫ ω_j |b_j|² with every ω_j ≥ 0): NOT YET UNDERSTOOD (R059); derived on each named free packet of positive frequencies.
+- The relabel of CB-INSIDE from UNTRACED: a candidate for the project manager (collapse-minimum-step candidate 1). Ledger: Granularity G40.
+
+**What it is not.**
+- A premise added on M3,1: it is A2 read by every reader at the place.
+- A statement about interacting patterns: there it waits on R059.
+
+**Open proofs it bears on** (column `after_cb_inside`). NARROWED: R057 CB-INSIDE. ADDED WORK: R059 INTERACTING. Beside it: R164 and R193 (frozen steps, W).
+
+---
+
+## 18. What the Collapse compares, and when it registers a change
+
+**The insight (the session's sentence).** The common UNTRACED root of every floor in collapse-minimum-step, object-granularity and the grain is four premises that may be one property of the Collapse: what it compares (A3: the old configuration against the translate of the packet by the step, X-20), when it registers a change (A4: a pairing with the one before of at most η < 1), that its options are passing successors (SUCC-OPT), and that a passing successor exists (A8).
+
+**The author's words.**
+- msg_1447 (6 December 2026): "It's a property of collapse, and we haven't audited collapse yet."
+
+**Status, by part.**
+- Each of the four: NOT YET UNDERSTOOD (A3, A4 and SUCC-OPT UNTRACED; A8 a JUST IS candidate: no derivation on file, and a floor never supplies a successor, `common_frequency`).
+- That they are one property: candidate (collapse-minimum-step candidate 5).
+- What follows on them: DERIVED (the floors, `least_step_bound`; the bands GC-1 to GC-4; SO-READ, SO-MERGE, SO-INTERVAL; insight 19).
+- How A4 is read between a wave and its configuration a delay earlier or later waits on the author's reading of "not interfering with its own past and future" (R060); one answer would settle R060, part of the unit-or-floor row and object-granularity's OGR39 (units-distance-velocity candidate 5; told to the author, not asked, DERIVE-ISPEED 6.1). Ledgers: Collapse C36, C49, C07, C50.
+
+**What it is not.**
+- How the Collapse works: out of scope (msg_955); this states what is needed of it.
+- A premise imposed from outside: where the derivation stops, the property is not yet understood, for the Collapse's audit after wave 5.
+
+**Open proofs it bears on** (column `after_compare`). NARROWED: R065 X20, R062 STEP-A4, R063 SUCC-OPT, R061 STEP-A3, R060 NOT-INTERFERE. One of its own premises: R647 A8.
+
+---
+
+## 19. The least collapse step at today's carriers
+
+**The insight (the session's sentence).** The least step of the Collapse is strict and its floor in time is never reached; each observer has its own floor, no least step is common to every observer, and a set of observers reads every step as one number exactly where the integral of f · dr between every two of them is zero and none moves; the general classes behind the earlier specific counterexamples are stated and proved, and the observer part of the grain is carried.
+
+**The author's words.**
+- msg_1162 (3 December 2026): "N=1 ONLY in the special case at infinity or where there is a path of f dot dr where the integral is zero"
+
+**Status, by part.**
+- Strict floors, never reached; the band floor sharp and attained: DERIVED (collapse-minimum-step's carriers for its (25) to (33) and (41) to (43); `least_step_bound`; GC-2 (b), GC-3).
+- No least step common to every observer; one number for a set exactly where the integral of f · dr between every two is zero and none moves: DERIVED (SO-READ, SO-MERGE with `step_one_number_iff` (R251), SO-INTERVAL; all frozen).
+- The general counterexamples in place of `ms26_needs_inside`, `route_not_least` with `ms41_facts` and NEAREST's independence models: DERIVED (c4 and c4b frozen; c5 in scratch, checked; each SPECIFIC statement re-proved with the identical type): R269's missing step (collapse-minimum-step candidate 2).
+- A whole-valued reading continuous on a connected family of observers is one number for every one of them: DERIVED (`eq_of_isPreconnected_of_mem_zmultiples`, placed); its use needs EXIST-ALL and continuity, both named (collapse-minimum-step candidate 4).
+- On each internal space the least length and least time steps stand in the ratio d_a: DERIVED (DERIVE-ISPEED R4); on M3,1 the floors' ratio is C by a substitution into `ms26` at t = 0 and x = 0, not written (units-distance-velocity candidate 1).
+- The premises under all of it: insight 18 (NOT YET UNDERSTOOD) and CB-INSIDE (insight 17).
+- Entry 5's line on the minimum step ("a common minimum for every observer and epoch is not derived (MS 6.3)") is weaker than these carriers: today it is derived that no least step is common to every observer, with the exact condition for a set (collapse-minimum-step candidate 6). Ledgers: Granularity G21, G22; Collapse C51.
+
+**What it is not.**
+- A floor common to every observer: none is.
+- A statement about epochs: they remain the grain's (a6).
+
+**Open proofs it bears on** (column `after_least_step`). NARROWED: R269 GC-GENERAL (moved from MATH to W), R091 GRAIN-OBSERVERS, R050 LIGHT-WHOLE (to K-X.7, R049; collapse-minimum-step candidate 7), R058 HIST-DIFF. ADDED WORK: R669 UNIT-OR-FLOOR.
+
+---
+
+## 20. Kept on every history
+
+**The insight (the session's sentence).** A total kept at each step (each collapse that occurs, each free stretch) is kept on every finite history of collapses and free stretches, and exactly then; so every "kept in every collapse" on file (the charge, the complete amount, momentum, the signed baryon number) is also "kept over time", with no new proof.
+
+**The author's words.** None traced in this reading for the history form; its premise is axiom A3 item 5 with registry 2.1 (the Collapse obeys conservation).
+
+**Status, by part.**
+- DERIVED in scratch: `history_total_kept`, `history_total_kept_iff` (geometry-baryon-constraints C1; R214), on A3 and ROLLS-OCCUR (Collapse C03, a JUST IS candidate). Ledger: Collapse C53.
+- unit-electric-charge's HISTORY-SUM (3.6 (i)) is the same statement (merged into R214); attr-antiparticle's 3.10 (iv) holds over histories once R214 is placed (attr-antiparticle candidate 4; geometry-baryon-constraints candidate 1).
+- "Charge changes only at collapses, by whole steps, with the total kept" as one statement for every internal space: candidate (unit-electric-charge candidate 7: `turning_const_of_whole` is general; with HISTORY-SUM and A3 item 5). Ledger: Collapse C23.
+
+**What it is not.**
+- A new property of the Collapse: it is a finite sum of the property it has (insight 6).
+- How the totals of several incoming particles combine: that is the assembly (R010 OPT-JOINT).
+
+**Open proofs it bears on** (column `after_history`). Its own statement: R214 HISTORY-TOTAL (unit-electric-charge's and geometry-baryon-constraints' rows merged). NARROWED: R080 TOTALS-ADD.
+
+---
+
+## 21. The decoders on continued coordinates
+
+**The insight (the session's sentence).** Which readings of a space are bilinear and which are sizes when its coordinates are continued (QUADRATIC-READOUT, SIGNED-ATTRIBUTES) is one missing step that decides readings 2 to 4 of the antiparticle, the exclusions of attr-antiparticle 3.5, its result 9 (which reversal is the physical antiparticle), the anti-up's reading in quark-up 3.10, the register's ANTI-REVERSAL and attr-mixing's n2.
+
+**The author's words.** None traced in this reading (G4, the continued coordinate, is the author's HINT as attr-handedness labels it; its exact words are not traced here).
+
+**Status, by part.**
+- The continuation itself: DERIVED (`continued_readings_general`, attr-antiparticle C1, scratch): x ↦ ix on any set of a space's real coordinates changes the sign of every bilinear reading across the set.
+- The decoders: UNTRACED premises; a derivation from each space's Form is the candidate (attr-antiparticle candidate 1). Otherwise an observation decides: an independent reading sensitive to the internal coordinate (ANTI-P2 R8). Ledger: Geometry Y39, Y40.
+
+**What it is not.**
+- A choice between AS-P11's operation and G4's by preference: the derivation or the observation decides.
+- A statement that an added direction exists (that is the row R624 ADDED-DIRECTION).
+
+**Open proofs it bears on** (column `after_decoders`). Its own step: R615 DECODERS. NARROWED: R460 ANTI-REVERSAL (attr-antiparticle's result 9 and attr-mixing's n2 merged), R616 PAIR-PARITY-I.
+
+---
+
+## 22. One construction of the wave of several patterns
+
+**The insight (the session's sentence).** The premise JOINT under the observation's joint wave and exclusion's EX-P05 (the wave of N identical patterns on N copies of one pattern's arguments, each internal space keeping its own Geometry) are one kind of premise; one construction of the wave of several patterns on copies of their arguments, with its admission, would carry exclusion's exchange results, the observation's joint wave, the joint occupations behind lasers, condensation and superfluid helium, and the origin of one exchange sector per kind.
+
+**The author's words.** None traced in this reading. (`CollapseFromObservation/Joint.lean` says of it: "the premise JOINT (UNTRACED, of the kind of EX-P05's pair amplitude)".)
+
+**Status, by part.**
+- That JOINT and EX-P05 are of one kind: on file (Joint.lean's own words); one construction for both: candidate (attr-exclusion candidate 1).
+- A collapse blind to the labels keeps an empty exchange sector empty: DERIVED (`class_volumes_add`, attr-exclusion C2, scratch), so EX-P06's persistence is the Collapse's; its origin is Granularity's admission of joint waves: candidate (attr-exclusion candidate 3). Ledgers: Collapse C52; Granularity G18.
+- The n-th whole-unit lift is n patterns in one complete state: DERIVED (`repeated_state_lift`, scratch).
+- The joint incoming history of a pair at one place may be a value of the overlap's pairing on that joint wave: candidate, not checked (attr-antiparticle candidate 3). Ledger: Collapse C28.
+
+**What it is not.**
+- A new coordinate: each internal space keeps its own Geometry.
+- A commitment added by hand: the Geometry page names a prescribed tensor product as an added commitment; the construction is owed from the existing arguments.
+
+**Open proofs it bears on** (column `after_joint_wave`). Its own construction: R431 JOINT-COPIES (EX-P05 and EX-P07 merged). NARROWED: R071 JOINT, R556 ONE-SECTOR, R620 JOINT-HISTORY, R559 N-PATTERNS.
+
+---
+
+## 23. ONE-RATE rests on the Geometry's row X-m
+
+**The insight (the session's sentence).** Whether two makes of clock keep their ratio from place to place (ONE-RATE: exactly where the integral of (w₁ − w₂) · dr between the places is zero) is a property of the Geometry, decided by which Forms' constants depend on the place (row X-m), and not of the conservation laws or of Granularity: Granularity fixes E/ω, not E, and A3 with the standing-wave axiom neither gives nor excludes it; the published P3 (Document 6, 3.1 (ii)) and P5 (Document 11, twenty-one printed places) are this one premise.
+
+**The author's words.**
+- msg_1162 (3 December 2026), on where clocks agree, in the same form: "N=1 ONLY in the special case at infinity or where there is a path of f dot dr where the integral is zero"
+
+**Status, by part.**
+- Each make's own clock step, C² ∇f_k = f_k w_k, and the ratio condition: DERIVED (DERIVE-UNITS-A2 step 6, checked; `make_ratio_along_path`, `one_rate_iff_work_difference_integral_zero`, placed, U-1R).
+- Granularity fixes E/ω = n s, not E: DERIVED (DERIVE-UNITS-A2 step 7, checked; `mode_ratio_same_iff`, placed).
+- A3 with the standing-wave axiom leaves ONE-RATE open: DERIVED (a general counterexample, DERIVE-UNITS-A2 H4, on EXT-CLOCK, UNTRACED).
+- P3 and P5 are one premise: DERIVED (DERIVE-UNITS-A2 K-6, K-8; CHECK-PUBLISHED-F1-F2).
+- That row X-m decides it: candidate (units-distance-velocity candidate 2); X-m NOT FIXED (on file only F_G depends on the place).
+- NO-COLL (no collapse changes the modes' whole numbers between two readings) is needed for its clock form: a HYPOTHESIS, on the Collapse's ledger (C56).
+- Version 0.2's line under entry 5 that Granularity's E = n s* ω could carry ONE-RATE is narrowed: Granularity fixes the ratio, so one own rate at every place waits on X-m. Ledgers: Geometry Y56, Y22; Granularity G43; Collapse C56.
+
+**For general relativity (physics rule 8).** General relativity takes every make of clock to keep one ratio with every other at every place (local position invariance, IMPORT on the comparison side). Here that is ONE-RATE, and it holds exactly where the integral of (w₁ − w₂) · dr is zero; the burden is on the premise, and a comparison of two makes of clock between places of different f, read at full precision, decides.
+
+**What it is not.**
+- A claim that clocks of every make agree: where the integral is not zero they need not, and nothing on file says whether it is.
+- A statement about the clock rate f of a place: one f for every energy at a place is A3.2's (insight 1).
+
+**Open proofs it bears on** (column `after_one_rate`). Its own premise: R664 ONE-RATE. NARROWED: R101 FORM-PLACE, R096 OMEGA0, R095 K0. Beside it: R665 RHO-RESTRICT, R666 Z-MARK, R001.
+
+---
+
+## Supporting entries
+
+**S1. Every proof in the general case (a method).** The session's sentence: every proof is stated for N bodies of arbitrary shape, N places and N clocks, with no number standing for the class, no place singled out and no approximation; a SPECIFIC statement is flagged and its general form is owed instead (PROOF_GATE G1 to G10). The author's words: msg_1181 (3 December 2026): "Every single proof needs to be in the general case. If it's a specific case, then we need to flag it and bring it to my attenton"; msg_1193 (3 December 2026): "We CANNOT use a number. If we are using a number, then the work is not in the general sense."; msg_1192 (insight 1). Status: a method (the workflow's stages E and F), not a statement of physics. Bears on every row; by name: GEO28 (`warped_countermodel`, SPECIFIC), GEO29 (`separated_electric`, SPECIFIC by the number 3), GEO27 (L2, one general file in place of the up quark's case file), FEO42 (the gate audit G1 to G10), HO-C7 (Mercury and Cassini flagged as instances), HO-MOM-EVERY-N (C-A was the N = 2 case), and the minimum-chain audit MIN-CHAIN-DOC5 that holds freeze round 4.
+
+**S2. Neither the mathematics nor the physics requires a body held still or an observer on a platform (a part of insight 1).** The author's words: msg_724 (28 November 2026): "We can just show that the point is moot" (the sentence goes on to name what neither the mathematics nor the physics requires, in words this list does not write; it is in ARCH, msg_724). Status: DERIVED in part: what an observer in any motion reads (`moving_observer_reads`, review pending) and the bridge for every energy factor γ_P (`bridge_between_two_places`, reviewed); the standalone proof of 28 November (task R6) is UNTRACED in this reading. What it is not: a result that needs an observer held at rest; a holding force as a premise. Bears on: GEO30; HO-MOMENTUM-UNITS (its premise POS, "an event at which an observer can be on a platform"); HO-FREE-FAMILY.
+
+**S3. The values that are fixed (a part of insight 5).** JUST IS, registry 3.1 to 3.3: ħ, the unit s* (OBSERVED, used as the anchor, msg_874); C, the unit of every speed (msg_872: "C can be the units that all speed is expressed as."); one registered vibration, "what small is" (msg_864: "There's nothing fundamental about what small is."; not yet registered). DERIVED about them: together they fix every unit, each is needed, none follows from the other two (FUND-1, `three_fundamental`). Bears on: FCE01 (s = ħ, AN-1), FSO13 ("a range also needs 'what small is'"), WFC02.
+
+**S4. The fundamental attributes just are (a part of insights 5 and 8).** JUST IS, registry 1.0 to 1.7: space and time (M3,1), electric charge, colour, flavour, spin, inertia, the gravitational coupling, the charge coupling, each with its internal space. The author's words: msg_892, "We can't explain why the universe has "charge". The universe would exist without it." Bears on: the rows on the internal spaces' Forms, the angle and the pairing between spaces (FEO02 to FEO04, FEO06, FEO13 to FEO15, FEO28, FEO34, FEO36, GEO32), which no central insight on this list carries.
+
+**S5. Free motion is the same forwards and backwards (a part of insights 1 and 3).** The author's words: msg_1243 (3 December 2026), to "Why is free motion the same forwards and backwards": "They just are. Time symmetry I suppose. My gut feeling is that our definition of conservation laws it too narrow and needs to include this case." Status: HINT, the premise R of law (F) (the part of the carrier's rate odd in the velocity; G3, light); a JUST IS candidate in his words, for his word. Bears on: FCE05, FCE06 (law (F) through `free_path` and `light_path`), FCE07.
+
+**S6. A particle is a standing wave; decays are the collapse separating a particle's internal spaces (a part of insights 5 and 6).** The author's words: `ROOT_IDEAS_v1.0.md` B1, NEW-F12 (17 October 2026): "Yes, this is exactly what particles are - the only states that can exist. The same is true for force carrying particles." Status: B1 to be carried by math (the decay test); central result 10 (msg_968; `one_or_several`, `decay_totals_kept` DERIVED; the stability clause "math: to define", one direction needs OCCUPY). Bears on: FWO10, FWO14, GEO20, GEO23, GEO25 and the AP rows (GEO05 to GEO18).
+
+**S7. Every wave is everywhere (a part of insights 6 and 8).** The author's words: `ROOT_IDEAS_v1.0.md` B3, K-062 (21 October 2026): "1. A wave function has a m3,1 that is non zero at all values of space AND time." (confirmed 12 November). Status: HINT (C2, PROSE ONLY). Bears on: FWO14 (OCCUPY).
+
+
+**S8. Velocity as a ratio of least steps (a part of insights 5 and 6).** The session's sentence: every quantity is resolved only to the grain and each step of the Collapse has a least length (registry 2.2), so a body's velocity in a history may be a ratio of the least steps rather than a derivative in t (HIST-DIFF). Source: collapse-velocity's premise table ("Granularity could carry it"). Status: candidate; nothing on file states velocity for a granular history; the least length per least time step on each internal space is units-distance-velocity's a3. Bears on: R058 HIST-DIFF only, which is the candidate's own question (no column).
+
+**S9. SOUND from the Collapse and Granularity together (a part of insight 6).** The session's sentence: registry 2.2's words (msg_919, "collapse can only choose between options that granularity provides") are SOUND's content, that an option with positive odds is in the event's support and passes Granularity's test; SOUND would carry collapse-fusion's 3.1 (a), FU-1R's physics, FU-2's reading and 3.7. Source: collapse-fusion's premise table (its candidate central insight). Status: candidate; `positive_odds_iff` with COLLAPSE-DEF's `Choice` (insight 6: "It draws among the options Granularity leaves: DERIVED") is the carrier to compare with SOUND's statement, not compared in this pass. Bears on: R027 CFU-SOUND only (no column).
+
+---
+
+## The pending cards from HANDOFF.md (lines 1445 to 1484)
+
+| Name here | The card or cards | State at 07:12 PST, 6 December | Insights |
+|---|---|---|---|
+| HO-ONSET | DERIVE-ONSET's cards (13 statements, C-3 to C-8) | checked and fixed; held for freeze round 4 until MIN-CHAIN-DOC5 | 3 |
+| HO-FREE-FAMILY | FF-0 to FF-4 | checked; fix launched; held | 1, 3, S2 |
+| HO-THEOREM-A-N | `at_once_at_N_clock_rates`, `clock_term_absorbed` | checked; fix launched; held | 1, 3 |
+| HO-MOMENTUM-UNITS | MU-1 to MU-3, BN-1, BN-3 | checked and fixed; held | 1, 3, 4, S2 |
+| HO-THEOREM-T-FAMILIES | Document 5's a5 | in check; held | 3 |
+| HO-OWN-SURFACE-GENERAL | S1 to S4 (ten theorems) | checked and fixed; held | 2 |
+| HO-ZERO-SET | `one_number_account_zero_set` | listed, not launched (msg_1432) | 2 |
+| HO-RE-1 | `own_surface_along_quantum_path` | Lean to come | 2 |
+| HO-MC | MC-3, MC-5 (DERIVE-MEETING-CLASS, cards A and B) | checked, corrections applied; page change waits | 2 |
+| HO-ROUND3-GAPS | `internal_readInside`, `commensurate_return`, `tilted_mean_mono` (the by-hand steps) | stopped at 06:27; rows freeze with named GAPs | 4 |
+| HO-MOM-EVERY-N | C-A, C-B of MOMENTUM_GENERAL, general N | stopped at 06:27 | 1, 3, 4, S1 |
+| HO-C7 | DERIVE-RB-SLOPE card c7 | checked and fixed; scratch | 1, S1 |
+| HO-A63 | `c3x_f_fails_every_below`, its existence clause | held | not mapped (its content not read in this pass) |
+| HO-GC-4ii | DERIVE-GC's GC-4 (ii) (card c6, collapse-minimum-step) | out of round 3 | not mapped (holder collapse-minimum-step, the page of insight 5's least step; content not read) |
+| HO-ROW-50 | attr-handedness row 50, Theorem 2 (f), the other order | next round | not mapped (content not read) |
+
+## Rows no entry on this list bears on directly
+
+FEO02 to FEO04, FEO06 (the modes of K_Q: like and mirror pairs, circular states), FEO13 to FEO15 (the stationary points of K_E's family), FEO28 (an angle alone carries no amplitude), FEO34 (which K_E state a whole holds), FEO36 and GEO32 (the angle and the pairing between two spaces: root ideas A2's "tilt"), FWO19 and GEO22 (observations to read at their sources), FWO20 (the textbook's statements, comparison side, IMPORT), GEO27 (one general file: S1 only), HO-A63, HO-GC-4ii, HO-ROW-50. These are where stage D may find an insight this list lacks (the construction of the internal spaces' Forms is the likeliest).
+
+## Additions from wave 3 and the fifteen earlier pages, to entries 1 to 8 and S1
+
+Each line: the candidate in one sentence, its status, its source, and the register rows it bears on. Where a line is DERIVED, its carrier is named; where it is a candidate, it settles nothing.
+
+**To insight 1.**
+- Part I's fall removes the gravitational-coupling space's first reading: every carrier in free motion at rest on a platform has the acceleration −a there, so K_G carries only its tidal response, seven attributes on seven spaces. DERIVED (Document 6, 3.5 (ii), (iv)); attr-standing-waves candidate 4. Rows: R430 GF-RESTATE (ALREADY).
+- The tide of the observer on a platform may follow from Document 6 alone (the derivative of −a along ξ), the free observer differing by the a ⊗ a/C² term. Candidate; space-gravitational-coupling candidate 2. Rows: R518 TIDE-EACH.
+- One energy law for a carrier whose own amount changes in time: c4's step 1 and the moving work step are the same step. Candidate; space-gravitational-coupling candidate 1. Rows: R519 RELEASE-STORE, R090.
+
+**To insight 3.**
+- Granularity could carry HOLD: if only wholes (standing waves) hold an amount, the clocks and rulers hold none. Candidate; force-carrying-excitation's premise table; this is the workflow's first candidate. Rows: R108, R109.
+- V0 (what acts does not depend on the present velocities) would follow if what acts is the offset of the odds and the local factor depends on the places only; whether a collapse moves a part's place ("the places do not jump", Document 5's D7) is the Collapse's to decide. Candidate; force-carrying-excitation (premise table, finding 4). Ledger: Collapse C37.
+
+**To insight 4.**
+- A collapse's transition commutes with every turn if the angular momentum kept at a collapse acts on K_S by T_g. Candidate; space-spin candidate 1. Rows: R478 SPIN-AM-COLLAPSE, R474 TURN-SIGNS. Ledger: Collapse C18, C19.
+
+**To insight 5.**
+- One missing definition serves many documents: the Geometry's multiplier of one trip (DT-2); one derivation turns every result proved on TRIP-PHASE across the space, particle and quark documents into a result on the anchor alone. HINT (msg_1042: "which we can prove with geometry"); attr-standing-waves candidate 1, space-spin's n6, space-charge's b2. Rows: R426 TRIP-PHASE (a new group of the register), R472 PHASE-LIFT. Ledgers: Granularity G02, Geometry Y01.
+- The return never selects; the phase always does, on every space. DERIVED (`tripPhase_not_implied_general`, scratch); attr-standing-waves candidate 2. Rows: R423 TRIPPHASE-NOT-IMPLIED (W), R464 EL-ORDINARY-CLASS.
+- TOP-FREQ is the one premise behind gaps 32 to 34 for all seven spaces, and Granularity's admission may make colour's c2 unnecessary (finitely many lines per admitted whole); the author, 16 November 2026: "The stability comes from the small amount of admissable possibilities that are passed from granularity to collapse." Candidate and HINT; space-charge candidate 5, space-colour candidate 5. Rows: R064 (three per-space rows merged into it), R485 HOLONOMY-BRIDGE.
+- Granularity's E = n s* ω could carry A3.2's one factor for every energy at a place, one own rate for identical standing waves (HW-1) and ONE-RATE. Candidate; wf-curvature's premises P7 and P10, force-electrostatic-overlap's ONE-RATE line. Rows: R096, R095. Ledger: Granularity G24.
+- Granularity could carry LT-P17a, LT-P17b and REG0 through its packet action. Candidate; wf-born-rule's premise table. Rows: R032, R035. Ledger: Granularity G25.
+- S-POS may be a property of Granularity (every space's floor needs nonnegative modal actions). Candidate; space-spin candidate 4. Rows: R476 S-POS.
+- R-BN may be BN-E03's congruence: if spin parity follows baryon number and the Collapse keeps signed B, two-share and three-share wholes take the observed parities. Candidate; quark-attributes candidate 3. Rows: R457 R-BN.
+
+**To insight 6.**
+- ROLLS-OCCUR is used on more than one space, and between collapses no drive acts on a wave. JUST IS candidates for the Collapse's audit (the author, msg_1447: "It's a property of collapse, and we haven't audited collapse yet."); space-charge candidate 4, space-colour candidate 3. Rows: R132, R487 KEPT-READING. Ledger: Collapse C03, C04.
+- Which reading of each internal space a collapse keeps (COL C-1, F-1, G-1, E-1); COL G-1 and K-G.1 may be one choice; flavour is not among the totals a collapse keeps (FL4, OBSERVED). NOT YET UNDERSTOOD, JUST IS candidate; space-gravitational-coupling candidate 3, space-flavour candidate 7. Rows: R487 KEPT-READING, R105. Ledger: Collapse C20.
+- CHANCE-LOCAL (R028) is a property of the Collapse (msg_1447, above). JUST IS candidate. Rows: R028. Ledger: Collapse C12.
+- C2 (every wave nonzero everywhere) is missing its mathematics in at least three places. HINT and JUST IS candidate; particle-standing-waves candidate 4. Rows: R099, R098, R439 C2-MATH. Ledger: Collapse C26.
+- What carries each internal wave between collapses: Hamilton's equations (IMPORT) under every K_E card, each Form's wave law (QUAD) under every space, and each reading's continuity between collapses (UNTRACED, from the Form) are the BETWEEN group's missing step on the internal spaces. Candidate; space-charge-coupling candidate 5, attr-standing-waves candidate 5. Rows: R037, R102, R425 TURNING-CONST. Ledger: Collapse C27, Geometry Y24.
+- The clock a store keeps after a collapse (part (γ)) looks like a property of the Collapse. HINT; space-inertia candidate 5. Rows: R502 GAMMA-STORE. Ledger: Collapse C31.
+
+**To insight 8.**
+- One datum stands behind four K_E items: how a J_Q-reading coefficient changes with the other charges' places (the pairing's law of change, D3). DERIVED as the stop (DERIVE-OVERLAP section 11 item 1; RETRIAGE-OVERLAP section 5); space-charge-coupling candidate 2. Rows: R104, R101, R528 NEUTRAL-RESPONSE.
+- The receiver side of DO-11 is met by every K_E route: for every member F_z is first power in J_Q, so any centre force built through K_E reading J_Q is first power in the receiver's charge, as DO-11 observes; only the source side waits on the law of change. DERIVED (scratch) with OBSERVED; space-charge-coupling candidate 3. Rows: R003 E4-SELECT (beside; its column `after_overlap` stands).
+- The pairing's type OV-0 may be the one holder of K_S's M1, K_I's tilt, K_G's place-dependent metric through B_α and LF-7's place-dependent K_E Form. Candidate; space-spin candidate 6, space-inertia candidate 7, space-gravitational-coupling candidate 5. Rows: R107 (five wave 3 rows merged into it).
+- A composite's electric wave (space-charge b4) and OPT-JOINT are one question, and a neutral whole's response may rest on it. Candidate; space-charge candidate 1, space-charge-coupling candidate 4. Rows: R010, R528 NEUTRAL-RESPONSE.
+- `mirror_modal` gives OV-3 its reversal on K_Q (J_Q odd and E_Q even on every modal wave under every reflection of the value plane). Candidate; space-charge candidate 7. Rows: R002.
+- OV-5 applied to F1-G answers where U_G sits. Candidate; space-gravitational-coupling candidate 4. Rows: R001.
+- PRODUCT-RETURN may be the same statement as PROD-OV. Candidate, not checked; attr-standing-waves candidate 6. Rows: R013, R264.
+- The Kaluza–Klein structure as a test for whether the loop of space-gravitational-coupling's Figure B changes a clock rate: IMPORT, a structure to test, not an insight of the theory; space-gravitational-coupling candidate 8. Rows: R521 LOOP-CLOCK.
+
+**To S1 (fewest proofs).**
+- The builders' Lean audits of wave 3 (BUILD_COMMON_v2, addition 1), by reading: ON CHAIN 269, STEP 95, DUPLICATE 55, SPECIFIC 136, UNUSED 25: 580 verdicts (with space-charge's 37 read-back cards, SPECIFIC 173 and 617 verdicts). So 269 of 580 (46.4%) are on a claim's chain, 95 (16.4%) are steps inside one proof that could be private, and 216 (37.2%) are duplicates, specific instances or unused (253 of 617, 41.0%, with the read-back cards). Per document: attr-standing-waves 19 / 7 / 4 / 19 / 4 (and 3 open GAP statements); particle-standing-waves 1 / 0 / 2 / 0 / 0 (3 cards held); quark-attributes 14 / 4 / 8 / 14 / 1; space-charge 18 / 8 / 4 / 2 / 4 (and 37 read-back and arithmetic cards SPECIFIC by the number test, 1 to state); space-spin 59 / 35 / 5 / 13 / 5; space-colour 43 / 16 / 6 / 23 / 0 (and 1 goal on the chain, 9 cited statements held by other documents); space-flavour 45 / 6 / 7 / 16 / 0; space-inertia 21 / 5 / 7 / 10 / 3; space-gravitational-coupling 22 / 2 / 3 / 16 / 1 (and one family of helpers as a step); space-charge-coupling 27 / 12 / 9 / 23 / 7. Nothing was removed: each DUPLICATE, SPECIFIC and UNUSED statement goes to the minimum-chain audit after the hold (msg_1449).
+- Consolidations the builders name, each a candidate for the minimum-chain audit after the hold: `modal_totals_kept` retires the one-mode clock statements (R296, A.131); one Peter–Weyl/Fischer derivation closes spin's GAPs 2 to 4 and R275; e1 widened to countable modes makes two repair-round statements its instances (R523 E1); f3 with values in any V serves K_Q's interval too (R496 PROFILE-MATRIX); the free evolution of the quadratures stated once (R497 FREE-QUAD); the circle's completion stated once (R265); one parity class appears twice (R254 and e1 (vi′)); two of particle-standing-waves' three cards are one line (R434 RESTRICTION-RATE, R424 EXISTING-READINGS).
+
+---
+
+## Additions from wave 4 (the ten rebuilds), to entries 1 to 14, S1, S5 and S8
+
+Each line: the candidate in one sentence, its status, its source, and the register rows it bears on. Where a line is DERIVED, its carrier is named; where it is a candidate, it settles nothing.
+
+**To insight 1.**
+- Overtaking needs only SR-1's line: "the projection does not tell ν from ν̄ for every observer" rests on SR-1 alone (K2), not on the change of frame in every direction. DERIVED (K2, proved in the check's scratch); attr-handedness candidate 4. Rows: R567 K2-OVERTAKE, R580 NU-NUBAR.
+- The converse of the change of frame may be half carried by the Collapse: the ceiling in L-1e may come from the least step d = ‖x‖ + C|t|, in which a speed enters as a property of the step. Candidate, not checked; attr-handedness candidate 3. Rows: R576 FRAME-CONVERSE, R577 S-I.
+- P7 over a laboratory where the integral of f · dr between parts is not zero carries the clock step along the path (`clockStep_from_conservation`, DERIVED); the derivation is owed (attr-magnetism a2). Rows: R593 P7-LAB.
+
+**To insight 3.**
+- The induction impulse reads a at each moment, so it needs one moment across separated bodies (T-18). Candidate; attr-magnetism candidate 4. Rows: R081 COL10.
+
+**To insight 4.**
+- One missing step in many places: the force read as a centre variation (magnetism 3.3, the eleven DIST-1 and PROJ-1 results, colour's D7, the branch forces) is the offset of the Collapse's odds with a local factor. DERIVED as mathematics (F-2); the factor NOT YET UNDERSTOOD (E-3); attr-magnetism candidate 3. Rows: R018 E6, R002 E3.
+- The joint-turn balance M6 is likely a call of momentum's angular statements; its premise is the Collapse keeping angular momentum (DT-17). Candidate; attr-magnetism candidate 5. Rows: R589 M6-JOINT-TURN.
+- attr-handedness's P7, the centre's momentum, is derived elsewhere from the Collapse and Granularity (momentum 3.5, on its UNTRACED premises), so the page could cite it. Candidate; attr-handedness candidate 5. Rows: R564 HANDED-READING.
+- One pattern becoming two needs a transition that commutes with every turn (Collapse C19), used by the decay, the Higgs particle and exclusion's route through one source; one derivation (C19 from the angular momentum kept at a collapse) serves all three. Candidate with HINT (the author, 27 November 2026, as attr-exclusion cites him: the Collapse and the Granularity operating in each internal space separately; exact words not traced here); attr-exclusion candidate 5, the same line as version 0.2's (space-spin candidate 1). Rows: R557 DAUGHTERS, R474, R478.
+
+**To insight 5.**
+- Entry 5's line on the minimum step is weaker than today's carriers; insight 19 states them. DERIVED; collapse-minimum-step candidate 6.
+- Observed whole readings select the cycle on every space with two closed cycles: C-U1 (a)'s form (data that pass one closing and fail the other) is pure mathematics on any two rate vectors whose readings differ; `inertia_cycles_differ` (SPECIFIC) is the same step for inertia. Candidate; unit-electric-charge candidate 2. Rows: R055 TURN-5 (in part: "the observation selects"), R536 TURN-Q-PHASE.
+- A whole-valued reading continuous on a connected family of observers is one number for every one of them (`eq_of_isPreconnected_of_mem_zmultiples`, placed). DERIVED; its use for every row that asks whether a whole value (an action, a charge step) is the same for every observer in motion at a place is a candidate (it needs EXIST-ALL and continuity); collapse-minimum-step candidate 4. Rows: R642 WHOLE-ACTION-SAME (ALREADY), R646 EXIST-ALL.
+- ACTION-FREQUENCY (E = Jωk) may follow from the standing-wave axiom: one trip's action is 2πJ on every isometric turn (`turn_action_general`, R422), and with the trip's phase rate it gives E = Jωk, leaving ENERGY-CLOCK the one open item. Candidate; attr-antiparticle candidate 2, with attr-amount-of-energy candidate 6 (3.6's phase identification may be TRIP-PHASE). Rows: R622 ACTION-FREQUENCY, R426 TRIP-PHASE, R617 ENERGY-CLOCK.
+- Granularity tests the flavour construction: on the standing-wave axiom every matched admitted whole has 2I₃ + B + H_f even (geometry-baryon-constraints C2 with pattern-charge 3.2), so any flavour Form must pass it. DERIVED with carrier; geometry-baryon-constraints candidate 3. Rows: R654 FLAVOUR-READINGS, R652 SEPARATE-READINGS.
+- The action-anchor hint is dated on file: RL-580, 7 November 2026, as the root ideas' E3 quotes it. On file; unit-electric-charge candidate 6.
+- On K_Q every whole step of either sign has a wave, and zero is occupied by waves with energy (`electric_realization`, `single_mode_realizable`; C-U1). DERIVED; it is insight 12's floor on K_Q once more. Rows: R532 C-U1.
+- Version 0.2's line that Granularity's E = n s* ω could carry ONE-RATE is narrowed by insight 23.
+
+**To insight 6.**
+- The Collapse need not exclude fractions: kept totals allow every separated pair (q, −q); the exclusion of a separated fraction is the standing-wave axiom's, on D-SPACE. DERIVED; unit-electric-charge candidate 5. Ledger: Collapse C45.
+- P04, event shares as |amplitude|² in attr-mixing, space-flavour and pattern-flavour, is the general form of wf-born-rule's C1 and C2 (the Collapse's odds). Candidate; attr-mixing candidate 5. Ledger: Collapse C11.
+- P11's exponential loss is collapse-decay's D-1 on the own clock (D-5). Candidate (DERIVED there as a definition-based product); attr-mixing candidate 6. Ledger: Collapse C32.
+- What the Collapse at T sets at t + 1 is one definition behind three stops: T-ACTION, the arrow a of Idea A, and JOINT-CLOCK (registry 2.3, "math: to define"; COL-17, M-12). Candidate; attr-handedness candidate 1. Rows: R578 T-ACTION, R020 M-NEXT, R569 TIME-LIFTS.
+- NO-COLL, that no collapse changes the modes' whole numbers between two readings, is needed of the Collapse (the clock form of ONE-RATE; d_O from the energy and period channels). Candidate (a HYPOTHESIS); units-distance-velocity candidate 4. Ledger: Collapse C56. Rows: R664 ONE-RATE.
+- Stability is the meeting of Granularity's admitted set and the Collapse's kept totals: `proton_endpoint` with D-2 carry the Collapse's half for every n; which wholes are admitted at which rest energy is Granularity's half, today an IMPORT. HINT, the author (16 November 2026): "The stability comes from the small amount of admissable possibilities that are passed from granularity to collapse."; geometry-baryon-constraints candidate 5. Ledger: Granularity G34. Rows: R253 STABLE-PARENT, R078 STABLE.
+- What changes a conserved-looking sign is one gap in three places: every separable motion keeps each modal circulation (c1), so attr-mixing's n3, pattern-flavour's n4 and DEF FL3 wait on one statement, a coupling between modes on the space that holds the sign, or the Collapse on that space. Candidate (Geometry or Collapse); attr-mixing candidate 3. Rows: R608 NEUTRAL-TURN. Ledger: Collapse C41.
+- ODD-SHARE, P15(b) and W-4 are one missing step, what a decay's Collapse reads of the moving doublet; one derivation would settle attr-handedness's C7, force-weak-overlap's W-4 and the hand and channel strengths of particle-w and particle-z. Candidate; set aside by the author with the weak mechanism; attr-handedness candidate 2. Ledger: Collapse C55. Rows: R006 HAND, R609 CP-RESIDUAL.
+
+**To insight 8.**
+- What turns a packet's axes is the same missing object as M1's lift and the pairing between spaces (the link space-spin's insight 6 made for M1). Candidate; attr-magnetism candidate 2. Rows: R107 PAIRING. Ledgers: Granularity G36, Geometry Y46.
+- JOINT-HISTORY and LINEAR-ASSEMBLY may be the overlap: a pair at one place is the fullest overlap (also under insight 22). Candidate, not checked; attr-antiparticle candidate 3. Rows: R620 JOINT-HISTORY, R621 LINEAR-ASSEMBLY.
+- P7 may be F6b: insight 15.
+
+**To insight 9.**
+- TRIP-DOMAIN bears on the antiparticle (whether an added direction needs z = 1 by itself, D-SPACE, or only in the product, D-JOINT) and on geometry-baryon-constraints' integrality per space (3.4) and binding test (3.7); one observation (EP-12) settles them with attr-standing-waves'. JUST IS candidate; attr-antiparticle candidate 5, geometry-baryon-constraints candidate 4. Rows: R053, R624 ADDED-DIRECTION.
+- Which flavour modes occur (attr-mixing's n1) is one Granularity premise with space-flavour's n1 and pattern-flavour's n1 and n2: the trip domain and the admission G_F. Candidate; attr-mixing candidate 7. Rows: R045.
+
+**To insight 10.**
+- The missing definition of a share is behind ATTR-READ too: what a whole's reading is, as a statement about its wave on each space, sits under baryon number's reading (n1), the flavour readings (n2) and quark-attributes' SHARES. Candidate; geometry-baryon-constraints candidate 2. Rows: R653 ATTR-READ-B, R654 FLAVOUR-READINGS, R456 SHARES.
+
+**To insight 11.**
+- One premise for the whole flavour series: the whole's clock (MX-P06 is WHOLE-CLOCK, R097), missing in attr-mixing 3.2, space-flavour 3.11, pattern-flavour, quark-up c4 and the neutrino documents. Candidate with HINT (the author's hint of 30 November 2026, in the builder's paraphrase: every part of a particle's standing wave runs on one clock, being at one location in M3,1; exact words not traced here); attr-mixing candidate 2. Rows: R097.
+- Granularity's values are read the same on every clock: `clockChange_modal` (K_Q, placed) and object-geometry's c1 (ii) (R221) give it on every space. DERIVED on K_Q; candidate in general; unit-electric-charge candidate 4. Rows: R221.
+- a2's energy half may be on file: REV-12 (finding 1, P1) reads BRIDGE_PROOF C2 and E1 as giving, with the import that gives f/γ (CS-P11, reduced), the platform's reading γ times the moving observer's own for an energy at rest with it. Candidate (DERIVED with carrier, IMPORT reduced); attr-mixing candidate 1. Rows: R500 CARRIED-STORE.
+- CARRIED may follow from Granularity: a complete reading is constant between collapses (`turning_const_of_whole`), so a standing-wave store keeps its own state in its own time at every velocity. Candidate; attr-amount-of-energy candidate 2. Rows: R629 AOE-C3, R507 C3-T.
+
+**To insight 13.**
+- COMMON-READING is missing wherever a Form's amplitudes meet `TripsCycles`' coefficients (unit-electric-charge 3.4 and 3.7; every circle space's cycle statements). Candidate (one line of mathematics per space); unit-electric-charge candidate 3. Rows: R534 COMMON-READING.
+
+**To insight 14.**
+- A3-M is shared by every turn and every store: SR-1's gap D-2 and κ > 0 for two changes along different lines (attr-handedness), SA-5 under attr-amount-of-energy's 3.3 and 3.8 (c) through INV-STORE, space-inertia's (α), collapse-velocity's SPEED-C and momentum; one derivation (the centre of the complete amount moving uniformly between collapses, or Granularity's filter) settles them together. Candidate (HINT: msg_1095, msg_1096); attr-handedness candidate 6, attr-amount-of-energy candidate 1. Rows: R022 MOMENTUM-DEF, R504 INV-STORE, R113, R519 RELEASE-STORE (the let-go acceleration where a make ratio changes). Ledger: Collapse C17.
+- NONNEG-BIND and the ownership map are one missing Geometry, the whole pattern's entries: attr-amount-of-energy's n1 and n5, space-inertia's NONNEG-BIND, the particle documents' stores. Candidate; attr-amount-of-energy candidate 4. Rows: R505 NONNEG-BIND, R442 OWNERSHIP, R637 ZERO-STORE. Ledger: Geometry Y49.
+
+**To S1 (fewest proofs).**
+- The builders' Lean audits of wave 4 (BUILD_COMMON_v2, addition 1), by reading: ON CHAIN 222, STEP 76, DUPLICATE 47, SPECIFIC 73, UNUSED 17: 435 verdicts. So 222 of 435 (51.0%) are on a claim's chain, 76 (17.5%) are steps inside one proof that could be private, and 137 (31.5%) are duplicates, specific instances or unused. Beside wave 3's 580 (269 / 95 / 55 / 136 / 25): waves 3 and 4 together ON CHAIN 491, STEP 171, DUPLICATE 102, SPECIFIC 209, UNUSED 42, 1015 verdicts; 48.4% on a chain, 16.8% steps, 34.8% duplicates, specific instances or unused. Per document (ON CHAIN / STEP / DUPLICATE / SPECIFIC / UNUSED): unit-electric-charge 5 / 1 / 1 / 6 / 0 (1 relabel to come); attr-exclusion 10 / 19 / 0 / 1 / 0 (the 19 STEP are definitions; 3 conjuncts DUPLICATE in part; 1 GAP inside an on-chain statement); attr-handedness 27 / 9 / 7 / 25 / 2 (and about 30 inner lemmas as STEP; 1 open GAP); attr-magnetism 14 / 10 / 1 / 7 / 0 (2 of the ON CHAIN are GAPs; cards M2, M3, M6 to come); attr-mixing 7 / 2 / 1 / 2 / 0 (c1 to c7 to come; one statement carries two verdicts; c6 (iii) a NOT NEEDED candidate); attr-antiparticle 42 / 0 / 4 / 7 / 1; attr-amount-of-energy 23 / 16 / 10 / 7 / 4 (STEP by its table (its summary line says 15); 3 to come); collapse-minimum-step 44 / 12 / 10 / 8 / 4; geometry-baryon-constraints 3 / 2 / 2 / 2 / 1; units-distance-velocity 47 / 5 / 11 / 8 / 5 (U-1R 8 / 2 / 0 / 0 / 0 with the called libraries 39 / 3 / 11 / 8 / 5). Nothing was removed: each DUPLICATE, SPECIFIC and UNUSED statement goes to the minimum-chain audit after the hold (msg_1449).
+- Consolidations wave 4's builders name, each a candidate for the minimum-chain audit after the hold: C-U1's main clause, `single_mode_realizable` (←) and `electric_realization` are one statement in three copies (unit-electric-charge candidate 1); the central-turn sign argument appears three times and space-spin's S7 (R474) carries the other two by substitution (attr-exclusion candidate 2); the Gram formula with the one-body determinant identity carries exclusion's readings for every N (R552 ONE-BODY-DET; attr-exclusion candidate 6); c1 in a wider form, for every family of per-mode quadratic readings a separable motion keeps (R599 MIX-C1; attr-mixing candidate 4); the frozen exact class `c3x_invariant_kept_iff` makes `c3x_f_sharp` and `c3x_f_fails_below` corollaries (R156; attr-amount-of-energy candidate 3); `rest_invariant_superadditive` is the general form behind every "light carries no store" statement (R627 AOE-C1; attr-amount-of-energy candidate 5); attr-antiparticle's 3.11 test is already a call of the public `factors_on_fibres` (R424; attr-antiparticle candidate 6); U-3 may be ONE-LINE (R662 U-3; units-distance-velocity candidate 6).
+
+**To S5 (free motion the same forwards and backwards).**
+- Under attr-mixing's f2 reversal row and c7's reversed comparison: the author (msg_1243, 3 December 2026): "They just are. Time symmetry I suppose." HINT; JUST IS candidate; attr-mixing candidate 8. Rows: none (a premise label).
+
+**To S8 (velocity as a ratio of least steps).**
+- The ratio of a wave's least step in place to its least step in time is its own speed: on each internal space the energy floors stand in the ratio d_a and one-direction waves have least steps in exactly that ratio (DERIVE-ISPEED R4 (i), (ii): DERIVED with carrier); on M3,1, t = 0 and then x = 0 in `ms26` give the floors (1 − η_max)s·C/cap and (1 − η_max)s/cap, in the ratio C (a substitution on MIN-1's premises, not written). So C, the unit of speed, would be the ratio of Granularity's least-step floors on M3,1. Candidate (its M3,1 half); units-distance-velocity candidate 1. Rows: R058 HIST-DIFF, R669 UNIT-OR-FLOOR.
+
+---
+
+## Words and imports in this file
+
+Every insight sentence, every "how it bears" line and every status line is the session's (IMPORT until traced, by the physics instructions, item 7), written from the files named. The author's words are quoted from their ARCH files or, where marked, from `ROOT_IDEAS_v1.0.md`, the registry or `wf-curvature.html`. Laws this file rests on: none of its own; it reports A3 (an axiom of the axioms page), H1 (a hypothesis), and the UNTRACED premises named under each entry. Nothing was weakened from the carriers on file; two of the starting list's sentences were set at their carriers' strength (entries 2 and 8, above), and both are said there.
+
+**Version 0.2's additions** (WAVE-PASS-3): every new insight sentence, status line and bearing line is the pass's own (IMPORT until traced); the author's words are quoted from the hand-backs and premise tables named, with their message numbers or dates; where a message number was not traced, the date and the quoting file are named. Laws the additions rest on: none of their own; they report A3, H1 and the UNTRACED premises named under each entry. Nothing was weakened from the carriers on file; every candidate is called a candidate, and no row was marked SETTLED by a candidate.
+
+**Version 0.3's additions** (WAVE-PASS-4): every new insight sentence, status line and bearing line is the pass's own (IMPORT until traced); the author's words are quoted from the hand-backs named, with their message numbers or dates; where a message number was not traced, the date and the quoting file are named, and where the exact words were not traced, that is said. Laws the additions rest on: none of their own; they report A3, H1 and the UNTRACED premises named under each entry; local position invariance under insight 23 is named as general relativity's premise, IMPORT on the comparison side only. Nothing was weakened from the carriers on file: every candidate is called a candidate, no row was marked SETTLED by a candidate, and two earlier lines that were weaker than today's carriers are corrected by addition (entry 5's minimum step; version 0.2's ONE-RATE line). Nothing here says whether any two spaces pair to zero.

@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Prompts: The Instructions Given to the AI Assistants That Wrote, Checked and Reviewed the Documents</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e; --minus-bg:#f8e7e3;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481; --minus-bg:#3a2320;
+    --rp:#c3b5f0; --rp-bg:#2b2540;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481; --minus-bg:#3a2320;
+  --rp:#c3b5f0; --rp-bg:#2b2540;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:32px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+table.files{font-size:13.5px}
+table.files code{font-size:12px}
+#t-files{table-layout:fixed}
+#t-files th:nth-child(1){width:27%}
+#t-files th:nth-child(2){width:13%}
+#t-files th:nth-child(3){width:31%}
+#t-files th:nth-child(4){width:10%}
+#t-files th:nth-child(5){width:19%}
+#t-files td:nth-child(1) code,#t-files td:nth-child(2) code{word-break:break-all;padding:0 2px}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.bh{background:var(--minus-bg);color:var(--minus);border:1px solid var(--minus)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card h4{margin:2px 0 4px}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:4px 0 6px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+ol.items{padding-left:26px}
+ol.items li{margin:0 0 10px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-txt{fill:var(--ink);font:12.5px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-h{font:700 13.5px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--accent)}
+.sv-txt.sv-mono{font:12px Consolas,"Cascadia Mono",Menlo,monospace}
+.sv-txt.sv-red{fill:var(--minus)}
+.sv-txt.sv-grn{fill:var(--fixed)}
+tspan.sv-red{fill:var(--minus)}
+tspan.sv-grn{fill:var(--fixed);font-weight:700}
+.sv-task{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-common{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-docs{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.sv-stop{fill:var(--minus-bg);stroke:var(--minus);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-frame{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.sv-cut{fill:none;stroke:var(--minus);stroke-width:1.6}
+.sv-arrow{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-head{fill:var(--ink2)}
+.sv-brace{fill:none;stroke:var(--fixed);stroke-width:1.6}
+.small{font-size:14.5px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Library functions and reference · <code>lib-prompts</code> · working page, first pass</p>
+<h1>The Prompts: The Instructions Given to the AI Assistants That Wrote, Checked and Reviewed the Documents</h1>
+<p class="sub">Cleaned of private detail, each with the physics instructions it was sent with</p>
+
+<div class="state" id="state">
+<strong>State: first pass, 6 December 2026.</strong> This page describes the set of prompts that is published, and quotes the instructions they carry and the author's words that set them. It proves nothing and holds no Lean. The cleaned copies themselves are not on this page yet: the copies made on 4 December are behind today's files (<a href="#s5">Section 5</a>), and their rebuild from today's files is owed (<a href="#gap-a1">a1</a>). The specification of this document: <a href="SPEC.md">SPEC.md</a>. Back to <a href="../../README.md">the index</a>.
+</div>
+
+<div class="claim" id="claim">
+<p class="lab">The claim, in words (not load bearing)</p>
+<p class="words">A reader sees exactly what each AI assistant was told. Each published prompt is its source with private detail taken out by a program and nothing else changed, and each carries, word for word, the physics instructions it was sent with.</p>
+<p class="lab">The claim, exactly (load bearing for the build)</p>
+<p>For every source <span class="math">s</span> of the published set <span class="math">𝒫</span> (<a href="#p3-1">3.1</a>), its published copy is <span class="math">c(s) = clean(s)</span>, and <span class="math">clean</span> changes <span class="math">s</span> by these replacements and no others:</p>
+<ol>
+<li>the author's name becomes “the author” (inside a quotation, “[the author]”);</li>
+<li>a message number is dropped;</li>
+<li>a local path becomes the file's name;</li>
+<li>a link into the author's account becomes the repository's name;</li>
+<li>an address is dropped.</li>
+</ol>
+<p>A copy is written only if, for every <span class="math">s ∈ 𝒫</span>:</p>
+<ol type="i">
+<li><span class="math">c(s)</span> holds no person's name outside a listed named term, no address, no drive-letter path, no user folder, no message number and no agent id;</li>
+<li>every quoted passage and every written date of <span class="math">s</span> stands in <span class="math">c(s)</span> word for word;</li>
+<li><span class="math">c(s)</span> holds the block <span class="math">s</span> was sent with, in full: items 7 to 14 of the physics instructions with their standing notes in the standing copy, and the common block of <a href="#p3-2">3.2</a> in each step template and each debate message;</li>
+<li>the private pattern that guards every message to Codex finds nothing in <span class="math">c(s)</span>.</li>
+</ol>
+<p class="carried">Carried by: (i) and (ii), the cleaning program as it stands (<a href="#card-clean">4.1</a>), whose check passes on the copies of 4 December; (iii) and (iv), its widening P-R1 (<a href="#card-pr1">4.2</a>), owed. Until P-R1 runs, no copy is published (<a href="#s5">Section 5</a>).</p>
+</div>
+
+<dl class="dep" id="header">
+<dt>Requires</dt>
+<dd>The standing instructions and the step templates (<a href="#p3-1">3.1</a>); the cleaning program <code>clean_prompts.py</code>; the message builder <code>codex_dispatch.py</code> (its common block and its private pattern).</dd>
+<dt>Already proved (called)</dt>
+<dd>None.</dd>
+<dt>Proves here</dt>
+<dd>None. This document states no physics.</dd>
+<dt>Exports</dt>
+<dd>The cleaned set and its index; the prompts of each published debate with an AI reviewer, linked where they stand.</dd>
+</dl>
+
+<nav class="toc" id="contents">
+<strong>Contents</strong>
+<ul class="plain" style="list-style:none;padding-left:4px">
+<li><a href="#against">Exactly where this goes against established physics</a></li>
+<li><a href="#s1">1. Introduction: what a prompt is, and why it is published</a></li>
+<li><a href="#s2">2. The points</a></li>
+<li><a href="#s3">3. The exact statement of each point</a></li>
+<li><a href="#s4">4. The program chain (this document holds no Lean)</a></li>
+<li><a href="#s5">5. Status, the gaps and the plan to close each</a></li>
+<li><a href="#s6">6. Definitions</a></li>
+<li><a href="#s7">7. Everything else: what is not published, what is set aside, the premises</a></li>
+<li><a href="#appxA">Appendix A. Objections, each with the place that answers it</a></li>
+<li><a href="#appxB">Appendix B. What is shown and what is not yet shown</a></li>
+</ul>
+</nav>
+<h2 id="against">Exactly where this goes against established physics</h2>
+<div class="blk">
+<p>This document states no physics, so it holds no premise of established physics to test. What it publishes holds the instructions that keep the burden on the premises of general relativity:</p>
+<ul class="plain">
+<li>item 8 of the physics instructions: find exactly where the premises of general relativity stop holding, and extend past them;</li>
+<li>item 9: no watering down of any result;</li>
+<li>item 14: bridge first, then the extension (<code>PHYSICS_FRAMING.md</code>);</li>
+<li>G.1 and G.2 of the guardrails for a Codex writer, which hold both directions: no quiet reconciling with general relativity, and no verdict words or invented counterexamples against it.</li>
+</ul>
+<p>The cleaning touches no word of these: the program checks that every quoted passage comes through word for word (<a href="#p3-3">3.3</a>), and a copy differs from its source only by the five kinds of replacement of the claim.</p>
+<p><strong>The observation that could decide:</strong> none here; each document of the index names its own. <strong>Premises:</strong> the files themselves (<a href="#premises">7.6</a>). <strong>Law list:</strong> none. <strong>Unreviewed laws and imports this document rests on:</strong> none.</p>
+</div>
+<section id="s1">
+<h2>1. Introduction: what a prompt is, and why it is published</h2>
+<p>Every document of this index was written, checked and reviewed with the help of AI assistants. Each assistant worked from a prompt: a written instruction that says what to do, from which files, and under which standing instructions. This library entry publishes those instructions, so that a reader can see exactly what each assistant was told.</p>
+<p><strong>Why it matters.</strong> An AI assistant learned its physics from textbooks in which general relativity is settled, so the premise these documents test is part of its sense of what is correct. The page <a class="pub" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/AI-reviews/index.html">The AI Reviews</a> explains what that does to a review. The prompts are where the work answers it: each one carries the same block of physics instructions. Only mathematics and observations carry a result; the author's words are hints that say where to look; every law is a red flag; the job is to find exactly where the premises of general relativity stop holding; no result is written weaker than its mathematics; every number at full precision; every proof in the general case; bridge first, then the extension. A prompt carries no result. Publishing the prompts lets a reader check that nothing else was given.</p>
+<p><strong>The form of a prompt.</strong> A prompt has two parts (Figure P1): the task on top, and below it the common block it was sent with. The block is not retyped: a program copies it from its files, word for word, and the author's texts in it (the Iron Man protocol, the guardrails G.1 and G.2) are his, as he wrote them.</p>
+<figure class="fig" id="fig1">
+<svg viewBox="0 0 860 470" role="img" aria-labelledby="fig1t fig1d">
+<title id="fig1t">P1. One prompt as sent: the task on top, the common block below it</title>
+<desc id="fig1d">Two columns. Left: a message to Codex in the order the message builder puts it together: the task, section 1 of the division, the Iron Man protocol, G.1 and G.2, the physics instructions, the premise instruction, the proof gate, the framing, then the documents; the builder stops if a private pattern is left. Right: a brief to a Claude agent: the task, the physics instructions handed over at the agent's start, the read-first list of THEORY_COMMON.md, then the files the brief names.</desc>
+<text class="sv-txt sv-h" x="20" y="24">A message to Codex</text>
+<text class="sv-txt sv-h" x="450" y="24">A brief to a Claude agent</text>
+<!-- left column -->
+<rect class="sv-task" x="20" y="40" width="390" height="48" rx="5"/>
+<text class="sv-txt sv-b" x="32" y="60">TASK</text>
+<text class="sv-txt" x="32" y="78">it must state “DIVISION TEST: passed”, and why</text>
+<text class="sv-txt sv-mut" x="20" y="102">common block, copied from its files word for word</text>
+<rect class="sv-common" x="20" y="108" width="390" height="30" rx="4"/>
+<text class="sv-txt" x="32" y="128">section 1 of the division (CODEX_CLAUDE_DIVISION.md)</text>
+<rect class="sv-common" x="20" y="144" width="390" height="30" rx="4"/>
+<text class="sv-txt" x="32" y="164">the Iron Man protocol (the author's text)</text>
+<rect class="sv-common" x="20" y="180" width="390" height="30" rx="4"/>
+<text class="sv-txt" x="32" y="200">G.1 and G.2, the writing guardrails (the author's text)</text>
+<rect class="sv-common" x="20" y="216" width="390" height="30" rx="4"/>
+<text class="sv-txt" x="32" y="236">PHYSICS_RULES.md: items 7 to 14, the standing notes</text>
+<rect class="sv-common" x="20" y="252" width="390" height="30" rx="4"/>
+<text class="sv-txt" x="32" y="272">PREMISE_RULE.md: only math and observations carry</text>
+<rect class="sv-common" x="20" y="288" width="390" height="30" rx="4"/>
+<text class="sv-txt" x="32" y="308">PROOF_GATE.md: the fewest proofs, the general case</text>
+<rect class="sv-common" x="20" y="324" width="390" height="30" rx="4"/>
+<text class="sv-txt" x="32" y="344">PHYSICS_FRAMING.md: bridge, then extension</text>
+<rect class="sv-docs" x="20" y="364" width="390" height="30" rx="4"/>
+<text class="sv-txt" x="32" y="384">the documents of the task</text>
+<rect class="sv-stop" x="20" y="408" width="390" height="48" rx="5"/>
+<text class="sv-txt sv-red sv-b" x="32" y="428">a private pattern left: the builder stops,</text>
+<text class="sv-txt sv-red" x="32" y="446">and nothing is written or sent</text>
+<!-- right column -->
+<rect class="sv-task" x="450" y="40" width="390" height="48" rx="5"/>
+<text class="sv-txt sv-b" x="462" y="60">TASK</text>
+<text class="sv-txt" x="462" y="78">the brief, made from a step template (T0 to T9)</text>
+<text class="sv-txt sv-mut" x="450" y="102">common block, handed over or named for reading first</text>
+<rect class="sv-common" x="450" y="108" width="390" height="30" rx="4"/>
+<text class="sv-txt" x="462" y="128">at its start: items 7 to 14, the standing notes</text>
+<rect class="sv-common" x="450" y="144" width="390" height="30" rx="4"/>
+<text class="sv-txt" x="462" y="164">THEORY_COMMON.md, then its read-first list:</text>
+<rect class="sv-common" x="450" y="180" width="390" height="30" rx="4"/>
+<text class="sv-txt" x="462" y="200">PREMISE_RULE.md</text>
+<rect class="sv-common" x="450" y="216" width="390" height="30" rx="4"/>
+<text class="sv-txt" x="462" y="236">PROOF_GATE.md</text>
+<rect class="sv-common" x="450" y="252" width="390" height="30" rx="4"/>
+<text class="sv-txt" x="462" y="272">PHYSICS_IRON_MAN_PROTOCOL.md</text>
+<rect class="sv-common" x="450" y="288" width="390" height="30" rx="4"/>
+<text class="sv-txt" x="462" y="308">the words: WORDS.md and COMMON_RULES.md</text>
+<rect class="sv-common" x="450" y="324" width="390" height="30" rx="4"/>
+<text class="sv-txt" x="462" y="344">the article template (seven sections)</text>
+<rect class="sv-common" x="450" y="360" width="390" height="30" rx="4"/>
+<text class="sv-txt" x="462" y="380">GR_PROMPT.md: conservation, clocks, gravity</text>
+<rect class="sv-docs" x="450" y="400" width="390" height="30" rx="4"/>
+<text class="sv-txt" x="462" y="420">the files the brief names</text>
+</svg>
+<figcaption><strong>P1. One prompt as sent.</strong> The task on top; below it, the common block it was sent with. Left: a message to Codex, in the order <code>codex_dispatch.py</code> puts it together, with the stop that keeps private detail out. Right: a brief to a Claude agent: the physics instructions reach the agent at its start, and <code>THEORY_COMMON.md</code> names what it reads first (<code>GR_PROMPT.md</code> where the document uses conservation, a clock rate, gravity or a causal boundary). Published, a prompt keeps this form; only private detail is taken out. The picture carries nothing; <a href="#p3-2">3.2</a> states the block exactly.</figcaption>
+</figure>
+<p><strong>The cleaning.</strong> Before a prompt is published, a program takes out private detail: the author's name, message numbers, local paths, links into his account and addresses. It changes nothing else. It stops, writing nothing, if any private detail is left, or if any quoted passage or written date did not come through word for word (Figure P2).</p>
+<figure class="fig" id="fig2">
+<svg viewBox="0 0 860 470" role="img" aria-labelledby="fig2t fig2d">
+<title id="fig2t">P2. The cleaning: a source on the left, the published copy on the right</title>
+<desc id="fig2d">Six rows. In five, a private detail of the source (the author's name, a message number, a local path, a link into the author's account, an address) is struck out and replaced in the copy. In the sixth, a quotation of the author with its date comes through word for word. Below, the checks that stop the program with nothing written.</desc>
+<text class="sv-txt sv-h" x="20" y="24">The source</text>
+<text class="sv-txt sv-h" x="380" y="24">replaced</text>
+<text class="sv-txt sv-h" x="520" y="24">The published copy</text>
+<!-- row 1: the name -->
+<rect class="sv-frame" x="20" y="38" width="340" height="40" rx="4"/>
+<text class="sv-txt" x="30" y="63"><tspan class="sv-red" text-decoration="line-through" style="text-decoration:line-through">⟨first name⟩</tspan>, 19 November 2026: “I think …”</text>
+<text class="sv-txt sv-mut" x="380" y="54">the author's name</text>
+<line class="sv-arrow" x1="380" y1="64" x2="500" y2="64"/><path class="sv-head" d="M508 64 l-9 -5 v10 z"/>
+<rect class="sv-frame" x="520" y="38" width="320" height="40" rx="4"/>
+<text class="sv-txt" x="530" y="63"><tspan class="sv-grn">The author</tspan>, 19 November 2026: “I think …”</text>
+<!-- row 2: a message number -->
+<rect class="sv-frame" x="20" y="88" width="340" height="40" rx="4"/>
+<text class="sv-txt" x="30" y="113">… as the author asked <tspan class="sv-red" text-decoration="line-through" style="text-decoration:line-through">(message ⟨number⟩)</tspan>.</text>
+<text class="sv-txt sv-mut" x="380" y="104">a message number</text>
+<line class="sv-arrow" x1="380" y1="114" x2="500" y2="114"/><path class="sv-head" d="M508 114 l-9 -5 v10 z"/>
+<rect class="sv-frame" x="520" y="88" width="320" height="40" rx="4"/>
+<text class="sv-txt" x="530" y="113">… as the author asked.</text>
+<!-- row 3: a local path -->
+<rect class="sv-frame" x="20" y="138" width="340" height="40" rx="4"/>
+<text class="sv-txt" x="30" y="163">read <tspan class="sv-red" text-decoration="line-through" style="text-decoration:line-through">⟨a local folder⟩\</tspan>GR_PROMPT.md first</text>
+<text class="sv-txt sv-mut" x="380" y="154">a local path</text>
+<line class="sv-arrow" x1="380" y1="164" x2="500" y2="164"/><path class="sv-head" d="M508 164 l-9 -5 v10 z"/>
+<rect class="sv-frame" x="520" y="138" width="320" height="40" rx="4"/>
+<text class="sv-txt" x="530" y="163">read <tspan class="sv-grn">GR_PROMPT.md</tspan> first</text>
+<!-- row 4: an account link -->
+<rect class="sv-frame" x="20" y="188" width="340" height="40" rx="4"/>
+<text class="sv-txt" x="30" y="213"><tspan class="sv-red" text-decoration="line-through" style="text-decoration:line-through">https://⟨the author's account⟩/</tspan>lean-proofs</text>
+<text class="sv-txt sv-mut" x="380" y="204">an account link</text>
+<line class="sv-arrow" x1="380" y1="214" x2="500" y2="214"/><path class="sv-head" d="M508 214 l-9 -5 v10 z"/>
+<rect class="sv-frame" x="520" y="188" width="320" height="40" rx="4"/>
+<text class="sv-txt" x="530" y="213"><tspan class="sv-grn">the public repository</tspan> lean-proofs</text>
+<!-- row 5: an address -->
+<rect class="sv-frame" x="20" y="238" width="340" height="40" rx="4"/>
+<text class="sv-txt" x="30" y="263">write to <tspan class="sv-red" text-decoration="line-through" style="text-decoration:line-through">⟨an e-mail address⟩</tspan></text>
+<text class="sv-txt sv-mut" x="380" y="254">an address</text>
+<line class="sv-arrow" x1="380" y1="264" x2="500" y2="264"/><path class="sv-head" d="M508 264 l-9 -5 v10 z"/>
+<rect class="sv-frame" x="520" y="238" width="320" height="40" rx="4"/>
+<text class="sv-txt" x="530" y="263">write to <tspan class="sv-grn">(address)</tspan></text>
+<!-- row 6: kept word for word -->
+<rect class="sv-common" x="20" y="288" width="340" height="40" rx="4"/>
+<text class="sv-txt" x="30" y="313">“Every single proof needs to be in the …” 3 Dec</text>
+<text class="sv-txt sv-grn sv-b" x="380" y="304">kept word for word</text>
+<line class="sv-arrow" x1="380" y1="314" x2="500" y2="314"/><path class="sv-head" d="M508 314 l-9 -5 v10 z"/>
+<rect class="sv-common" x="520" y="288" width="320" height="40" rx="4"/>
+<text class="sv-txt" x="530" y="313">“Every single proof needs to be in the …” 3 Dec</text>
+<!-- the stops -->
+<rect class="sv-stop" x="20" y="344" width="820" height="112" rx="5"/>
+<text class="sv-txt sv-red sv-b" x="34" y="366">The program writes nothing if any copy still holds:</text>
+<text class="sv-txt" x="34" y="386">a person's name outside the listed named terms · an address · a drive-letter path · a user folder · a message number · an agent id;</text>
+<text class="sv-txt" x="34" y="406">or if a quoted passage or a written date of the source did not come through word for word.</text>
+<text class="sv-txt sv-b" x="34" y="430">Added by P-R1 (owed):</text>
+<text class="sv-txt" x="182" y="430">the block the prompt was sent with is missing · the pattern that guards every</text>
+<text class="sv-txt" x="182" y="448">message to Codex finds anything.</text>
+</svg>
+<figcaption><strong>P2. The cleaning.</strong> The source on the left, the published copy on the right; each replacement struck through in the source and marked in the copy. The private detail is drawn as a placeholder (⟨…⟩): the picture holds none. Everything else stands as sent, the author's words and their dates above all. Below: the checks that stop the program with nothing written. The picture carries nothing; <a href="#p3-3">3.3</a> states the cleaning exactly.</figcaption>
+</figure>
+<p><strong>What is on this page today.</strong> The set that is published, file by file (<a href="#p3-1">3.1</a>); the common block, with each of the physics instructions and the author's words that set it (<a href="#p3-2">3.2</a>); the cleaning (<a href="#p3-3">3.3</a>); the debates with an AI reviewer (<a href="#p3-4">3.4</a>). The cleaned copies follow once they are rebuilt from today's files (<a href="#gap-a1">a1</a>).</p>
+</section>
+<section id="s2">
+<h2>2. The points</h2>
+<p class="small">In prose; not load bearing. Point 2.k is stated exactly in 3.k.</p>
+
+<div id="p2-1">
+<h3>2.1 A reader sees exactly what each AI assistant was told</h3>
+<p>In the index, as in a web project, the documents are the pages and Part XI is the library they call: the axioms, the functions, the anchors, the requirements of the proofs, the Lean proofs, the physics proofs. The prompts stand there too, because they say how each document was made.</p>
+<p class="hint">The author (4 December 2026), on the library at the end of the index: “We can also include prompts.”</p>
+</div>
+
+<div id="p2-2">
+<h3>2.2 Every prompt carries the physics instructions</h3>
+<p>No assistant works without the physics instructions. A message to Codex carries them in its common block; a Claude agent receives them at its start and reads the files its brief names first. The Iron Man protocol goes into every prompt that asks for physics to be written, revised or reviewed, and the guardrails G.1 and G.2 into every prompt that asks Codex to write content.</p>
+<p class="hint">The author (19 November 2026), on whether the instructions reach the assistants: “I think we have to make sure that the default is that they also get the info.”</p>
+<p class="hint">The author (28 November 2026): “here's an improved prompt for COdex and the Claude writers as well. They should both use this protocal - Claude agents can also weaken our content.”</p>
+<p class="hint">The author (28 November 2026), on G.1 and G.2: “Add these lines to every prompt we give to Codex when it writes content.”</p>
+<p class="hint">The author (3 December 2026): “Let's use the iron man protocal in all prompts.”</p>
+</div>
+
+<div id="p2-3">
+<h3>2.3 Cleaned, never edited</h3>
+<p>Names, addresses, local paths, links into the author's account and message numbers go. Everything else stays as it was sent, the author's words above all, with their dates and his own typing. A sentence that reads oddly once a path is gone is listed for a reader to look at, and is not rewritten.</p>
+</div>
+
+<div id="p2-4">
+<h3>2.4 The prompts of each debate stand with its replies</h3>
+<p>Where a document is put to an AI reviewer, every prompt of the debate is published beside every reply and beside what changed after each, so that a reader can follow the debate from the first prompt to the last reply.</p>
+<p class="hint">The author (3 December 2026): “I think we could include a list of the prompts used to review it with Codex, and Codex's reply. It should be very easy for a human to see the debate we had with Codex and how we won.”</p>
+</div>
+</section>
+<section id="s3">
+<h2>3. The exact statement of each point</h2>
+<p class="small">Load bearing for the build. This document states no physics: what carries each point is a file and a program, named in each. Places are named by three labels (<a href="#s6">Section 6</a>): <code>STANDING\</code>, the folder of the standing instructions; <code>TR\</code>, the theory repository's working tree; <code>GR\</code>, the working folder of the relativity series.</p>
+
+<div class="blk" id="p3-1">
+<p class="lab">3.1 What is published</p>
+<p>The published set is <span class="math">𝒫 = 𝒮 ∪ 𝒯 ∪ 𝒟</span>: <span class="math">𝒮</span> the standing instructions (ten files), <span class="math">𝒯</span> the step templates (six files), and <span class="math">𝒟</span> the messages of each debate with an AI reviewer, each published with its debate (<a href="#p3-4">3.4</a>). Each is published as <span class="math">c(s)</span>, cleaned (<a href="#p3-3">3.3</a>). The last column says how the copies made on 4 December stand against today's file: “the same” where the cleaning of today's file gives the copy's lines exactly.</p>
+<table class="files" id="t-files">
+<tr><th>File</th><th>Place</th><th>What it is</th><th>Last changed</th><th>The copy of 4 December</th></tr>
+<tr><td><code>PHYSICS_RULES.md</code></td><td><code>STANDING\</code></td><td>the physics instructions: items 7 to 14, with the standing notes (the first paper; statements known to be false)</td><td>4 December 2026</td><td><span class="pill bh">BEHIND</span> 13 lines: item 14 missing, item 8 in its earlier wording, the opening line naming items 7 to 11</td></tr>
+<tr><td><code>PREMISE_RULE.md</code></td><td><code>STANDING\</code></td><td>no smuggling; every law a red flag; one label for each premise and each law</td><td>12 November 2026</td><td>the same</td></tr>
+<tr><td><code>PROOF_GATE.md</code></td><td><code>STANDING\</code></td><td>the fewest proofs, each in the general case; the number test; ten tests for each proof</td><td>3 December 2026</td><td>the same</td></tr>
+<tr><td><code>GR_PROMPT.md</code></td><td><code>STANDING\</code></td><td>which definition of conservation general relativity was built on, what it covers, and the definition every computation here uses; read before any work on general relativity</td><td>4 December 2026</td><td>the same</td></tr>
+<tr><td><code>PHYSICS_FRAMING.md</code></td><td><code>STANDING\</code></td><td>bridge, then extension, at every meeting point with established physics; its block for every brief and every message to Codex</td><td>4 December 2026</td><td><span class="pill tc">NOT AMONG THEM</span></td></tr>
+<tr><td><code>PHYSICS_IRON_MAN_PROTOCOL.md</code></td><td><code>STANDING\</code></td><td>the author's text: build the strongest possible argument; for every writer and every reviewer of physics</td><td>28 November 2026</td><td>the same</td></tr>
+<tr><td><code>PHYSICS_CODEX_WRITING_GUARDRAILS.md</code></td><td><code>STANDING\</code></td><td>the author's text, G.1 and G.2, in every prompt that asks Codex to write content</td><td>28 November 2026</td><td><span class="pill tc">NOT AMONG THEM</span></td></tr>
+<tr><td><code>PHYSICS_FINAL_REVIEW_PROMPT.md</code></td><td><code>STANDING\</code></td><td>the author's audit text: the final pass by a Claude agent before a document goes out, and the audit of all content Codex writes</td><td>28 November 2026</td><td>the same</td></tr>
+<tr><td><code>PHYSICS_KNOWN_FALSE.md</code></td><td><code>STANDING\</code></td><td>statements known to be false, each with its checked proof; never set out to prove one</td><td>29 November 2026</td><td>the same</td></tr>
+<tr><td><code>CODEX_CLAUDE_DIVISION.md</code></td><td><code>STANDING\</code></td><td>who writes what; its section 1, the test, goes into every message to Codex</td><td>4 December 2026</td><td><span class="pill tc">NOT AMONG THEM</span></td></tr>
+<tr><td><code>THEORY_STEP_BRIEFS.md</code></td><td><code>TR\specs\</code></td><td>the step templates of the documents of the index (T0 to T9, T-GAP), with their standing additions</td><td>6 December 2026</td><td><span class="pill bh">BEHIND</span> 40 lines</td></tr>
+<tr><td><code>THEORY_COMMON.md</code></td><td><code>TR\specs\</code></td><td>what binds every assistant on the documents of the index; its read-first list</td><td>5 December 2026</td><td><span class="pill bh">BEHIND</span> 9 lines</td></tr>
+<tr><td><code>SERIES_STAGE_BRIEFS_2026-12-04.md</code></td><td><code>GR\specs\</code></td><td>the templates of the relativity series (check, Lean writer, Lean review, physics proofs, builder, review, edit)</td><td>4 December 2026</td><td>the same</td></tr>
+<tr><td><code>COMMON_RULES.md</code></td><td><code>GR\specs\</code></td><td>what binds every assistant of the relativity series; its section on words</td><td>3 December 2026</td><td>the same</td></tr>
+<tr><td><code>SERIES_COMMON_2026-12-04.md</code></td><td><code>GR\specs\</code></td><td>what binds every assistant of the series of 4 December</td><td>4 December 2026</td><td><span class="pill tc">NOT AMONG THEM</span></td></tr>
+<tr><td><code>TONE_2026-12-04.md</code></td><td><code>GR\specs\</code></td><td>the softer tone on every public page; it changes no mathematics</td><td>4 December 2026</td><td><span class="pill tc">NOT AMONG THEM</span></td></tr>
+<tr><td><code>ROUND_1_MESSAGE.md</code></td><td><code>GR\AI-reviews\document-1\</code></td><td>the message of round 1 for Document 1: the review request, the Lean statements word for word, the author's standing protocol; written, not sent</td><td>3 December 2026</td><td>the request alone (<code>PROMPT_ROUND_1.md</code>), without the Lean statements of its section 6 and without its section 7</td></tr>
+</table>
+<p class="carried">Carried by: the specification's T.1, which applies the default of the author's question B12 (“the standing instructions and templates only”; <a href="#s7-author">7.3</a>); the dates, read at the files on 6 December 2026; the last column, by a run of the cleaning program's own functions in memory on today's files, compared line by line with the copies (nothing written; <a href="#s5">Section 5</a>). What is not published, and why: <a href="#s7-not">7.1</a>.</p>
+</div>
+
+<div class="blk" id="p3-2">
+<p class="lab">3.2 The common block every prompt carries</p>
+<p>A prompt is published in the form it was sent: its task, then the common block word for word, cleaned. Exactly:</p>
+<ol type="i">
+<li>the standing copy of <code>PHYSICS_RULES.md</code> holds items 7 to 14 whole, with its standing notes;</li>
+<li>every published step template and every published debate message carries the block it was sent with, in full;</li>
+<li>the cleaning program fails a prompt that does not (added by P-R1, <a href="#card-pr1">4.2</a>; owed).</li>
+</ol>
+<h4>A message to Codex</h4>
+<p>Put together by <code>codex_dispatch.py</code>, in this order: (1) the task, which must hold the line “DIVISION TEST: passed” and say why; (2) section 1 of the division, the test; (3) the Iron Man protocol; (4) the guardrails G.1 and G.2; (5) <code>PHYSICS_RULES.md</code>; (6) <code>PREMISE_RULE.md</code>; (7) <code>PROOF_GATE.md</code>; (8) <code>PHYSICS_FRAMING.md</code>; (9) the documents of the task. The builder stops if the task lacks the line, and stops if any private pattern is left after its cleaning; it sends nothing itself.</p>
+<h4>A brief to a Claude agent</h4>
+<p>The physics instructions (items 7 to 14 and the standing notes) reach the agent at its start, headed by the author's words of 19 November 2026 (<a href="#p2-2">2.2</a>). Its brief begins by naming <code>THEORY_COMMON.md</code>, whose read-first list is, in order: <code>PREMISE_RULE.md</code>; <code>PROOF_GATE.md</code>; <code>PHYSICS_IRON_MAN_PROTOCOL.md</code>; the words of <code>WORDS.md</code> and of <code>COMMON_RULES.md</code>; the article template; <code>THEORY_COMMON.md</code> itself, then the brief; and <code>GR_PROMPT.md</code>, whole, where the document uses conservation, a clock rate, gravity or a causal boundary.</p>
+
+<h4>The physics instructions, items 7 to 14</h4>
+<ol class="items" start="7">
+<li><strong>No smuggling, and every law is a red flag.</strong> The author (12 November 2026): “Any time you see a law, that must be treated as a red flag and it must be investigated.” Only mathematics and physics carry a result: the three objects (the Geometry, Granularity, the Collapse) written in mathematics, raw observations, and what is derived from them with every step shown. Each premise and each law carries one label: DERIVED, OBSERVED, EXPLANATION, HINT, IMPORT or UNTRACED. The item says that every brief carries it.</li>
+<li><strong>Your job is to find exactly where the premises of general relativity stop holding, and to extend past them.</strong> For every result: the premise of general relativity it touches, stated as a premise, and where it stops holding, by mathematics or by a raw observation; agreement with general relativity is never a result. The item says that every AI reviewer gets the same job in its brief. The author (4 December 2026), on this wording: “yes, that's much better.”</li>
+<li><strong>No watering down.</strong> The author (20 November 2026): “Codex is not allowed to water down any of the physics.” And: “You are not allowed to to water down any of the physics without telling me.” The item says that every Codex brief carries it, and so does Codex's global instruction file, and that every AI reviewer gets the list of unfounded objections, with the place in the document that answers each.</li>
+<li>Where a derivation stops, the instruction is to say what is not yet understood, never to add a law to close it. The item says that every Codex brief and every AI reviewer gets it. The author (27 November 2026): “We can fix as long as there are parameters to fix. We can never have a rule. A rule means we don't understand something.” The item's heading is his sentence “We can never have a rule.”</li>
+<li><strong>Always full precision.</strong> Every number at every digit its source gives, with its uncertainty and its unit; exact values stay exact; a value is rounded only to display it. The item says that every Codex brief and every AI reviewer gets it. The author (2 December 2026): “we need a rule to always use full precision during calculations and when updating the geometry.”</li>
+<li><strong>Fewest proofs, general case.</strong> Before any proof: <code>PROOF_GATE.md</code>, with its ten tests. The author (3 December 2026): “Every single proof needs to be in the general case.” And, the number test: “We CANNOT use a number. If we are using a number, then the work is not in the general sense.”</li>
+<li><strong>GR work:</strong> read <code>GR_PROMPT.md</code> first: which definition of conservation general relativity was built on, what it covers and what it does not, where its equations hold, and the definition every computation here uses. Who reads it, in its own words: <q class="fq">Every AI agent, before any work on general relativity in this project: deriving, checking, writing Lean, writing or reviewing a page.</q></li>
+<li><strong>We extend established physics:</strong> bridge first (<code>PHYSICS_FRAMING.md</code>): the established result in its own terms with its exact domain; the bridge, with its carrier; then the extension, at full strength, naming the premise that limits the established result to its domain. The author (4 December 2026): “Even for Codex agents, we should show the bridge logic to link what we're doing to established physics.”</li>
+</ol>
+<p><strong>The standing notes.</strong></p>
+<ul class="plain">
+<li>The first paper is never a source, premise or judge. The author (25 November 2026): “Ignore paper number 1. Please make a note somewhere so we stop referring to it.”</li>
+<li>Statements known to be false, each with its checked proof (<code>PHYSICS_KNOWN_FALSE.md</code>): never set out to prove one, and report one wherever a document states it. The author (29 November 2026): “We'll make sure we reference the proof to ensure AI Agents don't "try to prove a unicorn exists".”</li>
+</ul>
+
+<h4>The author's texts in the block</h4>
+<ul class="plain">
+<li>The Iron Man protocol, for every writer and every reviewer of physics, Codex or Claude. The author (28 November 2026), its title and its parts: “IRON MAN PROTOCOL — BUILD THE STRONGEST POSSIBLE ARGUMENT”; “EARN EVERY STEP AND NAME ITS EXACT FUEL (PROVENANCE HYGIENE)”; “KEEP EXACT DIVERGENCES SHARP (NO SOFTENING OR FALSE RECONCILIATION)”; “HOLD THE LINE WITHOUT OVERREACHING OR EDITORIALIZING (NO EASY TARGETS)”; “WRITE WITH CLARITY, PRECISION, AND DISCIPLINE”; and, for the reviewer, “YOU DO NOT NEED TO DEFEND TEXTBOOK GENERAL RELATIVITY”, “NO DRAMA OVER DIFFERENCES — DOCUMENT THEM HONESTLY”, “HONEST GAP LOGGING &amp; DEDICATED GAPS APPENDIX”.</li>
+<li>The guardrails G.1 and G.2, for every prompt that asks Codex to write content. The author (28 November 2026): “DO NOT SUBTLY RECONCILE WITH GENERAL RELATIVITY” and “DO NOT SUBTLY DISPROVE OR EDITORIALIZE AGAINST THE PHYSICS”, with the instruction to “State clearly: (a) what follows algebraically from the stated premises/rules, (b) where it differs from GR's premises/equations, and (c) what empirical measurement or physical assumption distinguishes them—leaving the judgment to the algebra and observation rather than editorializing.”</li>
+<li>The final review, run by a Claude agent as the last pass before a document goes out, and on all content Codex writes. The author (28 November 2026): “Claude agents should do the final review.”</li>
+<li>The division of the writing (section 1 of <code>CODEX_CLAUDE_DIVISION.md</code>): Codex takes a task only if its content is not general relativity and states, derives or depends on nothing against textbook physics; otherwise Claude does it. The author (4 December 2026): “Let's use Codex as much as possible.”</li>
+</ul>
+<p class="carried">Carried by: <code>codex_dispatch.py</code> (its list of the common block and its order); the headings and the author's words, read at <code>STANDING\PHYSICS_RULES.md</code>, <code>PHYSICS_IRON_MAN_PROTOCOL.md</code>, <code>PHYSICS_CODEX_WRITING_GUARDRAILS.md</code>, <code>PHYSICS_FINAL_REVIEW_PROMPT.md</code>, <code>CODEX_CLAUDE_DIVISION.md</code>, <code>PHYSICS_FRAMING.md</code> and <code>GR_PROMPT.md</code>; section 1 of <code>TR\specs\THEORY_COMMON.md</code>; every quotation of the author checked word for word against his archive by this page's <code>check_quotes.py</code>.</p>
+</div>
+
+<div class="blk" id="p3-3">
+<p class="lab">3.3 The cleaning</p>
+<p>By program, <code>clean_prompts.py</code>. Its replacements, and nothing else:</p>
+<ol>
+<li>the author's name becomes “the author” (“The author” where a sentence starts); inside a double-quoted passage, which is somebody's words word for word, it becomes “[the author]”; inside a file name, “author”;</li>
+<li>a message number is dropped, with the punctuation that only served it; dates and times stay;</li>
+<li>every local path becomes the file's name (a folder's path, the folder's name); paths of the public Lean repository, written with forward slashes, stay;</li>
+<li>a link into the author's account becomes “the public repository” followed by the repository's name;</li>
+<li>an e-mail address becomes “(address)”.</li>
+</ol>
+<p>It writes nothing, and says why, if any output still holds a person's name (the author's in any form; a scientist's name outside a short list of named terms of mathematics and physics, which the author keeps or not; any capitalised word that is never used in lower case in the outputs and has not been read and listed), an e-mail address, a drive-letter path, a user folder name, a message number or an agent id; or if a double-quoted passage of a source, or a written date, did not come through word for word. Its mode <code>--check</code> runs the same checks on the copies already written and writes nothing.</p>
+<p><strong>The floor.</strong> Every message to Codex is guarded by the private pattern of <code>codex_dispatch.py</code> (its classes: the author's name, his account, the machine's user folder, another project's name, a drive path, an address). P-R1 runs that pattern over every published copy too, so that a published prompt is at least as clean as a message sent to Codex. Where the two programs differ, the published set takes the cleaning program's way: <code>codex_dispatch.py</code> keeps message numbers and <code>clean_prompts.py</code> drops them; the two word a link into the author's account differently.</p>
+<p class="carried">Carried by: the docstring and the checks of <code>TR\tools\clean_prompts.py</code>; <code>TR\tools\codex_dispatch.py</code>, whole; its <code>--check</code> on 6 December 2026: “check: 14 files, clean.”; the specification's T.2.</p>
+</div>
+
+<div class="blk" id="p3-4">
+<p class="lab">3.4 The debates with an AI reviewer</p>
+<p>For each document <span class="math">d</span> put to an AI reviewer, its debate is the list of its rounds in order, round <span class="math">k</span> being <span class="math">(m<sub>k</sub>, r<sub>k</sub>, δ<sub>k</sub>)</span>: <span class="math">m<sub>k</sub></span> the message of round <span class="math">k</span> as it was sent, cleaned; <span class="math">r<sub>k</sub></span> the reply, unedited; <span class="math">δ<sub>k</sub></span> what changed after it: the physics, the proof, or the argument. All three are published together on <a class="pub" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/AI-reviews/index.html">the AI reviews page</a>, and this library links them there.</p>
+<p>Today: for Document 1 the list is empty. The page shows round 1 as <q class="fq">Not yet run.</q> Its message, <code>GR\AI-reviews\document-1\ROUND_1_MESSAGE.md</code>, is written and not sent: the review request in a fixed form (sections 1 to 5), the Lean statements word for word (section 6), and <q class="fq">The author's standing protocol, sent with every prompt of this project</q> (section 7: the Iron Man protocol). No round is run before a document is ready for people to review (<a href="#s7-set">7.2</a>). The audit prompt of the second paper, already public in its Section 20, stays where it is: linked as published (<a class="pub" href="https://chrisbergstrombeamish.github.io/general-relativity/Reconciling-the-Schwarzschild-Solution-with-Conservation-of-Mass-Energy/">the second paper</a>), never a source.</p>
+<p class="carried">Carried by: the public AI reviews page; <code>GR\AI-reviews\document-1\</code> and its readme; the specification's T.1 and d1.</p>
+</div>
+</section>
+<section id="s4">
+<h2>4. The program chain (this document holds no Lean)</h2>
+<p>This document proves nothing, so it has no Lean proof chain. What carries its points is software, and judges no physics: the cards below give each program's inputs, outputs and pseudo code, in the form of the function cards of the other documents.</p>
+
+<div class="fn-card called" id="card-clean">
+<h4>4.1 <code>clean_prompts.py</code>, as it stands <span class="pill fixed">IN USE</span></h4>
+<dl>
+<dt>Inputs</dt><dd>Its list of sources: twelve files (seven standing files, four step templates, the request of round 1 for Document 1).</dd>
+<dt>Outputs</dt><dd>A cleaned copy of each, and an index, in <code>TR\library\prompts_candidate\</code> (not published).</dd>
+<dt>Pseudo code</dt>
+<dd><pre class="src">for each source s:
+    c = scrub(s)                      # the five replacements of 3.3
+    every quoted passage of s in c, word for word?   else: problem
+    the written dates of s equal the dates of c?     else: problem
+for each copy c:  private_hits(c)     # names, addresses, drive paths, user folders,
+                                      # message numbers, agent ids
+capitals never in lower case, not read and listed  -> problem
+if any problem: print each, write nothing, exit 1
+else: write the copies and the index
+--check: the same checks on the copies already written; write nothing</pre></dd>
+<dt>Status</dt><dd>Built the copies of 4 December; its <code>--check</code> passes on them today (“check: 14 files, clean.”).</dd>
+</dl>
+</div>
+
+<div class="fn-card" id="card-pr1">
+<h4>4.2 P-R1: <code>clean_prompts.py</code>, widened <span class="pill tc">OWED</span></h4>
+<dl>
+<dt>Inputs</dt><dd>The files of <a href="#p3-1">3.1</a>: the twelve above and the five not among them (<code>PHYSICS_FRAMING.md</code>, <code>PHYSICS_CODEX_WRITING_GUARDRAILS.md</code>, <code>CODEX_CLAUDE_DIVISION.md</code>, <code>SERIES_COMMON_2026-12-04.md</code>, <code>TONE_2026-12-04.md</code>). A debate's message goes in the form in which it is sent, once its round is run (<a href="#p3-4">3.4</a>).</dd>
+<dt>Outputs</dt><dd>The cleaned set and its index, rebuilt from today's files.</dd>
+<dt>Change</dt>
+<dd><pre class="src">SOURCES += the five files above
+check (iii): each copy holds items 7 to 14 whole (the standing copy),
+             or the common block it was sent with (each template,
+             each debate message); else: problem
+floor:       codex_dispatch.BAD over every copy; any hit: problem
+read the sources' dates; a source newer than its copy: rebuild (a6)</pre></dd>
+<dt>Test</dt><dd>The rebuilt <code>PHYSICS_RULES.md</code> holds item 14 and the words “We extend established physics”; every check passes; a name, a path, an address or a message number planted in a scratch copy of a source stops the run with nothing written; a second run gives the same bytes.</dd>
+<dt>Who</dt><dd>Codex writes it (software; it states and judges no physics); Claude checks every output against its source.</dd>
+</dl>
+</div>
+
+<div class="fn-card called" id="card-dispatch">
+<h4>4.3 <code>codex_dispatch.py</code>, the message builder <span class="pill fixed">IN USE</span></h4>
+<dl>
+<dt>Inputs</dt><dd>A name, a task file, and the documents of the task.</dd>
+<dt>Outputs</dt><dd>One message, <code>TR\codex\&lt;name&gt;\MESSAGE.md</code>, and the command that runs it; it sends nothing.</dd>
+<dt>Pseudo code</dt>
+<dd><pre class="src">assert "DIVISION TEST: passed" in task
+message = task + division section 1
+        + Iron Man protocol + G.1, G.2 + PHYSICS_RULES.md
+        + PREMISE_RULE.md + PROOF_GATE.md + PHYSICS_FRAMING.md
+        + documents
+message = scrub(message)
+assert BAD finds nothing in message      # else: stop, nothing written</pre></dd>
+</dl>
+</div>
+</section>
+<section id="s5">
+<h2>5. Status, the gaps and the plan to close each</h2>
+<p><strong>Lean:</strong> none. This document proves nothing and cites no Lean statement, so it has no proof to link and none to wait on.</p>
+<table id="s5-table">
+<tr><th>Part</th><th>Status</th></tr>
+<tr><td>The copies of 4 December (<code>TR\library\prompts_candidate\</code>)</td><td><span class="pill fixed">BUILT</span> twelve copies and an index; the program's <code>--check</code> passes on them today. <span class="pill bh">BEHIND</span> today's files in three copies, and five files are not among them (<a href="#p3-1">3.1</a>). Not published: nothing from them goes out until <a href="#gap-a1">a1</a> rebuilds them.</td></tr>
+<tr><td>A run on today's files, in memory (6 December 2026; nothing written)</td><td>The cleaning program's own functions, run on its twelve sources as they stand today and on the five files not among them (<a href="#p3-1">3.1</a>): every quoted passage and every written date came through word for word; neither program's private pattern found anything; the copy of <code>PHYSICS_RULES.md</code> rebuilt in memory holds items 7 to 14 and the words “We extend established physics”. As the program stands, the rebuild would stop on 17 capitalised words not yet read and listed (among them the author's own spellings inside his quoted words, and a scientist's name, for the list of named terms or not); and 8 sentences where a message number was taken out by the program's fallback (1 in <code>THEORY_STEP_BRIEFS.md</code>, 7 in <code>SERIES_COMMON_2026-12-04.md</code>) are to be read.</td></tr>
+<tr><td>The debates</td><td><span class="pill tc">NOT YET RUN</span> Document 1, round 1: written, not sent (<a href="#p3-4">3.4</a>, <a href="#s7-set">7.2</a>).</td></tr>
+<tr><td>This page</td><td><span class="pill df">FIRST PASS</span> It describes and quotes; the copies follow a1.</td></tr>
+</table>
+
+<h3>The gaps (the specification's list (a)), each with its holder and the plan to close it</h3>
+<ul class="plain" style="list-style:none;padding-left:4px">
+<li id="gap-a1"><strong>a1. P-R1 and the rebuilt set.</strong> The widening of <a href="#card-pr1">4.2</a>, then the set rebuilt from today's files. Before it runs, the capitalised words of the run above are read and listed. <em>Holder:</em> Codex writes the program (software); Claude checks every output against its source.</li>
+<li id="gap-a2"><strong>a2. The reading notes, again, on the rebuilt set.</strong> What a program cannot judge: sentences that read oddly once a path is gone; working detail that may not belong in public; choices for the author to confirm. <em>Holder:</em> Claude.</li>
+<li id="gap-a3"><strong>a3. The index of the set, in the reference form.</strong> Each file, what it is, from which source and of which date; the published debates linked. The table of <a href="#p3-1">3.1</a> is its first form. <em>Holder:</em> Claude writes the opening, Codex the table.</li>
+<li id="gap-a4"><strong>a4. The block at the head of each template.</strong> The block of <a href="#p3-2">3.2</a> (ii), cleaned, word for word, at the head of each published step template. <em>Holder:</em> the rebuild (a1), checked by Claude.</li>
+<li id="gap-a5"><strong>a5. The slips in the sources, listed for their owners.</strong> <code>THEORY_STEP_BRIEFS.md</code> names <code>plan_BUILD_PLAN_AND_MASTER.md</code> where <code>THEORY_COMMON.md</code> names <code>03_BUILD_PLAN_AND_MASTER.md</code>; <code>PROOF_GATE.md</code> lists point 9 before point 8. A copy never differs from its source except by the cleaning, so a slip is fixed in its source. <em>Holder:</em> the owner of each source.</li>
+<li id="gap-a6"><strong>a6. Every later change of a source rebuilds the set</strong> before the set is next published; the program's run reads the sources' dates. <em>Holder:</em> the project manager, at each publication.</li>
+</ul>
+</section>
+<section id="s6">
+<h2>6. Definitions</h2>
+<dl class="dep">
+<dt>Prompt</dt><dd>The written instruction given to an AI assistant for one task: the task, and the common block it was sent with.</dd>
+<dt>Standing instruction</dt><dd>A file that every prompt of its kind carries or names, unchanged from task to task: the ten files of <span class="math">𝒮</span> (<a href="#p3-1">3.1</a>).</dd>
+<dt>Step template</dt><dd>A file from which the brief of each step of a document is made (the specification, the derivation, its check, the Lean writer, the review, the builder, the edit): the six files of <span class="math">𝒯</span>.</dd>
+<dt>Brief</dt><dd>One prompt made from a template for one task, with its paths and its working detail. Not published (<a href="#s7-not">7.1</a>).</dd>
+<dt>Common block</dt><dd>The part of a prompt that is the same for every task of its kind (<a href="#p3-2">3.2</a>).</dd>
+<dt>The physics instructions</dt><dd>Items 7 to 14 of <code>PHYSICS_RULES.md</code>, with its standing notes (<a href="#p3-2">3.2</a>).</dd>
+<dt>The Iron Man protocol</dt><dd>The author's text of 28 November 2026 for every writer and every reviewer of physics: build the strongest possible argument; each step earned and its source named; divergences kept sharp; no overreach and no verdict words; every gap logged.</dd>
+<dt>G.1 and G.2</dt><dd>The author's guardrails of 28 November 2026, in every prompt that asks Codex to write content: no quiet reconciling with general relativity, and no verdict words or invented counterexamples against the physics.</dd>
+<dt>The division</dt><dd><code>CODEX_CLAUDE_DIVISION.md</code>: who writes what. Its section 1, the test, goes into every message to Codex.</dd>
+<dt>Debate</dt><dd>The rounds of a document with an AI reviewer, each a message, its reply and what changed, published together (<a href="#p3-4">3.4</a>).</dd>
+<dt>Cleaning, <span class="math">c(s)</span></dt><dd>The copy of a source <span class="math">s</span> with the five kinds of replacement of <a href="#p3-3">3.3</a>, written only if every check passes.</dd>
+<dt>Private detail</dt><dd>A person's name, an address, a local path or user folder, a link into the author's account, a message number, an agent id.</dd>
+<dt>Named term</dt><dd>A term of mathematics or physics that holds a scientist's name. The program keeps such a name only inside the terms it lists, for the author to keep or not.</dd>
+<dt>Agent id</dt><dd>The identifier of one run of an AI assistant.</dd>
+<dt><code>STANDING\</code>, <code>TR\</code>, <code>GR\</code></dt><dd>The labels of the places: the folder of the standing instructions; the theory repository's working tree (the <code>docs\</code> folder of this index repository is its copy); the working folder of the relativity series.</dd>
+<dt>Codex, Claude</dt><dd>The AI assistants the prompts name, as they were sent. Their names are kept: they are products, not persons.</dd>
+</dl>
+</section>
+<section id="s7">
+<h2>7. Everything else: what is not published, what is set aside, the premises</h2>
+
+<h3 id="s7-not">7.1 What is not published, and why</h3>
+<ul class="plain">
+<li><strong>The individual briefs.</strong> One file for each task of each assistant; on 6 December 2026 the folders that hold them held 174 files in <code>GR\specs\</code>, 58 in <code>TR\specs\</code>, 30 assembled messages to Codex in <code>TR\codex\</code>, and 14 in the dispatch folder of the pattern work. They carry agent ids, paths and working detail, and each is an instance of a template of <a href="#p3-1">3.1</a>. Whether they are published too is the open part of the author's question B12 (<a href="#s7-author">7.3</a>).</li>
+<li><strong>The run builders, the plans and the audit sequences.</strong> Working detail, by the default of B12.</li>
+<li><strong>The prompts of the first paper</strong> and its audit prompts (<a href="#s7-set">7.2</a>).</li>
+<li><strong>The audit prompt of the second paper.</strong> Already public, in its Section 20; it stays where it is, linked as published, never a source.</li>
+</ul>
+
+<h3 id="s7-set">7.2 Set aside by the author's word</h3>
+<ul class="plain">
+<li><strong>Debates before a document is ready.</strong> The author (3 December 2026): “We'll do all the physics before we ask for the Codex reviews. We'll only do the codex reviews where we're ready to have people review it.” A debate's messages are published with that debate, once it is run.</li>
+<li><strong>The first paper.</strong> The author (25 November 2026): “Ignore paper number 1. Please make a note somewhere so we stop referring to it. Paper #1 has errors.” Its prompts and its audit prompts are not published here; the standing note stays in <code>PHYSICS_RULES.md</code> as it was sent.</li>
+</ul>
+
+<h3 id="s7-author">7.3 With the author</h3>
+<p>No new question. Two questions are with him, each in full in the index's list of questions for the author (in <code>TR\plan\</code>); this page applies their defaults and changes nothing published.</p>
+<ul class="plain">
+<li><strong>B12.</strong> Do the pages of Part 0 and Part XI take the seven-section template or their own reference form? Which prompts are published: the standing instructions and the step templates, cleaned, or the individual briefs too? Its defaults: a reference form, and <q class="fq">the standing instructions and templates only</q>. This page keeps the template's seven sections, which hold the reference form's index (<a href="#p3-1">3.1</a>), so that either reading can be seen.</li>
+<li><strong>B16.</strong> Does the page on how to test name the AI products in each role? Its default: Codex named where the published debate is shown, and no product for the other roles. The prompts themselves keep the products' names as they were sent.</li>
+</ul>
+
+<h3 id="s7-nyu">7.4 What is not yet understood</h3>
+<p>Nothing of physics: this document states none. What is not yet done is listed in <a href="#s5">Section 5</a> (a1 to a6), each with its holder.</p>
+
+<h3 id="s7-earlier">7.5 The earlier form, and where it says more or less than today's files</h3>
+<p>No earlier page was published: the index's line for this document reads “To be written”. The earlier form is the set of copies of 4 December, which was never published. Where it says more or less than today's files (for the list of the next publication; nothing published changes here):</p>
+<ol>
+<li>Its <code>PHYSICS_RULES.md</code> holds items 7 to 13 and names items 7 to 11 in its opening line; today's file holds items 7 to 14. Its item 8 is in the earlier wording; the present wording is the one the author approved. The author (4 December 2026): “yes, that's much better.”</li>
+<li>Its <code>THEORY_STEP_BRIEFS.md</code> and <code>THEORY_COMMON.md</code> are behind today's files, by 40 lines and 9 lines.</li>
+<li>Five files of today's set are not among its sources (<a href="#p3-1">3.1</a>).</li>
+<li>Its index calls the request of round 1 “the published review prompt”; the round is not run and the request is not published. And its copy is the request alone, without the Lean statements of its section 6 and without the standing protocol that the message of round 1 carries.</li>
+</ol>
+
+<h3 id="premises">7.6 The premises and the law list</h3>
+<table>
+<tr><th>Premise</th><th>Label</th><th>Used in</th><th>Could Granularity or the Collapse carry it?</th></tr>
+<tr><td>The standing files and the templates say what <a href="#p3-1">3.1</a> and <a href="#p3-2">3.2</a> say, at the dates given.</td><td><span class="label">OBSERVED</span> read at each file on 6 December 2026 (here “observed” means read at the named file and checked by a program, not a measurement)</td><td>3.1, 3.2</td><td>Neither: a statement about text; no object of the theory enters.</td></tr>
+<tr><td>The cleaning program does what <a href="#p3-3">3.3</a> says.</td><td><span class="label">OBSERVED</span> its code read; its <code>--check</code> run; its functions run in memory on today's files</td><td>3.3, 4.1, 5</td><td>Neither.</td></tr>
+<tr><td>The message builder puts the block together in the order of <a href="#p3-2">3.2</a> and stops on its private pattern.</td><td><span class="label">OBSERVED</span> read whole</td><td>3.2, 4.3</td><td>Neither.</td></tr>
+<tr><td>A Claude agent receives items 7 to 14 and the standing notes at its start.</td><td><span class="label">OBSERVED</span> received at the start of this page's build</td><td>3.2</td><td>Neither.</td></tr>
+<tr><td>Which prompts are published, and in which form.</td><td><span class="label">UNTRACED</span> the default of question B12, with the author</td><td>3.1, 7.1</td><td>Neither.</td></tr>
+<tr><td>The products' names are kept in the prompts.</td><td><span class="label">UNTRACED</span> the default of question B16 and the reading notes, with the author</td><td>6</td><td>Neither.</td></tr>
+<tr><td>The author's quoted words.</td><td><span class="label">HINT</span> each checked word for word against his archive</td><td>2, 3.2, 7.2, 7.5</td><td>Neither.</td></tr>
+</table>
+<p><strong>Law list:</strong> none. <strong>Unreviewed laws and imports this page rests on:</strong> none.</p>
+</section>
+<section id="appxA">
+<h2>Appendix A. Objections, each with the place that answers it</h2>
+<dl class="dep">
+<dt>A1. “Publishing the prompts shows that the results were steered by instructions.”</dt>
+<dd>A prompt carries no result. Item 7 says that only mathematics and observations carry one, and every result of the index stands on its own carrier: a derivation, a Lean proof, an observation. The prompts are published so that a reader can check exactly what was given (<a href="#p3-2">3.2</a>).</dd>
+<dt>A2. “The instructions tell the assistants to take sides against general relativity.”</dt>
+<dd>They hold both directions. Item 8 asks where each premise of general relativity stops holding, and item 14 asks for the bridge first, with every exact agreement stated and its carrier named. G.1 asks that no real difference be blurred into wording, and G.2 that no verdict word and no invented counterexample stand in for an exact comparison (<a href="#p3-2">3.2</a>). The burden is put on a named premise, with the observation that could decide.</dd>
+<dt>A3. “The cleaning could change the instructions.”</dt>
+<dd>The program makes the replacements of 3.3 and no others, and stops with nothing written if a quoted passage or a written date did not come through word for word (<a href="#p3-3">3.3</a>). A slip in a source is fixed in its source, never in its copy (<a href="#gap-a5">a5</a>).</dd>
+<dt>A4. “The set leaves out the individual briefs.”</dt>
+<dd>Each brief is an instance of a template published here, with its paths and its working detail added. Whether the briefs are published too is the author's question B12 (<a href="#s7-not">7.1</a>, <a href="#s7-author">7.3</a>).</dd>
+<dt>A5. “No debate is shown.”</dt>
+<dd>Round 1 for Document 1 is written and not yet run; no round is run before a document is ready for people to review (<a href="#s7-set">7.2</a>). Each round is published whole once it is run (<a href="#p3-4">3.4</a>).</dd>
+</dl>
+</section>
+
+<section id="appxB">
+<h2>Appendix B. What is shown and what is not yet shown</h2>
+<table>
+<tr><th>Shown, and by what</th><th>Not yet shown, and who holds it</th></tr>
+<tr><td>The copies of 4 December pass the cleaning program's checks today (<a href="#card-clean">4.1</a>).</td><td>The set rebuilt from today's files, and its index (<a href="#gap-a1">a1</a>, <a href="#gap-a3">a3</a>).</td></tr>
+<tr><td>Today's files, cleaned in memory, keep every quoted passage and every written date, and neither program's private pattern finds anything in them (<a href="#s5">Section 5</a>).</td><td>Check (iii) and the floor, in the cleaning program (<a href="#gap-a1">a1</a>).</td></tr>
+<tr><td>The copy of <code>PHYSICS_RULES.md</code> rebuilt in memory holds items 7 to 14 (<a href="#s5">Section 5</a>).</td><td>The reading notes on the rebuilt set (<a href="#gap-a2">a2</a>); the block at the head of each template (<a href="#gap-a4">a4</a>).</td></tr>
+<tr><td>A message to Codex carries the common block in a fixed order and is not written while a private pattern is left (<a href="#card-dispatch">4.3</a>).</td><td>Any debate with an AI reviewer (<a href="#s7-set">7.2</a>).</td></tr>
+<tr><td>Every quotation of the author on this page stands word for word in his archive (this page's <code>check_quotes.py</code>).</td><td>The capitalised words the rebuild would stop on, read and listed (<a href="#gap-a1">a1</a>).</td></tr>
+</table>
+</section>
+<p class="small" id="footer">Working page of the index, first pass (6 December 2026). Built by the programs in <code>tools\</code> beside it; its checks are in <code>reviews\</code>. The specification: <a href="SPEC.md">SPEC.md</a>.</p>
+</main>
+</body>
+</html>

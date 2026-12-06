@@ -1,0 +1,92 @@
+
+<section id="s3">
+<h2>3. The technical statement of each point</h2>
+<p>None of these statements is physics. Each describes a file, a program or a step (<span class="label">EXPLANATION</span>), with the carrier that holds it and the test that shows the page says what the carrier says. 3.k carries 2.k.</p>
+
+<div class="blk" id="p3-1"><h3>3.1 The status words</h3>
+<table><tbody>
+<tr><th>Carrier</th><td>{{R:../lib-functions/SPEC.md|<code>lib-functions</code>}}, T.3 (the status words and, for each, what the files must show); {{R:../lib-lean/SPEC.md|<code>lib-lean</code>}}, T.3 (the seven steps to publication); the project's list of words (the status of a proof); the author's approval of the status line (3 December 2026).</td></tr>
+<tr><th>Test</th><td>The page names each status word's holder and states none of its conditions again (Section 6 lists the words with their holder only).</td></tr>
+</tbody></table></div>
+
+<div class="blk" id="p3-2"><h3>3.2 The check of a derivation</h3>
+<table><tbody>
+<tr><th>Carrier</th><td>The step briefs' T2, which uses the series' check template T1 word for word (all its points); the standing addition of 6 December 2026 that attaches every document's list of unfounded objections, each with its place, to every check; {{R:../lib-requirements/SPEC.md|<code>lib-requirements</code>}} R15 (never weaker, never stronger; a weakening correction goes to the author) and R23 (one independent check, one round of corrections).</td></tr>
+<tr><th>States it gives</th><td>AGREE; AGREE AFTER CORRECTION; DOES NOT AGREE (with the computation). The report is <code>docs/&lt;id&gt;/reviews/CHECK-*.md</code>.</td></tr>
+<tr><th>Test</th><td>Cited, not restated.</td></tr>
+</tbody></table></div>
+
+<div class="blk" id="p3-3"><h3>3.3 The freeze, its fingerprint and the check of a returned file</h3>
+<table><tbody>
+<tr><th>Carrier</th><td>The step briefs' T3 (the freeze: before a writer starts on a statement, its row gets the sha256 of the Lean statement; the writer proves THAT statement; the register's states <code>to state</code>, <code>frozen</code>, <code>proved</code>, <code>reviewed</code>, <code>refuted</code>, <code>set aside</code>). The fingerprint program's own description: <q class="src">the statement text from the keyword to just before the `:=` that opens its proof, exactly as written, and its sha256.</q> The check program's own description: <q class="src">every frozen theorem is present with the same statement text</q>; <q class="src">every frozen definition is present byte for byte (from its `def` line to the line before the next top-level declaration or docstring)</q>; <q class="src">Compiling and the printed axioms are run separately.</q></td></tr>
+<tr><th>The fingerprint, exactly</th><td>For each <code>theorem</code> or <code>lemma</code>: the text from the keyword to just before the first <code>:=</code> at bracket depth 0 that is not the <code>:=</code> of a <code>let</code>, <code>have</code>, <code>letI</code> or <code>haveI</code> opened at depth 0 inside the statement; comments and string literals are skipped while scanning and kept in the text; its sha256. The freeze file carries it as <code>sha256_full</code>. A row frozen before 6 December 2026 also keeps <code>sha256</code>, its fingerprint by the earlier cut (to the first <code>:=</code> at depth 0, whatever opened it), so that it can still be recomputed.</td></tr>
+<tr><th>The finding, and its state</th><td>Found by the preparation of the second freeze round (its section 8, item 1): the earlier cut stopped at a <code>let … :=</code>, so the check would not have seen a change after it, and five rows of the freeze file were cut so. Checked by the independent check of that round, which proposed the fix; the fix was merged on 6 December 2026, with 22 tests on fixtures. Run again when this page was built: 22 of 22 pass, among them that the proved file of each of the five cut rows carries the whole frozen statement. The rows whose two fingerprints differ: Appendix C.2.</td></tr>
+<tr><th>Limits on file</th><td>The check compares <code>def</code> blocks byte for byte; a frozen <code>structure</code>, <code>abbrev</code> or <code>instance</code> is compared only through the definitions' fingerprints that the rows freezing them carry (the same preparation, item 2). A statement resting on a section <code>variable</code> is fingerprinted as text, not with its context (item 3).</td></tr>
+<tr><th>Test</th><td>The page states how much of a statement the fingerprint covers as the program computes it when the page is built (its tests, run at the build).</td></tr>
+</tbody></table></div>
+
+<div class="blk" id="p3-4"><h3>3.4 The build, the replay and the axioms</h3>
+<table><tbody>
+<tr><th>Carrier</th><td>{{R:../lib-requirements/SPEC.md|<code>lib-requirements</code>}} R22; the test plan of 3 December 2026, L1 to L3 and L5 (below); the author's yes of 1 December 2026 to running Lean's kernel checker.</td></tr>
+<tr><th>The commands</th><td>
+<table class="steps"><thead><tr><th>#</th><th>Check</th><th>How</th><th>Passes when</th></tr></thead><tbody>
+<tr><td>L1</td><td>It builds</td><td><code>lake build &lt;module&gt;</code></td><td>exit 0</td></tr>
+<tr><td>L2</td><td>The kernel accepts every proof</td><td><code>lake env leanchecker &lt;module&gt;</code></td><td>exit 0, no output</td></tr>
+<tr><td>L3</td><td>Nothing is assumed in secret</td><td><code>#print axioms</code> for every theorem; a search for <code>sorry</code>, <code>admit</code>, an axiom declaration, <code>native_decide</code></td><td>only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; nothing found</td></tr>
+<tr><td>L5</td><td>It is published as checked</td><td>the published file against the checked working copy</td><td>byte-identical</td></tr>
+</tbody></table></td></tr>
+<tr><th>Test</th><td>Rerun by any reader ({{R:../hk-testing/SPEC.md|<code>hk-testing</code>}} 2.8).</td></tr>
+</tbody></table></div>
+
+<div class="blk" id="p3-5"><h3>3.5 The review of the Lean</h3>
+<table><tbody>
+<tr><th>Carrier</th><td>The step briefs' T5 (each statement against its derivation; the proof gate; emptiness; the premise of established physics named; the pages' names against the Lean); {{R:../lib-requirements/SPEC.md|<code>lib-requirements</code>}} R12 (every integral, sum or division with the hypothesis that makes it defined), R13 (a member meets the hypotheses together), R15; the test plan's L4 (verdict AGREE, or AGREE after corrections that are then applied).</td></tr>
+<tr><th>States it gives</th><td>Reviewed, with its corrections applied or not; the report is <code>REV-*.md</code> or the review cell of the file's row in its folder's README in the public repository.</td></tr>
+<tr><th>Test</th><td>Each review names its one checker, who wrote none of the work.</td></tr>
+</tbody></table></div>
+
+<div class="blk" id="p3-6"><h3>3.6 The proof gate and the audits</h3>
+<table><tbody>
+<tr><th>Carrier</th><td>{{R:../lib-requirements/SPEC.md|<code>lib-requirements</code>}} R9 (the ten tests G1 to G10), R10 (every Lean proof proves that it is general), R4 (every case an instance of a named general result); the proof register's <code>gate</code> and <code>gate_basis</code>, written by its program; the first-pass pages' audits of their own Lean (from 6 December 2026); the minimum-chain audit (the step briefs' standing addition of 6 December 2026).</td></tr>
+<tr><th>States it gives</th><td>The gate: GENERAL, INSTANCE, SPECIFIC, NOT GENERAL, TEXTBOOK CASE, FIRST VERDICT ONLY, NOT YET THROUGH THE PROOF GATE. A page's own audit: ON CHAIN, STEP, DUPLICATE, SPECIFIC, UNUSED. The minimum chain: WRITE, ONE-LINE, ALREADY, NOT NEEDED.</td></tr>
+<tr><th>Test</th><td>Every row of the table carries its verdict and where it was read (Appendix C.1 gives the totals; the rows to which two documents give different verdicts are listed there, each verdict with its place).</td></tr>
+</tbody></table></div>
+
+<div class="blk" id="p3-7"><h3>3.7 The physics proofs</h3>
+<table><tbody>
+<tr><th>Carrier</th><td>{{R:../lib-requirements/SPEC.md|<code>lib-requirements</code>}} R24; {{R:../lib-physics-proofs/SPEC.md|<code>lib-physics-proofs</code>}}; the proof register's <code>physics_derivation</code> (true only where a physics-proofs page has a section headed with the statement's name).</td></tr>
+<tr><th>Test</th><td>Each Lean link has its physics link, or says "none on file" (Section 5.1 for the Lean named here; Appendix C.1 for the totals).</td></tr>
+</tbody></table></div>
+
+<div class="blk" id="p3-8"><h3>3.8 The four further checks</h3>
+<table><tbody>
+<tr><th>Carrier</th><td>The author's document of 5 December 2026; his answer of 6 December 2026 (2.8, his words); {{R:../lib-requirements/SPEC.md|<code>lib-requirements</code>}}, its question Q1, answered by those words; what was decided from them on 6 December 2026: our own Lean only, never the mathematics library or other code written elsewhere; after the documents being written are finished and every document is uploaded to the index's repository.</td></tr>
+<tr><th>State</th><td>None has run.</td></tr>
+<tr><th>Test</th><td>For each, the page says that it applies to our own Lean only and runs after the documents being written are finished and uploaded; until it has run, nothing that only it would check is claimed.</td></tr>
+</tbody></table></div>
+
+<div class="blk" id="p3-9"><h3>3.9 The blocks on established physics</h3>
+<table><tbody>
+<tr><th>Carrier</th><td>{{R:../lib-requirements/SPEC.md|<code>lib-requirements</code>}} R20 (established physics is never a premise; after the derivation, the block: the bridge first, the premise named as a premise, what the mathematics shows, the burden on that premise, the observation that could decide; agreement is never a result); the standing instructions, item 8; each document's own block.</td></tr>
+<tr><th>Test</th><td>The table's block cells equal the documents' blocks, character for character. Appendix C.4 copies each entry's heading from its page by program; the cells of the premise and of the observation wait on the table's program (card P-1).</td></tr>
+</tbody></table></div>
+
+<div class="blk" id="p3-10"><h3>3.10 How to test</h3>
+<table><tbody>
+<tr><th>Carrier</th><td>{{R:../hk-testing/SPEC.md|<code>hk-testing</code>}} 2.6 and 2.8.</td></tr>
+<tr><th>Test</th><td>Cited, not restated.</td></tr>
+</tbody></table></div>
+
+<div class="blk" id="p3-11"><h3>3.11 The chain and its states, each read from a file</h3>
+<p>The specification of the table of 2.11 (card P-1). No cell is typed.</p>
+<table><thead><tr><th>Step</th><th>The file it leaves</th><th>Read by</th><th>The states it gives</th></tr></thead><tbody>
+<tr><td>The check of the derivation</td><td><code>docs/&lt;id&gt;/reviews/CHECK-*.md</code></td><td>the table's program (the verdict lines)</td><td>AGREE; AGREE AFTER CORRECTION; DOES NOT AGREE</td></tr>
+<tr><td>The freeze</td><td>a row of the proof register; a row of the freeze file with its sha256</td><td>the register's program; the table's program</td><td>the register's <code>to state</code>, <code>frozen</code>, <code>proved</code>, <code>reviewed</code>, <code>refuted</code>, <code>set aside</code>; the freeze file's <code>frozen</code>, <code>sent</code>, <code>proved</code>, <code>verified</code>, <code>placed</code>, each with its verify line</td></tr>
+<tr><td>The build and the replay</td><td>the root's build; the logs of the verify runs; the axioms and the <code>sorry</code> flag of each declaration</td><td>the readings of <code>lib-functions</code></td><td>a replay on file for the current sha256, or "replay to read"</td></tr>
+<tr><td>The review of the Lean</td><td><code>REV-*.md</code>; <code>docs/&lt;id&gt;/reviews/REV-LEAN-*</code>; the README review cells</td><td>the one reader of review cells</td><td>reviewed, with the corrections applied or not</td></tr>
+<tr><td>The proof gate</td><td>the documents' gate tables; the verdicts of 3 December 2026 on the Lean of Part I; the survey of 4 December 2026</td><td>the register's program (<code>gate</code>, <code>gate_basis</code>)</td><td>GENERAL, INSTANCE, SPECIFIC, NOT GENERAL, TEXTBOOK CASE, FIRST VERDICT ONLY, NOT YET THROUGH THE PROOF GATE</td></tr>
+<tr><td>The physics proof</td><td><code>physics-proofs</code>, at the same path</td><td>the register's program (<code>physics_derivation</code>)</td><td>on file, or none</td></tr>
+<tr><td>The block</td><td>each page's "Exactly where this goes against established physics"</td><td>the table's program</td><td>the premise; the deciding observation, or "none named yet"</td></tr>
+</tbody></table>
+<p>The status word of each result is the library of functions' word, read by its own conditions; the table shows it and never sets it. Where the files disagree, the table shows each file's state beside the other's, never one chosen. These places are on file: the word "frozen" means a goal stated as a <code>def</code> in a module of targets with no fingerprint in the proof register, and a statement whose sha256 is on file in the freeze file (the table shows "sha256 on file" or "no sha256" beside the state); the register and the freeze file each have their own words for the states (both are shown, each from its file); and the freeze file's verify lines for its rows in state <code>verified</code> name no replay in Lean's kernel, while the replay of a row in state <code>placed</code> stands in its <code>placed</code> entry (so a row not yet placed reads "replay to read"; Appendix C.2).</p></div>
+</section>

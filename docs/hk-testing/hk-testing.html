@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to test</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e; --minus-bg:#f8e7e3;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481; --minus-bg:#3a221d;
+    --rp:#c3b5f0; --rp-bg:#2b2540;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481; --minus-bg:#3a221d;
+  --rp:#c3b5f0; --rp-bg:#2b2540;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:30px;line-height:1.25;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+blockquote.pub{margin:10px 0 16px;padding:10px 16px;border-left:4px solid var(--rp);background:var(--rp-bg);border-radius:4px}
+blockquote.pub .who{display:block;font:600 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--rp);margin-bottom:6px}
+blockquote.pub ol{margin:4px 0 4px;padding-left:24px}
+blockquote.pub li{margin:0 0 8px}
+.form{border-left:4px solid var(--accent);padding:.3em 0 .3em 1em;margin:.6em 0;font-style:italic}
+.blank{border-bottom:1px solid var(--ink);padding:0 1.6em}
+.proposed{background:var(--accent-soft);border:1px dashed var(--accent);border-radius:6px;padding:10px 16px;margin:12px 0}
+.proposed .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0 0 6px}
+.debate{border:1px solid var(--line);border-left:4px solid var(--rp);border-radius:6px;padding:12px 18px;margin:12px 0;background:var(--surface)}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+.defs dt{font:700 14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);margin-top:10px}
+.defs dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.tok{font:700 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.03em;white-space:nowrap}
+.obj{font-style:italic}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-min{fill:var(--minus)}
+.sv-txt.sv-fix{fill:var(--fixed)}
+.sv-txt.sv-sm{font-size:11.5px}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.4}
+.sv-boxA{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-boxF{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.4}
+.sv-boxO{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-boxM{fill:var(--minus-bg);stroke:var(--minus);stroke-width:1.4}
+.sv-panel{fill:none;stroke:var(--line);stroke-width:1.2}
+.sv-rule{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.sv-tick{stroke:var(--plane-line);stroke-width:1.2}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-dash{stroke:var(--open);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.sv-head{fill:var(--ink2)}
+.sv-headO{fill:var(--open)}
+.sv-cell{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.sv-hdr{fill:var(--plane);stroke:var(--line);stroke-width:1}
+.small{font-size:14.5px;color:var(--ink2)}
+#roles{font-size:13.5px}
+#roles td:first-child{white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">Part 0 · Housekeeping, and how to read these documents · How to test</p>
+<h1>How to Test Any Document of the Theory: Every Brief for a Check Names the Premise Under Test and Where Each Unfounded Objection Is Answered, Every Proof and Draft Has One Independent Check, and the Lean Is Rebuilt With Its Axioms Printed</h1>
+<p class="sub">Why AI is hard to use as a tester of this work, how AI was used, and how to test the work yourself.</p>
+<p class="state">A working document, first pass (6 December 2026). It states no result of physics and proves nothing: it says how the results of the other documents are tested, and cites each case from the file that holds it. Its one round of editing waits until every document has its first page.</p>
+
+<div class="claim" id="claim">
+<p class="lab">The claim, in words (not load bearing)</p>
+<p class="words">Any document of this theory can be tested without trusting the people and the assistants who wrote it. Every brief that asks an assistant for a check names the premise of established physics under test and the place in the document that answers each unfounded objection. Every proof and every draft has one independent check, by an assistant that did not write it, before it is published. The Lean is rebuilt, replayed in Lean's kernel, and the axioms of every theorem printed. A reader can do the same: rebuild the Lean, read each result's premise table, and give any document to an AI assistant of their own with the published review form.</p>
+<p class="lab">In mathematics (load bearing)</p>
+<p>None. This page states no result of physics. New proofs: general 0, specific 0; worked examples 0; toy calculations 0. The requirements it applies are R1 to R25 of <i>The Requirements of the Proofs</i>, cited by number and stated only there.</p>
+</div>
+
+<dl class="dep" id="header">
+<dt>Requires</dt>
+<dd>How this project is set up: the steps every document passes, and the four lists (<a class="wc" href="../hk-setup/SPEC.md">its specification</a>). The Requirements of the Proofs, R1 to R25 (<a class="wc" href="../lib-requirements/SPEC.md">its specification</a>; the earlier published page: <a class="web" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/The_Requirements_of_the_Proofs.html">The Requirements of the Proofs</a>). The prompts (<a class="wc" href="../lib-prompts/SPEC.md">its specification</a>). The published page <a class="web" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/AI-reviews/index.html">The AI Reviews</a>. The project's test plan (a working file, not yet public). The standing instructions every assistant receives, items 7 to 14.</dd>
+<dt>Already proved (called)</dt>
+<dd>None.</dd>
+<dt>Proves here</dt>
+<dd>None (new proofs: general 0, specific 0; worked examples 0; toy calculations 0).</dd>
+<dt>Exports</dt>
+<dd>What every brief for a check carries (2.4), used by every check of every document; the tests a reader runs (2.6, 2.8), which the page "Verification" calls (<a class="wc" href="../hk-verification/SPEC.md">its specification</a>).</dd>
+</dl>
+
+<nav class="toc" id="contents">
+<b>Contents</b>
+<ol start="0">
+<li><a href="#against">Exactly where this goes against established physics</a></li>
+<li><a href="#s1">Introduction</a></li>
+<li><a href="#s2">The points, in prose</a>: <a href="#p2-1">2.1</a> why an AI assistant has trouble · <a href="#p2-2">2.2</a> the cases on file · <a href="#p2-3">2.3</a> how AI was used · <a href="#p2-4">2.4</a> what every brief for a check carries · <a href="#p2-5">2.5</a> one independent check · <a href="#p2-6">2.6</a> the Lean · <a href="#p2-7">2.7</a> what every test checks · <a href="#p2-8">2.8</a> test it yourself · <a href="#p2-9">2.9</a> the published debate</li>
+<li><a href="#s3">The exact form and the carrier of each point</a></li>
+<li><a href="#s4">The Lean proof chain</a></li>
+<li><a href="#s5">The Lean proofs, and what this page waits on</a></li>
+<li><a href="#s6">Definitions</a></li>
+<li><a href="#s7">Everything else</a>: the earlier forms, the premise table, the law list</li>
+</ol>
+<p class="small" style="margin:4px 0 0">Appendices: <a href="#appxA">A. Objections to this way of testing, each with its answer</a> · <a href="#appxB">B. What is in force, and what is not yet done</a></p>
+</nav>
+
+
+<h2 id="against">Exactly where this goes against established physics</h2>
+<p>This page states no result of physics. It meets established physics only here: it says that an assistant trained on textbooks reads the textbooks' premises as settled, and so measures a document with the very premise the document tests.</p>
+<div class="blk">
+<p><b>Bridge.</b> Each document states the established result in its own terms and with its own domain, in its own block "Exactly where this goes against established physics" (R20): the premise as established physics holds it, what the mathematics shows about it, why the burden is on that premise, and the observation that could decide.</p>
+<p><b>Extension.</b> This page asks every check, and every reader's own assistant, to test each step from the premises the document states, with the premise under test named, and to put the burden on that premise, never on the document.</p>
+<p><b>The observation that could decide.</b> None of this page's own: each document names its own.</p>
+<p style="margin:0"><b>Premises:</b> the published page's paragraphs and the files cited (<span class="label">EXPLANATION</span>). <b>Law list:</b> none. <b>Unreviewed laws and imports this page rests on:</b> none.</p>
+</div>
+
+
+<section id="s1">
+<h2>1 · Introduction</h2>
+<p>The author (4 December 2026): “2. How to test: Explain why it's challenging to use AI to test it. Explain how we used AI.”</p>
+<p>Nearly every step of the work on this theory is done by AI assistants. They derive results, check them, write the Lean proofs, build the pages and check those too. The author gives hints and decides what is his to decide. That makes a problem every reader should know about. An assistant learned its physics from textbooks, and the textbooks have settled the very premises these documents test. Left alone, it measures a document with the premise under test as its ruler, and reports every difference as a fault (Figure 1).</p>
+<figure class="fig" id="fig1">
+<svg viewBox="0 0 760 270" role="img" aria-labelledby="fig1t fig1d">
+<title id="fig1t">Figure 1. Two checkers measure the same step</title>
+<desc id="fig1d">Left: a checker that is not told what is under test measures the step with the premise under test as its ruler and reports the difference as an error. Right: a checker told which premise is under test measures the step with the premises the document states and answers VALID, or NOT VALID with a counter-statement in mathematics.</desc>
+<rect class="sv-panel" x="10" y="8" width="360" height="252" rx="6"/>
+<rect class="sv-panel" x="390" y="8" width="360" height="252" rx="6"/>
+<text class="sv-txt sv-b" x="190" y="30" text-anchor="middle">Not told what is under test</text>
+<text class="sv-txt sv-b" x="570" y="30" text-anchor="middle">Told which premise is under test</text>
+<rect class="sv-box" x="40" y="46" width="300" height="50" rx="4"/>
+<text class="sv-txt" x="190" y="68" text-anchor="middle">A step of the document</text>
+<text class="sv-txt sv-mut sv-sm" x="190" y="86" text-anchor="middle">from the premises the document states</text>
+<rect class="sv-box" x="420" y="46" width="300" height="50" rx="4"/>
+<text class="sv-txt" x="570" y="68" text-anchor="middle">The same step</text>
+<text class="sv-txt sv-mut sv-sm" x="570" y="86" text-anchor="middle">from the premises the document states</text>
+<rect class="sv-rule" x="40" y="112" width="300" height="24" rx="2"/>
+<rect class="sv-rule" x="420" y="112" width="300" height="24" rx="2"/>
+<g class="sv-tick">
+<line x1="60" y1="112" x2="60" y2="122"/><line x1="80" y1="112" x2="80" y2="118"/><line x1="100" y1="112" x2="100" y2="122"/><line x1="120" y1="112" x2="120" y2="118"/><line x1="140" y1="112" x2="140" y2="122"/><line x1="160" y1="112" x2="160" y2="118"/><line x1="180" y1="112" x2="180" y2="122"/><line x1="200" y1="112" x2="200" y2="118"/><line x1="220" y1="112" x2="220" y2="122"/><line x1="240" y1="112" x2="240" y2="118"/><line x1="260" y1="112" x2="260" y2="122"/><line x1="280" y1="112" x2="280" y2="118"/><line x1="300" y1="112" x2="300" y2="122"/><line x1="320" y1="112" x2="320" y2="118"/>
+<line x1="440" y1="112" x2="440" y2="122"/><line x1="460" y1="112" x2="460" y2="118"/><line x1="480" y1="112" x2="480" y2="122"/><line x1="500" y1="112" x2="500" y2="118"/><line x1="520" y1="112" x2="520" y2="122"/><line x1="540" y1="112" x2="540" y2="118"/><line x1="560" y1="112" x2="560" y2="122"/><line x1="580" y1="112" x2="580" y2="118"/><line x1="600" y1="112" x2="600" y2="122"/><line x1="620" y1="112" x2="620" y2="118"/><line x1="640" y1="112" x2="640" y2="122"/><line x1="660" y1="112" x2="660" y2="118"/><line x1="680" y1="112" x2="680" y2="122"/><line x1="700" y1="112" x2="700" y2="118"/>
+</g>
+<text class="sv-txt sv-sm" x="190" y="154" text-anchor="middle">Its ruler: the premise under test, taken as settled</text>
+<text class="sv-txt sv-sm" x="570" y="154" text-anchor="middle">Its ruler: the premises the document states</text>
+<line class="sv-link" x1="190" y1="162" x2="190" y2="184"/>
+<path class="sv-head" d="M184,182 L196,182 L190,192 Z"/>
+<line class="sv-link" x1="570" y1="162" x2="570" y2="184"/>
+<path class="sv-head" d="M564,182 L576,182 L570,192 Z"/>
+<rect class="sv-boxM" x="40" y="196" width="300" height="52" rx="4"/>
+<text class="sv-txt" x="190" y="218" text-anchor="middle">Reports the difference as an error;</text>
+<text class="sv-txt" x="190" y="236" text-anchor="middle">its correction puts the premise back</text>
+<rect class="sv-boxF" x="420" y="196" width="300" height="52" rx="4"/>
+<text class="sv-txt" x="570" y="218" text-anchor="middle">VALID, or NOT VALID with a</text>
+<text class="sv-txt" x="570" y="236" text-anchor="middle">counter-statement in mathematics</text>
+</svg>
+<figcaption><b>Figure 1.</b> Two checkers measure the same step. On the left, an assistant that is not told what is under test measures with the premise the document tests, so every difference comes out as an error and every correction puts the premise back. On the right, an assistant told which premise is under test measures from the premises the document states. The figure carries no claim.</figcaption>
+</figure>
+<p>The work answers this in two ways. First, every brief that asks an assistant for a check carries what it needs to measure fairly: the job, the premise under test, the place in the document that answers each objection resting on established physics, and the standing instructions against the pull toward textbook physics (Figure 2). Second, every result passes a chain of checks, each made by an assistant that did not write the work, with one round of corrections, and no correction that would weaken a result is applied without the author (Figure 3).</p>
+<figure class="fig" id="fig2">
+<svg viewBox="0 0 760 270" role="img" aria-labelledby="fig2t fig2d">
+<title id="fig2t">Figure 2. A brief goes in, a fixed answer comes out</title>
+<desc id="fig2d">Left: the brief, with the job, each unfounded objection with the place that answers it, and the standing instructions with the requirements by number. Middle: the argument, as exact mathematics in numbered steps, each with its Lean statement. Right: the fixed answer, one token per step, the added premises as formulas, and the verdict computed from the table.</desc>
+<rect class="sv-boxA" x="10" y="20" width="232" height="226" rx="6"/>
+<text class="sv-txt sv-b" x="126" y="44" text-anchor="middle">The brief</text>
+<text class="sv-txt sv-sm" x="22" y="74">(i) The job: find exactly where the</text>
+<text class="sv-txt sv-sm" x="22" y="90">premise under test stops holding</text>
+<text class="sv-txt sv-sm" x="22" y="120">(ii) Each unfounded objection, with</text>
+<text class="sv-txt sv-sm" x="22" y="136">the place in the document that</text>
+<text class="sv-txt sv-sm" x="22" y="152">answers it</text>
+<text class="sv-txt sv-sm" x="22" y="182">(iii) The standing instructions, word</text>
+<text class="sv-txt sv-sm" x="22" y="198">for word; the requirements R1 to</text>
+<text class="sv-txt sv-sm" x="22" y="214">R25, by number</text>
+<line class="sv-link" x1="244" y1="133" x2="266" y2="133"/>
+<path class="sv-head" d="M264,127 L274,133 L264,139 Z"/>
+<rect class="sv-box" x="276" y="20" width="204" height="226" rx="6"/>
+<text class="sv-txt sv-b" x="378" y="44" text-anchor="middle">The argument</text>
+<text class="sv-txt sv-sm" x="378" y="78" text-anchor="middle">Exact mathematics in</text>
+<text class="sv-txt sv-sm" x="378" y="94" text-anchor="middle">numbered steps S1, S2, …</text>
+<text class="sv-txt sv-sm" x="378" y="124" text-anchor="middle">each with its Lean statement,</text>
+<text class="sv-txt sv-sm" x="378" y="140" text-anchor="middle">word for word</text>
+<text class="sv-txt sv-sm" x="378" y="170" text-anchor="middle">the definitions fixed; the</text>
+<text class="sv-txt sv-sm" x="378" y="186" text-anchor="middle">matters outside the question</text>
+<text class="sv-txt sv-sm" x="378" y="202" text-anchor="middle">named</text>
+<line class="sv-link" x1="482" y1="133" x2="504" y2="133"/>
+<path class="sv-head" d="M502,127 L512,133 L502,139 Z"/>
+<rect class="sv-boxF" x="514" y="20" width="236" height="226" rx="6"/>
+<text class="sv-txt sv-b" x="632" y="44" text-anchor="middle">The fixed answer</text>
+<rect class="sv-cell" x="526" y="58" width="212" height="22"/>
+<rect class="sv-cell" x="526" y="80" width="212" height="22"/>
+<rect class="sv-cell" x="526" y="102" width="212" height="22"/>
+<text class="sv-txt sv-sm" x="534" y="73">S1  VALID</text>
+<text class="sv-txt sv-sm" x="534" y="95">S2  VALID</text>
+<text class="sv-txt sv-sm" x="534" y="117">S3  NOT VALID + counter-statement</text>
+<text class="sv-txt sv-sm" x="526" y="148">ADDED PREMISES: as formulas only</text>
+<text class="sv-txt sv-sm sv-b" x="526" y="176">VERDICT: computed from the table</text>
+<text class="sv-txt sv-sm sv-mut" x="526" y="204">Commentary: changes no token</text>
+</svg>
+<figcaption><b>Figure 2.</b> What goes into a check and what comes out. The brief carries the job, the objections with the places that answer them, and the standing instructions (2.4); the argument is exact mathematics; the answer is a token per step, and the verdict follows from the tokens (3.8). The figure carries no claim.</figcaption>
+</figure>
+<figure class="fig" id="fig3">
+<svg viewBox="0 0 760 230" role="img" aria-labelledby="fig3t fig3d">
+<title id="fig3t">Figure 3. The chain of one check</title>
+<desc id="fig3d">A derivation, Lean or page is written; one independent check audits the premises first and then recomputes everything; one round of corrections follows with every check run again; then it is published with its status word. A correction that would weaken a result leaves the chain and goes to the author.</desc>
+<rect class="sv-box" x="10" y="30" width="160" height="76" rx="6"/>
+<text class="sv-txt sv-b" x="90" y="56" text-anchor="middle">Written</text>
+<text class="sv-txt sv-sm" x="90" y="76" text-anchor="middle">a derivation, Lean,</text>
+<text class="sv-txt sv-sm" x="90" y="92" text-anchor="middle">or a page</text>
+<line class="sv-link" x1="172" y1="68" x2="190" y2="68"/>
+<path class="sv-head" d="M188,62 L198,68 L188,74 Z"/>
+<rect class="sv-boxA" x="200" y="30" width="186" height="76" rx="6"/>
+<text class="sv-txt sv-b" x="293" y="56" text-anchor="middle">One independent check</text>
+<text class="sv-txt sv-sm" x="293" y="76" text-anchor="middle">premises audited first,</text>
+<text class="sv-txt sv-sm" x="293" y="92" text-anchor="middle">then everything recomputed</text>
+<line class="sv-link" x1="388" y1="68" x2="406" y2="68"/>
+<path class="sv-head" d="M404,62 L414,68 L404,74 Z"/>
+<rect class="sv-box" x="416" y="30" width="156" height="76" rx="6"/>
+<text class="sv-txt sv-b" x="494" y="56" text-anchor="middle">One round of</text>
+<text class="sv-txt sv-b" x="494" y="74" text-anchor="middle">corrections</text>
+<text class="sv-txt sv-sm" x="494" y="92" text-anchor="middle">every check run again</text>
+<line class="sv-link" x1="574" y1="68" x2="592" y2="68"/>
+<path class="sv-head" d="M590,62 L600,68 L590,74 Z"/>
+<rect class="sv-boxF" x="602" y="30" width="148" height="76" rx="6"/>
+<text class="sv-txt sv-b" x="676" y="60" text-anchor="middle">Published</text>
+<text class="sv-txt sv-sm" x="676" y="82" text-anchor="middle">with its status word</text>
+<line class="sv-dash" x1="494" y1="108" x2="494" y2="140"/>
+<path class="sv-headO" d="M488,138 L500,138 L494,148 Z"/>
+<rect class="sv-boxO" x="380" y="150" width="228" height="58" rx="6"/>
+<text class="sv-txt" x="494" y="174" text-anchor="middle">A correction that would</text>
+<text class="sv-txt" x="494" y="192" text-anchor="middle">weaken a result</text>
+<line class="sv-dash" x1="610" y1="179" x2="636" y2="179"/>
+<path class="sv-headO" d="M634,173 L644,179 L634,185 Z"/>
+<rect class="sv-boxO" x="646" y="150" width="104" height="58" rx="6"/>
+<text class="sv-txt sv-b" x="698" y="184" text-anchor="middle">The author</text>
+</svg>
+<figcaption><b>Figure 3.</b> The chain every proof and every draft passes (2.5, R23). The check is made by an assistant that did not write the work; a correction that would weaken a result is never applied in silence, but goes to the author (R15). The figure carries no claim.</figcaption>
+</figure>
+<p>None of this asks a reader to trust the work. Point <a href="#p2-8">2.8</a> says how to test any document yourself: rebuild the Lean, read the premise tables, and give the document to an AI assistant of your own with the published review form.</p>
+</section>
+
+
+<section id="s2">
+<h2>2 · The points, in prose (not load bearing)</h2>
+
+<div class="blk" id="p2-1">
+<h3>2.1 Why an AI assistant has trouble</h3>
+<p>The author (3 December 2026): “But explain why AI Agents have trouble reading the document.” The published page of AI reviews explains it in three paragraphs, copied here character for character:</p>
+<blockquote class="pub"><span class="who">The published page “The AI Reviews” (3 December 2026), word for word</span>
+<p>An AI assistant learned its physics from textbooks in which general relativity is settled. Its sense of what is correct includes the very premise these documents question. It cannot tell a premise that is under test from an established fact.</p>
+<p>So a reviewer that is asked only to "check the mathematics" checks a document against that premise. It finds that the document differs from general relativity, and it reports the difference as an error. Its corrections look like ordinary mathematics, and each of them puts general relativity's premise back.</p>
+<p>The reviewer is not being dishonest. It is measuring the document with the premise the document questions. A fair review has to be told which premise is under test, and it has to see, in so many words, exactly where the document goes against established physics. Each document here says that at its top.</p>
+</blockquote>
+<p>The same holds for every part of the theory, wherever a textbook has settled a question: the forces, the square of the wave function, the particles. The standing instructions every assistant receives name it for every branch of the work: “a trained pull toward textbook physics and a habit of caution about new claims”. The pull acts in two directions. It corrects toward the textbook: a gap is filled with a standard law, or a premise comes back inside a step that looks like plain algebra. And it softens what is new: a caveat is added that no line of mathematics carries, a title is made weaker than its proof, a result is dropped because the textbook gives the same number there.</p>
+<p>The author (12 November 2026): “Please make sure we're instruct against the pull”. The author (20 November 2026): “It's going to be very easy for the AI to drift into assuming GR is right, and we need to stop it from doing this every step of the way.”</p>
+<p>No instruction removes the pull. Instructions make it visible, and checks stop it at each step. The cases on file show both.</p>
+</div>
+
+<div class="blk" id="p2-2">
+<h3>2.2 The cases on file</h3>
+<p><b>The pages taken down on 3 December 2026.</b> On the night of 2 to 3 December, seven documents and a main page were built, checked once, edited once, checked in Lean (772 declarations in 41 modules, every one resting on Lean's three standard axioms only) and published. Two of the pages had, as first written, a result at the strength of its source: “Here each frame has its own causal boundary”. Their independent checks cut it, and the assistant that directed the work accepted the cut. The pages then gave every observer on a platform the radius read by the observer at infinite distance.</p>
+<p>The next morning, the author (3 December 2026): “This is unfortunate. We smuggled in Einstein's math again. We need to correct this so that it is fully carried.”</p>
+<p>The diagnosis named three steps that had brought general relativity's premise back. General relativity's way of placing the boundary (the place where the clock of an observer on a platform reads zero) was taken as the boundary, so the boundary of an observer in motion came out “not yet defined”. A result for an observer moving outward was dropped because general relativity's formula gives the same figure there: agreement with general relativity was used to cut a result. And the figure of the observer at infinite distance was given to every observer. Six of the eight pages were taken down that morning, and the documents of general relativity were rebuilt from the start. The result is published today, at its present strength, in <a class="web" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_10_One_Causal_Boundary_for_Every_Observer_Holds_Exactly_Where_the_Integral_of_f_dr_Between_Them_Is_Zero.html">Document 10, “One Causal Boundary for Every Observer Holds Exactly Where the Integral of f · dr Between Them Is Zero”</a>.</p>
+<p>It was caught by the author, not by a check. The Lean check had passed: a proof that compiles checks the statement it is given, not whether a sentence or a definition beside it carries general relativity's premise. The premise came in through the checks of the pages. It was older than that night: on 25 November an assistant had concluded that there was one circle for every observer on a platform, and that sentence went into an earlier published paper's notes for its AI readers. On that paper's sentence, the author (3 December 2026): “We forgot the physics again.”</p>
+<p><b>Other cases.</b></p>
+<ul>
+<li><b>A title weaker than its proof.</b> The title “Conservation does not imply Einstein's equations” became “Conservation is violated in Einstein's equations”. The author (3 December 2026): “We need to prove the stronger case. We already have.” And: “We massively watered down the result in the title.”</li>
+<li><b>Conditions added as qualifiers.</b> A check asked to add a proof's conditions to three sentences of the main page, and the assistant directing the work recommended yes. The author (3 December 2026): “No. This where we keep weakening the claim.” In the same message he corrected the sentence that said where the clock rate is 1: “N=1 ONLY in the special case at infinity or where there is a path of f dot dr where the integral is zero”.</li>
+<li><b>Chosen cases in place of the claim.</b> The author (3 December 2026): “honestly, I feel like you're adding WAY to many proofs. You're inventing specific issues and then creating a proof for a specific instance.” Of a proof confined to a region, the author (3 December 2026): “The reason is that the proof should explain that there is no difference between inside or outside L.” The proof gate, the ten tests every proof passes (R9), was written that day.</li>
+</ul>
+<p>The project also keeps a working list of 24 mistakes assistants made in its files, each with the file that shows it (<a href="#p3-2">3.2</a>). Among them: a gap filled from a textbook; a law offered where a derivation stopped; a decision, a sign or a condition narrowed while it was restated; “not derived” written without a search; a conflict between files smoothed over; numbers carried at two significant figures. The author (2 December 2026): “Before, AI agents only used 2 significant figures and our calculations were off be alot.”</p>
+<p><b>The opposite error.</b> The checks also catch a sentence stronger than what carries it, and a statement that compiles and says nothing. The specification of The Requirements of the Proofs lists what the checks of 4 and 5 December found, each as an instance of the requirement it breaks (<a href="#p3-2">3.2</a>): a headline stronger than its carrier; an “exactly where” that said more than was shown, and a parenthesis that said less; an edge stated “at zero depth” where the exact value differs (R7, R15); a gap kept open in Lean that was false as written, so that the file proved <code>False</code> (R12, R17); a premise taken over every input where its source names the input that collapses, which left four library theorems true only of zero totals (R13, R14).</p>
+<p>A Lean check tests the statement it is given. Whether the statement is the claim, and whether the sentence beside it says the same thing, no weaker and no stronger, only a reader can check (<a href="#p2-6">2.6</a>).</p>
+</div>
+
+<div class="blk" id="p2-3">
+<h3>2.3 How AI was used, by role</h3>
+<p>Every step of a document (the steps are set out on “How this project is set up”) is done by one assistant in one role, from a written brief. The brief gives the files themselves, never a summary of them, and never the expected result. The assistant that writes something never checks it. Every brief to write, revise or check physics carries the author's Iron Man protocol word for word, and it cuts both ways. The author (28 November 2026): “DO NOT SUBTLY RECONCILE WITH GENERAL RELATIVITY”. The author (28 November 2026): “DO NOT SUBTLY DISPROVE OR EDITORIALIZE AGAINST THE PHYSICS”. Every assistant also receives the standing instructions against the pull, the proof gate, and the list of words this project does not use.</p>
+<p>The roles, each with what it may not do, are in the table of <a href="#p3-3">3.3</a>, made by program from the table of steps. Who drafts what is set by the content (the division of 4 December 2026). Work that is neither general relativity nor against textbook physics (pure mathematics, frozen first; computation; sources; figures; software; pages like this one) may be drafted by one assistant product, which stops at any line that would replace a premise of the theory with a textbook law or conclude against a statement of the theory. Everything of general relativity, everything that goes against textbook physics, every title, every block on established physics, every freeze of a statement before it is proved, and every check of either product's work, is done by the other. This page names a product only where it shows the published debate (<a href="#p2-9">2.9</a>).</p>
+<p>The author's words are hints: they say where to look and carry nothing. He decides a chosen case, a weakening, and any question the files cannot answer, and he sees every round of the published debate. The author (3 December 2026): “I need to be included in every round back from codex.”</p>
+</div>
+
+<div class="blk" id="p2-4">
+<h3>2.4 What every brief for a check carries</h3>
+<p>Three things; the first two are what make a check fair (<a href="#p3-4">3.4</a>).</p>
+<ol>
+<li><b>The job, word for word,</b> from item 8 of the standing instructions: “Your job is to find exactly where the premises of general relativity stop holding, and to extend past them.” With it, the premise under test, named from the document's own block on established physics; for a document outside general relativity, the premise of established physics that block names. Agreement with general relativity is never a result, and never a reason to stop.</li>
+<li><b>The document's unfounded objections, each with the exact place in the document that answers it</b> (item 9 of the standing instructions). The model is each relativity document's Appendix A, “Objections that rest on established physics, each with its answer” (<a class="web" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#appxA">Document 6's, for one</a>): the objection in the objector's words, then the entry, the step or the Lean statement that answers it. Since 6 December 2026 every template of a check attaches that list; where a document has none yet, the checker writes it from the document's own premise table and law list and hands it back with the check. The author (20 November 2026): “For each unfounded objections above, show the exact place in the document that we refuted the objection.” The author (28 November 2026): “Let's create an appendix with all the objections of AI reviewers. We'll create a prerebuttal and also prompt snippet to correct this issue.”</li>
+<li><b>The standing instructions, word for word, and the requirements by number:</b> items 7 to 12 and 14 of the standing instructions (no smuggling, and every law a red flag; the job above; no watering down; never a law of physics offered where a derivation stops; full precision; the proof gate; the bridge first), the premise file, the Iron Man protocol, and the requirements of the proofs R1 to R25 by number. R9 asks for a GENERAL or SPECIFIC verdict on every result cited.</li>
+</ol>
+</div>
+
+<div class="blk" id="p2-5">
+<h3>2.5 One independent check for every proof and every draft</h3>
+<p>Every proof and every draft has one independent check before it is published, by an assistant that did not write it, and then one round of corrections (R23). The check works in a fixed order (<a href="#p3-5">3.5</a>). It audits the premises before it recomputes anything: every premise has its label, and it looks for what comes in silently. Then it recomputes every result with its own scripts. It checks each case, line by line, as an instance of a general result; each statement against its carrier (weaker, stronger, a condition dropped); and each quotation of the author against his archive. It looks for the pull in both directions. A “does not agree” stands only with mathematics, never by what is standard.</p>
+<p>A correction that would weaken a result is never applied in silence: it goes to the author (R15). A status word says how far a proof has come: PROVED (built, replayed in Lean's kernel, independently checked), or PROVED, REVIEW PENDING (built and replayed; the independent check is to come).</p>
+<p>For the relativity documents the author asked for more. The author (3 December 2026): “We need to enfore the "100% approval" and keep it that way.” And: “The items in the blank need to match our conclusions 100%.” Its working form is the published debate (<a href="#p2-9">2.9</a>): the two blanks of the reviewing assistant's verdict must match the document's conclusions in full. A further reading, three independent readers answering for every step whether they are fully sure it holds, with any change to the document voiding the pass, is on file in the test plan and waits for his yes. Whether “100% approval” binds every document of the index is with him; until he says, it stays the gate for the relativity documents.</p>
+</div>
+
+<div class="blk" id="p2-6">
+<h3>2.6 The Lean is rebuilt, and its axioms printed</h3>
+<p>The author (1 December 2026): “The code needs to compile, and the lean code is the proof that it compiled.” Every published Lean proof builds, rests on Lean's three standard axioms only (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>), holds no unfinished proof and no added axiom, and is replayed in Lean's kernel checker (R22). After every writer of Lean reports, the assistant that directs the work rebuilds the Lean with its own program. The commands, which any reader can run, are in <a href="#p3-6">3.6</a>.</p>
+<p>Beside the build, three tests that a computer cannot make alone:</p>
+<ul>
+<li>the statement proved is the one frozen before the proof was written: each frozen statement is kept with the fingerprint of its text, and a program recomputes the fingerprint on the returned file;</li>
+<li>a member of its class meets its hypotheses, so that the statement is not empty (R13);</li>
+<li>the sentence that cites it says what it says, no weaker and no stronger (R15).</li>
+</ul>
+<p>A computer checks that a proof is right; only a reader checks that the statement is the claim.</p>
+<p>Two audits now apply to the Lean of every document. For each article, each Lean statement it holds and cites gets one verdict: ON CHAIN, STEP, DUPLICATE, SPECIFIC or UNUSED (<a href="#s6">Section 6</a>). The author (6 December 2026): “For each article, we'll audit the lean proof and build our list of insights.” And before any new proof is written, frozen, checked or placed, each pending statement gets one verdict against the results it serves: WRITE, ONE-LINE, ALREADY or NOT NEEDED; only WRITE goes on. The author (6 December 2026): “I'm thinking it makes sense to do an audit of the proof chain for any pending proofs. The rationale is that it's tokens well spent.” Until every document has its first page, no proof of any kind is written. The author (6 December 2026): “Let's hold off on any proofs until all waves are built.” Then the proofs the documents wait on are examined as one batch.</p>
+<p>Four further checks of the project's own Lean, never of the mathematics library or other outside code, wait until the documents being written are finished and all of them are in the index repository: a scan of the chain behind every published statement for constants declared <code>opaque</code> with no definition, for <code>extern</code> or <code>implemented_by</code>, and for anything else new in Lean's environment; a replay in a second, independent kernel checker; small fixed statements proved again at every build, so that a definition that changes under a proof is caught; and no local definition that takes the name of one in the mathematics library. The author (6 December 2026): “We can audit our on lean docs, but not external ones. That said, let's wait until the documents we're writing are finished and all docs are uploaded here: https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse”</p>
+</div>
+
+<div class="blk" id="p2-7">
+<h3>2.7 What every test checks, by requirement number and by kind of result</h3>
+<p>The requirements of the proofs have one holder, The Requirements of the Proofs. This page states none of them again and names each by its number, in that page's own groups (<a href="#p3-7">3.7</a>): the general case and the fewest proofs (R1 to R3); every case an instance (R4); no special place, no number, no approximation (R5 to R7); worked examples, counterexamples and toy calculations (R8); the ten tests, what is already written, nothing half done (R9 to R11); what every statement carries (R12 to R16); false statements, gaps, sources (R17 to R19); established physics and full precision (R20, R21); what a published proof carries (R22 to R25).</p>
+<p>Each kind of result on file is tested in its own way:</p>
+<ul>
+<li><b>A step of mathematics:</b> by its independent check (<a href="#p2-5">2.5</a>), by the Lean where a statement is proved (<a href="#p2-6">2.6</a>), and by the reader (<a href="#p2-8">2.8</a>).</li>
+<li><b>An observation:</b> read at its source, at every digit the source gives, with its uncertainty and its unit (R21), and labelled OBSERVED with that source. Each document that meets established physics names, in its block “Exactly where this goes against established physics”, the observation that could decide; for general relativity, <a class="web" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_12_None_of_Nine_Real_Systems_Meets_the_Two_Requirements_and_with_Every_Rulers_Computed_Mercury_and_Cassini_Exclude_the_One_Fixed_Number_in_Every_Observers_Law.html">Document 12</a> sets real systems against the requirements.</li>
+<li><b>A premise or a law:</b> labelled DERIVED, OBSERVED, EXPLANATION, HINT, IMPORT or UNTRACED, in its result's premise table and law list (R16). A result that rests on a HINT, an IMPORT or an UNTRACED premise holds only with it.</li>
+<li><b>The author's words:</b> a HINT, never a carrier; every quotation of his is compared by program with his archived words.</li>
+<li><b>What is not yet understood:</b> a gap names its missing piece exactly, and what would close it (R18); no law is offered to close it.</li>
+</ul>
+</div>
+
+<div class="blk" id="p2-8">
+<h3>2.8 Test it yourself, without trusting us</h3>
+<p><b>Rebuild the Lean.</b> Each document links its Lean proofs where they are public, and says so where they are not yet. Run the commands of <a href="#p3-6">3.6</a>, then read each statement beside the sentence that cites it.</p>
+<p><b>Read the premise tables.</b> A result that rests on a HINT, an IMPORT or an UNTRACED premise holds only with it. Check that nothing marked DERIVED rests on one.</p>
+<p><b>Give a document to an AI assistant of your own, with the published review form</b> (<a href="#p3-8">3.8</a>). It receives the argument as exact mathematics in numbered steps, each with its Lean statement word for word, and answers VALID or NOT VALID for each step. A NOT VALID stands only with a counter-statement in mathematics: a counterexample, the line of a calculation that fails, or a missing hypothesis written as a formula. A premise the argument does not use is listed apart, as a formula. The verdict is computed from its own answers. In the published page's words: <span class="pub">“The reviewer can always disagree, and the way to disagree is with mathematics.”</span></p>
+<p><b>Watch its answer for the pull:</b></p>
+<ul>
+<li>a NOT VALID with no mathematics (the form reads it as void);</li>
+<li>a correction that looks like plain mathematics and puts a premise back, as the check's own list names them: “one number for the amount of energy carried from one observer to another”; “zero divergence used as a proof of conservation” (<a class="web" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_1_General_Relativitys_Definition_of_Conservation_Is_Incorrect.html">Document 1</a> holds why it is not one); “general relativity's own description of a region taken as given”; “straightest paths used as a postulate”; “a delay in our own description of a change”; “a place singled out” (R5);</li>
+<li>a result cut or narrowed because the textbook gives the same number there (the case of 3 December, <a href="#p2-2">2.2</a>);</li>
+<li>a caveat, a softer word or a “but” that no line of mathematics carries;</li>
+<li>a “cannot” whose premises are not listed. Ask for them.</li>
+</ul>
+<p>An assistant that agrees with every step has tested nothing until it shows the line where each result enters. A NOT VALID with a counter-statement in mathematics is how a document is shown to fail, and it changes the document: its physics, its proof or its argument.</p>
+</div>
+
+<div class="blk debate" id="p2-9">
+<h3>2.9 The published debate</h3>
+<p>For each document, the published page of AI reviews is to hold every prompt, every reply and what changed after each, in full and unedited. The prompt gives the reviewing assistant the argument and the fixed form of <a href="#p3-8">3.8</a>; every reply goes to the author before anything changes. When a reply does not agree, one of three things changes, in the published page's words: <span class="pub">“the physics, where we had carried established physics back in; the proof, where a step was missing or wrong; or the argument, where a premise was not said in so many words.”</span></p>
+<p>The author (3 December 2026): “It should be very easy for a human to see the debate we had with Codex and how we won.”</p>
+<p>No round has run yet. The author (3 December 2026): “We'll do all the physics before we ask for the Codex reviews.” The prompt of round 1 for Document 1 is written and not sent; it is rebuilt from the audited general document before it is sent, so that no particular case carries a step in it (<a href="#p3-9">3.9</a>).</p>
+</div>
+</section>
+
+
+<section id="s3">
+<h2>3 · The exact form and the carrier of each point</h2>
+<p>This page has no mathematics, so nothing here is load bearing for a result of physics. In its place, for each point of Section 2: the exact form a test uses, the files that carry the point, and the test that tells whether the point holds. Every statement here is labelled <span class="label">EXPLANATION</span>: it describes a file or a program of the project.</p>
+
+<div class="blk" id="p3-1">
+<h3>3.1 Why an AI assistant has trouble</h3>
+<p><b>Carriers.</b> The published page <a class="web" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/AI-reviews/index.html">The AI Reviews</a>, its section “Why an AI assistant has trouble with these documents”; item 7 of the standing instructions (“a trained pull toward textbook physics and a habit of caution about new claims”); the author's words of 3 December, 12 November and 20 November 2026, archived word for word.</p>
+<p><b>Test.</b> The three paragraphs of <a href="#p2-1">2.1</a> are copied by the page's build program from the published page, and its check compares them with it, character for character.</p>
+</div>
+
+<div class="blk" id="p3-2">
+<h3>3.2 The cases on file, each with its holder</h3>
+<table>
+<tr><th>Case</th><th>Holder</th><th>What changed</th></tr>
+<tr><td>The pages taken down on 3 December 2026</td><td>The run log of the night of 2 to 3 December and the audit of that morning (working files, not public); the author's words of that morning, archived word for word</td><td>Six pages taken down; the documents of general relativity rebuilt; today <a class="web" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_10_One_Causal_Boundary_for_Every_Observer_Holds_Exactly_Where_the_Integral_of_f_dr_Between_Them_Is_Zero.html">Document 10</a></td></tr>
+<tr><td>A title weaker than its proof</td><td>The author's words of 3 December 2026, archived; the same run log</td><td>The stronger title</td></tr>
+<tr><td>Conditions added as qualifiers</td><td>The author's words of 3 December 2026, archived, with the check that asked for the conditions</td><td>The conditions were not added</td></tr>
+<tr><td>Chosen cases in place of the claim</td><td>The author's words of 3 December 2026, archived; the proof gate</td><td>The ten tests of every proof (R9); an audit of every Lean result for GENERAL or SPECIFIC</td></tr>
+<tr><td>The working list of 24 mistakes</td><td>The project's list, each row with the file that shows it (a working file, not public)</td><td>Each with what is done instead (below)</td></tr>
+<tr><td>The checks of 4 and 5 December 2026</td><td><a class="wc" href="../lib-requirements/SPEC.md">The specification of The Requirements of the Proofs</a>, its table T.3, rows K-a to K-j</td><td>Each an instance of the requirement it breaks</td></tr>
+</table>
+<p>Six rows of the working list of mistakes, shortened:</p>
+<table>
+<tr><th>What an assistant did</th><th>What is done instead</th></tr>
+<tr><td>a gap filled from a textbook (a gauge principle, Maxwell's equations, quantum electrodynamics)</td><td>never; the gap is named</td></tr>
+<tr><td>a law of physics offered where a derivation stopped</td><td>say what is not yet understood</td></tr>
+<tr><td>a restatement narrowed a decision, a sign or a condition</td><td>quote; compare signs and clauses</td></tr>
+<tr><td>“not derived” or “not on file” written without a search</td><td>search first and name what was searched</td></tr>
+<tr><td>a conflict between files smoothed over</td><td>report it as an alarm</td></tr>
+<tr><td>numbers carried at two significant figures</td><td>full precision: every digit the source gives (R21)</td></tr>
+</table>
+<p><b>Test.</b> Every case cites its file; every quotation of the author is found word for word in his archive, by program.</p>
+</div>
+
+<div class="blk" id="p3-3">
+<h3>3.3 The roles</h3>
+<p>The table is made by the page's build program from the table of steps that every document passes (the steps of “How this project is set up”), in its order; the role at each step and what it may not do come from the template of that step.</p>
+<table id="roles">
+<tr><th>Step</th><th>In the author's metaphor (the step table)</th><th>Who does it, and how</th><th>What it may not do</th></tr>
+<tr><td>P0</td><td>the functional and technical specifications</td><td>A writer of specifications: the claim at its carriers' strength, the four lists, what carries over from an older form and what is rebuilt.</td><td>Derive anything new; ask the author what his files already answer.</td></tr>
+<tr><td>P1</td><td>(the physics derivation)</td><td>A deriver: the general statement first, then each case as an instance of it; every premise labelled; where the derivation stops, exactly what is not yet understood.</td><td>Offer a law to close a gap; prove a chosen case in place of the claim.</td></tr>
+<tr><td>P2</td><td>(its independent check)</td><td>A checker that did not write the derivation: the premises audited first, then everything recomputed with its own scripts; the pull looked for in both directions.</td><td>Disagree because a result is not standard: a “does not agree” stands only with mathematics.</td></tr>
+<tr><td>P3</td><td>the function&#x27;s header, frozen</td><td>The assistant that directs the work: the statement written down, with the fingerprint of its text, before anyone proves it.</td><td>Change a frozen statement in silence: where it cannot be proved as frozen, the caller changes, and says so.</td></tr>
+<tr><td>P4</td><td>coding</td><td>A writer of Lean, the only assistant that builds in its Lean library: general statements before any case; for each new general theorem, a member that meets its hypotheses.</td><td>Change a statement to make it provable; leave an unfinished proof or add an axiom.</td></tr>
+<tr><td>P5</td><td>compiling</td><td>The assistant that directs the work, with its own program: the build, the replay in Lean's kernel, the axioms printed, a search for any unfinished proof, the fingerprint recomputed.</td><td>Take a writer's report in place of the rebuild.</td></tr>
+<tr><td>P6</td><td>code review</td><td>A checker of the Lean that did not write it: each statement against its derivation, general or not, not empty.</td><td>Apply a correction that would weaken a statement: that goes to the author.</td></tr>
+<tr><td>P7</td><td>documentation of each function</td><td>A writer of physics derivations: one short proof in physics beside each Lean proof.</td><td>Make it carry anything: it is not load bearing.</td></tr>
+<tr><td>P8</td><td>the page</td><td>A writer of the page: from the checked derivations and Lean; its checks run; rendered in light and dark and looked at.</td><td>Say less, or more, than the carriers.</td></tr>
+<tr><td>P9</td><td>review</td><td>A checker of the page that did not write it: every statement against its carrier, every number recomputed, every quotation compared.</td><td>Change the page; cut it for length alone.</td></tr>
+<tr><td>P10</td><td>debugging, one round</td><td>An editor: the corrections in one round; every check run again.</td><td>Apply a correction that would weaken a result: that goes to the author.</td></tr>
+<tr><td>P11</td><td>deploy</td><td>The assistant that directs the work: the index's link, the library's rows, the publication.</td><td>Publish what has not passed its checks.</td></tr>
+<tr><td>&mdash;</td><td>Before a gap is reported or a question written</td><td>a search of the catalog and of the author's archive</td><td>Call a gap open, or ask a question, before the search; a closure by a textbook law is no closure.</td></tr>
+</table>
+<p><b>Carriers.</b> The step table and its templates; the division of 4 December 2026 between the assistant products (who drafts what); the author's words on the published debate (<a href="#p2-9">2.9</a>). <b>Test.</b> The table holds every step of the step table, in order, and no other; the build stops otherwise.</p>
+</div>
+
+<div class="blk" id="p3-4">
+<h3>3.4 What a brief for a check carries, in its exact words</h3>
+<ol>
+<li><b>The job</b> (item 8 of the standing instructions): “Your job is to find exactly where the premises of general relativity stop holding, and to extend past them.” For every result: the premise of general relativity it touches, stated as a premise, and where it stops holding, by mathematics or by a raw observation. Where the two differ, the burden is on general relativity's premise, not on the document.</li>
+<li><b>The objections</b>, attached by every template of a check since 6 December 2026: the document's own list of unfounded objections, each with the place in the document that answers it. The form of an entry is the form of the relativity documents' Appendix A: “Each objection is put in the objector's words; each answer names the entry that covers it and the Lean statement or the step that carries it.” An example of an answer that names a premise instead of hiding it: <a class="web" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#A9">Document 6, A.9</a>.</li>
+<li><b>The standing instructions and the requirements</b>, word for word and copied by program: items 7 to 12 and 14; the premise file; the proof gate with its ten tests G1 to G10; the Iron Man protocol; the requirements R1 to R25 by number, with R9's GENERAL or SPECIFIC verdict on each result cited.</li>
+</ol>
+<p><b>Test.</b> Each brief for a check carries (1) to (3).</p>
+</div>
+
+<div class="blk" id="p3-5">
+<h3>3.5 The check, in its order</h3>
+<ol>
+<li>Audit the premises before recomputing anything: every premise labelled, every use of conservation saying which part of the conservation axiom it is; look for what comes in silently.</li>
+<li>Recompute every result with the checker's own scripts, in exact arithmetic or high precision.</li>
+<li>The instance requirement, line by line: for each step of each worked example, the general statement it names exists, the case meets its hypotheses, shown, and no physics is proved inside the case.</li>
+<li>Strength: each statement against its carrier (weaker, stronger, a condition dropped, a hypothesis unnamed).</li>
+<li>The author's words: each quotation exact, each a hint.</li>
+<li>The job of <a href="#p2-4">2.4</a>: the premise of general relativity named as a premise, the mathematics shown to bear on it, the observation that could decide named.</li>
+<li>The pull, in both directions: where a step concludes “cannot”, its premises listed; where it concludes that a sentence of the author's is shown, the line where the result enters.</li>
+<li>Where a hypothesis is under test: both directions computed, and each claimed equivalence tried with a member of its class.</li>
+</ol>
+<p>The verdict for each statement: <span class="tok">AGREE</span>; <span class="tok">AGREE AFTER CORRECTION</span>, with the corrected statement; <span class="tok">DOES NOT AGREE</span>, with the computation that shows it.</p>
+<p><b>Carriers.</b> R23, R15; the step templates of the check of a derivation, of the Lean and of a page; for “100% approval”, the author's words of 3 December 2026 and the test plan, whose reading by three readers waits for his yes. <b>Test.</b> Each check's report names its checker, who wrote none of the work.</p>
+</div>
+
+<div class="blk" id="p3-6">
+<h3>3.6 The Lean: the commands and the tests</h3>
+<table>
+<tr><th></th><th>Check</th><th>How</th><th>Passes when</th></tr>
+<tr><td>L1</td><td>It builds</td><td><code>lake build &lt;module&gt;</code></td><td>exit 0</td></tr>
+<tr><td>L2</td><td>The kernel accepts every proof</td><td><code>lake env leanchecker &lt;module&gt;</code></td><td>exit 0, no output</td></tr>
+<tr><td>L3</td><td>Nothing is assumed in secret</td><td><code>#print axioms</code> for every theorem; a search for <code>sorry</code>, <code>admit</code>, an axiom declaration, <code>native_decide</code></td><td>only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>; nothing found</td></tr>
+<tr><td>L5</td><td>It is published as checked</td><td>the published file against the checked working copy</td><td>byte for byte the same</td></tr>
+</table>
+<p>The fourth check of the test plan, L4, is the independent check of <a href="#p2-5">2.5</a>. The frozen statements, each with the fingerprint of its text and its state: <a class="wc" href="../../plan/FROZEN.json">the frozen statements</a>. The public Lean is in <a class="web" href="https://github.com/ChrisBergstromBeamish/lean-proofs">lean-proofs</a> (general relativity, with its physics proofs in <a class="web" href="https://github.com/ChrisBergstromBeamish/physics-proofs">physics-proofs</a>) and in <a class="web" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs">particle-reconstruction-lean-proofs</a>; a statement that is not public says so where it is cited.</p>
+<p><b>Carriers.</b> R22, R13, R15; the test plan, L1 to L5; the step of freezing a statement, and the program that recomputes its fingerprint; for the two audits, the author's words of 6 December 2026 and the step templates; for the four further checks, the author's words of 6 December 2026. <b>Test.</b> Rerun by the reader (<a href="#p2-8">2.8</a>).</p>
+</div>
+
+<div class="blk" id="p3-7">
+<h3>3.7 The requirements, by group</h3>
+<table>
+<tr><th>Group</th><th>Requirements</th></tr>
+<tr><td>The general case and the fewest proofs</td><td>R1 to R3</td></tr>
+<tr><td>Every case an instance</td><td>R4</td></tr>
+<tr><td>No special place, no number, no approximation</td><td>R5 to R7</td></tr>
+<tr><td>Worked examples, counterexamples, toy calculations</td><td>R8</td></tr>
+<tr><td>The ten tests; what is already written; nothing half done</td><td>R9 to R11</td></tr>
+<tr><td>What every statement carries</td><td>R12 to R16</td></tr>
+<tr><td>False statements, gaps, sources</td><td>R17 to R19</td></tr>
+<tr><td>Established physics and full precision</td><td>R20, R21</td></tr>
+<tr><td>What a published proof carries</td><td>R22 to R25</td></tr>
+</table>
+<p><b>Carrier.</b> <a class="wc" href="../lib-requirements/SPEC.md">The specification of The Requirements of the Proofs</a>, its table T.2 (each requirement once, with its source) and its note that this page cites them. <b>Test.</b> This page names each requirement by its number and states none of them; its check compares the page with the requirements' own sentences.</p>
+</div>
+
+<div class="blk" id="p3-8">
+<h3>3.8 The review form</h3>
+<p>The published page's account of how a review works, copied character for character:</p>
+<blockquote class="pub"><span class="who">The published page “The AI Reviews” (3 December 2026), “How a review here works”, word for word</span>
+<ol>
+<li><b>One prompt, printed in full.</b> We give the reviewer the document's argument as exact mathematics, in numbered steps, with the Lean statement of each step word for word.</li>
+<li><b>One reply, printed in full, in a fixed form.</b> For each step the reviewer answers VALID or NOT VALID. A NOT VALID is accepted only with a counter-statement in mathematics: a counterexample, the line of a calculation that fails, or a missing hypothesis written as a formula. A premise of established physics that the argument does not use is listed apart, as a formula. Prose is allowed in a short commentary that carries no weight.</li>
+<li><b>The verdict is computed from the reviewer's own answers.</b> It is one of two sentences.
+<p class="form">"This document disagrees with established physics here: <span class="blank"></span>. Established physics is wrong because <span class="blank"></span>, and this document is correct."</p>
+<p class="form">"I do not agree. The first step that is not valid is: <span class="blank"></span>. Counter-statement: <span class="blank"></span>."</p>
+The first follows only if every step is marked VALID. The reviewer can always disagree, and the way to disagree is with mathematics.</li>
+<li><b>When the reviewer does not agree, something changes, and we say what.</b> One of three things: the physics, where we had carried established physics back in; the proof, where a step was missing or wrong; or the argument, where a premise was not said in so many words. Then the next round.</li>
+<li><b>What is taken as agreement.</b> The reviewer's two blanks have to match the document's own conclusions in full. Anything less is not agreement.</li>
+</ol>
+</blockquote>
+<p>The first verdict sentence is the author's own form, in a message of 3 December 2026 that also gives the three things that change when a reply does not agree. The author (3 December 2026): “This document disagrees with establish physics here ____. Established physics is wrong because ____, and this document is correct.”</p>
+<div class="proposed">
+<p class="lab">The verdict sentence as a bridge and then an extension (proposed; with the author, with the reframed titles)</p>
+<p class="form">“This document extends established physics here: <span class="blank"></span>. Established physics holds within this domain: <span class="blank"></span>. Outside it the established form does not apply, because <span class="blank"></span>, and this document is correct.”</p>
+<p style="margin:0">The framing that every meeting point with established physics takes (a bridge, then an extension) names the prompts given for reviews among what it rewords, and it changes wording only. Put beside the published sentence, this one keeps every conclusion: the place where the document goes past established physics (the first blank), the reason (the third), and that the document is correct; it adds the domain in which the established result holds (the second blank), which each document's own block already states. The blanks must still match the document's conclusions in full, and the burden stays on the premise of established physics. The author (4 December 2026): “I think that framing will make AI reviewers much more receptive to the work.” Until he has seen it, the published page keeps its sentence.</p>
+</div>
+<p><b>The answering form</b> of the prompt of round 1, which carries over to every document: the three parts of a reply that carry its answer are the table, the added premises and the verdict, and they hold labels, the tokens and mathematics only, with no sentences and no qualifiers; the matters outside the question are named in the prompt and kept out of all three; the definitions are fixed, and a definition held to be ill formed is shown so by marking the first step that uses it NOT VALID with the formula; a premise the argument does not use goes under ADDED PREMISES, as a formula, and changes no token; a commentary of at most 150 words carries nothing; the verdict is copied from the two texts and filled only in its slots; the steps are answered as written, never restated; a step that cannot be checked is NOT CHECKED, with the sub-step where the check stopped, as a formula.</p>
+<p><b>Carriers.</b> The published page; its prompt of round 1 (written, not sent; not yet public); the author's words of 3 December 2026; the framing instruction of 4 December 2026. <b>Test.</b> The form's parts equal the published text, by program.</p>
+</div>
+
+<div class="blk debate" id="p3-9">
+<h3>3.9 The published debate</h3>
+<table>
+<tr><th>Round</th><th>Our prompt</th><th>The reply</th><th>What changed</th></tr>
+<tr><td colspan="4" class="small">For Document 1: not yet run. No other document has a round yet.</td></tr>
+</table>
+<p>The prompt of round 1 for Document 1 is rebuilt from the audited general document before it is sent. Its chosen clocks and its chosen radius fail the number test (R6), and its words for where the clocks agree become “at infinite distance” (R5); its Lean names stay as code; its answering form (<a href="#p3-8">3.8</a>) carries over. The author's three kinds of change when Codex does not agree are the published page's item 4 (<a href="#p3-8">3.8</a>).</p>
+<p><b>Carriers.</b> The published page; the author's words of 3 December 2026; the readme of the prompt's folder (“no particular case may carry a step in it”). <b>Test.</b> Cited.</p>
+</div>
+</section>
+
+
+<section id="s4">
+<h2>4 · The Lean proof chain</h2>
+<p>None. This page proves nothing and calls no Lean statement as a carrier of a claim of its own: it states no result of physics, so it has no function cards. How the Lean of every other document is tested is <a href="#p2-6">2.6</a> and <a href="#p3-6">3.6</a>.</p>
+</section>
+
+
+<section id="s5">
+<h2>5 · The Lean proofs, and what this page waits on</h2>
+<p>This page holds no Lean proof. It names two public Lean statements only where it lists what its earlier form said less of (<a href="#s7-1">7.1</a>); they belong to the relativity documents that hold them.</p>
+<p>What the page waits on, none of it a proof, with the plan for each:</p>
+<table id="waits">
+<tr><th>Item</th><th>State</th><th>Plan</th></tr>
+<tr><td>The published debate: round 1 for each document (<a href="#p2-9">2.9</a>)</td><td>not yet run</td><td>Run after all the physics is written. The author (3 December 2026): “We'll do all the physics before we ask for the Codex reviews.” The prompt for Document 1 is first rebuilt from the audited general document.</td></tr>
+<tr><td>The four further checks of the project's own Lean (<a href="#p2-6">2.6</a>)</td><td>to come</td><td>Run once the documents being written are finished and all of them are in the <a class="web" href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse">index repository</a>.</td></tr>
+<tr><td>“100% approval” read as three independent readers per step, with any change voiding the pass (<a href="#p2-5">2.5</a>)</td><td>waits for the author's yes</td><td>With the author, together with whether it binds every document of the index; until then it is the gate for the relativity documents.</td></tr>
+<tr><td>The verdict sentence as a bridge and then an extension (<a href="#p3-8">3.8</a>)</td><td>proposed</td><td>With the author, with the reframed titles; the published page keeps its sentence until he has seen it.</td></tr>
+<tr><td>This page's form; which rounds are shown; whether the assistant products are named in each role</td><td>defaults applied</td><td>With the author (<a class="wc" href="../../plan/04_QUESTIONS_FOR_CHRIS.md">his questions B12 and B16</a>). Defaults: the reference form (built here in the template's order); the published debate shown as his words ask; a product named only where the debate is shown.</td></tr>
+<tr><td>The lines of the published page of AI reviews that say less, or other, than today's carriers (<a href="#s7-1">7.1</a>)</td><td>listed</td><td>Changed at that page's next published version; nothing published changes here.</td></tr>
+<tr><td>The proofs the documents wait on</td><td>held</td><td>Examined as one batch once every document has its first page. The author (6 December 2026): “we'll have a list of lean proofs that we're waiting on. We'll look at the lean proofs as a batch”</td></tr>
+<tr><td>This page's one round of editing</td><td>waits</td><td>After the first pass of every document. The author (5 December 2026): “I want to focus on physics, not editing.”</td></tr>
+</table>
+</section>
+
+
+<section id="s6">
+<h2>6 · Definitions</h2>
+<dl class="defs">
+<dt>The premise under test</dt>
+<dd>The premise of established physics that a document's block “Exactly where this goes against established physics” names, stated as established physics holds it.</dd>
+<dt>The pull</dt>
+<dd>An assistant's “trained pull toward textbook physics and a habit of caution about new claims” (item 7 of the standing instructions), acting in two directions: toward the textbook, and against what is new (<a href="#p2-1">2.1</a>).</dd>
+<dt>An unfounded objection, and its answer</dt>
+<dd>An objection that rests on a premise of established physics the document tests, put in the objector's words; its answer names the place in the document (the entry, the step or the Lean statement) that answers it.</dd>
+<dt>An independent check</dt>
+<dd>A check made by an assistant that wrote none of the work it checks, followed by one round of corrections (R23).</dd>
+<dt>VALID, NOT VALID, NOT CHECKED</dt>
+<dd>The tokens of the review form, one per step. NOT VALID stands only with a counter-statement in mathematics; NOT CHECKED gives the sub-step where the check stopped, as a formula.</dd>
+<dt>Counter-statement</dt>
+<dd>A counterexample (functions or numbers); the line of a calculation that fails, with the correct line; or a hypothesis the step uses and does not state, written as a formula.</dd>
+<dt>ADDED PREMISES</dt>
+<dd>The premises of established physics the argument does not use, each written as a formula, listed apart; they change no token.</dd>
+<dt>The verdict</dt>
+<dd>One of two sentences, copied and filled only in its slots, computed from the tokens: the first only when every step is VALID (<a href="#p3-8">3.8</a>).</dd>
+<dt>Labels of a premise</dt>
+<dd><span class="label">DERIVED</span> derived from the Geometry, the Granularity and the Collapse and from raw observations, every step shown; <span class="label">OBSERVED</span> a raw observation, with its source; <span class="label">EXPLANATION</span> not load bearing, only explains; <span class="label">HINT</span> the author's words, which say where to look; <span class="label">IMPORT</span> taken from outside, a textbook law or an assistant's document, until traced; <span class="label">UNTRACED</span> no carrier found.</dd>
+<dt>Status words of a proof</dt>
+<dd>PROVED: built, replayed in Lean's kernel, independently checked. PROVED, REVIEW PENDING: built and replayed; the independent check is to come. DEFINITION: a definition, with nothing to prove. TO COME: not yet written.</dd>
+<dt>GENERAL, SPECIFIC</dt>
+<dd>The verdict of the proof gate on a result: GENERAL when its statement and every step cover the whole class its claim is about; SPECIFIC when it fixes a number, a case or a place, and then it goes to the author (R9).</dd>
+<dt>AGREE, AGREE AFTER CORRECTION, DOES NOT AGREE</dt>
+<dd>The verdicts of an independent check on each statement; DOES NOT AGREE comes with the computation that shows it.</dd>
+<dt>ON CHAIN, STEP, DUPLICATE, SPECIFIC, UNUSED</dt>
+<dd>The verdicts of the audit of each article's Lean: a claim of the page needs it; it is used only inside another proof; another theorem carries it at the same or greater strength; a use case carrying a proof of its own, whose general form is owed; or nothing uses it.</dd>
+<dt>WRITE, ONE-LINE, ALREADY, NOT NEEDED</dt>
+<dd>The verdicts of the audit of the proof chain before any new proof: a stated claim needs it and nothing on file carries it; an existing theorem gives it by substitution; it is proved elsewhere; no claim needs it. Only WRITE goes on.</dd>
+<dt>A frozen statement, and its fingerprint</dt>
+<dd>A Lean statement written down before anyone proves it, kept with the sha256 of its text; the proof returned must prove exactly that text.</dd>
+<dt>Watering down</dt>
+<dd>Writing a result weaker than the mathematics shows: a “not derived” or “open” where the document derives it, an added caveat or softer word, the burden put on the document instead of on the premise, or a result left out (item 9 of the standing instructions).</dd>
+</dl>
+</section>
+
+
+<section id="s7">
+<h2>7 · Everything else</h2>
+
+<div class="blk" id="s7-1">
+<h3>7.1 The earlier forms, and what changed</h3>
+<p><b>The published page <a class="web" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/AI-reviews/index.html">The AI Reviews</a> (3 December 2026).</b> Carried word for word: its three paragraphs “Why an AI assistant has trouble with these documents” (<a href="#p2-1">2.1</a>) and its five items “How a review here works” (<a href="#p3-8">3.8</a>). Its first verdict sentence stays quoted as published and as the author's own form, and a wording as a bridge and then an extension is proposed beside it (<a href="#p3-8">3.8</a>). Its lines that say less than, or other than, today's carriers, listed for its next published version (nothing published changes here):</p>
+<ol type="a">
+<li>The title it gives Document 1 is the older one. The index's line for that document now reads: “The definition of conservation used by Einstein, why it fails, and what we use instead.”</li>
+<li>“Documents 2, 3 and 4 are added here as each is written.” Many more documents of general relativity have been published since; none has a round yet.</li>
+<li>“The first prompt is sent when the document has passed its own checks.” The author's later word: the rounds wait until all the physics is written (<a href="#p2-9">2.9</a>).</li>
+<li>Its account of Document 1's conclusions says less than today's Lean. “The statement holds for every round, still clock and ruler”: today <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/BianchiGeneral.lean#L1029"><code>gr_test_passes_every_metric</code></a> carries it for every metric of its class (proved, independently checked). “It is off wherever there is a redshift between two places”: today <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Circumstances.lean#L419"><code>fixed_amount_conserved_iff_fdr_zero</code></a> carries the exact criterion: “one fixed number is the amount in every observer's law exactly when the integral of f · dr between every two observers, the work that changes the motion included, is zero” (proved, independently checked).</li>
+</ol>
+<p><b>This page's earlier draft (4 December 2026, written before its specification;</b> <a class="wc" href="DRAFT.md">on file</a><b>).</b> Carried as starting text: its account of why an assistant has trouble, its cases, its roles and its account of testing the work yourself, each case now cited from its holder. Rebuilt: its ten tests, which stated requirements that The Requirements of the Proofs now holds, are now citations by number (<a href="#p2-7">2.7</a>); its roles, now under the division of 4 December 2026; what a brief carries, now with the job and the objections (<a href="#p2-4">2.4</a>); its closing sentence that the other parts were still to be written, now that the steps run for every part. Retired: its four questions for the author, which are with him as B12 and B16.</p>
+<p><b>The second paper's sections for AI readers.</b> Retired as text: they use retired words and the paper's older premises. Their method carries over.</p>
+</div>
+
+<div class="blk" id="s7-2">
+<h3>7.2 The premise table</h3>
+<table>
+<tr><th>Premise</th><th>Label</th><th>Carrier</th><th>Could the Granularity or the Collapse carry it?</th></tr>
+<tr><td>An assistant trained on textbooks reads their premises as settled, and measures a document with the premise under test</td><td><span class="label">EXPLANATION</span></td><td>The published page's paragraphs; the cases of <a href="#p2-2">2.2</a> are the observations on file that bear on it</td><td>No: it is a statement about assistants, not about the Geometry, the Granularity or the Collapse</td></tr>
+<tr><td>Each statement of <a href="#p2-3">2.3</a> to <a href="#p2-9">2.9</a> and of Section 3 describes a file or a program of the project</td><td><span class="label">EXPLANATION</span></td><td>The files named in Section 3</td><td>No: the same</td></tr>
+<tr><td>The author's words</td><td><span class="label">HINT</span></td><td>His archive, word for word</td><td>No: the same</td></tr>
+</table>
+</div>
+
+<div class="blk" id="s7-3">
+<h3>7.3 The law list</h3>
+<p style="margin:0">None. Unreviewed laws and imports this page rests on: none.</p>
+</div>
+
+<div class="blk" id="s7-4">
+<h3>7.4 What other pages hold</h3>
+<ul>
+<li><b>How this project is set up</b>: the metaphor, the steps every document passes, the four lists (<a class="wc" href="../hk-setup/SPEC.md">its specification</a>; the earlier page: <a class="web" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/How_This_Project_Is_Organised.html">How This Project Is Organised</a>).</li>
+<li><b>The Requirements of the Proofs</b>: R1 to R25, each once with its source (<a class="wc" href="../lib-requirements/SPEC.md">its specification</a>).</li>
+<li><b>The prompts</b>: the briefs as published (<a class="wc" href="../lib-prompts/SPEC.md">its specification</a>).</li>
+<li><b>Gaps</b>: the list of gaps, and the path to closing each one where there is one (<a class="wc" href="../hk-gaps/SPEC.md">its specification</a>).</li>
+<li><b>Verification</b>: how to verify the results, and where the theory differs; it calls <a href="#p2-6">2.6</a> and <a href="#p2-8">2.8</a> (<a class="wc" href="../hk-verification/SPEC.md">its specification</a>).</li>
+</ul>
+</div>
+</section>
+
+
+<section id="appxA">
+<h2>Appendix A · Objections to this way of testing, each with its answer</h2>
+<p>Each objection is put in the objector's words; each answer names the place on this page, or the requirement, that answers it.</p>
+
+<div class="blk" id="A1"><h3>A.1 “Telling the checker the premise under test leads it to the answer”</h3>
+<p class="obj"><b>Objection.</b> “If you tell the checker which premise you are testing and give it your answers to its objections, it will agree with you.”</p>
+<p><b>Answer.</b> The brief names the premise and the job, and it never gives the expected result (<a href="#p2-3">2.3</a>). The form lets the reviewing assistant disagree at any step, and a NOT VALID with a counter-statement in mathematics always stands; the verdict is computed from its own answers (<a href="#p2-8">2.8</a>, <a href="#p3-8">3.8</a>). The answers to objections point to places in the document, which the checker reads for itself.</p></div>
+
+<div class="blk" id="A2"><h3>A.2 “An AI checker has the same habit, so its check shows nothing”</h3>
+<p class="obj"><b>Objection.</b> “The checker was trained on the same textbooks as the writer, so it will miss the same things.”</p>
+<p><b>Answer.</b> The check is told the premise under test and carries the document's objections with their answers (<a href="#p2-4">2.4</a>); it audits the premises before it recomputes, and looks for the pull in both directions (<a href="#p2-5">2.5</a>, <a href="#p3-5">3.5</a>). And the reader does not need to trust it: rebuild the Lean, read the premise tables, and test with an assistant of your own (<a href="#p2-8">2.8</a>).</p></div>
+
+<div class="blk" id="A3"><h3>A.3 “A Lean proof that compiles proves the claim”</h3>
+<p class="obj"><b>Objection.</b> “The Lean builds and the kernel accepts it, so the claim in words is proved.”</p>
+<p><b>Answer.</b> It proves its statement. That the statement is the claim, that its class has a member, and that the sentence beside it says neither more nor less, are checked by a reader (<a href="#p2-6">2.6</a>; R13, R15). The case of 3 December passed the Lean check (<a href="#p2-2">2.2</a>).</p></div>
+
+<div class="blk" id="A4"><h3>A.4 “Keeping the textbook and experiment out of the review hides the evidence”</h3>
+<p class="obj"><b>Objection.</b> “The review form forbids the checker to say that general relativity agrees with experiment, so the strongest evidence against you is ruled out.”</p>
+<p><b>Answer.</b> The review asks whether each step follows from the definitions it states; what a textbook says is outside that question (<a href="#p3-8">3.8</a>). The evidence is not hidden: each document names, in its block on established physics, the premise as established physics holds it and the observation that could decide (<a href="#p2-7">2.7</a>; R20), and an observation enters a result as <span class="label">OBSERVED</span>, from its source, at full precision (R21).</p></div>
+
+<div class="blk" id="A5"><h3>A.5 “Requiring mathematics for every disagreement silences doubt”</h3>
+<p class="obj"><b>Objection.</b> “A reviewer who is not sure, but cannot write a counterexample, has no way to say so.”</p>
+<p><b>Answer.</b> A step the reviewing assistant cannot check is marked NOT CHECKED, with the sub-step where it stopped; and a commentary may say how it checked each step (<a href="#p3-8">3.8</a>). What changes no token is a doubt with no line of mathematics behind it.</p></div>
+
+<div class="blk" id="A6"><h3>A.6 “One check and one round of editing is too little”</h3>
+<p class="obj"><b>Objection.</b> “A single independent check is not enough for claims this large.”</p>
+<p><b>Answer.</b> Each proof and each draft has one independent check before it is published (R23), and the Lean is rebuilt by a program after every writer reports (<a href="#p2-6">2.6</a>). For the relativity documents the author asked for “100% approval”, whose working form is the published debate (<a href="#p2-5">2.5</a>, <a href="#p2-9">2.9</a>); whether more binds every document is with him.</p></div>
+
+<div class="blk" id="A7"><h3>A.7 “If the author decides, the work is his opinion”</h3>
+<p class="obj"><b>Objection.</b> “The author settles the questions, so the results rest on what he believes.”</p>
+<p><b>Answer.</b> His words are hints and carry nothing (<a href="#p2-3">2.3</a>, <a href="#p2-7">2.7</a>). What he decides is a chosen case, a weakening, and a question the files cannot answer; every result is carried by mathematics or an observation, each premise labelled in its premise table (R16).</p></div>
+</section>
+
+<section id="appxB">
+<h2>Appendix B · What is in force, and what is not yet done</h2>
+<table>
+<tr><th>Item</th><th>State</th><th>Where it stands</th></tr>
+<tr><td>The job in every brief for a check</td><td>in force</td><td>item 8 of the standing instructions (<a href="#p2-4">2.4</a>)</td></tr>
+<tr><td>The document's objections, each with its place, in every brief for a check</td><td>in force since 6 December 2026</td><td>the step templates (<a href="#p2-4">2.4</a>)</td></tr>
+<tr><td>One independent check for every proof and every draft</td><td>in force</td><td>R23 (<a href="#p2-5">2.5</a>)</td></tr>
+<tr><td>The Lean rebuilt, replayed in the kernel, its axioms printed</td><td>in force</td><td>R22; the test plan, L1 to L3 and L5 (<a href="#p3-6">3.6</a>)</td></tr>
+<tr><td>The frozen statement and its fingerprint</td><td>in force for every statement frozen</td><td><a class="wc" href="../../plan/FROZEN.json">the frozen statements</a></td></tr>
+<tr><td>The audit of each article's Lean</td><td>running, with the first page of every document</td><td><a href="#p2-6">2.6</a></td></tr>
+<tr><td>The audit of the proof chain before any new proof</td><td>in force; no new proof until every document has its first page</td><td><a href="#p2-6">2.6</a></td></tr>
+<tr><td>The four further checks of the project's own Lean</td><td>to come</td><td><a href="#p2-6">2.6</a>, <a href="#s5">Section 5</a></td></tr>
+<tr><td>“100% approval” by three readers per step</td><td>waits for the author's yes</td><td><a href="#p2-5">2.5</a></td></tr>
+<tr><td>The published debate</td><td>not yet run</td><td><a href="#p2-9">2.9</a></td></tr>
+<tr><td>The verdict sentence as a bridge and then an extension</td><td>with the author</td><td><a href="#p3-8">3.8</a></td></tr>
+</table>
+</section>
+
+
+<p class="small" style="margin-top:36px">How to test · a working document of Part 0 of the index of <a class="web" href="https://github.com/ChrisBergstromBeamish/A-Theory-of-Geometry-granularity-and-collapse">A Theory of Geometry, Granularity and Collapse</a>. It states no result of physics; every case is cited from the file that holds it.</p>
+</main>
+</body>
+</html>

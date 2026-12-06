@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The anchors</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-bar{fill:var(--plane-line);opacity:.75}
+.sv-odds{fill:none;stroke:var(--accent);stroke-width:1.6}
+.sv-curve{fill:none;stroke:var(--accent);stroke-width:2.2}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-b{font-weight:700}
+.sv-c0{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 4}
+.sv-c1{stroke:var(--accent);stroke-width:2}
+.sv-arrow{stroke:var(--minus);stroke-width:2.4}
+.sv-head{fill:var(--minus)}
+.sv-contour{fill:none;stroke:var(--plane-line);stroke-width:1.1}
+.sv-body{fill:var(--ink2)}
+.sv-wave{fill:var(--accent);opacity:.16}
+.sv-wave-c{fill:var(--ink2)}
+.sv-dot{fill:var(--minus)}
+.sv-bell{fill:none;stroke:var(--accent);stroke-width:2}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box2.sv-open{fill:var(--open-bg);stroke:var(--open);stroke-dasharray:6 4}
+.sv-box3{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-link.sv-dash{stroke:var(--open);stroke-dasharray:6 5}
+.sv-hist{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.sv-hist.sv-new{stroke:var(--accent);stroke-width:2.4}
+.sv-hist.sv-gone{stroke:var(--minus);stroke-width:1.4;stroke-dasharray:4 4;opacity:.75}
+.sv-zone{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;stroke-dasharray:6 4}
+.sv-flash{fill:var(--accent);opacity:0}
+.sv-dial{fill:none;stroke:var(--plane-line);stroke-width:10;stroke-linecap:round}
+.sv-needle{stroke:var(--minus);stroke-width:3;stroke-linecap:round}
+.sv-im{fill:none;stroke:var(--open);stroke-width:2.2;stroke-dasharray:7 5}
+@keyframes cvflash{0%,30%{opacity:0}40%{opacity:.55}70%{opacity:.25}100%{opacity:0}}
+@keyframes cvswap{0%,35%{opacity:.18}55%,100%{opacity:1}}
+@keyframes cvshow{0%,35%{opacity:1}55%,100%{opacity:0}}
+@keyframes cvneedle{0%{transform:rotate(-80deg)}50%{transform:rotate(78deg)}100%{transform:rotate(-80deg)}}
+.cv-flash{animation:cvflash 4s ease-in-out infinite}
+.cv-old{animation:cvswap 6s ease-in-out infinite alternate}
+.cv-newh{animation:cvshow 6s ease-in-out infinite alternate}
+.cv-needle{transform-box:view-box;transform-origin:220px 190px;animation:cvneedle 7s ease-in-out infinite}
+.sv-ruler{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-ruler2{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.4}
+.sv-energy{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4}
+.sv-tick{stroke:var(--ink2);stroke-width:1.2}
+.sv-line{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-pick{fill:var(--minus)}
+.sv-orbit{stroke:var(--accent);stroke-width:2.2;fill:none}
+.sv-light{stroke:var(--open);stroke-width:2.4;fill:none}
+.sv-mode{fill:none;stroke:var(--accent);stroke-width:2}
+.sv-mode2{fill:none;stroke:var(--minus);stroke-width:2;stroke-dasharray:6 4}
+@keyframes udscale{0%,15%{transform:scaleX(1)}45%,60%{transform:scaleX(1.8)}90%,100%{transform:scaleX(1)}}
+@keyframes udshrink{0%,15%{transform:scaleX(1)}45%,60%{transform:scaleX(.5556)}90%,100%{transform:scaleX(1)}}
+@keyframes udgrow{0%,15%{transform:scale(1)}45%,60%{transform:scale(1.8)}90%,100%{transform:scale(1)}}
+@keyframes udfade{0%,15%{opacity:1}30%,75%{opacity:.25}90%,100%{opacity:1}}
+@keyframes udpulse{0%,100%{opacity:.25}50%{opacity:1}}
+.ud-scale{transform-box:fill-box;transform-origin:left center;animation:udscale 8s ease-in-out infinite}
+.ud-shrink{transform-box:fill-box;transform-origin:left center;animation:udshrink 8s ease-in-out infinite}
+.ud-grow{transform-box:fill-box;transform-origin:center;animation:udgrow 8s ease-in-out infinite}
+.ud-pulse{animation:udpulse 3s ease-in-out infinite}
+@keyframes udrun{0%,10%{transform:translateX(0)}90%,100%{transform:translateX(240px)}}
+.ud-run1{animation:udrun 3s linear infinite}
+.ud-run2{animation:udrun 5s linear infinite}
+.thought{background:var(--surface);border:2px dashed var(--open);border-radius:6px;padding:12px 18px;margin:14px 0}
+.thought .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:24%}
+#s5-table th:nth-child(2){width:22%}
+#s5-table th:nth-child(3){width:16%}
+#s5-table th:nth-child(4){width:38%}
+#s5-table code{font-size:12px}
+.quote{font-style:italic}
+.wide{overflow-x:auto;margin:8px 0 16px}
+table.anch{font-size:12.5px;table-layout:fixed;width:100%}
+table.anch td,table.anch th{padding:5px 6px;overflow-wrap:anywhere}
+table.anch td:first-child{font-weight:700}
+table.anch th:nth-child(1){width:7%}
+table.anch th:nth-child(2){width:14%}
+table.anch th:nth-child(3){width:27%}
+table.anch th:nth-child(4){width:21%}
+table.anch th:nth-child(5){width:19%}
+table.anch th:nth-child(6){width:12%}
+.num{font-family:Consolas,"Cascadia Mono",Menlo,monospace;font-size:13px;overflow-wrap:anywhere}
+.box-note{background:var(--surface);border:1px dashed var(--plane-line);border-radius:6px;padding:10px 14px;margin:10px 0;font-size:15.5px}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Part XI · Library functions and reference · id <code>lib-anchors</code></p>
+<h1>The anchors</h1>
+<p class="sub" id="worktitle">Working title, the strongest statement its carriers hold: The Anchors: Planck's Action (One Unit s = ħ for Every Space), C and One Registered Vibration Fix Every Unit, Each Needed and None Following From the Other Two; G as CODATA 2022 Prints It; κ<sub>Q</sub> Exact From the SI's e and h; Every Fixed Number With Its Full Value, Uncertainty, Unit, Source and the Observation That Tests It; the Vibration Not Yet Registered</p>
+<p class="hint">The index's entry: “The observations that fix each constant of the Geometry, Granularity and the Collapse, each with its full value, its uncertainty, its unit and its source.” The author (2 December 2026): “Each section should also have a list of all constants in the space, and what is required for it to be unique.” And: “For the ones that aren't fixed, we'll show what data would be needed to fix them.”</p>
+<div class="state" id="state"><b>State:</b> working page, first pass, built Sunday 6 December 2026 from what is on file that day. A library entry: the one home of every number that an observation or a definition fixes in the library, of the joint register of the constants, and of the Lean statements placed here. It derives nothing new and proves nothing new (new proofs: general 0, specific 0; worked examples 0; toy calculations 0): every result below is cited from its carrier at the carrier's strength, and every step not yet on file is named with its holder. Every number is carried at every digit its source gives, with its uncertainty, the kind of uncertainty its source prints, and its unit; every evaluation was computed again for this page at 120 digits (40 shown), and every one gives the digits its carrier prints (<a href="#s7-8">7.8</a>). The page and its data companion (<a class="wc" href="lib-anchors_data.json">lib-anchors_data.json</a>, every digit, machine readable) are built from one table. Form: the article template's seven sections; whether the library pages take a reference form of their own is the author's question B12, and either answer moves sections, not content. No independent review and no round of editing yet. The conditions of the working title are in the claim below: “every unit” is the class of <code>three_fundamental</code>; “κ<sub>Q</sub> exact” rests on AN-7's own relation e = κ<sub>Q</sub>s* (IMPORT) with the SI's definitions; “every fixed number” is every number that an observation or a definition fixes in the library, and every constant not yet fixed is listed with the reading that would fix it.</div>
+
+<div class="claim" id="claim">
+<p class="lab">The claim in words (not load bearing)</p>
+<p class="words">An anchor is an observation that fixes a number; it is never derived, and every derivation ends at one. Three anchors fix every unit of length, time and energy: Planck's action, the speed C, and one registered vibration. Each is needed, and none follows from the other two. Two are fixed today. The one unit of every internal space is s = ħ, with Planck's constant exact by the SI's definition; C is the unit of every speed, exact by the definition of the metre. The third, what small is, is not yet registered, and the SI's second and metre stand beside it, exact.</p>
+<p class="words">G is carried exactly as CODATA 2022 prints it. κ<sub>Q</sub> is exact, from the SI's e and h, on AN-7's own relation e = κ<sub>Q</sub>s*. The unit of charge, the spin readout's c/a and the muon's decay constant come from their readings. Each fixed number is tested on a second observation: Millikan's two routes test ħ, and his sodium slope tests κ<sub>Q</sub>. Of the 27 constants of the seven internal spaces' Forms, five are fixed and 22 are not yet, each with the reading that would fix it. The observations that fix no number are here too: those that constrain the Geometry, those that would decide between this theory and general relativity, each with the premise of general relativity it tests, and those that cannot be made, each defined.</p>
+<p class="lab">The claim in mathematics (load bearing)</p>
+<ol>
+<li id="C1"><b>C1 · Three anchors fix every unit.</b> On every class of worlds closed under a change of units, an action, a speed and one registered vibration together fix every unit; each is needed; none follows from the other two (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L535"><code>three_fundamental</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L524"><code>fundamental_of_rescaling</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L449"><code>unique_units</code></a>; <a href="#p3-2">3.2</a>). Every derivation of a unit ends at an underived input, and the input that fixes a size is an observation (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L96"><code>unit_derivation_ends_at_anchor</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L318"><code>distinguishing_input_is_observation</code></a>; <a href="#p3-1">3.1</a>).</li>
+<li id="C2"><b>C2 · AN-1.</b> s = s* = s<sub>Q</sub> = s<sub>S</sub> = ħ, one unit for every internal space (the standing-wave axiom, AXIOM); h = 6.62607015 × 10⁻³⁴ J s exactly (DEFINITION, IMPORT); ħ = h/(2π) exactly, 1.054571817646156391262428003302280744723 × 10⁻³⁴ J s (40 shown) (<a href="#p3-3">3.3</a>).</li>
+<li id="C3"><b>C3 · AN-1's test.</b> For every κ &gt; 0 and every s<sub>Q</sub>, Δ, S with Δ = κs<sub>Q</sub> and S = 600π/κ: s<sub>Q</sub> = (ΔS/300)/(2π) (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Units.lean#L127"><code>MinimumScale.Units.millikan_inverse</code></a>, the reductions as hypotheses, IMPORT). Millikan's published-charge route lies 16298900/18931629 % below ħ exactly, which is 1.736822699993180113210120711996180863398 of his printed maximum uncertainty; his sodium-slope route, on the slope from his raw observations, gives s<sub>Q</sub> = 1.045729549865021067648006014842816896437 × 10⁻²⁷ erg s ± 0.005677607719765726558677143516056842481571 × 10⁻²⁷ erg s, 0.8384699489572549851690060449709549546892 % ± 0.5383803762590923997901899539032738063294 % below ħ, and ħ − s<sub>Q</sub> is 1.557393222210882065674347774149228421696 of its propagated uncertainty (<a href="#p3-3">3.3</a>). Which premise carries the distance below ħ is not yet understood.</li>
+<li id="C4"><b>C4 · AN-2.</b> C, the unit of every speed, is exact by the SI's definition of the metre (DEFINITION, IMPORT); its number is in the data companion and is not printed here (<a href="#p3-4">3.4</a>).</li>
+<li id="C5"><b>C5 · AN-3.</b> One registered vibration: not yet registered. Beside it, Δν<sub>Cs</sub> = 9 192 631 770 Hz exactly (the second) and the metre through C (DEFINITION, IMPORT) (<a href="#p3-5">3.5</a>).</li>
+<li id="C6"><b>C6 · AN-4.</b> G = 6.674 30 × 10⁻¹¹ m³ kg⁻¹ s⁻², standard uncertainty 0.000 15 × 10⁻¹¹ m³ kg⁻¹ s⁻², as CODATA 2022 prints it (<a href="#p3-6">3.6</a>). AN-5: G𝓜 of N bodies is the limit of r² · g as r → ∞ from every origin along every direction (A4, OBSERVED); no value for a named arrangement is on file.</li>
+<li id="C7"><b>C7 · AN-7.</b> With e = κ<sub>Q</sub>s* (IMPORT) and s* = ħ: κ<sub>Q</sub> = 2πe/h exactly, 1.519267447878626201250234970894513035663 × 10¹⁵ C J⁻¹ s⁻¹ (40 shown). Millikan's printed sodium slope, 4.128 × 10⁻¹⁵ V s, lies below h/e = 4.135667696923858646162230824294994680343 × 10⁻¹⁵ V s by the fraction 255937601/138043128125 of h/e exactly (= 0.1854040867345782628033299647453928630683 %), which is 0.3714969439853995233638965259202849003436 of his printed maximum uncertainty (0.5 per cent of his slope). Without the relation e = κ<sub>Q</sub>s*, κ<sub>Q</sub> is not fixed (<a href="#p3-7">3.7</a>).</li>
+<li id="C8"><b>C8 · The register.</b> Of the 27 constants of <code>PhysicalScale</code> in blocks of 5, 3, 3, 2, 4, 5, 5: fixed 5 (κ<sub>Q</sub>; s<sub>Q</sub> and s<sub>S</sub> as the one s; C; G), not yet fixed 22. On the register on file: for every observed value v, every bound b, every point θ that agrees with all observed data and every rational shift k whose dot product with every row on file and every constraint row is zero, θ + k agrees with all observed data (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L151"><code>Pilot.P.Constants.fits_shift</code></a>); for every v and b some point agrees (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L676"><code>Pilot.P.Constants.nonempty</code></a>); two points that reproduce the anchors on file and read the same candidate values are equal in all 27 (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L120"><code>Pilot.Split.P5.constants</code></a>); every matrix over ℚ with no rows has rank 0 (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Ranks.lean#L39"><code>Patterns.Finite.Ranks.rank_no_rows</code></a>). The register on the library's five fixed rows is card c1, to come (<a href="#p3-8">3.8</a>).</li>
+<li id="C9"><b>C9 · The other numbers.</b> Fixed: AN-8, the unit of charge (a convention), tested at 1.000000000003 ± 0.000000000016; AN-10, c/a = 3.047653115850069760472466749395722403991 ± 0.09182380443658743698060407621892937708300 (LH2); MU, λ<sub>μ</sub> = 10¹³/21969803 s⁻¹ exactly, from τ = 2.1969803 ± 0.0000021 ± 0.0000007 μs. Not yet fixed, each with the reading that would fix it: AN-5 for a named arrangement, AN-6, AN-9, TAU, W, Z, CA-1, CA-2 (<a href="#p3-8">3.8</a>).</li>
+<li id="C10"><b>C10 · The observations that fix no number.</b> The constraints OC-1 to OC-46; the deciding observations DO-1 to DO-19, not yet made, each naming the premise of general relativity it tests; the observations IO-1 to IO-3, each defined, that cannot be made (<a href="#p3-9">3.9</a>).</li>
+<li id="C11"><b>C11 · Full precision.</b> Every number is carried at every digit its source gives, with its uncertainty, the kind its source prints and its unit; exact values stay exact; a display is never carried into a calculation; every cut on file is listed (<a href="#s7-4">7.4</a>).</li>
+</ol>
+</div>
+
+<dl class="dep" id="header">
+<dt>Requires</dt>
+<dd>The anchors and observations files (<code>ANCHORS_v0.2.md</code>, <code>OBSERVATIONS_v0.1.md</code>) with the checked candidate 2 (<a class="wc" href="../../library/ANCHORS_candidate2.md">ANCHORS_candidate2.md</a>, <a class="wc" href="../../library/CHECK-ANCHORS.md">CHECK-ANCHORS.md</a>) and the errata (<a class="wc" href="../../library/SOURCE_FILE_ERRATA.md">SOURCE_FILE_ERRATA.md</a>, E1 to E19); the standing-wave axiom's one unit (<code>AXIOM_STANDING_WAVES_v0.5.md</code>); the registry of things that just are, entries 3.1 to 3.5; the constants tables (Layer 3) of the three object files; Document 6's reference section 4 (G, the SI's units); <a class="wc" href="../units-distance-velocity/units-distance-velocity.html">units-distance-velocity</a> (3.1 to 3.3: the anchors and the units); each internal space's own page for its own constants; Documents 10 and 11 (each observer's own causal boundary) for the deciding observations.</dd>
+<dt>Already proved (called)</dt>
+<dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L535"><code>three_fundamental</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L524"><code>fundamental_of_rescaling</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L449"><code>unique_units</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L96"><code>unit_derivation_ends_at_anchor</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L318"><code>distinguishing_input_is_observation</code></a> <span class="pill fixed">PROVED</span> (held by units-distance-velocity); the four lemmas of <code>Pilot.Lin</code>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L43"><code>Pilot.Lin.dot_add_of_qdot_zero</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L79"><code>Pilot.Lin.coord_fixed_of_combination</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L90"><code>Pilot.Lin.row_needed</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L112"><code>Pilot.Lin.exists_fit</code></a> <span class="pill fixed">PROVED</span> (held by pattern-overview, 3.9).</dd>
+<dt>Proves here</dt>
+<dd>None. New proofs: general 0, specific 0; worked examples 0; toy calculations 0.</dd>
+<dt>Holds and states once (existing Lean)</dt>
+<dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Ranks.lean#L39"><code>Patterns.Finite.Ranks.rank_no_rows</code></a> <span class="pill fixed">PROVED</span>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L151"><code>Pilot.P.Constants.fits_shift</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L676"><code>Pilot.P.Constants.nonempty</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L120"><code>Pilot.Split.P5.constants</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualFlavour.lean#L89"><code>Pilot.P.ManualFlavour.exact_set_kept</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L474"><code>Pilot.ForAll.P7.torsion_fixes_G</code></a> <span class="pill fixed">PROVED</span> (the register's statements); <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Units.lean#L127"><code>MinimumScale.Units.millikan_inverse</code></a> <span class="pill fixed">PROVED</span>, with <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Units.lean#L136"><code>MinimumScale.Units.millikan_training</code></a> <span class="pill fixed">PROVED</span> and <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Units.lean#L142"><code>MinimumScale.Units.millikan_action</code></a> <span class="pill fixed">PROVED</span> as AN-1's test data; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/Branches.lean#L127"><code>InternalWaveSpeed.historical_electric_numerator</code></a> <span class="pill fixed">PROVED</span> (AN-1's test).</dd>
+<dt>Exports</dt>
+<dd>Every value: a page that prints a number cites its row here and keeps no copy. The series' one form of the unit and the anchors (<a href="#p3-3">3.3</a> to <a href="#p3-7">3.7</a>). The register's states (<a href="#p3-8">3.8</a>). The deciding observations with the premises they test (<a href="#p3-9">3.9</a>).</dd>
+</dl>
+
+<nav class="toc" id="contents">
+<b>Contents</b>
+<ol>
+<li><a href="#against">Exactly where this goes against established physics</a></li>
+<li><a href="#s1">1 · Introduction</a></li>
+<li><a href="#s2">2 · The points</a></li>
+<li><a href="#s3">3 · The mathematics of each point</a> (<a href="#anchor-table">the table of the anchors</a>)</li>
+<li><a href="#s4">4 · The Lean proof chain</a></li>
+<li><a href="#s5">5 · The Lean proofs: links and status</a></li>
+<li><a href="#s6">6 · Definitions</a></li>
+<li><a href="#s7">7 · Everything else</a></li>
+<li><a href="#appxA">Appendix A · Objections</a>; <a href="#appxB">Appendix B · Shown and not yet shown</a>; <a href="#appxC">Appendix C · The Lean statements</a></li>
+</ol>
+</nav>
+<h2 id="against">Exactly where this goes against established physics</h2>
+<p>Each entry states a premise of established physics as that physics holds it, labelled as a premise; what this page says, bridge first and then the extension; the mathematics that carries it; why the burden is on the premise; and the observation that could decide. Agreement with general relativity is never a result here, and being standard proves nothing. This page fixes numbers; it derives no law. Where a fixed number is read through a reduction that carries a premise of general relativity, the premise is named in the anchor's row and here.</p>
+
+<div class="e" id="E1">
+<h3>E1 · One universal G, and equal fall (GR1)</h3>
+<dl>
+<dt>1. The premise of established physics</dt>
+<dd><span class="label">IMPORT</span> GR1: one universal G sets the response of every energy, and every body falls alike, whatever it is made of; in this library's terms, the receiver's own response λ<sub>G</sub> is zero for every receiver. Every laboratory reduction behind CODATA's value of G takes one universal G.</dd>
+<dt>2. This document says</dt>
+<dd>Bridge: G as CODATA 2022 prints it is what every laboratory reduction gives with one universal G, and this library carries it so (AN-4, <a href="#p3-6">3.6</a>). Where every carrier of energy falls alike, in every arrangement that does not change in time (Document 6, 3.5 (ii) and (iv), on A3.1, A3.2 and A3.4, AXIOM, with special relativity at a place, IMPORT, L10, UNTRACED, and R, HINT, for nonzero velocity), one G serves every energy. Extension: λ<sub>G</sub> is a constant of K<sub>G</sub> that no observation on file fixes (AN-9); the receiver's response F<sub>G</sub> = 1 + λ<sub>G</sub>eᵀ𝒯e carries it (the Collapse file's row; the Form UNTRACED), and λ<sub>G</sub> = 0 is the case the premise takes for every receiver.</dd>
+<dt>3. Our mathematics</dt>
+<dd>AN-4's and AN-9's rows of <a href="#anchor-table">the table of the anchors</a>; the register's λ<sub>G</sub> row, not fixed, and the reading that would fix it, <code>cG_tide</code> (<a href="#p3-8">3.8</a>); <a class="wc" href="../pattern-gravitational-coupling/pattern-gravitational-coupling.html">pattern-gravitational-coupling</a> holds the fixing statements for K<sub>G</sub>'s constants, proved for when the readings are made.</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>For a kind of energy whose fall has never been read, one G for it is the premise, not an observation; and the composition tests on file (OC-25) bound a difference of fall only through a reduction that takes one G. A premise that sets λ<sub>G</sub> = 0 for every receiver carries the burden of the reading that would show it.</dd>
+<dt>5. What would decide</dt>
+<dd>DO-6: two bodies with different s<sub>G</sub> let go together in an independently measured varying tide, their difference of fall read; a receiver turned at a measured tide, (ω<sub>45°</sub>/ω<sub>⊥</sub>)² = 1 + λ<sub>G</sub>χ/2; clocks of different makes compared at one place. ALPHA-g 2023 (named, not on disk) reads the fall of a kind never read before. Not made; none read in.</dd>
+</dl>
+</div>
+
+<div class="e" id="E2">
+<h3>E2 · One fixed number for the amount in every observer's law (EP-7)</h3>
+<dl>
+<dt>1. The premise of established physics</dt>
+<dd><span class="label">IMPORT</span> Einstein's amount: the source's amount of energy is one number, fixed at infinite distance and the same in every observer's law (EP-7; it is entry U-2 of the statements known to be false, which this page never sets out to prove). Orbits of every size then fix that one number.</dd>
+<dt>2. This document says</dt>
+<dd>Bridge: AN-5's G𝓜 is the amount the observer at infinite distance reads: from every origin along every direction, r² · g → G𝓜 as r → ∞ (A4, OBSERVED); one fixed number is the amount in every observer's law exactly when the integral of f · dr between every pair of observers is zero. Extension: each observer on a platform reads 𝓜/f (A3.3); the anchor fixes G𝓜 at infinite distance, and an orbit of finite size fixes it only through Document 6's result 6.5, not yet derived.</dd>
+<dt>3. Our mathematics</dt>
+<dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Circumstances.lean#L419"><code>fixed_amount_conserved_iff_fdr_zero</code></a> <span class="pill fixed">PROVED, REVIEWED</span>; AN-5's row of <a href="#anchor-table">the table of the anchors</a> and <a href="#p3-6">3.6</a>.</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>One fixed number is the amount in every observer's law only where the integral of f · dr between every pair of observers is zero. Wherever a force acts between platforms that integral is not zero, and a premise that carries the one number there carries the burden. An anchor read at infinite distance does not by itself fix the amount any finite observer reads.</dd>
+<dt>5. What would decide</dt>
+<dd>SURF (DO-2): an identified spectral line from the surface of a compact body, with 2G𝓜/(C²R) read without general relativity. Not yet made. The predicted shifts for one chosen ratio are worked examples, set aside until the theory is complete (<a href="#s7-9">7.9</a>).</dd>
+</dl>
+</div>
+
+<div class="e" id="E3">
+<h3>E3 · One causal boundary for every observer (GR5)</h3>
+<dl>
+<dt>1. The premise of established physics</dt>
+<dd><span class="label">IMPORT</span> GR5 (EP-8): one boundary, the same surface for every observer, beyond which nothing is registered; general relativity reaches it by the step that merges the observers' values into one.</dd>
+<dt>2. This document says</dt>
+<dd>Bridge: observers between whom the integral of f · dr is zero share one surface. Extension: each observer on a platform has its own surface at one finite value of the integral of f · dr, and observers between whom that integral is not zero have no place of their surfaces in common (Documents 10 and 11). This page carries the deciding observation in that form and names the premise it tests; it fixes no number of the boundary.</dd>
+<dt>3. Our mathematics</dt>
+<dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CausalBoundary.lean#L678"><code>own_length_surface_of_every_observer</code></a> <span class="pill fixed">PROVED, REVIEWED</span>; DO-1 as rebuilt here (<a href="#p3-9">3.9</a>).</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>The merge is general relativity's step, not an observation: where the integral of f · dr between observers is not zero, their own surfaces differ, and a premise that gives them one boundary carries the burden of the observation that would show it.</dd>
+<dt>5. What would decide</dt>
+<dd>HOR (DO-1): an emission, independently tagged, from a place inside one observer's own surface and outside another's, and its registration by the second observer, with both observers' clocks and rulers calibrated and the causal association shown. Not yet made. The other deciding observations of level 3 each name their premise (GR1, GR3, GR4, GR6, GR7, A9, Einstein–Maxwell, C77): <a href="#p3-9">3.9</a>.</dd>
+</dl>
+</div>
+
+<div class="e" id="E4">
+<h3>E4 · The units rest on constants fixed by convention</h3>
+<dl>
+<dt>1. The premise of established physics</dt>
+<dd><span class="label">IMPORT</span> The SI of 2019 fixes its units by defining constants: the second by Δν<sub>Cs</sub>, the metre by c, the kilogram by h; Planck's units take G as one of their three. Which kinds of constant are enough, which are needed and which are free of the others is left to the choice of convention.</dd>
+<dt>2. This document says</dt>
+<dd>Bridge: the SI's three are an action, a speed and one vibration read as a period, an instance of the class of <code>three_fundamental</code>; their numbers are definitions (DEFINITION, IMPORT), carried exact wherever a unit is used. Extension: an action, a speed and one registered vibration are enough, needed and independent on every class of worlds closed under a change of units (<a href="#p3-2">3.2</a>); the third anchor of this theory is a vibration of the Geometry's own internal spaces (AN-3), not yet registered; G is a constant fixed by its observation, not a unit anchor.</dd>
+<dt>3. Our mathematics</dt>
+<dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L535"><code>three_fundamental</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L524"><code>fundamental_of_rescaling</code></a> <span class="pill fixed">PROVED</span> (<a href="#p3-2">3.2</a>); <a class="wc" href="../units-distance-velocity/units-distance-velocity.html#E1">units-distance-velocity, E1</a>, which holds this entry.</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>A unit declared by convention names a unit and fixes no size of anything prepared and measured: every comparison reads the same in a world changed by any factor of units, and what tells two such worlds apart is an underived input, an observation (<a href="#p3-1">3.1</a>).</dd>
+<dt>5. What would decide</dt>
+<dd>Between two choices of a third vibration none is needed: the theorem holds for each. Which vibration says what small is waits on AN-3's registration (A7, with the author); a candidate reading is SPEED-3 (a), DO-12.</dd>
+</dl>
+</div>
+<section id="s1">
+<h2>1 · Introduction</h2>
+<p>Every derivation has to start somewhere. The author (13 November 2026): “all derivations need to be anchored to an anchanor. Otherwise, we get into an infinite derivation loop.” An anchor is that start: an observation that fixes a number. It is not derived, and it is not a law. The author (27 November 2026) names the two kinds of observation: “1. Constraints used to help us choose geomery, or 2. observations that can be used as anchors to fully numerically define the geometry.” And: “We can fix as long as there are parameters to fix.”</p>
+<p>The Geometry, Granularity and the Collapse each carry constants: lengths, speeds, energies, odds. Mathematics alone leaves a constant free. An anchor reads it. This page is the one place where every such number lives, with every digit its source gives, the uncertainty its source prints, its unit, where it was read, and the second observation that tests it. Every other page that prints one of these numbers cites its row here.</p>
+<p>Three anchors come first, because they fix the units every other number is written in (Figure 1). Change every length and every time by one factor and every energy by its inverse, and every comparison of like quantities reads the same: no collection of comparisons says how big anything is. An action, a speed and one vibration fix it. Here the action is Planck's, s = ħ, the one unit of every internal space; the speed is C; and the vibration, “what small is”, is not yet registered. The author (30 November 2026): “There's nothing fundamental about what small is.”</p>
+<figure class="fig" id="fig1">
+<svg viewBox="0 0 720 330" role="img" aria-labelledby="fig1t fig1d">
+<title id="fig1t">The three anchors as three corners</title>
+<desc id="fig1d">A triangle. Its upper left corner is Planck's action, fixed; its upper right corner is the speed C, fixed; its lower corner, drawn open, is one registered vibration, not yet registered. In the middle: every unit of length, time and energy.</desc>
+<line class="sv-link" x1="170" y1="70" x2="550" y2="70"/>
+<line class="sv-link sv-dash" x1="170" y1="102" x2="240" y2="236"/>
+<line class="sv-link sv-dash" x1="550" y1="102" x2="480" y2="236"/>
+<rect class="sv-box" x="40" y="38" width="260" height="64" rx="8"/>
+<text class="sv-txt sv-b" x="170" y="64" text-anchor="middle">Planck's action: s = ħ</text>
+<text class="sv-txt" x="170" y="86" text-anchor="middle">AN-1 · FIXED (h exact, SI)</text>
+<rect class="sv-box" x="420" y="38" width="260" height="64" rx="8"/>
+<text class="sv-txt sv-b" x="550" y="64" text-anchor="middle">C, the unit of every speed</text>
+<text class="sv-txt" x="550" y="86" text-anchor="middle">AN-2 · FIXED (exact, SI metre)</text>
+<rect class="sv-box2 sv-open" x="220" y="236" width="280" height="64" rx="8"/>
+<text class="sv-txt sv-b" x="360" y="262" text-anchor="middle">one registered vibration</text>
+<text class="sv-txt" x="360" y="284" text-anchor="middle">AN-3 · “what small is” · not yet registered</text>
+<text class="sv-txt sv-acc" x="360" y="136" text-anchor="middle">every unit of length,</text>
+<text class="sv-txt sv-acc" x="360" y="156" text-anchor="middle">time and energy</text>
+<text class="sv-txt sv-mut" x="360" y="190" text-anchor="middle">each corner needed;</text>
+<text class="sv-txt sv-mut" x="360" y="208" text-anchor="middle">none follows from the other two</text>
+</svg>
+<figcaption>Figure 1. The three anchors (<a href="#p3-2">3.2</a>). Two corners are fixed; the third is drawn open until a vibration is registered (<a href="#p3-5">3.5</a>). Until then the SI's second and metre stand beside it, exact by definition. The picture carries no claim.</figcaption>
+</figure>
+
+<p>Not every observation fixes a number. The author (1 December 2026) asked for two lists: “Direct Observations / Observed Phenomena” and “Anchors used, and what they anchor.” So the observations stand on four shelves (Figure 2): those that fix a number; those that help choose the Geometry; those that would decide between this theory and general relativity and are not yet made; and those that cannot be made. For the last, the author (1 December 2026): “Let's define what observation is needed, but make a note that such an observation is impossible.”</p>
+<figure class="fig" id="fig2">
+<svg viewBox="0 0 720 330" role="img" aria-labelledby="fig2t fig2d">
+<title id="fig2t">Four shelves of observations</title>
+<desc id="fig2d">Four horizontal shelves, top to bottom: observations that fix a number (the anchors); observations that help choose the Geometry (the constraints OC-1 to OC-46); observations that would decide and are not yet made (DO-1 to DO-19); observations that cannot be made (IO-1 to IO-3).</desc>
+<rect class="sv-box" x="20" y="16" width="680" height="64" rx="6"/>
+<text class="sv-txt sv-b" x="36" y="42">Level 1 · fix a number</text>
+<text class="sv-txt" x="36" y="64">the anchors AN-1 to AN-11, MU, TAU, W, Z; the candidates CA-1, CA-2</text>
+<rect class="sv-box2" x="20" y="92" width="680" height="64" rx="6"/>
+<text class="sv-txt sv-b" x="36" y="118">Level 2 · help choose the Geometry</text>
+<text class="sv-txt" x="36" y="140">the constraints OC-1 to OC-46: they fix no number</text>
+<rect class="sv-box2 sv-open" x="20" y="168" width="680" height="64" rx="6"/>
+<text class="sv-txt sv-b" x="36" y="194">Level 3 · would decide; not yet made</text>
+<text class="sv-txt" x="36" y="216">DO-1 to DO-19, each naming the premise of general relativity it tests</text>
+<rect class="sv-box3" x="20" y="244" width="680" height="64" rx="6"/>
+<text class="sv-txt sv-b" x="36" y="270">Level 4 · cannot be made</text>
+<text class="sv-txt" x="36" y="292">IO-1 to IO-3, each defined; IO-4 retired</text>
+</svg>
+<figcaption>Figure 2. The author's levels of observation (<a href="#p3-9">3.9</a>): what fixes a number, what constrains, what would decide, and what cannot be made but is defined. The picture carries no claim.</figcaption>
+</figure>
+
+<p>The seven internal spaces carry 27 constants in their Forms. Five are fixed today, each by an anchor; the other 22 are not, and each has a named reading that would fix it (Figure 3).</p>
+<figure class="fig" id="fig3">
+<svg viewBox="0 0 720 304" role="img" aria-labelledby="fig3t fig3d">
+<title id="fig3t">The register of the 27 constants</title>
+<desc id="fig3d">Seven columns, one for each internal space's Form, with 5, 3, 3, 2, 4, 5 and 5 constants. Five cells are filled, each with the anchor that fixes it: kappa_Q by AN-7, s_Q by AN-1, s_S by AN-1, C by AN-2, G by AN-4. The other 22 cells are drawn open: not yet fixed.</desc>
+<text class="sv-txt sv-b" x="58" y="30" text-anchor="middle">K<tspan baseline-shift="sub" font-size="10">Q</tspan> · 5</text>
+<rect class="sv-box2 sv-open" x="14" y="44" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="58" y="59" text-anchor="middle">L<tspan baseline-shift="sub" font-size="10">Q</tspan></text>
+<text class="sv-txt sv-mut" x="58" y="80" text-anchor="middle" font-size="11">not yet</text>
+<rect class="sv-box2 sv-open" x="14" y="94" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="58" y="109" text-anchor="middle">v<tspan baseline-shift="sub" font-size="10">Q</tspan></text>
+<text class="sv-txt sv-mut" x="58" y="130" text-anchor="middle" font-size="11">not yet</text>
+<rect class="sv-box2 sv-open" x="14" y="144" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="58" y="159" text-anchor="middle">α<tspan baseline-shift="sub" font-size="10">Q</tspan></text>
+<text class="sv-txt sv-mut" x="58" y="180" text-anchor="middle" font-size="11">not yet</text>
+<rect class="sv-box" x="14" y="194" width="88" height="42" rx="5"/>
+<text class="sv-txt sv-b" x="58" y="209" text-anchor="middle">κ<tspan baseline-shift="sub" font-size="10">Q</tspan></text>
+<text class="sv-txt sv-acc" x="58" y="230" text-anchor="middle" font-size="11">AN-7</text>
+<rect class="sv-box" x="14" y="244" width="88" height="42" rx="5"/>
+<text class="sv-txt sv-b" x="58" y="259" text-anchor="middle">s<tspan baseline-shift="sub" font-size="10">Q</tspan></text>
+<text class="sv-txt sv-acc" x="58" y="280" text-anchor="middle" font-size="11">AN-1</text>
+<text class="sv-txt sv-b" x="158" y="30" text-anchor="middle">K<tspan baseline-shift="sub" font-size="10">C</tspan> · 3</text>
+<rect class="sv-box2 sv-open" x="114" y="44" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="158" y="59" text-anchor="middle">a<tspan baseline-shift="sub" font-size="10">C</tspan></text>
+<text class="sv-txt sv-mut" x="158" y="80" text-anchor="middle" font-size="11">not yet</text>
+<rect class="sv-box2 sv-open" x="114" y="94" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="158" y="109" text-anchor="middle">ν<tspan baseline-shift="sub" font-size="10">C</tspan></text>
+<text class="sv-txt sv-mut" x="158" y="130" text-anchor="middle" font-size="11">not yet</text>
+<rect class="sv-box2 sv-open" x="114" y="144" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="158" y="159" text-anchor="middle">M<tspan baseline-shift="sub" font-size="10">C</tspan></text>
+<text class="sv-txt sv-mut" x="158" y="180" text-anchor="middle" font-size="11">not yet</text>
+<text class="sv-txt sv-b" x="258" y="30" text-anchor="middle">K<tspan baseline-shift="sub" font-size="10">F</tspan> · 3</text>
+<rect class="sv-box2 sv-open" x="214" y="44" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="258" y="59" text-anchor="middle">L<tspan baseline-shift="sub" font-size="10">F</tspan></text>
+<text class="sv-txt sv-mut" x="258" y="80" text-anchor="middle" font-size="11">not yet</text>
+<rect class="sv-box2 sv-open" x="214" y="94" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="258" y="109" text-anchor="middle">v<tspan baseline-shift="sub" font-size="10">F</tspan></text>
+<text class="sv-txt sv-mut" x="258" y="130" text-anchor="middle" font-size="11">not yet</text>
+<rect class="sv-box2 sv-open" x="214" y="144" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="258" y="159" text-anchor="middle">ℐ<tspan baseline-shift="sub" font-size="10">F</tspan></text>
+<text class="sv-txt sv-mut" x="258" y="180" text-anchor="middle" font-size="11">not yet</text>
+<text class="sv-txt sv-b" x="358" y="30" text-anchor="middle">K<tspan baseline-shift="sub" font-size="10">S</tspan> · 2</text>
+<rect class="sv-box2 sv-open" x="314" y="44" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="358" y="59" text-anchor="middle">Ω<tspan baseline-shift="sub" font-size="10">S</tspan></text>
+<text class="sv-txt sv-mut" x="358" y="80" text-anchor="middle" font-size="11">not yet</text>
+<rect class="sv-box" x="314" y="94" width="88" height="42" rx="5"/>
+<text class="sv-txt sv-b" x="358" y="109" text-anchor="middle">s<tspan baseline-shift="sub" font-size="10">S</tspan></text>
+<text class="sv-txt sv-acc" x="358" y="130" text-anchor="middle" font-size="11">AN-1</text>
+<text class="sv-txt sv-b" x="458" y="30" text-anchor="middle">K<tspan baseline-shift="sub" font-size="10">I</tspan> · 4</text>
+<rect class="sv-box2 sv-open" x="414" y="44" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="458" y="59" text-anchor="middle">a<tspan baseline-shift="sub" font-size="10">I</tspan></text>
+<text class="sv-txt sv-mut" x="458" y="80" text-anchor="middle" font-size="11">not yet</text>
+<rect class="sv-box2 sv-open" x="414" y="94" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="458" y="109" text-anchor="middle">v<tspan baseline-shift="sub" font-size="10">I</tspan></text>
+<text class="sv-txt sv-mut" x="458" y="130" text-anchor="middle" font-size="11">not yet</text>
+<rect class="sv-box2 sv-open" x="414" y="144" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="458" y="159" text-anchor="middle">κ<tspan baseline-shift="sub" font-size="10">I</tspan></text>
+<text class="sv-txt sv-mut" x="458" y="180" text-anchor="middle" font-size="11">not yet</text>
+<rect class="sv-box" x="414" y="194" width="88" height="42" rx="5"/>
+<text class="sv-txt sv-b" x="458" y="209" text-anchor="middle">C</text>
+<text class="sv-txt sv-acc" x="458" y="230" text-anchor="middle" font-size="11">AN-2</text>
+<text class="sv-txt sv-b" x="558" y="30" text-anchor="middle">K<tspan baseline-shift="sub" font-size="10">G</tspan> · 5</text>
+<rect class="sv-box2 sv-open" x="514" y="44" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="558" y="59" text-anchor="middle">a<tspan baseline-shift="sub" font-size="10">G</tspan></text>
+<text class="sv-txt sv-mut" x="558" y="80" text-anchor="middle" font-size="11">not yet</text>
+<rect class="sv-box2 sv-open" x="514" y="94" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="558" y="109" text-anchor="middle">v<tspan baseline-shift="sub" font-size="10">G</tspan></text>
+<text class="sv-txt sv-mut" x="558" y="130" text-anchor="middle" font-size="11">not yet</text>
+<rect class="sv-box2 sv-open" x="514" y="144" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="558" y="159" text-anchor="middle">κ<tspan baseline-shift="sub" font-size="10">G</tspan></text>
+<text class="sv-txt sv-mut" x="558" y="180" text-anchor="middle" font-size="11">not yet</text>
+<rect class="sv-box2 sv-open" x="514" y="194" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="558" y="209" text-anchor="middle">λ<tspan baseline-shift="sub" font-size="10">G</tspan></text>
+<text class="sv-txt sv-mut" x="558" y="230" text-anchor="middle" font-size="11">not yet</text>
+<rect class="sv-box" x="514" y="244" width="88" height="42" rx="5"/>
+<text class="sv-txt sv-b" x="558" y="259" text-anchor="middle">G</text>
+<text class="sv-txt sv-acc" x="558" y="280" text-anchor="middle" font-size="11">AN-4</text>
+<text class="sv-txt sv-b" x="658" y="30" text-anchor="middle">K<tspan baseline-shift="sub" font-size="10">E</tspan> · 5</text>
+<rect class="sv-box2 sv-open" x="614" y="44" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="658" y="59" text-anchor="middle">R<tspan baseline-shift="sub" font-size="10">E</tspan></text>
+<text class="sv-txt sv-mut" x="658" y="80" text-anchor="middle" font-size="11">not yet</text>
+<rect class="sv-box2 sv-open" x="614" y="94" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="658" y="109" text-anchor="middle">c<tspan baseline-shift="sub" font-size="10">E</tspan></text>
+<text class="sv-txt sv-mut" x="658" y="130" text-anchor="middle" font-size="11">not yet</text>
+<rect class="sv-box2 sv-open" x="614" y="144" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="658" y="159" text-anchor="middle">κ<tspan baseline-shift="sub" font-size="10">E</tspan></text>
+<text class="sv-txt sv-mut" x="658" y="180" text-anchor="middle" font-size="11">not yet</text>
+<rect class="sv-box2 sv-open" x="614" y="194" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="658" y="209" text-anchor="middle">g</text>
+<text class="sv-txt sv-mut" x="658" y="230" text-anchor="middle" font-size="11">not yet</text>
+<rect class="sv-box2 sv-open" x="614" y="244" width="88" height="42" rx="5"/>
+<text class="sv-txt" x="658" y="259" text-anchor="middle">η</text>
+<text class="sv-txt sv-mut" x="658" y="280" text-anchor="middle" font-size="11">not yet</text>
+</svg>
+<figcaption>Figure 3. The joint register of the 27 constants of the seven Forms (<a href="#p3-8">3.8</a>). Filled: fixed, with the anchor that fixes it (s<sub>Q</sub> and s<sub>S</sub> are one constant, s = ħ). Open: not yet fixed; each has a named reading that would fix it. The picture carries no claim.</figcaption>
+</figure>
+
+<p>A number is fixed on one observation and tested on another. Planck's action is fixed by the SI's definition of h and tested by Millikan's oil drops and photoelectric slopes; κ<sub>Q</sub> is fixed exactly by the SI's e and h on AN-7's relation, and tested by Millikan's sodium slope. Figure 4 shows how far each test lies from the value it tests, in units of the test's own uncertainty. Which premise carries Millikan's distance below ħ is not yet understood (<a href="#s7-3">7.3</a>).</p>
+<figure class="fig" id="fig4">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="fig4t fig4d">
+<title id="fig4t">Fix on one observation, test on another</title>
+<desc id="fig4d">Four bars. Each shows how far a test reading lies below the value its anchor fixes, in units of the test's own printed or propagated uncertainty: AN-1 by Millikan's published-charge route, about 1.74; AN-1 by his sodium-slope route, about 1.56; AN-7 by his printed sodium slope, about 0.37; AN-7 by the slope from his raw observations, about 0.40. A dashed line marks one unit.</desc>
+<line class="sv-axis" x1="250" y1="250" x2="700" y2="250"/>
+<line class="sv-tick" x1="250" y1="250" x2="250" y2="256"/><text class="sv-txt sv-mut" x="250" y="272" text-anchor="middle">0</text>
+<line class="sv-tick" x1="362.5" y1="250" x2="362.5" y2="256"/><text class="sv-txt sv-mut" x="362.5" y="272" text-anchor="middle">0.5</text>
+<line class="sv-tick" x1="475" y1="250" x2="475" y2="256"/><text class="sv-txt sv-mut" x="475" y="272" text-anchor="middle">1</text>
+<line class="sv-tick" x1="587.5" y1="250" x2="587.5" y2="256"/><text class="sv-txt sv-mut" x="587.5" y="272" text-anchor="middle">1.5</text>
+<line class="sv-tick" x1="700" y1="250" x2="700" y2="256"/><text class="sv-txt sv-mut" x="700" y="272" text-anchor="middle">2</text>
+<line class="sv-c0" x1="475" y1="20" x2="475" y2="250"/>
+<text class="sv-txt sv-mut" x="475" y="292" text-anchor="middle">distance below, in units of the test's own uncertainty</text>
+<text class="sv-txt sv-b" x="12" y="48">AN-1 · published-charge route</text>
+<text class="sv-txt sv-mut" x="12" y="66">of Millikan's printed maximum</text>
+<rect class="sv-box" x="250" y="36" width="390.79" height="26" rx="3"/>
+<text class="sv-txt" x="646" y="54">1.7368…</text>
+<text class="sv-txt sv-b" x="12" y="104">AN-1 · sodium-slope route</text>
+<text class="sv-txt sv-mut" x="12" y="122">of its propagated uncertainty</text>
+<rect class="sv-box" x="250" y="92" width="350.41" height="26" rx="3"/>
+<text class="sv-txt" x="606" y="110">1.5573…</text>
+<text class="sv-txt sv-b" x="12" y="160">AN-7 · printed slope 4.128</text>
+<text class="sv-txt sv-mut" x="12" y="178">of Millikan's printed maximum</text>
+<rect class="sv-box2" x="250" y="148" width="83.59" height="26" rx="3"/>
+<text class="sv-txt" x="340" y="166">0.3714…</text>
+<text class="sv-txt sv-b" x="12" y="216">AN-7 · slope from his raw readings</text>
+<text class="sv-txt sv-mut" x="12" y="234">of Millikan's printed maximum</text>
+<rect class="sv-box2" x="250" y="204" width="90.02" height="26" rx="3"/>
+<text class="sv-txt" x="346" y="222">0.4000…</text>
+</svg>
+<figcaption>Figure 4. Correction 12, fix on one observation and test on another (<a href="#p3-3">3.3</a>, <a href="#p3-7">3.7</a>). Each bar is a test reading's distance below the value the anchor fixes, in units of the test's own uncertainty; the full values are in the text. Millikan's uncertainties are maximum uncertainties, his estimates; the sodium-slope route joins them with a standard error by its stated choice. The two kinds are drawn on one axis only to show each distance; they are not the same kind of number. The picture carries no claim.</figcaption>
+</figure>
+
+<p>Every number is carried at full precision. The author (2 December 2026): “we need a rule to always use full precision during calculations and when updating the geometry. Before, AI agents only used 2 significant figures and our calculations were off be alot.” So exact values stay exact, a printed value keeps every digit and its printed uncertainty, and a display (a value shown at fewer digits) is never carried into a calculation. Where a number on file was cut, it is listed (<a href="#s7-4">7.4</a>).</p>
+</section>
+<section id="s2">
+<h2>2 · The points (not load bearing)</h2>
+<p>Each point k is carried by 3.k.</p>
+<p id="p2-1"><b>2.1 What an anchor is.</b> An anchor is an observation that fixes a number; it is never derived. Every derivation of a unit ends at an input that nothing derives, and the input that fixes a size is an observation. Observations are of two kinds: those that help choose the Geometry, and those that fix its numbers.</p>
+<p id="p2-2"><b>2.2 Three anchors fix every unit.</b> An action, a speed and one registered vibration together fix every unit of length, time and energy. Each of the three is needed, and none follows from the other two.</p>
+<p id="p2-3"><b>2.3 The one unit.</b> Every internal space has the same unit, s = ħ, by the standing-wave axiom, with Planck's action as the anchor and h exact by the SI's definition. Millikan's two routes, his published charge and his sodium slope, test it; both lie a little below ħ, and which premise carries that distance is not yet understood.</p>
+<p id="p2-4"><b>2.4 C.</b> C is the unit of every speed, the author's anchor. Its number is exact by the SI's definition of the metre; it is kept in the data companion and not printed here.</p>
+<p id="p2-5"><b>2.5 The vibration.</b> The third anchor, one registered vibration that says what small is, is not yet registered; the question is with the author. Until it is, the SI's second and metre are carried beside it, exact by definition.</p>
+<p id="p2-6"><b>2.6 G.</b> G is carried exactly as CODATA 2022 prints it, with its printed standard uncertainty. Cavendish's reading of 1798 is history, not the value. G𝓜 for N bodies is fixed at infinite distance; no value for a named arrangement is carried.</p>
+<p id="p2-7"><b>2.7 κ<sub>Q</sub>.</b> κ<sub>Q</sub> is exact, from the SI's e and h, on AN-7's own relation e = κ<sub>Q</sub>s*. Millikan's sodium slope of 1916 becomes its test, and it lies inside his printed maximum uncertainty.</p>
+<p id="p2-8"><b>2.8 The other numbers, and the register.</b> The unit of charge, the spin readout's c/a and the muon's decay constant are fixed by their readings, each with its test. The tau's, the W's and the Z's Collapse constants are not fixed: no reading on file can anchor them. Of the 27 constants of the seven Forms, five are fixed and 22 are not yet, each with the reading that would fix it; the constants of the three objects' tables point here.</p>
+<p id="p2-9"><b>2.9 The observations that fix no number.</b> Forty-six observations constrain the Geometry. Nineteen deciding observations are not yet made, each naming the premise of general relativity it tests. Three observations cannot be made, and each is defined.</p>
+<p id="p2-10"><b>2.10 Not yet understood.</b> What small is (A7); how an orbit of finite size gives G𝓜 (Document 6, 6.5); the receiver's own response λ<sub>G</sub>; the electric strength α; which premise carries Millikan's distance below ħ.</p>
+</section>
+<section id="s3">
+<h2>3 · The mathematics of each point (load bearing)</h2>
+<p><b>The class and the labels.</b> Every constant tabled in the library: the 27 of the register and the 282 rows of the three objects' constants tables. The register's statements hold for every point, every observed value and every bound; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Ranks.lean#L39"><code>Patterns.Finite.Ranks.rank_no_rows</code></a> for every finite column type. No number of bodies and no place is singled out: AN-5's L is a length in the formulas, not a place, and there is no difference between inside and outside L. The numbers below are printed values of observations and definitions (data, not claims of the theory) and evaluations of exact expressions on them (arithmetic, DERIVED, with the digits shown stated). An uncertainty keeps the kind its source prints: standard; maximum (an estimate of a limit); or a bound. Labels: DERIVED, OBSERVED, EXPLANATION, HINT, IMPORT, UNTRACED, with DEFINITION and AXIOM as the files give them.</p>
+
+<h3 id="anchor-table">The table of the anchors</h3>
+<p>One row per anchor: what it fixes; its value, uncertainty and unit; what fixes it, with its label and source; the second observation that tests it (fix on one, test on another), or the reading that would fix it; its state. Every evaluation is shown at 40 significant digits and computed at 120; the full rows, tags removed, are in the data companion.</p>
+<div class="wide"><table class="anch"><tr><th>Id</th><th>What it fixes</th><th>Value · uncertainty · unit</th><th>Fixed by · label · source</th><th>Tested by, or the reading that would fix it</th><th>State</th></tr>
+<tr id="row-AN-1"><td>AN-1</td><td>the one unit s = s* = s<sub>Q</sub> = s<sub>S</sub> = ħ of every internal space (registry 3.1)</td><td>h = 6.62607015 × 10⁻³⁴ J s exactly; ħ = h/(2π), exact: 1.054571817646156391262428003302280744723 × 10⁻³⁴ J s (40 significant digits shown); uncertainty zero by the SI's definition; unit J s</td><td>the unit: the standing-wave axiom (AXIOM; one unit, the author's word of 2 December 2026, “merge”); Planck's action OBSERVED, used as the anchor; the number: the SI's defining h (DEFINITION, IMPORT; BIPM, 26th CGPM 2018, Resolution 1)</td><td>Millikan's two routes (<a href="#p3-3">3.3</a>); DO-19, the spin action unit against ħ (none on file)</td><td>FIXED</td></tr>
+<tr id="row-AN-2"><td>AN-2</td><td>C, the unit of every speed (registry 3.2); κ = 1/C²</td><td>exact by the SI's definition of the metre (DEFINITION, IMPORT); read at the BIPM, NIST SP 330 and NIST CODATA (candidate 2, [C8]); carried in the data companion as Document 6's reference section 4 holds it, not printed on this page</td><td>the author's anchor; light at the one speed that composition leaves unchanged (O-LIGHT, SR-L17)</td><td>Bertozzi 1964; Ives and Stilwell 1938; Alväger and others 1964 (named from memory, to read); deciding: SPEED-2 (DO-5)</td><td>FIXED</td></tr>
+<tr id="row-AN-3"><td>AN-3</td><td>one registered vibration, “what small is” (registry 3.3); with AN-1 and AN-2 the unit of length</td><td>NOT YET REGISTERED. Beside it, carried wherever a unit is used and not its value: Δν<sub>Cs</sub> = 9 192 631 770 Hz exactly (the second); the metre through C (DEFINITION, IMPORT)</td><td>the author's anchor</td><td>candidate: SPEED-3 (a), a same-tag size and rate pair on the rulers and clock of C (DO-12)</td><td>NOT FIXED (A7, with the author)</td></tr>
+<tr id="row-AN-4"><td>AN-4</td><td>G</td><td>6.674 30 × 10⁻¹¹ m³ kg⁻¹ s⁻², standard uncertainty 0.000 15 × 10⁻¹¹ m³ kg⁻¹ s⁻², as printed: “6.674 30(15) x 10-11 m3 kg-1 s-2”; relative “2.2 x 10-5” as printed (the ratio of the printed numbers is 3/133486 exactly = 0.00002247426696432584690529343901233088114109)</td><td>laboratory readings OBSERVED, joined by CODATA's least-squares adjustment with an expansion factor of 3.9 (IMPORT); the author's “yes” of 3 December 2026; NIST, CODATA 2022</td><td>no reading outside the adjustment on file: TWO (DO-3) not made; TOR (Lee 2020, Li 2018; not on disk): whether each lies inside the adjustment is to read; Cavendish 1798: history</td><td>FIXED; GR1 flag (<a href="#E1">E1</a>)</td></tr>
+<tr id="row-AN-5"><td>AN-5</td><td>G𝓜 of N bodies; L = 2G𝓜/C²</td><td>none for a named arrangement</td><td>from every origin along every direction, r² · g → G𝓜 as r → ∞ (A4, OBSERVED); an orbit of finite size fixes G𝓜 only through Document 6's result 6.5, not yet derived</td><td>SURF (DO-2), not made</td><td>NAMED, no value; GR1 flag</td></tr>
+<tr id="row-AN-6"><td>AN-6</td><td>α in K = αħC/d</td><td>none</td><td>not fixed; the reading that would fix it, DO-18: a calibrated force between registered charges, each a registered whole number of units, at a registered separation; the conventional α with the Hall value is L15 (IMPORT), not this anchor</td><td>none named</td><td>NOT FIXED</td></tr>
+<tr id="row-AN-7"><td>AN-7</td><td>κ<sub>Q</sub>, with e = κ<sub>Q</sub> s*</td><td>2πe/h exactly: 1.519267447878626201250234970894513035663 × 10¹⁵ C J⁻¹ s⁻¹ (40 shown)</td><td>the SI's defining e = 1.602176634 × 10⁻¹⁹ C and h (DEFINITION, IMPORT), on AN-7's relation e = κ<sub>Q</sub> s* (IMPORT) (<a href="#p3-7">3.7</a>)</td><td>Millikan 1916's sodium slope through L5 (<a href="#p3-7">3.7</a>); DO-16</td><td>FIXED</td></tr>
+<tr id="row-AN-8"><td>AN-8</td><td>the unit of charge, e = q<sub>p</sub> &gt; 0, Q = q/e</td><td>a unit, by convention</td><td>charge readings against the proton's (OBSERVED; the reference UNTRACED, QS-10B; IMPORT, AS-P02)</td><td>neutrality bounds (OC-5); |q(p̄)|/E(p̄) against q(p)/E(p): 1.000000000003 ± 0.000000000016 (OC-8, listing level)</td><td>FIXED</td></tr>
+<tr id="row-AN-9"><td>AN-9</td><td>λ<sub>G</sub> (registry 3.5)</td><td>none</td><td>not fixed</td><td>DO-6: two bodies with different s<sub>G</sub> let go together in an independently measured varying tide, their difference of fall read; a receiver turned at a measured tide, (ω<sub>45°</sub>/ω<sub>⊥</sub>)² = 1 + λ<sub>G</sub>χ/2; ALPHA-g 2023 (named, not on disk)</td><td>NOT FIXED; GR1 flag</td></tr>
+<tr id="row-AN-10"><td>AN-10</td><td>c/a of the spin readout</td><td>LH2: 3.047653115850069760472466749395722403991 ± 0.09182380443658743698060407621892937708300 at 193.15 MeV (point errors through the full a–c covariance; 40 shown); a ratio, no unit</td><td>Pavan and others, Table VI (π⁺p elastic: 107 values in 18 sets; OBSERVED after the publication's corrections, IMPORT); the three-point quadratic of the delta-spin reduction (UNTRACED as physics)</td><td>CH2: 2.952600301274255515568436530936736968201 ± 0.1162029144937880387877319152344937594830; another reduction (a quadratic through all six points of each set, each point taken with the inverse square of its point error) moves the value in the second decimal</td><td>FIXED</td></tr>
+<tr id="row-AN-11"><td>AN-11</td><td>the constants not yet fixed</td><td>none</td><td>each by its named reading, once read</td><td>none named</td><td>the 22 of the 27 and every NOT FIXED row of the objects' constants (<a href="#p3-8">3.8</a>); κ<sub>Q</sub> out</td></tr>
+<tr id="row-MU"><td>MU</td><td>λ<sub>μ</sub> (the Collapse's TM-10)</td><td>τ = 2.1969803 ± 0.0000021 ± 0.0000007 μs, TISHCHENKO 13 with the two uncertainties the PDG RPP 2026 listing on file prints, positive muons only; λ<sub>μ</sub> = 10¹³/21969803 s⁻¹ exactly = 455170.2170474628288656024817336778122225 s⁻¹; δλ = δτ/τ² = 0.4350778456227722845843293231353614803316 s⁻¹ and 0.1450259485409240948614431077117871601105 s⁻¹ for the two printed uncertainties, and 0.4557958382714757267073926242370453603474 s⁻¹ for MuLan's combined 2.2 ps (40 shown each; the exact images of τ ∓ δτ in <a href="#p3-8">3.8</a>)</td><td>MuLan's evaluated mean (TISHCHENKO 13), IMPORT; the readings OBSERVED; positive muons only, so no pairing of particle and antiparticle enters; arXiv 1211.0960, Phys. Rev. D 87, 052003. Second reading, never the anchor: the listing's OUR AVERAGE, 2.1969811 ± 0.0000022 μs, pools both signs (the CPT pairing, IMPORT)</td><td>the storage-ring curves (Bailey and others 1977; IMPORT, not yet read at the source) read through collapse-decay's D-5, S<sub>A</sub>(t) = S(∫₀ᵗ f/γ dt′): they test the stopped anchor together with the premise of sameness (collapse-decay E2)</td><td>FIXED; an entry the anchors file lacks</td></tr>
+<tr id="row-TAU"><td>TAU</td><td>λ<sub>τ</sub> = r<sub>τ</sub> p<sub>τ</sub>, the tau's Collapse constant</td><td>none</td><td>not fixed: every listed tau rest energy and mean life pools both signs (the CPT pairing, IMPORT), so each stands as a reading, never the anchor; each mean life is read in flight through a moving-clock conversion (IMPORT; collapse-decay's D-5 is the theory's own statement)</td><td>none named; the reading that would fix it: a single-sign own-clock mean read at its source</td><td>NOT FIXED</td></tr>
+<tr id="row-W"><td>W</td><td>λ<sub>W</sub> = r<sub>W</sub> p<sub>W</sub>, the W's Collapse constant</td><td>none</td><td>not fixed: no survival reading is on file; the width is a constant of the line model (IMPORT) and bears on survival only through LT-P15 (IMPORT); one node for both signs (IMPORT)</td><td>none named</td><td>NOT FIXED</td></tr>
+<tr id="row-Z"><td>Z</td><td>λ<sub>Z</sub> = r<sub>Z</sub> p<sub>Z</sub>, the Z's Collapse constant</td><td>none</td><td>not fixed: no survival reading is on file (CEN-0006: lifetime NOT-GIVEN); the width, the listing's OUR EVALUATION (IMPORT), bears on survival only through LT-P15 (IMPORT)</td><td>none named</td><td>NOT FIXED</td></tr>
+<tr id="row-CA-1"><td>CA-1</td><td>the range of the overlap between particles</td><td>λ<sub>meas</sub> = 5.576 712 99 (99) × 10⁻¹³ m</td><td>Dewey and Kessler 2000 (GAMS4), OBSERVED through λ = 2d sin θ with the optically calibrated silicon spacing (IMPORT)</td><td>NN (not on disk); a photodisintegration threshold (not on disk)</td><td>NOT PLACED</td></tr>
+<tr id="row-CA-2"><td>CA-2</td><td>p, the odds per attempt</td><td>none</td><td>decay-time bins of one nuclide (not on disk)</td><td>another nuclide</td><td>NOT PLACED</td></tr>
+</table></div>
+<p class="small">Not an anchor: the normalization f → 1 at infinite distance, a choice of unit (SA-7). The readings of the Pilot's table on file (oil, voltage, torsion, and the candidate rows <code>cS_flip</code> and <code>cI_clock</code>) stay as tests and history (<a href="#p3-8">3.8</a>).</p>
+
+<div class="blk" id="p3-1">
+<h3>3.1 What an anchor is</h3>
+<p>For every reading r and every quantity q, some anchor reaches q's unit through the derivation's steps (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L96"><code>unit_derivation_ends_at_anchor</code></a> <span class="pill fixed">PROVED</span>); the quantities that nothing derives are exactly the anchors (FUND-1's <code>units_underived</code>, held there). On the scope premise SCOPE (every reachable underived input either keeps its truth under every change of units of every agreeing point, or is one of the observations), the input that tells two sizes apart is an observation whose truth changes under the change of units (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L318"><code>distinguishing_input_is_observation</code></a> <span class="pill fixed">PROVED</span>). Both are held by <a class="wc" href="../units-distance-velocity/units-distance-velocity.html#p3-2">units-distance-velocity, 3.2</a> and cited here.</p>
+<p>An anchor fixes a number and is never derived. A constraint fixes no number; it helps choose the Geometry (<a href="#p3-9">3.9</a>). Neither is imposed on the mathematics: an anchor reads a constant the mathematics leaves free, and where no reading is on file the constant is listed as not yet fixed with the reading that would fix it.</p>
+</div>
+
+<div class="blk" id="p3-2">
+<h3>3.2 Three anchors fix every unit</h3>
+<p>For every class of worlds closed under every change of units, every reading r and every f &gt; 0: the three anchors (an action, a speed and one registered vibration) are needed, enough and independent (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L524"><code>fundamental_of_rescaling</code></a> <span class="pill fixed">PROVED</span>); the class of worlds that agree with the ratio rows is so closed, so the statement holds there (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L535"><code>three_fundamental</code></a> <span class="pill fixed">PROVED</span>). For every positive value of the three anchors there is exactly one triple of units of length, time and energy that reads them (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L449"><code>unique_units</code></a> <span class="pill fixed">PROVED</span>). Held by <a class="wc" href="../units-distance-velocity/units-distance-velocity.html#p3-3">units-distance-velocity, 3.3</a> (FUND-1).</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>the class is closed under every change of units</td><td>DEFINITION of the class</td><td>the three anchors are needed, enough and independent</td><td>the statement says nothing of a class not so closed</td></tr>
+<tr><td>the vibration's factor f &gt; 0</td><td>DEFINITION</td><td>one triple of units for every positive value of the anchors</td><td>no unit of length from the vibration</td></tr>
+</table>
+</div>
+
+<div class="blk" id="p3-3">
+<h3>3.3 The one unit, and Millikan's two routes</h3>
+<p><b>The unit.</b> s = s* = s<sub>Q</sub> = s<sub>S</sub> = ħ, one unit for every internal space, by the standing-wave axiom (AXIOM; one unit DEFINED on the author's word of 2 December 2026, “merge”) with Planck's action OBSERVED, used as the anchor (registry 3.1). Its number: h = 6.62607015 × 10⁻³⁴ J s exactly, the SI's defining value (DEFINITION, IMPORT; BIPM, 26th CGPM 2018, Resolution 1, as Document 6's reference section 4 quotes it), uncertainty zero by definition. So ħ = h/(2π) exactly:</p>
+<p class="eq">ħ = 1.054571817646156391262428003302280744723 × 10⁻³⁴ J s   (40 significant digits shown; the value is the exact expression)</p>
+<p><b>The published-charge route</b> (Millikan 1913, Phys. Rev. 2, 109; 1916, Phys. Rev. 7, 355; L5, L6, L8 IMPORT). The product of his printed charge and his printed sodium slope:</p>
+<p class="eq">(4.774 × 10⁻¹⁰ esu)(4.128 × 10⁻¹⁵ V s)/300 = 6.569024 × 10⁻²⁷ erg s exactly;   s = 6.569024 × 10⁻²⁷ erg s/(2π) = 1.045492640889294666153855894804367784549 × 10⁻²⁷ erg s</p>
+<p>It lies 16298900/18931629 % below ħ exactly, 0.8609348936639314028391323324580256669936 %; ħ − s = 0.009079176756861725108572108497912960173772 × 10⁻²⁷ erg s. Millikan's printed maximum for his h, “no more than .5 per cent”, is 0.005227463204446473330769279474021838922745 × 10⁻²⁷ erg s of this route, so ħ − s is 1.736822699993180113210120711996180863398 of his printed maximum.</p>
+<p><b>The sodium-slope route, drops 1 to 57</b> (DATA-1; erratum E19; the anchor route's slope by decision D2). The least-squares intercept on Table XX is A = 2098251864704591/34323461101800 = 61.13170983780985660248413171000195440436, with standard error u<sub>A</sub> = 0.02816461674033047724736815736793307217631. Then Δ = (A · 1824/1825)<sup>3/2</sup>/100 = 4.775762954378436312910875832669883836801 × 10⁻¹⁰ statC. The slope is taken from Millikan's raw observations at full precision, the exact mean of the two he averaged, 400/97 (Fig. 6's box) and 1859/450 (Table II's nine slopes): S = 360323/87300 × 10⁻¹⁵ V s = 4.127411225658648339060710194730813287514 × 10⁻¹⁵ V s. Then</p>
+<p class="eq">s<sub>Q</sub> = ΔS/(300 · 2π) = 1.045729549865021067648006014842816896437 × 10⁻²⁷ erg s ± 0.005677607719765726558677143516056842481571 × 10⁻²⁷ erg s</p>
+<p>The relative uncertainty 0.005429327038237153502727553332968173490018 joins u<sub>A</sub>, carried through the power 3/2 by its derivative, with Millikan 1913's 0.2 per cent on e and Millikan 1916's 0.5 per cent on the slope, as the root of the sum of squares: the route's stated choice, which joins his maximum uncertainties (his estimates) with a standard error; DATA-1 also gives the exact images of A ± u<sub>A</sub>. The route lies 0.8384699489572549851690060449709549546892 % ± 0.5383803762590923997901899539032738063294 % below ħ; ħ − s<sub>Q</sub> = 0.008842267781135323614421988459463848285856 × 10⁻²⁷ erg s, which is 1.557393222210882065674347774149228421696 of the route's uncertainty; 2πs<sub>Q</sub> = 6.570512542995423091168329563402483977577 × 10⁻²⁷ erg s ± 0.03567346140476140816341643916388358555396 × 10⁻²⁷ erg s.</p>
+<p><b>Millikan's printed slope, his own reading.</b> His 4.128 × 10⁻¹⁵ V s, “the mean of 4.124 and 4.131” (p. 375, his rounding of rounded numbers), gives s<sub>Q</sub> = 1.045878722964887193548592731508594326100 × 10⁻²⁷ erg s ± 0.005678417629310207367132657055788486927536 × 10⁻²⁷ erg s; 0.8243245775970487338507102018266414001414 % ± 0.5384571761062842730520944555965618514269 % below ħ; ħ − s<sub>Q</sub> = 0.008693094681269197713835271793686418622812 × 10⁻²⁷ erg s, which is 1.530900903871207845446124282280989936453 of its full propagated uncertainty (against the three-digit display 0.00568 the same difference is 1.530474415716408048210435174944792011058); 2πs<sub>Q</sub> = 6.571449825224728366565365145753760159438 × 10⁻²⁷ erg s ± 0.03567855021651143449084932467208878926368 × 10⁻²⁷ erg s. The two slopes change s<sub>Q</sub> by −257/1801872 exactly = −0.01426294431568946073860962376905795750198 %, which is 0.02627018821161396029251312654930553567527 of the route's relative uncertainty. Not decided by D2, and listed: the viscosity's 1824, a rounding of Table I's exact mean 1824.02 (E19's note).</p>
+<p><b>The Lean.</b> <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Units.lean#L127"><code>MinimumScale.Units.millikan_inverse</code></a> <span class="pill fixed">PROVED</span>: for every κ &gt; 0 and every s<sub>Q</sub>, Δ, S with Δ = κs<sub>Q</sub> and S = 600π/κ, s<sub>Q</sub> = (ΔS/300)/(2π); both hypotheses are the instrument reductions (IMPORT); GENERAL. <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Units.lean#L136"><code>MinimumScale.Units.millikan_training</code></a> <span class="pill fixed">PROVED</span> and <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Units.lean#L142"><code>MinimumScale.Units.millikan_action</code></a> <span class="pill fixed">PROVED</span> read back the two routes (data, not claims of the theory). <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Historical.lean#L185"><code>Patterns.Finite.Historical.training_sQ</code></a> <span class="pill fixed">PROVED</span> brackets the printed-slope route's s<sub>Q</sub>. <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/Branches.lean#L127"><code>InternalWaveSpeed.historical_electric_numerator</code></a> <span class="pill fixed">PROVED</span> gives, from the same oil and voltage rows, the same electric numerator at a fixed C: an instance of the register's s<sub>Q</sub> statement.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>the standing-wave axiom's one unit</td><td>AXIOM</td><td>one s = ħ on every internal space</td><td>a unit per space, each to fix (K-X.2's other reading)</td></tr>
+<tr><td>the SI's defining h</td><td>DEFINITION, IMPORT</td><td>ħ exact</td><td>ħ as a reading with its uncertainty</td></tr>
+<tr><td>the drag law and radius calibration behind the charge (L6)</td><td>IMPORT</td><td>the published charge and Δ</td><td>no s<sub>Q</sub> from the oil drops; DO-16 tests it</td></tr>
+<tr><td>the photoelectric relation (L5) and the volt conversion 300 (L8; whether it is C is QS-14)</td><td>IMPORT</td><td>the slope reads h/e in the routes' units</td><td>no route</td></tr>
+<tr><td>Millikan's maximum uncertainties joined with a standard error in quadrature</td><td>the route's stated choice</td><td>the propagated uncertainty above</td><td>the distances stand as multiples of his printed maximum (the published-charge route: 1.736822699993180113210120711996180863398)</td></tr>
+</table>
+<p class="nyu"><b>Not yet understood:</b> which premise carries the two routes' distance below ħ. Deciding: DO-16 (a primary charge reading whose reduction does not use the drag law) and DO-19 (the spin action unit against ħ).</p>
+</div>
+
+<div class="blk" id="p3-4">
+<h3>3.4 C</h3>
+<p>C is the unit of every speed: the author's anchor. The author (30 November 2026): “C can be the units that all speed is expressed as.” Its number is light's speed at the one speed that composition leaves unchanged (O-LIGHT, SR-L17), and since 1983 it is exact by the SI's definition of the metre (DEFINITION, IMPORT): with N<sub>Cs</sub> and N<sub>C</sub> the fixed numbers of the caesium frequency and of the speed of light, 1 s = N<sub>Cs</sub>/Δν<sub>Cs</sub> and 1 m = (N<sub>Cs</sub>/N<sub>C</sub>) · C/Δν<sub>Cs</sub> (Document 6's reference section 3.1). N<sub>C</sub> was read at the BIPM, NIST SP 330 and NIST CODATA (candidate 2, [C8]); it is carried in the data companion, and this page prints no value for it. The author (3 December 2026): “Readers will know what C is. We don't need to put the value.” κ = 1/C². Before 1983 the number was an observation (history).</p>
+<p>Tests: a body's speed against its energy near C (Bertozzi 1964), a moving clock's rate (Ives and Stilwell 1938), light from fast sources (Alväger and others 1964): named from memory, their sources not yet read. Deciding: SPEED-2 (DO-5).</p>
+</div>
+
+<div class="blk" id="p3-5">
+<h3>3.5 The vibration, not yet registered</h3>
+<p>AN-3, one registered vibration that says what small is (registry 3.3), is not yet registered. With AN-1 and AN-2 it would fix the unit of length; every length in the theory's own units waits on it. The question is with the author (A7, already asked, not asked again). The author (5 December 2026): “Honestly, I'm not sure.” Both readings, name one now or keep every length as a ratio for now, are held by <a class="wc" href="../units-distance-velocity/units-distance-velocity.html#p3-3">units-distance-velocity, 3.3</a>, and every statement here holds on either.</p>
+<p>Beside it, carried wherever a unit is used and not its value: the second, Δν<sub>Cs</sub> = 9 192 631 770 Hz exactly; the metre through C (DEFINITION, IMPORT); no uncertainty, by definition. A candidate reading for AN-3: SPEED-3 (a), a same-tag size and rate pair on the rulers and clock of C (DO-12). The Geometry's rows M3-e and X-k point here and are tallied once.</p>
+</div>
+
+<div class="blk" id="p3-6">
+<h3>3.6 G, and G𝓜 at infinite distance</h3>
+<p><b>G</b> = 6.674 30 × 10⁻¹¹ m³ kg⁻¹ s⁻², standard uncertainty 0.000 15 × 10⁻¹¹ m³ kg⁻¹ s⁻², as CODATA 2022 prints it: “6.674 30(15) x 10-11 m3 kg-1 s-2”, relative standard uncertainty “2.2 x 10-5” as printed; the ratio of the printed numbers is 3/133486 exactly = 0.00002247426696432584690529343901233088114109. No digit is cut and none is added. Its anchor: laboratory readings OBSERVED, joined by CODATA's least-squares adjustment with an expansion factor of 3.9 on the input uncertainties (IMPORT); NIST, CODATA “Newtonian constant of gravitation”, read 3 December 2026 and again 4 December 2026. G carries six significant digits, so its uncertainty needed an explicit decision; it is the author's “yes” of 3 December 2026. Cavendish's torsion readings of 1798 are history, not the value.</p>
+<p>Where the laboratory's number stands against the general statements is in Document 6's reference file (section 3.2, point 3): “This step is not yet understood. Until it is, N1 holds for G only as "G is the laboratory's reading".” Every reduction behind the value takes one universal G (GR1; <a href="#E1">E1</a>). No reading outside the adjustment is on file: TWO (DO-3) is not made; for Lee 2020 and Li 2018 (TOR), whether each lies inside the adjustment is to be read.</p>
+<p><b>G𝓜 of N bodies</b> (AN-5): from every origin along every direction, r² · g → G𝓜 as r → ∞ (A4, OBSERVED), with 𝓜 the complete amount of energy of the N bodies; L = 2G𝓜/C² is a length in the formulas, not a place: there is no difference between inside and outside L. An orbit fixes the product in the limit, G𝓜<sub>inside</sub> = lim<sub>a→∞</sub> 4π²a³/T(a)² (Document 6's reference section 3.3); an orbit of finite size fixes it only through Document 6's result 6.5, not yet derived. No value for a named arrangement is carried; SURF (DO-2) would test it.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>CODATA's adjustment of the laboratory readings</td><td>IMPORT</td><td>G as printed, with its standard uncertainty</td><td>each laboratory reading alone, none joined</td></tr>
+<tr><td>one universal G inside every reduction</td><td>IMPORT (GR1, the comparison side)</td><td>one G for every kind of energy</td><td>λ<sub>G</sub> open; the burden on GR1 (<a href="#E1">E1</a>)</td></tr>
+<tr><td>r² · g → G𝓜 as r → ∞ (A4)</td><td>OBSERVED</td><td>G𝓜 at infinite distance for N bodies</td><td>no anchor for G𝓜</td></tr>
+</table>
+</div>
+
+<div class="blk" id="p3-7">
+<h3>3.7 κ<sub>Q</sub></h3>
+<p><b>Route (i), AN-7 as the anchors file writes it,</b> “The 1916 reading fixes κ_Q, through L5.”: κ<sub>Q</sub> = 2π/S<sub>V</sub>. With the printed sodium slope S<sub>V</sub> = 4.128 × 10⁻¹⁵ V s it gives 1.522089463948543235689265205077278529165 × 10¹⁵ C J⁻¹ s⁻¹, with Millikan's printed maximum of 0.5 per cent, 0.007610447319742716178446326025386392645826 × 10¹⁵ C J⁻¹ s⁻¹; with the slope from his raw observations (D2), 1.522306589689744755221225219374286969138 × 10¹⁵ C J⁻¹ s⁻¹. With the first, e = κ<sub>Q</sub>s* = h/S<sub>V</sub> = 44173801/27520000 × 10⁻¹⁹ C exactly = 1.605152652616279069767441860465116279070 × 10⁻¹⁹ C. Not placed.</p>
+<p><b>Route (ii), the SI's defining e and h, exact:</b></p>
+<p class="eq">κ<sub>Q</sub> = e/s* = 2πe/h = 1.519267447878626201250234970894513035663 × 10¹⁵ C J⁻¹ s⁻¹   (40 shown; the value is the exact expression)</p>
+<p>with e = 1.602176634 × 10⁻¹⁹ C (DEFINITION, IMPORT; on file in <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Numerics.lean#L187"><code>Patterns.Finite.Numerics.q_si_values</code></a> at sixteen digits, evaluated, IMPORT; its reading at the BIPM's page is owed, list (a)).</p>
+<p><b>What both rest on.</b> Route (i)'s row, dV/dν = 2π/κ<sub>Q</sub>, is the photoelectric relation dV/dν = h/e (L5, IMPORT) exactly when e = κ<sub>Q</sub>s* with s* = h/(2π). So both routes carry AN-7's relation e = κ<sub>Q</sub>s* (the identification of the least step, CU-P02 and CU-P13, IMPORT); route (i) adds L5, L8 (the 300 of the volt conversion) and Millikan's apparatus; route (ii) adds the SI's definitions only.</p>
+<p><b>Applied.</b> Constants fixed by definition stay exact and are carried wherever a unit is used; e and h are two of the SI's defining constants, carried as AN-1 carries h and AN-2 carries C. With AN-7's own relation that fixes κ<sub>Q</sub> exactly (route (ii)), and the library holds one full value per constant, so route (i) becomes its test (fix on one, test on another): h/e = 1104345025/267029439 × 10⁻¹⁵ V s exactly = 4.135667696923858646162230824294994680343 × 10⁻¹⁵ V s; Millikan's printed slope lies below it by the fraction 255937601/138043128125 of h/e, 0.1854040867345782628033299647453928630683 %, which is 0.3714969439853995233638965259202849003436 of his printed maximum (0.5 per cent of his slope); the slope from his raw observations lies 64157377901/321364402275 % below it exactly, 0.1996405869686177580540800425528400258158 %, 0.4000798957895331743811807522434235915841 of his printed maximum. This is stronger than the anchors file (exact, against four digits): its “fixes” becomes “tests” in its next version (erratum E18).</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>e = κ<sub>Q</sub>s*, with s* = ħ</td><td>IMPORT (CU-P02, CU-P13)</td><td>κ<sub>Q</sub> = 2πe/h exactly</td><td>neither route fixes κ<sub>Q</sub>: route (i) fixes h/e only; κ<sub>Q</sub> NOT FIXED</td></tr>
+<tr><td>the SI's defining e and h</td><td>DEFINITION, IMPORT</td><td>κ<sub>Q</sub> exact</td><td>route (i) alone, with Millikan's 0.5 per cent</td></tr>
+<tr><td>the photoelectric relation (L5)</td><td>IMPORT</td><td>route (i) tests κ<sub>Q</sub></td><td>no test from the slope</td></tr>
+</table>
+</div>
+
+<div class="blk" id="p3-8">
+<h3>3.8 The other numbers, and the register</h3>
+<p><b>(i) The unit of charge (AN-8).</b> e = q<sub>p</sub> &gt; 0 and Q = q/e: a unit, by convention, fixed by charge readings against the proton's (OBSERVED; the reference UNTRACED, QS-10B; IMPORT, AS-P02). Tests: the neutrality bounds (OC-5) and the comparison of |q(p̄)|/E(p̄) with q(p)/E(p), 1.000000000003 ± 0.000000000016 (S016CMR, OC-8, listing level).</p>
+<p><b>(ii) c/a of the spin readout (AN-10)</b>, from Pavan and others' Table VI (π⁺p elastic, 107 values in 18 sets; OBSERVED after the publication's corrections, IMPORT), by the three-point quadratic of the delta-spin reduction (UNTRACED as physics; its arithmetic DERIVED): LH2 c/a = 3.047653115850069760472466749395722403991 ± 0.09182380443658743698060407621892937708300 and CH2 c/a = 2.952600301274255515568436530936736968201 ± 0.1162029144937880387877319152344937594830 at 193.15 MeV, the ± point errors through the full a–c covariance (40 shown; candidate 2, [C9], carried, not computed again here). A quadratic through all six points of each set, each point taken with the inverse square of its point error, gives LH2 3.028191063831127289237737930289933178819 ± 0.06837584977555288375884556058506642280274: another reduction moves the value in the second decimal. The one holder of these values is this row; the Geometry's S-f and pattern-spin 3.8 point here.</p>
+<p><b>(iii) The muon's decay constant (MU).</b> τ = 2.1969803 ± 0.0000021 ± 0.0000007 μs (TISHCHENKO 13, MuLan, positive muons only, 1.6 × 10¹² μ⁺ events), the two uncertainties as the PDG RPP 2026 listing on file prints them; MuLan's paper prints them combined, “2196980.3(2.2) ps”. Then λ<sub>μ</sub> = 1/τ = 10¹³/21969803 s⁻¹ exactly = 455170.2170474628288656024817336778122225 s⁻¹. The carriers propagate an uncertainty through 1/τ by its derivative, δλ = δτ/τ²: 0.4350778456227722845843293231353614803316 s⁻¹ and 0.1450259485409240948614431077117871601105 s⁻¹ for the two printed uncertainties, 0.4557958382714757267073926242370453603474 s⁻¹ for the combined 2.2 ps. The exact images of τ ∓ δτ, 1/(τ − δτ) − 1/τ and 1/τ − 1/(τ + δτ), are 0.4350782614955723914865269084785290111970 s⁻¹ and 0.4350774297507672071554898262456373822873 s⁻¹; 0.1450259947489835500547759921000515746964 s⁻¹ and 0.1450259023328940852041604989818184447457 s⁻¹; 0.4557962946942521746139961339687870292788 s⁻¹ and 0.4557953818496133781240066590489870478666 s⁻¹ (40 shown each). The listing's OUR AVERAGE, 2.1969811 ± 0.0000022 μs (1/τ = 455170.0513035819925806371297413528045371 s⁻¹), pools both signs and so rests on the pairing of particle and antiparticle (CPT, IMPORT): a second reading, never the anchor.</p>
+<p><b>(iv) Not fixed, with the reading that would fix each.</b> TAU, W and Z: each Collapse constant λ = r p is not fixed. The tau's listed means pool both signs and are read in flight through a moving-clock conversion (IMPORT; collapse-decay's D-5 is the theory's own statement), so they stand as readings; no single-sign own-clock mean is on file. The W and the Z have no survival reading on file; a width bears on survival only through LT-P15 (IMPORT). A lifetime fixes the product r p only, never r or p alone (central insight 36). AN-6, α: DO-18. AN-9, λ<sub>G</sub>: DO-6. CA-1, the range of the overlap between particles, λ<sub>meas</sub> = 5.576 712 99 (99) × 10⁻¹³ m, a candidate not placed (test: NN or a photodisintegration threshold, not on disk). CA-2, p, the odds per attempt: decay-time bins of one nuclide, tested on another (not on disk); a reading of the odds per attempt, never a derivation of how the Collapse works.</p>
+<p><b>(v) The joint register of the 27.</b> The constants of <code>PhysicalScale</code>, in blocks of 5, 3, 3, 2, 4, 5, 5 (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Ranks.lean#L249"><code>Patterns.Finite.Ranks.physical_scale_count</code></a>): K<sub>Q</sub>: L<sub>Q</sub>, v<sub>Q</sub>, α<sub>Q</sub>, κ<sub>Q</sub>, s<sub>Q</sub> · K<sub>C</sub>: a<sub>C</sub>, ν<sub>C</sub>, M<sub>C</sub> · K<sub>F</sub>: L<sub>F</sub>, v<sub>F</sub>, ℐ<sub>F</sub> · K<sub>S</sub>: Ω<sub>S</sub>, s<sub>S</sub> · K<sub>I</sub>: a<sub>I</sub>, v<sub>I</sub>, κ<sub>I</sub>, C · K<sub>G</sub>: a<sub>G</sub>, v<sub>G</sub>, κ<sub>G</sub>, λ<sub>G</sub>, G · K<sub>E</sub>: R<sub>E</sub>, c<sub>E</sub>, κ<sub>E</sub>, g, η. Their states under the library:</p>
+<ul class="plain">
+<li><b>FIXED, 5:</b> κ<sub>Q</sub> (3.7); s<sub>Q</sub> and s<sub>S</sub>, the one constant s = ħ (AN-1; the register's s<sub>S</sub> row is fixed by AN-1 in the regenerated register, and <code>Pilot.Unfixed.Constants.sS</code> stays true only of the register as built); C (AN-2); G (AN-4).</li>
+<li><b>NOT FIXED, 22,</b> each with the candidate reading that would fix it (the register's rows; each space's own page holds its block): L<sub>Q</sub> (<code>cQ_len</code>); v<sub>Q</sub> (<code>cQ_len</code>, <code>cQ_mode</code>); α<sub>Q</sub> (<code>cQ_len</code>, <code>cQ_mode</code>, <code>cQ_energy</code>); a<sub>C</sub> (<code>cC_len</code>); ν<sub>C</sub> (<code>cC_mode</code>); M<sub>C</sub> (<code>cC_mode</code>, <code>cC_energy</code>); L<sub>F</sub> (<code>cF_len</code>); v<sub>F</sub> (<code>cF_len</code>, <code>cF_mode</code>); ℐ<sub>F</sub> (<code>cF_mode</code>, <code>cF_energy</code>); Ω<sub>S</sub> (<code>cS_beat</code>); a<sub>I</sub> (<code>cI_len</code>); v<sub>I</sub> (<code>cI_len</code>, <code>cI_mode</code>); κ<sub>I</sub> (<code>cI_mode</code>, <code>cI_energy</code>); a<sub>G</sub> (<code>cG_len</code>); v<sub>G</sub> (<code>cG_len</code>, <code>cG_mode</code>); κ<sub>G</sub> (<code>cG_mode</code>, <code>cG_energy</code>); λ<sub>G</sub> (<code>cG_tide</code>); R<sub>E</sub> (<code>cE_len</code>); c<sub>E</sub> (<code>cE_len</code>, <code>cE_mode</code>); κ<sub>E</sub> (<code>cE_mode</code>, <code>cE_energy</code>); g (<code>cE_cycle</code>, <code>cE_force</code>); η (<code>cE_cycle</code>).</li>
+</ul>
+<p>The Pilot's table on file (<code>Pilot.P.Constants</code>, generated from <code>reports\pilot\P\tables\Constants.json</code>) still fixes κ<sub>Q</sub>, s<sub>Q</sub> and G by three historical rows (oil, voltage, torsion) and leaves 24 to candidate rows: its readings stay, as tests and history, and the table is regenerated on the library's five (card c1, <a href="#s4-4">4.4</a>). FUND-1's 24 <code>NotForced</code> statements stay true as stated: the observations on file do not force s<sub>S</sub> or C; the library fixes them by the axiom and the author's anchor, not by an observation.</p>
+<p><b>The register's statements, on the register on file</b> (Lean on file; each an instance of the four lemmas of <code>Pilot.Lin</code> at the register's rows, general in every point, value and bound):</p>
+<ul class="plain">
+<li><b>R-1</b> <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L151"><code>Pilot.P.Constants.fits_shift</code></a> <span class="pill fixed">PROVED</span>: for every observed value v, every bound b, every point θ that agrees with all observed data, and every shift k whose rational dot product with every row on file and every constraint row is zero, θ + k agrees with all observed data.</li>
+<li><b>R-2</b> <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L676"><code>Pilot.P.Constants.nonempty</code></a> <span class="pill fixed">PROVED</span>: for every v and b, some point agrees with all observed data.</li>
+<li><b>R-3</b> <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L120"><code>Pilot.Split.P5.constants</code></a> <span class="pill fixed">PROVED</span>: every two points that reproduce the anchors on file and read the same values of the candidate observations are equal in all 27.</li>
+<li><b>R-4</b> <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualFlavour.lean#L89"><code>Pilot.P.ManualFlavour.exact_set_kept</code></a> <span class="pill fixed">PROVED</span>: for every constant other than κ<sub>Q</sub>, s<sub>Q</sub> and G, every agreeing point whose flavour spacing passes the exact surviving set has an agreeing partner in the set that differs in that constant. Its exclusion list is the Pilot's three; regenerated with the library's five (c1).</li>
+<li><b>R-5</b> <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Ranks.lean#L39"><code>Patterns.Finite.Ranks.rank_no_rows</code></a> <span class="pill fixed">PROVED</span>: for every finite type n with decidable equality, every matrix over ℚ with no rows has rank 0. Pure mathematics, GENERAL, no premise of physics. Its use: a space whose set of eligible anchor rows is empty has rank 0, so no reading on file fixes its constants.</li>
+<li><b>R-6</b> <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L474"><code>Pilot.ForAll.P7.torsion_fixes_G</code></a> <span class="pill fixed">PROVED</span>: for every connection f of G to the overlap normalization, the torsion row fixes G. After [C1] the CODATA reading takes that row, and the torsion reading is history.</li>
+</ul>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>the standing-wave axiom's one unit</td><td>AXIOM</td><td>s<sub>Q</sub> = s<sub>S</sub> = ħ, FIXED</td><td>s<sub>S</sub> not forced by any observation on file (<code>NotForced</code>)</td></tr>
+<tr><td>the author's anchor C</td><td>registry 3.2 (JUST IS)</td><td>C FIXED</td><td>C not forced by the observations on file (<code>NotForced</code>)</td></tr>
+<tr><td>e = κ<sub>Q</sub>s*</td><td>IMPORT</td><td>κ<sub>Q</sub> FIXED (3.7)</td><td>κ<sub>Q</sub> NOT FIXED</td></tr>
+<tr><td>the CPT pairing of particle and antiparticle</td><td>IMPORT</td><td>pooled means would read one constant for both signs</td><td>only single-sign own-clock means anchor (MU)</td></tr>
+</table>
+<p id="layer3"><b>(vi) The constants of the three objects</b> (their constants tables, Layer 3). Generated from candidate 2, one row per table row, never written by hand; every row points to its home, and nothing is defined here. The full 282 rows are in the data companion.</p>
+<table><tr><th>Object</th><th>Rows</th><th>FIXED</th><th>NOT FIXED</th><th>FREE BY RESULT</th><th>POINTER</th></tr>
+<tr><td>the Geometry · candidate 2 (with [C1])</td><td>97</td><td>36</td><td>50</td><td>5</td><td>6</td></tr>
+<tr><td>Granularity · candidate 2 (with [C1])</td><td>95</td><td>46</td><td>39</td><td>2</td><td>8</td></tr>
+<tr><td>the Collapse · candidate 2 (with [C1])</td><td>90</td><td>37</td><td>38</td><td>2</td><td>13</td></tr>
+<tr><td><b>all three · candidate 2 (with [C1])</b></td><td><b>282</b></td><td><b>119</b></td><td><b>127</b></td><td><b>9</b></td><td><b>27</b></td></tr>
+<tr><td>the Geometry · after the Geometry candidate's errata of 5 December 2026</td><td>97</td><td>35</td><td>49</td><td>6</td><td>7</td></tr>
+<tr><td>Granularity · after the Geometry candidate's errata of 5 December 2026</td><td>95</td><td>46</td><td>39</td><td>2</td><td>8</td></tr>
+<tr><td>the Collapse · after the Geometry candidate's errata of 5 December 2026</td><td>90</td><td>37</td><td>38</td><td>2</td><td>13</td></tr>
+<tr><td><b>all three · after the Geometry candidate's errata of 5 December 2026</b></td><td><b>282</b></td><td><b>118</b></td><td><b>126</b></td><td><b>10</b></td><td><b>28</b></td></tr>
+</table>
+<p>Rows fixed by an observation or carrying an anchor's number (15), each with the anchor here that holds its number:</p>
+<table class="filewords"><tr><th>Row</th><th>Constant (its file's words)</th><th>State</th><th>Its anchor here</th></tr>
+<tr><td>GEO:1-c</td><td>κ at one event (number)</td><td>FIXED</td><td>AN-2 (κ = 1/C²)</td></tr>
+<tr><td>GEO:Q-d</td><td>κ_Q, charge/action (number)</td><td>FIXED</td><td>AN-7</td></tr>
+<tr><td>GEO:Q-k</td><td>the unit of charge (convention)</td><td>FIXED</td><td>AN-8</td></tr>
+<tr><td>GEO:S-f</td><td>c/a of the spin readout (number)</td><td>FIXED</td><td>AN-10</td></tr>
+<tr><td>GEO:X-h</td><td>one unit s for every space, or one per space (choice)</td><td>FIXED</td><td>AN-1</td></tr>
+<tr><td>GEO:X-j</td><td>G (number)</td><td>FIXED</td><td>AN-4 (a pointer to AN-4 after the 5 December errata)</td></tr>
+<tr><td>GRN:K-Q.6</td><td>s_q: the one s, or its own (choice and number)</td><td>FIXED</td><td>AN-1</td></tr>
+<tr><td>GRN:K-C.4</td><td>the unit on colour (choice)</td><td>FIXED</td><td>AN-1</td></tr>
+<tr><td>GRN:K-F.4</td><td>the unit on flavour (choice)</td><td>FIXED</td><td>AN-1</td></tr>
+<tr><td>GRN:K-I.4</td><td>the unit on inertia (choice)</td><td>FIXED</td><td>AN-1</td></tr>
+<tr><td>GRN:K-G.3</td><td>the unit on this space (choice)</td><td>FIXED</td><td>AN-1</td></tr>
+<tr><td>GRN:K-E.3</td><td>the unit on this space (choice)</td><td>FIXED</td><td>AN-1</td></tr>
+<tr><td>GRN:K-X.2</td><td>one unit s for every space, or one per space (choice)</td><td>FIXED</td><td>AN-1</td></tr>
+<tr><td>COL:TM-10</td><td>λ_μ = r_μ p_μ for the stopped positive muon (number)</td><td>FIXED</td><td>MU</td></tr>
+<tr><td>COL:S-1</td><td>The trigger threshold (number)</td><td>FIXED</td><td>AN-1 (the trigger threshold equals s*)</td></tr>
+</table>
+<p class="small">The Granularity file's K-S.9, the same item as the Geometry's S-b, waits on the holders' round (objects-framework), and so do the items held in two files (24 places); the Geometry's M3-e and X-k are AN-3 and are tallied once. The version-0.3 candidates of the three objects hold the same 282 rows as 241 tallied and 41 pointers.</p>
+</div>
+
+<div class="blk" id="p3-9">
+<h3>3.9 The observations that fix no number</h3>
+<p>From <code>OBSERVATIONS_v0.1.md</code>, Parts 2 to 4, with the corrections of candidate 2: the clocks at two heights lie at 0.42, 0.31 and 0.48 of their standard errors from the clock step, and 148 ft = 45.1104 m exactly (E7); the Millikan pair is settled (E13); the lithium slopes are placed (E15); “at infinite distance” stands for a looser phrase (E12, E16). The file's line 76, a clock slope written in place of the general calculation, leaves. The author (3 December 2026): “We need to remove them because I can't think of a valid reason to use an approximation.” Its place is the general clock rate (Document 6). Whether this section becomes its own library entry is the author's question B7 (default yes); it is written as one section, so either answer moves it unchanged.</p>
+<h4>Level 2 · Constraints: they fix no number</h4>
+<table><tr><th>Group</th><th>Rows</th><th>What they constrain</th><th>Read through</th></tr>
+<tr><td>charges, numbers and balances</td><td>OC-1 to OC-9</td><td>the whole charges and their balances; the observations behind A3's conservation items; the neutrality of the electron and neutron on their samples; free fractional charge; the top's charge; particle against antiparticle; light's charge and rest energy</td><td>the catalogue's identifications (I1), each experiment's reduction (IMPORT); the drop charges through the drag relation (L6 kind)</td></tr>
+<tr><td>spins and handedness</td><td>OC-10 to OC-19</td><td>the spin sector; the composition of spins; the mirror preference of weak channels and its absence in electric and strong ones</td><td>QED and electroweak models for some labels; each decay and polarization analysis (IMPORT)</td></tr>
+<tr><td>routes, interference and the Collapse</td><td>OC-20 to OC-23</td><td>opened routes add with a size and a phase; single detections on the two sides of a beam splitter are anticorrelated; the phase of a moving centre; transverse preparations</td><td>the sum over routes (L11), the matter-wave phase (IMPORT)</td></tr>
+<tr><td>gravity</td><td>OC-24 to OC-29</td><td>the clock rate between heights; composition and fall (MICROSCOPE, Eöt-Wash); neutrons in gravity; bound levels; light's exterior path</td><td>every η through a reduction with one G (GR1, IMPORT); the interferometer and level models (IMPORT)</td></tr>
+<tr><td>light, charge, inertia and energy accounts</td><td>OC-30 to OC-35</td><td>the response of a charged whole; the change in the complete energy account; transfers in pair channels; light's momentum and energy transfer; departures from the ideal light model</td><td>the trajectory and trap calibrations; E = hν and p = E/c for one ray (IMPORT)</td></tr>
+<tr><td>spectra, the strong sector and nuclei</td><td>OC-36 to OC-40</td><td>levels without a Schrödinger operator; π⁺p channels (with AN-10); the hadron catalogue; light on hadrons and nuclei; moments</td><td>QED and hyperfine corrections; the census's identifications (IMPORT)</td></tr>
+<tr><td>weak channels</td><td>OC-41 to OC-43</td><td>the free-neutron channel; option shares; flavour options</td><td>the spectrum model; the neutral-meson beat (IMPORT)</td></tr>
+<tr><td>special relativity's everyday observations</td><td>OC-44 to OC-46</td><td>two bodies meeting and staying together or glancing; a moving body brought to rest warms what stops it (the sign κ &gt; 0); light's speed independent of its source's motion</td><td>direct, everyday (OBSERVED); OC-46 named from memory</td></tr>
+</table>
+<p class="small">Listed, a sentence of the source to correct: OC-6's “The searches agree with the closing” (pattern-charge's finding). Each row's words, reading and source are in the observations file, Part 2.</p>
+<h4>Level 3 · Deciding observations not yet made, each with the premise of general relativity it tests</h4>
+<table><tr><th>No.</th><th>What it would read</th><th>The premise it tests (the burden on that premise)</th></tr>
+<tr><td>DO-1 HOR</td><td>rebuilt here: an emission, independently tagged, from a place inside one observer's own surface and outside another's, and its registration by the second observer, with both observers' clocks and rulers calibrated and the causal association shown (each observer's own causal boundary: Documents 10 and 11)</td><td>GR5 (EP-8): one boundary for every observer, by the merge (<a href="#E3">E3</a>)</td></tr>
+<tr><td>DO-2 SURF</td><td>an identified spectral line from the surface of a compact body, with 2G𝓜/(C²R) read without general relativity; a variant for the inside of a round body</td><td>EP-7 (entry U-2) and premise 1 at every strength; the variant GR7, P7 (<a href="#E2">E2</a>)</td></tr>
+<tr><td>DO-3 TWO</td><td>a primary two-source torsion series with both positions and a reference configuration, or two-clock or radar data registered at one moment with both source positions and the rulers at the ends; light's delay or deflection between two bodies</td><td>A9, Einstein's equations between bodies; EP-10's sum on carried-over rulers (CS-P15); registry 1.6's “only through clocks and rulers”</td></tr>
+<tr><td>DO-4 ONSET</td><td>onsets of local changes at separated participants on registered clocks, with the initiating site swapped: a two-site lag sum of 2d/C against 0</td><td>GR4 (EP-9): a change acts between separated places only after the time light takes</td></tr>
+<tr><td>DO-5 SPEED-2</td><td>a whole with positive rest energy at finite H with resolved |V| ≥ C</td><td>the local clause shared by special and general relativity (L2; A2 with A3's locally measured c); it would decide against SR-1's premises taken together</td></tr>
+<tr><td>DO-6 cG_tide</td><td>two bodies with different s<sub>G</sub> let go together in an independently measured varying tide, their difference of fall read; a receiver turned at a measured tide; clocks of different makes compared at one place</td><td>GR1: equal fall through one metric, λ<sub>G</sub> = 0, one universal G, one f for every kind of energy at a place (<a href="#E1">E1</a>)</td></tr>
+<tr><td>DO-7</td><td>OWN-1's small-effect test: tagged phase readings at one moment against a separately registered phase standard</td><td>GR3: one proper clock for every store of a body</td></tr>
+<tr><td>DO-8</td><td>two tagged preparations with the same whole charge and different owned electric-wave energy</td><td>Einstein–Maxwell: charge enters the gravitational source through an energy set by q</td></tr>
+<tr><td>DO-9</td><td>decay-time readings of the same tagged parent at two speeds in one laboratory's time</td><td>C77: a decaying parent's attempts are read on its proper time</td></tr>
+<tr><td>DO-10</td><td>an amplitude scan and centre response on one preparation; a receiver reading on a tagged J<sub>Q</sub> = 0 whole; an exponent test at an independent separation</td><td>GR6: the energy account with interaction energy carried by something external that sources curvature</td></tr>
+<tr><td>DO-11</td><td>ions of charge e and 2e of one species at one source and separation: a force ratio of 2 against √2</td><td>none of general relativity's: two readings of the electric Form</td></tr>
+<tr><td>DO-12 SPEED-3 (a)</td><td>a same-tag size and rate pair, the internal ruler registered against the external one</td><td>none named: it would register AN-3 and the internal speeds</td></tr>
+<tr><td>DO-13</td><td>position readings with each path open and both open (the fringe depth); visibility after path tagging against the tags' overlap on one preparation</td><td>none named: the form of the routes' anchor (L11)</td></tr>
+<tr><td>DO-14</td><td>a two-unit preparation through a distinguishing photon, with a resolved number of whole units per part and both terminal actions resolved in one trial against a prepared phase reference</td><td>none named: the Collapse's component reading on a correlated configuration</td></tr>
+<tr><td>DO-15</td><td>the frequency and the energy of one transition between internal modes, read on the same tagged whole</td><td>none named: E = Jω (ACTION-FREQUENCY)</td></tr>
+<tr><td>DO-16</td><td>a primary charge reading whose reduction does not use the drag law</td><td>none of general relativity's: it tests AN-7 apart from L6</td></tr>
+<tr><td>DO-17</td><td>a relative-parity reading of one fermion–antifermion system whose reduction does not pass through a QED model</td><td>none of general relativity's: it tests L10</td></tr>
+<tr><td>DO-18</td><td>a calibrated force between registered charges, each a registered whole number of units, at a registered separation</td><td>none of general relativity's: it registers AN-6</td></tr>
+<tr><td>DO-19</td><td>the spin action unit compared with ħ by a registered packet comparison</td><td>none: it tests I3 (s<sub>S</sub> = ħ) and gives AN-1 an independent route</td></tr>
+</table>
+<p class="small">Named as deciding, already made, not on disk (each to be read at its source): ALPHA-g 2023 (GR1 and λ<sub>G</sub>, for a kind never read in fall); pulsar orbital decay and the gravitational-wave registrations (whether a moving wave is general relativity's A4, A9 and A10 in other words); Shapiro's radar times (EP-1, light's speed read in A's units); TOR, Lee 2020 and Li 2018 (AN-4's test); Morel and others 2020 (AN-6 by the recoil route); neutron–proton scattering and capture (CA-1's test); decay-time bins (CA-2); the shell readings of Williams, Faller and Hill 1971; the kaon and charm tag readings; light's time-of-flight series and Zeeman readings.</p>
+<h4>Level 4 · Observations that cannot be made, each defined</h4>
+<table><tr><th>No.</th><th>Defined</th><th>Why it cannot be made, at its carrier's strength</th></tr>
+<tr><td>IO-1</td><td>an observer's own reading of the moment a body passes that observer's own causal boundary</td><td>in the round class with no amount outside the observer's own surface, the observer's own one-number calculation gives a clock rate of zero exactly on that surface (Document 10, T1.5); the general class is Document 10's owed item O1. The earlier reason, from the second paper, is a HINT and is not carried.</td></tr>
+<tr><td>IO-2</td><td>one registration showing a photon at both of its places of one time</td><td>a registration registers one place: what a registration is, a property of the Collapse (HINT; listed among this page's object properties, not derived; the Collapse's workings are out of scope)</td></tr>
+<tr><td>IO-3</td><td>an instrument at a place reading the value that another observer's own calculation gives for that place, beyond that observer's own causal boundary</td><td>a reading belongs to the observer who makes it (A3.2, AXIOM): the instrument reads its own observer's real value with its own instruments</td></tr>
+</table>
+<p class="small">IO-4 is retired: no test places the causal boundary where a clock rate reaches zero for every observer (the account with every reading converted stops only where f → 0, one set for every observer, never called a causal boundary: Document 10), and its observer is an observer on a platform. HOR is not in level 4: it is not yet made (DO-1).</p>
+</div>
+
+<div class="blk" id="p3-10">
+<h3>3.10 Not yet understood</h3>
+<ul class="plain">
+<li><b>What small is (A7).</b> Which vibration registers AN-3; every length in the theory's own units waits on it (registry 3.3; the author's question, already asked).</li>
+<li><b>G𝓜 from an orbit of finite size</b> (Document 6, result 6.5, a derivation of gr-field-equations).</li>
+<li><b>Whether the laboratory's G is the G of the general statements</b> (Document 6's reference section 3.2, point 3).</li>
+<li><b>The receiver's own response λ<sub>G</sub></b> (AN-9; DO-6).</li>
+<li><b>The electric strength α</b> (AN-6; DO-18).</li>
+<li><b>Which premise carries Millikan's distance below ħ</b> (3.3; DO-16, DO-19).</li>
+<li><b>The opportunity rate r apart from the share p</b> for every Collapse constant λ = r p (central insight 36).</li>
+</ul>
+</div>
+</section>
+<section id="s4">
+<h2>4 · The Lean proof chain</h2>
+<p>This page proves nothing new. Its Lean is of three kinds: statements held elsewhere and called (4.1); statements held here and stated once (4.2, 4.3); and one card to come, held until every wave of the index is built (4.4). The read-backs of observations are checks of data, not claims of the theory (4.5). The statements' own text is in <a href="#appxC">Appendix C</a>.</p>
+
+<div class="fn-card called" id="s4-1">
+<h4>4.1 Called: the three anchors (FUND-1; held by units-distance-velocity)</h4>
+<dl>
+<dt>Inputs</dt><dd>a class of worlds closed under every change of units; a reading r of the three anchors (an action, a speed, one registered vibration with its factor f &gt; 0); a world p of the class.</dd>
+<dt>Outputs</dt><dd>the three anchors are needed, enough and independent (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L524"><code>fundamental_of_rescaling</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L535"><code>three_fundamental</code></a>); for every positive value of the anchors, exactly one triple of units (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L449"><code>unique_units</code></a>); every derivation of a unit ends at an anchor, and on SCOPE the distinguishing input is an observation (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L96"><code>unit_derivation_ends_at_anchor</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L318"><code>distinguishing_input_is_observation</code></a>).</dd>
+<dt>Pseudo code</dt><dd>1. A change of units maps the class into itself. 2. So any two of the anchors leave a family of worlds that the third alone separates (needed). 3. The three together leave one world (enough). 4. No anchor's value follows from the other two (independent).</dd>
+</dl>
+</div>
+
+<div class="fn-card" id="s4-2">
+<h4>4.2 Held here: the register's statements (R-1 to R-6)</h4>
+<dl>
+<dt>Inputs</dt><dd>the register's rows over ℚ: one row for each reading on file (oil, voltage, torsion) and for each candidate reading; the constraint rows; an observed value v for each reading; a bound b for each constraint; a point θ of the 27 constants.</dd>
+<dt>Outputs</dt><dd>R-1 <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L151"><code>Pilot.P.Constants.fits_shift</code></a>: every shift k whose rational dot product with every row is zero keeps θ agreeing. R-2 <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L676"><code>Pilot.P.Constants.nonempty</code></a>: some θ agrees for every v and b. R-3 <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L120"><code>Pilot.Split.P5.constants</code></a>: the readings on file with the candidate readings fix all 27. R-4 <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualFlavour.lean#L89"><code>Pilot.P.ManualFlavour.exact_set_kept</code></a>: every constant other than the three of the table on file keeps an agreeing partner that differs in it. R-5 <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Ranks.lean#L39"><code>Patterns.Finite.Ranks.rank_no_rows</code></a>: no rows, rank 0. R-6 <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L474"><code>Pilot.ForAll.P7.torsion_fixes_G</code></a>: the torsion row fixes G for every connection of G to the overlap normalization.</dd>
+<dt>Pseudo code</dt><dd>1. For each row r: dot r (θ + k) = dot r θ + qdot r k = dot r θ (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L43"><code>Pilot.Lin.dot_add_of_qdot_zero</code></a>). 2. A point exists from the dual vectors of the rows on file (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L112"><code>Pilot.Lin.exists_fit</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L672"><code>Pilot.P.Constants.dual_ok</code></a>). 3. A constant whose unit vector is a rational combination of rows is fixed by those rows (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L79"><code>Pilot.Lin.coord_fixed_of_combination</code></a>). 4. A row is needed when a shift meets every other row in zero and that row not (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L90"><code>Pilot.Lin.row_needed</code></a>). 5. A matrix with no rows has rank 0 (pure mathematics).</dd>
+<dt>Class</dt><dd>R-5 GENERAL. R-1 to R-4 and R-6: INSTANCES of the four lemmas of <code>Pilot.Lin</code> at the register's rows, general in every point, value and bound. The table they are built on is the Pilot's, with three historical rows; on the library's five they are regenerated (4.4).</dd>
+</dl>
+</div>
+
+<div class="fn-card" id="s4-3">
+<h4>4.3 Held here: Millikan's reduction</h4>
+<dl>
+<dt>Inputs</dt><dd>κ &gt; 0; s<sub>Q</sub>, Δ, S with Δ = κs<sub>Q</sub> (the oil-drop reduction, IMPORT) and S = 600π/κ (the photoelectric reduction, IMPORT).</dd>
+<dt>Outputs</dt><dd>s<sub>Q</sub> = (ΔS/300)/(2π) (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Units.lean#L127"><code>MinimumScale.Units.millikan_inverse</code></a>; GENERAL in κ, s<sub>Q</sub>, Δ, S).</dd>
+<dt>Pseudo code</dt><dd>ΔS/300 = κs<sub>Q</sub> · (600π/κ)/300 = 2πs<sub>Q</sub>; divide by 2π.</dd>
+</dl>
+</div>
+
+<div class="fn-card" id="s4-4">
+<h4>4.4 To come: c1, the register regenerated <span class="pill tc">TO COME</span></h4>
+<dl>
+<dt>Inputs</dt><dd>the library's table: the 27 constants; five fixed rows with their labels (κ<sub>Q</sub> by AN-7's relation and the SI's e and h; s<sub>Q</sub> and s<sub>S</sub> as the one s by AN-1; C by AN-2; G by AN-4); the 22 candidate rows; the test rows (oil, voltage, torsion, <code>cS_flip</code>, <code>cI_clock</code>). With them, the Higgs's rows of <code>Pilot.P.InertiaHiggs</code>: the <code>higgs</code> row enters at the database's digits as a constraint, and nAH, the Higgs's own mode and amplitude, a variable of a preparation and not a constant of a Form, is marked so or leaves the constants' unknowns; space-inertia keeps its a<sub>I</sub>, v<sub>I</sub>, κ<sub>I</sub> rows.</dd>
+<dt>Outputs</dt><dd>R-1 to R-4 on the library's table: every two points that reproduce the fixed values and read the same candidate values are equal in all 27; for every constant other than the five, every agreeing point has an agreeing partner that differs in it; each space's block to its own page. quark-up's card c5 calls it, and quark-up's second copy of the register leaves (its Lean task L4).</dd>
+<dt>Pseudo code</dt><dd>1. The table, with its sha256. 2. The generator of the register's system. 3. Each theorem a call of <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L112"><code>Pilot.Lin.exists_fit</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L79"><code>Pilot.Lin.coord_fixed_of_combination</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L90"><code>Pilot.Lin.row_needed</code></a> or the shift statement. 4. Replay in the kernel checker. 5. Print the axioms.</dd>
+<dt>Test and gate</dt><dd>Possible; the old table's theorems still hold as stated (history). Gate: instances only (G2: no new general proof); G7: needed, since the states this page exports rest on the library's anchors. Held: no Lean is written until every wave of the index is built (the author, 6 December 2026: “Let's hold off on any proofs until all waves are built.”).</dd>
+</dl>
+</div>
+
+<div class="card" id="s4-5">
+<h4>4.5 Read-backs of observations (data, not claims of the theory)</h4>
+<p class="gl">Arithmetic on printed numbers, SPECIFIC by the number test because they are checks of observations: <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Units.lean#L136"><code>MinimumScale.Units.millikan_training</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Units.lean#L142"><code>MinimumScale.Units.millikan_action</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Historical.lean#L185"><code>Patterns.Finite.Historical.training_sQ</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Numerics.lean#L187"><code>Patterns.Finite.Numerics.q_si_values</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Ranks.lean#L249"><code>Patterns.Finite.Ranks.physical_scale_count</code></a> (a read-back of the register's size). The Pilot's three historical anchors (<code>Ranks.historical</code> and its companions) are one set of three rows, SPECIFIC, kept as history; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Ranks.lean#L424"><code>Patterns.Finite.Ranks.oil_alone_family</code></a> is GENERAL in κ, s and t ≠ 0. Their docstrings are to say “Read-back of … (an observation, not a claim of the theory)” (owed, list (a)).</p>
+</div>
+</section>
+<section id="s5">
+<h2>5 · The Lean proofs: links and status</h2>
+<p>Every statement this page cites, with its link, its status and its class under the proof gate (GENERAL; INSTANCE of a general statement; SPECIFIC, a read-back of data). Links go to the public repositories at their tags: particle-reconstruction-lean-proofs at v1.2.0, whose files cited here are the same, character for character, as the patterns root's (one file differs and is named below), and lean-proofs at gr-site-v2.26.0. No statement here has a physics proof of its own; none is in the minimum set yet (the batch after every wave is built decides).</p>
+<table id="s5-table"><tr><th>Statement</th><th>File, line</th><th>Status</th><th>Class; note</th></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L535"><code>three_fundamental</code></a></td><td><code>minimum-scale/MinimumScale/Fundamental.lean, line 535</code></td><td><span class="pill fixed">PROVED</span></td><td>GENERAL (every class closed under a change of units); called (held elsewhere); FUND-1; public; one independent review, 30 November 2026, before the proof gate; the gate review owed (held by units-distance-velocity)</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L524"><code>fundamental_of_rescaling</code></a></td><td><code>minimum-scale/MinimumScale/Fundamental.lean, line 524</code></td><td><span class="pill fixed">PROVED</span></td><td>GENERAL; called (held elsewhere); FUND-1; public; one independent review, 30 November 2026, before the proof gate; the gate review owed (held by units-distance-velocity)</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L449"><code>unique_units</code></a></td><td><code>minimum-scale/MinimumScale/Fundamental.lean, line 449</code></td><td><span class="pill fixed">PROVED</span></td><td>GENERAL; called (held elsewhere); FUND-1; public; one independent review, 30 November 2026, before the proof gate; the gate review owed (held by units-distance-velocity)</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L96"><code>unit_derivation_ends_at_anchor</code></a></td><td><code>minimum-scale/MinimumScale/Fundamental.lean, line 96</code></td><td><span class="pill fixed">PROVED</span></td><td>GENERAL; called (held elsewhere); FUND-1; public; one independent review, 30 November 2026, before the proof gate; the gate review owed (held by units-distance-velocity)</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L318"><code>distinguishing_input_is_observation</code></a></td><td><code>minimum-scale/MinimumScale/Fundamental.lean, line 318</code></td><td><span class="pill fixed">PROVED</span></td><td>GENERAL (on SCOPE); called (held elsewhere); FUND-1; public; one independent review, 30 November 2026, before the proof gate; the gate review owed (held by units-distance-velocity)</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L43"><code>Pilot.Lin.dot_add_of_qdot_zero</code></a></td><td><code>Pilot/P/Lemmas.lean, line 43</code></td><td><span class="pill fixed">PROVED</span></td><td>GENERAL (pure mathematics); called (held elsewhere); public; no independent review on file</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L79"><code>Pilot.Lin.coord_fixed_of_combination</code></a></td><td><code>Pilot/P/Lemmas.lean, line 79</code></td><td><span class="pill fixed">PROVED</span></td><td>GENERAL (pure mathematics); called (held elsewhere); public; no independent review on file</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L90"><code>Pilot.Lin.row_needed</code></a></td><td><code>Pilot/P/Lemmas.lean, line 90</code></td><td><span class="pill fixed">PROVED</span></td><td>GENERAL (pure mathematics); called (held elsewhere); public; no independent review on file</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L112"><code>Pilot.Lin.exists_fit</code></a></td><td><code>Pilot/P/Lemmas.lean, line 112</code></td><td><span class="pill fixed">PROVED</span></td><td>GENERAL (pure mathematics); called (held elsewhere); public; no independent review on file</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Ranks.lean#L39"><code>Patterns.Finite.Ranks.rank_no_rows</code></a></td><td><code>Patterns/Finite/Ranks.lean, line 39</code></td><td><span class="pill fixed">PROVED</span></td><td>GENERAL (pure mathematics; no premise of physics); held here; public; no independent review on file</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L151"><code>Pilot.P.Constants.fits_shift</code></a></td><td><code>Pilot/P/Constants.lean, line 151</code></td><td><span class="pill fixed">PROVED</span></td><td>INSTANCE of Pilot.Lin at the register&#x27;s rows; general in every point, value and bound; held here; public; no independent review on file</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L676"><code>Pilot.P.Constants.nonempty</code></a></td><td><code>Pilot/P/Constants.lean, line 676</code></td><td><span class="pill fixed">PROVED</span></td><td>INSTANCE (exists_fit with dual_ok); held here; public; no independent review on file</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L672"><code>Pilot.P.Constants.dual_ok</code></a></td><td><code>Pilot/P/Constants.lean, line 672</code></td><td><span class="pill fixed">PROVED</span></td><td>STEP (inside nonempty); held here; public; no independent review on file</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L120"><code>Pilot.Split.P5.constants</code></a></td><td><code>Pilot/P/ManualLeaves.lean, line 120</code></td><td><span class="pill fixed">PROVED</span></td><td>INSTANCE (coord_fixed_of_combination at the register&#x27;s rows); held here; public; no independent review on file</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualFlavour.lean#L89"><code>Pilot.P.ManualFlavour.exact_set_kept</code></a></td><td><code>Pilot/P/ManualFlavour.lean, line 89</code></td><td><span class="pill fixed">PROVED</span></td><td>INSTANCE (row_needed and fits_shift); its exclusion list the table&#x27;s three; held here; public; no independent review on file</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L474"><code>Pilot.ForAll.P7.torsion_fixes_G</code></a></td><td><code>Pilot/P/ManualLeaves.lean, line 474</code></td><td><span class="pill fixed">PROVED</span></td><td>INSTANCE (the register&#x27;s G statement); after [C1] history; held here; public; no independent review on file</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Units.lean#L127"><code>MinimumScale.Units.millikan_inverse</code></a></td><td><code>minimum-scale/MinimumScale/Units.lean, line 127</code></td><td><span class="pill fixed">PROVED</span></td><td>GENERAL in κ, s_Q, Δ, S (the reductions as hypotheses, IMPORT); held here; MIN-1; public; one independent review, 30 November 2026, before the proof gate; the gate review owed</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Units.lean#L136"><code>MinimumScale.Units.millikan_training</code></a></td><td><code>minimum-scale/MinimumScale/Units.lean, line 136</code></td><td><span class="pill fixed">PROVED</span></td><td>SPECIFIC: a read-back of an observation (data); held here; MIN-1; public; one independent review, 30 November 2026, before the proof gate; the gate review owed</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Units.lean#L142"><code>MinimumScale.Units.millikan_action</code></a></td><td><code>minimum-scale/MinimumScale/Units.lean, line 142</code></td><td><span class="pill fixed">PROVED</span></td><td>SPECIFIC: a read-back of an observation (data); held here; MIN-1; public; one independent review, 30 November 2026, before the proof gate; the gate review owed</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Historical.lean#L185"><code>Patterns.Finite.Historical.training_sQ</code></a></td><td><code>Patterns/Finite/Historical.lean, line 185</code></td><td><span class="pill fixed">PROVED</span></td><td>SPECIFIC: arithmetic on printed numbers (data); held here; public; no independent review on file</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Numerics.lean#L187"><code>Patterns.Finite.Numerics.q_si_values</code></a></td><td><code>Patterns/Finite/Numerics.lean, line 187</code></td><td><span class="pill fixed">PROVED</span></td><td>SPECIFIC: the SI&#x27;s values evaluated (data, IMPORT); held here; public; marked reviewed in plan/PROOFS.json; its file differs from the patterns root&#x27;s (the tau&#x27;s digits), this statement is the same</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Ranks.lean#L249"><code>Patterns.Finite.Ranks.physical_scale_count</code></a></td><td><code>Patterns/Finite/Ranks.lean, line 249</code></td><td><span class="pill fixed">PROVED</span></td><td>SPECIFIC: a read-back of the register&#x27;s size; held here; public; no independent review on file</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Ranks.lean#L424"><code>Patterns.Finite.Ranks.oil_alone_family</code></a></td><td><code>Patterns/Finite/Ranks.lean, line 424</code></td><td><span class="pill fixed">PROVED</span></td><td>GENERAL (any κ, s and t ≠ 0); held here; public; no independent review on file</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/Branches.lean#L127"><code>InternalWaveSpeed.historical_electric_numerator</code></a></td><td><code>internal-wave-speed/InternalWaveSpeed/Branches.lean, line 127</code></td><td><span class="pill fixed">PROVED</span></td><td>INSTANCE: a call of the register&#x27;s s_Q statement; general in every θ, φ and C; held here; public; review state as plan/PROOFS.json gives it (proved)</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Circumstances.lean#L419"><code>fixed_amount_conserved_iff_fdr_zero</code></a></td><td><code>general-relativity/Proofs/General/Circumstances.lean, line 419</code></td><td><span class="pill fixed">PROVED, REVIEWED</span></td><td>GENERAL; called (held elsewhere); public; reviewed (REV-11B)</td></tr>
+<tr><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CausalBoundary.lean#L678"><code>own_length_surface_of_every_observer</code></a></td><td><code>general-relativity/Proofs/General/CausalBoundary.lean, line 678</code></td><td><span class="pill fixed">PROVED, REVIEWED</span></td><td>GENERAL; called (held elsewhere); public; reviewed (REV-9, REV-10)</td></tr>
+<tr><td><code>c1: the register regenerated</code></td><td><code>to come</code></td><td><span class="pill tc">TO COME</span></td><td>INSTANCES only; held here; held until every wave is built (4.4)</td></tr>
+</table>
+<p class="small">The one file that differs between the patterns root and the public copy is <code>Patterns/Finite/Numerics.lean</code>: the patterns root carries the tau's rest energy at the census's database digits (DATA-1, H4), where the public v1.2.0 copy carries the listing's printed 1776.93 ± 0.09 MeV; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Numerics.lean#L187"><code>Patterns.Finite.Numerics.q_si_values</code></a> is the same statement in both. The register's statements have no independent review on file; MIN-1's and FUND-1's statements had one each on 30 November 2026, before the proof gate, and their gate review is owed (held by units-distance-velocity).</p>
+<h3 id="s5-gaps">The gaps, and the plan to close each</h3>
+<ol>
+<li><b>c1, the register regenerated</b> (4.4): to come, held until every wave is built; then instances only, by the generator, replayed in the kernel checker. It closes the register's states on the library's five and the Higgs's rows.</li>
+<li><b>Independent review</b> of the register's statements and of <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Units.lean#L127"><code>MinimumScale.Units.millikan_inverse</code></a>: owed, in the batch.</li>
+<li><b>Docstrings of the read-backs</b> (4.5): to say they are checks of observations; owed, in the batch (the patterns root's one Lean writer).</li>
+<li><b>The second copy of the register</b> in quark-up's Lean (<code>Quarks.Up.Targets.Constants</code>, <code>Constants.Closed.baseline</code>, <code>ForAll.full_rank</code>): instances of the same lemmas on the same 27; one holder here, quark-up's c5 calls c1, and the copy leaves (quark-up's Lean task L4).</li>
+</ol>
+</section>
+<section id="s6">
+<h2>6 · Definitions</h2>
+<dl class="dep">
+<dt>Anchor</dt><dd>An observation that fixes a number of the Geometry, of Granularity or of the Collapse; never derived. Its row gives the value, the uncertainty and its kind, the unit, what fixes it with its label and source, and the second observation that tests it.</dd>
+<dt>Constraint</dt><dd>An observation that fixes no number and helps choose the Geometry (level 2).</dd>
+<dt>Deciding observation</dt><dd>An observation not yet made, or not on file, whose reading would decide between this theory and a premise of general relativity, or between two readings of a Form (level 3).</dd>
+<dt>Observation that cannot be made</dt><dd>An observation defined so that what it would need is clear, with the reason it cannot be made at its carrier's strength (level 4).</dd>
+<dt>States</dt><dd>FIXED: a value, uncertainty, unit and anchor are on file. NOT FIXED: no value; the reading that would fix it is named. FREE BY RESULT: a proved result leaves the constant free, so no reading fixes it alone. POINTER: a row held elsewhere, left out of its file's totals. NAMED: the observation is named, no value for a named case is carried (AN-5). NOT PLACED: a candidate anchor no document has placed (CA-1, CA-2).</dd>
+<dt>Kinds of uncertainty</dt><dd>Standard: a standard deviation as the source prints it (CODATA's G; MuLan's statistical and systematic parts). Maximum: the source's estimate of a limit (Millikan's “no more than .5 per cent”). Bound: a limit at a stated confidence. Exact: zero, by definition. A joining of two kinds is stated where it is made.</dd>
+<dt>Display</dt><dd>A value shown at fewer digits than it has. A display is never carried into a calculation; the held value is the exact expression or the source's printed digits.</dd>
+<dt>s, s*, ħ</dt><dd>The one unit of action of every internal space, s = s* = s<sub>Q</sub> = s<sub>S</sub> = ħ = h/(2π), by the standing-wave axiom with Planck's action as the anchor.</dd>
+<dt>C</dt><dd>The unit of every speed; κ = 1/C².</dd>
+<dt>Δν<sub>Cs</sub></dt><dd>The caesium frequency that defines the second, 9 192 631 770 Hz exactly.</dd>
+<dt>G, G𝓜</dt><dd>G as CODATA 2022 prints it; G𝓜, for N bodies, the limit of r² · g as r → ∞ from every origin along every direction, with 𝓜 the complete amount of energy (A3.1).</dd>
+<dt>κ<sub>Q</sub></dt><dd>The charge coupling of the electric space, e = κ<sub>Q</sub>s* (AN-7's relation, IMPORT).</dd>
+<dt>λ<sub>G</sub></dt><dd>The receiver's own response, a constant of K<sub>G</sub>.</dd>
+<dt>c/a</dt><dd>In the quadratic q(x) = a + bx + cx² in x = cos θ through the π⁺p elastic cross sections of one set at 193.15 MeV, fixed by the set's first and last measured angles and the point nearest the midpoint in cosine (the delta-spin reduction), the ratio of c to a.</dd>
+<dt>λ<sub>μ</sub>, λ = r p</dt><dd>A Collapse constant: the decay constant of a whole read on its own clock, the product of the opportunity rate r and the share p per opportunity.</dd>
+<dt>The register</dt><dd>The 27 constants of <code>Patterns.Finite.Ranks.PhysicalScale</code>, the constants of the seven internal spaces' Forms, with the rows over ℚ of the readings that bear on them (<code>Pilot.P.Constants</code>).</dd>
+<dt>A point agrees with all observed data</dt><dd><code>Pilot.Fits.Constants v b θ</code>: θ reproduces every observed value v on its row and meets every constraint bound b.</dd>
+<dt>The data companion</dt><dd><a class="wc" href="lib-anchors_data.json">lib-anchors_data.json</a>: every number of this page at every digit, machine readable, built from the same table.</dd>
+<dt>Observer on a platform; the observer at infinite distance (A)</dt><dd>An observer that stays at one place of an arrangement; A, the observer whose units every reading is converted to, where f → 1.</dd>
+</dl>
+</section>
+<section id="s7">
+<h2>7 · Everything else</h2>
+
+<h3 id="s7-1">7.1 The derivation in outline, with its carriers</h3>
+<table><tr><th>Step</th><th>Carrier</th><th>State</th></tr>
+<tr><td>Every derivation of a unit ends at an anchor; three anchors fix every unit, each needed, none following from the other two</td><td>FUND-1, held by units-distance-velocity 3.1 to 3.3</td><td>PROVED, public; one review before the proof gate</td></tr>
+<tr><td>The one unit s = ħ for every internal space</td><td>the standing-wave axiom (AXIOM); registry 3.1; the SI's h (DEFINITION)</td><td>FIXED</td></tr>
+<tr><td>Millikan's routes as tests of ħ</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Units.lean#L127"><code>MinimumScale.Units.millikan_inverse</code></a>; candidate 2 [C5]; DATA-1 (E19); decision D2</td><td>evaluated here again; every digit agrees</td></tr>
+<tr><td>C exact; the SI's second and metre beside AN-3</td><td>the SI's definitions; Document 6's reference section 4; candidate 2 [C2], [C8]</td><td>FIXED; AN-3 NOT FIXED</td></tr>
+<tr><td>G as CODATA 2022 prints it</td><td>Document 6's reference section 4; candidate 2 [C1]; the author's yes</td><td>FIXED</td></tr>
+<tr><td>κ<sub>Q</sub> exact from e and h; Millikan's slope its test</td><td>SPEC T.4.2; erratum E18; e = κ<sub>Q</sub>s* (IMPORT)</td><td>FIXED (applied, told to the author, who may overrule it)</td></tr>
+<tr><td>The register's states and statements</td><td>R-1 to R-6 on the Pilot's table; c1 on the library's</td><td>PROVED on the table on file; c1 to come</td></tr>
+<tr><td>The objects' constants tables</td><td>candidate 2, sections 1 and 3, with the Geometry candidate's errata of 5 December 2026</td><td>generated tally (3.8 (vi))</td></tr>
+<tr><td>The observations that fix no number</td><td>the observations file, Parts 2 to 4, with candidate 2's corrections; Documents 10 and 11 for DO-1 and IO-1 to IO-3</td><td>listed; DO-1 and IO-1 to IO-3 rebuilt in this first pass, for review</td></tr>
+</table>
+
+<h3 id="s7-2">7.2 Worked examples</h3>
+<p>None. The predicted surface shifts of SURF for one chosen ratio are worked examples, set aside until the theory is complete (<a href="#s7-9">7.9</a>); SURF stands as the observation it is. The read-backs of Millikan's numbers and of the SI's values are checks of observations, not claims of the theory (4.5).</p>
+
+<h3 id="s7-3">7.3 Not yet understood, and where each stops</h3>
+<p>The list is <a href="#p3-10">3.10</a>. Where each stops: A7 at registry 3.3 (“not yet registered”) and at the author; G𝓜 at Document 6's result 6.5; the laboratory's G at Document 6's reference section 3.2, point 3; λ<sub>G</sub> and α at readings not yet made (DO-6, DO-18); Millikan's distance below ħ at the premises of the reductions (L5, L6, L8) and at DO-16 and DO-19; r apart from p at the Collapse's opportunity rate (the epochs), held by collapse-decay.</p>
+
+<h3 id="s7-4">7.4 Full precision: printed values, held values, and the cuts on file</h3>
+<p><b>Printed or held.</b> For some rows the census (edition 5) holds more digits than the listing prints: the database's own evaluation, with its scale factor applied to the uncertainty. The full-precision requirement asks for every digit the source gives; the database value is the source's evaluation and the printed text is its display. This page carries both and enters the database's digits wherever a value goes into a calculation or a constraint (the <code>higgs</code> row of c1). Which evaluation enters a constraint where the listing gives two (an average and a constrained value, as for the charged pion) is a separate question, listed for c1's inputs and not decided here.</p>
+<p><b>The cuts on file, listed and not fixed here</b> (each a rounded number carried into a calculation, an error to report):</p>
+<table><tr><th>Where</th><th>Carried on file</th><th>The source's full value</th><th>Effect</th></tr>
+<tr><td>the public read-back <code>spin_owner_differences</code> (and the earlier spin page)</td><td>the neutron's rest energy, 939.5654219 MeV (the listing's display)</td><td>939.56542194 ± 0.00000048 MeV (census edition 5, CEN-0479)</td><td>the n–Δ(1232)⁰ central difference is 292.43457806 MeV, not 292.4345781 MeV; public, so it goes to the list for the next public version</td></tr>
+<tr><td>quark-up's <code>annihilation_count_goal</code></td><td>the proton's rest energy, 938.2724 MeV (“implied”)</td><td>938.27208943 ± 0.00000029 MeV (CEN-0477); the charged pion 139.57039 ± 0.00018 MeV as printed, the database 139.5703909836813 ± 0.0001820071604082601 MeV (scale factor 1.76094)</td><td>unchanged at full precision: ⌊2E<sub>p</sub>/m<sub>π</sub>⌋ = 13 and the even bound 12 at every corner of both uncertainties (quark-up's finding); restated in the batch</td></tr>
+<tr><td>the public <code>lepton_ratio</code></td><td>the tau's rest energy, 1776.93 ± 0.09 MeV (the listing's display)</td><td>1776.93246513409, +0.08491495391323055, −0.08758019173411406 MeV (CEN-0013); the patterns root already uses it (DATA-1, H4)</td><td>the relation is IMPORT and nothing rests on it; the public and root statements now differ</td></tr>
+<tr><td>the census and the manifest</td><td>the top's charge, “0.64+-0.08”</td><td>the database's uncertainty 0.08246211251235322</td><td>quark-top's finding</td></tr>
+<tr><td><code>H_higgs</code>, <code>higgs_coefficient</code></td><td>125.13 ± 0.11 GeV</td><td>125.1309438281615 ± 0.111721447765488 GeV (CEN-0007; the listing's average of 35, scale factor 1.518243)</td><td><code>higgs_coefficient</code> is a worked example waiting for the author's yes; the <code>higgs</code> row enters c1 at the database's digits</td></tr>
+<tr><td>the anchors file, line 85 (E14, E19)</td><td>twenty-digit figures for both of Millikan's routes, built on nine-digit displays</td><td>the routes' own values (<a href="#p3-3">3.3</a>)</td><td>they differ from the routes' own from the 7th significant digit (the published-charge route) and from the 7th, 7th, 8th and 9th (the sodium-slope route)</td></tr>
+<tr><td>the Collapse file, TM-10 (E11)</td><td>λ<sub>μ</sub> as “455170.22(46) s⁻¹”</td><td>10¹³/21969803 s⁻¹ exactly (<a href="#p3-8">3.8</a>)</td><td>a display; the row points here</td></tr>
+<tr><td>the anchors file, AN-7 (E18)</td><td>κ<sub>Q</sub> by route (i), four digits</td><td>2πe/h exactly (<a href="#p3-7">3.7</a>)</td><td>its “fixes” becomes “tests”</td></tr>
+<tr><td>the patterns root's brackets (<code>ramsey_residual</code>, <code>labelled_ratios</code>, the Gaussian goal; <code>lee_expectation</code>)</td><td>rounded printed inputs</td><td>the exact rationals of the sources</td><td>not needed once the exact rationals are read (pattern-gravitational-coupling's and pattern-charge's findings)</td></tr>
+<tr><td>Millikan's own numbers</td><td>the slope 4.128 (“the mean of 4.124 and 4.131”); the viscosity ratio 1824/1825</td><td>400/97 and 1859/450, mean 360323/87300; Table I's exact mean 1824.02</td><td>the slope decided (D2: the raw observations for the anchor route, his 4.128 as his own reading); the viscosity listed, not decided</td></tr>
+</table>
+<p><b>Numbers under about ten significant digits, and their uncertainty.</b> G (six digits): the author's explicit decision of 3 December 2026, carried as printed. Every other fixed number below ten digits carries the uncertainty its source prints: λ<sub>μ</sub>'s τ (TISHCHENKO 13's two), CA-1's λ<sub>meas</sub> (99 in the last digits), AN-8's test, Millikan's maximum uncertainties; c/a carries the point errors of its reduction. Where no source prints one, the decision would be the author's; none such is on this page.</p>
+
+<h3 id="s7-5">7.5 The premise table</h3>
+<table><tr><th>Premise</th><th>Label</th><th>Where</th><th>Could Granularity or the Collapse carry it?</th></tr>
+<tr><td>the standing-wave axiom's one unit, s = ħ for every space</td><td>AXIOM; one unit DEFINED on the author's word</td><td>3.3, 3.8</td><td>Granularity's own: the whole-turn test's unit (entry G03 of its list of properties)</td></tr>
+<tr><td>Planck's action as the anchor</td><td>OBSERVED, used as the anchor (registry 3.1, JUST IS)</td><td>3.3</td><td>it anchors Granularity's unit; it is a reading, not derived</td></tr>
+<tr><td>C as the unit of every speed</td><td>the author's anchor (registry 3.2, JUST IS)</td><td>3.4</td><td>no; a unit, not derived</td></tr>
+<tr><td>one registered vibration, what small is</td><td>the author's anchor (registry 3.3), not yet registered</td><td>3.5</td><td>Granularity's least size is a candidate (units-distance-velocity's UNIT-OR-FLOOR); not decided</td></tr>
+<tr><td>the SI's defining h, e, C, Δν<sub>Cs</sub></td><td>DEFINITION, IMPORT</td><td>3.3 to 3.5, 3.7</td><td>no; definitions of units</td></tr>
+<tr><td>CODATA's adjustment of the laboratory readings of G</td><td>IMPORT</td><td>3.6</td><td>no</td></tr>
+<tr><td>r² · g → G𝓜 as r → ∞ (A4)</td><td>OBSERVED</td><td>3.6</td><td>no</td></tr>
+<tr><td>e = κ<sub>Q</sub>s* (the identification of the least step, CU-P02, CU-P13)</td><td>IMPORT</td><td>3.7</td><td>a candidate: Granularity, its least step on K<sub>Q</sub> (Q = n s*) read as the unit of charge; not on file</td></tr>
+<tr><td>the reductions L1 (in A4's OBSERVED form), L5, L6, L7, L8, L10, L15; I1 to I3</td><td>IMPORT</td><td>3.3, 3.6, 3.7, 3.9</td><td>no; laws of the instruments</td></tr>
+<tr><td>Pavan's corrections (Bethe–Bloch, GEANT); λ = 2d sin θ; MuLan's evaluation</td><td>IMPORT</td><td>3.8</td><td>no</td></tr>
+<tr><td>the three-point reduction of c/a; the register's rows</td><td>UNTRACED as physics; their arithmetic DERIVED</td><td>3.8</td><td>the register's rows: each space's Form (the Geometry); not traced</td></tr>
+<tr><td>the pairing of particle and antiparticle (CPT)</td><td>IMPORT</td><td>3.8</td><td>the Collapse: equal survival of partners (a candidate property; particle-muon's finding)</td></tr>
+<tr><td>the scope premise SCOPE of FUND-1</td><td>as units-distance-velocity 3.2 labels it</td><td>3.1</td><td>as there</td></tr>
+<tr><td>a reading belongs to the observer who makes it (A3.2)</td><td>AXIOM</td><td>3.9 (IO-3)</td><td>no</td></tr>
+<tr><td>what a registration registers (one place)</td><td>HINT</td><td>3.9 (IO-2)</td><td>the Collapse (a property listed, not derived)</td></tr>
+<tr><td>every evaluation</td><td>DERIVED (arithmetic)</td><td>everywhere</td><td></td></tr>
+<tr><td>the author's quoted words</td><td>HINT</td><td>everywhere</td><td></td></tr>
+</table>
+
+<h3 id="s7-6">7.6 The law list</h3>
+<p>Laws the values pass through, each a red flag and each IMPORT: L1, the law of gravity at infinite distance (used only in A4's OBSERVED limit form); L5, the photoelectric relation dV/dν = h/e; L6, the drag law with the radius calibration behind Millikan's charges; L7, the torsion balance's reduction (Cavendish; history only); L8, the conversion of the volt with 3 × 10¹⁰ and the shell step (whether its 3 × 10¹⁰ is C is QS-14); L10, the QED reading of parity; L15, the conventional α with the Hall value. None passes the first test (derived from the Geometry, Granularity or the Collapse); L5, L6 and L8 stand here only under tests (Millikan's readings test the anchors and fix none), L7 and L8 only under history. L11 (the sum over routes) and L12 (the CPT pairing) enter only constraints and readings that anchor nothing. <b>Unreviewed laws and imports a held value rests on:</b> CODATA's adjustment (G); e = κ<sub>Q</sub>s* and the SI's definitions (κ<sub>Q</sub>); Pavan's corrections and the three-point reduction (c/a); MuLan's evaluation (λ<sub>μ</sub>).</p>
+
+<h3 id="s7-7">7.7 The earlier pages: listed, not edited</h3>
+<p>No page for the anchors was published before. Published prose on the anchors, listed for the next public version, each now stronger than the page, not weaker: the axioms page v0.4, line 97, “G. Fixed by torsion-balance readings (Cavendish 1798).” (G is now carried as CODATA 2022 prints it); the gravitational-coupling summary, line 204 (G by Cavendish's balance: the same); the Units page, line 64 (three constants fixed by the historical readings: now five, by the anchors, with the historical readings as tests and history); the electric summary, line 193 (s<sub>Q</sub> by Millikan's oil-drop step: now s = ħ by the axiom, Millikan its test); the spin summary, line 221 (s<sub>S</sub> not yet fixed: now fixed by AN-1); the inertia summary, line 206 (C not yet fixed: now fixed by AN-2). Approved prose of the author on the anchors: none.</p>
+<p>Retired from the earlier files: the looser phrase for the place where an orbit fixes G𝓜 (now: at infinite distance; E12, E16); the clock slope of the observations file's line 76; IO-4; the second paper's frames as a source of levels 3 and 4; the twenty-digit figures built on displays (E14, E19); “no uncertainty printed” for Millikan (E3 to E5); the three historical readings as fixing (now tests and history).</p>
+
+<h3 id="s7-8">7.8 The numbers checked</h3>
+<p>Every evaluation on this page was computed again for it (<code>tools/values.py</code>, mpmath at 120 digits, exact rationals where the expression is rational) and compared with the digits its carrier prints: 42 evaluations and 8 exact fractions, each one AGREE (<a class="wc" href="reviews/CHECKS_values.txt">CHECKS_values.txt</a>). c/a was not computed again here: it is candidate 2's 80-digit evaluation from the CSV of Pavan's Table VI, carried with its reduction.</p>
+
+<h3 id="s7-9">7.9 Set aside by the author's word</h3>
+<ul class="plain">
+<li><b>The first paper.</b> The author (25 November 2026): “Ignore paper number 1.” Nothing here rests on it; the frames of the second paper leave levels 3 and 4.</li>
+<li><b>Cavendish's reading as the value of G.</b> The author's “yes” of 3 December 2026 to G as CODATA 2022 prints it; Cavendish's reading is history.</li>
+<li><b>Worked examples until the theory is complete.</b> The author (3 December 2026): “My expectation is we will ONLY include specific toy calculations of worked examples once the thoery is completed.” SURF's predicted shifts for one chosen ratio stay out.</li>
+<li><b>The Collapse's workings.</b> The author (1 December 2026): “How collapse works is out of scope of this document” CA-2's p is a reading of the odds per attempt, never a derivation of how the Collapse works.</li>
+</ul>
+</section>
+<section id="appxA">
+<h2>Appendix A · Objections, each with the place that answers it</h2>
+<p>Each objection is written as an objector would write it; the answer names the place on this page that carries the reply. None is answered by a new proof (proof gate, G5).</p>
+<ol>
+<li><p class="obj">“G should come from Cavendish's balance or from the orbits of the planets.”</p><p>3.6: G is carried as CODATA 2022 prints it, on the author's yes; Cavendish's reading is history; an orbit fixes the product G𝓜, not G, and exactly only in the limit of infinite distance (AN-5).</p></li>
+<li><p class="obj">“Fixing κ<sub>Q</sub> exactly from the SI's e and h is circular: it is a measured quantity.”</p><p>3.7: both routes carry the same relation e = κ<sub>Q</sub>s*; route (ii) adds only the SI's definitions, route (i) adds L5, L8 and an apparatus; the library holds one full value and the reading becomes its test; without the relation κ<sub>Q</sub> is not fixed, and the page says so.</p></li>
+<li><p class="obj">“Millikan's routes lie below ħ, so the unit is refuted by experiment.”</p><p>3.3: the unit is fixed by the axiom and the SI's h; the routes test it, at 1.736822699993180113210120711996180863398 of Millikan's printed maximum and 1.557393222210882065674347774149228421696 of the sodium-slope route's propagated uncertainty; which premise carries the distance is not yet understood, and DO-16 and DO-19 would decide.</p></li>
+<li><p class="obj">“One universal G is established; a receiver's own response λ<sub>G</sub> is unnecessary.”</p><p>E1: every reduction behind G takes one universal G, so the readings cannot show it; the burden is on GR1, and DO-6 would decide.</p></li>
+<li><p class="obj">“The causal boundary is one surface for every observer.”</p><p>E3: that is the merge, general relativity's step; observers between whom the integral of f · dr is not zero have no place of their own surfaces in common; DO-1 would decide.</p></li>
+<li><p class="obj">“The page should print the value of C.”</p><p>3.4: the author's words; the value is in the data companion, exact.</p></li>
+<li><p class="obj">“The printed values are good enough; the extra digits change nothing.”</p><p>7.4: the full-precision requirement; a display carried into a calculation is an error to report; the neutron's case changes a printed difference in its eighth decimal.</p></li>
+<li><p class="obj">“A measured lifetime fixes the Collapse's rate.”</p><p>3.8 (iv): a lifetime fixes the product r p only (central insight 36); r needs a derivation or a reading of p on its own.</p></li>
+<li><p class="obj">“The register's theorems are specific to one table of numbers.”</p><p>4.2: R-1 to R-4 and R-6 are instances of the four general lemmas of <code>Pilot.Lin</code>, general in every point, value and bound; R-5 is pure mathematics; the table is regenerated by c1.</p></li>
+<li><p class="obj">“Taking the SI's definitions imports a convention as physics.”</p><p>E4 and 3.2: a definition fixes a unit, not a size; the three anchors are the content, and the SI's three are an instance of their class.</p></li>
+</ol>
+</section>
+
+<section id="appxB">
+<h2>Appendix B · What is shown, and what is not yet shown</h2>
+<table><tr><th>Shown (with its carrier)</th><th>Not yet shown (with its holder)</th></tr>
+<tr><td>Three anchors are needed, enough and independent on every class closed under a change of units (FUND-1, 3.2)</td><td>Which vibration is the third anchor (A7, the author; registry 3.3)</td></tr>
+<tr><td>s = ħ for every internal space, exact (the axiom; the SI's h; 3.3)</td><td>Which premise carries Millikan's distance below ħ (DO-16, DO-19)</td></tr>
+<tr><td>C exact; the SI's second and metre exact (3.4, 3.5)</td><td>The tests of C at their sources (Bertozzi, Ives and Stilwell, Alväger: to read)</td></tr>
+<tr><td>G as CODATA 2022 prints it (3.6)</td><td>Whether the laboratory's G is the G of the general statements (Document 6's reference section 3.2); G𝓜 from an orbit of finite size (Document 6, 6.5)</td></tr>
+<tr><td>κ<sub>Q</sub> = 2πe/h exactly on e = κ<sub>Q</sub>s* (3.7)</td><td>e = κ<sub>Q</sub>s* from the three objects (IMPORT today)</td></tr>
+<tr><td>λ<sub>μ</sub> = 10¹³/21969803 s⁻¹ exactly from TISHCHENKO 13 (3.8)</td><td>λ<sub>τ</sub>, λ<sub>W</sub>, λ<sub>Z</sub> (no single-sign own-clock reading on file); r apart from p</td></tr>
+<tr><td>The register's statements on the table on file (R-1 to R-6)</td><td>The register on the library's five (c1, to come)</td></tr>
+<tr><td>Five of the 27 fixed (3.8)</td><td>The 22, each by its named reading; λ<sub>G</sub> (DO-6); α (DO-18)</td></tr>
+<tr><td>Every evaluation at full precision, every digit agreeing with its carrier (7.8)</td><td>e read at the BIPM's page; the other readings at their sources that the specification lists (not done here)</td></tr>
+</table>
+</section>
+
+<section id="appxC">
+<h2>Appendix C · The Lean statements cited, as their files state them</h2>
+<p class="small">Each statement is copied from its file, from its keyword to the “:=” that opens its proof; docstrings are left out (they are the library's narrative and carry nothing).</p>
+<div class="card" id="C-three_fundamental"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L535"><code>three_fundamental</code></a></h4><p class="gl">minimum-scale/MinimumScale/Fundamental.lean, line 535 · PROVED</p><pre class="src">theorem three_fundamental (r : Reading) {f : ℝ} (hf : 0 &lt; f) {p : World}
+    (hp : AgreesRatios rows allowed p) : IsFundamental (AgreesRatios rows allowed) r f</pre></div>
+<div class="card" id="C-fundamental_of_rescaling"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L524"><code>fundamental_of_rescaling</code></a></h4><p class="gl">minimum-scale/MinimumScale/Fundamental.lean, line 524 · PROVED</p><pre class="src">theorem fundamental_of_rescaling {good : World → Prop}
+    (closed : ∀ p, good p → ∀ u, good (p.atUnits u)) (r : Reading) {f : ℝ}
+    (hf : 0 &lt; f) {p : World} (hp : good p) : IsFundamental good r f</pre></div>
+<div class="card" id="C-unique_units"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L449"><code>unique_units</code></a></h4><p class="gl">minimum-scale/MinimumScale/Fundamental.lean, line 449 · PROVED</p><pre class="src">theorem unique_units (r : Reading) {f : ℝ} (hf : 0 &lt; f) (y : Anchor → ℝ)
+    (hy : ∀ a, 0 &lt; y a) : ∃! u : Triple, reading r f u = y</pre></div>
+<div class="card" id="C-unit_derivation_ends_at_anchor"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L96"><code>unit_derivation_ends_at_anchor</code></a></h4><p class="gl">minimum-scale/MinimumScale/Fundamental.lean, line 96 · PROVED</p><pre class="src">theorem unit_derivation_ends_at_anchor (r : Reading) (q : Quantity) :
+    ∃ a, Relation.ReflTransGen (Uses r) (.input a) q</pre></div>
+<div class="card" id="C-distinguishing_input_is_observation"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Fundamental.lean#L318"><code>distinguishing_input_is_observation</code></a></h4><p class="gl">minimum-scale/MinimumScale/Fundamental.lean, line 318 · PROVED</p><pre class="src">theorem distinguishing_input_is_observation {X Y : Type*} {R : X → X → Prop}
+    (wf : WellFounded R) (claim : X → World → Prop) (root : X) (obs : Set X) {p : World}
+    (hp : AgreesRatios rows allowed p)
+    (kinds : ∀ a, Relation.ReflTransGen R a root → Underived R a →
+      a ∈ obs ∨ ∀ q, AgreesRatios rows allowed q → ∀ v, (claim a (q.atUnits v) ↔ claim a q))
+    (leaves : ∀ a, Relation.ReflTransGen R a root → Underived R a → claim a p)
+    (step : ∀ b, ¬ Underived R b → ∀ q, AgreesRatios rows allowed q →
+      (∀ a, R a b → claim a q) → claim b q)
+    (value : Triple → Y) (u : Triple) (different : value u ≠ value p.units)
+    (result : ∀ q, AgreesRatios rows allowed q → claim root q → value q.units = value p.units) :
+    ∃ a ∈ obs, Relation.ReflTransGen R a root ∧ Underived R a ∧ claim a p ∧
+      ¬ claim a (p.atUnits u)</pre></div>
+<div class="card" id="C-dot_add_of_qdot_zero"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L43"><code>Pilot.Lin.dot_add_of_qdot_zero</code></a></h4><p class="gl">Pilot/P/Lemmas.lean, line 43 · PROVED</p><pre class="src">theorem dot_add_of_qdot_zero (r k : ι → ℚ) (h : qdot r k = 0) (θ : ι → ℝ) :
+    dot r (θ + toReal k) = dot r θ</pre></div>
+<div class="card" id="C-coord_fixed_of_combination"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L79"><code>Pilot.Lin.coord_fixed_of_combination</code></a></h4><p class="gl">Pilot/P/Lemmas.lean, line 79 · PROVED</p><pre class="src">theorem coord_fixed_of_combination [DecidableEq ι] {κ : Type*} [Fintype κ] (rows : κ → ι → ℚ)
+    (w : κ → ℚ) (x : ι) (hw : ∀ y, ∑ a, w a * rows a y = if y = x then 1 else 0) (θ θ&#x27; : ι → ℝ)
+    (hag : ∀ a, w a ≠ 0 → dot (rows a) θ = dot (rows a) θ&#x27;) : θ x = θ&#x27; x</pre></div>
+<div class="card" id="C-row_needed"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L90"><code>Pilot.Lin.row_needed</code></a></h4><p class="gl">Pilot/P/Lemmas.lean, line 90 · PROVED</p><pre class="src">theorem row_needed {κ : Type*} (rows : κ → ι → ℚ) (j : κ) (k : ι → ℚ)
+    (horth : ∀ a, a ≠ j → qdot (rows a) k = 0) (hj : qdot (rows j) k ≠ 0) (θ : ι → ℝ) :
+    (∀ a, a ≠ j → dot (rows a) (θ + toReal k) = dot (rows a) θ) ∧
+      dot (rows j) (θ + toReal k) ≠ dot (rows j) θ</pre></div>
+<div class="card" id="C-exists_fit"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L112"><code>Pilot.Lin.exists_fit</code></a></h4><p class="gl">Pilot/P/Lemmas.lean, line 112 · PROVED</p><pre class="src">theorem exists_fit {κ μ : Type*} [Fintype κ] [Fintype μ] [DecidableEq κ] [DecidableEq μ]
+    (row : κ → ι → ℚ) (onFile : κ → Bool) (conRow : μ → ι → ℚ) (U : κ → ι → ℚ) (W : μ → ι → ℚ)
+    (h1 : ∀ o, onFile o = true → ∀ o&#x27;, qdot (row o) (U o&#x27;) = if o&#x27; = o then 1 else 0)
+    (h2 : ∀ o, onFile o = true → ∀ c, qdot (row o) (W c) = 0)
+    (h3 : ∀ c o&#x27;, qdot (conRow c) (U o&#x27;) = 0)
+    (h4 : ∀ c c&#x27;, qdot (conRow c) (W c&#x27;) = if c&#x27; = c then 1 else 0)
+    (v : κ → ℝ) (b : μ → ℝ) :
+    ∃ θ : ι → ℝ, (∀ o, onFile o = true → dot (row o) θ = v o) ∧ (∀ c, dot (conRow c) θ ≤ b c)</pre></div>
+<div class="card" id="C-rank_no_rows"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Ranks.lean#L39"><code>Patterns.Finite.Ranks.rank_no_rows</code></a></h4><p class="gl">Patterns/Finite/Ranks.lean, line 39 · PROVED</p><pre class="src">theorem rank_no_rows {n : Type*} [Fintype n] [DecidableEq n] (M : Matrix (Fin 0) n ℚ) :
+    M.rank = 0</pre></div>
+<div class="card" id="C-fits_shift"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L151"><code>Pilot.P.Constants.fits_shift</code></a></h4><p class="gl">Pilot/P/Constants.lean, line 151 · PROVED</p><pre class="src">theorem fits_shift (v : Obs → ℝ) (b : Con → ℝ) (θ : Idx → ℝ) (h : Pilot.Fits.Constants v b θ) (k : Idx → ℚ)
+    (h1 : ∀ o, onFile o = true → qdot (row o) k = 0) (h2 : ∀ c, qdot (conRow c) k = 0) :
+    Pilot.Fits.Constants v b (θ + toReal k)</pre></div>
+<div class="card" id="C-nonempty"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L676"><code>Pilot.P.Constants.nonempty</code></a></h4><p class="gl">Pilot/P/Constants.lean, line 676 · PROVED</p><pre class="src">theorem nonempty (v : Obs → ℝ) (b : Con → ℝ) : ∃ θ, Pilot.Fits.Constants v b θ</pre></div>
+<div class="card" id="C-dual_ok"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L672"><code>Pilot.P.Constants.dual_ok</code></a></h4><p class="gl">Pilot/P/Constants.lean, line 672 · PROVED</p><pre class="src">theorem dual_ok : (∀ o, onFile o = true → ∀ o&#x27;, qdot (row o) (U o&#x27;) = if o&#x27; = o then 1 else 0) ∧
+    (∀ o, onFile o = true → ∀ c, qdot (row o) (W c) = 0) ∧ (∀ c o&#x27;, qdot (conRow c) (U o&#x27;) = 0) ∧
+    (∀ c c&#x27;, qdot (conRow c) (W c&#x27;) = if c&#x27; = c then 1 else 0)</pre></div>
+<div class="card" id="C-constants"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L120"><code>Pilot.Split.P5.constants</code></a></h4><p class="gl">Pilot/P/ManualLeaves.lean, line 120 · PROVED</p><pre class="src">theorem constants (θ θ&#x27; : Idx → ℝ) (v w : Obs → ℝ)
+    (h1 : Pilot.Leaf.P5.H_onFile θ v) (h2 : Pilot.Leaf.P5.H_onFile θ&#x27; v)
+    (h3 : Pilot.Leaf.P5.O_candidates θ w) (h4 : Pilot.Leaf.P5.O_candidates θ&#x27; w) : θ = θ&#x27;</pre></div>
+<div class="card" id="C-exact_set_kept"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualFlavour.lean#L89"><code>Pilot.P.ManualFlavour.exact_set_kept</code></a></h4><p class="gl">Pilot/P/ManualFlavour.lean, line 89 · PROVED</p><pre class="src">theorem exact_set_kept (x : Idx) (hx1 : x ≠ .κQ) (hx2 : x ≠ .sQ) (hx3 : x ≠ .G)
+    (v : Obs → ℝ) (b : Con → ℝ) (θ : Idx → ℝ) (h : Pilot.Fits.Constants v b θ)
+    (hp : Patterns.Finite.Flavour.passes (omegaF θ)) :
+    ∃ θ&#x27;, Pilot.Fits.Constants v b θ&#x27; ∧ Patterns.Finite.Flavour.passes (omegaF θ&#x27;) ∧ θ&#x27; x ≠ θ x</pre></div>
+<div class="card" id="C-torsion_fixes_G"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L474"><code>Pilot.ForAll.P7.torsion_fixes_G</code></a></h4><p class="gl">Pilot/P/ManualLeaves.lean, line 474 · PROVED</p><pre class="src">theorem torsion_fixes_G (f : ℝ → ℝ) (N N&#x27; : ℝ) (θ θ&#x27; : Idx → ℝ) (v : Obs → ℝ)
+    (hR : Pilot.Leaf.P7.R_G_overlap f N (Real.exp (θ .G)))
+    (hR&#x27; : Pilot.Leaf.P7.R_G_overlap f N&#x27; (Real.exp (θ&#x27; .G)))
+    (h1 : Pilot.Leaf.P5.H_onFile θ v) (h2 : Pilot.Leaf.P5.H_onFile θ&#x27; v) : θ .G = θ&#x27; .G</pre></div>
+<div class="card" id="C-millikan_inverse"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Units.lean#L127"><code>MinimumScale.Units.millikan_inverse</code></a></h4><p class="gl">minimum-scale/MinimumScale/Units.lean, line 127 · PROVED</p><pre class="src">theorem millikan_inverse {κ sQ Δ S : ℝ} (hκ : 0 &lt; κ)
+    (hoil : Δ = κ * sQ) (hvoltage : S = 600 * Real.pi / κ) :
+    sQ = (Δ * S / 300) / (2 * Real.pi)</pre></div>
+<div class="card" id="C-millikan_training"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Units.lean#L136"><code>MinimumScale.Units.millikan_training</code></a></h4><p class="gl">minimum-scale/MinimumScale/Units.lean, line 136 · PROVED</p><pre class="src">theorem millikan_training :
+    let Δ := Real.sqrt ((Patterns.Finite.Historical.u Patterns.Finite.Historical.A : ℝ)^3) / 100
+    1.045878715 &lt; 0.688 * Δ / Real.pi ∧ 0.688 * Δ / Real.pi &lt; 1.045878725</pre></div>
+<div class="card" id="C-millikan_action"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Units.lean#L142"><code>MinimumScale.Units.millikan_action</code></a></h4><p class="gl">minimum-scale/MinimumScale/Units.lean, line 142 · PROVED</p><pre class="src">theorem millikan_action :
+    (4774 : ℚ) / 1000 * (4128 / 1000) / 3 = 6569024 / 10^6 ∧
+    (1.0454925 : ℝ) &lt; 6.569024 / (2 * Real.pi) ∧
+    6.569024 / (2 * Real.pi) &lt; 1.0454935</pre></div>
+<div class="card" id="C-training_sQ"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Historical.lean#L185"><code>Patterns.Finite.Historical.training_sQ</code></a></h4><p class="gl">Patterns/Finite/Historical.lean, line 185 · PROVED</p><pre class="src">theorem training_sQ :
+    let Δ := Real.sqrt ((u A : ℝ)^3) / 100
+    (4.775762945 : ℝ) &lt; Δ ∧ Δ &lt; 4.775762955 ∧
+    (1.045878715 : ℝ) &lt; 0.688 * Δ / Real.pi ∧ 0.688 * Δ / Real.pi &lt; 1.045878725</pre></div>
+<div class="card" id="C-q_si_values"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Numerics.lean#L187"><code>Patterns.Finite.Numerics.q_si_values</code></a></h4><p class="gl">Patterns/Finite/Numerics.lean, line 187 · PROVED</p><pre class="src">theorem q_si_values :
+    |6.62607015 / (2 * Real.pi) - 1.0545718176461564| &lt; 5e-17 ∧
+    |6.62607015 / (2 * Real.pi) - 1.0545718176461565| &lt; 2e-16 ∧
+    6.62607015 / (2 * Real.pi) &lt; 1.05457181764615645 ∧
+    |Real.pi * (2 * 1.602176634 / 6.62607015) - 1.519267447878626| &lt; 5e-16</pre></div>
+<div class="card" id="C-physical_scale_count"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Ranks.lean#L249"><code>Patterns.Finite.Ranks.physical_scale_count</code></a></h4><p class="gl">Patterns/Finite/Ranks.lean, line 249 · PROVED</p><pre class="src">theorem physical_scale_count :
+    Fintype.card PhysicalScale = 27 ∧ Fintype.card RegisteredScale = 28 ∧
+    (Finset.univ.filter (fun x : PhysicalScale =&gt; intrinsic x = true)).card = 25 ∧
+    5 + 3 + 3 + 2 + 4 + 5 + 5 = 27</pre></div>
+<div class="card" id="C-oil_alone_family"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Ranks.lean#L424"><code>Patterns.Finite.Ranks.oil_alone_family</code></a></h4><p class="gl">Patterns/Finite/Ranks.lean, line 424 · PROVED</p><pre class="src">theorem oil_alone_family (κ s t : ℝ) (ht : t ≠ 0) : (t * κ) * (s / t) = κ * s</pre></div>
+<div class="card" id="C-historical_electric_numerator"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/Branches.lean#L127"><code>InternalWaveSpeed.historical_electric_numerator</code></a></h4><p class="gl">internal-wave-speed/InternalWaveSpeed/Branches.lean, line 127 · PROVED</p><pre class="src">theorem historical_electric_numerator (θ φ : Idx → ℝ) (C : ℝ)
+    (hOil : Pilot.Lin.dot (row .oil) θ = Pilot.Lin.dot (row .oil) φ)
+    (hVoltage : Pilot.Lin.dot (row .voltage) θ = Pilot.Lin.dot (row .voltage) φ) :
+    π * exp (θ .sQ) * C = π * exp (φ .sQ) * C</pre></div>
+<div class="card" id="C-fixed_amount_conserved_iff_fdr_zero"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Circumstances.lean#L419"><code>fixed_amount_conserved_iff_fdr_zero</code></a></h4><p class="gl">general-relativity/Proofs/General/Circumstances.lean, line 419 · PROVED, REVIEWED</p><pre class="src">theorem fixed_amount_conserved_iff_fdr_zero (S : Setting) (f : ℝ × E → ℝ)
+    (D : Set (ℝ × E × E)) (hpos : ∀ O ∈ D, 0 &lt; f (O.1, O.2.1))
+    (hu : ∀ O ∈ D, ‖O.2.2‖ ^ 2 &lt; S.c ^ 2) :
+    -- (i) its exponential is the ratio of the clock rates in A&#x27;s units; antisymmetric; the chain
+    ((∀ O ∈ D, ∀ O&#x27; ∈ D,
+        Real.exp (fdrBetween S f O O&#x27;) = obsClock S f O&#x27; / obsClock S f O) ∧
+      (∀ O O&#x27; : ℝ × E × E, fdrBetween S f O&#x27; O = -fdrBetween S f O O&#x27;) ∧
+      ∀ O O&#x27; O&#x27;&#x27; : ℝ × E × E,
+        fdrBetween S f O O&#x27;&#x27; = fdrBetween S f O O&#x27; + fdrBetween S f O&#x27; O&#x27;&#x27;) ∧
+    -- (ii) the integral form, for members at one moment: f · dr between the places, minus (I)
+    -- or plus (J) the net force&#x27;s f · dr per unit energy
+    (∀ O ∈ D, ∀ O&#x27; ∈ D, O&#x27;.1 = O.1 →
+      ∀ (g : ℝ × E → E →L[ℝ] ℝ) (x x&#x27; : ℝ → E) (a b : ℝ),
+      x a = O.2.1 → x b = O&#x27;.2.1 → (∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s) →
+      (∀ s ∈ Set.uIcc a b,
+        HasFDerivAt (fun y =&gt; f (O.1, y)) ((1 / S.c ^ 2) • g (O.1, x s)) (x s)) →
+      (∀ s ∈ Set.uIcc a b, 0 &lt; f (O.1, x s)) →
+      ContinuousOn (fun s =&gt; g (O.1, x s) (x&#x27; s) / (S.c ^ 2 * f (O.1, x s))) (Set.uIcc a b) →
+      ∀ (v : ℝ → E) (En P : ℝ → ℝ) (μ a&#x27; b&#x27; : ℝ), 0 &lt; μ → v a&#x27; = O.2.2 → v b&#x27; = O&#x27;.2.2 →
+      (∀ s ∈ Set.uIcc a&#x27; b&#x27;, ‖v s‖ ^ 2 &lt; S.c ^ 2) →
+      (∀ s ∈ Set.uIcc a&#x27; b&#x27;, En s = μ * S.c ^ 2 * energyFactor S.c (v s)) →
+      (∀ s ∈ Set.uIcc a&#x27; b&#x27;, HasDerivAt En (P s) s) →
+      ContinuousOn (fun s =&gt; P s / En s) (Set.uIcc a&#x27; b&#x27;) →
+      fdrBetween S f O O&#x27; =
+          (∫ s in a..b, g (O.1, x s) (x&#x27; s) / (S.c ^ 2 * f (O.1, x s))) -
+            (∫ s in a&#x27;..b&#x27;, P s / En s) ∧
+        fdrRequired S f O O&#x27; =
+          (∫ s in a..b, g (O.1, x s) (x&#x27; s) / (S.c ^ 2 * f (O.1, x s))) +
+            (∫ s in a&#x27;..b&#x27;, P s / En s)) ∧
+    -- (iii) the pair form, exact
+    (∀ O₀ ∈ D, ∀ O ∈ D,
+      obsClock S f O * (S.M / obsClock S f O₀) - S.M =
+          S.M * (Real.exp (fdrBetween S f O₀ O) - 1) ∧
+        (obsClock S f O * (S.M / obsClock S f O₀) = S.M ↔ fdrBetween S f O₀ O = 0)) ∧
+    -- (iv) the number fixed at infinite distance; its integral form at the member&#x27;s moment
+    (ConservedAmong S (obsClock S f) (fun _ =&gt; S.M) D ↔ ∀ O ∈ D, obsClock S f O = 1) ∧
+    (∀ O ∈ D, ∀ (g : E → E →L[ℝ] ℝ) (x x&#x27; : ℝ → E) (a : ℝ), x a = O.2.1 →
+      (∀ s, a ≤ s → HasDerivAt x (x&#x27; s) s) →
+      (∀ s, a ≤ s → HasFDerivAt (fun y =&gt; f (O.1, y)) ((1 / S.c ^ 2) • g (x s)) (x s)) →
+      (∀ s, a ≤ s → 0 &lt; f (O.1, x s)) →
+      ContinuousOn (fun s =&gt; g (x s) (x&#x27; s) / (S.c ^ 2 * f (O.1, x s))) (Set.Ici a) →
+      Tendsto (fun y =&gt; f (O.1, y)) (cocompact E) (𝓝 1) → Tendsto x atTop (cocompact E) →
+      (∃ I₀ : ℝ,
+        Tendsto (fun b =&gt; ∫ s in a..b, g (x s) (x&#x27; s) / (S.c ^ 2 * f (O.1, x s))) atTop (𝓝 I₀)) ∧
+      ∀ Iinf : ℝ,
+        Tendsto (fun b =&gt; ∫ s in a..b, g (x s) (x&#x27; s) / (S.c ^ 2 * f (O.1, x s))) atTop (𝓝 Iinf) →
+        (Iinf + Real.log (energyFactor S.c O.2.2) = -Real.log (obsClock S f O) ∧
+          (obsClock S f O = 1 ↔ Iinf + Real.log (energyFactor S.c O.2.2) = 0))) ∧
+    -- (v) the number fixed in the units of a member
+    (∀ O₀ ∈ D,
+      ConservedAmong S (obsClock S f) (fun _ =&gt; S.M / obsClock S f O₀) D ↔
+        ∀ O ∈ D, ∀ O&#x27; ∈ D, fdrBetween S f O O&#x27; = 0) ∧
+    -- (v′) any one number
+    ((∃ X : ℝ, ConservedAmong S (obsClock S f) (fun _ =&gt; X) D) ↔
+        ∀ O ∈ D, ∀ O&#x27; ∈ D, fdrBetween S f O O&#x27; = 0) ∧
+    -- (vi) with the frame&#x27;s own observers on platforms at the members&#x27; places among the members
+    -- (the author&#x27;s sentence, under our reading of it): the amount; I and J are zero
+    -- together; and exactly when no member moves relative to the frame
+    -- and the clock rates at all the members&#x27; places agree
+    ((∀ O ∈ D, (O.1, O.2.1, (0 : E)) ∈ D) →
+      (∀ O₀ ∈ D,
+        ConservedAmong S (obsClock S f) (fun _ =&gt; S.M / obsClock S f O₀) D ↔
+          (∀ O ∈ D, O.2.2 = 0) ∧ ∀ O ∈ D, ∀ O&#x27; ∈ D, f (O.1, O.2.1) = f (O&#x27;.1, O&#x27;.2.1)) ∧
+      ((∀ O ∈ D, ∀ O&#x27; ∈ D, fdrRequired S f O O&#x27; = 0) ↔
+        ∀ O ∈ D, ∀ O&#x27; ∈ D, fdrBetween S f O O&#x27; = 0) ∧
+      ((∀ O ∈ D, ∀ O&#x27; ∈ D, fdrBetween S f O O&#x27; = 0) ↔
+        (∀ O ∈ D, O.2.2 = 0) ∧ ∀ O ∈ D, ∀ O&#x27; ∈ D, f (O.1, O.2.1) = f (O&#x27;.1, O&#x27;.2.1))) ∧
+    -- (vi′) for members at one moment: the clock rates at their places agree exactly when the
+    -- integral of f · dr between the places is zero
+    (∀ O ∈ D, ∀ O&#x27; ∈ D, O&#x27;.1 = O.1 →
+      ∀ (g : ℝ × E → E →L[ℝ] ℝ) (x x&#x27; : ℝ → E) (a b : ℝ),
+      x a = O.2.1 → x b = O&#x27;.2.1 → (∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s) →
+      (∀ s ∈ Set.uIcc a b,
+        HasFDerivAt (fun y =&gt; f (O.1, y)) ((1 / S.c ^ 2) • g (O.1, x s)) (x s)) →
+      (∀ s ∈ Set.uIcc a b, 0 &lt; f (O.1, x s)) →
+      ContinuousOn (fun s =&gt; g (O.1, x s) (x&#x27; s) / (S.c ^ 2 * f (O.1, x s))) (Set.uIcc a b) →
+      (f (O.1, O.2.1) = f (O&#x27;.1, O&#x27;.2.1) ↔
+        (∫ s in a..b, g (O.1, x s) (x&#x27; s) / (S.c ^ 2 * f (O.1, x s))) = 0)) ∧
+    -- (vii) without the hypothesis of (vi): I and J are zero together exactly when the clock rates
+    -- at all the members&#x27; places agree and all the members&#x27; speeds agree
+    ((∀ O ∈ D, ∀ O&#x27; ∈ D, fdrBetween S f O O&#x27; = 0) ∧
+        (∀ O ∈ D, ∀ O&#x27; ∈ D, fdrRequired S f O O&#x27; = 0) ↔
+      ∀ O ∈ D, ∀ O&#x27; ∈ D, f (O.1, O.2.1) = f (O&#x27;.1, O&#x27;.2.1) ∧ ‖O.2.2‖ = ‖O&#x27;.2.2‖)</pre></div>
+<div class="card" id="C-own_length_surface_of_every_observer"><h4><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/CausalBoundary.lean#L678"><code>own_length_surface_of_every_observer</code></a></h4><p class="gl">general-relativity/Proofs/General/CausalBoundary.lean, line 678 · PROVED, REVIEWED</p><pre class="src">theorem own_length_surface_of_every_observer {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (S : Setting) (f : ℝ × E → ℝ) (T Min R : ℝ) (hR : 0 &lt; R) :
+    -- (i) the lengths of the amount inside, read by `P` and by the observers on the surface
+    (∀ p x : E, 0 &lt; f (T, p) → 0 &lt; f (T, x) →
+      lengthOf S (Min / f (T, p)) =
+        lengthOf S (Min / f (T, x)) * Real.exp (-(Real.log (f (T, p)) - Real.log (f (T, x))))) ∧
+    -- (i) with the clock step on a path from the surface (`x a`) to the observer (`x b`)
+    (∀ (g : ℝ × E → E →L[ℝ] ℝ) (x x&#x27; : ℝ → E) (a b : ℝ),
+      (∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s) →
+      (∀ s ∈ Set.uIcc a b,
+        HasFDerivAt (fun y =&gt; f (T, y)) ((1 / S.c ^ 2) • g (T, x s)) (x s)) →
+      (∀ s ∈ Set.uIcc a b, 0 &lt; f (T, x s)) →
+      ContinuousOn (fun s =&gt; g (T, x s) (x&#x27; s) / (S.c ^ 2 * f (T, x s))) (Set.uIcc a b) →
+      Real.log (f (T, x b)) - Real.log (f (T, x a)) =
+          ∫ s in a..b, g (T, x s) (x&#x27; s) / (S.c ^ 2 * f (T, x s)) ∧
+        lengthOf S (Min / f (T, x b)) = lengthOf S (Min / f (T, x a)) *
+          Real.exp (-∫ s in a..b, g (T, x s) (x&#x27; s) / (S.c ^ 2 * f (T, x s)))) ∧
+    -- (ii) the law each observer writes, on the surface
+    (∀ (x : E) (abar : ℝ), 0 &lt; f (T, x) → abar * R ^ 2 = S.G * Min / f (T, x) →
+      lengthOf S (Min / f (T, x)) / R = 2 * abar * R / S.c ^ 2) ∧
+    -- (iii) one condition on a finite value of the integral between the observer and the surface
+    (0 &lt; Min → ∀ p x : E, 0 &lt; f (T, p) → 0 &lt; f (T, x) →
+      (R ≤ lengthOf S (Min / f (T, p)) ↔
+        Real.log (f (T, p)) - Real.log (f (T, x)) ≤ Real.log (lengthOf S (Min / f (T, x)) / R))) ∧
+    -- (iv) the same clock rate, the same condition; different clock rates, no shared surface
+    (∀ p q : E, f (T, p) = f (T, q) →
+      (R ≤ lengthOf S (Min / f (T, p)) ↔ R ≤ lengthOf S (Min / f (T, q)))) ∧
+    (Min ≠ 0 → ∀ p q : E, R = lengthOf S (Min / f (T, p)) → R = lengthOf S (Min / f (T, q)) →
+      f (T, p) = f (T, q)) ∧
+    -- (v) the deeper observer&#x27;s set holds the other&#x27;s
+    (0 ≤ Min → ∀ p q : E, 0 &lt; f (T, q) → f (T, q) ≤ f (T, p) →
+      R ≤ lengthOf S (Min / f (T, p)) → R ≤ lengthOf S (Min / f (T, q))) ∧
+    -- (vi) the observer at infinite distance; and one observer&#x27;s unit laid over the radius
+    (∀ a : E, f (T, a) = 1 → (R ≤ lengthOf S (Min / f (T, a)) ↔ R ≤ 2 * S.G * Min / S.c ^ 2)) ∧
+    (∀ p : E, 0 &lt; f (T, p) →
+      (R / f (T, p) ≤ lengthOf S (Min / f (T, p)) ↔ R ≤ 2 * S.G * Min / S.c ^ 2))</pre></div>
+</section>
+<p class="small" id="foot">Working page of the index repository, built by <code>tools/build.py</code> from <code>parts/</code> and <code>tools/values.py</code>; its specification is <a class="wc" href="SPEC.md">SPEC.md</a>; its data companion <a class="wc" href="lib-anchors_data.json">lib-anchors_data.json</a>. In progress: no independent review yet.</p>
+</main>
+</body>
+</html>
