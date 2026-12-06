@@ -86,7 +86,7 @@ for n in ["div_sum_lt_div_sum_iff", "div_sum_sub_div_sum", "mul_div_sum_const_mu
           "linear_of_norm_keeping_spreading", "integral_dilation_mul_periodic_log"]:
     LEAN[n] = ("ix", CORE)
 for n in ["action_of_restriction", "regionAction_of_option_regions", "regionAction_of_actionAtPlace_regions",
-          "option_regions_iff_volume_half"]:
+          "option_regions_iff_volume_half", "regionAction_bins", "bin_of_action", "fin_part_satisfiable"]:
     LEAN[n] = ("ix", OPT)
 
 # proved, in files not yet public (the collapse library's OddsJoin.lean and DefinedOptions.lean; the edit round's
@@ -236,7 +236,8 @@ def f2_curve(beta):
 
 
 def fig2():
-    out = ['<path id="f2-prof" class="c-acc" d="%s"/>' % f2_profile(F2_S0)]
+    out = ['<path class="c-mut" d="%s"/>' % f2_profile(1.0),
+           '<path id="f2-prof" class="c-acc" d="%s"/>' % f2_profile(F2_S0)]
     for b in F2_BETAS:
         cls = "c-fix" if b == 1.0 else ("c-min" if b > 1 else "c-mut")
         out.append('<path class="%s" d="%s"/>' % (cls, f2_curve(b)))
@@ -266,16 +267,16 @@ def fig3():
     out = []
     for i in range(F3_N):
         x = 60 + 45 * i
-        hp = p[i] * 900
-        ho = o[i] * 900
+        hp = p[i] * 800
+        ho = o[i] * 800
         out.append('<rect class="f-acc-s f3o" x="%.1f" y="%.2f" width="28" height="%.2f"/>' % (x - 14, 290 - ho, ho))
         out.append('<rect class="ol f3p" x="%.1f" y="%.2f" width="28" height="%.2f"/>' % (x - 14, 290 - hp, hp))
-    wl = " L".join("%.1f,%.2f" % (60 + 45 * i, 95 - (w[i] - 1) * 18) for i in range(F3_N))
+    wl = " L".join("%.1f,%.2f" % (60 + 45 * i, 118 - (w[i] - 1) * 30) for i in range(F3_N))
     out.append('<path id="f3-w" class="s-open" d="M%s"/>' % wl)
     xc = 60 + 45 * 7
     xo = sum(o[i] * (60 + 45 * i) for i in range(F3_N))
-    out.append('<line class="c-mut" x1="%.1f" y1="112" x2="%.1f" y2="292"/>' % (xc, xc))
-    out.append('<line id="f3-oc" class="c-acc" x1="%.2f" y1="112" x2="%.2f" y2="292"/>' % (xo, xo))
+    out.append('<line class="c-mut" x1="%.1f" y1="128" x2="%.1f" y2="292"/>' % (xc, xc))
+    out.append('<line id="f3-oc" class="c-acc" x1="%.2f" y1="128" x2="%.2f" y2="292"/>' % (xo, xo))
     return "\n".join(out)
 
 

@@ -112,3 +112,50 @@ end DeriveTheoremTFamilies
 
 #print axioms DeriveTheoremTFamilies.bounded_exchange_every_dimension
 #print axioms DeriveTheoremTFamilies.member_bounded
+
+/-! ## CHECK-DERIVE-THEOREM-T-FAMILIES: the checker's additions (appended to a copy of TF-2b's card)
+
+* `bounded_exchange_iff`: both directions of TF-2b: for an exchange of bounded duration in every
+  number of distance coordinates, (E_w) on a nonempty open set of `w` holds exactly when no part's
+  momentum or energy changes (and then (E_w) holds for every `w`).
+* `bounded_exchange_one_coordinate`: the card at `E = ℝ` (one distance coordinate), so the class
+  is not empty of that case and the statement is not vacuous there.
+-/
+
+namespace CheckTFamilies
+
+open DeriveTheoremTFamilies Proofs.General.AtOnceCycles
+
+theorem bounded_exchange_iff {ι : Type*} [Fintype ι] {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [Nontrivial E]
+    (x k : ι → ℝ → E) (e : ι → ℝ → ℝ)
+    (hx : ∀ a, ContDiff ℝ 1 (x a)) (hk : ∀ a, Continuous (k a))
+    (hks : ∀ a, HasCompactSupport (k a)) (he : ∀ a, Continuous (e a))
+    (hes : ∀ a, HasCompactSupport (e a))
+    (hdist : ∀ t a b, a ≠ b → x a t ≠ x b t) :
+    (∃ W : Set E, IsOpen W ∧ W.Nonempty ∧ ∀ w ∈ W, RidgeBalance x k e w) ↔
+      ∀ a, k a = 0 ∧ e a = 0 := by
+  constructor
+  · rintro ⟨W, hW, hWne, hr⟩
+    exact bounded_exchange_every_dimension x k e hx hk hks he hes hdist hW hWne hr
+  · intro h
+    refine ⟨Set.univ, isOpen_univ, Set.univ_nonempty, fun w _ φ _ _ => ?_⟩
+    have hk0 : ∀ a t, k a t = 0 := fun a t => congrFun (h a).1 t
+    have he0 : ∀ a t, e a t = 0 := fun a t => congrFun (h a).2 t
+    simp [hk0, he0]
+
+theorem bounded_exchange_one_coordinate {ι : Type*} [Fintype ι]
+    (x k : ι → ℝ → ℝ) (e : ι → ℝ → ℝ)
+    (hx : ∀ a, ContDiff ℝ 1 (x a)) (hk : ∀ a, Continuous (k a))
+    (hks : ∀ a, HasCompactSupport (k a)) (he : ∀ a, Continuous (e a))
+    (hes : ∀ a, HasCompactSupport (e a))
+    (hdist : ∀ t a b, a ≠ b → x a t ≠ x b t)
+    {W : Set ℝ} (hW : IsOpen W) (hWne : W.Nonempty)
+    (hridge : ∀ w ∈ W, RidgeBalance x k e w) :
+    ∀ a, k a = 0 ∧ e a = 0 :=
+  bounded_exchange_every_dimension x k e hx hk hks he hes hdist hW hWne hridge
+
+end CheckTFamilies
+
+#print axioms CheckTFamilies.bounded_exchange_iff
+#print axioms CheckTFamilies.bounded_exchange_one_coordinate

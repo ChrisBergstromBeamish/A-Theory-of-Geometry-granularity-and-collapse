@@ -69,9 +69,11 @@ def block(page, how):
 
 
 def main():
+    # "render.py fig3 p3-3" shoots only the blocks named; with no names, every block (the old shots removed first)
+    only = set(sys.argv[1:])
     os.makedirs(OUT, exist_ok=True)
     for old in os.listdir(OUT):
-        if old.endswith((".png", ".html")):
+        if old.endswith((".png", ".html")) and (not only or old.split("_", 1)[1].rsplit(".", 1)[0] in only):
             os.remove(os.path.join(OUT, old))
     with open(PAGE, encoding="utf-8") as fh:
         page = fh.read()
@@ -79,6 +81,8 @@ def main():
     tail = "\n</main></body></html>\n"
     for theme in ("light", "dark"):
         for name, how, hh in BLOCKS:
+            if only and name not in only:
+                continue
             body = block(page, how)
             if not body:
                 print("no block", name)

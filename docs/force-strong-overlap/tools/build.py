@@ -53,6 +53,12 @@ FROZEN = {
     "oneSupport_factor": ("freeze_cores/Round3_ApartCore.lean", 106),
     "not_candidate_of_one_supportW": ("freeze_cores/Round3_ApartCore.lean", 212),
 }
+# theorems proved in a checked draft whose text stands in a frozen file of the index repository (the file is
+# frozen as a row of definitions; these theorems are proved in it and are not part of that row)
+WORKING = {
+    "share_centre_eq_whole_centre": ("docs/object-geometry/derive/FreezeGeoDefs.lean", 77),
+    "overlap_factorizes": ("docs/object-geometry/derive/FreezeGeoDefs.lean", 134),
+}
 DECL = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable)\s+)*"
                   r"(theorem|lemma|def|abbrev|structure)\s+([^\s:({\[]+)")
 OUT = []
@@ -119,8 +125,26 @@ def main():
         rel = "../../" + path
         return '<a class="lf" href="%s"><code>%s</code></a> (frozen, line %d)' % (rel, name, line)
 
+    def working_link(m):
+        nonlocal bad
+        name = m.group(1)
+        if name not in WORKING:
+            say("FAIL no entry for {{W:%s}}" % name)
+            bad += 1
+            return m.group(0)
+        path, line = WORKING[name]
+        full = os.path.join(TR, path.replace("/", os.sep))
+        lines = open(full, encoding="utf-8").read().replace("\r", "").split("\n") if os.path.isfile(full) else []
+        d = DECL.match(lines[line - 1]) if 0 < line <= len(lines) else None
+        if not d or d.group(2) != name:
+            say("FAIL %s: line %d of %s does not declare it" % (name, line, path))
+            bad += 1
+        rel = "../../" + path
+        return '<a class="lw" href="%s"><code>%s</code></a> (%s, line %d)' % (rel, name, path.split("/")[-1], line)
+
     page = re.sub(r"\{\{L:([A-Za-z0-9_']+)\}\}", lean_link, page)
     page = re.sub(r"\{\{F:([A-Za-z0-9_']+)\}\}", frozen_link, page)
+    page = re.sub(r"\{\{W:([A-Za-z0-9_']+)\}\}", working_link, page)
     n_ll = page.count('class="ll"')
     n_lf = page.count('class="lf"')
     say("Lean links at release tags: %d; frozen statements linked: %d" % (n_ll, n_lf))

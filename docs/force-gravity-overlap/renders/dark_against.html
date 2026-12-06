@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Gravity Flows Naturally From the Overlap</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-bar{fill:var(--plane-line);opacity:.75}
+.sv-odds{fill:none;stroke:var(--accent);stroke-width:1.6}
+.sv-curve{fill:none;stroke:var(--accent);stroke-width:2.2}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-b{font-weight:700}
+.sv-c0{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 4}
+.sv-c1{stroke:var(--accent);stroke-width:2}
+.sv-arrow{stroke:var(--minus);stroke-width:2.4}
+.sv-head{fill:var(--minus)}
+.sv-contour{fill:none;stroke:var(--plane-line);stroke-width:1.1}
+.sv-body{fill:var(--ink2)}
+.sv-wave{fill:var(--accent);opacity:.16}
+.sv-wave-c{fill:var(--ink2)}
+.sv-dot{fill:var(--minus)}
+.sv-bell{fill:none;stroke:var(--accent);stroke-width:2}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box2.sv-open{fill:var(--open-bg);stroke:var(--open);stroke-dasharray:6 4}
+.sv-box3{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-link.sv-dash{stroke:var(--open);stroke-dasharray:6 5}
+#fig3 .sv-head{fill:var(--ink2)}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:31%}
+#s5-table th:nth-child(3){width:24%}
+#s5-table th:nth-child(4){width:20%}
+#s5-table code{font-size:12px}
+.quote{font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<h2 id="against">Exactly where this goes against established physics</h2>
+<p>Each entry states a premise of established physics as that physics holds it, labelled as a premise; what the mathematics here shows about it; why the burden is on the premise; and the observation that could decide. Agreement with general relativity is never a result here, and being standard proves nothing.</p>
+
+<div class="e" id="E1">
+<h3>E1 · How free bodies fall</h3>
+<dl>
+<dt>1. The premise of general relativity</dt>
+<dd><span class="label">IMPORT</span> A freely falling body moves on a straightest path (a geodesic) of the metric, taken as a postulate, and every body falls alike at a place whatever it is made of, taken as given (Document 6 names the first as its <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#E6">E6</a>).</dd>
+<dt>2. This document says</dt>
+<dd>The fall is reached by two routes that are named and labelled. Document 6 derives the force on every carrier from the conservation laws. Here the Collapse's offset gives, on three named premises, an acceleration that tends to −C²f′ as the spread goes to zero, the same for every finite wave; at a finite spread the exact form holds the wave's own shares.</dd>
+<dt>3. Our mathematics</dt>
+<dd>Document 6, <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-ii">3.5 (ii)</a>: a body let go at rest relative to the platform has −a, a = C²∇ln f, with no reversal premise (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>force_on_every_carrier</code></a> <span class="pill fixed">PROVED</span>), and the holding force per unit rest amount is the same for every body (<a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r61-ii">3.1 (ii)</a>). The offset route: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L649"><code>acceleration_candidate_held</code></a> (the limit contains neither the shares p nor the places u); at a finite spread, on P-TICK2, the acceleration is Cov<sub>p</sub>(x, 1/f)/(τ²E<sub>p</sub>[1/f]) by <a href="#p3-2">3.2 (i)</a>, which depends on p (<a href="#p3-4">3.4</a>).</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>The postulate takes as given both the path and the equality of fall. Document 6 derives both from the conservation laws with each premise named, and the offset route names every premise it uses, with its label. A premise that assumes what is derived elsewhere, and leaves unnamed what is named here, carries the burden.</dd>
+<dt>5. What would decide</dt>
+<dd>The fall of bodies of different spread and different make at a place, compared at the precision that separates a share-dependent term from none; antihydrogen falling beside hydrogen (ALPHA-g, 2023) is such an observation, named here and not yet read in.</dd>
+</dl>
+</div>
+
+<div class="e" id="E2">
+<h3>E2 · The point source continued to zero distance</h3>
+<dl>
+<dt>1. The premise of general relativity</dt>
+<dd><span class="label">IMPORT</span> A source of gravity of a given amount acts as a point source, with strength k/d² at every distance d down to zero distance; general relativity's solution around a point source is continued to zero radius (the established-physics entry EP-14 of <code>SECONDARY_AXIOMS_v0.6.md</code>).</dd>
+<dt>2. This document says</dt>
+<dd>The offset never leaves the places the wave reaches, so it is bounded at every separation, coincidence included; and the acceleration a = C²∇ln f is finite at every place of Document 6's class and zero where the clock rate is least.</dd>
+<dt>3. Our mathematics</dt>
+<dd><a href="#p3-2">3.2 (iv)</a> (the centre of the odds is a convex combination of the places reached; derived and checked in <a class="wc" href="../force-electrostatic-overlap/derive/DERIVE-LOCAL-FACTOR.md">DERIVE-LOCAL-FACTOR</a>, LF-10); <a href="#p3-6">3.6</a> (<code class="ml">IsLocalMin.fderiv_eq_zero</code>); and no finite-norm wave's overlap with its translate equals k/r + b, k ≠ 0, on all r &gt; 0 (<code class="np">bounded_overlap_excludes_inverse</code> <span class="pill np">PROVED, NOT PUBLIC</span>).</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>Continuing a point source to zero distance places the whole amount at a point, which no finite wave does; the general statements above hold for every finite wave and every factor. Where the two differ, the premise has to show the observation that puts the amount at a point.</dd>
+<dt>5. What would decide</dt>
+<dd>No observation at coincidence of the sources is named yet; the burden stays on the premise.</dd>
+</dl>
+</div>
+
+<div class="e" id="E3">
+<h3>E3 · A force as the slope of a pair energy</h3>
+<dl>
+<dt>1. The premise of general relativity</dt>
+<dd><span class="label">IMPORT</span> In established physics, and in the Newtonian limit that general relativity is held to give, a force is minus the gradient of a potential energy held between the bodies, F = −dU/dd, with energy stored and released as the bodies move (the established-physics entry EP-15 of <code>SECONDARY_AXIOMS_v0.6.md</code>).</dd>
+<dt>2. This document says</dt>
+<dd>A force is the offset of the centre of the Collapse's odds from the wave's own centre; no energy enters the offset.</dd>
+<dt>3. Our mathematics</dt>
+<dd><a href="#p3-2">3.2 (i)</a>: the offset is Cov<sub>p</sub>(x, w)/E<sub>p</sub>[w] (<code class="np">filtered_mean</code>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L306"><code>offset_eq</code></a>); its inputs are the shares, the places and the local factor only.</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>The energy is the same at every moment (A3.1); a premise in which energy goes into the space between bodies and comes back out of it has to say where that energy is read and by which observer. The offset needs neither.</dd>
+<dt>5. What would decide</dt>
+<dd>No observation that separates the two is named yet.</dd>
+</dl>
+</div>
+
+<div class="e" id="E4">
+<h3>E4 · F = ma as a law</h3>
+<dl>
+<dt>1. The premise of general relativity</dt>
+<dd><span class="label">IMPORT</span> The motion of a body follows from a force by F = ma, taken as a law (the premise audit of 1 December 2026, AUDIT_C, item I-8).</dd>
+<dt>2. This document says</dt>
+<dd>F = ma is used nowhere on this page. The step from an offset per collapse to an acceleration is not yet understood (b2), and it is named as such.</dd>
+<dt>3. Our mathematics</dt>
+<dd><a href="#p3-4">3.4</a>: the step is the card <a class="tcl" href="#card-F-4"><code>acceleration_from_offset</code></a> <span class="pill tc">TO COME</span>, which waits on b2; the on-file limit <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L649"><code>acceleration_candidate_held</code></a> is read as an acceleration only through P-TICK2 (UNTRACED), named in its premises.</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>A law that is taken, not derived, is a red flag; here no step rests on it.</dd>
+<dt>5. What would decide</dt>
+<dd>The observation of E1.</dd>
+</dl>
+</div>
+
+<nav class="toc" id="contents">
+<b>Contents</b>
+<ol>
+<li><a href="#s1">The introduction, with pictures</a></li>
+<li><a href="#s2">What this page claims, point by point (prose)</a></li>
+<li><a href="#s3">The mathematics of each point</a></li>
+<li><a href="#s4">The Lean proof chain: the function cards</a></li>
+<li><a href="#s5">The Lean proofs: links, status, gaps and the plan to close each</a></li>
+<li><a href="#s6">Definitions</a></li>
+<li><a href="#s7">Everything else: the derivation in outline, what is not yet understood, the premises and the laws</a></li>
+</ol>
+Appendices: <a href="#appxA">A, objections</a> · <a href="#appxB">B, what is shown and what is not yet shown</a> · <a href="#appxC">C, the Lean statements cited</a>
+</nav>
+
+</main></body></html>

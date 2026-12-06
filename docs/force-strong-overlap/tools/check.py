@@ -159,6 +159,18 @@ def main():
             say("FAIL %s line %s does not declare %s" % (href, line, name))
             bad += 1
     say("frozen links: %d (%s)" % (len(fl), ", ".join(sorted({n for _, n, _ in fl}))))
+    wl = re.findall(r'<a class="lw" href="([^"]+)"><code>([^<]+)</code></a> \([^,]+, line (\d+)\)', page)
+    if len(wl) != page.count('class="lw"'):
+        say("FAIL %d working-copy links not in the form the build writes" % (page.count('class="lw"') - len(wl)))
+        bad += 1
+    for href, name, line in wl:
+        p = os.path.normpath(os.path.join(ART, href))
+        ln = read(p).replace("\r", "").split("\n")[int(line) - 1] if os.path.isfile(p) else ""
+        d = DECL.match(ln)
+        if not d or d.group(2) != name:
+            say("FAIL %s line %s does not declare %s" % (href, line, name))
+            bad += 1
+    say("theorems of checked drafts in a frozen file, linked: %d (%s)" % (len(wl), ", ".join(sorted({n for _, n, _ in wl}))))
 
     # (c) placeholders
     say("\n(c) placeholders")

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Gravity Flows Naturally From the Overlap</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-bar{fill:var(--plane-line);opacity:.75}
+.sv-odds{fill:none;stroke:var(--accent);stroke-width:1.6}
+.sv-curve{fill:none;stroke:var(--accent);stroke-width:2.2}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-b{font-weight:700}
+.sv-c0{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 4}
+.sv-c1{stroke:var(--accent);stroke-width:2}
+.sv-arrow{stroke:var(--minus);stroke-width:2.4}
+.sv-head{fill:var(--minus)}
+.sv-contour{fill:none;stroke:var(--plane-line);stroke-width:1.1}
+.sv-body{fill:var(--ink2)}
+.sv-wave{fill:var(--accent);opacity:.16}
+.sv-wave-c{fill:var(--ink2)}
+.sv-dot{fill:var(--minus)}
+.sv-bell{fill:none;stroke:var(--accent);stroke-width:2}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box2.sv-open{fill:var(--open-bg);stroke:var(--open);stroke-dasharray:6 4}
+.sv-box3{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-link.sv-dash{stroke:var(--open);stroke-dasharray:6 5}
+#fig3 .sv-head{fill:var(--ink2)}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:31%}
+#s5-table th:nth-child(3){width:24%}
+#s5-table th:nth-child(4){width:20%}
+#s5-table code{font-size:12px}
+.quote{font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<div class="blk" id="p3-2">
+<h3>3.2 The offset, for every wave (G)</h3>
+<p>For the class of 3.1 with w ≥ 0 and Σp<sub>j</sub>w<sub>j</sub> &gt; 0, and places x : ι → E in a real vector space E, with the wave's own centre c = Σp<sub>i</sub>x<sub>i</sub>/Σp<sub>i</sub> and the centre of the odds centre(p, w) = Σp<sub>i</sub>w<sub>i</sub>x<sub>i</sub>/Σp<sub>i</sub>w<sub>i</sub>:</p>
+<p><b>(i)</b> centre(p, w) − c = Cov<sub>p</sub>(x, w)/E<sub>p</sub>[w];</p>
+<p><b>(ii)</b> if w takes the same value at every option with p<sub>i</sub> &gt; 0, the offset is zero;</p>
+<p><b>(iii)</b> for every linear functional n on E: if n(x<sub>i</sub>) ≤ n(x<sub>j</sub>) implies w<sub>i</sub> ≤ w<sub>j</sub> on the options with positive shares, then n(centre(p, w) − c) ≥ 0, strictly when some options i, j with p<sub>i</sub>, p<sub>j</sub> &gt; 0 have n(x<sub>i</sub>) &lt; n(x<sub>j</sub>) and w<sub>i</sub> &lt; w<sub>j</sub>;</p>
+<p><b>(iv)</b> centre(p, w) lies in the convex hull of {x<sub>i</sub> : p<sub>i</sub>w<sub>i</sub> &gt; 0}, which is {x<sub>i</sub> : p<sub>i</sub> &gt; 0} where w &gt; 0; so |centre(p, w) − c| ≤ max |x<sub>i</sub> − c| over those places, in any norm on E.</p>
+<p class="carried">Carried by: <b>(i)</b> <code class="np">filtered_mean</code> <span class="pill np">PROVED, NOT PUBLIC</span> by substitution, g := w and P₀ := p/Σp (definitions <code class="np">mean</code>, <code class="np">cov</code>); the same identity for any odds is derived in <a class="wc" href="../momentum/derive/MOMENTUM_GENERAL.md">DERIVE-MOM</a> 3.2 (i), checked by <a class="wc" href="../momentum/reviews/CHECK-MOM.md">CHECK-MOM</a>; on places along a line, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L306"><code>offset_eq</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span> with c the wave's centre, and <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L300"><code>centre_eq_odds_mean</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span> (definition <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L297"><code>centre</code></a>). <b>(ii)</b> is (i) with Cov = 0 (card F-2, step 3); its region form, for a factor that is a function of place alone (every share on every finite set of places in a region V has its centre of odds at its own centre exactly when w takes the same value at every place of V), is frozen: <a class="wc" href="../../freeze_cores/Round3_LocalFactorCore.lean"><code>offset_zero_on_region_iff_factor_const</code></a> <span class="pill fz">FROZEN</span>, derived and checked in <a class="wc" href="../force-electrostatic-overlap/derive/DERIVE-LOCAL-FACTOR.md">DERIVE-LOCAL-FACTOR</a> (LF-2), Lean proof to come. <b>(iii)</b> is card <a class="tcl" href="#card-F-2"><code>odds_centre_offset_every_wave</code></a> <span class="pill tc">TO COME</span> (F-2), to come; its step is Σ<sub>i</sub>Σ<sub>j</sub> p<sub>i</sub>p<sub>j</sub>(n(x<sub>i</sub>) − n(x<sub>j</sub>))(w<sub>i</sub> − w<sub>j</sub>) ≥ 0, and its derivation is owed (a2, DERIVE-OFFSET). For a mirror-symmetric wave it is proved: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L371"><code>favours_higher_factor</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>. <b>(iv)</b> derived and checked, general (DERIVE-LOCAL-FACTOR, LF-10: "the centre of the odds is a convex combination of the occupied places", for every N, every arrangement, every factor, every separation, coincidence included); its Lean step is <code class="ml">Finset.centerMass_mem_convexHull</code> <span class="pill ml">MATHLIB</span>, inside F-2 (step 5), to come. Labels: mathematics.</p>
+<table class="hyp">
+<tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>p ≥ 0, Σp &gt; 0</td><td>DEFINITION (a share)</td><td>the wave's own centre c is defined</td><td>no centre</td></tr>
+<tr><td>w ≥ 0, Σpw &gt; 0</td><td>DEFINITION (a factor; frozen with w ≥ 0 by the alignment of 6 December, queue FW2)</td><td>the centre of the odds is defined</td><td>the odds are not defined</td></tr>
+<tr><td>E a real vector space</td><td>DEFINITION (the flat reference of the calculation: a label of the integral, never a reading)</td><td>centres are vectors of E; (i) holds in every dimension</td><td>—</td></tr>
+<tr><td>(iii)'s ordering: w does not decrease with n(x) on the wave's places</td><td>the condition of (iii), not a premise</td><td>n(offset) ≥ 0</td><td>(iii) says nothing; (i), (ii), (iv) hold</td></tr>
+</table>
+<p class="small">Common specific cases, each an instance of (i) to (iii), with no proof of its own (each leaves the documents with a stub to F-2, gate point 9): <code>no_overlap_no_force</code> and <code>favours_higher_weight</code> (CollapseOffset), <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L359"><code>no_curvature_no_offset</code></a> and <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L371"><code>favours_higher_factor</code></a> (a mirror-symmetric wave: (ii) and (iii) for that class), <code>two_point_offset</code> (halves at c − a and c + a: (i) written out).</p>
+</div>
+</main></body></html>

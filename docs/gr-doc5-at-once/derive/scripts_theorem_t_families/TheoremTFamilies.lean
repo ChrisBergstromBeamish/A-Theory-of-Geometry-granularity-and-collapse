@@ -356,3 +356,47 @@ end DeriveTheoremTFamilies
 #print axioms DeriveTheoremTFamilies.kept_along_every_event_direction_iff
 #print axioms DeriveTheoremTFamilies.member_place
 #print axioms DeriveTheoremTFamilies.member_event
+
+/-! ## CHECK-DERIVE-THEOREM-T-FAMILIES: the checker's additions (appended to a copy of the card file)
+
+* `card_left_side_with_constant_rates`: parts held at distinct places with any constant energies
+  and any constant momentum rates meet the left side of `kept_along_every_place_direction_iff`;
+  so the card gives the momentum RATE the same at every moment, not the momentum.
+* `still_parts_keep_total_every_offset`: for parts held at their places with constant rates that
+  add to zero, the total read in every time `T₁ + λη` (reading (A): `P₀ + (s − λη(z)) k + λ ε g`)
+  is the same at every moment `s`, for every `λ`: the total is kept in every time of the class
+  while each part's momentum changes (correction 1 of the check).
+-/
+
+namespace CheckTFamilies
+
+open DeriveTheoremTFamilies
+
+theorem card_left_side_with_constant_rates {ι : Type*} [Fintype ι] {E : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (z : ι → E) (c : ι → ℝ) (k : ι → E) :
+    ∀ η : E → ℝ, ∀ s s' u,
+      tiltDeriv (fun a (_ : ℝ) => z a) (fun a (_ : ℝ) => c a) (fun a (_ : ℝ) => k a) η s u =
+        tiltDeriv (fun a (_ : ℝ) => z a) (fun a (_ : ℝ) => c a) (fun a (_ : ℝ) => k a) η s' u := by
+  intro η s s' u
+  rfl
+
+theorem still_parts_keep_total_every_offset {ι : Type*} [Fintype ι] {E : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (z : ι → E) (P0 k g : ι → E) (ε : ι → ℝ) (hsum : ∑ a, k a = 0) (η : E → ℝ)
+    (lam s s' : ℝ) :
+    ∑ a, (P0 a + (s - lam * η (z a)) • k a + (lam * ε a) • g a) =
+      ∑ a, (P0 a + (s' - lam * η (z a)) • k a + (lam * ε a) • g a) := by
+  have h : ∀ r : ℝ, ∑ a, (P0 a + (r - lam * η (z a)) • k a + (lam * ε a) • g a) =
+      ∑ a, (P0 a - (lam * η (z a)) • k a + (lam * ε a) • g a) + r • ∑ a, k a := by
+    intro r
+    rw [Finset.smul_sum, ← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun a _ => ?_
+    rw [sub_smul]
+    abel
+  rw [h s, h s', hsum, smul_zero, smul_zero]
+
+end CheckTFamilies
+
+#print axioms CheckTFamilies.card_left_side_with_constant_rates
+#print axioms CheckTFamilies.still_parts_keep_total_every_offset

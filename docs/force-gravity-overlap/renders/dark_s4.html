@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Gravity Flows Naturally From the Overlap</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-bar{fill:var(--plane-line);opacity:.75}
+.sv-odds{fill:none;stroke:var(--accent);stroke-width:1.6}
+.sv-curve{fill:none;stroke:var(--accent);stroke-width:2.2}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-b{font-weight:700}
+.sv-c0{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 4}
+.sv-c1{stroke:var(--accent);stroke-width:2}
+.sv-arrow{stroke:var(--minus);stroke-width:2.4}
+.sv-head{fill:var(--minus)}
+.sv-contour{fill:none;stroke:var(--plane-line);stroke-width:1.1}
+.sv-body{fill:var(--ink2)}
+.sv-wave{fill:var(--accent);opacity:.16}
+.sv-wave-c{fill:var(--ink2)}
+.sv-dot{fill:var(--minus)}
+.sv-bell{fill:none;stroke:var(--accent);stroke-width:2}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box2.sv-open{fill:var(--open-bg);stroke:var(--open);stroke-dasharray:6 4}
+.sv-box3{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-link.sv-dash{stroke:var(--open);stroke-dasharray:6 5}
+#fig3 .sv-head{fill:var(--ink2)}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:31%}
+#s5-table th:nth-child(3){width:24%}
+#s5-table th:nth-child(4){width:20%}
+#s5-table code{font-size:12px}
+.quote{font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<section id="s4">
+<h2>4 · The Lean proof chain: the function cards</h2>
+<p>The chain, in order: the odds (4.1) → the offset (4.2) → the local factor 1/f (4.3) → the step to an acceleration (4.4) → the inverse square, Document 6's (4.5) → the acceleration at the place of least clock rate (4.6). Cards marked "called" exist; cards marked "to come" are this page's own and are not written yet. Each card is short; the Lean statements themselves, copied character for character, are in <a href="#appxC">Appendix C</a>.</p>
+
+<div class="fn-card called" id="s4-1">
+<h3>4.1 The odds (called)</h3>
+<dl>
+<dt>Lean</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L119"><code>odds_eq_share_of_physical_volume</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L198"><code>odds_gt_flat_iff</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>; general forms <a class="wc" href="../../freeze_cores/proved/OddsCore_codex.lean"><code>div_sum_lt_div_sum_iff</code></a> <span class="pill vr">VERIFIED, NOT REVIEWED</span>, <a class="wc" href="../../freeze_cores/proved/OddsCore_codex.lean"><code>sqrt_det_eq_sqrt_det_inv_mul_mul</code></a> <span class="pill vr">VERIFIED, NOT REVIEWED</span>.</dd>
+<dt>Inputs</dt><dd>ι finite; P, vol, p, w : ι → ℝ; V &gt; 0; P-AA-SAMPLE as the hypothesis <code>UniformPhysVolSampling P vol</code>; vol<sub>i</sub> = V·p<sub>i</sub>·w<sub>i</sub> as <code>PhysVolOfOption</code>.</dd>
+<dt>Output</dt><dd>P<sub>i</sub> = odds p w i for every i; and p<sub>i</sub>/Σp &lt; odds<sub>i</sub> ⟺ Σpw/Σp &lt; w<sub>i</sub>.</dd>
+<dt>Pseudo code</dt><dd>1 Σvol = V·Σpw. 2 Substitute into the share. 3 Cancel V. (For the comparison: cross-multiply by the positive totals.)</dd>
+</dl>
+</div>
+
+<div class="fn-card" id="card-F-2">
+<h3>4.2 F-2 · <a class="tcl" href="#card-F-2"><code>odds_centre_offset_every_wave</code></a> <span class="pill tc">TO COME</span> (to come; the statement can be frozen now)</h3>
+<dl>
+<dt>Inputs</dt><dd>ι finite; p ≥ 0 with Σp &gt; 0; w ≥ 0 with Σpw &gt; 0; x : ι → E, E a real vector space; n a linear functional on E (for (iii)).</dd>
+<dt>Output</dt><dd>3.2 (i) to (iv), (iv) with the hull over {x<sub>i</sub> : p<sub>i</sub>w<sub>i</sub> &gt; 0}.</dd>
+<dt>Pseudo code</dt><dd>1 Include the definitions (the one odds that <code>wf-born-rule</code> fixes). 2 (i): the algebra of <code class="np">filtered_mean</code>, restated in this root. 3 (ii): Cov = 0. 4 (iii): Σ<sub>i</sub>Σ<sub>j</sub> p<sub>i</sub>p<sub>j</sub>(n(x<sub>i</sub>) − n(x<sub>j</sub>))(w<sub>i</sub> − w<sub>j</sub>) ≥ 0. 5 (iv): <code class="ml">Finset.centerMass_mem_convexHull</code>.</dd>
+<dt>Test</dt><dd>Possible. The mirror-symmetric results and the halves come out by substitution; only the three standard axioms.</dd>
+<dt>Gate</dt><dd>G1 point 2.2; G2 searched: <code>filtered_mean</code> has (i) only, in another root; the CurvedOdds results have (ii), (iii) for mirror-symmetric waves only; G3 GENERAL; G4 no place; G7 needed. Where it goes: a new general file of the gemini root, importing Mathlib and the one odds definition; held with the stub <code>Proofs/General/ForceFromOdds.lean</code> (file to come; its offset is F-2 and its acceleration F-4), which <code>force-electrostatic-overlap</code>, <code>force-weak-overlap</code>, <code>force-strong-overlap</code>, <code>unify-strong</code> and <code>lib-functions</code> cite here.</dd>
+</dl>
+</div>
+
+<div class="fn-card" id="card-C2">
+<h3>4.3 C2 · <a class="tcl" href="#card-C2"><code>local_factor_is_inverse_clock</code></a> <span class="pill tc">TO COME</span> (to come; a call chain, no new proof)</h3>
+<dl>
+<dt>Inputs</dt><dd>f &gt; 0 at the place; a unit direction n; the condition <code>hw</code> of <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L716"><code>joined_rods_from_bridge</code></a>.</dd>
+<dt>Output</dt><dd>w = √det h = 1/f, with h the joined rulers <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L660"><code>joinedRods</code></a>(1/f) n.</dd>
+<dt>Pseudo code</dt><dd>1 Call <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L716"><code>joined_rods_from_bridge</code></a> with A as the reference (Γ = 1/f). 2 Show that <code>joinedRods (1/f) n</code> is <code>heldMetric (f²) n</code> as a map (at most one lemma joining the two types, <code>E</code> and <code>E3</code>). 3 Call <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L139"><code>held_volume_factor</code></a>.</dd>
+<dt>Test</dt><dd>The determinant of 1 + (Γ² − 1) n⊗n is Γ² for every unit n; at f = 1 the factor is 1.</dd>
+<dt>Gate</dt><dd>G2: a call chain of proved statements; it is written only if the joining lemma is needed (owed: a3).</dd>
+</dl>
+</div>
+
+<div class="fn-card called" id="s4-4">
+<h3>4.4 The target and the limit on file (called)</h3>
+<dl>
+<dt>Lean</dt><dd>Target: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>force_on_every_carrier</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1007"><code>free_path</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330"><code>clockStep_from_conservation</code></a> <span class="pill fixed">PROVED</span>. Limit: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L607"><code>acc_of_candidates</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L615"><code>acceleration_candidate_grid</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L649"><code>acceleration_candidate_held</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L666"><code>hold_of_clock_step</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/Odds/CurvedOdds.lean#L677"><code>acceleration_candidate_held_eq_hold</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>.</dd>
+<dt>Inputs (the limit)</dt><dd>p, u : ι → ℝ with Σpu = 0 and Σpu² &gt; 0; f : ℝ → ℝ differentiable at c with f(c) &gt; 0; C ≠ 0; for the last, <code>hlog</code> (the second paper's premise 3, to be replaced: a4).</dd>
+<dt>Output (the limit)</dt><dd>As s → 0: C²·offset/(s²σ²) → −C²f′(c)/f(c) on the grid; → −C²f′(c) on the held ruler; = −g with <code>hlog</code>.</dd>
+<dt>Pseudo code</dt><dd>1 The slope and the value of w along the line. 2 The limit of the numerator and the denominator. 3 Divide. 4 The held reading, an identity. 5 With <code>hlog</code>, g = C²f′.</dd>
+</dl>
+</div>
+
+<div class="fn-card" id="card-F-4">
+<h3>4.4′ F-4 · <a class="tcl" href="#card-F-4"><code>acceleration_from_offset</code></a> <span class="pill tc">TO COME</span> (to come; cannot be frozen yet)</h3>
+<dl>
+<dt>Inputs</dt><dd>The centres at successive collapses (registry 2.3), the offset of F-2, the tick τ, the spread.</dd>
+<dt>Output</dt><dd>acc = offset/τ² (reading (a) of b2), whose limit is −a exactly when spread/τ → C (the algebra of the limit on file).</dd>
+<dt>Pseudo code</dt><dd>GAP lines: P-TICK2, P-SPREAD-TICK, P-LOCAL-READ. It waits on b2 and a5. "the exact data will be provided with the output of lean proof acceleration_from_offset."</dd>
+</dl>
+</div>
+
+<div class="fn-card called" id="s4-5">
+<h3>4.5 The inverse square (called; Document 6's)</h3>
+<dl>
+<dt>Lean</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L654"><code>conserved_iff_clock_curvature_totals</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Source.lean#L387"><code>law_from_point_amount</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L544"><code>point_amount_integral_identity</code></a> <span class="pill fixed">PROVED</span>.</dd>
+<dt>Inputs</dt><dd>Every f and h of Document 6's class; every region U(θ) bounded by a surface of equal clock rate; law (T).</dd>
+<dt>Output</dt><dd>ā(θ)·4πr(θ)² = 4πG·m(θ). This page adds no Lean here.</dd>
+</dl>
+</div>
+
+<div class="fn-card" id="card-F-5">
+<h3>4.6 F-5 · <a class="tcl" href="#card-F-5"><code>acceleration_zero_where_clock_least</code></a> <span class="pill tc">TO COME</span> (to come; the statement can be frozen now)</h3>
+<dl>
+<dt>Inputs</dt><dd>U open; f &gt; 0 differentiable on U; x₀ ∈ U a local minimum of f.</dd>
+<dt>Output</dt><dd>fderiv f x₀ = 0, so a(x₀) = 0.</dd>
+<dt>Pseudo code</dt><dd>1 <code class="ml">IsLocalMin.fderiv_eq_zero</code>.</dd>
+<dt>Test</dt><dd>The centre of <code>bodyForce_bound</code> comes out for every member of the class, not only for a round arrangement.</dd>
+</dl>
+</div>
+
+<div class="fn-card" id="card-F-6">
+<h3>F-6 · <a class="tcl" href="#card-F-6"><code>overlap_gives_clock_rate</code></a> <span class="pill tc">TO COME</span> (to come; cannot be frozen yet)</h3>
+<dl>
+<dt>What it is</dt><dd>The one holder of "the local factor an overlap sets" (the alignment of 6 December, queue FS4): the clock-rate case, where the factor is w = 1/f by C2. <code>unify-weak</code>, <code>unify-strong</code>, <code>force-carrying-excitation</code> and the electric local factor of <code>force-electrostatic-overlap</code> cite it here.</dd>
+<dt>Pseudo code</dt><dd>Under reading (i) of b1: Document 6's superposition <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r61-vii">3.1 (vii)</a> read over the wave (its uniqueness statement in Lean is to come in <code>General/Clock.lean</code>). Under reading (ii): no route on file. It waits on b1 and b3.</dd>
+</dl>
+</div>
+<p class="small">Gate report (G8): new proofs N = 4 general (F-2 and F-5 now; F-4 and F-6 later) and the call chain C2 (one more if its joining lemma is needed); specific S = 0; worked examples W = 0; toy calculations T = 0.</p>
+</section>
+</main></body></html>

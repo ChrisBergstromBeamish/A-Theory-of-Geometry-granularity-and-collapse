@@ -84,9 +84,11 @@ def def_text(path, name):
     pat = re.compile(r"^(?:noncomputable\s+)?(?:def|abbrev)\s+%s\b" % re.escape(name))
     for i, ln in enumerate(lines):
         if pat.match(ln):
-            j = i
-            out = []
-            while j < len(lines) and lines[j].strip():
+            # the definition's first line and its indented continuation lines; the next top-level item
+            # (another def, a docstring, a theorem) or a blank line ends it
+            out = [lines[i]]
+            j = i + 1
+            while j < len(lines) and lines[j].strip() and lines[j][:1] in (" ", "\t"):
                 out.append(lines[j])
                 j += 1
             return "\n".join(out), i + 1

@@ -19,7 +19,7 @@ def write(name, s):
 
 def f_line(x):
     """P1's clock rate along the line: slower to the right (a chosen smooth profile)."""
-    return 0.95 - 0.30 * (x + 10.0) / 20.0
+    return 0.95 - 0.55 * (x + 10.0) / 20.0
 
 
 def fig_p1():
@@ -66,14 +66,14 @@ def fig_p1():
     # centres
     out.append('<line class="sv-c0" x1="%.2f" y1="98" x2="%.2f" y2="%.2f"/>' % (px(c), px(c), Y0 + 8))
     out.append('<line class="sv-c1" x1="%.2f" y1="98" x2="%.2f" y2="%.2f"/>' % (px(cw), px(cw), Y0 + 8))
-    ya = Y0 + 30
+    ya = Y0 + 22
     out.append('<line class="sv-arrow" x1="%.2f" y1="%.1f" x2="%.2f" y2="%.1f" marker-end="url(#p1h)"/>' % (px(c), ya, px(cw), ya))
-    out.append('<defs><marker id="p1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
+    out.append('<defs><marker id="p1h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" '
                'orient="auto-start-reverse"><path class="sv-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>')
-    out.append('<text class="sv-txt" x="%.1f" y="%.1f" text-anchor="end">own centre</text>' % (px(c) - 8, ya + 22))
-    out.append('<text class="sv-txt sv-acc" x="%.1f" y="%.1f">centre of the odds</text>' % (px(cw) + 8, ya + 22))
-    out.append('<text class="sv-txt" x="%.1f" y="%.1f" text-anchor="middle">offset</text>' % ((px(c) + px(cw)) / 2, ya - 8))
-    out.append('<text class="sv-txt" x="%.1f" y="%.1f">share p</text>' % (X0 - 10, Y0 - hmax - 6))
+    out.append('<text class="sv-txt" x="%.1f" y="%.1f" text-anchor="end">own centre</text>' % (px(c) - 6, ya + 30))
+    out.append('<text class="sv-txt sv-acc" x="%.1f" y="%.1f">centre of the odds</text>' % (px(cw) + 6, ya + 30))
+    out.append('<text class="sv-txt" x="%.1f" y="%.1f" text-anchor="end">offset →</text>' % (px(c) - 6, ya + 5))
+    out.append('<text class="sv-txt" x="%.1f" y="%.1f">share p</text>' % (X0 - 10, Y0 - 0.28 * hmax))
     out.append('<text class="sv-txt sv-acc" x="%.1f" y="%.1f">odds p·w / Σ p·w</text>' % (px(4.2), Y0 - 0.55 * hmax))
     out.append('<text class="sv-txt sv-mut" x="%.1f" y="%.1f" text-anchor="end">clock slower this way →</text>' % (X1 + 20, Y0 + 52))
     out.append('</svg>')
@@ -152,7 +152,7 @@ def fig_p2():
 
     def py(y):
         return 20 + (yr[1] - y) / (yr[1] - yr[0]) * (H - 40)
-    levels = [0.97, 0.94, 0.91, 0.88, 0.85, 0.82]
+    levels = [0.93, 0.90, 0.87, 0.84, 0.81]
     cs = contours(f2, levels, xr, yr, 120)
     out = ['<figure class="fig" id="fig2" aria-labelledby="f2-t" aria-describedby="f2-d">',
            '<svg viewBox="0 0 720 480" role="img" aria-labelledby="f2-t f2-d">',
@@ -204,7 +204,7 @@ def fig_p3():
     b(30, 290, 300, 50, "sv-box", ["the force on every carrier:", "let go at rest, −a, a = C²∇ln f"])
     b(390, 50, 300, 50, "sv-box2", ["a wave's shares p on the", "flat reference of the calculation"])
     b(390, 130, 300, 50, "sv-box2", ["the Collapse's odds", "p·w / Σ p·w (one odds)"])
-    b(390, 210, 300, 50, "sv-box2", ["the offset Cov_p(x, w)/E_p[w],", "with w = 1/f"])
+    b(390, 210, 300, 50, "sv-box2", ["the offset Cov(x, w)/E[w] under the", "share p, with w = 1/f"])
     b(390, 290, 300, 50, "sv-box2 sv-open", ["an acceleration per collapse?", "(not yet understood: b2)"])
     b(210, 380, 300, 44, "sv-box3", ["−a: the acceleration of a body let go at rest"])
     b(390, 452, 300, 44, "sv-box2 sv-open", ["the overlap (no definition in mathematics yet)"])
@@ -222,7 +222,7 @@ def fig_p3():
     a(180, 340, 300, 378)
     a(540, 340, 420, 378, dash=True)
     a(330, 235, 388, 235)
-    a(540, 452, 540, 262, dash=True)
+    arr.append('<path class="sv-link sv-dash" d="M690,474 L708,474 L708,235 L692,235" marker-end="url(#p3h)"/>')
     out = ['<figure class="fig" id="fig3" aria-labelledby="f3-t" aria-describedby="f3-d">',
            '<svg viewBox="0 0 720 510" role="img" aria-labelledby="f3-t f3-d">',
            '<title id="f3-t">Two routes to the same acceleration</title>',
