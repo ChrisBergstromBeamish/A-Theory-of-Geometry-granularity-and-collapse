@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Colour Space (K_C)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --plus:#2f5d8a; --zero:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --plus:#8db6dd; --zero:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --plus:#8db6dd; --zero:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{overflow-x:auto}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.pl{background:var(--fixed-bg);color:var(--fixed);border:1px dashed var(--fixed)}
+.pill.sc{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.small{font-size:14.5px;color:var(--ink2)}
+.quote{font-style:italic}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:7%}
+#s5-table th:nth-child(2){width:33%}
+#s5-table th:nth-child(3){width:20%}
+#s5-table code{font-size:12px}
+/* the author's approved prose, carried word for word */
+.approved{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:16px 20px;margin:12px 0 18px}
+.approved .src-lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 8px}
+.approved h4{color:var(--accent)}
+.lmark{font:700 10.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--open);background:var(--open-bg);border:1px solid var(--open);border-radius:3px;padding:1px 4px;margin-left:3px;text-decoration:none;vertical-align:2px}
+.repl{border-bottom:2px dotted var(--open)}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:0 0 14px}
+.formula .row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;padding:6px 0}
+.formula .row+.row{border-top:1px dashed var(--line)}
+.formula .flab{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.formula .feq{font:19px/1.5 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 12px;font-size:15.5px;color:var(--ink2)}
+dl.key dt{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;color:var(--ink)}
+dl.key dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+.pillo{display:inline-block;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;margin-bottom:4px;color:var(--open);background:var(--open-bg)}
+td.c{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:17px;white-space:nowrap}
+ul.gaps{padding-left:20px;margin:0}
+ul.gaps li{margin:0 0 12px}
+/* drawing classes (the carried pictures, as the summary draws them) */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.8}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.55;fill:none}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-zero{stroke:var(--zero)}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-zero{fill:var(--zero)} .f-acc{fill:var(--accent)}
+.env{stroke-width:2.4;fill:none}
+.env-d{stroke-width:1.5;fill:none;stroke-dasharray:4 4;opacity:.6}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.o35{opacity:.35}
+.mk path{stroke:none}
+.ribbon{stroke:var(--muted);stroke-width:.9;fill:none;opacity:.35}
+.loop{stroke:var(--muted);stroke-width:1.3;fill:none;opacity:.75}
+.rung{stroke:var(--muted);stroke-width:1;opacity:.28}
+.tick{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.mbar{fill:var(--plane);stroke:var(--plane-line);stroke-width:1}
+/* drawing classes (the new pictures) */
+.sv-axis{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.sv-cone{fill:var(--accent-soft);stroke:none}
+.sv-edge{stroke:var(--accent);stroke-width:2.4}
+.sv-dot{fill:var(--accent)}
+.sv-dot2{fill:var(--minus)}
+.sv-dotz{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.sv-grey{fill:var(--plane-line)}
+.sv-greyline{stroke:var(--plane-line);stroke-width:1.4;stroke-dasharray:4 4}
+.sv-bar{fill:var(--accent);opacity:.85}
+.sv-bar2{fill:var(--minus);opacity:.85}
+.sv-base{stroke:var(--ink2);stroke-width:1.2}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-mut{fill:var(--muted)}
+.sv-b{font-weight:700}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .formula .row{grid-template-columns:1fr;gap:2px}
+  td.c{white-space:normal}
+}
+</style>
+</head>
+<body>
+<main>
+<section id="appxC">
+<h2>Appendix C. The Lean statements</h2>
+<p class="small">Each statement is copied from its file by the build, character for character (from its keyword to the ":=" that opens its proof, or a definition whole). Docstrings are not printed: they are the library's narrative and carry nothing.</p>
+<h3 id="cg-31">Point 3.1 · The space and its Form; the selector</h3>
+<div class="card" id="c-twisted_product_periodic"><h4><code>twisted_product_periodic</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Analysis/Variation.lean</code>, line 643 (patterns root, local only, not public)</p><pre class="src">theorem twisted_product_periodic {f g : ℝ → ℝ} {P : ℝ} (hf : ∀ x, f (x + P) = -f x)
+    (hg : ∀ x, g (x + P) = -g x) (x : ℝ) : f (x + P) * g (x + P) = f x * g x</pre></div>
+<div class="card" id="c-colour_variation"><h4><code>colour_variation</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Analysis/Variation.lean</code>, line 876 (patterns root, local only, not public)</p><pre class="src">theorem colour_variation (M ν T : ℝ) (f : ℝ → ℝ → ℝ) (hf : Continuous (Function.uncurry f))
+    (w : Field) (δ : Trial)
+    (hw : ∀ τ θ, w.val τ (θ + 2 * Real.pi) = -w.val τ θ)
+    (hδ : ∀ τ θ, δ.val τ (θ + 2 * Real.pi) = -δ.val τ θ)
+    (hT0 : ∀ θ, δ.val 0 θ = 0) (hTT : ∀ θ, δ.val T θ = 0) :
+    HasDerivAt (fun ε =&gt; colourAction M ν T f (w.toTrial.addSmul δ ε))
+      (-(1 / (2 * Real.pi)) * ∫ τ in (0:ℝ)..T, ∫ θ in (0:ℝ)..(2 * Real.pi),
+        (M * (w.dtt τ θ - ν ^ 2 * w.dxx τ θ) - f τ θ) * δ.val τ θ) 0</pre></div>
+<div class="card" id="c-colour_euler"><h4><code>colour_euler</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Analysis/Variation.lean</code>, line 934 (patterns root, local only, not public)</p><pre class="src">theorem colour_euler (M ν T : ℝ) (f : ℝ → ℝ → ℝ) (hf : Continuous (Function.uncurry f))
+    (w : Field) (hw : ∀ τ θ, w.val τ (θ + 2 * Real.pi) = -w.val τ θ)
+    (hstat : ∀ δ : Trial, (∀ τ θ, δ.val τ (θ + 2 * Real.pi) = -δ.val τ θ) →
+      (∀ θ, δ.val 0 θ = 0) → (∀ θ, δ.val T θ = 0) →
+      HasDerivAt (fun ε =&gt; colourAction M ν T f (w.toTrial.addSmul δ ε)) 0 0) :
+    ∀ τ ∈ Ioo 0 T, ∀ θ ∈ Ioo 0 (2 * Real.pi), M * (w.dtt τ θ - ν ^ 2 * w.dxx τ θ) = f τ θ</pre></div>
+<div class="card" id="c-harm"><h4><code>harm</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · copied byte for byte from the frozen core · <code>Patterns/Round2/SpaceColour.lean</code>, line 34 (patterns root, local only, not public)</p><pre class="src">def harm (ε : ℝ) (b : ℤ) : ℝ := (b : ℝ) + ε</pre></div>
+<div class="card" id="c-readJ"><h4><code>readJ</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · <code>Patterns/Round2/SpaceColour.lean</code>, line 37 (patterns root, local only, not public)</p><pre class="src">def readJ (ε : ℝ) (S : Finset ℤ) (n : ℤ → ℝ) : ℝ := ∑ b ∈ S, harm ε b * n b</pre></div>
+<div class="card" id="c-readE"><h4><code>readE</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · <code>Patterns/Round2/SpaceColour.lean</code>, line 40 (patterns root, local only, not public)</p><pre class="src">def readE (ε : ℝ) (S : Finset ℤ) (n : ℤ → ℝ) : ℝ := ∑ b ∈ S, |harm ε b| * n b</pre></div>
+<div class="card" id="c-Wave"><h4><code>Wave</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · <code>Patterns/Round2/SpaceColour.lean</code>, line 43 (patterns root, local only, not public)</p><pre class="src">def Wave (ε : ℝ) (S : Finset ℤ) (n : ℤ → ℝ) : Prop := ∀ b ∈ S, 0 ≤ n b ∧ harm ε b ≠ 0</pre></div>
+<div class="card" id="c-ColourTargets"><h4><code>ColourTargets</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · <code>Patterns/Round2/SpaceColour.lean</code>, line 46 (patterns root, local only, not public)</p><pre class="src">structure ColourTargets (ε : ℝ) : Prop where
+  bound : ∀ S n, Wave ε S n → |readJ ε S n| ≤ readE ε S n
+  reversal : ∃ ρ : ℤ → ℤ, Function.Involutive ρ ∧ ∀ b, harm ε (ρ b) = -harm ε b
+  signs : ∀ j : ℝ, ∃ S n, Wave ε S n ∧ readJ ε S n = j
+  occupiedZero : ∃ S n, Wave ε S n ∧ readJ ε S n = 0 ∧ 0 &lt; readE ε S n</pre></div>
+<div class="card" id="c-select_form_colour"><h4><code>select_form_colour</code></h4><p class="gl">theorem · <span class="pill pl">PLACED, NOT PUBLIC</span> · frozen (plan/FROZEN.json), placed by LEAN-WRITER-2, verified; witnessed (WITNESS-ROUND2); no independent review of the placed file yet; plan/FROZEN.json row of c6 (i) · <code>Patterns/Round2/SpaceColour.lean</code>, line 160 (patterns root, local only, not public)</p><pre class="src">theorem select_form_colour :
+    (∀ ε : ℝ, (∃ k : ℤ, 2 * ε = k) → ColourTargets ε) ∧
+    (∀ ε s : ℝ, s ≠ 0 → ((∃ k : ℤ, (0 : ℝ) = ((k : ℝ) - ε) * s) ↔ ∃ k : ℤ, ε = k)) ∧
+    (∀ ε ε&#x27; : ℝ, Set.range (harm ε) = Set.range (harm ε&#x27;) ↔ ∃ k : ℤ, ε&#x27; - ε = k)</pre></div>
+<div class="card" id="c-twisted_targets"><h4><code>twisted_targets</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · the derivation&#x27;s scratch Lean (DERIVE-COLOUR-C6, fixed), compiled, three standard axioms; checked (CHECK-COLOUR-C6) · <a class="wc" href="../../docs/space-colour/derive/scripts/fix/DeriveColourC6.lean"><code>docs/space-colour/derive/scripts/fix/DeriveColourC6.lean</code></a>, line 247 (index repository, working copy)</p><pre class="src">theorem twisted_targets : ColourTargets (1/2)</pre></div>
+<div class="card" id="c-periodic_targets"><h4><code>periodic_targets</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · the derivation&#x27;s scratch Lean (DERIVE-COLOUR-C6, fixed), compiled, three standard axioms; checked (CHECK-COLOUR-C6) · <a class="wc" href="../../docs/space-colour/derive/scripts/fix/DeriveColourC6.lean"><code>docs/space-colour/derive/scripts/fix/DeriveColourC6.lean</code></a>, line 250 (index repository, working copy)</p><pre class="src">theorem periodic_targets : ColourTargets 0</pre></div>
+<div class="card" id="c-twisted_zero_fails"><h4><code>twisted_zero_fails</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · the derivation&#x27;s scratch Lean (DERIVE-COLOUR-C6, fixed), compiled, three standard axioms; checked (CHECK-COLOUR-C6) · <a class="wc" href="../../docs/space-colour/derive/scripts/fix/DeriveColourC6.lean"><code>docs/space-colour/derive/scripts/fix/DeriveColourC6.lean</code></a>, line 254 (index repository, working copy)</p><pre class="src">theorem twisted_zero_fails (s : ℝ) (hs : s ≠ 0) : ¬ ∃ k : ℤ, (0 : ℝ) = ((k : ℝ) - 1/2) * s</pre></div>
+<div class="card" id="c-twisted_ne_periodic"><h4><code>twisted_ne_periodic</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · the derivation&#x27;s scratch Lean (DERIVE-COLOUR-C6, fixed), compiled, three standard axioms; checked (CHECK-COLOUR-C6) · <a class="wc" href="../../docs/space-colour/derive/scripts/fix/DeriveColourC6.lean"><code>docs/space-colour/derive/scripts/fix/DeriveColourC6.lean</code></a>, line 262 (index repository, working copy)</p><pre class="src">theorem twisted_ne_periodic : Set.range (harm 0) ≠ Set.range (harm (1/2))</pre></div>
+<h3 id="cg-32">Point 3.2 · The spectrum</h3>
+<div class="card" id="c-harmonic_twisted_iff"><h4><code>harmonic_twisted_iff</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Analysis/Colour.lean</code>, line 82 (patterns root, local only, not public)</p><pre class="src">theorem harmonic_twisted_iff (m : ℝ) :
+    (∀ θ : ℝ, Complex.exp (((m * (θ + 2 * π) : ℝ) : ℂ) * I) =
+      -Complex.exp (((m * θ : ℝ) : ℂ) * I)) ↔ ∃ k : ℤ, m = k + 1 / 2</pre></div>
+<div class="card" id="c-twisted_to_periodic"><h4><code>twisted_to_periodic</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Analysis/Colour.lean</code>, line 65 (patterns root, local only, not public)</p><pre class="src">theorem twisted_to_periodic (w : ℝ → ℂ) (hw : ∀ θ, w (θ + 2 * π) = -w θ) :
+    (∀ θ, Complex.exp (-(((θ + 2 * π) / 2 : ℝ) : ℂ) * I) * w (θ + 2 * π) =
+      Complex.exp (-((θ / 2 : ℝ) : ℂ) * I) * w θ) ∧
+    (∀ θ, ‖Complex.exp (-((θ / 2 : ℝ) : ℂ) * I) * w θ‖ = ‖w θ‖) ∧
+    (∀ θ, Complex.exp (((θ / 2 : ℝ) : ℂ) * I) * (Complex.exp (-((θ / 2 : ℝ) : ℂ) * I) * w θ) =
+      w θ)</pre></div>
+<div class="card" id="c-twisted_spectrum"><h4><code>twisted_spectrum</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Analysis/Spectra.lean</code>, line 323 (patterns root, local only, not public)</p><pre class="src">theorem twisted_spectrum {φ φ&#x27; : ℝ → ℝ} {lam : ℝ}
+    (hφ : ∀ x, HasDerivAt φ (φ&#x27; x) x) (hφ&#x27; : ∀ x, HasDerivAt φ&#x27; (-lam * φ x) x)
+    (htw : ∀ x, φ (x + 2 * π) = -φ x) (hne : ∃ x, φ x ≠ 0) :
+    ∃ n : ℕ, lam = ((n:ℝ) + 1 / 2) ^ 2 ∧
+      ∀ x, φ x = φ 0 * cos (((n:ℝ) + 1 / 2) * x) + φ&#x27; 0 / ((n:ℝ) + 1 / 2) *
+        sin (((n:ℝ) + 1 / 2) * x)</pre></div>
+<div class="card" id="c-harmonic_frequency"><h4><code>harmonic_frequency</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Analysis/Colour.lean</code>, line 113 (patterns root, local only, not public)</p><pre class="src">theorem harmonic_frequency (m ω ν : ℝ) (hω : 0 ≤ ω) (hν : 0 ≤ ν) :
+    ω ^ 2 = ν ^ 2 * m ^ 2 ↔ ω = ν * |m|</pre></div>
+<div class="card" id="c-colour_lowest"><h4><code>colour_lowest</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review; listed here by SERIES-ALIGN-6 · <code>internal-wave-speed/InternalWaveSpeed/WholeEnergy.lean</code>, line 107 (patterns root, local only, not public)</p><pre class="src">theorem colour_lowest (k : ℤ) : (1 / 2 : ℝ) ≤ (Mode.colour k).factor</pre></div>
+<div class="card" id="c-twisted_reconstruction"><h4><code>twisted_reconstruction</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Analysis/Colour.lean</code>, line 164 (patterns root, local only, not public)</p><pre class="src">theorem twisted_reconstruction {ν : ℝ} (hν : 0 &lt; ν) (x : TwistedData) :
+    synthTwisted ν (directedCoefficients ν x) = (x.w, x.p)</pre></div>
+<div class="card" id="c-free_evolution_isometry"><h4><code>free_evolution_isometry</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Analysis/Colour.lean</code>, line 264 (patterns root, local only, not public)</p><pre class="src">theorem free_evolution_isometry (τ : ℝ) (a b : ℤ → ℂ) (k : ℤ) :
+    M * om ν k ^ 2 * ‖Complex.exp (-((om ν k * τ : ℝ) : ℂ) * I) * a k -
+      Complex.exp (-((om ν k * τ : ℝ) : ℂ) * I) * b k‖ ^ 2 = M * om ν k ^ 2 * ‖a k - b k‖ ^ 2</pre></div>
+<div class="card" id="c-wave_twisted"><h4><code>wave_twisted</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · the up quark&#x27;s colour Lemma (a case file; quark-up c1 moves it to this document&#x27;s general file); no independent review · <code>quarks/Quarks/Up/Colour.lean</code>, line 633 (patterns root, local only, not public)</p><pre class="src">theorem wave_twisted (ν : ℝ) (S : Finset ℤ) (a : ℤ → ℂ) (τ θ : ℝ) :
+    wave ν S a τ (θ + 2 * π) = -wave ν S a τ θ ∧ vel ν S a τ (θ + 2 * π) = -vel ν S a τ θ ∧
+      slope ν S a τ (θ + 2 * π) = -slope ν S a τ θ</pre></div>
+<div class="card" id="c-free_equation"><h4><code>free_equation</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · the up quark&#x27;s colour Lemma (a case file; quark-up c1 moves it to this document&#x27;s general file); no independent review · <code>quarks/Quarks/Up/Colour.lean</code>, line 642 (patterns root, local only, not public)</p><pre class="src">theorem free_equation (ν : ℝ) (S : Finset ℤ) (a : ℤ → ℂ) (τ θ : ℝ) :
+    HasDerivAt (fun t =&gt; vel ν S a t θ) (ν ^ 2 * loopFn S (curvC ν τ a) θ) τ ∧
+      HasDerivAt (fun y =&gt; slope ν S a τ y) (loopFn S (curvC ν τ a) θ) θ</pre></div>
+<h3 id="cg-33">Point 3.3 · The readings and the cone</h3>
+<div class="card" id="c-colour_wave_cone"><h4><code>colour_wave_cone</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · Codex draft of General Batch 2, checked (CHECK-DRAFT-GENERAL-BATCH-2), its corrections applied (FIX-DRAFTS-5); not frozen · <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>docs/general-batch-2/codex_draft/GeneralBatch2.lean</code></a>, line 317 (index repository, working copy)</p><pre class="src">theorem colour_wave_cone (M ν : ℝ) (hM : 0 &lt; M) (hν : 0 &lt; ν) :
+    (∀ (w p : ℝ → ℝ) (_hw : ContDiff ℝ 1 w) (_hp : Continuous p)
+      (_hwT : Function.Antiperiodic w (2 * π)) (_hpT : Function.Antiperiodic p (2 * π)),
+      SliceLaws M ν w p) ∧
+    (∀ (E J : ℝ) (_cone : ν * |J| ≤ E), ∃ a, Realization M ν E J a)</pre></div>
+<div class="card" id="c-colour_cone"><h4><code>colour_cone</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Finite/Algebra.lean</code>, line 324 (patterns root, local only, not public)</p><pre class="src">theorem colour_cone (ν e j : ℝ) (hn : 0 &lt; ν) :
+    (∃ ep em : ℝ, 0 ≤ ep ∧ 0 ≤ em ∧ ep+em=e ∧ ep-em=ν*j) ↔
+    ν*|j| ≤ e</pre></div>
+<div class="card" id="c-colour_directional_unique"><h4><code>colour_directional_unique</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Finite/Algebra.lean</code>, line 338 (patterns root, local only, not public)</p><pre class="src">theorem colour_directional_unique (ν e j ep em : ℝ) (hn : 0 &lt; ν)
+    (hs : ep + em = e) (hd : ep - em = ν * j) :
+    ep = (e + ν*j)/2 ∧ em = (e - ν*j)/2</pre></div>
+<div class="card" id="c-directional_sums"><h4><code>directional_sums</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Analysis/Colour.lean</code>, line 245 (patterns root, local only, not public)</p><pre class="src">theorem directional_sums (hM : 0 ≤ M) (x : FEModes ν M) :
+    energy x = energyPlus x + energyMinus x ∧ ν * reading x = energyPlus x - energyMinus x</pre></div>
+<div class="card" id="c-directional_bound_fe"><h4><code>directional_bound_fe</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · the up quark&#x27;s colour Lemma (a case file; quark-up c1 moves it to this document&#x27;s general file); no independent review · <code>quarks/Quarks/Up/Colour.lean</code>, line 1092 (patterns root, local only, not public)</p><pre class="src">theorem directional_bound_fe (M ν : ℝ) (hM : 0 ≤ M) (hν : 0 ≤ ν)
+    (x : Patterns.Analysis.Colour.FEModes ν M) :
+    ν * |Patterns.Analysis.Colour.reading x| ≤ Patterns.Analysis.Colour.energy x</pre></div>
+<div class="card" id="c-cone_realized"><h4><code>cone_realized</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · the up quark&#x27;s colour Lemma (a case file; quark-up c1 moves it to this document&#x27;s general file); no independent review · <code>quarks/Quarks/Up/Colour.lean</code>, line 341 (patterns root, local only, not public)</p><pre class="src">theorem cone_realized (M ν : ℝ) (hM : 0 &lt; M) (hν : 0 &lt; ν) (E J : ℝ) (h : ν * |J| ≤ E) :
+    ∃ a : ℤ → ℂ, waveE M ν {0, -1} a = E ∧ waveJ M ν {0, -1} a = J</pre></div>
+<div class="card" id="c-occupied_zero_band"><h4><code>occupied_zero_band</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · the up quark&#x27;s colour Lemma (a case file; quark-up c1 moves it to this document&#x27;s general file); no independent review · <code>quarks/Quarks/Up/Colour.lean</code>, line 1114 (patterns root, local only, not public)</p><pre class="src">theorem occupied_zero_band (M ν : ℝ) (b : ℤ) (z : ℂ) :
+    waveJ M ν {b, reflectBand b} (fun k =&gt; if k = b ∨ k = reflectBand b then z else 0) = 0 ∧
+      waveE M ν {b, reflectBand b} (fun k =&gt; if k = b ∨ k = reflectBand b then z else 0) =
+        2 * lineE M ν b z</pre></div>
+<div class="card" id="c-loop_readings"><h4><code>loop_readings</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · the up quark&#x27;s colour Lemma (a case file; quark-up c1 moves it to this document&#x27;s general file); no independent review; rests on the provisional pilot closure colour_fibre_function_space_goal_closed (re-audit owed) · <code>quarks/Quarks/Up/Colour.lean</code>, line 919 (patterns root, local only, not public)</p><pre class="src">theorem loop_readings (M ν : ℝ) (hν : 0 &lt; ν) (S : Finset ℤ) (a : ℤ → ℂ) (τ : ℝ) :
+    loopEnergy M ν S a τ = waveE M ν S a ∧ loopReading M ν S a τ = waveJ M ν S a ∧
+      loopPlus M ν S a τ = ∑ b ∈ S.filter (fun b =&gt; 0 ≤ b), lineE M ν b (a b) ∧
+      loopMinus M ν S a τ = ∑ b ∈ S.filter (fun b =&gt; ¬ 0 ≤ b), lineE M ν b (a b)</pre></div>
+<div class="card" id="c-colour_examples"><h4><code>colour_examples</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Finite/Algebra.lean</code>, line 409 (patterns root, local only, not public)</p><pre class="src">theorem colour_examples :
+    ((1:ℚ)/4 + 1/4 = 1/2 ∧ ((1:ℚ)/4 - 1/4) / 2 = 0) ∧
+    ((3:ℚ)/4 + 1/4 = 1 ∧ ((3:ℚ)/4 - 1/4) / 2 = 1/4) ∧
+    ((1:ℚ)/4 + 3/4 = 1 ∧ ((1:ℚ)/4 - 3/4) / 2 = -1/4) ∧
+    ((1:ℚ) - 2 * (3/4)) / 2 = -1/4 ∧ ¬ ((2:ℚ) * |(3:ℚ)/4| ≤ 1)</pre></div>
+<h3 id="cg-34">Point 3.4 · What is kept</h3>
+<div class="card" id="c-colour_energy_power"><h4><code>colour_energy_power</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Analysis/Variation.lean</code>, line 982 (patterns root, local only, not public)</p><pre class="src">theorem colour_energy_power (M ν : ℝ) (f : ℝ → ℝ → ℝ) (w : Field)
+    (hw : ∀ τ θ, w.val τ (θ + 2 * Real.pi) = -w.val τ θ)
+    (heq : ∀ τ θ, M * (w.dtt τ θ - ν ^ 2 * w.dxx τ θ) = f τ θ) (τ : ℝ) :
+    HasDerivAt (colourEnergy M ν w.toTrial)
+      (1 / (2 * Real.pi) * ∫ θ in (0:ℝ)..(2 * Real.pi), f τ θ * w.dt τ θ) τ</pre></div>
+<div class="card" id="c-colour_J_power"><h4><code>colour_J_power</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Analysis/Variation.lean</code>, line 1050 (patterns root, local only, not public)</p><pre class="src">theorem colour_J_power (M ν : ℝ) (f : ℝ → ℝ → ℝ) (w : Field)
+    (hw : ∀ τ θ, w.val τ (θ + 2 * Real.pi) = -w.val τ θ)
+    (heq : ∀ τ θ, M * (w.dtt τ θ - ν ^ 2 * w.dxx τ θ) = f τ θ) (τ : ℝ) :
+    HasDerivAt (colourJ M w.toTrial)
+      (-(1 / (2 * Real.pi) * ∫ θ in (0:ℝ)..(2 * Real.pi), f τ θ * w.dx τ θ)) τ</pre></div>
+<div class="card" id="c-persistence"><h4><code>persistence</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · the up quark&#x27;s colour Lemma (a case file; quark-up c1 moves it to this document&#x27;s general file); no independent review · <code>quarks/Quarks/Up/Colour.lean</code>, line 296 (patterns root, local only, not public)</p><pre class="src">theorem persistence (M ν τ : ℝ) (S : Finset ℤ) (a : ℤ → ℂ) :
+    waveE M ν S (evolve ν τ a) = waveE M ν S a ∧ waveJ M ν S (evolve ν τ a) = waveJ M ν S a ∧
+      (∀ b, lineE M ν b (evolve ν τ a b) = lineE M ν b (a b) ∧
+        lineJ M ν b (evolve ν τ a b) = lineJ M ν b (a b))</pre></div>
+<div class="card" id="c-opposite_drives_power"><h4><code>opposite_drives_power</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Analysis/Colour.lean</code>, line 692 (patterns root, local only, not public)</p><pre class="src">theorem opposite_drives_power (M F₀ : ℝ) (hM : M ≠ 0) (p wθ : ℝ → ℝ) :
+    1 / (2 * π) * (∫ θ in (0:ℝ)..(2 * π), (F₀ * wθ θ) * p θ) -
+      1 / (2 * π) * (∫ θ in (0:ℝ)..(2 * π), (-F₀ * wθ θ) * p θ) =
+      -2 * F₀ * (-M * (1 / (2 * π) * ∫ θ in (0:ℝ)..(2 * π), p θ * wθ θ)) / M</pre></div>
+<div class="card" id="c-collapse_keeps_of_conservation"><h4><code>collapse_keeps_of_conservation</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review; held by object-collapse · <code>collapse/collapse-from-observation/CollapseFromObservation/ConservationAxiom.lean</code>, line 90 (patterns root, local only, not public)</p><pre class="src">theorem collapse_keeps_of_conservation (passes : Fin n → Prop)
+    (Occurs : (Fin n → ℂ) → (Fin n → ℂ) → Prop) (Conserved : (Fin n → ℝ) → Prop)
+    (hax : Conservation Occurs Conserved) (b : Fin n → ℂ) (hocc : RollsOccurAt passes Occurs b)
+    {q : Fin n → ℝ} (hq : Conserved q) (c : Fin n → ℂ) (hc : Roll passes b c) :
+    wtotal q c = wtotal q b</pre></div>
+<h3 id="cg-35">Point 3.5 · Colour, by its definition</h3>
+<div class="card" id="c-alternating_three_count"><h4><code>alternating_three_count</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review; CL4&#x27;s arithmetic, on the comparison premises (IMPORT) · <code>Patterns/Finite/Algebra.lean</code>, line 514 (patterns root, local only, not public)</p><pre class="src">theorem alternating_three_count (d : ℕ) :
+    0 &lt; Nat.choose d 3 ↔ 3 ≤ d</pre></div>
+<div class="card" id="c-empty_signal"><h4><code>empty_signal</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review; CL5: the free loop emits nothing (the fixture&#x27;s definition) · <code>Patterns/Analysis/Receivers.lean</code>, line 459 (patterns root, local only, not public)</p><pre class="src">theorem empty_signal {Z : Type*} [MeasurableSpace Z] (μZ : Measure Z) (rprod B Psurv acc eff Ri : Z → ℝ)
+    (h : ∀ ζ, rprod ζ = 0) (X : ℝ) :
+    X * ∫ ζ, rprod ζ * B ζ * Psurv ζ * acc ζ * eff ζ * Ri ζ ∂μZ = 0</pre></div>
+<h3 id="cg-36">Point 3.6 · One reading, any number of lines</h3>
+<div class="card" id="c-colour_fibre"><h4><code>colour_fibre</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Analysis/Colour.lean</code>, line 338 (patterns root, local only, not public)</p><pre class="src">theorem colour_fibre (hν : 0 &lt; ν) (hM : 0 &lt; M) (e j : ℝ) :
+    {x : FEModes ν M | energy x = e ∧ reading x = j} =
+      directionalAllocations ν M ((e + ν * j) / 2) ((e - ν * j) / 2)</pre></div>
+<div class="card" id="c-direction_vector"><h4><code>direction_vector</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Analysis/Colour.lean</code>, line 285 (patterns root, local only, not public)</p><pre class="src">lemma direction_vector (hν : 0 &lt; ν) (hM : 0 &lt; M) (x : FEModes ν M) (P : ℤ → Prop)
+    [DecidablePred P] (k₀ : ℤ) (hk₀ : P k₀) (S : ℝ)
+    (hS : HasSum (fun k =&gt; if P k then M * om ν k ^ 2 * ‖x.a k‖ ^ 2 else 0) S) :
+    ∃ z : ℤ → ℂ, (∀ k, ¬ P k → z k = 0) ∧ HasSum (fun k =&gt; ‖z k‖ ^ 2) 1 ∧
+      ∀ k, P k → x.a k = (Real.sqrt S : ℂ) * z k / ((Real.sqrt M * om ν k : ℝ) : ℂ)</pre></div>
+<div class="card" id="c-colour_fixed_action"><h4><code>colour_fixed_action</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Analysis/Colour.lean</code>, line 422 (patterns root, local only, not public)</p><pre class="src">theorem colour_fixed_action (hν : 0 &lt; ν) (hM : 0 &lt; M) (I e j : ℝ) (hI : 0 &lt; I) :
+    (∃ x : FEModes ν M, action x = I ∧ energy x = e ∧ reading x = j) ↔
+      ν * I / 2 ≤ e ∧ ν * |j| ≤ e</pre></div>
+<div class="card" id="c-colour_fixed_action_floor"><h4><code>colour_fixed_action_floor</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Finite/Algebra.lean</code>, line 345 (patterns root, local only, not public)</p><pre class="src">theorem colour_fixed_action_floor {ι : Type*} (S : Finset ι) (m x : ι → ℝ) (ν : ℝ)
+    (hn : 0 &lt; ν) (hm : ∀ i ∈ S, 1/2 ≤ |m i|) (hx : ∀ i ∈ S, 0 ≤ x i) :
+    ν * (∑ i ∈ S, x i) / 2 ≤ ν * ∑ i ∈ S, |m i| * x i</pre></div>
+<div class="card" id="c-colour_two_band_realization"><h4><code>colour_two_band_realization</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Finite/Algebra.lean</code>, line 359 (patterns root, local only, not public)</p><pre class="src">theorem colour_two_band_realization (ν I E j : ℝ) (hn : 0 &lt; ν) (hI : 0 &lt; I)
+    (hE : ν * I / 2 ≤ E) (hj : ν * |j| ≤ E) :
+    ∃ a : ℝ, 1/2 ≤ a ∧ (∃ k : ℤ, a = k + 1/2) ∧
+      ∃ xpa xma xpb xmb : ℝ, 0 ≤ xpa ∧ 0 ≤ xma ∧ 0 ≤ xpb ∧ 0 ≤ xmb ∧
+        xpa + xma + xpb + xmb = I ∧
+        ν * (a * (xpa + xma) + (a + 1) * (xpb + xmb)) = E ∧
+        a * (xpa - xma) + (a + 1) * (xpb - xmb) = j</pre></div>
+<div class="card" id="c-band_signed_action"><h4><code>band_signed_action</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Finite/Algebra.lean</code>, line 446 (patterns root, local only, not public)</p><pre class="src">theorem band_signed_action (ν t : ℝ) (hn : 0 &lt; ν) :
+    (ν * max t 0 - ν * max (-t) 0) / ν = t ∧ 0 ≤ ν * max t 0 ∧ 0 ≤ ν * max (-t) 0</pre></div>
+<div class="card" id="c-line_count_iff"><h4><code>line_count_iff</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · Codex draft of General Batch 2, checked (CHECK-DRAFT-GENERAL-BATCH-2), its corrections applied (FIX-DRAFTS-5); not frozen · <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>docs/general-batch-2/codex_draft/GeneralBatch2.lean</code></a>, line 513 (index repository, working copy)</p><pre class="src">theorem line_count_iff {ν M : ℝ} (hν : 0 &lt; ν) (hM : 0 &lt; M) (e j : ℝ) (k : ℕ) :
+    (∃ x : FEModes ν M, energy x = e ∧ reading x = j ∧ HasOccupiedLines x k) ↔
+    (e = 0 ∧ j = 0 ∧ k = 0) ∨
+    (0 &lt; e ∧ ν * |j| ≤ e ∧ (if e = ν * |j| then 1 else 2) ≤ k)</pre></div>
+<div class="card" id="c-lines_free_at_reading"><h4><code>lines_free_at_reading</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · Codex draft of General Batch 2, checked (CHECK-DRAFT-GENERAL-BATCH-2), its corrections applied (FIX-DRAFTS-5); not frozen · <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>docs/general-batch-2/codex_draft/GeneralBatch2.lean</code></a>, line 458 (index repository, working copy)</p><pre class="src">theorem lines_free_at_reading {ν M e j : ℝ} (hν : 0 &lt; ν) (hM : 0 &lt; M) (he : 0 &lt; e)
+    (hadm : ν * |j| ≤ e) (k : ℕ) (hk : (if e = ν * |j| then 1 else 2) ≤ k) :
+    ∃ x : FEModes ν M, energy x = e ∧ reading x = j ∧ HasOccupiedLines x k</pre></div>
+<div class="card" id="c-three_harmonics"><h4><code>three_harmonics</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Finite/Algebra.lean</code>, line 421 (patterns root, local only, not public)</p><pre class="src">theorem three_harmonics :
+    let ms : Fin 3 → ℚ := ![1/2, 3/2, 5/2]
+    let a2 : Fin 3 → ℚ := fun i =&gt; 1 / (24 * ms i ^ 2)
+    let Em : Fin 3 → ℚ := fun i =&gt; (2 * ms i) ^ 2 * a2 i
+    let Jm : Fin 3 → ℚ := fun i =&gt; (2 * ms i) * ms i * a2 i
+    (∀ i, Em i = 1/6) ∧ (∀ i, Jm i = 1/12) ∧ ∑ i, Em i = 1/2 ∧ ∑ i, Jm i = 1/4 ∧
+      (∀ i, Jm i / ((1:ℚ) * 2 / 8) = 1/3)</pre></div>
+<div class="card" id="c-k_harmonics"><h4><code>k_harmonics</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Finite/Algebra.lean</code>, line 438 (patterns root, local only, not public)</p><pre class="src">theorem k_harmonics (k : ℕ) (hk : 0 &lt; k) :
+    (∑ _i : Fin k, (1:ℚ) / (2 * k)) = 1/2 ∧ (∑ _i : Fin k, ((1:ℚ) / (2 * k)) / 2) = 1/4</pre></div>
+<div class="card" id="c-k_line_wave"><h4><code>k_line_wave</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · the up quark&#x27;s colour Lemma (a case file; quark-up c1 moves it to this document&#x27;s general file); no independent review · <code>quarks/Quarks/Up/Colour.lean</code>, line 1168 (patterns root, local only, not public)</p><pre class="src">theorem k_line_wave (k : ℕ) (hk : 0 &lt; k) :
+    (∀ b ∈ kLines k, lineE 1 2 b (kLine k b) = 1 / (2 * k) ∧ lineJ 1 2 b (kLine k b) = 1 / (4 * k) ∧
+        lineJ 1 2 b (kLine k b) / trialUnit 1 2 = 1 / k) ∧
+      waveE 1 2 (kLines k) (kLine k) = 1 / 2 ∧ waveJ 1 2 (kLines k) (kLine k) = 1 / 4 ∧
+      waveJ 1 2 (kLines k) (kLine k) / trialUnit 1 2 = 1</pre></div>
+<h3 id="cg-37">Point 3.7 · The reversal</h3>
+<div class="card" id="c-reflection"><h4><code>reflection</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · the up quark&#x27;s colour Lemma (a case file; quark-up c1 moves it to this document&#x27;s general file); no independent review · <code>quarks/Quarks/Up/Colour.lean</code>, line 957 (patterns root, local only, not public)</p><pre class="src">theorem reflection (M ν : ℝ) (S : Finset ℤ) (a : ℤ → ℂ) :
+    waveJ M ν (S.image reflectBand) (reflectCoeff a) = -waveJ M ν S a ∧
+      waveE M ν (S.image reflectBand) (reflectCoeff a) = waveE M ν S a ∧
+      reflectCoeff (reflectCoeff a) = a ∧ (S.image reflectBand).image reflectBand = S</pre></div>
+<div class="card" id="c-wave_reflect"><h4><code>wave_reflect</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · the up quark&#x27;s colour Lemma (a case file; quark-up c1 moves it to this document&#x27;s general file); no independent review · <code>quarks/Quarks/Up/Colour.lean</code>, line 1293 (patterns root, local only, not public)</p><pre class="src">theorem wave_reflect (M ν : ℝ) (S : Finset ℤ) (a : ℤ → ℂ) (τ θ : ℝ) :
+    wave ν (S.image reflectBand) (reflectCoeff a) τ θ = wave ν S a τ (-θ) ∧
+      vel ν (S.image reflectBand) (reflectCoeff a) τ θ = vel ν S a τ (-θ) ∧
+      slope ν (S.image reflectBand) (reflectCoeff a) τ θ = -slope ν S a τ (-θ) ∧
+      loopPlus M ν (S.image reflectBand) (reflectCoeff a) τ = loopMinus M ν S a τ ∧
+      loopMinus M ν (S.image reflectBand) (reflectCoeff a) τ = loopPlus M ν S a τ</pre></div>
+<div class="card" id="c-self_conjugate_pair"><h4><code>self_conjugate_pair</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · the up quark&#x27;s colour Lemma (a case file; quark-up c1 moves it to this document&#x27;s general file); no independent review · <code>quarks/Quarks/Up/Colour.lean</code>, line 417 (patterns root, local only, not public)</p><pre class="src">theorem self_conjugate_pair (a : ℤ → ℂ) (ha : ∀ b, b ≠ 0 → b ≠ -1 → a b = 0) :
+    reflectCoeff a = a ↔ a 0 = a (-1)</pre></div>
+<div class="card" id="c-neutral_pair_symmetric"><h4><code>neutral_pair_symmetric</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · the up quark&#x27;s colour Lemma (a case file; quark-up c1 moves it to this document&#x27;s general file); no independent review · <code>quarks/Quarks/Up/Colour.lean</code>, line 1319 (patterns root, local only, not public)</p><pre class="src">theorem neutral_pair_symmetric (ν τ θ : ℝ) :
+    wave ν {0, -1} neutralPair τ (-θ) = wave ν {0, -1} neutralPair τ θ</pre></div>
+<h3 id="cg-38">Point 3.8 · The cycles, their lattices, and the turn</h3>
+<div class="card" id="c-colour_circuit_returns_neg"><h4><code>colour_circuit_returns_neg</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean</code>, line 132 (patterns root, local only, not public)</p><pre class="src">theorem colour_circuit_returns_neg (S : Finset ℤ) (c : ℤ → ℂ) :
+    (fun j =&gt; orbit (translationRates S) (onBands S c) (2 * π) j) = (-1 : ℂ) • onBands S c</pre></div>
+<div class="card" id="c-colour_double_circuit_returns"><h4><code>colour_double_circuit_returns</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean</code>, line 138 (patterns root, local only, not public)</p><pre class="src">theorem colour_double_circuit_returns (S : Finset ℤ) (c : ℤ → ℂ) :
+    (fun j =&gt; orbit (translationRates S) (onBands S c) (4 * π) j) = onBands S c</pre></div>
+<div class="card" id="c-colour_cycle_actions"><h4><code>colour_cycle_actions</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean</code>, line 163 (patterns root, local only, not public)</p><pre class="src">theorem colour_cycle_actions {ν : ℝ} (hν : ν ≠ 0) (S : Finset ℤ) (c : ℤ → ℂ) :
+    (∫ t in (0 : ℝ)..(2 * π), orbitOneForm (translationRates S) (onBands S c) t) =
+        2 * π * colourJ S c ∧
+    (∫ t in (0 : ℝ)..(4 * π), orbitOneForm (translationRates S) (onBands S c) t) =
+        2 * π * (2 * colourJ S c) ∧
+    (∫ t in (0 : ℝ)..(2 * π), orbitOneForm commonRates (onBands S c) t) =
+        2 * π * colourI S c ∧
+    (∫ t in (0 : ℝ)..(4 * π / ν), orbitOneForm (timeRates ν S) (onBands S c) t) =
+        2 * π * (2 * colourE ν S c / ν)</pre></div>
+<div class="card" id="c-colour_closings"><h4><code>colour_closings</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean</code>, line 218 (patterns root, local only, not public)</p><pre class="src">theorem colour_closings {s ν : ℝ} (hs : s ≠ 0) (hν : ν ≠ 0) (S : Finset ℤ) (c : ℤ → ℂ)
+    {R₁ R₂ R₃ R₄ : TripRoutes}
+    (h₁ : TripPhaseReturn s
+      (∫ t in (0 : ℝ)..(2 * π), orbitOneForm (translationRates S) (onBands S c) t) (-1) R₁)
+    (h₂ : TripPhase s
+      (∫ t in (0 : ℝ)..(4 * π), orbitOneForm (translationRates S) (onBands S c) t) R₂)
+    (h₃ : TripPhase s (∫ t in (0 : ℝ)..(2 * π), orbitOneForm commonRates (onBands S c) t) R₃)
+    (h₄ : TripPhase s
+      (∫ t in (0 : ℝ)..(4 * π / ν), orbitOneForm (timeRates ν S) (onBands S c) t) R₄) :
+    (R₁.WaveExists ↔ ∃ n : ℤ, colourJ S c = (n + 1 / 2) * s) ∧
+    (R₂.WaveExists ↔ ∃ n : ℤ, 2 * colourJ S c = n * s) ∧
+    (R₃.WaveExists ↔ ∃ n : ℤ, colourI S c = n * s) ∧
+    (R₄.WaveExists ↔ ∃ n : ℤ, 2 * colourE ν S c / ν = n * s)</pre></div>
+<div class="card" id="c-circuit_closing_excludes_zero"><h4><code>circuit_closing_excludes_zero</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean</code>, line 258 (patterns root, local only, not public)</p><pre class="src">theorem circuit_closing_excludes_zero {s : ℝ} (hs : s ≠ 0) :
+    ¬ ∃ n : ℤ, (0 : ℝ) = (n + 1 / 2) * s</pre></div>
+<div class="card" id="c-circuit_closing_imp_double"><h4><code>circuit_closing_imp_double</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean</code>, line 252 (patterns root, local only, not public)</p><pre class="src">theorem circuit_closing_imp_double {J s : ℝ} (h : ∃ n : ℤ, J = (n + 1 / 2) * s) :
+    ∃ n : ℤ, 2 * J = n * s</pre></div>
+<div class="card" id="c-same_lattice_up_to_unit"><h4><code>same_lattice_up_to_unit</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean</code>, line 245 (patterns root, local only, not public)</p><pre class="src">theorem same_lattice_up_to_unit (J s : ℝ) :
+    (∃ n : ℤ, J = n * s) ↔ (∃ n : ℤ, 2 * J = n * (2 * s))</pre></div>
+<div class="card" id="c-lowest_band_readings"><h4><code>lowest_band_readings</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean</code>, line 271 (patterns root, local only, not public)</p><pre class="src">theorem lowest_band_readings {ν : ℝ} (hν : ν ≠ 0) {S : Finset ℤ} (hS : ∀ b ∈ S, b = 0)
+    (c : ℤ → ℂ) : colourI S c = 2 * colourJ S c ∧ 2 * colourE ν S c / ν = colourI S c</pre></div>
+<div class="card" id="c-leaf_reading"><h4><code>leaf_reading</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Analysis/Colour.lean</code>, line 606 (patterns root, local only, not public)</p><pre class="src">theorem leaf_reading (h I χ φ ϑ : ℝ) (hI : 0 ≤ I) :
+    ‖(Real.sqrt I : ℂ) * Complex.exp (-(χ : ℂ) * Complex.I) * (Real.cos (ϑ / 2) : ℂ)‖ ^ 2 +
+      ‖(Real.sqrt I : ℂ) * Complex.exp (-(χ : ℂ) * Complex.I) *
+        (Complex.exp (-(φ : ℂ) * Complex.I) * (Real.sin (ϑ / 2) : ℂ))‖ ^ 2 = I ∧
+    h * ‖(Real.sqrt I : ℂ) * Complex.exp (-(χ : ℂ) * Complex.I) * (Real.cos (ϑ / 2) : ℂ)‖ ^ 2 -
+      h * ‖(Real.sqrt I : ℂ) * Complex.exp (-(χ : ℂ) * Complex.I) *
+        (Complex.exp (-(φ : ℂ) * Complex.I) * (Real.sin (ϑ / 2) : ℂ))‖ ^ 2 = h * I * Real.cos ϑ</pre></div>
+<div class="card" id="c-leaf_reading_range"><h4><code>leaf_reading_range</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Analysis/Colour.lean</code>, line 627 (patterns root, local only, not public)</p><pre class="src">theorem leaf_reading_range {h I : ℝ} (hh : 0 &lt; h) (hI : 0 &lt; I) (j : ℝ) (hj : |j| ≤ h * I) :
+    ∃ ϑ ∈ Icc 0 π, h * I * Real.cos ϑ = j</pre></div>
+<div class="card" id="c-chart_return_iff"><h4><code>chart_return_iff</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Analysis/Colour.lean</code>, line 640 (patterns root, local only, not public)</p><pre class="src">theorem chart_return_iff (I s : ℝ) (hs : 0 &lt; s) :
+    Complex.exp (((2 * π * I / s : ℝ) : ℂ) * Complex.I) = 1 ↔ ∃ n : ℤ, I = n * s</pre></div>
+<div class="card" id="c-no_least_action"><h4><code>no_least_action</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Patterns/Analysis/Colour.lean</code>, line 654 (patterns root, local only, not public)</p><pre class="src">theorem no_least_action (x : FEModes ν M) (hx : 0 &lt; action x) :
+    ∃ y : FEModes ν M, 0 &lt; action y ∧ action y &lt; action x</pre></div>
+<div class="card" id="c-amplitude_scaling"><h4><code>amplitude_scaling</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · the up quark&#x27;s colour Lemma (a case file; quark-up c1 moves it to this document&#x27;s general file); no independent review · <code>quarks/Quarks/Up/Colour.lean</code>, line 1229 (patterns root, local only, not public)</p><pre class="src">theorem amplitude_scaling (M ν r : ℝ) (S : Finset ℤ) (a : ℤ → ℂ) :
+    waveE M ν S (fun b =&gt; (r : ℂ) * a b) = r ^ 2 * waveE M ν S a ∧
+      waveJ M ν S (fun b =&gt; (r : ℂ) * a b) = r ^ 2 * waveJ M ν S a ∧
+      waveAction M ν S (fun b =&gt; (r : ℂ) * a b) = r ^ 2 * waveAction M ν S a ∧
+      ∀ τ θ : ℝ, wave ν S (fun b =&gt; (r : ℂ) * a b) τ θ = r * wave ν S a τ θ</pre></div>
+<div class="card" id="c-no_least_action_lines"><h4><code>no_least_action_lines</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · the up quark&#x27;s colour Lemma (a case file; quark-up c1 moves it to this document&#x27;s general file); no independent review · <code>quarks/Quarks/Up/Colour.lean</code>, line 1254 (patterns root, local only, not public)</p><pre class="src">theorem no_least_action_lines (M ν : ℝ) (S : Finset ℤ) (a : ℤ → ℂ) (hI : 0 &lt; waveAction M ν S a)
+    (s : ℝ) (hs : 0 &lt; s) :
+    (∃ r : ℝ, 0 &lt; r ∧ waveAction M ν S (fun b =&gt; (r : ℂ) * a b) = s / 2 ∧
+        waveJ M ν S (fun b =&gt; (r : ℂ) * a b) = s / 2 / waveAction M ν S a * waveJ M ν S a) ∧
+      waveJ M ν S (fun b =&gt; ((1 / √2 : ℝ) : ℂ) * a b) / trialUnit M ν = waveJ M ν S a / trialUnit M ν / 2</pre></div>
+<div class="card" id="c-closed_cycle_lattice_loop"><h4><code>closed_cycle_lattice_loop</code></h4><p class="gl">theorem · <span class="pill pl">PLACED, NOT PUBLIC</span> · frozen (plan/FROZEN.json), placed by LEAN-WRITER-2, verified; witnessed (WITNESS-ROUND2); no independent review of the placed file yet; plan/FROZEN.json row of c6 (ii), general over every half-shift · <code>Patterns/Round2/SpaceColour.lean</code>, line 188 (patterns root, local only, not public)</p><pre class="src">theorem closed_cycle_lattice_loop (ε α β γ : ℝ) :
+    (∀ b : ℤ, (b : ℝ) + ε ≠ 0 → ∃ k : ℤ, α * ((b : ℝ) + ε) + β + γ * |(b : ℝ) + ε| = k) ↔
+    (∃ p : ℤ, α + γ = p) ∧ (∃ q : ℤ, α - γ = q) ∧
+      (∃ k : ℤ, β + ε * (α + γ) = k) ∧ (∃ k : ℤ, β + ε * (α - γ) = k)</pre></div>
+<div class="card" id="c-ColourTurn_goal"><h4><code>ColourTurn_goal</code></h4><p class="gl">definition · <span class="pill df">GOAL</span> · a statement of what is open, not a theorem · <code>collapse/collapse-from-observation/CollapseFromObservation/TripsTargets.lean</code>, line 61 (patterns root, local only, not public)</p><pre class="src">def ColourTurn_goal (s ν : ℝ) (colourTripMultiplier : Finset ℤ → (ℤ → ℂ) → ℂ) : Prop :=
+  (∀ S c, colourTripMultiplier S c =
+      Complex.exp (((2 * π * colourJ S c / s : ℝ) : ℂ) * Complex.I)) ∨
+  (∀ S c, colourTripMultiplier S c =
+      -Complex.exp (((2 * π * colourJ S c / s : ℝ) : ℂ) * Complex.I)) ∨
+  (∀ S c, colourTripMultiplier S c =
+      Complex.exp (((2 * π * (2 * colourJ S c) / s : ℝ) : ℂ) * Complex.I)) ∨
+  (∀ S c, colourTripMultiplier S c =
+      Complex.exp (((2 * π * colourI S c / s : ℝ) : ℂ) * Complex.I)) ∨
+  (∀ S c, colourTripMultiplier S c =
+      Complex.exp (((2 * π * (2 * colourE ν S c / ν) / s : ℝ) : ℂ) * Complex.I))</pre></div>
+<div class="card" id="c-rotation_point_form"><h4><code>rotation_point_form</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · the derivation&#x27;s scratch Lean (DERIVE-COLOUR-C6, fixed), compiled, three standard axioms; checked (CHECK-COLOUR-C6) · <a class="wc" href="../../docs/space-colour/derive/scripts/fix/DeriveColourC6.lean"><code>docs/space-colour/derive/scripts/fix/DeriveColourC6.lean</code></a>, line 89 (index repository, working copy)</p><pre class="src">theorem rotation_point_form (θ l : ℝ) :
+    (∀ x y : ℝ, (Real.cos θ * x - Real.sin θ * y, Real.sin θ * x + Real.cos θ * y) = (l * x, l * y))
+      ↔ Real.sin θ = 0 ∧ Real.cos θ = l</pre></div>
+<div class="card" id="c-continuous_unit_sign_const"><h4><code>continuous_unit_sign_const</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · the derivation&#x27;s scratch Lean (DERIVE-COLOUR-C6, fixed), compiled, three standard axioms; checked (CHECK-COLOUR-C6) · <a class="wc" href="../../docs/space-colour/derive/scripts/fix/DeriveColourC6.lean"><code>docs/space-colour/derive/scripts/fix/DeriveColourC6.lean</code></a>, line 65 (index repository, working copy)</p><pre class="src">theorem continuous_unit_sign_const (R : ℝ → ℝ) (hR : Continuous R) (hsq : ∀ t, R t ^ 2 = 1)
+    (h0 : R 0 = 1) : ∀ t, R t = 1</pre></div>
+<div class="card" id="c-trip_readings"><h4><code>trip_readings</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · the checker&#x27;s scratch Lean (CHECK-COLOUR-C6), compiled, three standard axioms; on no freeze list yet · <a class="wc" href="../../docs/space-colour/reviews/check_colour_c6_scripts/CheckColourC6.lean"><code>docs/space-colour/reviews/check_colour_c6_scripts/CheckColourC6.lean</code></a>, line 70 (index repository, working copy)</p><pre class="src">theorem trip_readings (s : ℝ) (hs : s ≠ 0) :
+    (∀ J, T1 s J → T3 s J) ∧ (∀ J, T2 s J → T3 s J) ∧ (∀ J, ¬ (T1 s J ∧ T2 s J)) ∧
+    (∀ J, T3 s J → T1 s J ∨ T2 s J) ∧ (T3 s (s/2) ∧ T2 s (s/2) ∧ ¬ T1 s (s/2)) ∧
+    (T1 s 0 ∧ ¬ T2 s 0)</pre></div>
+<h3 id="cg-39">Point 3.9 · The two domains</h3>
+<div class="card" id="c-colour_line_sign"><h4><code>colour_line_sign</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean</code>, line 176 (patterns root, local only, not public)</p><pre class="src">theorem colour_line_sign (m : ℝ) : turnFactor m = -1 ↔ ∃ b : ℤ, m = b + 1/2</pre></div>
+<div class="card" id="c-electric_colour_joint_only"><h4><code>electric_colour_joint_only</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>collapse/collapse-from-observation/CollapseFromObservation/DomainWaves.lean</code>, line 190 (patterns root, local only, not public)</p><pre class="src">theorem electric_colour_joint_only (m : ℝ) {whole : ℂ}
+    (hp : ProductReturn (electricColour m) whole) :
+    (DJoint whole ∧ ¬ DSpace (electricColour m)) ↔ ∃ b : ℤ, m = b + 1/2</pre></div>
+<div class="card" id="c-net_count_integrality"><h4><code>net_count_integrality</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>particle-patterns/ParticlePatterns/Composition.lean</code>, line 82 (patterns root, local only, not public)</p><pre class="src">theorem net_count_integrality (u d : ℤ) :
+    (∃ m : ℤ, 2*u - d = 3*m) ↔ (∃ n : ℤ, u + d = 3*n)</pre></div>
+<div class="card" id="c-electric_thirds"><h4><code>electric_thirds</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 59 (patterns root, local only, not public)</p><pre class="src">theorem electric_thirds : UnifiedTargets.Confinement.electricThirds</pre></div>
+<div class="card" id="c-separated_electric"><h4><code>separated_electric</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 94 (patterns root, local only, not public)</p><pre class="src">theorem separated_electric : UnifiedTargets.Confinement.separatedElectric</pre></div>
+<h3 id="cg-310">Point 3.10 · The constants</h3>
+<div class="card" id="c-fits_shift"><h4><code>fits_shift</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review; the colour Pilot&#x27;s copy of space-charge 3.11&#x27;s statement · <code>Pilot/P/Constants.lean</code>, line 151 (patterns root, local only, not public)</p><pre class="src">theorem fits_shift (v : Obs → ℝ) (b : Con → ℝ) (θ : Idx → ℝ) (h : Pilot.Fits.Constants v b θ) (k : Idx → ℚ)
+    (h1 : ∀ o, onFile o = true → qdot (row o) k = 0) (h2 : ∀ c, qdot (conRow c) k = 0) :
+    Pilot.Fits.Constants v b (θ + toReal k)</pre></div>
+<div class="card" id="c-Pilot-Unfixed-Constants-aC"><h4><code>Pilot.Unfixed.Constants.aC</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Pilot/P/Constants.lean</code>, line 700 (patterns root, local only, not public)</p><pre class="src">theorem aC (v : Obs → ℝ) (b : Con → ℝ) (θ : Idx → ℝ) (h : Pilot.Fits.Constants v b θ) :
+    ∃ θ&#x27;, Pilot.Fits.Constants v b θ&#x27; ∧ θ&#x27; .aC ≠ θ .aC</pre></div>
+<div class="card" id="c-Pilot-Unfixed-Constants--C"><h4><code>Pilot.Unfixed.Constants.νC</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Pilot/P/Constants.lean</code>, line 705 (patterns root, local only, not public)</p><pre class="src">theorem νC (v : Obs → ℝ) (b : Con → ℝ) (θ : Idx → ℝ) (h : Pilot.Fits.Constants v b θ) :
+    ∃ θ&#x27;, Pilot.Fits.Constants v b θ&#x27; ∧ θ&#x27; .νC ≠ θ .νC</pre></div>
+<div class="card" id="c-Pilot-Unfixed-Constants-MC"><h4><code>Pilot.Unfixed.Constants.MC</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Pilot/P/Constants.lean</code>, line 710 (patterns root, local only, not public)</p><pre class="src">theorem MC (v : Obs → ℝ) (b : Con → ℝ) (θ : Idx → ℝ) (h : Pilot.Fits.Constants v b θ) :
+    ∃ θ&#x27;, Pilot.Fits.Constants v b θ&#x27; ∧ θ&#x27; .MC ≠ θ .MC</pre></div>
+<div class="card" id="c-Pilot-Fixes-Constants-aC_by_candidates"><h4><code>Pilot.Fixes.Constants.aC_by_candidates</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Pilot/P/Constants.lean</code>, line 968 (patterns root, local only, not public)</p><pre class="src">theorem aC_by_candidates (θ θ&#x27; : Idx → ℝ) (h_cC_len : dot (row .cC_len) θ = dot (row .cC_len) θ&#x27;) :
+    θ .aC = θ&#x27; .aC</pre></div>
+<div class="card" id="c-Pilot-Fixes-Constants--C_by_candidates"><h4><code>Pilot.Fixes.Constants.νC_by_candidates</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Pilot/P/Constants.lean</code>, line 1000 (patterns root, local only, not public)</p><pre class="src">theorem νC_by_candidates (θ θ&#x27; : Idx → ℝ) (h_cC_mode : dot (row .cC_mode) θ = dot (row .cC_mode) θ&#x27;) :
+    θ .νC = θ&#x27; .νC</pre></div>
+<div class="card" id="c-Pilot-Fixes-Constants-MC_by_candidates"><h4><code>Pilot.Fixes.Constants.MC_by_candidates</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Pilot/P/Constants.lean</code>, line 1032 (patterns root, local only, not public)</p><pre class="src">theorem MC_by_candidates (θ θ&#x27; : Idx → ℝ) (h_cC_mode : dot (row .cC_mode) θ = dot (row .cC_mode) θ&#x27;) (h_cC_energy : dot (row .cC_energy) θ = dot (row .cC_energy) θ&#x27;) :
+    θ .MC = θ&#x27; .MC</pre></div>
+<div class="card" id="c-Pilot-Needed-Constants-cC_len"><h4><code>Pilot.Needed.Constants.cC_len</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Pilot/P/Constants.lean</code>, line 1688 (patterns root, local only, not public)</p><pre class="src">theorem cC_len (θ : Idx → ℝ) :
+    (∀ a, a ≠ .cC_len → dot (row a) (θ + toReal n_cC_len) = dot (row a) θ) ∧ dot (row .cC_len) (θ + toReal n_cC_len) ≠ dot (row .cC_len) θ</pre></div>
+<div class="card" id="c-Pilot-Needed-Constants-cC_mode"><h4><code>Pilot.Needed.Constants.cC_mode</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Pilot/P/Constants.lean</code>, line 1692 (patterns root, local only, not public)</p><pre class="src">theorem cC_mode (θ : Idx → ℝ) :
+    (∀ a, a ≠ .cC_mode → dot (row a) (θ + toReal n_cC_mode) = dot (row a) θ) ∧ dot (row .cC_mode) (θ + toReal n_cC_mode) ≠ dot (row .cC_mode) θ</pre></div>
+<div class="card" id="c-Pilot-Needed-Constants-cC_energy"><h4><code>Pilot.Needed.Constants.cC_energy</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review · <code>Pilot/P/Constants.lean</code>, line 1696 (patterns root, local only, not public)</p><pre class="src">theorem cC_energy (θ : Idx → ℝ) :
+    (∀ a, a ≠ .cC_energy → dot (row a) (θ + toReal n_cC_energy) = dot (row a) θ) ∧ dot (row .cC_energy) (θ + toReal n_cC_energy) ≠ dot (row .cC_energy) θ</pre></div>
+<div class="card" id="c-c_ranks"><h4><code>c_ranks</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review; arithmetic on a printed matrix (cProspective) · <code>Patterns/Finite/Ranks.lean</code>, line 134 (patterns root, local only, not public)</p><pre class="src">theorem c_ranks (R : Matrix (Fin 0) (Fin 3) ℚ) :
+    R.rank = 0 ∧ cProspective.det = 1 ∧ cProspective.rank = 3</pre></div>
+<div class="card" id="c-rank_no_rows"><h4><code>rank_no_rows</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review; its one holder is lib-anchors · <code>Patterns/Finite/Ranks.lean</code>, line 39 (patterns root, local only, not public)</p><pre class="src">theorem rank_no_rows {n : Type*} [Fintype n] [DecidableEq n] (M : Matrix (Fin 0) n ℚ) :
+    M.rank = 0</pre></div>
+<div class="card" id="c-colour_forward_rows"><h4><code>colour_forward_rows</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · Codex draft of General Batch 2, checked (CHECK-DRAFT-GENERAL-BATCH-2), its corrections applied (FIX-DRAFTS-5); not frozen · <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>docs/general-batch-2/codex_draft/GeneralBatch2.lean</code></a>, line 583 (index repository, working copy)</p><pre class="src">theorem colour_forward_rows {a ν M A : ℝ} (k : ℤ) (z : ℂ)
+    (ha : 0 &lt; a) (hν : 0 &lt; ν) (hM : 0 &lt; M) (hA : 0 &lt; A) (hz : ‖z‖ = A) :
+    let F := ![∫ _θ in (0 : ℝ)..(2 * π), a, om ν k, lineE M ν k z]
+    F = ![2 * π * a, ν * |mh k|, M * ν ^ 2 * mh k ^ 2 * A ^ 2] ∧
+    (∀ i, log (F i) = ![log (2 * π), log |mh k|, log (mh k ^ 2 * A ^ 2)] i +
+       Pilot.Lin.dot (cProspective i) ![log a, log ν, log M]) ∧
+    cProspective = !![1, 0, 0; 0, 1, 0; 0, 2, 1] ∧
+    (∀ i j : Fin 3, cProspective i j =
+       row (![Obs.cC_len, .cC_mode, .cC_energy] i) (![PhysicalScale.aC, .νC, .MC] j)) ∧
+    (∀ (i : Fin 3) (c : PhysicalScale), c ≠ .aC → c ≠ .νC → c ≠ .MC →
+       row (![Obs.cC_len, .cC_mode, .cC_energy] i) c = 0)</pre></div>
+<div class="card" id="c-colour_wave_scale_invariance"><h4><code>colour_wave_scale_invariance</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · Codex draft of General Batch 2, checked (CHECK-DRAFT-GENERAL-BATCH-2), its corrections applied (FIX-DRAFTS-5); not frozen · <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>docs/general-batch-2/codex_draft/GeneralBatch2.lean</code></a>, line 612 (index repository, working copy)</p><pre class="src">theorem colour_wave_scale_invariance (a v M lam σ : ℝ) (_ha : 0 &lt; a) (_hv : 0 &lt; v)
+    (_hM : 0 &lt; M) (hlam : 0 &lt; lam) (hσ : σ ≠ 0) (wθ p : ℝ → ℝ) :
+    (∀ k : ℤ, om (lam * v / (lam * a)) k = om (v / a) k) ∧
+    colE (M / σ ^ 2) (lam * v / (lam * a)) (fun θ =&gt; σ * wθ θ) (fun θ =&gt; σ * p θ) =
+      colE M (v / a) wθ p ∧
+    colJ (M / σ ^ 2) (fun θ =&gt; σ * wθ θ) (fun θ =&gt; σ * p θ) = colJ M wθ p</pre></div>
+<h3 id="cg-311">Point 3.11 · On a clock of any rate</h3>
+<div class="card" id="c-clock_change_canonical"><h4><code>clock_change_canonical</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · Codex draft of General Batch 2, checked (CHECK-DRAFT-GENERAL-BATCH-2), its corrections applied (FIX-DRAFTS-5); not frozen · <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>docs/general-batch-2/codex_draft/GeneralBatch2.lean</code></a>, line 646 (index repository, working copy)</p><pre class="src">theorem clock_change_canonical {ι : Type*} (ω m : ι → ℝ) (b b&#x27; : ι → ℂ) (f : ℝ)
+    (hω : ∀ k, 0 ≤ ω k) (hf : 0 &lt; f) (hb : b&#x27; = b) :
+    (∀ S : Finset ι, let sum := fun u : ι → ℝ =&gt; ∑ k ∈ S, u k
+      let v := readings sum ω m b
+      readings sum (fun k =&gt; f * ω k) m b&#x27; = (f * v.1, v.2)) ∧
+    (∀ {E : ℝ}, HasSum (fun k =&gt; ω k * ‖b k‖ ^ 2) E →
+      HasSum (fun k =&gt; (f * ω k) * ‖b&#x27; k‖ ^ 2) (f * E)) ∧
+    (∀ {J : ℝ}, HasSum (fun k =&gt; m k * ‖b k‖ ^ 2) J →
+      HasSum (fun k =&gt; m k * ‖b&#x27; k‖ ^ 2) J) ∧
+    (∀ {I : ℝ}, HasSum (fun k =&gt; ‖b k‖ ^ 2) I → HasSum (fun k =&gt; ‖b&#x27; k‖ ^ 2) I) ∧
+    (∀ k, 0 ≤ f * ω k)</pre></div>
+<div class="card" id="c-clock_registration_finite"><h4><code>clock_registration_finite</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · Codex draft of General Batch 2, checked (CHECK-DRAFT-GENERAL-BATCH-2), its corrections applied (FIX-DRAFTS-5); not frozen · <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>docs/general-batch-2/codex_draft/GeneralBatch2.lean</code></a>, line 675 (index repository, working copy)</p><pre class="src">theorem clock_registration_finite {M ν f : ℝ} (hM : 0 &lt; M) (hν : 0 &lt; ν) (hf : 0 &lt; f)
+    (S : Finset ℤ) (a : ℤ → ℂ) :
+    waveE (M / f) (f * ν) S a = f * waveE M ν S a ∧
+    waveJ (M / f) (f * ν) S a = waveJ M ν S a ∧
+    waveAction (M / f) (f * ν) S a = waveAction M ν S a ∧
+    trialUnit (M / f) (f * ν) = trialUnit M ν</pre></div>
+<div class="card" id="c-clock_registration"><h4><code>clock_registration</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · the up quark&#x27;s colour Lemma (a case file; quark-up c1 moves it to this document&#x27;s general file); no independent review · <code>quarks/Quarks/Up/Colour.lean</code>, line 405 (patterns root, local only, not public)</p><pre class="src">theorem clock_registration (M ν f : ℝ) (hf : f ≠ 0) (b : ℤ) (z : ℂ) :
+    lineJ (M / f) (f * ν) b z = lineJ M ν b z ∧ lineE (M / f) (f * ν) b z = f * lineE M ν b z ∧
+      trialUnit (M / f) (f * ν) = trialUnit M ν</pre></div>
+<h3 id="cg-312">Point 3.12 · What this space gives the account of gravity</h3>
+<div class="card" id="c-complete_cancellation"><h4><code>complete_cancellation</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · the up quark&#x27;s colour Lemma (a case file; quark-up c1 moves it to this document&#x27;s general file); no independent review · <code>quarks/Quarks/Up/Colour.lean</code>, line 1139 (patterns root, local only, not public)</p><pre class="src">theorem complete_cancellation (M ν : ℝ) (S : Finset ℤ) (a c : ℤ → ℂ) :
+    waveE M ν S (fun b =&gt; a b + c b) = waveE M ν S a + waveE M ν S c +
+        2 * ∑ b ∈ S, M * (ν * band b) ^ 2 * (a b * (starRingEnd ℂ) (c b)).re ∧
+      waveE M ν S (fun b =&gt; a b + -a b) = 0 ∧ waveJ M ν S (fun b =&gt; a b + -a b) = 0 ∧
+      (∀ τ θ : ℝ, wave ν S (fun b =&gt; a b + -a b) τ θ = 0) ∧
+      waveE M ν S a + waveE M ν S (fun b =&gt; -a b) = 2 * waveE M ν S a</pre></div>
+<h3 id="cg-313">Point 3.13 · How the decision would be made</h3>
+<div class="card" id="c-eight_only_su3"><h4><code>eight_only_su3</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · the derivation&#x27;s scratch Lean (DERIVE-COLOUR-C6, fixed), compiled, three standard axioms; checked (CHECK-COLOUR-C6); not to be written as a root proof (G7) · <a class="wc" href="../../docs/space-colour/derive/scripts/fix/DeriveColourC6.lean"><code>docs/space-colour/derive/scripts/fix/DeriveColourC6.lean</code></a>, line 104 (index repository, working copy)</p><pre class="src">theorem eight_only_su3 (n d : ℕ) :
+    n * n ≠ n + 16 ∧ d ^ 2 ≠ 8 ∧ (d ^ 2 = 9 ↔ d = 3)</pre></div>
+<div class="card" id="c-level_eight_iff"><h4><code>level_eight_iff</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · the checker&#x27;s scratch Lean (CHECK-COLOUR-C6), compiled, three standard axioms · <a class="wc" href="../../docs/space-colour/reviews/check_colour_c6_scripts/CheckColourC6.lean"><code>docs/space-colour/reviews/check_colour_c6_scripts/CheckColourC6.lean</code></a>, line 171 (index repository, working copy)</p><pre class="src">theorem level_eight_iff (g : ℕ) : g * g = 9 ↔ g = 3</pre></div>
+<div class="card" id="c-re_det_kept_iff"><h4><code>re_det_kept_iff</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · the checker&#x27;s scratch Lean (CHECK-COLOUR-C6), compiled, three standard axioms; the comparison side (values with three complex entries) · <a class="wc" href="../../docs/space-colour/reviews/check_colour_c6_scripts/CheckColourC6.lean"><code>docs/space-colour/reviews/check_colour_c6_scripts/CheckColourC6.lean</code></a>, line 157 (index repository, working copy)</p><pre class="src">theorem re_det_kept_iff (U : Matrix (Fin 3) (Fin 3) ℂ) :
+    (∀ M : Matrix (Fin 3) (Fin 3) ℂ, (Matrix.det (U * M)).re = (Matrix.det M).re) ↔
+      Matrix.det U = 1</pre></div>
+</section>
+</main><script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function markers(svg) {
+    var defs = el("defs", {}, svg);
+    ["plus", "minus", "zero"].forEach(function (k) {
+      var m = el("marker", {id: svg.id + "-ah-" + k, viewBox: "0 0 10 10", refX: "8", refY: "5",
+        markerWidth: "6", markerHeight: "6", orient: "auto-start-reverse", "class": "mk"}, defs);
+      el("path", {d: "M0 0 L10 5 L0 10 z", "class": "f-" + k}, m);
+    });
+  }
+  function icon(svg, kind, cx, cy, r) {
+    var mk = "url(#" + svg.id + "-ah-" + kind + ")";
+    if (kind === "plus") {
+      el("circle", {cx: cx, cy: cy, r: r, fill: "none", "class": "s-plus o35", "stroke-width": "1.6"}, svg);
+      el("path", {d: "M" + (cx + r) + " " + cy + " A" + r + " " + r + " 0 1 0 " + cx + " " + (cy + r),
+        fill: "none", "class": "s-plus", "stroke-width": "2", "marker-end": mk}, svg);
+    } else if (kind === "minus") {
+      el("circle", {cx: cx, cy: cy, r: r, fill: "none", "class": "s-minus o35", "stroke-width": "1.6"}, svg);
+      el("path", {d: "M" + (cx + r) + " " + cy + " A" + r + " " + r + " 0 1 1 " + cx + " " + (cy - r),
+        fill: "none", "class": "s-minus", "stroke-width": "2", "marker-end": mk}, svg);
+    } else {
+      var c = Math.cos(0.35), s = Math.sin(0.35);
+      el("path", {d: "M" + (cx + r * c) + " " + (cy - r * s) + " A" + r + " " + r + " 0 0 0 " + (cx - r * c) + " " + (cy - r * s),
+        fill: "none", "class": "s-zero", "stroke-width": "2", "marker-end": mk}, svg);
+      el("path", {d: "M" + (cx - r * c) + " " + (cy + r * s) + " A" + r + " " + r + " 0 0 0 " + (cx + r * c) + " " + (cy + r * s),
+        fill: "none", "class": "s-zero", "stroke-width": "2", "marker-end": mk}, svg);
+    }
+  }
+  function sub(t, main, low, rest) {
+    t.appendChild(document.createTextNode(main));
+    el("tspan", {"font-size": "9", dy: "3"}, t).textContent = low;
+    el("tspan", {dy: "-3"}, t).textContent = rest;
+    return t;
+  }
+  /* The loop seen face on, the mark at the top, theta increasing counterclockwise on the page.
+     The line of values is drawn radially (outward = positive) except in a short arc centred on the mark,
+     where it turns over through a drawn depth direction: the one twist. A value at theta is drawn with the
+     chart of [TW, 2pi + TW); each further circuit reverses its sign, w(theta + 2pi) = -w(theta). */
+  var ED = [0.62, -0.26], TW = 0.5;
+  function base(cx, cy, R, th) { return [cx - R * Math.sin(th), cy - R * Math.cos(th)]; }
+  function fibre(th) {
+    var er = [-Math.sin(th), -Math.cos(th)], al = 0, e = 2 * Math.PI - TW;
+    if (th > e) { var u = (th - e) / (2 * TW); al = Math.PI * u * u * (3 - 2 * u); }
+    return [Math.cos(al) * er[0] + Math.sin(al) * ED[0], Math.cos(al) * er[1] + Math.sin(al) * ED[1]];
+  }
+  function pt(cx, cy, R, th, s) {
+    var k = Math.floor((th - TW) / (2 * Math.PI)), t = th - 2 * Math.PI * k, sg = (k % 2 === 0) ? 1 : -1;
+    var b = base(cx, cy, R, t), n = fibre(t);
+    return [b[0] + sg * s * n[0], b[1] + sg * s * n[1]];
+  }
+  function curve(cx, cy, R, th0, th1, sfn, steps) {
+    var d = "";
+    for (var i = 0; i <= steps; i++) {
+      var th = th0 + (th1 - th0) * i / steps, p = pt(cx, cy, R, th, sfn(th));
+      d += (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1);
+    }
+    return d;
+  }
+  var C0 = TW, C1 = 2 * Math.PI + TW;
+  function ribbon(svg, cx, cy, R, W, rungs, loopCls) {
+    var k, th, p, q;
+    for (k = 0; k < rungs; k++) {
+      th = C0 + (2 * Math.PI - 2 * TW) * (k + 0.5) / rungs;
+      p = pt(cx, cy, R, th, -W); q = pt(cx, cy, R, th, W);
+      el("line", {x1: p[0].toFixed(1), y1: p[1].toFixed(1), x2: q[0].toFixed(1), y2: q[1].toFixed(1), "class": "rung"}, svg);
+    }
+    for (k = 0; k <= 6; k++) {
+      th = 2 * Math.PI - TW + 2 * TW * k / 6;
+      p = pt(cx, cy, R, th, -W); q = pt(cx, cy, R, th, W);
+      el("line", {x1: p[0].toFixed(1), y1: p[1].toFixed(1), x2: q[0].toFixed(1), y2: q[1].toFixed(1), "class": "rung", style: "opacity:.5"}, svg);
+    }
+    el("path", {d: curve(cx, cy, R, C0, C0 + 4 * Math.PI, function () { return W; }, 480), "class": "ribbon"}, svg);
+    el("circle", {cx: cx, cy: cy, r: R, "class": loopCls}, svg);
+    var m = base(cx, cy, R, 0);
+    el("line", {x1: m[0], y1: m[1] - 5, x2: m[0], y2: m[1] + 5, "class": "tick"}, svg);
+  }
+  function dirArrow(svg, kind, cx, cy, Ra, t0, t1) {
+    var mk = "url(#" + svg.id + "-ah-" + kind + ")", d = "";
+    var a0 = kind === "minus" ? t1 : t0, a1 = kind === "minus" ? t0 : t1;
+    for (var i = 0; i <= 24; i++) {
+      var b = base(cx, cy, Ra, a0 + (a1 - a0) * i / 24);
+      d += (i ? "L" : "M") + b[0].toFixed(1) + " " + b[1].toFixed(1);
+    }
+    el("path", {d: d, fill: "none", "class": "s-" + kind, "stroke-width": "1.8", "marker-end": mk}, svg);
+  }
+  var COLS = [
+    {kind: "plus", title: "Running the marked way", q: " > 0"},
+    {kind: "minus", title: "Running the other way", q: " < 0"},
+    {kind: "zero", title: "Standing: equal both ways", q: " = 0"}
+  ];
+
+  var sg = document.getElementById("space-loop");
+  if (sg) {
+    markers(sg);
+    var SCX = 330, SCY = 142, SR = 78, SW = 24, SA = 20;
+    ribbon(sg, SCX, SCY, SR, SW, 22, "dim");
+    el("path", {d: curve(SCX, SCY, SR, C0, C1, function (t) { return -SA * Math.cos(t / 2); }, 240), "class": "wave-d"}, sg);
+    el("path", {d: curve(SCX, SCY, SR, C0, C1, function (t) { return SA * Math.cos(t / 2); }, 240), "class": "wave"}, sg);
+    dirArrow(sg, "plus", SCX, SCY, SR + SW + 10, 1.05, 1.75);
+  }
+
+  var g = document.getElementById("gallery");
+  if (g) {
+    markers(g);
+    var cxs = [200, 420, 640], R = 36, W = 16, A = 11, PH0 = 1.0;
+    COLS.forEach(function (c, j) {
+      el("text", {x: cxs[j], y: 22, "text-anchor": "middle", "class": "t-h"}, g).textContent = c.title;
+      icon(g, c.kind, cxs[j] - 26, 46, 10);
+      sub(el("text", {x: cxs[j] - 9, y: 51, "class": "t-l"}, g), "J", "C", c.q);
+    });
+    [0.5, 1.5, 2.5].forEach(function (h, i) {
+      var y = 132 + i * 120;
+      el("text", {x: 14, y: y + 4, "class": "t-h"}, g).textContent = "|m| = " + (2 * h) + "/2";
+      COLS.forEach(function (c, j) {
+        var cx = cxs[j], cls = "s-" + c.kind;
+        ribbon(g, cx, y, R, W, 0, "loop");
+        if (c.kind === "zero") {
+          var B = A * Math.SQRT2;
+          el("path", {d: curve(cx, y, R, C0, C1, function (t) { return -B * Math.cos(h * t); }, 240), "class": "env-d " + cls}, g);
+          el("path", {d: curve(cx, y, R, C0, C1, function (t) { return B * Math.cos(h * t); }, 240), "class": "env " + cls}, g);
+          for (var k = 0; k < 2 * h; k++) {
+            var b = base(cx, y, R, (2 * k + 1) * Math.PI / (2 * h));
+            el("circle", {cx: b[0].toFixed(1), cy: b[1].toFixed(1), r: 3, "class": "node"}, g);
+          }
+        } else {
+          el("path", {d: curve(cx, y, R, C0, C1, function (t) { return A * Math.cos(h * t - PH0); }, 240), "class": "env " + cls}, g);
+          dirArrow(g, c.kind, cx, y, R + W + 7, 1.0, 1.9);
+        }
+      });
+    });
+  }
+
+  var a = document.getElementById("anim");
+  if (!a) return;
+  markers(a);
+  var CX = [140, 380, 620], CY = 132, AR = 60, AW = 22, AA = 14, NU = 2;
+  var ropes = [], dots = [], nodeG = [];
+  COLS.forEach(function (c, j) {
+    var cx = CX[j], cls = "s-" + c.kind;
+    icon(a, c.kind, cx - 30, 22, 9);
+    sub(el("text", {x: cx - 14, y: 27, "class": "t-h"}, a), "J", "C", c.q);
+    ribbon(a, cx, CY, AR, AW, 0, "loop");
+    if (c.kind !== "zero") dirArrow(a, c.kind, cx, CY, AR + AW + 7, 1.0, 1.8);
+    nodeG.push(el("g", {}, a));
+    ropes.push(el("path", {"class": "rope " + cls}, a));
+    dots.push(el("circle", {r: 4.5, "class": "f-" + c.kind}, a));
+    var ep = c.kind === "plus" ? 1 : c.kind === "minus" ? 0 : 0.5, y0 = 232, x0 = cx - 46, BW = 104;
+    sub(el("text", {x: x0 - 8, y: y0 + 4, "text-anchor": "end", "class": "t-l"}, a), "E", "+", "");
+    sub(el("text", {x: x0 - 8, y: y0 + 24, "text-anchor": "end", "class": "t-l"}, a), "E", "−", "");
+    el("rect", {x: x0, y: y0 - 5, width: BW, height: 10, rx: 2, "class": "mbar"}, a);
+    el("rect", {x: x0, y: y0 + 15, width: BW, height: 10, rx: 2, "class": "mbar"}, a);
+    if (ep > 0) el("rect", {x: x0, y: y0 - 5, width: BW * ep, height: 10, rx: 2, "class": "f-" + c.kind}, a);
+    if (ep < 1) el("rect", {x: x0, y: y0 + 15, width: BW * (1 - ep), height: 10, rx: 2, "class": "f-" + c.kind}, a);
+    var rd = c.kind === "plus" ? " = +E/ν" : c.kind === "minus" ? " = −E/ν" : " = 0";
+    sub(el("text", {x: cx, y: y0 + 52, "text-anchor": "middle", "class": "t-h"}, a), "J", "C", rd);
+  });
+  el("text", {x: 380, y: 318, "text-anchor": "middle", "class": "t-s"}, a).textContent =
+    "above: the wave on the loop, with its line of values; below: the energy running each way";
+
+  function wave(kind, h, t, ph) {
+    if (kind === "plus") return AA * Math.cos(h * t - ph);
+    if (kind === "minus") return AA * Math.cos(h * t + ph);
+    return AA * Math.SQRT2 * Math.cos(h * t) * Math.cos(ph);
+  }
+  var N = 0.5, ph = 0, playing = true, last = null;
+  function nodes() {
+    COLS.forEach(function (c, j) {
+      var gn = nodeG[j];
+      while (gn.firstChild) gn.removeChild(gn.firstChild);
+      if (c.kind !== "zero") return;
+      for (var k = 0; k < 2 * N; k++) {
+        var b = base(CX[j], CY, AR, (2 * k + 1) * Math.PI / (2 * N));
+        el("circle", {cx: b[0].toFixed(1), cy: b[1].toFixed(1), r: 3.2, "class": "node"}, gn);
+      }
+    });
+  }
+  function draw() {
+    COLS.forEach(function (c, j) {
+      ropes[j].setAttribute("d", curve(CX[j], CY, AR, C0, C1, function (t) { return wave(c.kind, N, t, ph); }, 260));
+      var p, td = N === 0.5 ? Math.PI / 2 : Math.PI / N;
+      if (c.kind === "plus") p = pt(CX[j], CY, AR, ph / N, AA);
+      else if (c.kind === "minus") p = pt(CX[j], CY, AR, -ph / N, AA);
+      else p = pt(CX[j], CY, AR, td, wave("zero", N, td, ph));
+      dots[j].setAttribute("cx", p[0].toFixed(1)); dots[j].setAttribute("cy", p[1].toFixed(1));
+    });
+  }
+  function frame(t) {
+    if (last !== null && playing) ph += NU * N * Math.min(0.05, (t - last) / 1000);
+    last = t;
+    draw();
+    requestAnimationFrame(frame);
+  }
+  var playBtn = document.getElementById("play");
+  function setPlaying(p) { playing = p; if (playBtn) { playBtn.textContent = p ? "Pause" : "Play"; playBtn.setAttribute("aria-pressed", p ? "false" : "true"); } }
+  if (playBtn) playBtn.addEventListener("click", function () { setPlaying(!playing); });
+  Array.prototype.forEach.call(document.querySelectorAll(".controls button[data-n]"), function (b) {
+    b.addEventListener("click", function () {
+      N = +b.getAttribute("data-n");
+      Array.prototype.forEach.call(document.querySelectorAll(".controls button[data-n]"), function (o) {
+        o.setAttribute("aria-pressed", o === b ? "true" : "false");
+      });
+      nodes(); draw();
+    });
+  });
+  try { if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false); } catch (e) {}
+  ph = 0.6;
+  nodes(); draw();
+  requestAnimationFrame(frame);
+})();
+</script></body></html>

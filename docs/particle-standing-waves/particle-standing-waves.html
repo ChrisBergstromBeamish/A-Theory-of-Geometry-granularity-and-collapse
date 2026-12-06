@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a particle can be described completely by standing waves (working page, in progress)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#77756f;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#c9d2db;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf;
+  --plus:#2f5d8a; --minus:#b0412e; --zero:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+    --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+  --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:820px;margin:0 auto;padding:40px 16px 64px}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 28px;font-style:italic}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:40px 0 12px;display:flex;gap:10px;align-items:baseline}
+h2 .n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:14px}
+h3{font:600 16px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;margin:22px 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+.summary{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:20px 22px;font-size:18px}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin:0 0 14px}
+.formula .row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;padding:8px 0}
+.formula .row+.row{border-top:1px dashed var(--line)}
+.formula .lab{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.eq{font:20px/1.5 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15.5px;color:var(--ink2)}
+dl.key dt{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;color:var(--ink)}
+dl.key dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:600 12.5px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+td.c{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:17px;white-space:nowrap}
+.pill{display:inline-block;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;margin-bottom:4px}
+.pill.fixed{color:var(--fixed);background:var(--fixed-bg)}
+.pill.open{color:var(--open);background:var(--open-bg)}
+.label{font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 5px;white-space:nowrap}
+.note{font-size:15px;color:var(--ink2)}
+ul.gaps{padding-left:20px;margin:0}
+ul.gaps li{margin:0 0 12px}
+.wrap{overflow-x:auto}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+footer a,main a{color:var(--accent)}
+/* drawing classes */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.8}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.55;fill:none}
+.bar{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-zero{stroke:var(--zero)}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-zero{fill:var(--zero)} .f-acc{fill:var(--accent)}
+.env{stroke-width:2;fill:none}
+.env-d{stroke-width:1.5;fill:none;stroke-dasharray:4 4;opacity:.6}
+.ring{stroke-width:1.4;fill:none;opacity:.7}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.orbit{stroke-width:1.2;fill:none;opacity:.35}
+.o35{opacity:.35}
+.mk path{stroke:none}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .formula .row{grid-template-columns:1fr;gap:2px}
+  .eq{font-size:18px}
+  td.c{white-space:normal}
+}
+</style>
+<style>
+/* The article's own additions (from the electric charge article's shell). The style block above is unchanged. */
+.art-top{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.art-title{font-size:30px;line-height:1.22;margin:0 0 14px;font-weight:700}
+.art-note{font-size:15px;color:var(--ink2);margin:0 0 18px}
+nav.art-toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px;font-size:15.5px;margin:28px 0 34px}
+nav.art-toc ol{margin:6px 0 0;padding-left:22px}
+nav.art-toc li{margin:2px 0}
+nav.art-toc p.appx{margin:6px 0 0 22px}
+h2.art-h{display:block;font:700 25px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;letter-spacing:0;text-transform:none;color:var(--ink);border-top:3px solid var(--accent);padding-top:16px;margin:64px 0 6px}
+h2.art-h .sn{color:var(--accent);margin-right:10px}
+.art-lb{font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+.art-lb b{color:var(--ink2)}
+.pt{display:grid;grid-template-columns:54px 1fr;gap:4px 12px;margin:0 0 16px}
+.pt .k{font:700 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent)}
+.pt h3{margin:0 0 4px}
+.pt p{margin:0 0 8px}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px 8px;margin:0 0 20px}
+.blk>h3{margin:0 0 10px;font-size:17px}
+.blk>h3 .k{color:var(--accent);margin-right:8px}
+.lbl{font-size:15px;color:var(--ink2);margin:0 0 10px}
+.io{display:grid;grid-template-columns:118px 1fr;gap:6px 14px;margin:0 0 10px;font-size:15.5px}
+.io>dt{font:600 12.5px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.io>dd{margin:0;min-width:0}
+.io ul{margin:0;padding-left:18px}
+.io li{margin:0 0 4px}
+ol.pc{font:14px/1.55 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px 10px 38px;margin:4px 0 14px;overflow-x:auto}
+ol.pc li{margin:0 0 3px}
+ol.pc .cm{color:var(--muted)}
+code{font:13.5px ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;overflow-wrap:anywhere}
+.pill.rp{color:var(--fixed);background:var(--bg);border:1px dashed var(--fixed)}
+.pill.df{color:var(--ink2);background:var(--bg);border:1px solid var(--ink2)}
+table.art-t{font-size:14.5px;margin:0 0 20px}
+table.art-t td{padding:8px 10px}
+table.art-t th{padding:8px 10px}
+table.art-t td.m{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:16px}
+ul.plain{padding-left:20px;margin:0 0 14px}
+ul.plain li{margin:0 0 8px}
+ul.fl{columns:2 280px;column-gap:24px;font-size:13.5px;padding:12px 16px 12px 34px;margin:0 0 18px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+ul.fl li{break-inside:avoid;margin:0 0 3px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px 4px;min-width:0;margin:0 0 16px}
+.card h3{margin:0 0 6px;overflow-wrap:anywhere;font:600 14.5px/1.4 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+.card .gl{font-size:14.5px;color:var(--ink2);margin:0 0 6px}
+.card .cp{margin:0 0 8px;font-size:14.5px;overflow-wrap:anywhere}
+pre.src code,.card h3 code,.card .gl code{font:inherit}
+pre.src{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 4px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font:12.5px/1.45 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+ol.steps{padding-left:28px;margin:0 0 14px}
+ol.steps li{margin:0 0 8px}
+/* This document's own blocks. */
+.claim{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:18px 22px 12px;font-size:18px;margin:0 0 14px}
+.claim p{margin:0 0 10px}
+.claim .eqi{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.scope{display:grid;grid-template-columns:128px 1fr;gap:5px 14px;margin:0 0 6px;font-size:15px;color:var(--ink2)}
+dl.scope dt{font:600 12.5px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+dl.scope dd{margin:0}
+h2.dep{font:700 22px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;letter-spacing:0;text-transform:none;color:var(--ink);display:block;margin:34px 0 6px;border-top:3px solid var(--minus);padding-top:14px}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 16px 4px;margin:0 0 14px}
+.e>h3{margin:0 0 8px;font-size:16.5px}
+.e>h3 .k{color:var(--minus);margin-right:8px}
+dl.e5{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0 0 8px;font-size:15.5px}
+dl.e5>dt{font:600 12px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+dl.e5>dd{margin:0;min-width:0}
+.sbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}
+.sbs>div{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:16.5px}
+.sbs>div b{display:block;font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.partline{border-left:3px solid var(--minus);padding:2px 0 2px 10px;font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:16.5px}
+.partline b{font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--minus);margin-right:6px}
+.cmp{border-left:4px solid var(--open);background:var(--open-bg);padding:10px 14px;border-radius:4px;margin:0 0 14px;font-size:15.5px}
+.cmp b.side{font:600 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--open)}
+/* A formula with its Lean link beside it. */
+.fr{display:grid;grid-template-columns:1fr minmax(170px,38%);gap:4px 14px;align-items:baseline;padding:6px 0;border-top:1px dashed var(--line)}
+.fr:first-of-type{border-top:none}
+.fr .fx{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:17px;min-width:0}
+.fr .lx{font-size:13px;color:var(--muted);min-width:0;text-align:right}
+.fr .lx code{font-size:12.5px}
+.fr.hd .fx{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:15.5px;color:var(--ink2)}
+.frs{margin:0 0 10px}
+dl.e5>dt.w,dl.e5>dd.w{grid-column:1/-1}
+dl.e5>dt.w{margin-top:4px}
+dl.e5>dd p{margin:0 0 6px}
+ol.how{margin:2px 0 6px;padding-left:24px}
+ol.how li{margin:0 0 3px}
+ol.arg{margin:0 0 10px;padding-left:26px}
+ol.arg li{margin:0 0 5px}
+a.ll{text-decoration:none;border-bottom:1px dotted var(--accent)}
+/* A general Lean proof that is being written: a visible placeholder until it is public. */
+.ph{font:600 13px/1.5 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;color:var(--open);background:var(--open-bg);border:1px dashed var(--open);border-radius:3px;padding:0 4px;white-space:nowrap}
+/* The four-part header under the claim. */
+.hdr4{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px 6px;margin:0 0 14px;font-size:15px}
+.hdr4>h2{font:700 13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;border:none;padding:0}
+.hdr4 dl{display:grid;grid-template-columns:128px 1fr;gap:6px 14px;margin:0 0 8px}
+.hdr4 dt{font:600 12.5px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.hdr4 dd{margin:0;min-width:0}
+.hdr4 ul{margin:0;padding-left:18px}
+.hdr4 li{margin:0 0 4px}
+.hdr4 table.art-t{font-size:13.5px;margin:4px 0 8px}
+/* A toy calculation: it carries nothing. */
+.toy{border:2px dashed var(--muted);border-radius:6px;padding:10px 14px 4px;margin:4px 0 14px;font-size:15px;background:var(--bg)}
+.toy>p.toyh{font:700 12.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
+.toy p{margin:0 0 8px}
+.mv{opacity:.9}
+@media (prefers-reduced-motion: reduce){ .mv{display:none} }
+@media (max-width:600px){
+  .pt{grid-template-columns:1fr}
+  .io{grid-template-columns:1fr;gap:2px}
+  dl.scope,dl.e5{grid-template-columns:1fr;gap:2px}
+  .sbs{grid-template-columns:1fr}
+  .fr{grid-template-columns:1fr}
+  .fr .lx{text-align:left}
+  .art-title{font-size:25px}
+  .hdr4 dl{grid-template-columns:1fr;gap:2px}
+}
+</style>
+<style>
+/* particle-standing-waves: this page's own additions; the two style blocks above are Document 3's, unchanged. */
+.wip{font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--open);background:var(--open-bg);border:1px dashed var(--open);border-radius:4px;padding:6px 10px;margin:0 0 16px}
+.idx{font-size:15.5px;color:var(--ink2);margin:0 0 14px}
+.pill.fz{color:var(--accent);background:var(--accent-soft)}
+.pill.dr{color:var(--open);background:var(--open-bg)}
+.pill.ow{color:var(--minus);background:var(--bg);border:1px dashed var(--minus)}
+.qa{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:0 0 12px;color:var(--ink2);font-size:15.5px}
+.approved{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:10px 16px;margin:0 0 14px}
+.approved .tag{display:block;margin:0 0 4px}
+.approved q{quotes:none;font-style:normal}
+.tag{font:600 11.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.slider{display:flex;align-items:center;gap:12px;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin:4px 0 8px}
+.slider input{flex:1}
+.readout{font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink2);margin:0 0 6px}
+.hist{fill:none;stroke:var(--accent);stroke-width:3}
+.rho{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 4}
+.sp{fill:var(--surface);stroke:var(--ink2);stroke-width:1.3}
+.ph{stroke:var(--fixed);stroke-width:2.2;stroke-linecap:round}
+.phd{fill:var(--fixed)}
+.tile{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.tile.wait{fill:var(--open-bg);stroke:var(--open);stroke-dasharray:4 3}
+.tile.m31{fill:var(--fixed-bg);stroke:var(--fixed)}
+.cardbox{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.grp{font:600 12px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink2)}
+.tn{font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink)}
+table.map td:first-child{white-space:nowrap}
+.owed li{margin:0 0 8px}
+</style>
+</head>
+<body>
+<main>
+
+<p class="art-top">Part III · Internal spaces: the "what" in a where, when, what Geometry · <code>particle-standing-waves</code></p>
+<p class="wip">Working page, first pass, in progress (build wave 3, 6 December 2026). Every result on this page is cited from its carrier at the carrier's strength; nothing new is derived or proved here. Where a carrier is not yet on file, the page says what is not yet understood and who holds it.</p>
+<h1 class="art-title" id="title">A Particle Is One Whole on the Geometry: One History on M³ + M¹ and, on Each Internal Space, the Wave That History Restricts To, Each Keeping Time on the Whole's Own Clock at Its Place, the Whole Passing the Whole-Turn Test at Every Moment of Its History; No Measured Attribute Is Shown to Need a Space Beyond These, and Which Restriction a Named Particle Realizes Is Not Yet Understood</h1>
+<p class="idx">The index entry, in the author's words: <b>How a particle can be described completely by standing waves.</b> The index title stays his; the title above is the strongest statement the carriers hold today, with its conditions. "Completely" is in the index title and not in the title above: the files carry one direction of the test for completeness (no measured attribute is shown to need a further space), and the other direction waits on the restriction a named particle realizes (<a href="#p3-4">3.4</a>, <a href="#p3-3">3.3</a>).</p>
+<p class="qa">The author (4 December 2026), index item 9: "How a particle can be described completely by standing waves"</p>
+
+<div class="claim" id="claim">
+<p><b>The claim</b> (in words; not load bearing). A particle is one whole. It has one history on M³ + M¹, which says where and when it is, and on each internal space the wave that this one history restricts to, which says what it is. Each internal wave keeps time on the clock of the whole that carries it; for a whole on a platform that clock runs at the rate of the observer on a platform at its place, and for a whole in motion at that rate divided by γ. The whole passes Granularity's whole-turn test at every moment of its history, past, present and future, on either domain of the test. One history's readings always lie in the product of the spaces' separate images; the converse, which lists of readings are one whole's, is held here as a definition whose content, the restriction a named particle realizes and its set of histories, is not yet understood. "Described completely" means that every measured reading factors through the one description; for every one of the 31 measured attributes on the index's list no further space is shown to be needed, and that every one factors through the description is not yet shown.</p>
+<p><b>In plain words</b> (not load bearing). A particle is not a bundle of separate waves. It is one thing with one path through space and time, and the path itself fixes the wave it carries in each of its small internal spaces. All of those waves tick on the particle's own clock. At every moment, the whole thing is a wave that the grain of the world allows. Knowing the path and its waves is meant to be enough to know every measured property of the particle; nobody has yet found a property that needs more, and nobody has yet shown, property by property, that this is enough.</p>
+<p><b>Exactly</b> (load bearing), the statements with their carriers:</p>
+<ol class="arg">
+<li><b>3.1 (i), (vi), (viii)</b> A particle is a whole: one history z over the external block and every internal space, with Whole(g, test, z) (c3, DEFINITION, frozen 6 December 2026, 04:01 PST; on the seven spaces <code>Decay.Complete</code> itself, <code>decay_complete_iff</code>). No component of the description joins two internal Forms.</li>
+<li><b>3.1 (ii), (iii)</b> For every internal space a: ρ<sub>a</sub>(P(T)) = s<sub>a</sub>(τ<sub>a</sub>(T)) (GEO-X-11, DEFINITION, held here; its physics UNTRACED), τ<sub>a</sub> the clock of the whole that carries the wave (FREEZE-GEO-DEFS, correction C3); on a platform the target dτ<sub>a</sub>/dT = f(P(T)) (<code>ClockOnPlatform</code>, named, to derive), in motion f/γ (<code>moving_observer_reads</code>, PROVED, reviewed). Where each map is differentiable at the point and the restriction holds on a neighbourhood of T: Dρ<sub>a</sub>(P(T))(Ṗ(T)) = τ̇<sub>a</sub>(T) · ṡ<sub>a</sub>(τ<sub>a</sub>(T)) (c2, a call of Mathlib's derivative of a composition).</li>
+<li><b>3.1 (v)</b> R<sub>W</sub>(T) = (the readings of W on M³ + M¹ at T; (R<sub>a</sub>(ρ<sub>a</sub>(P(T))))<sub>a</sub>). Every particle document is an instance of <code>build_particle</code>, whose export at the observed whole is R<sub>W</sub>; its <code>joint</code> GAP is X-g at the observed whole (3.3).</li>
+<li><b>3.2</b> At every frame of the history: every block's value allowed, every registered cycle of every block, the external block included, a whole turn of its unit, every reading admitted, and the turn test on D-SPACE or D-JOINT (<code>Decay.Complete</code>; <code>wave_exists_iff_wholeTurn</code>, PROVED). Which domain is physical is not yet understood; every statement here holds on both.</li>
+<li><b>3.3</b> For every finite index of spaces: y ∈ ∏<sub>i</sub> R<sub>i</sub>(A<sub>i</sub>) ⟺ ∃ x, (∀ i, x<sub>i</sub> ∈ A<sub>i</sub>) ∧ (∀ i, R<sub>i</sub>(x<sub>i</sub>) = y<sub>i</sub>) (<code>product_image</code>, PROVED, public), so one history's readings lie in the product. Held here: Y<sub>W</sub> := {R<sub>W</sub>(T) : T on a history of W in 𝓗<sub>W</sub>} (DEFINITION, to write in c1). Not yet understood: 𝓗<sub>W</sub> and the realized ρ<sub>a</sub> of a named whole (X-g, NOT FIXED).</li>
+<li><b>3.4</b> For every whole W, every set H of its preparations, every nonempty set 𝓨 and every measured reading Y : H → 𝓨: (∃ b, Y = b ∘ R<sub>W</sub>) ⟺ ∀ h h′, R<sub>W</sub>(h) = R<sub>W</sub>(h′) → Y(h) = Y(h′) (<code>factors_on_fibres</code> at R := R<sub>W</sub>, PROVED, public; c3 a call). Carried: for each of the 31 attributes, no further space is shown to be needed. Not yet shown: that each factors through R<sub>W</sub>.</li>
+</ol>
+<dl class="scope">
+<dt>Terms</dt><dd>P(T): the whole's history on M³ + M¹, its place (the centre of its density in one named observer's units) along its domain; s<sub>a</sub>: its wave on the internal space K<sub>a</sub>; ρ<sub>a</sub>: the restriction from the external block's values to K<sub>a</sub>'s; τ<sub>a</sub>: the clock the wave keeps; f: the clock rate of the observer on a platform at a place, as a share of A's, the observer at infinite distance; R<sub>W</sub>: the reading map of the whole. The rest: <a href="#s6">Section 6</a>.</dd>
+<dt>Exact scope</dt><dd>Every whole; any finite set of internal spaces (the seven of A2 one instance); any number of distance coordinates, three the case the author allows; every observer, on a platform or in motion; every moment of the history, past, present and future, inside the causal boundary of the frame of the calculation; N wholes in any arrangement; either domain test (D-SPACE or D-JOINT). No number of bodies, no chosen particle, no place singled out, no estimate in place of an exact value. L enters nowhere: there is no difference between inside and outside L.</dd>
+<dt>Lean</dt><dd><span class="pill fixed">PROVED</span> built, kernel-checked, public at a release tag (reviewed where the row says so). <span class="pill df">DEFINITION</span> frozen definitions, no proof. <span class="pill ow">TO COME</span> a card of this page, not yet written; each is a definition or a call, never a new proof.</dd>
+</dl>
+</div>
+
+<div class="hdr4" id="header">
+<h2>Requires · already proved · proves here · exports</h2>
+<dl>
+<dt>1. Requires</dt><dd><a href="../object-geometry/object-geometry.html"><code>object-geometry</code></a> (the compact line and "+"; the general Form, c2, frozen with no clock in a Form; c5, the Geometry, its blocks and <code>ClockOnPlatform</code>; G-e, the clock change; G-i, the closing of every space; 3.7, the internal clocks; a3); <a href="../geometry-where-when-what/geometry-where-when-what.html"><code>geometry-where-when-what</code></a> (3.1 the place of a whole; 3.3 one clock for the parts; 3.4 the predicate <code>Whole</code>; 3.6 ONE-SUPPORT); <a href="../attr-standing-waves/SPEC.md"><code>attr-standing-waves</code></a> (3.1 the standing-wave axiom; 3.7 D-SPACE and D-JOINT, C3; 3.8 the test for a further space, C5); <a href="../pattern-overview/SPEC.md"><code>pattern-overview</code></a> (3.2 to 3.4: the product of the images, c1); <a href="../build-particle-overview/SPEC.md"><code>build-particle-overview</code></a> (c1 <code>build_particle</code>, queue P1); <a href="../attr-amount-of-energy/SPEC.md"><code>attr-amount-of-energy</code></a> (3.2 the whole's amount of energy and the ownership map; 3.3 C3, every store on the centre's clock); <a href="../collapse-velocity/collapse-velocity.html"><code>collapse-velocity</code></a> (3.1 the history over past, present and future; 3.2 the place on M3,1's block); <a href="../collapse-decay/SPEC.md"><code>collapse-decay</code></a> (3.1 <code>Complete</code>, <code>Candidate</code>, one or several; 3.4 stability); <a href="../object-granularity/object-granularity.html"><code>object-granularity</code></a> (the admission G<sub>a</sub>).</dd>
+<dt>2. Already proved</dt><dd>Called, not proved again: <code>product_image</code> (GENERAL) with its instances <code>common_history_subset</code> and <code>whole_in_product</code> (n = 7); <code>factors_on_fibres</code>; <code>wave_exists_iff_wholeTurn</code>; <code>same_clock_iff_fdr_integral_zero</code>, <code>moving_observer_reads</code>; <code>Decay.one_or_several</code>; <code>decay_complete_iff</code>; Mathlib's derivative of a composition. Their links and states: <a href="#s5">Section 5</a>.</dd>
+<dt>3. Proves here</dt><dd><div class="wrap"><table class="art-t">
+<thead><tr><th>Card</th><th>Statement</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>c1</td><td><code>WholeAcrossSpaces</code>: the description of a particle, one history, the restriction to each space with its clock, the reading map R<sub>W</sub> and the set Y<sub>W</sub> (<a href="#p3-1">3.1</a>, <a href="#p3-3">3.3</a>)</td><td><span class="pill ow">TO COME</span> a definition; its inputs, c2 and c3 of FREEZE-GEO-DEFS, are frozen</td></tr>
+<tr><td>c2</td><td><code>restriction_rate</code>: the rate of the restriction (<a href="#p3-1-iii">3.1 (iii)</a>)</td><td><span class="pill ow">TO COME</span> a call of Mathlib; the name may leave</td></tr>
+<tr><td>c3</td><td><code>whole_description_complete_iff</code>: what "completely" means, at R := R<sub>W</sub> (<a href="#p3-4">3.4</a>)</td><td><span class="pill ow">TO COME</span> a call of <code>factors_on_fibres</code>; the name may leave</td></tr>
+</tbody></table></div>
+<p class="lbl"><b>Gate report (G8):</b> new proofs N = 0 (c2 and c3 are calls of results on file), S = 0; worked examples W = 0; toy calculations T = 0; c1 is a definition. No place is singled out (G4).</p></dd>
+<dt>4. Exports</dt><dd>The description of a particle (c1, <a href="#p3-1">3.1</a> and <a href="#p3-3">3.3</a>) to <code>build-particle-overview</code> (its <code>joint</code> GAP), to every <code>particle-*</code> and <code>quark-*</code> document (the whole each instance is), to <code>pattern-overview</code> (its n2, the converse), <code>geometry-baryon-constraints</code>, <code>unify-strong</code> and <code>unify-weak</code> (the whole whose shares overlap), <code>collapse-decay</code> and <code>collapse-fusion</code> (the whole a collapse acts on). What "completely" means (<a href="#p3-4">3.4</a>) to <code>bsm-pattern</code> and <code>bsm-new-particles</code> (when a candidate would need a further space).</dd>
+</dl>
+</div>
+
+<h2 class="dep" id="against">Exactly where this goes against established physics (bridge, then extension)</h2>
+<p class="lbl">Each premise is stated as its holders state it, labelled IMPORT, and used nowhere in the mathematics. Agreement is never a result. Where the two differ, the burden is on the premise.</p>
+
+<div class="e" id="E1"><h3><span class="k">E1</span>A particle is completely described by its labels</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>Quantum field theory and the standard model (IMPORT, comparison only): a particle is a unitary irreducible representation of spacetime's symmetry, labelled by its rest energy and its spin (Wigner, 1939), with internal charges that label representations of one internal symmetry group; its state is a momentum, a spin projection and those labels, and two particles with the same labels are the same kind.</dd>
+<dt>Bridge</dt><dd>The description here also gives the readings on M³ + M¹ and one reading per internal space (<a href="#p3-1">3.1</a>); every listed value of charge, spin and rest energy passes its space's test (<code>pattern-overview</code> 3.2, cited); every action-type reading is the same on every clock (<code>object-geometry</code> G-e).</dd>
+<dt>Extension</dt><dd>The description is the waves themselves: one history and its restriction to each space (<a href="#p3-1-ii">3.1 (ii)</a>). A list of labels does not fix the waves (the 205 signed components and the 46 tied pairs: <code>pattern-overview</code> 3.6; The Seven Spaces' D3); a list of readings, one per space, need not be one particle's (<a href="#p3-3">3.3</a>; <code>pattern-overview</code> c1); and each internal wave keeps time on the whole's own clock. The burden is on the premise that the labels complete the description.</dd>
+<dt>Decides</dt><dd>An independently tagged reading of an internal coordinate (a harmonic index, a circulation, a signed colour reading) on two preparations with equal labels (<code>pattern-overview</code> 2.5: none on file); for the restriction, X-g's selective loading and recoil at more than one velocity with an independently read internal change. None made.</dd>
+</dl></div>
+
+<div class="e" id="E2"><h3><span class="k">E2</span>One product of internal spaces; independent draws (cited, not restated)</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>A particle as an excitation of quantum fields (their term; here no field is a thing) with its internal labels on one product fibre: <code>geometry-where-when-what</code>'s block, E1, and <code>object-geometry</code>'s, E5. One joint state on a product of spaces, with independent draws: <code>pattern-overview</code>'s block, item 2.</dd>
+<dt>Bridge</dt><dd>One history's readings lie in the product of the images, as on a product (<a href="#p3-3">3.3</a>).</dd>
+<dt>Extension</dt><dd>"+" claims no product; which lists of the product are one whole's is fixed by the one history and its restrictions (<a href="#p3-3">3.3</a>), and that set can be strictly smaller (<code>pattern-overview</code> c1, to state). The author (26 November 2026): "I disagree with your premise of combining internal spaces. We tried that and it didn't work."</dd>
+<dt>Decides</dt><dd>Full-wave registrations on one identified preparation (GEO-X-9); none made.</dd>
+</dl></div>
+
+<div class="e" id="E3"><h3><span class="k">E3</span>The clock an internal wave keeps (the job of item 8 of the physics instructions)</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>General relativity (IMPORT, comparison side; held as <code>object-geometry</code>'s block E1): one metric for every observer, and every clock read off that one metric; a particle's own time is the proper time along its worldline in that metric.</dd>
+<dt>Bridge</dt><dd>For a whole on a platform the target rate f(P(T)), and for a whole in motion f/γ (<a href="#p3-1-ii">3.1 (ii)</a>), are the rates such a metric also gives where its time–time part is read as the clock rate. That is agreement, and agreement is never a result.</dd>
+<dt>Extension</dt><dd>Here each reading belongs to the observer who makes it (A3.2): the clock rate at a place comes from the integral of f · dr (<code>same_clock_iff_fdr_integral_zero</code>, both directions), derived from the conservation laws through the clock step, and no metric enters. The clock belongs to the whole, not to the event: one event carries wholes in different motions, and no Form and no event holds one clock rate (FREEZE-GEO-DEFS, correction C3). Every internal space's wave of one whole keeps that whole's clock.</dd>
+<dt>Decides</dt><dd>X-g's comparison at more than one velocity with an independently read internal change also reads the internal clock in motion; none made. Not touched here: the step by which general relativity merges the frames' different values into one boundary; no statement here compares two frames' boundaries.</dd>
+</dl></div>
+
+<nav class="art-toc" aria-label="Contents">
+<b>Contents</b>
+<ol>
+<li><a href="#s1">Introduction, with pictures</a></li>
+<li><a href="#s2">What this document explains and claims</a></li>
+<li><a href="#s3">The mathematics of each point</a></li>
+<li><a href="#s4">The Lean proof chain</a></li>
+<li><a href="#s5">The Lean proofs: links, status, gaps</a></li>
+<li><a href="#s6">Definitions</a></li>
+<li><a href="#s7">Everything else: the derivation in outline, what is not yet understood, the premise table, the law list, what is owed</a></li>
+</ol>
+<p class="appx">Appendices: <a href="#appxA">A. Objections</a> · <a href="#appxB">B. What is shown and what is not yet shown</a> · <a href="#appxC">C. The function cards in full</a></p>
+</nav>
+
+<section id="s1">
+<h2 class="art-h"><span class="sn">1</span>Introduction</h2>
+<p class="art-lb"><b>Not load bearing.</b> The idea in plain words, with pictures. Each picture adds no claim; the mathematics is in <a href="#s3">Section 3</a>.</p>
+
+<p>The documents before this one say what each internal space is and what a standing wave on it reads. This one says, once for every particle, what the description of a particle is: what the particle documents and the construction of a particle (<code>build-particle-overview</code>) all describe.</p>
+<p class="qa">The author (17 October 2026, as quoted back to him on 12 November 2026): "Yes, this is exactly what particles are - the only states that can exist. The same is true for force carrying particles."</p>
+<p class="qa">The author (26 November 2026): "(all internal spaces subatomic particles form one complex standing wave)"</p>
+
+<p><b>One whole, with one history.</b> A particle is one whole. It has one history on M³ + M¹: its place, the centre of its density in one named observer's units, at every moment of its domain, past, present and future. That history says where and when the particle is.</p>
+
+<p><b>What it is, on each internal space.</b> Above every event sits each attribute's own internal space (the approved line, <b>Geometry = M³ + M¹ + K_Q + K_S + K_C + K_F + K_I + K_G + K_E</b>; "+" claims no product, no shared metric, no coupling). On each internal space the particle has one wave, and that wave is the one its history restricts to. In symbols, for every internal space a, ρ<sub>a</sub>(P(T)) = s<sub>a</sub>(τ<sub>a</sub>(T)): the restriction ρ<sub>a</sub> of the history P at the moment T is the wave s<sub>a</sub> at the time τ<sub>a</sub>(T) of the clock it keeps.</p>
+
+<p><b>Whose clock.</b> No internal space holds a clock of its own. Each internal wave keeps time on the clock of the whole that carries it. For a whole on a platform that clock is to run at the rate f of the observer on a platform at its place; for a whole in motion, at f/γ. So every internal wave of one particle turns faster or slower together as the whole's clock does, and every reading of the kind "action" stays the same.</p>
+
+<figure id="fig1">
+<p class="figtitle">Picture 1 · one history, and the wave it restricts to on each space</p>
+<svg viewBox="0 0 760 390" role="img" aria-labelledby="fig1t fig1d">
+<title id="fig1t">One history on the sheet of M3,1 with the column of internal spaces above three of its events</title>
+<desc id="fig1d">A curve across a sheet of events is one history; above three of its events stands a column of seven small dials, one for each internal space; dashed lines join each event to the dials above it; a slider sets the clock rate of the whole, and every hand turns faster or slower together.</desc>
+<path class="plane" d="M30 372 L560 372 L730 292 L200 292 Z"/>
+<path class="grid" d="M130 372 L300 292 M240 372 L410 292 M350 372 L520 292 M460 372 L630 292 M80 350 L600 350 M120 330 L640 330 M160 310 L680 310"/>
+<path class="hist" d="M110 360 C 210 330, 300 362, 380 340 S 560 300, 660 312"/>
+<path class="rho" d="M140.0 352.7 L156.2 258 L156.2 36"/>
+<path class="rho" d="M156.2 36 L173 36"/>
+<path class="rho" d="M156.2 70 L173 70"/>
+<path class="rho" d="M156.2 104 L173 104"/>
+<path class="rho" d="M156.2 138 L173 138"/>
+<path class="rho" d="M156.2 172 L173 172"/>
+<path class="rho" d="M156.2 206 L173 206"/>
+<path class="rho" d="M156.2 240 L173 240"/>
+<path class="rho" d="M370.0 342.5 L386.2 258 L386.2 36"/>
+<path class="rho" d="M386.2 36 L403 36"/>
+<path class="rho" d="M386.2 70 L403 70"/>
+<path class="rho" d="M386.2 104 L403 104"/>
+<path class="rho" d="M386.2 138 L403 138"/>
+<path class="rho" d="M386.2 172 L403 172"/>
+<path class="rho" d="M386.2 206 L403 206"/>
+<path class="rho" d="M386.2 240 L403 240"/>
+<text class="t-s" x="382.2" y="142" text-anchor="end">ρ_a</text>
+<path class="rho" d="M600.0 308.2 L616.2 258 L616.2 36"/>
+<path class="rho" d="M616.2 36 L633 36"/>
+<path class="rho" d="M616.2 70 L633 70"/>
+<path class="rho" d="M616.2 104 L633 104"/>
+<path class="rho" d="M616.2 138 L633 138"/>
+<path class="rho" d="M616.2 172 L633 172"/>
+<path class="rho" d="M616.2 206 L633 206"/>
+<path class="rho" d="M616.2 240 L633 240"/>
+<circle class="node" cx="140.0" cy="352.7" r="5"/>
+<text class="t-s" x="140.0" y="372.7" text-anchor="middle">earlier</text>
+<circle class="node" cx="370.0" cy="342.5" r="5"/>
+<text class="t-s" x="370.0" y="362.5" text-anchor="middle">now</text>
+<circle class="node" cx="600.0" cy="308.2" r="5"/>
+<text class="t-s" x="600.0" y="328.2" text-anchor="middle">later</text>
+<circle class="sp" cx="185" cy="36" r="12"/>
+<line class="ph" id="h00" x1="185" y1="36" x2="185.00" y2="26.50"/>
+<circle class="sp" cx="185" cy="70" r="12"/>
+<line class="ph" id="h01" x1="185" y1="70" x2="178.88" y2="62.73"/>
+<circle class="sp" cx="185" cy="104" r="12"/>
+<line class="ph" id="h02" x1="185" y1="104" x2="175.64" y2="102.39"/>
+<circle class="sp" cx="185" cy="138" r="12"/>
+<line class="ph" id="h03" x1="185" y1="138" x2="176.80" y2="142.80"/>
+<circle class="sp" cx="185" cy="172" r="12"/>
+<line class="ph" id="h04" x1="185" y1="172" x2="181.82" y2="180.95"/>
+<circle class="sp" cx="185" cy="206" r="12"/>
+<line class="ph" id="h05" x1="185" y1="206" x2="188.33" y2="214.90"/>
+<circle class="sp" cx="185" cy="240" r="12"/>
+<line class="ph" id="h06" x1="185" y1="240" x2="193.28" y2="244.66"/>
+<circle class="sp" cx="415" cy="36" r="12"/>
+<line class="ph" id="h10" x1="415" y1="36" x2="407.56" y2="30.09"/>
+<circle class="sp" cx="415" cy="70" r="12"/>
+<line class="ph" id="h11" x1="415" y1="70" x2="405.50" y2="70.28"/>
+<circle class="sp" cx="415" cy="104" r="12"/>
+<line class="ph" id="h12" x1="415" y1="104" x2="407.92" y2="110.33"/>
+<circle class="sp" cx="415" cy="138" r="12"/>
+<line class="ph" id="h13" x1="415" y1="138" x2="413.66" y2="147.40"/>
+<circle class="sp" cx="415" cy="172" r="12"/>
+<line class="ph" id="h14" x1="415" y1="172" x2="420.03" y2="180.06"/>
+<circle class="sp" cx="415" cy="206" r="12"/>
+<line class="ph" id="h15" x1="415" y1="206" x2="424.04" y2="208.92"/>
+<circle class="sp" cx="415" cy="240" r="12"/>
+<line class="ph" id="h16" x1="415" y1="240" x2="423.80" y2="236.41"/>
+<circle class="sp" cx="645" cy="36" r="12"/>
+<line class="ph" id="h20" x1="645" y1="36" x2="635.75" y2="38.16"/>
+<circle class="sp" cx="645" cy="70" r="12"/>
+<line class="ph" id="h21" x1="645" y1="70" x2="639.31" y2="77.61"/>
+<circle class="sp" cx="645" cy="104" r="12"/>
+<line class="ph" id="h22" x1="645" y1="104" x2="645.55" y2="113.48"/>
+<circle class="sp" cx="645" cy="138" r="12"/>
+<line class="ph" id="h23" x1="645" y1="138" x2="651.53" y2="144.90"/>
+<circle class="sp" cx="645" cy="172" r="12"/>
+<line class="ph" id="h24" x1="645" y1="172" x2="654.44" y2="173.07"/>
+<circle class="sp" cx="645" cy="206" r="12"/>
+<line class="ph" id="h25" x1="645" y1="206" x2="652.91" y2="200.73"/>
+<circle class="sp" cx="645" cy="240" r="12"/>
+<line class="ph" id="h26" x1="645" y1="240" x2="647.65" y2="230.88"/>
+<g class="t-l" text-anchor="end">
+<text x="96" y="40">K_Q</text><text x="96" y="74">K_S</text><text x="96" y="108">K_C</text><text x="96" y="142">K_F</text><text x="96" y="176">K_I</text><text x="96" y="210">K_G</text><text x="96" y="244">K_E</text>
+</g>
+<text class="t-h" x="40" y="388">M3,1: one history P(T), read on a named observer's clock and rulers</text>
+<text class="t-s" x="745" y="14" text-anchor="end">dashed: the restriction ρ_a from the history to each space</text>
+</svg>
+<div class="slider"><label for="p1f">Clock rate of the whole at its place, f</label><input id="p1f" type="range" min="0.10" max="1.00" step="0.01" value="1.00"></div>
+<p class="readout" id="p1out">f = 1.00 · each wave turns at f · ω_a · every action-type reading J_a: unchanged</p>
+<figcaption>Picture 1 (no claim). One history on the sheet of M3,1 says where and when (<a href="#p3-1">3.1</a>). Above three of its events, earlier, now and later, stands the column of the seven internal spaces of A2, each with its wave drawn as a turning hand; the dashed lines are the restrictions ρ<sub>a</sub> from the history to each space (GEO-X-11, <a href="#p3-1-ii">3.1 (ii)</a>). The slider sets the clock rate of the whole at its place: every hand of the whole turns faster or slower together, each at its own frequency times the one factor f, and every action-type reading stays the same (<code>object-geometry</code> G-e). The picture draws one rate along the whole history; along a history the rate is f(P(T)) at each moment for a whole on a platform, and f/γ for a whole in motion. Nothing is drawn between two spaces: "+" claims no product, no shared metric and no coupling, and the angle between two spaces is not yet defined. Cited, not redrawn: the column of spaces above one event (<code>geometry-where-when-what</code>, Picture 1).</figcaption>
+</figure>
+
+<p><b>At every moment, a whole.</b> At every moment of its history, past, present and future, the particle passes Granularity's whole-turn test: every value allowed, every registered cycle a whole turn of its unit, every reading admitted. Whether the test applies to each space on its own or only to the whole wave across the spaces is not yet understood; nothing here waits on it.</p>
+<p class="qa">The author (30 November 2026): "The science can tell us, but we need a standing wave in all internal dimensions, and it can't interfere with itself in the past and future."</p>
+
+<p><b>One history is more than seven readings.</b> Read one history on each space and you get one reading per space, and that list always lies among the lists each space allows on its own. The reverse is not automatic: a list of readings, one allowed on each space, need not come from one history. Which lists are one particle's is fixed by the one history and its restrictions, and the restriction a named particle realizes is not yet understood.</p>
+
+<p><b>What "described completely" means.</b> Every measured property of the particle is meant to be read from this one description. A further space would be shown to be needed only by two preparations equal in everything the description reads and different in a measured property. For the 31 measured attributes of the index's list, none has been found. That every one of them is read from the description is not yet shown, property by property.</p>
+
+<figure id="fig2">
+<p class="figtitle">Picture 2 · the description, and the 31 measured attributes it is to carry</p>
+<svg viewBox="0 0 760 500" role="img" aria-labelledby="fig2t fig2d">
+<title id="fig2t">The description of one whole as one card, above the 31 measured attributes sorted by where each is read</title>
+<desc id="fig2d">A card at the top shows the reading map of one whole: its readings on M3,1 and one reading on each of the seven internal spaces. Below it, 31 numbered tiles are sorted into eight groups by where each attribute is read; the three tiles of a joint wave are dashed and marked as waiting; the tile of light is marked as read on M3,1 itself.</desc>
+<rect class="cardbox" x="60" y="14" width="640" height="78" rx="10"/>
+<text class="t-l" x="380" y="40" text-anchor="middle">The description of one whole W (c1): R_W(T) =</text>
+<text class="t-l" x="380" y="70" text-anchor="middle">( readings on M³ + M¹ ; R_Q, R_S, R_C, R_F, R_I, R_G, R_E of ρ_a(P(T)) )</text>
+<path class="ax" d="M380 92 L380 118"/>
+<text class="grp" x="40" y="130">One space at a time (the eight outside the 23)</text>
+<g><title>Row 1: Rest energy and inertia</title><rect class="tile" x="40" y="140" width="36" height="30" rx="5"/><text class="tn" x="58" y="160" text-anchor="middle">1</text></g>
+<g><title>Row 2: The response to gravity</title><rect class="tile" x="82" y="140" width="36" height="30" rx="5"/><text class="tn" x="100" y="160" text-anchor="middle">2</text></g>
+<g><title>Row 3: Electric charge, its sign and the electric response</title><rect class="tile" x="124" y="140" width="36" height="30" rx="5"/><text class="tn" x="142" y="160" text-anchor="middle">3</text></g>
+<g><title>Row 4: Whole charges of hadrons, and no free thirds</title><rect class="tile" x="166" y="140" width="36" height="30" rx="5"/><text class="tn" x="184" y="160" text-anchor="middle">4</text></g>
+<g><title>Row 5: Spin, its projection and its rotation sign</title><rect class="tile" x="208" y="140" width="36" height="30" rx="5"/><text class="tn" x="226" y="160" text-anchor="middle">5</text></g>
+<g><title>Row 18: Flavour mixing and neutrino oscillations</title><rect class="tile" x="250" y="140" width="36" height="30" rx="5"/><text class="tn" x="268" y="160" text-anchor="middle">18</text></g>
+<g><title>Row 25: Colour and resolved hadronic structure</title><rect class="tile" x="292" y="140" width="36" height="30" rx="5"/><text class="tn" x="310" y="160" text-anchor="middle">25</text></g>
+<g><title>Row 26: Ferromagnetism and the Einstein-de Haas ratio</title><rect class="tile" x="334" y="140" width="36" height="30" rx="5"/><text class="tn" x="352" y="160" text-anchor="middle">26</text></g>
+<text class="grp" x="430" y="130">An overlap of spaces</text>
+<g><title>Row 6: The magnetic moments of the electron and the muon</title><rect class="tile" x="430" y="140" width="36" height="30" rx="5"/><text class="tn" x="448" y="160" text-anchor="middle">6</text></g>
+<g><title>Row 7: The magnetic moments of the proton and the neutron</title><rect class="tile" x="472" y="140" width="36" height="30" rx="5"/><text class="tn" x="490" y="160" text-anchor="middle">7</text></g>
+<g><title>Row 8: A permanent electric dipole tied to spin</title><rect class="tile" x="514" y="140" width="36" height="30" rx="5"/><text class="tn" x="532" y="160" text-anchor="middle">8</text></g>
+<g><title>Row 13: Parity violation in beta decay</title><rect class="tile" x="556" y="140" width="36" height="30" rx="5"/><text class="tn" x="574" y="160" text-anchor="middle">13</text></g>
+<g><title>Row 17: An event and its mirror-reversed partner</title><rect class="tile" x="598" y="140" width="36" height="30" rx="5"/><text class="tn" x="616" y="160" text-anchor="middle">17</text></g>
+<text class="grp" x="40" y="220">Existing readings taken together</text>
+<g><title>Row 10: Shells, the periodic table, stability and hardness</title><rect class="tile" x="40" y="230" width="36" height="30" rx="5"/><text class="tn" x="58" y="250" text-anchor="middle">10</text></g>
+<g><title>Row 11: White dwarfs and neutron stars</title><rect class="tile" x="82" y="230" width="36" height="30" rx="5"/><text class="tn" x="100" y="250" text-anchor="middle">11</text></g>
+<g><title>Row 14: The handedness of neutrinos</title><rect class="tile" x="124" y="230" width="36" height="30" rx="5"/><text class="tn" x="142" y="250" text-anchor="middle">14</text></g>
+<g><title>Row 15: Charged weak channels and the W</title><rect class="tile" x="166" y="230" width="36" height="30" rx="5"/><text class="tn" x="184" y="250" text-anchor="middle">15</text></g>
+<g><title>Row 16: Neutral currents and the Z</title><rect class="tile" x="208" y="230" width="36" height="30" rx="5"/><text class="tn" x="226" y="250" text-anchor="middle">16</text></g>
+<g><title>Row 27: Paramagnetism and diamagnetism</title><rect class="tile" x="250" y="230" width="36" height="30" rx="5"/><text class="tn" x="268" y="250" text-anchor="middle">27</text></g>
+<g><title>Row 31: Size, higher moments and correlations</title><rect class="tile" x="292" y="230" width="36" height="30" rx="5"/><text class="tn" x="310" y="250" text-anchor="middle">31</text></g>
+<text class="grp" x="430" y="220">A joint wave: waits on 3.3 (X-g) and 3.1 (viii)</text>
+<g><title>Row 9: Exchange and exclusion of identical particles</title><rect class="tile wait" x="430" y="230" width="36" height="30" rx="5"/><text class="tn" x="448" y="250" text-anchor="middle">9</text></g>
+<g><title>Row 12: Lasers and Bose-Einstein condensation</title><rect class="tile wait" x="472" y="230" width="36" height="30" rx="5"/><text class="tn" x="490" y="250" text-anchor="middle">12</text></g>
+<g><title>Row 29: Superfluid helium-4 and helium-3</title><rect class="tile wait" x="514" y="230" width="36" height="30" rx="5"/><text class="tn" x="532" y="250" text-anchor="middle">29</text></g>
+<text class="grp" x="40" y="310">The collapse</text>
+<g><title>Row 22: Lifetimes, widths and stability</title><rect class="tile" x="40" y="320" width="36" height="30" rx="5"/><text class="tn" x="58" y="340" text-anchor="middle">22</text></g>
+<text class="grp" x="200" y="310">M3,1 itself: R_W's first component</text>
+<g><title>Row 30: Light: polarization, propagation and neutral response</title><rect class="tile m31" x="200" y="320" width="36" height="30" rx="5"/><text class="tn" x="218" y="340" text-anchor="middle">30</text></g>
+<text class="grp" x="430" y="310">A preparation</text>
+<g><title>Row 21: The Higgs</title><rect class="tile" x="430" y="320" width="36" height="30" rx="5"/><text class="tn" x="448" y="340" text-anchor="middle">21</text></g>
+<text class="grp" x="40" y="400">Room, constraints, or nothing printed</text>
+<g><title>Row 19: Baryon number</title><rect class="tile" x="40" y="410" width="36" height="30" rx="5"/><text class="tn" x="58" y="430" text-anchor="middle">19</text></g>
+<g><title>Row 20: Lepton number, total and by flavour</title><rect class="tile" x="82" y="410" width="36" height="30" rx="5"/><text class="tn" x="100" y="430" text-anchor="middle">20</text></g>
+<g><title>Row 23: Isospin multiplets</title><rect class="tile" x="124" y="410" width="36" height="30" rx="5"/><text class="tn" x="142" y="430" text-anchor="middle">23</text></g>
+<g><title>Row 24: Intrinsic parity and C-parity</title><rect class="tile" x="166" y="410" width="36" height="30" rx="5"/><text class="tn" x="184" y="430" text-anchor="middle">24</text></g>
+<g><title>Row 28: Superconductivity</title><rect class="tile" x="208" y="410" width="36" height="30" rx="5"/><text class="tn" x="226" y="430" text-anchor="middle">28</text></g>
+<text class="t-s" x="40" y="480">dashed: waits on the restriction a named whole realizes · shaded green: read on M3,1 itself</text>
+</svg>
+<figcaption>Picture 2 (no claim). The 31 measured attributes of the index's list, each a numbered tile (hover for its name), sorted by where each is read. The sort of the 23 rows that no single space carries is the first sort of <code>ATTRIBUTES_BY_SPACE</code> §3, which <code>attr-standing-waves</code> draws as its Picture 5 (not approved; not checked row by row); the eight other rows are the ones the spaces carry one at a time. The card at the top is the description of one whole (<a href="#p3-1">3.1</a>); every tile is to be read through it (<a href="#p3-4">3.4</a>). The tiles of a joint wave (rows 9, 12 and 29) wait on the restriction a named whole realizes (<a href="#p3-3">3.3</a>) and on one definition of a whole (<a href="#p3-1-viii">3.1 (viii)</a>). Row 30 is read on M3,1 itself, the description's first component. Whether each tile factors through the description, row by row, is owed (a2, <a href="#s7-6">7.6</a>). Cited, not redrawn: the product of the seven images with one whole's set inside it (<code>pattern-overview</code>, Picture C).</figcaption>
+</figure>
+
+<p><b>Every particle an instance.</b> Each particle document applies one general construction, <code>build_particle</code>, to its observed whole; what that construction outputs at the observed whole is this description. The one step of it that the files cannot yet carry, one common preparation read on every space, is the restriction a named particle realizes, held here.</p>
+<p class="qa">The author (12 November 2026): "I don't want the prose to be load bearing, but it can inform physics."</p>
+</section>
+
+<section id="s2">
+<h2 class="art-h"><span class="sn">2</span>What this document explains and claims</h2>
+<p class="art-lb"><b>Not load bearing.</b> The points in prose. Point 2.k is carried by 3.k, described in Lean by 4.k and linked with its status in 5.k. The author's approved prose is copied word for word and marked as his.</p>
+
+<div class="pt" id="p2-1"><div class="k">2.1</div><div><h3>One whole, with where, when and what in one description</h3>
+<div class="approved"><span class="tag">Approved prose · The Seven Spaces, §3.1, sentences 1 and 2 (v2.18.0), word for word</span>
+<p class="aq" id="aq1">A particle is not seven separate waves that happen to sit together. It is one history of one whole on one external support, with a reading on each space.</p></div>
+<p><b>One whole.</b> A particle is a whole: one history over M³ + M¹ and every internal space, which passes Granularity's test at every moment. Nothing in its description joins two internal spaces to each other; each internal space is joined only to the one history of this whole.</p>
+<p class="qa">The author (26 November 2026): "(basically all particles form on complex standing wave)"</p>
+<p><b>Where, when and what.</b> The whole's history on M³ + M¹ says where and when; on each internal space, the wave that history restricts to says what. Each internal wave keeps time on the clock of the whole that carries it, so it changes exactly as that clock runs along the history: for a whole on a platform, at the rate of the observer on a platform at its place; for a whole in motion, at that rate divided by γ. The rate of the restriction follows from the restriction itself.</p>
+<p class="qa">The author (30 November 2026): "Every part of a particles standing wave runs on the same clock because they're all at the same location in m3,1"</p>
+<p><b>Every particle an instance.</b> Each particle document applies one general construction, <code>build_particle</code>; its output at the observed whole is this description. The step of that construction that needs one common preparation read on every space is the restriction of 2.3 at the observed whole.</p>
+<p class="qa">The author (5 December 2026): "I think the math has already answered it"</p></div></div>
+
+<div class="pt" id="p2-2"><div class="k">2.2</div><div><h3>Standing waves at every moment</h3>
+<p>The whole passes the whole-turn test at every moment of its history, past, present and future: on every space separately, or only for the whole wave. Which of the two holds is not yet understood, an observation is named that would decide, and nothing on this page waits on it.</p>
+<p class="qa">The author (30 November 2026): "The science can tell us, but we need a standing wave in all internal dimensions, and it can't interfere with itself in the past and future."</p></div></div>
+
+<div class="pt" id="p2-3"><div class="k">2.3</div><div><h3>One history is more than seven readings</h3>
+<div class="approved"><span class="tag">Approved prose · The Seven Spaces, §3.1, sentences 4 and 5 (v2.18.0), word for word</span>
+<p class="aq" id="aq2">Projecting one history gives seven witnesses, so the inclusion holds (proved in Lean for every history). The reverse would need a construction of one history from seven separate witnesses, and that is exactly what is missing.</p></div>
+<p>Held here: a list of readings, one per space, is one whole's exactly when some history of that whole and its restrictions give it. What is not yet understood is the content of that sentence for a named particle: the restriction it realizes and the set of its histories.</p></div></div>
+
+<div class="pt" id="p2-4"><div class="k">2.4</div><div><h3>What "completely" means</h3>
+<p>"Described completely" means: every measured reading of the particle, on M³ + M¹, on each internal space and of several spaces taken together, is a function of this one description. A further space would be shown to be needed only by two preparations equal in every reading the description gives and different in a measured one. On file, for every one of the 31 attributes on the list, no further space is shown to be needed. That every one is a function of the description is not yet shown: it needs one whole given its state on all seven spaces, which waits on 2.3.</p></div></div>
+
+<div class="pt" id="p2-5"><div class="k">2.5</div><div><h3>Not yet understood</h3>
+<p>The restriction a named particle realizes, and the set of its histories; which domain of the whole-turn test is physical; the wave's motion in M3,1 between collapses; the clock of an internal wave at a place, to derive; the admission on five spaces; the converse of stability; the constants the anchors leave. Each has its holder (<a href="#p3-5">3.5</a>).</p></div></div>
+</section>
+
+<section id="s3">
+<h2 class="art-h"><span class="sn">3</span>The mathematics of each point</h2>
+<p class="art-lb"><b>Load bearing.</b> Each statement carries its labels (DERIVED, OBSERVED, EXPLANATION, HINT, IMPORT, UNTRACED; DEFINITION, AXIOM and MATHEMATICS as the files give them) and its carrier. The numbering is the specification's, which other documents cite (for example "<code>particle-standing-waves</code> 3.1 (iv)" in the frozen c5). Class of every statement: every whole; any finite index of internal spaces (the seven of A2 an instance); every observer, on a platform or in motion; every moment of the history, past, present and future, inside the causal boundary of the frame of the calculation; N wholes in any arrangement. No number of bodies, no chosen particle, no place singled out, no estimate in place of an exact value. There is no difference between inside and outside L.</p>
+
+<div class="blk" id="p3-1"><h3><span class="k">3.1</span>The description of a particle (GEO-X-11, held here; card c1, a definition to write)</h3>
+<ol class="steps" type="i">
+<li id="p3-1-i"><b>The history and the whole.</b> On the frozen types (FREEZE-GEO-DEFS, frozen 6 December 2026, 04:01 PST): one history z : (i : Option A) → Fr → Block(i) (<code>Ownership.History</code>; c5's <code>Geometry.Block</code>: the external block <code>Ext</code>, a whole's state on M³ + M¹ at one moment, and on each internal space a the state s<sub>a</sub> = (φ<sub>a</sub>, ∂<sub>τ</sub>φ<sub>a</sub>)); Granularity's data g over any finite set of attributes (<code>GranularityOver</code>; on file for <code>Decay.Granularity</code>: "Dimension values include the external coordinates."); a domain test. A particle is a whole: Whole(g, test, z) (c3, DEFINITION, frozen; <code>geometry-where-when-what</code> 3.4 holds the predicate; on the seven spaces it is <code>Decay.Complete</code> itself, both directions, <code>decay_complete_iff</code>).</li>
+<li id="p3-1-ii"><b>The restriction, with the whole's clock.</b> For every internal space a: ρ<sub>a</sub>(P(T)) = s<sub>a</sub>(τ<sub>a</sub>(T)) (DEFINITION, OPL-0022; the library: "equations DEFINITION", the ρ<sub>a</sub> of a named whole MISSING; its physics UNTRACED). P(T): the whole's history on M³ + M¹; s<sub>a</sub>: its wave on K<sub>a</sub>; ρ<sub>a</sub>: a map from the external block's values to K<sub>a</sub>'s states. τ<sub>a</sub> is the clock of the whole that carries the wave: no Form holds a clock, since one event carries wholes in different motions whose rates differ (FREEZE-GEO-DEFS, correction C3, DEFINITION, frozen; <code>object-geometry</code> 3.7). For a whole on a platform along P(T) the target is <code>ClockOnPlatform</code>: for every T, dτ/dT = f(P(T)) (named, not imposed; <code>object-geometry</code> a3, to derive; register R097). For a whole in motion: f/γ, with 0 &lt; f/γ ≤ f and f/γ = f exactly when the velocity is zero (<code>moving_observer_reads</code>, DERIVED, PROVED, reviewed, REV-12). This replaces the library's "the shared clock conditional on G2 and IP3" (G2 UNTRACED, IP3 IMPORT) as the clock's carrier. On a3's target for each a, every τ<sub>a</sub> of one whole has the rate f(P(T)): its internal waves sit at its one place, the case P = Q of the general statement. For parts of a whole at places P and Q, along any path between them on which the clock step f′ = g/C² holds, f &gt; 0 and g/(C²f) is continuous: f(P) = f(Q) ⟺ the integral of f · dr along the path is zero (<code>same_clock_iff_fdr_integral_zero</code>, DERIVED, PROVED, reviewed; <code>geometry-where-when-what</code> 3.3 (ii)); at one place, always.</li>
+<li id="p3-1-iii"><b>The rate.</b> For normed spaces E (the external block, any finite dimension) and V<sub>a</sub>, maps P : ℝ → E, τ<sub>a</sub> : ℝ → ℝ, s<sub>a</sub> : ℝ → V<sub>a</sub>, ρ<sub>a</sub> : E → V<sub>a</sub>, each differentiable at the point used, and ρ<sub>a</sub> ∘ P = s<sub>a</sub> ∘ τ<sub>a</sub> on a neighbourhood of T: Dρ<sub>a</sub>(P(T))(Ṗ(T)) = τ̇<sub>a</sub>(T) · ṡ<sub>a</sub>(τ<sub>a</sub>(T)) (MATHEMATICS: the derivative of a composition on each side, and the uniqueness of the derivative of two functions equal near T; card c2, a call). Equality at T alone does not give it. U-III's sentence, an assistant's text (UNTRACED; a HINT for where to look), as the specification quotes it: "The second relation follows by differentiating the first."</li>
+<li id="p3-1-iv"><b>The external block and the place.</b> The whole's wave on M3,1's block is nonzero everywhere in the observable universe: PR6's C2, which there says "settled"; <code>geometry-where-when-what</code> a2 labels it HINT, PROSE ONLY. Both are cited and neither is chosen. Its place at a moment is the centre of its density on M³ in one named observer's units, place(ν, e) = centre(ν, ρ<sub>e</sub>) for a measure ν of the calculation (c5 <code>place</code>, DEFINITION, frozen; which density is NOT FIXED; <code>geometry-where-when-what</code> 3.1). The history P(T) is that place along the domain, over past, present and future inside the causal boundary of the frame of the calculation (<code>collapse-velocity</code> 3.1, 3.2).</li>
+<li id="p3-1-v"><b>The reading map, and every particle an instance.</b> R<sub>W</sub>(T) = (the readings of W on M³ + M¹ at T; (R<sub>a</sub>(ρ<sub>a</sub>(P(T))))<sub>a</sub>) (DEFINITION, an entry of c1). Each particle is an instance of one general construction (A11, decided by the proof gate, whose requirements read "A particular case is never proved on its own; it is an instance of a general result"; the wave file's section "Added 21:12"): <code>build-particle-overview</code>'s card c1, <code>build_particle</code> (reading 1; to write; its draft is checked, with GAPs). Its export at the observed whole carries, for each space, the share readings, the admission verdict, each constant's state and the reversal readings, and the whole's readings on M³ + M¹ (queue P1, decided): R<sub>W</sub> at the observed whole. Its <code>joint</code> GAP, in the checked draft's words "construct one common preparation on sufficient Forms for the observed whole and every eligible row", is X-g at the observed whole (<a href="#p3-3">3.3</a>; SERIES-ALIGN-6, queue PS1), its statement unchanged.</li>
+<li id="p3-1-vi"><b>Nothing joins two spaces.</b> No component of c1 joins two internal Forms: the approved "+" claims no product, no shared metric, no coupling, and the frozen c2 and c5 hold no entry that joins two Forms. Each ρ<sub>a</sub> joins one internal block to the one history of this whole. Whether ρ<sub>a</sub> is a property of the whole only, never a term of the Geometry, is a1's (UNTRACED either way).</li>
+<li id="p3-1-vii"><b>Two stores on one clock (SPECIFIC, flagged).</b> GEO-X-11's second clause, in the library's notation and on G2 and IP3: "at fixed <b>P</b>, two stores on one clock give ∂(kω_S)/∂E_I = ω_S c²P²/(E₀² + c²P²)^{3/2}". By the number test it is SPECIFIC (two stores). Its general form is the statement for every finite family of entries on or off the centre's clock (<code>attr-amount-of-energy</code> 3.3, C3: the whole obeys H = γE₀, P = γE₀V/C² at one V ≠ 0 exactly when the entries off the clock add to zero; with every entry positive, exactly when every store rides the centre's clock), with the clock change of every frequency (<code>object-geometry</code> G-e). Whether the clause is an instance of these, or which general statement is to be written, is a1's. Nothing on this page uses the clause.</li>
+<li id="p3-1-viii"><b>One definition of a whole.</b> The library calls T-04 DEFINED TWICE: (b) <code>DSpace</code>, <code>DJoint</code>; (c) <code>Decay.Complete</code> (SWA, TRIP-DOMAIN). Read in the Lean: <code>Complete</code>'s turn test is <code>Decay.Turns</code>, which is <code>DSpace</code> or <code>DJoint</code> by the <code>DomainTest</code> (Decay.lean, lines 59 to 66), so (c) calls (b), and the two entries read as one definition whose domain is an argument. The frozen c3 says the same over any finite set of attributes (<code>Whole</code> with <code>TurnsOver</code>). The library's wording waits on a1, and SWA holds it.</li>
+</ol>
+</div>
+
+<div class="blk" id="p3-2"><h3><span class="k">3.2</span>The whole-turn test at every moment (cited, not restated)</h3>
+<ol class="steps" type="i">
+<li><b>The test.</b> <code>Complete</code> (Decay.lean, line 64): at every frame f of the history, every block's value allowed and every registered cycle of every block, the external block included, a whole turn of its unit (WholeTurn(s, J) ⟺ e<sup>2πiJ/s</sup> = 1); every reading admitted; and the turn test on the domain. On TRIP-PHASE (UNTRACED), the wave a turn leaves exists exactly when the whole-turn test passes (<code>wave_exists_iff_wholeTurn</code>, PROVED, public; the standing-wave axiom, AXIOM, confirmed by the author on 2 December 2026; its premises ROUTE-TURN and EXIST-READING UNTRACED, ANCHOR-EXT OBSERVED).</li>
+<li><b>The two domains.</b> For every finite set of spaces and readings J<sub>a</sub>, with u<sub>a</sub> = e<sup>2πiJ<sub>a</sub>/s</sup>: D-SPACE (every u<sub>a</sub> = 1) ⟹ D-JOINT (Π<sub>a</sub>u<sub>a</sub> = 1); D-JOINT without D-SPACE exactly when ΣJ<sub>a</sub> ∈ sℤ and some J<sub>a</sub> ∉ sℤ (<code>attr-standing-waves</code> 3.7, its card C3 <code>domain_tests_general</code>, to state over any finite set; on the seven, <code>dSpace_imp_dJoint</code> and its neighbours, PROVED, SPECIFIC by the number test; register R264).</li>
+<li><b>Which is physical: not yet understood</b> (EP-12; TRIP-DOMAIN, register R053). The observation that would decide, in EP-12's words: "a found fractional charge whose opposite phase is carried by another internal space would select D-JOINT". Lee et al. 2002 does not decide. Every statement on this page stands on both domains, and none waits on the choice.</li>
+<li><b>The admission.</b> On colour, flavour, inertia and the two couplings (The Seven Spaces' D1): the closing of every space, <code>R_closing</code> with <code>local_on_complete</code>, G free (<code>object-geometry</code> G-i); the admission G<sub>a</sub> itself is Granularity's (<code>object-granularity</code>; register R045).</li>
+</ol>
+</div>
+
+<div class="blk" id="p3-3"><h3><span class="k">3.3</span>One history and the product; the converse (held here with X-g)</h3>
+<ol class="steps" type="i">
+<li><b>The product of the images.</b> For every n, every family of reading maps R<sub>i</sub> : X<sub>i</sub> → Y<sub>i</sub> and allowed sets A<sub>i</sub> ⊆ X<sub>i</sub>, and every list y: (∃ x, (∀ i, x<sub>i</sub> ∈ A<sub>i</sub>) ∧ (∀ i, R<sub>i</sub>(x<sub>i</sub>) = y<sub>i</sub>)) ⟺ ∀ i, y<sub>i</sub> ∈ R<sub>i</sub>(A<sub>i</sub>) (<code>product_image</code>, GENERAL, PROVED, public). So the readings of one history, each coordinate in its space's allowed set, lie in ∏<sub>i</sub> R<sub>i</sub>(A<sub>i</sub>) (<code>common_history_subset</code> and <code>whole_in_product</code>: INSTANCES at n = 7; <code>pattern-overview</code> 3.4).</li>
+<li><b>Strict.</b> The set of one whole's lists can be strictly smaller than the product, with every projection that forgets one coordinate full: <code>pattern-overview</code>'s card c1, <code>parity_joint_strict</code>, a general counterexample, to state (not yet frozen). On file only its toy fixtures (SPECIFIC), which this page does not carry (d2).</li>
+<li><b>Held here: one whole's lists.</b> Y<sub>W</sub> := {R<sub>W</sub>(T) : T on a history of W, the history in 𝓗<sub>W</sub>} (DEFINITION, an entry of c1), with R<sub>W</sub> as in <a href="#p3-1-v">3.1 (v)</a>. So a list is one whole's exactly when some history of W in 𝓗<sub>W</sub> and its restrictions give it. This is the converse of <code>pattern-overview</code> 3.4 (its n2) and the "one whole" half of The Seven Spaces' D2.</li>
+<li><b>Not yet understood:</b> the set 𝓗<sub>W</sub> of the histories of an identified whole, and the realized restriction ρ<sub>a</sub> of a named whole (X-g, NOT FIXED). What would fix it, in the library's row: "Derive the restrictions, shared trajectory, clock changes and independently owned energy terms for the same prepared whole. Compare selective loading and recoil at more than one velocity with an independently read internal change" (IIG Appendix D). The Seven Spaces' D2 names the other observation: "observe a repeatable tagged parent and its separated daughters". D2's event maps C<sub>s,ℓ</sub>, with (T) and (S), are the Collapse's workings and are out of scope (d1). Which local energies are one whole's distinct stores, the ownership map, is UNTRACED and held by <code>attr-amount-of-energy</code> 3.2.</li>
+<li><b>At the observed whole.</b> <code>build_particle</code>'s <code>joint</code> GAP is this statement at the observed whole (<a href="#p3-1-v">3.1 (v)</a>).</li>
+</ol>
+</div>
+
+<div class="blk" id="p3-4"><h3><span class="k">3.4</span>What "completely" means (card c3, a call)</h3>
+<ol class="steps" type="i">
+<li><b>The test.</b> For every whole W, every set H of its preparations, every nonempty set 𝓨 and every measured reading Y : H → 𝓨: Y is read from the description ⟺ ∃ b, Y = b ∘ R<sub>W</sub> ⟺ ∀ h, h′, R<sub>W</sub>(h) = R<sub>W</sub>(h′) → Y(h) = Y(h′) (<code>factors_on_fibres</code> at R := R<sub>W</sub>, GENERAL, PROVED, public; its one holder is <code>attr-standing-waves</code> C5; an INSTANCE, no new proof). The description is complete when every one of the 31 measured attributes factors so.</li>
+<li><b>Carried today:</b> no attribute is shown to need a further space. The series' verdict at its strength: "For every one of the 31 attributes on the list, no new internal space is shown to be needed" (the published Attributes page, §2; <code>attr-standing-waves</code>, PORT). With R<sub>W</sub> carrying M³ + M¹, row 30, which the sort places on M3,1 itself, falls within what R<sub>W</sub> reads (its first component).</li>
+<li><b>Not yet shown:</b> that every attribute factors through R<sub>W</sub>. It needs one whole given its state on all seven spaces ("no whole particle has yet been given its state on all seven spaces", <code>attr-standing-waves</code> 3.8), which waits on <a href="#p3-3">3.3</a>. The rows of a joint wave (9, 12, 29) wait on <a href="#p3-1-viii">3.1 (viii)</a> and <a href="#p3-3">3.3</a>; rows 21 (a preparation) and 22 (the collapse) stand as <code>attr-standing-waves</code> 3.8 sorts them. The row-by-row reading is a2 (owed).</li>
+</ol>
+</div>
+
+<div class="blk" id="p3-5"><h3><span class="k">3.5</span>Not yet understood, exactly</h3>
+<ol class="steps">
+<li>ρ<sub>a</sub> of a named whole, and 𝓗<sub>W</sub> (X-g; <a href="#p3-3">3.3</a>): held here; for the mathematics or an observation.</li>
+<li>The domain of the whole-turn test, D-SPACE or D-JOINT (EP-12; <code>attr-standing-waves</code> 3.7; register R053).</li>
+<li>The wave's motion in M3,1 between collapses (A4; held in <code>object-geometry</code> 3.12, its specification's 3.8 (6); register R037): in this document, the motion of the whole's history P(T) and of its wave on M³ + M¹ between collapses. With the author (b1).</li>
+<li>The clock τ<sub>a</sub> at a place, to derive (<code>object-geometry</code> a3; register R097).</li>
+<li>The admission on five spaces (The Seven Spaces' D1; <code>object-granularity</code>; register R045).</li>
+<li>The converse of stability, on OCCUPY (<code>collapse-decay</code> 3.4; register R099).</li>
+<li>The constants the anchors leave (<code>pattern-overview</code> n5).</li>
+</ol>
+</div>
+</section>
+
+<section id="s4">
+<h2 class="art-h"><span class="sn">4</span>The Lean proof chain</h2>
+<p class="art-lb"><b>Load bearing.</b> For each point: the Lean it calls and the cards it adds, short (inputs, output, pseudo code). The full cards are in <a href="#appxC">Appendix C</a>. Links and status: <a href="#s5">Section 5</a>. This page adds no new proof: c1 is a definition, c2 and c3 are calls.</p>
+
+<div class="pt" id="p4-1"><div class="k">4.1</div><div><h3>The description of a particle: c1 <code>WholeAcrossSpaces</code> (definition) and c2 <code>restriction_rate</code> (a call)</h3>
+<div class="card"><h3><code>WholeAcrossSpaces</code></h3>
+<dl class="io"><dt>Entries</dt><dd>a Geometry G (c5) with its finite index A of internal spaces, each with its <code>InternalForm</code> (c2); one history z over <code>G.Block</code>; Granularity's data g (<code>GranularityOver</code>) and a <code>DomainTest</code>; <code>whole : Whole g test z</code> (c3); for each a, the clock τ<sub>a</sub> of the whole and the restriction ρ<sub>a</sub> from the external block's values to K<sub>a</sub>'s, with <code>restricts</code>: the a-block at T is s<sub>a</sub>(τ<sub>a</sub>(T)) = ρ<sub>a</sub>(P(T)); the reading map R<sub>W</sub>; the set Y<sub>W</sub>.</dd>
+<dt>Output</dt><dd>A definition; no proof. No entry joins two internal Forms.</dd>
+<dt>Test</dt><dd>The export of <code>build_particle</code> at any observed whole (after queue P1), with a supplied restriction, is a member; each particle document's instance reads its census row through R<sub>W</sub>.</dd></dl></div>
+<div class="card"><h3><code>restriction_rate</code></h3>
+<dl class="io"><dt>Inputs</dt><dd>normed spaces E and V<sub>a</sub>; P : ℝ → E, τ<sub>a</sub> : ℝ → ℝ, s<sub>a</sub> : ℝ → V<sub>a</sub>, ρ<sub>a</sub> : E → V<sub>a</sub>, each differentiable at the point used; ρ<sub>a</sub> ∘ P = s<sub>a</sub> ∘ τ<sub>a</sub> on a neighbourhood of T.</dd>
+<dt>Output</dt><dd>Dρ<sub>a</sub>(P(T))(Ṗ(T)) = τ̇<sub>a</sub>(T) · ṡ<sub>a</sub>(τ<sub>a</sub>(T)).</dd>
+<dt>Pseudo code</dt><dd><ol class="pc"><li>the derivative of each side as a composition <span class="cm">-- Mathlib: HasFDerivAt.comp_hasDerivAt, HasDerivAt.scomp</span></li><li>the two sides are derivatives of functions equal near T <span class="cm">-- HasDerivAt.congr_of_eventuallyEq</span></li><li>so they agree <span class="cm">-- HasDerivAt.unique</span></li></ol></dd></dl></div>
+<p>Called with them: <code>Whole</code> and <code>decay_complete_iff</code> (FREEZE-GEO-DEFS); <code>Decay.Complete</code>; <code>same_clock_iff_fdr_integral_zero</code> (one clock exactly when the integral of f · dr is zero); <code>moving_observer_reads</code> (f/γ in motion); <code>build_particle</code> (<code>build-particle-overview</code> c1, to write; its draft is checked, its <code>joint</code> GAP at line 446 of the draft). Named, not imposed: <code>ClockOnPlatform</code> (c5), a3's target.</p></div></div>
+
+<div class="pt" id="p4-2"><div class="k">4.2</div><div><h3>The whole-turn test: called, no new proof</h3>
+<p><code>Decay.Complete</code> (the test at every frame); <code>wave_exists_iff_wholeTurn</code>: inputs s, J and a family of routes with TRIP-PHASE at action 2πJ; output: the wave exists ⟺ WholeTurn(s, J). The two domains: <code>attr-standing-waves</code>'s card C3 (any finite set of spaces, to state), with <code>dSpace_imp_dJoint</code> on the seven its instance. The closing: <code>R_closing</code>, <code>local_on_complete</code> (<code>object-geometry</code> G-i).</p></div></div>
+
+<div class="pt" id="p4-3"><div class="k">4.3</div><div><h3>One history and the product: called; the set Y<sub>W</sub> in c1</h3>
+<div class="card"><h3><code>product_image</code></h3>
+<dl class="io"><dt>Inputs</dt><dd>n; families X, Y : Fin n → Type; R : ∀ i, X i → Y i; A : ∀ i, Set (X i); a list y.</dd>
+<dt>Output</dt><dd>(∃ x, (∀ i, x i ∈ A i) ∧ (∀ i, R i (x i) = y i)) ↔ ∀ i, y i ∈ R i '' A i.</dd>
+<dt>Pseudo code</dt><dd><ol class="pc"><li>from left to right, read each coordinate <span class="cm">-- one witness per coordinate</span></li><li>from right to left, choose a witness at each coordinate <span class="cm">-- choice, coordinate by coordinate</span></li></ol></dd></dl></div>
+<p>Instances at n = 7: <code>common_history_subset</code>, <code>whole_in_product</code>. The strictness: <code>pattern-overview</code>'s c1 (to state). The converse: Y<sub>W</sub>, an entry of c1 (definition). The wholes a collapse leaves: <code>Decay.one_or_several</code>.</p></div></div>
+
+<div class="pt" id="p4-4"><div class="k">4.4</div><div><h3>What "completely" means: c3 <code>whole_description_complete_iff</code> (a call)</h3>
+<div class="card"><h3><code>whole_description_complete_iff</code></h3>
+<dl class="io"><dt>Inputs</dt><dd>H; a nonempty 𝓨; R<sub>W</sub> : H → 𝓡; Y : H → 𝓨.</dd>
+<dt>Output</dt><dd>(∃ b, Y = b ∘ R<sub>W</sub>) ↔ ∀ h h′, R<sub>W</sub> h = R<sub>W</sub> h′ → Y h = Y h′.</dd>
+<dt>Pseudo code</dt><dd><ol class="pc"><li><code>factors_on_fibres R_W Y</code> <span class="cm">-- attr-standing-waves C5, its one holder</span></li></ol></dd>
+<dt>Test</dt><dd>Two preparations with equal R<sub>W</sub> and different Y admit no b.</dd></dl></div></div></div>
+
+<div class="pt" id="p4-5"><div class="k">4.5</div><div><h3>Not yet understood: no card</h3>
+<p>Each item of <a href="#p3-5">3.5</a> is a derivation, a definition or an observation of its holder, listed in <a href="#s5">Section 5</a> and <a href="#s7-6">7.6</a>; none is a Lean statement of this page.</p></div></div>
+</section>
+
+<section id="s5">
+<h2 class="art-h"><span class="sn">5</span>The Lean proofs: links, status, gaps</h2>
+<p class="art-lb"><b>Load bearing.</b> A link goes only to a public file at its release tag, or to the working copy in this index repository. A statement that is not public says so.</p>
+<div class="wrap"><table class="art-t" id="t5">
+<thead><tr><th>5.k</th><th>Lean</th><th>Where</th><th>Status</th><th>Gap, and the plan to close it</th></tr></thead>
+<tbody>
+<tr><td>5.1, 5.3, 5.4</td><td>c1 <code>WholeAcrossSpaces</code></td><td>to be written in the patterns root, beside <code>WhereWhenWhat.Defs</code></td><td><span class="pill ow">TO COME</span> a definition</td><td>its inputs are frozen (c2 <code>InternalForm</code>, c5 <code>Geometry</code>, c3 <code>Whole</code>); after the minimum-chain audit of the batch, the freeze (T3), then the Lean writer of the patterns root, with a1's result for the clock and the restriction</td></tr>
+<tr><td>5.1</td><td>c5 <code>Geometry</code>, <code>Block</code>, <code>place</code>; c2 <code>InternalForm</code>; c3 <code>GranularityOver</code>, <code>Whole</code>; <code>decay_complete_iff</code></td><td><a href="../object-geometry/derive/FreezeGeoDefs.lean">FreezeGeoDefs.lean</a> (working copy; <code>InternalForm</code> line 185, <code>Geometry</code> 608, <code>Block</code> 698, <code>place</code> 711, <code>GranularityOver</code> 921, <code>Whole</code> 946, <code>decay_complete_iff</code> 983)</td><td><span class="pill df">DEFINITION</span> frozen 6 December 2026, 04:01 PST; compiled, three standard axioms</td><td>to the Lean root (the Lean writer; <code>object-geometry</code>'s and <code>geometry-where-when-what</code>'s)</td></tr>
+<tr><td>5.1, 5.2</td><td><code>Decay.Complete</code>, <code>Decay.Turns</code></td><td>the patterns root, <code>CollapseFromObservation/Decay.lean</code>, lines 64 and 59 (not public)</td><td><span class="pill df">DEFINITION</span> built in the patterns root</td><td>placement in public with the patterns root (B10, with the author)</td></tr>
+<tr><td>5.1</td><td>c2 <code>restriction_rate</code></td><td>to be written; Mathlib's derivative of a composition</td><td><span class="pill ow">TO COME</span> a call</td><td>the minimum-chain audit decides ONE-LINE or WRITE; if ONE-LINE, 3.1 (iii) cites Mathlib and the name leaves</td></tr>
+<tr><td>5.1</td><td><code>same_clock_iff_fdr_integral_zero</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/FieldEquations/SameClock.lean#L72">FieldEquations/SameClock.lean, line 72</a></td><td><span class="pill fixed">PROVED</span> reviewed</td><td>none</td></tr>
+<tr><td>5.1</td><td><code>moving_observer_reads</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Motion.lean#L592">General/Motion.lean, line 592</a></td><td><span class="pill fixed">PROVED</span> reviewed (REV-12: GENERAL, agree after a label)</td><td>none for this page</td></tr>
+<tr><td>5.1</td><td><code>ClockOnPlatform</code></td><td><a href="../object-geometry/derive/FreezeGeoDefs.lean">FreezeGeoDefs.lean</a>, line 687 (working copy)</td><td><span class="pill df">DEFINITION</span> frozen (a named target, not imposed)</td><td>a3, <code>object-geometry</code>'s derivation of the whole's clock (Claude), then its Lean</td></tr>
+<tr><td>5.2</td><td><code>wave_exists_iff_wholeTurn</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219">TripsWholeTurn.lean, line 219</a></td><td><span class="pill fixed">PROVED</span> public</td><td>none; its premises are labelled at <code>attr-standing-waves</code> 3.1</td></tr>
+<tr><td>5.2</td><td><code>dSpace_imp_dJoint</code> (on the seven)</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/DomainReadings.lean#L68">DomainReadings.lean, line 68</a></td><td><span class="pill fixed">PROVED</span> public; SPECIFIC by the number test</td><td>its general form is <code>attr-standing-waves</code> C3 (to state; register R264); then this row is an instance</td></tr>
+<tr><td>5.2</td><td><code>local_on_complete</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L264">Pilot/P/ManualLeaves.lean, line 264</a></td><td><span class="pill fixed">PROVED</span> public</td><td>none; the admission G<sub>a</sub> on five spaces is <code>object-granularity</code>'s (R045)</td></tr>
+<tr><td>5.3</td><td><code>product_image</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L903">Patterns/Finite/Algebra.lean, line 903</a></td><td><span class="pill fixed">PROVED</span> public; GENERAL</td><td>none</td></tr>
+<tr><td>5.3</td><td><code>common_history_subset</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L915">Patterns/Finite/Algebra.lean, line 915</a></td><td><span class="pill fixed">PROVED</span> public; INSTANCE (n = 7)</td><td>its docstring to read "Instance of <code>product_image</code> (n = 7)" (<code>pattern-overview</code> a1)</td></tr>
+<tr><td>5.3</td><td><code>whole_in_product</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L337">Pilot/P/ManualLeaves.lean, line 337</a></td><td><span class="pill fixed">PROVED</span> public; INSTANCE (n = 7)</td><td>the same docstring (<code>pattern-overview</code> a1)</td></tr>
+<tr><td>5.3</td><td><code>parity_joint_strict</code> (<code>pattern-overview</code> c1)</td><td>to be written (Mathlib only)</td><td><span class="pill ow">TO COME</span> at its holder</td><td><code>pattern-overview</code>'s list (c): freeze, then Codex</td></tr>
+<tr><td>5.4</td><td>c3 <code>whole_description_complete_iff</code></td><td>to be written</td><td><span class="pill ow">TO COME</span> a call</td><td>after c1; the name may leave and 3.4 then cites <code>factors_on_fibres</code></td></tr>
+<tr><td>5.4</td><td><code>factors_on_fibres</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L462">Patterns/Finite/Algebra.lean, line 462</a></td><td><span class="pill fixed">PROVED</span> public; GENERAL</td><td>none; held by <code>attr-standing-waves</code> C5</td></tr>
+<tr><td>5.1</td><td><code>build_particle</code></td><td><a href="../build-particle-overview/codex_draft/BuildParticleOverview.lean">BuildParticleOverview.lean</a> (Codex's draft, working copy; line 438, the <code>joint</code> GAP at line 446)</td><td>drafted, checked (CHECK-DRAFT-BUILD-OVERVIEW), with GAPs</td><td><code>build-particle-overview</code>'s list (c); its <code>joint</code> GAP waits on X-g (3.3)</td></tr>
+<tr><td>5.3</td><td><code>Decay.one_or_several</code></td><td>the patterns root, <code>CollapseFromObservation/Decay.lean</code>, line 178 (not public)</td><td><span class="pill fixed">PROVED</span> built; GENERAL</td><td>placement in public with the patterns root</td></tr>
+<tr><td>5.5</td><td>none</td><td>—</td><td>—</td><td>each item of 3.5 with its holder (<a href="#s7-6">7.6</a>)</td></tr>
+</tbody></table></div>
+<p class="lbl">The plan ties 52 further declarations to this document at the level of their files; none of them states a statement of this page. Each goes to its holder (<a href="#s7-9">7.9</a>).</p>
+</section>
+
+<section id="s6">
+<h2 class="art-h"><span class="sn">6</span>Definitions</h2>
+<p class="art-lb"><b>Load bearing.</b> The full specification of every object used above. Where a definition is held by another document, it is cited there and not restated in another form.</p>
+<dl class="scope">
+<dt>The Geometry</dt><dd>The approved line <b>Geometry = M³ + M¹ + K_Q + K_S + K_C + K_F + K_I + K_G + K_E</b>; "+" claims no product, no shared metric, no coupling. As one object: c5 <code>Geometry</code> (frozen): any finite index A of attributes, for each a a carrier K<sub>a</sub>, scalars, values V<sub>a</sub> and the Form over every event; the external block <code>Ext</code>; C; the clock rate f : M → ℂ of the observer on a platform at each event; the rulers h. The angle between two spaces is not yet defined.</dd>
+<dt>A Form</dt><dd>c2 <code>InternalForm</code> (frozen): a carrier with its measure, the admitted profiles, the action's form and the energy of a datum as slots, and the turn where the space has one. No clock: the clock of a wave is the clock of the whole that carries it (correction C3). Each space's Form is the output of its selector (UNTRACED; register R102).</dd>
+<dt>Block, history</dt><dd>The blocks of a history over a Geometry: <code>Block none = Ext</code> (a whole's state on M³ + M¹ at one moment) and <code>Block (some a)</code> = the state (φ<sub>a</sub>, ∂<sub>τ</sub>φ<sub>a</sub>) on K<sub>a</sub>. A history z : (i : Option A) → Fr → Block(i) gives every block at every frame (<code>Ownership.History</code>), over past, present and future.</dd>
+<dt>The place, P(T)</dt><dd>The centre of the whole's density on M³ in one named observer's units, for a measure of the calculation (c5 <code>place</code>; which density is NOT FIXED). P(T): the place along the history's domain, inside the causal boundary of the frame of the calculation.</dd>
+<dt>Whole; particle</dt><dd>Whole(g, test, z) (c3, frozen): at every frame, every block's value allowed and every registered cycle a whole turn of its unit, every reading admitted, and the turn test on the domain. A particle is a whole (<code>geometry-where-when-what</code> 3.4 holds the predicate). On the seven spaces it is <code>Decay.Complete</code>.</dd>
+<dt>The whole-turn test; the domain test</dt><dd>WholeTurn(s, J) :⟺ e<sup>2πiJ/s</sup> = 1. D-SPACE: every space's own return is 1; D-JOINT: the product of the returns is 1 (<code>attr-standing-waves</code> 3.7). Which is physical is not yet understood.</dd>
+<dt>The restriction ρ<sub>a</sub></dt><dd>For each internal space a, a map from the external block's values to K<sub>a</sub>'s states with ρ<sub>a</sub>(P(T)) = s<sub>a</sub>(τ<sub>a</sub>(T)) at every moment (GEO-X-11, DEFINITION, held here). The ρ<sub>a</sub> a named whole realizes is X-g, NOT FIXED.</dd>
+<dt>The whole's clock τ<sub>a</sub></dt><dd>The clock the wave on K<sub>a</sub> keeps: the clock of the whole that carries it. Its target on a platform is <code>ClockOnPlatform</code>, dτ/dT = f(P(T)); in motion f/γ. To derive: <code>object-geometry</code> a3.</dd>
+<dt>f; the integral of f · dr</dt><dd>f: the clock rate of the observer on a platform at a place, as a share of the clock of A, the observer at infinite distance (dτ = f dt). Along a path on which the clock step holds, the integral of f · dr between two places is the integral of g/(C²f), g what holds the observer on its platform; equal clock rates exactly when it is zero.</dd>
+<dt>The reading map R<sub>W</sub></dt><dd>R<sub>W</sub>(T) = (the readings of W on M³ + M¹ at T; (R<sub>a</sub>(ρ<sub>a</sub>(P(T))))<sub>a</sub>), R<sub>a</sub> the reading of space a.</dd>
+<dt>The description of a particle</dt><dd>c1 <code>WholeAcrossSpaces</code>: one history, its whole, the clock and the restriction for each space, R<sub>W</sub> and Y<sub>W</sub> (to write; <a href="#appxC">Appendix C</a>).</dd>
+<dt>𝓗<sub>W</sub>; Y<sub>W</sub></dt><dd>𝓗<sub>W</sub>: the histories of an identified whole W (not yet understood). Y<sub>W</sub> := {R<sub>W</sub>(T) : T on a history of W in 𝓗<sub>W</sub>}: the lists of readings that are one whole's.</dd>
+<dt>Preparation; measured reading</dt><dd>A preparation h of the whole; a measured reading Y : H → 𝓨, 𝓨 nonempty, one of the 31 attributes of the index's list.</dd>
+<dt>Complete (described completely)</dt><dd>The description of W is complete when every measured reading Y factors through R<sub>W</sub>: ∃ b, Y = b ∘ R<sub>W</sub>, which holds exactly when R<sub>W</sub>(h) = R<sub>W</sub>(h′) → Y(h) = Y(h′) for all preparations (<a href="#p3-4">3.4</a>). A further space is shown needed only by two preparations with equal R<sub>W</sub> and different Y.</dd>
+<dt>Observer on a platform</dt><dd>An observer held at one place of the arrangement; its clock runs at f there. An observer in motion relative to it reads f/γ.</dd>
+</dl>
+</section>
+
+<section id="s7">
+<h2 class="art-h"><span class="sn">7</span>Everything else</h2>
+<p class="art-lb"><b>Not load bearing for the claims above.</b> The derivation in outline with its carriers, what is not yet understood, the premise table, the law list, what is owed, what the author set aside, approved text that today's files make out of date, the Lean the plan ties here, and where the earlier sources said more or less.</p>
+
+<h3 id="s7-1">7.1 The derivation in outline, with its carriers</h3>
+<div class="wrap"><table class="art-t map">
+<thead><tr><th>Step</th><th>What it gives</th><th>Carrier</th><th>State</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>The Geometry as one object, its blocks, the Form with no clock</td><td>FREEZE-GEO-DEFS c5, c2 (corrections C3, C4)</td><td>DEFINITION, frozen</td></tr>
+<tr><td>2</td><td>A particle is a whole at every frame (3.1 (i), 3.2)</td><td>c3 <code>Whole</code>; <code>Decay.Complete</code>; <code>decay_complete_iff</code>; <code>wave_exists_iff_wholeTurn</code></td><td>DEFINITION, frozen; PROVED</td></tr>
+<tr><td>3</td><td>The restriction of the one history to each space, on the whole's clock (3.1 (ii))</td><td>GEO-X-11 (DEFINITION); C3; <code>ClockOnPlatform</code> (a3's target); <code>moving_observer_reads</code>; <code>same_clock_iff_fdr_integral_zero</code></td><td>DEFINITION; PROVED, reviewed; a3 to derive</td></tr>
+<tr><td>4</td><td>The rate of the restriction (3.1 (iii))</td><td>Mathlib's derivative of a composition (c2)</td><td>a call, to write</td></tr>
+<tr><td>5</td><td>The place and the domain (3.1 (iv))</td><td>c5 <code>place</code>; <code>collapse-velocity</code> 3.1, 3.2</td><td>DEFINITION; the density NOT FIXED</td></tr>
+<tr><td>6</td><td>The reading map; every particle an instance (3.1 (v))</td><td><code>build_particle</code> (A11, queue P1)</td><td>to write; drafted, checked</td></tr>
+<tr><td>7</td><td>One history's readings in the product; one whole's lists Y<sub>W</sub> (3.3)</td><td><code>product_image</code>; c1's Y<sub>W</sub></td><td>PROVED, public; definition to write</td></tr>
+<tr><td>8</td><td>What "completely" means; the carried direction (3.4)</td><td><code>factors_on_fibres</code> (c3); the series' verdict</td><td>PROVED, public; a call to write</td></tr>
+</tbody></table></div>
+
+<h3 id="s7-2">7.2 Worked examples and toy calculations</h3>
+<p>None (d2). The fixed-total example of The Seven Spaces §3.1 is <code>pattern-overview</code>'s toy box and is not carried here.</p>
+
+<h3 id="s7-3">7.3 What is not yet understood</h3>
+<p>The seven items of <a href="#p3-5">3.5</a>, each with its holder. Of these, only A4 (item 3) is with the author (<a href="#s7-11">7.11</a>); the others are tasks for the mathematics or for an observation. Nothing on this page waits on the author's answer except item 3.</p>
+
+<h3 id="s7-4">7.4 The premise table</h3>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Premise</th><th>Label</th><th>Where used</th><th>Could Granularity or the Collapse carry it?</th></tr></thead>
+<tbody>
+<tr><td>A1, the events of M3,1</td><td>JUST IS (registry 1.0)</td><td>3.1 (iv)</td><td>No: both act on it; Granularity supplies values for every dimension, the external coordinates included</td></tr>
+<tr><td>A2, the attributes, one space each</td><td>JUST IS (registry 1.1 to 1.7); one space each, a HINT</td><td>3.1, 3.4</td><td>The Collapse acts no finer than an internal space (registry 2.2): a DERIVABLE candidate for "one space each"</td></tr>
+<tr><td>A3.1 to A3.4, the conservation laws as each observer reads them</td><td>AXIOM</td><td>3.1 (ii), through the clock step; 3.1 (vii)</td><td>The Collapse obeys conservation (registry 2.1) and carries A3.1's "moves content and never removes it"; A3.2's conversion is carried by neither on file</td></tr>
+<tr><td>The standing-wave axiom; ROUTE-TURN, TRIP-PHASE, EXIST-READING</td><td>AXIOM (the author's yes, 2 December 2026); in the Lean UNTRACED; ANCHOR-EXT OBSERVED, provisional</td><td>3.2 (i)</td><td>Granularity: it is Granularity's test</td></tr>
+<tr><td>s = ħ (AN-1)</td><td>OBSERVED, used as the anchor (registry 3.1)</td><td>3.2 (i)</td><td>Granularity's unit</td></tr>
+<tr><td><code>Complete</code> and its domain test (TRIP-DOMAIN)</td><td>DEFINITION; which domain is physical not yet understood (EP-12)</td><td>3.1 (i), (viii); 3.2</td><td>Granularity; an OBSERVATION may decide</td></tr>
+<tr><td>GEO-X-11, the restriction ρ<sub>a</sub></td><td>DEFINITION (OPL-0022); its physics UNTRACED</td><td>3.1 (ii)</td><td>The Collapse's event acts on the whole history with one common label at all history times (<code>collapse-velocity</code> 3.1; registry 2.3): a candidate for "one history", not shown to give a map from the external block to each internal block</td></tr>
+<tr><td>X-g, the realized restriction; 𝓗<sub>W</sub></td><td>NOT FIXED</td><td>3.3 (iv)</td><td>An OBSERVATION decides (X-g's row; D2's tagged parent and daughters); the Collapse's outcomes are where it would be read</td></tr>
+<tr><td>The whole's clock, not a Form's (C3)</td><td>DEFINITION, frozen</td><td>3.1 (ii)</td><td>Not needed</td></tr>
+<tr><td>The clock at the whole's place (<code>ClockOnPlatform</code>; DT-5)</td><td>UNTRACED until a3; DERIVABLE</td><td>3.1 (ii)</td><td>Not needed: Part I's clock (A3.1, A3.2)</td></tr>
+<tr><td>f/γ in motion (<code>moving_observer_reads</code>)</td><td>DERIVED, reviewed; inside it special relativity at a place (IMPORT, reduced; register R113)</td><td>3.1 (ii)</td><td>Not needed</td></tr>
+<tr><td>One clock exactly when the integral of f · dr is zero</td><td>DERIVED (A3.1, A3.2; the clock step)</td><td>3.1 (ii)</td><td>Not needed</td></tr>
+<tr><td>EXT-CLOCK, the second clock on file</td><td>UNTRACED (<code>object-geometry</code>'s to settle)</td><td>named in a1 only</td><td>Neither on file</td></tr>
+<tr><td>G2; IP3</td><td>UNTRACED; IMPORT</td><td>only the library's two-store clause (3.1 (vii)), which nothing here uses</td><td>Not needed</td></tr>
+<tr><td>PR6 C2, every wave nonzero everywhere in the observable universe</td><td>"settled" in PR6; HINT, PROSE ONLY in <code>geometry-where-when-what</code></td><td>3.1 (iv)</td><td>The Collapse: C2 is how one collapse affects every particle (COL-13); a JUST IS candidate</td></tr>
+<tr><td>Which density gives the place</td><td>NOT FIXED (c5)</td><td>3.1 (iv)</td><td>Through <code>momentum</code>'s centre of energy, derived from the Collapse and Granularity</td></tr>
+<tr><td>The Forms, each selected</td><td>UNTRACED (the selectors; register R102)</td><td>3.1 (i), 3.4</td><td>Granularity's whole-turn condition is among the selectors' constraints; OBSERVATION decides the rest</td></tr>
+<tr><td>The admission G<sub>a</sub> on five spaces</td><td>MISSING (register R045)</td><td>3.2 (iv)</td><td>Granularity</td></tr>
+<tr><td>FACTOR, ONE-SUPPORT</td><td>UNTRACED (<code>geometry-where-when-what</code>'s)</td><td>named in a1 only</td><td>Both: Granularity (a share that fails alone) and the Collapse (collapses that set internal spaces apart separate a particle)</td></tr>
+<tr><td>The ownership map</td><td>UNTRACED (<code>attr-amount-of-energy</code> 3.2)</td><td>3.3 (iv)</td><td>Neither on file</td></tr>
+<tr><td>The 23-row sort</td><td>a first sort, not approved, not checked row by row</td><td>3.4; Picture 2</td><td>Row 22 is the Collapse's (lifetimes); not otherwise</td></tr>
+<tr><td>The series' verdict on the 31 attributes</td><td>DERIVED at its strength in the published series; its second clause (exhibited readings) a HINT until a2</td><td>3.4 (ii)</td><td>Not needed</td></tr>
+<tr><td>A11 (every particle an instance); queue P1</td><td>decided on file (the proof gate; SERIES-ALIGN-4)</td><td>3.1 (v)</td><td>Not needed</td></tr>
+<tr><td>U-III's "Separate spaces, common support and matched response"</td><td>UNTRACED (an assistant's text); HINT for where to look</td><td>3.1 (iii)</td><td>Not needed</td></tr>
+<tr><td>The author's words</td><td>HINT</td><td>Sections 1, 2</td><td>—</td></tr>
+<tr><td>The standard model's labels; general relativity's one metric</td><td>IMPORT, comparison only</td><td>E1, E3</td><td>—</td></tr>
+</tbody></table></div>
+
+<h3 id="s7-5">7.5 The law list</h3>
+<ul class="plain">
+<li>Laws of this page's own: none.</li>
+<li>From the carriers, reported: the clock step (DERIVED from A3.1 and A3.2: passes); special relativity at a place, inside <code>moving_observer_reads</code> (IMPORT, reduced; whether SR-1 replaces it is register R113); IP3 (IMPORT), only through the library's two-store clause, which nothing here uses and a1 replaces by its general form.</li>
+<li>Unreviewed laws and imports this page's statements rest on: special relativity at a place, through f/γ in 3.1 (ii); nothing else beyond its holders'.</li>
+</ul>
+
+<h3 id="s7-6">7.6 What is owed, with its holder</h3>
+<ol class="owed">
+<li><b>a1 DERIVE-WHOLE</b> (this document; Claude, then its check): 3.1 in the general case on the frozen types: ρ<sub>a</sub> with the whole's clock (Part I's clock, a3; EXT-CLOCK named as UNTRACED); (iii) by c2; (vi) whether ρ<sub>a</sub> is a property of the whole only; (vii) the two-store clause shown an instance of <code>attr-amount-of-energy</code> C3 with <code>object-geometry</code> G-e, or flagged SPECIFIC with its general statement named; (viii) T-04 as one definition, in the library's wording; what the mathematics gives for a whole whose shares have ONE-SUPPORT and for one without it (<code>geometry-where-when-what</code> 3.6's two readings, neither chosen; A2 is the author's); Y<sub>W</sub> with a named restriction and without one.</li>
+<li><b>a2 COMPLETE</b> (this document; Claude): 3.4 row by row over the 31 measured attributes, through <code>attr-standing-waves</code> 3.8's sort, saying for each whether it factors through R<sub>W</sub> on the files and which direction of the test it carries; the series' second clause re-read there.</li>
+<li><b>X-g and 𝓗<sub>W</sub></b> (this document): for the mathematics or an observation (3.3 (iv)).</li>
+<li><b>c1, c2, c3</b> (this document): the minimum-chain audit of the batch (WRITE for c1; ONE-LINE expected for c2 and c3), then the freeze (T3), the Lean writer of the patterns root, one review; a7, one physics derivation for each that is written.</li>
+<li><b>a3 the gate audit</b> of the 52 declarations the plan ties here at file level (this document lists; each holder gives the verdict; <a href="#s7-9">7.9</a>).</li>
+<li><b>The clock at a place</b> (<code>object-geometry</code> a3, DERIVE-CLOCK; register R097).</li>
+<li><b>C3 <code>domain_tests_general</code></b> (<code>attr-standing-waves</code>; register R264): the domains over any finite set of spaces.</li>
+<li><b><code>parity_joint_strict</code></b> (<code>pattern-overview</code> c1): the strictness in general; and its a1, the "Instance of" docstrings of <code>common_history_subset</code> and <code>whole_in_product</code>.</li>
+<li><b><code>build_particle</code></b> (<code>build-particle-overview</code> c1), its <code>joint</code> GAP waiting on X-g.</li>
+<li><b>TRIP-DOMAIN</b> (EP-12; register R053), <b>the admission</b> (<code>object-granularity</code>; R045), <b>OCCUPY</b> (<code>collapse-decay</code>; R099), <b>the constants the anchors leave</b> (<code>pattern-overview</code> n5): with their holders.</li>
+<li><b>A4</b>: with the author (<a href="#s7-11">7.11</a>).</li>
+<li><b>The library's next edition</b> (the live file changes only on the author's yes, B2): GEO-X-11's clock line on the whole's clock (3.1 (ii)); its two-store line as an instance (after a1); T-04 as one definition with its domain open (after a1; SWA's wording).</li>
+</ol>
+
+<h3 id="s7-7">7.7 Set aside by the author's word</h3>
+<ul class="plain">
+<li><b>d1</b> How the collapse works, with D2's event maps, I03-TIME, I03-SPACE, (T), (S) and the CE example. The author (1 December 2026): "We might want to put a note saying "How collapse works is out of scope of this document"." How collapse works is out of scope of this document.</li>
+<li><b>d2</b> Worked examples and toy calculations. The author (3 December 2026): "My expectation is we will ONLY include specific toy calculations of worked examples once the thoery is completed."</li>
+<li><b>d3</b> Combining internal spaces. The author (26 November 2026): "I disagree with your premise of combining internal spaces. We tried that and it didn't work."</li>
+<li><b>d4</b> The decision on the seven, and on a tilt between two spaces. The author (2 December 2026): "We need to "know how to make the decision". We don't need to make the decision."</li>
+<li><b>d5</b> The 26-dimension Geometry. The author (2 December 2026): "We'll treat the 26D version as an earlier version which might provide hints."</li>
+<li><b>d6</b> A change of basis of the spaces. The author (1 December 2026): "after we finish, we can investigate a change of basis set"</li>
+<li><b>d7</b> The first paper. The author (25 November 2026): "Ignore paper number 1."</li>
+</ul>
+
+<h3 id="s7-8">7.8 Approved text that today's files make out of date: listed, not changed</h3>
+<p>The Seven Spaces, §3.1 (v2.18.0; the author's confirmed model, and his word on these pages, "The prose there is perfect"). Carried word for word here: sentences 1, 2 (2.1) and 4, 5 (2.3). Its formula (sentence 3) is <code>pattern-overview</code>'s Section 3, cited and not copied twice. Listed, not changed:</p>
+<ul class="plain">
+<li>Sentence 6, "A worked example shows the inclusion is strict.": the strictness is now <code>pattern-overview</code> c1, a general counterexample (to state), and the example is its toy (the proof gate's G3 and G8).</li>
+<li>The second paragraph (the Collapse acting on this one history; I03-TIME, I03-SPACE, (T), (S), the CE example and its 3/8 share): the Collapse's workings, set aside (d1); every change acts at once (A3.4).</li>
+<li>"Seven" in sentences 1 and 4 names A2's seven spaces; the statements of this page hold for any finite index of spaces, the seven an instance (listed for the number test only).</li>
+</ul>
+
+<h3 id="s7-9">7.9 The Lean the plan ties to this document, and the audit of this page's own Lean</h3>
+<p>No Lean on file states a statement of this page. The plan ties 52 declarations to this document at file level, by the module list of SURVEY_D only; none is this document's. Each goes to the document whose subject it carries, where its gate verdict is given (SERIES-ALIGN-6, queues PS2 and PS3).</p>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Lean (file; declarations)</th><th>Verdict, or the holder that gives it</th><th>Goes to</th></tr></thead>
+<tbody>
+<tr><td>§3.1's Lean: <code>product_image</code>; <code>common_history_subset</code>, <code>whole_in_product</code>; the fixtures</td><td>GENERAL; INSTANCE (n = 7); SPECIFIC, the toy</td><td><code>pattern-overview</code> 3.4 (cited here)</td></tr>
+<tr><td><code>Decay.Complete</code>, <code>Candidate</code>, <code>one_or_several</code>; <code>DSpace</code>, <code>DJoint</code></td><td>GENERAL (<code>geometry-where-when-what</code>'s table); on the seven SPECIFIC, instances once C3 stands</td><td><code>geometry-where-when-what</code> 3.4; <code>attr-standing-waves</code> 3.7</td></tr>
+<tr><td><code>Gemini/B/Reconstruction.lean</code> (15: <code>C2_R5_1</code> to <code>C2_R11_1_neg</code>, three helpers)</td><td>a comparison calculation on general relativity's input (its header: "This is a curvature-to-metric calculation, not a derivation of source curvature from conservation alone."); one body: SPECIFIC by the number test; nothing on particles</td><td>Part I (<code>gr-compared-einsteins-definition</code>); the tie here is corrected at the plan's source (PS2)</td></tr>
+<tr><td><code>InternalWaveSpeed/Dispersion.lean</code> (8)</td><td>G-b's rows; <code>flavour_window_size</code> <code>space-flavour</code>'s; <code>factor_nonneg</code> at G-b</td><td><code>object-geometry</code>; <code>space-flavour</code></td></tr>
+<tr><td><code>InternalWaveSpeed/WholeEnergy.lean</code> (12)</td><td><code>modal_minimum</code>, <code>whole_action_minimum</code> GENERAL (G-d); <code>spin_whole</code>, <code>spin_lowest</code>; <code>electric_whole</code>, <code>electric_realization</code>; <code>colour_lowest</code>; <code>translation_minimum</code>, <code>time_return_energy</code> (G-f′); <code>ground_amplitude</code>, <code>subunit_ground</code>; <code>size_floor</code></td><td><code>object-geometry</code>; <code>space-spin</code>; <code>space-charge</code>; <code>space-colour</code>; <code>object-granularity</code>; <code>units-distance-velocity</code></td></tr>
+<tr><td><code>InternalWaveSpeed/RestEnergy.lean</code> (10)</td><td><code>signed_binding</code>, <code>budget_iff</code>, <code>photon_empty</code>, <code>photon_excludes_internal_spin</code>; <code>cap_iff_remainder</code>, <code>rest_size</code>, <code>unit_charge_size</code>, <code>doublet_rest_size</code>; <code>neutrino_effective</code>; <code>shared_sizes</code></td><td><code>attr-amount-of-energy</code>; <code>particle-electron</code> and the leptons; <code>particle-electron-neutrino</code>; <code>units-distance-velocity</code></td></tr>
+<tr><td><code>InternalWaveSpeed/Branches.lean</code> (7)</td><td><code>complete_size</code>, <code>electric_size</code>, <code>colour_signed_size</code>, <code>minimum_energy_inverse</code> (the sizes on SPEED-C, a HINT); <code>historical_electric_numerator</code>; <code>trip_electric_minimum</code>; <code>lowest_le_factor</code></td><td><code>units-distance-velocity</code>; <code>lib-anchors</code>; <code>space-charge</code>; <code>object-geometry</code></td></tr>
+</tbody></table></div>
+<p><b>The audit of this page's own Lean</b> (by reading; no build). This document holds three cards and no existing declaration.</p>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Card</th><th>Verdict</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>c1 <code>WholeAcrossSpaces</code></td><td>ON CHAIN</td><td>3.1 and 3.3 need it: the description of a particle and the set Y<sub>W</sub> are its entries; a definition, no proof; nothing on file carries it (the minimum-chain verdict expected: WRITE).</td></tr>
+<tr><td>c2 <code>restriction_rate</code></td><td>DUPLICATE (of Mathlib's <code>HasFDerivAt.comp_hasDerivAt</code> with <code>HasDerivAt.unique</code>)</td><td>3.1 (iii) is the derivative of a composition; the minimum-chain verdict expected: ONE-LINE, and 3.1 (iii) then cites Mathlib.</td></tr>
+<tr><td>c3 <code>whole_description_complete_iff</code></td><td>DUPLICATE (of <code>factors_on_fibres</code>, at the same strength)</td><td>3.4 (i) is <code>factors_on_fibres</code> at R := R<sub>W</sub>; ONE-LINE, and 3.4 then cites it.</td></tr>
+</tbody></table></div>
+
+<h3 id="s7-10">7.10 The earlier sources, rebuilt: where they said more or less than today's carriers</h3>
+<p>No earlier page of this id exists. Its sources are The Seven Spaces (§3.1 and Appendix D's D2), the Geometry file's GEO-X-11 and X-g, U-III's section on separate spaces, and the decay test of 12 to 14 November 2026. Nothing published changes here; each line is for the next release's list.</p>
+<ul class="plain">
+<li>The Seven Spaces §3.1, sentence 6: strictness by a worked example. Today: a general counterexample to state (<code>pattern-overview</code> c1); the page said it of its example, today's carrier owes it in general.</li>
+<li>The Seven Spaces §3.1, second paragraph, and D2's "Current status" (the CE event; necessity at (T) and (S)): more than today's carriers hold in scope; the Collapse's workings are set aside (d1).</li>
+<li>The Seven Spaces §3.1, "(proved in Lean for every history)": the same, and more: <code>product_image</code> holds for every finite index, the seven an instance.</li>
+<li>GEO-X-11, "the shared clock conditional on G2 and IP3": today the clock is the whole's (C3, frozen), with a3's target on a platform and f/γ in motion; G2 and IP3 leave the clock's carrier. GEO-X-11's two-store clause: SPECIFIC (3.1 (vii)).</li>
+<li>The published Attributes page (v2.10.0), §2: "for most of them the documents show that none is needed: they exhibit the existing reading that carries the attribute". Today's carriers hold the verdict's first clause at its strength (3.4 (ii)); the second clause is a HINT until a2 re-reads it row by row (pages before 3 December 2026 are hints, THEORY_COMMON 2a).</li>
+<li>The decay test, DT1 to DT5, the first attempt to carry "a particle is a standing wave" by mathematics: on setups later replaced (<code>collapse-decay</code> S2); history only.</li>
+</ul>
+<p class="qa">The author (12 November 2026): "It might be useful to show that if a particle doean't have a stable standing wave, it decays."</p>
+
+<h3 id="s7-11">7.11 With the author</h3>
+<p><b>b1 (A4 of his list, asked 4 December 2026, not yet answered; entered once, not new).</b> Is the wave's motion in M3,1 between collapses to be derived, or anchored on observations? What is not yet understood: nothing on file carries a particle's wave in M3,1 from one place and time to another; between collapses the files carry only each internal space's modes. In this document it is the motion of the whole's history P(T) and of its wave on M³ + M¹, the part of the description that says where and when (3.1 (iv)). His words on file, each a HINT:</p>
+<p class="qa">The author (13 November 2026), of particles taking all possible paths: "It's not going to be derived. Instead, it will be anchored on observations and it can be used to help contruct Geometry, Granularity and Collapse."</p>
+<p class="qa">The author (5 December 2026): "This means that the particle does actually exist in all places in the causal boundary. I've seen the experiments showing this."</p>
+<p>The question: should a particle's motion in M3,1 between collapses be anchored on observations in the same way, or must the Geometry supply it? Nothing in this document waits on the answer except 3.5 (3).</p>
+</section>
+
+<section id="appxA">
+<h2 class="art-h"><span class="sn">A</span>Objections, and the place that answers each</h2>
+<p class="art-lb">For reviewers: each objection below is answered by the page at the place named. An objection that rests on an IMPORT or an unreviewed law is never a reason to weaken a result.</p>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>No.</th><th>Objection</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td>O1</td><td>A particle is fully described by its labels (rest energy, spin, charges); the waves add nothing.</td><td>That is a premise (E1, IMPORT). Labels do not fix the waves (<code>pattern-overview</code> 3.6), and a list of readings in the product need not be one whole's (3.3 (ii)). The burden is on the premise.</td></tr>
+<tr><td>O2</td><td>Each internal space keeps its own time.</td><td>No Form holds a clock; the clock of a wave is the clock of the whole that carries it (3.1 (ii); FREEZE-GEO-DEFS, correction C3, frozen).</td></tr>
+<tr><td>O3</td><td>One clock rate per event fixes every internal clock.</td><td>One event carries wholes in different motions: a whole on a platform runs at f, a whole in motion at f/γ (3.1 (ii); <code>moving_observer_reads</code>). One clock rate per event is general relativity's premise and is built into no definition here (E3).</td></tr>
+<tr><td>O4</td><td>The restriction ρ<sub>a</sub> is only a definition, so the description says nothing.</td><td>The restriction is a DEFINITION with its physics UNTRACED, as the page says (3.1 (ii)); its content for a named particle is X-g, not yet understood, and the observations that would fix it are named (3.3 (iv)). A definition carries the structure: one history, a restriction per space, one clock.</td></tr>
+<tr><td>O5</td><td>"Completely" is claimed without proof.</td><td>The title does not say it. Both directions of the test are stated; the carried one is that no measured attribute is shown to need a further space, and the other is not yet shown (3.4).</td></tr>
+<tr><td>O6</td><td>Any list of allowed readings, one per space, is a particle.</td><td>One history's readings lie in the product (3.3 (i)); the converse is not automatic, and one whole's lists can be strictly fewer (3.3 (ii), (iii)). The author's approved sentence 5 says the same (2.3).</td></tr>
+<tr><td>O7</td><td>The whole-turn test must be applied space by space (or only jointly).</td><td>Which domain is physical is not yet understood; every statement here holds on both, and the deciding observation is named (3.2 (iii)).</td></tr>
+<tr><td>O8</td><td>The internal spaces form one product space with one symmetry.</td><td>"+" claims no product, no shared metric, no coupling; no component of the description joins two Forms (3.1 (vi)); the angle between two spaces is not yet defined (E2, d3).</td></tr>
+<tr><td>O9</td><td>GEO-X-11's two-store formula shows how the internal frequency responds to stored energy.</td><td>It is SPECIFIC (two stores) and rests on G2 (UNTRACED) and IP3 (IMPORT); its general form is <code>attr-amount-of-energy</code> C3 with <code>object-geometry</code> G-e; nothing here uses it (3.1 (vii)).</td></tr>
+<tr><td>O10</td><td>The rates f and f/γ agree with general relativity's proper time, so general relativity's clock premise is confirmed.</td><td>Agreement is never a result (E3). The rates here are derived from the conservation laws through the clock step, with no metric.</td></tr>
+<tr><td>O11</td><td>The description must include the Collapse's event maps (D2's C<sub>s,ℓ</sub>).</td><td>How the Collapse works is out of scope (d1); the page states what is needed of it (the history set 𝓗<sub>W</sub>, 3.3 (iv)).</td></tr>
+<tr><td>O12</td><td>Between collapses the particle obeys Schrödinger's equation.</td><td>That is an IMPORT and fills no gap; the motion between collapses is not yet understood and is with the author (A4; 3.5 (3); <a href="#s7-11">7.11</a>).</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="appxB">
+<h2 class="art-h"><span class="sn">B</span>What is shown, and what is not yet shown</h2>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Shown (with its carrier)</th><th>Not yet shown</th></tr></thead>
+<tbody>
+<tr><td>A particle is a whole: Whole(g, test, z) at every frame, over any finite set of attributes (c3, frozen; <code>decay_complete_iff</code> on the seven)</td><td>The history set 𝓗<sub>W</sub> of an identified whole</td></tr>
+<tr><td>The restriction of the one history to each space, as a definition (GEO-X-11)</td><td>The restriction ρ<sub>a</sub> a named whole realizes (X-g)</td></tr>
+<tr><td>The clock is the whole's, not a Form's (C3, frozen); f/γ in motion (<code>moving_observer_reads</code>, reviewed); one clock exactly when the integral of f · dr is zero (<code>same_clock_iff_fdr_integral_zero</code>, reviewed)</td><td>dτ/dT = f(P(T)) for a whole on a platform, derived (a3)</td></tr>
+<tr><td>The rate of the restriction, from the restriction (the derivative of a composition)</td><td>—</td></tr>
+<tr><td>One history's readings lie in the product of the images, for every finite index (<code>product_image</code>)</td><td>The strictness in general (<code>pattern-overview</code> c1, to state); the converse for a named particle (X-g)</td></tr>
+<tr><td>What "completely" means, as a test (<code>factors_on_fibres</code>); no measured attribute is shown to need a further space</td><td>That every one of the 31 attributes factors through R<sub>W</sub> (a2, after X-g)</td></tr>
+<tr><td>The two domains of the test and their relation, on the seven (<code>dSpace_imp_dJoint</code>, SPECIFIC)</td><td>Over any finite set (C3); which domain is physical (EP-12)</td></tr>
+<tr><td>Every particle is an instance of one construction (A11, decided)</td><td><code>build_particle</code> itself (to write; its <code>joint</code> GAP)</td></tr>
+<tr><td>—</td><td>The motion in M3,1 between collapses (A4); the admission on five spaces; the converse of stability; the constants the anchors leave</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="appxC">
+<h2 class="art-h"><span class="sn">C</span>The function cards in full</h2>
+<p class="art-lb">The cards of this page, for the freeze round after the minimum-chain audit of the batch. The Lean texts below are card texts: not compiled, not frozen.</p>
+
+<div class="card"><h3>c1 <code>WholeAcrossSpaces</code> (DEFINITION, a structure, no proof)</h3>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Entry</th><th>What it is</th><th>Carrier</th></tr></thead>
+<tbody>
+<tr><td>G</td><td>a Geometry over any finite index A of internal spaces, each with its <code>InternalForm</code></td><td>c5, c2 (frozen)</td></tr>
+<tr><td>z</td><td>one history over <code>G.Block</code>: the external block and every internal space, at every frame</td><td><code>Ownership.History</code>; c5 <code>Block</code></td></tr>
+<tr><td>g, test</td><td>Granularity's data over A, and a domain test (D-SPACE or D-JOINT)</td><td>c3 <code>GranularityOver</code>; <code>DomainTest</code></td></tr>
+<tr><td>whole</td><td>Whole g test z</td><td>c3 (frozen)</td></tr>
+<tr><td>T, P</td><td>the moment of each frame on one named observer's clock; the history on M³ + M¹, the external block along T</td><td>c5; <code>collapse-velocity</code> 3.1</td></tr>
+<tr><td>τ<sub>a</sub></td><td>for each a, the clock of the whole (no Form holds one); on a platform its target <code>ClockOnPlatform</code></td><td>C3; a3</td></tr>
+<tr><td>s<sub>a</sub>, ρ<sub>a</sub>, restricts</td><td>the wave on K<sub>a</sub>; the restriction from the external block to K<sub>a</sub>'s states; at every frame, the a-block of z is s<sub>a</sub>(τ<sub>a</sub>(T)) = ρ<sub>a</sub>(P(T))</td><td>GEO-X-11 (held here)</td></tr>
+<tr><td>R<sub>W</sub></td><td>the reading map: the readings on M³ + M¹ and R<sub>a</sub> ∘ ρ<sub>a</sub> ∘ P for each a</td><td>3.1 (v)</td></tr>
+<tr><td>𝓗<sub>W</sub>, Y<sub>W</sub></td><td>the histories of the whole (an argument); Y<sub>W</sub> = {R<sub>W</sub>(T) : T on a history in 𝓗<sub>W</sub>}</td><td>3.3 (iii)</td></tr>
+</tbody></table></div>
+<p class="lbl">No entry joins two internal Forms. Open at the freeze: the type of τ<sub>a</sub> (ℝ → ℝ in c2's card; c5's <code>ClockOnPlatform</code> takes a clock valued in ℂ, since f is valued in ℂ, correction C6); one clock τ for every a, or one per space with a3's target for each (C3 reads the clock as the whole's). Test: the export of <code>build_particle</code> at an observed whole, with a supplied restriction, is a member. Needed (G7): 3.1 and 3.3 rest on it. Writer: Claude types it, after the minimum-chain audit and the freeze.</p></div>
+
+<div class="card"><h3>c2 <code>restriction_rate</code> (a call)</h3>
+<pre class="src"><code>theorem restriction_rate {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (P : ℝ → E) (τ : ℝ → ℝ) (s : ℝ → V) (ρ : E → V) (T : ℝ)
+    {P' : E} {τ' : ℝ} {s' : V} {ρ' : E →L[ℝ] V}
+    (hP : HasDerivAt P P' T) (hτ : HasDerivAt τ τ' T)
+    (hs : HasDerivAt s s' (τ T)) (hρ : HasFDerivAt ρ ρ' (P T))
+    (h : (ρ ∘ P) =ᶠ[nhds T] (s ∘ τ)) :
+    ρ' P' = τ' • s'</code></pre>
+<p class="lbl">Pseudo code: (1) <code>hρ.comp_hasDerivAt T hP</code> gives the derivative of ρ ∘ P at T; <code>hs.scomp T hτ</code> that of s ∘ τ; (2) by <code>HasDerivAt.congr_of_eventuallyEq</code> the second is a derivative of ρ ∘ P at T; (3) <code>HasDerivAt.unique</code>. Test: ρ linear gives ρ(Ṗ) = τ̇ ṡ; negative control: equality at T alone does not give it. Gate: G1 3.1 (iii); G2 Mathlib gives it with others, so it is a call and the name may leave; G3 GENERAL in E, V and the maps; G7 carries 3.1 (iii). Pure mathematics (Codex's by the division).</p></div>
+
+<div class="card"><h3>c3 <code>whole_description_complete_iff</code> (a call)</h3>
+<pre class="src"><code>theorem whole_description_complete_iff {H R Y : Type*} [Nonempty Y]
+    (R_W : H → R) (y : H → Y) :
+    (∃ b : R → Y, y = b ∘ R_W) ↔ ∀ h h', R_W h = R_W h' → y h = y h' :=
+  Patterns.Finite.Algebra.factors_on_fibres R_W y</code></pre>
+<p class="lbl">Test: two preparations with equal R<sub>W</sub> and different readings admit no b. Gate: G2, a call of <code>factors_on_fibres</code> (<code>attr-standing-waves</code> C5, its one holder); the name may leave. Freeze: yes, after c1.</p></div>
+</section>
+
+<footer>
+<p>Working page of the index repository, built 6 December 2026 (build wave 3) from <a href="SPEC.md">its specification</a> and the carriers it names: the frozen definitions of <a href="../object-geometry/derive/FREEZE-GEO-DEFS.md">FREEZE-GEO-DEFS</a>, <a href="../geometry-where-when-what/geometry-where-when-what.html"><code>geometry-where-when-what</code></a>, <a href="../object-geometry/object-geometry.html"><code>object-geometry</code></a>, the specifications of <code>attr-standing-waves</code>, <code>pattern-overview</code>, <code>build-particle-overview</code> and <code>attr-amount-of-energy</code>, and the public Lean at its release tags. It derives nothing new. The build's report: <a href="reviews/BUILD-particle-standing-waves_HANDBACK.md">BUILD-particle-standing-waves_HANDBACK.md</a>; the open proofs this page waits on: <a href="OPEN_PROOFS.json">OPEN_PROOFS.json</a>; what it needs of the three objects: <a href="OBJECT_PROPERTIES.json">OBJECT_PROPERTIES.json</a>.</p>
+</footer>
+</main>
+<script>
+(function(){
+  // Picture 1: the hands of the internal waves turn at f times each space's drawing frequency.
+  // It computes nothing that any statement uses.
+  var s = document.getElementById('p1f'), out = document.getElementById('p1out');
+  if (!s) return;
+  var W = [1.0, 1.35, 0.8, 1.6, 0.6, 1.15, 1.9];
+  var COLS = 3, R = 9.5, ph = [], hands = [];
+  for (var c = 0; c < COLS; c++) {
+    for (var k = 0; k < 7; k++) {
+      var h = document.getElementById('h' + c + k);
+      if (!h) continue;
+      var cx = +h.getAttribute('x1'), cy = +h.getAttribute('y1');
+      var a = Math.atan2(cy - (+h.getAttribute('y2')), (+h.getAttribute('x2')) - cx);
+      hands.push({el: h, cx: cx, cy: cy, k: k}); ph.push(a);
+    }
+  }
+  function f(){ return +s.value; }
+  function readout(){ out.textContent = 'f = ' + f().toFixed(2) + ' · each wave turns at f · ω_a · every action-type reading J_a: unchanged'; }
+  function draw(){
+    for (var i = 0; i < hands.length; i++) {
+      var q = hands[i];
+      q.el.setAttribute('x2', (q.cx + R*Math.cos(ph[i])).toFixed(2));
+      q.el.setAttribute('y2', (q.cy - R*Math.sin(ph[i])).toFixed(2));
+    }
+  }
+  s.addEventListener('input', readout);
+  readout();
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) return;
+  var last = null;
+  function step(t){
+    if (last !== null) {
+      var dt = Math.min(0.1, (t - last) / 1000);
+      for (var i = 0; i < hands.length; i++) ph[i] += f() * W[hands[i].k] * dt;
+      draw();
+    }
+    last = t;
+    window.requestAnimationFrame(step);
+  }
+  window.requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>

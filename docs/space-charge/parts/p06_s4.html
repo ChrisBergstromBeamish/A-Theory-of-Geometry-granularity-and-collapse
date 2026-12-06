@@ -1,0 +1,102 @@
+
+<section id="s4">
+<h2 class="art-h"><span class="sn">4</span>The Lean proof chain</h2>
+<p class="art-lb">Load bearing as Section 3. Each point's proofs in short form: inputs → output, and the steps. The statements in full are in Appendix C (this document's own) and at the links (the ones it calls)</p>
+
+<h3 id="s4-flow">The main logic flow</h3>
+<ol class="pc">
+<li>input  P1–P4, P6: the Form (LinePositive, ActionConstantsPositive; UNTRACED, selected)</li>
+<li>call   select_form_electric, electric_form_not_unique          -- 3.1: sufficient, not unique</li>
+<li>call   electric_euler; dirichlet_spectrum; sine_orthogonality  -- 3.2: the law, the modes</li>
+<li>call   free_evolution_conserves; collapse_keeps_of_conservation -- 3.3: kept (A3 item 5: AXIOM)</li>
+<li>define q := κ_Q · J_Q                                          -- 3.4: DEFINITION Q-1</li>
+<li>call   three_senses; mirror_modal                               -- 3.5</li>
+<li>call   electric_energy_bound; electric_equality_case; single_mode_realizable  -- 3.6</li>
+<li>call   signed_turn_integral                                     -- 3.7: ∮Θ = 2πJ_Q</li>
+<li>axiom  the standing-wave axiom (TripPhase, WaveExists)          -- 3.8</li>
+<li>call   wave_exists_iff_wholeTurn; whole_turn_charge; turning_const_of_whole  -- 3.8</li>
+<li>call   signed_return_iff on D-SPACE; joint_support on D-JOINT   -- 3.9 (which is physical: open)</li>
+<li>call   signed_shares; share_realization                         -- 3.10</li>
+<li>call   nonempty; Unfixed.*; Fixes.*; Needed.*; Pilot.Lin        -- 3.11</li>
+<li>call   clockChange_modal                                        -- 3.12 (which clock τ_Q is: b5)</li>
+<li>gap    b1, b2, TRIP-DOMAIN, b3, b4, b5, b7                      -- 3.13, 3.14</li>
+</ol>
+<p class="note">A line marked "call" names a theorem that is proved; "axiom" and "input" name what Lean takes as given; "gap" names what is owed. A comment after "--" carries nothing.</p>
+
+<div class="blk" id="p4-1"><h3><span class="k">4.1</span>The Form: card c2 (this document's)</h3>
+<dl class="io"><dt>Inputs</dt><dd>0 &lt; L, α, v; for (ii) also 0 &lt; Ω<sub>0</sub>; the targets FormTargets μ ω (T1 lowest frequency positive and least; T2 each mode returns after 2π/ω<sub>n</sub>; T3 at every positive energy three lowest-mode waves with turnings +J<sub>*</sub>, −J<sub>*</sub>, 0; T4 every real turning has a lowest-mode wave; T5 free evolution keeps finite energy, energy and turning; T6 Σ|J<sub>n</sub>| converges and ω<sub>1</sub>|J| ≤ E; T7 the energy is not negative and is zero only for the zero wave; T8 the turn integral is 2πJ; T9 e<sup>i∮Θ/s</sup> = 1 ⟺ J ∈ sℤ for every s &gt; 0).</dd>
+<dt>Output</dt><dd>(i) the Form meets T1 to T9 and its spectrum is A.6's; (ii) candidate 5 meets T1 to T9 and its frequency ratios differ from the Form's at every n ≠ 1.</dd>
+<dt>Steps</dt><dd><ol class="pc"><li>formTargets_of_spectrum: every μ &gt; 0 and every spectrum with 0 &lt; ω₁ ≤ ω_n meet T1–T9</li><li>(i): apply it to ω_n = nπv/L; call dirichlet_spectrum</li><li>(ii): apply it to ω̃_n = √((nπv/L)² + Ω₀²); ω̃_n² − n²ω̃₁² = (1 − n²)Ω₀² ≠ 0 for n ≠ 1</li></ol></dd>
+<dt>Test</dt><dd>n = 2, L = π, v = 1, Ω<sub>0</sub> = 1 gives 5/2 ≠ 4 (the card's test; a scratch file, not a document).</dd></dl>
+<p class="lbl">Statements: Appendix C (<a href="#cr-select_form_electric">select_form_electric</a>, <a href="#cr-electric_form_not_unique">electric_form_not_unique</a>, <a href="#cr-formTargets_of_spectrum">formTargets_of_spectrum</a>).</p>
+</div>
+
+<div class="blk" id="p4-2"><h3><span class="k">4.2</span>The wave law and the modes (called)</h3>
+<dl class="io"><dt>Called</dt><dd><code>electric_euler</code>: α ≠ 0, two smooth values u<sub>1</sub>, u<sub>2</sub>, the action's derivative zero along every trial vanishing on the four sides → ü<sub>i</sub> = v²u<sub>i,ξξ</sub> inside the rectangle. <code>dirichlet_spectrum</code>: 0 &lt; L, X twice differentiable with −X″ = λX, X(0) = X(L) = 0, X ≢ 0 → λ = (nπ/L)² for some n ≥ 1 and X = c sin(nπξ/L). <code>sine_orthogonality</code>: 0 &lt; L, n, j ≥ 1 → the integral is L/2 or 0.</dd></dl>
+</div>
+
+<div class="blk" id="p4-3"><h3><span class="k">4.3</span>Kept (called)</h3>
+<dl class="io"><dt>Called</dt><dd><code>free_evolution_conserves</code>: 0 &lt; v, 0 &lt; L, a modal state x, τ → the evolved state is modal, its energy and turning equal x's. <code>evolveMode_invariants</code>: ω ≠ 0 → one mode's energy and turning after τ equal the start's. <code>collapse_keeps_of_conservation</code>: the conservation axiom's totals, ROLLS-OCCUR at the input that collapses → every outcome keeps every declared total.</dd></dl>
+</div>
+
+<div class="blk" id="p4-4"><h3><span class="k">4.4</span>The definition (no proof)</h3>
+<p>q := κ<sub>Q</sub>J<sub>Q</sub> is a definition (Lean input <code>ChargeReadout</code>). The closing residual of two readings, D = 0: <code>closingResidual_proof</code>.</p>
+</div>
+
+<div class="blk" id="p4-5"><h3><span class="k">4.5</span>The mirror: card c3 (this document's)</h3>
+<dl class="io"><dt>Inputs</dt><dd>μ, v, L; a map M of ℝ² with ε(Mx, My) = −ε(x, y) and |Mx|² = |x|²; a modal state x.</dd>
+<dt>Output</dt><dd>M applied to every mode is a modal state; its turning is −J<sub>Q</sub>(x) and its energy E<sub>Q</sub>(x).</dd>
+<dt>Steps</dt><dd><ol class="pc"><li>per mode: ε(MX, MV) = −ε(X, V), |MX|² = |X|², |MV|² = |V|²</li><li>the modal energies are equal term by term, so summable</li><li>sum: tsum_neg for the turning; equal sums for the energy</li></ol></dd>
+<dt>Test</dt><dd>a lowest circular wave with J &gt; 0 goes to a lowest circular wave with J &lt; 0 at the same energy (scratch).</dd></dl>
+<p class="lbl">Called beside it: <code>three_senses</code>, <code>circular_witness</code>, <code>reflection_reverses</code> (one mode; the reflection is a member of c3's class). Statement: <a href="#cr-mirror_modal">Appendix C</a>.</p>
+</div>
+
+<div class="blk" id="p4-6"><h3><span class="k">4.6</span>The floor (called), and card c6 (this document's, to state)</h3>
+<dl class="io"><dt>Called</dt><dd><code>electric_energy_bound</code>: 0 &lt; μ, v, L, a modal state → Σ|J<sub>n</sub>| converges, Σ|J<sub>n</sub>| ≤ E/ω<sub>1</sub>, ω<sub>1</sub>|J| ≤ E. <code>electric_equality_case</code>: the same and J ≠ 0 → (E = ω<sub>1</sub>|J| ⟺ the lowest circular wave). <code>single_mode_realizable</code>: 0 &lt; μ, ω → (∃ A, B with turning J and action I) ⟺ |J| ≤ I.</dd>
+<dt>c6</dt><dd><code>Patterns.Finite.Modal.modal_spectrum_realizable</code>, held here for the series (moved whole from <code>bsm-new-particles</code>). Inputs: ι with decidable equality; S a nonempty finite set of modes; 0 &lt; μ; ω<sub>n</sub> &gt; 0 for every n; J : ι → ℝ; E : ℝ. Output: (i) (∃ X, V with modeJ μ (X n) (V n) = J n for every n ∈ S and Σ<sub>n∈S</sub> modeEnergy μ (ω n) (X n) (V n) = E) ⟺ Σ<sub>n∈S</sub> ω<sub>n</sub>|J<sub>n</sub>| ≤ E; (ii) with ι finite and nonempty: for every finite set F of integer signatures there is r ∉ F with Σ<sub>i</sub> r<sub>i</sub> even.</dd>
+<dt>Steps</dt><dd><ol class="pc"><li>(→) mode_bound at each n; Finset.sum_le_sum</li><li>(←) fix n₀ ∈ S; δ := E − Σ ω|J| ≥ 0; at n ≠ n₀ the action |J n|, at n₀ the action |J n₀| + δ/ω n₀; each by single_mode_realizable, carried to modeJ, modeEnergy</li><li>add by Finset.sum_erase_add</li><li>(ii) r := 2k at one index and 0 elsewhere, k above every value in F</li></ol></dd>
+<dt>State</dt><dd>to state; freeze now; writer: Codex (pure mathematics on modal coordinates). Needed for <code>bsm-new-particles</code> 2.5 at every signature; no joint statement is on file (the two halves per mode and the summed bound are).</dd></dl>
+</div>
+
+<div class="blk" id="p4-7"><h3><span class="k">4.7</span>One trip (called)</h3>
+<dl class="io"><dt>Called</dt><dd><code>signed_turn_integral</code>: a modal state → the turn integral equals 2πJ<sub>Q</sub>. <code>turnReturn_proof</code>: R<sub>2π</sub> = id on every mode. <code>tripPhase_not_implied</code>: at one value (J = 1/2, s = 1) the turn's return alone does not give the whole-turn test (SPECIFIC; its general form is owed, 7.2).</dd></dl>
+</div>
+
+<div class="blk" id="p4-8"><h3><span class="k">4.8</span>Whole values: card c4 (this document's), and the axiom's chain</h3>
+<dl class="io"><dt>Inputs (c4)</dt><dd>a topological space X; S ⊆ X preconnected; s with 0 &lt; s; J continuous on S with J(x) ∈ sℤ for every x ∈ S.</dd>
+<dt>Output (c4)</dt><dd>J(x) = J(y) for all x, y ∈ S.</dd>
+<dt>Steps (c4)</dt><dd><ol class="pc"><li>J/s is continuous on S and integer-valued</li><li>an integer-valued continuous function on a preconnected set is constant (PureMath.eq_of_isPreconnected_of_mem_zmultiples)</li></ol></dd>
+<dt>Test (c4)</dt><dd>a jump is excluded; the zero turning on ℝ with s = 1 is a member (scratch).</dd>
+<dt>Called</dt><dd><code>wave_exists_iff_wholeTurn</code>: the routes of a turn with action A under TripPhase → (WaveExists ⟺ e<sup>iA/s</sup> = 1). <code>signed_return_iff</code>: 0 &lt; s → (e<sup>2πiJ/s</sup> = 1 ⟺ ∃ m ∈ ℤ, J = ms). <code>whole_turn_charge</code>: a modal state, 0 &lt; s, 0 &lt; κ, q = κJ<sub>Q</sub> → (e<sup>i∮Θ/s</sup> = 1 ⟺ J<sub>Q</sub> ∈ sℤ) and (J<sub>Q</sub> ∈ sℤ ⟺ q ∈ κsℤ). <code>turnImage_proof</code>: every m ∈ ℤ has modal data with the return and κJ<sub>Q</sub> = mΔ. <code>electric_realization</code>: 0 &lt; μ, w, |J|w ≤ E → a mode-1 ellipse with turning J and energy E.</dd></dl>
+<p class="lbl">Statement: <a href="#cr-turning_const_of_whole">Appendix C</a>; its pure mathematics, <a href="#cg-eq_of_isPreconnected_of_mem_zmultiples">frozen</a>.</p>
+</div>
+
+<div class="blk" id="p4-9"><h3><span class="k">4.9</span>A turning that is not whole (called)</h3>
+<dl class="io"><dt>Called</dt><dd><code>signed_return_iff</code> (its negation: J ∉ sℤ → the return is not 1); <code>joint_support</code> (D-JOINT holds and D-SPACE fails on readings with parts of a third); <code>third_phase_multipliers</code> (the listed case). SPECIFIC on file: <code>ordinary_action_counterexample</code>; its general class is owed here (7.2).</dd></dl>
+</div>
+
+<div class="blk" id="p4-10"><h3><span class="k">4.10</span>Shares (called)</h3>
+<dl class="io"><dt>Called</dt><dd><code>actionBudget_proof</code>: a modal state → I converges and |J<sub>Q</sub>| ≤ I, with the split inequality for every finite set of modes. <code>signed_shares</code>: |J| ≤ I → (|j| + |J − j| ≤ I ⟺ (J − I)/2 ≤ j ≤ (J + I)/2). <code>share_realization</code>: the same range → three components realizing (J, I) with share j. <code>eps_add</code>: the cross terms of ε.</dd></dl>
+</div>
+
+<div class="blk" id="p4-11"><h3><span class="k">4.11</span>The constants (called); card c5 is a citation</h3>
+<dl class="io"><dt>Called</dt><dd><code>nonempty</code>: every v, b → some θ agrees. <code>Unfixed.Constants.LQ</code>, <code>.vQ</code>, <code>.αQ</code>: Agree(θ) → a partner agrees and differs in that constant (by <code>fits_shift</code> with a shift orthogonal to every row on file). <code>Fixes.Constants.κQ</code>, <code>.sQ</code>: agreement on the voltage row (and the oil row) → equal κ<sub>Q</sub> (equal s<sub>Q</sub>). <code>Needed.Constants.cQ_len</code>, <code>.cQ_mode</code>, <code>.cQ_energy</code>: a partner agrees on every other observable and differs on that one.</dd>
+<dt>c5</dt><dd>A citation, not a card: <code>Pilot.Lin.coord_fixed_of_combination</code> (rows r<sub>a</sub>, rational coefficients with Σw<sub>a</sub>r<sub>a</sub> = e<sub>i</sub>, agreement on those rows → equal θ<sub>i</sub>) and <code>Pilot.Lin.row_needed</code>; A.116 to A.120 call the first. The placed theorems <code>fixed_of_rowspan</code> and <code>needed_of_dual</code> state the same step over real rows (Appendix C); no card of this page calls them (the Lean audit, 7.8).</dd></dl>
+</div>
+
+<div class="blk" id="p4-12"><h3><span class="k">4.12</span>The clock: card c1, the K<sub>Q</sub> instance</h3>
+<dl class="io"><dt>Inputs</dt><dd>0 &lt; f (CU-E1: dτ<sub>Q</sub> = f dt); κ; a modal state x of inertia μ, speed v, length L.</dd>
+<dt>Output</dt><dd>the modal state y of inertia μ/f, speed f v, length L, the same displacements, velocities times f; per mode: frequency times f, Lagrangian per unit t times f, evolution over t equal to evolution over ft, momentum kept, energy times f, turning kept; totals E′ = fE, J′ = J, κJ′ = κJ.</dd>
+<dt>Steps</dt><dd><ol class="pc"><li>per mode: evolveMode_clock (every frequency, 0 included)</li><li>summability carried by the factor f</li><li>totals by tsum_mul_left and term-by-term equality</li></ol></dd>
+<dt>Test</dt><dd>f = 1 gives x back; one mode gives the electric page's one-mode statement (A.131) for every ω &gt; 0 (scratch).</dd></dl>
+<p class="lbl">Statement: <a href="#cr-clockChange_modal">Appendix C</a>. Held, in the gate's numbers, by <code>object-geometry</code> (its c1 (ii), for every internal space, to state).</p>
+</div>
+
+<div class="blk" id="p4-13"><h3><span class="k">4.13</span>What is owed (no Lean yet)</h3>
+<p>b1 (the Form's derivation), b2 (the axiom's proof from the Geometry), TRIP-DOMAIN, b3 (the identification of the line's finite-energy data with modal data, the gap <code>W.TRACE.QCFIGE</code>: "For Codex" in the Lean hand-back of 4 December 2026), b4 (the composite's joint wave), b5 (the clock). Each in <a href="OPEN_PROOFS.json">OPEN_PROOFS.json</a>.</p>
+</div>
+
+<div class="blk" id="p4-14"><h3><span class="k">4.14</span>The account of gravity (called from Part I)</h3>
+<p><code>complete_amount</code> (A3 item 1) with the carriers of 4.6 and 4.12. The sentence b7 has no Lean card: it is a sentence the author is asked for, and any statement it leads to is written then, in the general case.</p>
+</div>
+</section>

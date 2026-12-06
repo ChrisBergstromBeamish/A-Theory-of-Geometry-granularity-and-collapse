@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The inertia space (K_I)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.approved{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:16px 20px;margin:0 0 14px;font-size:17.5px}
+.approved .who{display:block;font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--fixed);margin:0 0 6px}
+.chg{background:var(--accent-soft);border:1px dashed var(--accent);border-radius:3px;padding:0 4px;font-style:normal}
+.lnote{font:700 11px/1 system-ui,-apple-system,"Segoe UI",sans-serif;vertical-align:super;text-decoration:none;color:var(--open)}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df,.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto;color:var(--ink)}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.85}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.6;fill:none}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.orbit{stroke-width:1.2;fill:none;opacity:.35}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.s-acc{stroke:var(--accent)}
+.f-acc{fill:var(--accent)}
+.mk path{stroke:none}
+.lev{stroke:var(--minus);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-curve{fill:none;stroke:var(--accent);stroke-width:2.2}
+.sv-dot2{fill:var(--minus)}
+.sv-band{stroke:var(--accent);stroke-width:7;stroke-linecap:round;opacity:.75}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box3{fill:var(--open-bg);stroke:var(--open);stroke-width:1.2;stroke-dasharray:6 4}
+.sv-link{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.sv-tick{stroke:var(--minus);stroke-width:2.2;stroke-linecap:round}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:25%}
+#s5-table th:nth-child(3){width:26%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+table.hyp{font-size:14px}
+p.obj{font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<figure class="fig" id="fig4">
+<svg viewBox="0 0 760 360" role="img" aria-labelledby="fig4t fig4d">
+<title id="fig4t">Every positive energy at every degree; what the axiom would admit on each cycle</title>
+<desc id="fig4d">Left: the energy of a standing wave against its height, for degrees one to four; a level line meets every curve. Right: two vertical scales in units of h-bar times nu_I: on the common phase, zero and every value from one unit up; on the time return, zero and the whole units only.</desc>
+<line class="ax" style="opacity:.9" x1="70" y1="300" x2="400" y2="300"/>
+<line class="ax" style="opacity:.9" x1="70" y1="300" x2="70" y2="50"/>
+<text class="t-l" x="235" y="330" text-anchor="middle">height |A| of the wave</text>
+<text class="t-l" x="46" y="175" text-anchor="middle" transform="rotate(-90 46 175)">energy E of the mode</text>
+<line class="lev" x1="70" y1="162.5" x2="400" y2="162.5"/>
+<text class="t-s" x="414" y="166.5" text-anchor="end">e</text>
+<path class="sv-curve" d="M70.0 300.0L73.3 300.0L76.6 299.9L79.9 299.8L83.2 299.6L86.5 299.4L89.8 299.2L93.1 298.9L96.4 298.6L99.7 298.2L103.0 297.8L106.3 297.3L109.6 296.8L112.9 296.2L116.2 295.6L119.5 294.9L122.8 294.2L126.1 293.5L129.4 292.7L132.7 291.9L136.0 291.0L139.3 290.1L142.6 289.1L145.9 288.1L149.2 287.0L152.5 285.9L155.8 284.8L159.1 283.6L162.4 282.4L165.7 281.1L169.0 279.8L172.3 278.4L175.6 277.0L178.9 275.5L182.2 274.0L185.5 272.4L188.8 270.8L192.1 269.2L195.4 267.5L198.7 265.8L202.0 264.0L205.3 262.2L208.6 260.3L211.9 258.4L215.2 256.4L218.5 254.4L221.8 252.4L225.1 250.3L228.4 248.2L231.7 246.0L235.0 243.8L238.3 241.5L241.6 239.2L244.9 236.8L248.2 234.4L251.5 231.9L254.8 229.4L258.1 226.9L261.4 224.3L264.7 221.7L268.0 219.0L271.3 216.3L274.6 213.5L277.9 210.7L281.2 207.8L284.5 204.9L287.8 202.0L291.1 199.0L294.4 196.0L297.7 192.9L301.0 189.8L304.3 186.6L307.6 183.4L310.9 180.1L314.2 176.8L317.5 173.4L320.8 170.0L324.1 166.6L327.4 163.1L330.7 159.6L334.0 156.0L337.3 152.4L340.6 148.7L343.9 145.0L347.2 141.2L350.5 137.4L353.8 133.6L357.1 129.7L360.4 125.8L363.7 121.8L367.0 117.7L370.3 113.7L373.6 109.6L376.9 105.4L380.2 101.2L383.5 96.9L386.8 92.6L390.1 88.3L393.4 83.9L396.7 79.5L400.0 75.0"/>
+<circle class="sv-dot2" cx="328.0" cy="162.5" r="4"/>
+<text class="t-s" x="406.0" y="79.0">n = 1</text>
+<path class="sv-curve" d="M70.0 300.0L73.3 299.9L76.6 299.6L79.9 299.2L83.2 298.6L86.5 297.8L89.8 296.8L93.1 295.6L96.4 294.2L99.7 292.7L103.0 291.0L106.3 289.1L109.6 287.0L112.9 284.8L116.2 282.4L119.5 279.8L122.8 277.0L126.1 274.0L129.4 270.8L132.7 267.5L136.0 264.0L139.3 260.3L142.6 256.4L145.9 252.4L149.2 248.2L152.5 243.8L155.8 239.2L159.1 234.4L162.4 229.4L165.7 224.3L169.0 219.0L172.3 213.5L175.6 207.8L178.9 202.0L182.2 196.0L185.5 189.8L188.8 183.4L192.1 176.8L195.4 170.0L198.7 163.1L202.0 156.0L205.3 148.7L208.6 141.2L211.9 133.6L215.2 125.8L218.5 117.7L221.8 109.6L225.1 101.2L228.4 92.6L231.7 83.9L235.0 75.0L238.3 65.9L241.6 56.6L243.9 50.0"/>
+<circle class="sv-dot2" cx="199.0" cy="162.5" r="4"/>
+<text class="t-s" x="243.9" y="42" text-anchor="middle">2</text>
+<path class="sv-curve" d="M70.0 300.0L73.3 299.8L76.6 299.2L79.9 298.2L83.2 296.8L86.5 294.9L89.8 292.7L93.1 290.1L96.4 287.0L99.7 283.6L103.0 279.8L106.3 275.5L109.6 270.8L112.9 265.8L116.2 260.3L119.5 254.4L122.8 248.2L126.1 241.5L129.4 234.4L132.7 226.9L136.0 219.0L139.3 210.7L142.6 202.0L145.9 192.9L149.2 183.4L152.5 173.4L155.8 163.1L159.1 152.4L162.4 141.2L165.7 129.7L169.0 117.8L172.3 105.4L175.6 92.6L178.9 79.5L182.2 65.9L185.5 51.9L186.0 50.0"/>
+<circle class="sv-dot2" cx="156.0" cy="162.5" r="4"/>
+<text class="t-s" x="186.0" y="42" text-anchor="middle">3</text>
+<path class="sv-curve" d="M70.0 300.0L73.3 299.6L76.6 298.6L79.9 296.8L83.2 294.2L86.5 291.0L89.8 287.0L93.1 282.4L96.4 277.0L99.7 270.8L103.0 264.0L106.3 256.4L109.6 248.2L112.9 239.2L116.2 229.4L119.5 219.0L122.8 207.8L126.1 196.0L129.4 183.4L132.7 170.0L136.0 156.0L139.3 141.2L142.6 125.8L145.9 109.6L149.2 92.6L152.5 75.0L155.8 56.6L157.0 50.0"/>
+<circle class="sv-dot2" cx="134.5" cy="162.5" r="4"/>
+<text class="t-s" x="157.0" y="42" text-anchor="middle">4</text>
+<text class="t-s" x="76" y="26">degree n</text>
+<text class="t-h" x="600" y="26" text-anchor="middle">c1 (to come): on the axiom</text>
+<line class="ax" style="opacity:.9" x1="520" y1="300" x2="520" y2="70"/>
+<text class="t-l" x="520" y="324" text-anchor="middle">common phase</text>
+<line class="ax" x1="515" y1="300" x2="525" y2="300"/>
+<text class="t-s" x="508" y="304" text-anchor="end">0</text>
+<line class="ax" x1="515" y1="245" x2="525" y2="245"/>
+<text class="t-s" x="508" y="249" text-anchor="end">ħν<tspan dy="3" font-size="9">I</tspan></text>
+<line class="ax" x1="515" y1="190" x2="525" y2="190"/>
+<text class="t-s" x="508" y="194" text-anchor="end">2ħν<tspan dy="3" font-size="9">I</tspan></text>
+<line class="ax" x1="515" y1="135" x2="525" y2="135"/>
+<text class="t-s" x="508" y="139" text-anchor="end">3ħν<tspan dy="3" font-size="9">I</tspan></text>
+<line class="ax" x1="515" y1="80" x2="525" y2="80"/>
+<text class="t-s" x="508" y="84" text-anchor="end">4ħν<tspan dy="3" font-size="9">I</tspan></text>
+<circle class="sv-dot2" cx="520" cy="300" r="5"/>
+<line class="sv-band" x1="520" y1="245" x2="520" y2="70"/>
+<text class="t-s" x="520" y="58" text-anchor="middle">every value</text>
+<line class="ax" style="opacity:.9" x1="670" y1="300" x2="670" y2="70"/>
+<text class="t-l" x="670" y="324" text-anchor="middle">time return</text>
+<line class="ax" x1="665" y1="300" x2="675" y2="300"/>
+<line class="ax" x1="665" y1="245" x2="675" y2="245"/>
+<line class="ax" x1="665" y1="190" x2="675" y2="190"/>
+<line class="ax" x1="665" y1="135" x2="675" y2="135"/>
+<line class="ax" x1="665" y1="80" x2="675" y2="80"/>
+<circle class="sv-dot2" cx="670" cy="300" r="5"/>
+<circle class="sv-dot2" cx="670" cy="245" r="5"/>
+<circle class="sv-dot2" cx="670" cy="190" r="5"/>
+<circle class="sv-dot2" cx="670" cy="135" r="5"/>
+<circle class="sv-dot2" cx="670" cy="80" r="5"/>
+<text class="t-s" x="670" y="66" text-anchor="middle">⋮</text>
+</svg>
+<figcaption>Left: the energy E = ½κ<sub>I</sub>A²n²ν<sub>I</sub>² of a standing wave against its height |A|, for the degrees n = 1 to 4. The dashed level e meets every curve, at |A| = √(2e/κ<sub>I</sub>)/(nν<sub>I</sub>): every positive energy occurs at every degree (3.4). Right: on the standing-wave axiom with the unit ħ, what c1 would admit on each named cycle, in units of ħν<sub>I</sub>: on the common phase, zero and every value from one unit up (a floor); on the time return, zero and the whole units only (a ladder). No value of ν<sub>I</sub> is used. Which cycle a complete inertia wave closes is not yet understood (3.8; K-I.1).</figcaption>
+</figure>
+</main></body></html>

@@ -1,0 +1,50 @@
+
+<footer>
+<p>Working page of the index repository, built 6 December 2026 (build wave 3) from <a href="SPEC.md">its specification</a> and the carriers it names: the frozen definitions of <a href="../object-geometry/derive/FREEZE-GEO-DEFS.md">FREEZE-GEO-DEFS</a>, <a href="../geometry-where-when-what/geometry-where-when-what.html"><code>geometry-where-when-what</code></a>, <a href="../object-geometry/object-geometry.html"><code>object-geometry</code></a>, the specifications of <code>attr-standing-waves</code>, <code>pattern-overview</code>, <code>build-particle-overview</code> and <code>attr-amount-of-energy</code>, and the public Lean at its release tags. It derives nothing new. The build's report: <a href="reviews/BUILD-particle-standing-waves_HANDBACK.md">BUILD-particle-standing-waves_HANDBACK.md</a>; the open proofs this page waits on: <a href="OPEN_PROOFS.json">OPEN_PROOFS.json</a>; what it needs of the three objects: <a href="OBJECT_PROPERTIES.json">OBJECT_PROPERTIES.json</a>.</p>
+</footer>
+</main>
+<script>
+(function(){
+  // Picture 1: the hands of the internal waves turn at f times each space's drawing frequency.
+  // It computes nothing that any statement uses.
+  var s = document.getElementById('p1f'), out = document.getElementById('p1out');
+  if (!s) return;
+  var W = [1.0, 1.35, 0.8, 1.6, 0.6, 1.15, 1.9];
+  var COLS = 3, R = 9.5, ph = [], hands = [];
+  for (var c = 0; c < COLS; c++) {
+    for (var k = 0; k < 7; k++) {
+      var h = document.getElementById('h' + c + k);
+      if (!h) continue;
+      var cx = +h.getAttribute('x1'), cy = +h.getAttribute('y1');
+      var a = Math.atan2(cy - (+h.getAttribute('y2')), (+h.getAttribute('x2')) - cx);
+      hands.push({el: h, cx: cx, cy: cy, k: k}); ph.push(a);
+    }
+  }
+  function f(){ return +s.value; }
+  function readout(){ out.textContent = 'f = ' + f().toFixed(2) + ' · each wave turns at f · ω_a · every action-type reading J_a: unchanged'; }
+  function draw(){
+    for (var i = 0; i < hands.length; i++) {
+      var q = hands[i];
+      q.el.setAttribute('x2', (q.cx + R*Math.cos(ph[i])).toFixed(2));
+      q.el.setAttribute('y2', (q.cy - R*Math.sin(ph[i])).toFixed(2));
+    }
+  }
+  s.addEventListener('input', readout);
+  readout();
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) return;
+  var last = null;
+  function step(t){
+    if (last !== null) {
+      var dt = Math.min(0.1, (t - last) / 1000);
+      for (var i = 0; i < hands.length; i++) ph[i] += f() * W[hands[i].k] * dt;
+      draw();
+    }
+    last = t;
+    window.requestAnimationFrame(step);
+  }
+  window.requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>

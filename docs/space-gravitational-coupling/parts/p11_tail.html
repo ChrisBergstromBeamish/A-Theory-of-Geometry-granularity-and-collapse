@@ -1,0 +1,150 @@
+<p class="small" id="foot">Working page of the index repository, built by <code>tools/build.py</code> from <code>parts/</code>; its specification is {{R:SPEC.md|SPEC.md}}; its open proofs are {{R:OPEN_PROOFS.json|OPEN_PROOFS.json}} and the properties it needs of the Geometry, Granularity and the Collapse {{R:OBJECT_PROPERTIES.json|OBJECT_PROPERTIES.json}}. In progress: no independent review yet. The three pictures of Section 1 and their script are carried from the published summary of 29 November 2026.</p>
+</main>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function markers(svg) {
+    var defs = el("defs", {}, svg);
+    ["plus", "minus", "zero"].forEach(function (k) {
+      var m = el("marker", {id: svg.id + "-ah-" + k, viewBox: "0 0 10 10", refX: "8", refY: "5",
+        markerWidth: "6", markerHeight: "6", orient: "auto-start-reverse", "class": "mk"}, defs);
+      el("path", {d: "M0 0 L10 5 L0 10 z", "class": "f-" + k}, m);
+    });
+  }
+  /* A closed wave on a circle: radius r0 plus amp times the profile.
+     The angle t is measured from the bottom of the circle, x = cx + r sin t, y = cy + r cos t. */
+  function ring(cx, cy, r0, amp, prof, steps) {
+    var d = "";
+    for (var i = 0; i <= steps; i++) {
+      var t = 2 * Math.PI * i / steps, r = r0 + amp * prof(t);
+      d += (i ? "L" : "M") + (cx + r * Math.sin(t)).toFixed(1) + " " + (cy + r * Math.cos(t)).toFixed(1);
+    }
+    return d + "Z";
+  }
+  /* the 2n still points of cos(n t) or sin(n t) */
+  function zeros(kind, n) {
+    var z = [];
+    for (var k = 0; k < 2 * n; k++) z.push(kind === "sin" ? k * Math.PI / n : (2 * k + 1) * Math.PI / (2 * n));
+    return z;
+  }
+  function profile(kind, n) {
+    return kind === "sin" ? function (t) { return Math.sin(n * t); } : function (t) { return Math.cos(n * t); };
+  }
+  function nodes(g, cx, cy, r0, list, r) {
+    list.forEach(function (t) {
+      el("circle", {cx: (cx + r0 * Math.sin(t)).toFixed(1), cy: (cy + r0 * Math.cos(t)).toFixed(1), r: r, "class": "node"}, g);
+    });
+  }
+
+  /* The space figure: the wave n = 2 on the circle, with a node at the place. */
+  var sp = document.getElementById("space");
+  markers(sp);
+  document.getElementById("space-e").setAttribute("marker-end", "url(#space-ah-minus)");
+  document.getElementById("space-theta").setAttribute("marker-end", "url(#space-ah-zero)");
+  var sw = document.getElementById("space-wave");
+  el("path", {d: ring(330, 160, 70, 11, profile("sin", 2), 120), "class": "wave"}, sw);
+  el("path", {d: ring(330, 160, 70, -11, profile("sin", 2), 120), "class": "wave-d"}, sw);
+  nodes(sw, 330, 160, 70, zeros("sin", 2), 3.5);
+
+  /* The gallery: n = 1, 2, 3 by the two shapes, and the first shape along the tide. */
+  var COLS = [
+    {title: "Shape 1: cos nθ", sub: "across the tide · F = 1", kind: "cos", F: 1},
+    {title: "Shape 2: sin nθ", sub: "across the tide · F = 1", kind: "sin", F: 1},
+    {title: "Shape 1, along the tide", sub: "F = 2: circle ÷ √2, swing × √2", kind: "cos", F: 2}
+  ];
+  var g = document.getElementById("gallery");
+  var cxs = [210, 430, 650], R0 = 40, A = 9;
+  COLS.forEach(function (c, j) {
+    el("text", {x: cxs[j], y: 24, "text-anchor": "middle", "class": "t-h"}, g).textContent = c.title;
+    el("text", {x: cxs[j], y: 43, "text-anchor": "middle", "class": "t-s"}, g).textContent = c.sub;
+  });
+  for (var n = 1; n <= 3; n++) {
+    var y = 125 + (n - 1) * 120;
+    el("text", {x: 14, y: y - 2, "class": "t-h"}, g).textContent = "n = " + n;
+    el("text", {x: 14, y: y + 15, "class": "t-s"}, g).textContent = (2 * n) + " still points";
+    COLS.forEach(function (c, j) {
+      var r = R0 / Math.sqrt(c.F), pr = profile(c.kind, n);
+      el("circle", {cx: cxs[j], cy: y, r: r.toFixed(1), "class": "ax"}, g);
+      el("path", {d: ring(cxs[j], y, r, A, pr, 120), "class": "env s-plus"}, g);
+      el("path", {d: ring(cxs[j], y, r, -A, pr, 120), "class": "env-d s-plus"}, g);
+      nodes(g, cxs[j], y, r, zeros(c.kind, n), 3);
+    });
+  }
+
+  /* The animation: the first shape on three held receivers, turned against the tide. */
+  var a = document.getElementById("anim");
+  markers(a);
+  var PANELS = [
+    {F: 1, ang: 90, lab: "across the tide", sub: "α = 90°, F = 1, ω × 1", lx: 8, ly: -36},
+    {F: 1.5, ang: 45, lab: "at 45°", sub: "α = 45°, F = 1.5, ω × 1.22", lx: 32, ly: -30},
+    {F: 2, ang: 0, lab: "along the tide", sub: "α = 0°, F = 2, ω × 1.41", lx: 38, ly: -8}
+  ];
+  var PCX = [140, 380, 620], PCY = 118, PR = 64, PA = 12, AXY = 250, EL = 40;
+  var ropes = [], envs = [], nodeGs = [];
+  PANELS.forEach(function (p, j) {
+    var cx = PCX[j], r = PR / Math.sqrt(p.F), rad = p.ang * Math.PI / 180;
+    p.r = r;
+    el("circle", {cx: cx, cy: PCY, r: r.toFixed(1), "class": "ax"}, a);
+    envs.push([el("path", {"class": "orbit s-plus"}, a), el("path", {"class": "orbit s-plus"}, a)]);
+    ropes.push(el("path", {"class": "rope s-plus"}, a));
+    nodeGs.push(el("g", {}, a));
+    el("line", {x1: cx - 58, y1: AXY, x2: cx + 58, y2: AXY, "class": "s-zero", "stroke-width": "1.6", "stroke-dasharray": "7 5"}, a);
+    el("line", {x1: cx, y1: AXY, x2: (cx + EL * Math.cos(rad)).toFixed(1), y2: (AXY - EL * Math.sin(rad)).toFixed(1),
+      "class": "s-minus", "stroke-width": "2.2", "marker-end": "url(#anim-ah-minus)"}, a);
+    el("text", {x: cx + p.lx, y: AXY + p.ly, "class": "t-h", "font-style": "italic"}, a).textContent = "e";
+    el("text", {x: cx, y: 284, "text-anchor": "middle", "class": "t-h"}, a).textContent = p.lab;
+    el("text", {x: cx, y: 302, "text-anchor": "middle", "class": "t-l"}, a).textContent = p.sub;
+  });
+  var leg = el("text", {x: 380, y: 324, "text-anchor": "middle", "class": "t-s"}, a);
+  el("tspan", {}, leg).textContent = "arrow: the marked direction e · dashed line: the tide's axis · drawn at λ";
+  el("tspan", {"font-size": "9", dy: "3"}, leg).textContent = "G";
+  el("tspan", {dy: "-3"}, leg).textContent = "χ = 1";
+
+  var N = 1, th = 0, playing = true, last = null;
+  function orbits() {
+    PANELS.forEach(function (p, j) {
+      var pr = profile("cos", N);
+      envs[j][0].setAttribute("d", ring(PCX[j], PCY, p.r, PA, pr, 120));
+      envs[j][1].setAttribute("d", ring(PCX[j], PCY, p.r, -PA, pr, 120));
+      while (nodeGs[j].firstChild) nodeGs[j].removeChild(nodeGs[j].firstChild);
+      nodes(nodeGs[j], PCX[j], PCY, p.r, zeros("cos", N), 3);
+    });
+  }
+  function draw() {
+    PANELS.forEach(function (p, j) {
+      var s = Math.cos(th * Math.sqrt(p.F));
+      ropes[j].setAttribute("d", ring(PCX[j], PCY, p.r, PA * s, profile("cos", N), 120));
+    });
+  }
+  function frame(t) {
+    if (last !== null && playing) th += N * 1.5 * Math.min(0.05, (t - last) / 1000);
+    last = t;
+    draw();
+    requestAnimationFrame(frame);
+  }
+  var playBtn = document.getElementById("play");
+  function setPlaying(p) { playing = p; playBtn.textContent = p ? "Pause" : "Play"; playBtn.setAttribute("aria-pressed", p ? "false" : "true"); }
+  playBtn.addEventListener("click", function () { setPlaying(!playing); });
+  Array.prototype.forEach.call(document.querySelectorAll(".controls button[data-n]"), function (b) {
+    b.addEventListener("click", function () {
+      N = +b.getAttribute("data-n");
+      Array.prototype.forEach.call(document.querySelectorAll(".controls button[data-n]"), function (o) {
+        o.setAttribute("aria-pressed", o === b ? "true" : "false");
+      });
+      orbits(); draw();
+    });
+  });
+  try { if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false); } catch (e) {}
+  th = 0.6;
+  orbits(); draw();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

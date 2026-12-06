@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How attributes can be explained by standing waves</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --g1:#2f5d8a; --g2:#2e6b3f; --g3:#8a5a12; --g4:#5b4a8a; --g5:#1f6a70; --g6:#b0412e; --g7:#6f6d67; --g8:#9a6d00;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.au{font-style:italic}
+.ap{background:var(--fixed-bg);border:1px solid var(--fixed);border-radius:6px;padding:10px 14px;margin:10px 0 14px}
+.ap .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 6px}
+.fq{font-style:italic}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ap table{background:var(--surface)}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card.scratch{border-left-color:var(--fz)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.2;fill:none}
+.sv-grid{stroke:var(--plane-line);stroke-width:1;fill:none;stroke-dasharray:3 4}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-min{fill:var(--minus)}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-s{font-size:11.5px}
+.sv-step{stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sv-step.sv-out{stroke:var(--minus)}
+.sv-dot{fill:var(--accent)}
+.sv-dot.sv-out{fill:var(--minus)}
+.sv-ring{fill:none;stroke:var(--plane-line);stroke-width:1.4;stroke-dasharray:5 4}
+.sv-turn{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.sv-sweep{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-vec{stroke:var(--accent);stroke-width:2.4}
+.sv-vec2{stroke:var(--fixed);stroke-width:2.4}
+.sv-head{fill:var(--accent)}
+.sv-head2{fill:var(--fixed)}
+.sv-headm{fill:var(--minus)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.3}
+.sv-box.sv-ext{fill:var(--plane);stroke:var(--ink2)}
+.sv-unit{fill:none;stroke:var(--ink2);stroke-width:1.4}
+.sv-ph{stroke:var(--minus);stroke-width:2.6}
+.sv-ph2{stroke:var(--fixed);stroke-width:2.6}
+.sv-cell{stroke:var(--surface);stroke-width:2}
+.sv-g1{fill:var(--g1)} .sv-g2{fill:var(--g2)} .sv-g3{fill:var(--g3)} .sv-g4{fill:var(--g4)}
+.sv-g5{fill:var(--g5)} .sv-g6{fill:var(--g6)} .sv-g7{fill:var(--g7)} .sv-g8{fill:var(--g8)}
+.sv-num{fill:var(--bg);font:700 12px system-ui,-apple-system,"Segoe UI",sans-serif}
+@keyframes swdraw{0%{stroke-dashoffset:560}70%,100%{stroke-dashoffset:0}}
+@keyframes swdraw2{0%{stroke-dashoffset:360}70%,100%{stroke-dashoffset:0}}
+.sw-in{stroke-dasharray:560;animation:swdraw 6s linear infinite}
+.sw-out{stroke-dasharray:360;animation:swdraw2 6s linear infinite}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important;stroke-dasharray:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:27%}
+#s5-table th:nth-child(3){width:25%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+</style>
+</head>
+<body>
+<main>
+<h2 id="against">Exactly where this goes against established physics</h2>
+<p>Each entry states a premise of established physics as that physics holds it, labelled as a premise; what this document says, bridge first (where the established result is a case of the mathematics) and then the extension; the mathematics that carries it; why the burden is on the premise; and the observation that could decide. Agreement with general relativity is never a result here, and being standard proves nothing. The step by which general relativity merges the observers' different values into one boundary: this document does not touch it.</p>
+<p class="small">Not an entry, a comparison only: the textbook phase e<sup>iS/ħ</sup> of a path and the Bohr–Sommerfeld condition have the form of the axiom's mathematics (<span class="label">IMPORT</span>). They are no premise here and carry nothing.</p>
+
+<div class="e" id="E1">
+<h3>E1 · Equal fall, written into the geometry for every kind of matter</h3>
+<dl>
+<dt>1. The premise of established physics</dt>
+<dd><span class="label">IMPORT</span> General relativity writes equal fall into its geometry as a premise for every kind of matter (GR1): every body, whatever its energy and composition, follows the straightest paths of one metric, and in the reductions of the measurements one universal G sets the response of every energy.</dd>
+<dt>2. This document says</dt>
+<dd><i>Bridge:</i> every body let go at one place falls with one acceleration, as the measurements read, so where general relativity's premise is tested the two give the same numbers. <i>Extension:</i> the equal fall is not a premise here and not an attribute that one internal space must carry. It is derived from the conservation laws for every carrier of energy, in every arrangement that does not change in time: every carrier in free motion at rest on a platform has the acceleration −a there, a = C²∇ln f, whatever its rest amount, and the force on every carrier passing a place, light included, has its part along the velocity and its part even in the velocity fixed by its energy H and a alone, with no variable of the gravitational-coupling space in it. So the response to gravity (G-1) rests on the clocks of M3,1, and the gravitational-coupling space carries its second reading (G-2) alone (<a href="#p3-5">3.5</a>).</dd>
+<dt>3. Our mathematics</dt>
+<dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330"><code>clockStep_from_conservation</code></a> <span class="pill fixed">PROVED</span> (∇f = f·w/C², from A3.1 and A3.2); <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>force_on_every_carrier</code></a> <span class="pill fixed">PROVED</span> and <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1007"><code>free_path</code></a> <span class="pill fixed">PROVED</span>, <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-ii">Document 6, 3.5 (ii)</a> and <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-iv">(iv)</a>; on A3.1, A3.2 and A3.4, with special relativity at a place (<span class="label">IMPORT</span>, reduced) and L10 (<span class="label">UNTRACED</span>).</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>A finite set of measured kinds (alloys, atoms, neutrons) cannot carry a premise's “for every kind of matter”: among the kinds never measured are the proton alone, the muon, the tau, the positron directly, every hyperon, the pions, the antineutron, W, Z, the Higgs and the gluon (the definitions file, G-1). Here the quantifier is carried by a derivation for every carrier of energy, every premise named.</dd>
+<dt>5. What would decide</dt>
+<dd>The definitions file names it: <span class="fq">“a tagged centre displacement in a calibrated gravity comparison for an unmeasured kind, and a matched differential release after an independently measured change of carried storage”</span>. On file: qBounce 2023, g = 9.8120(18) m/s² against the local 9.8049 m/s², 3.944 of its widths (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Gravity.lean#L127"><code>ramsey_residual</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>), through the publication's reduction (<span class="label">IMPORT</span>); <span class="fq">“General relativity's equal-fall premise gives the same value there, so this number is no place where the two part.”</span></dd>
+</dl>
+</div>
+
+<div class="e" id="E2">
+<h3>E2 · No internal tidal response: λ<sub>G</sub> = 0</h3>
+<dl>
+<dt>1. The premise of established physics</dt>
+<dd><span class="label">IMPORT</span> One universal coupling of every body to one metric (GR1) gives a body no internal response to a tide beyond that of its external distribution of energy: the internal susceptibility is λ<sub>G</sub> = 0, and a receiver's squared-frequency ratio at two orientations is 1 once the external moments are subtracted.</dd>
+<dt>2. This document says</dt>
+<dd><i>Bridge:</i> at λ<sub>G</sub> = 0 the reading below gives the ratio 1, the premise's value. <i>Extension:</i> the gravitational-coupling space's second reading (G-2) gives ω<sub>∥</sub>²/ω<sub>⊥</sub>² = 1 + λ<sub>G</sub>χ, with χ read by a gradiometer, and λ<sub>G</sub> is a constant not yet fixed (anchor AN-9). After 3.5, G-2 is the one reading this space carries.</dd>
+<dt>3. Our mathematics</dt>
+<dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L811"><code>gc_orientation_ratios</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, the forward equation of the space, held by <a class="wc" href="../space-gravitational-coupling/SPEC.md"><code>space-gravitational-coupling</code></a>; on its Form's premises GP2 to GP4 (<span class="label">UNTRACED</span>, its selector).</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>λ<sub>G</sub> = 0 is the premise's own statement, not a measurement: no observation on file reads an internal tidal slope on a tagged whole. A premise that sets a constant to zero before any reading of it carries the burden of that reading.</dd>
+<dt>5. What would decide</dt>
+<dd>DO-6: a receiver on a platform turned in a tide that a gradiometer reads, its squared-frequency ratio at two orientations; and a differential fall of two bodies of different internal tidal slope in a measured varying tide. None on file.</dd>
+</dl>
+</div>
+
+<div class="e" id="E3">
+<h3>E3 · Charge enters the gravitational source only through an energy set by the charge</h3>
+<dl>
+<dt>1. The premise of established physics</dt>
+<dd><span class="label">IMPORT</span> In the Einstein–Maxwell account the charge enters the gravitational source only through the energy of the electromagnetic configuration that the charge sets.</dd>
+<dt>2. This document says</dt>
+<dd><i>Bridge:</i> the charge and the electric wave's energy are both readings of one wave, and the lowest energy at a given charge is fixed by it. <i>Extension:</i> they are two readings, not one: the energy is bounded below by the charge, E<sub>Q</sub> ≥ ω<sub>1</sub>|q|/κ<sub>Q</sub>, and every larger energy occurs at the same q. So the electric wave's energy, which enters the complete amount of energy (A3.1), is no function of the charge.</dd>
+<dt>3. Our mathematics</dt>
+<dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Electric.lean#L192"><code>electric_energy_bound</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L137"><code>single_mode_realizable</code></a> <span class="pill fixed">PROVED</span>; on the electric space's Form (<span class="label">UNTRACED</span>, its selector).</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>That the energy is set by the charge is part of the premise's model of the charge, not an observation; the mathematics of the reading gives every energy above the bound at one charge.</dd>
+<dt>5. What would decide</dt>
+<dd>DO-8: two tagged preparations with the same whole charge and different electric-wave energy, compared through their gravitational source. None on file.</dd>
+</dl>
+</div>
+
+
+</main></body></html>

@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Gravitational-Coupling Space (K_G)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --plus:#2f5d8a; --zero:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --plus:#8db6dd; --zero:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --plus:#8db6dd; --zero:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.small{font-size:14.5px;color:var(--ink2)}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px}
+.fig svg{display:block;width:100%;height:auto;color:var(--ink)}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:26%}
+#s5-table th:nth-child(3){width:26%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal;line-height:1.35;padding:1px 7px}
+/* the author's approved summary, carried word for word (Section 1) */
+.approved{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:16px 20px;margin:12px 0 18px}
+.approved .glance-h{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 8px}
+.repl{background:var(--open-bg);border-bottom:1px dashed var(--open);padding:0 2px}
+a.lflag{font:700 10.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;vertical-align:super;text-decoration:none;color:var(--open);margin-left:1px}
+.glance .formula{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:0 0 14px}
+.glance .formula .row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;padding:8px 0}
+.glance .formula .row+.row{border-top:1px dashed var(--line)}
+.glance .formula .flab{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.glance .feq{font:19px/1.5 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+.glance dl.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15.5px;color:var(--ink2)}
+.glance dl.key dt{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;color:var(--ink)}
+.glance dl.key dd{margin:0}
+.glance td.c{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:17px;white-space:nowrap}
+.glance .gpill{display:inline-block;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;margin-bottom:4px}
+.glance .gpill.gfixed{color:var(--fixed);background:var(--fixed-bg)}
+.glance .gpill.gopen{color:var(--open);background:var(--open-bg)}
+.glance ul.gaps{padding-left:20px;margin:0}
+.glance ul.gaps li{margin:0 0 12px}
+.glance .gnote{font-size:15px;color:var(--ink2)}
+.glance h4 .n{display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:13px;margin-right:6px}
+.wrap{overflow-x:auto}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+/* drawing classes of the carried figures */
+#space text,#gallery text,#anim text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.8}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.55;fill:none}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-zero{stroke:var(--zero)}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-zero{fill:var(--zero)} .f-acc{fill:var(--accent)}
+.env{stroke-width:2;fill:none}
+.env-d{stroke-width:1.5;fill:none;stroke-dasharray:4 4;opacity:.6}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.orbit{stroke-width:1.2;fill:none;opacity:.35}
+.mk path{stroke:none}
+/* Figures B and C */
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box3{fill:var(--open-bg);stroke:var(--open);stroke-width:1.2;stroke-dasharray:6 4}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-link.sv-dash{stroke:var(--open);stroke-dasharray:6 5}
+.sv-head{fill:var(--ink2)}
+.sv-head.sv-open{fill:var(--open)}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-mut{fill:var(--muted);font-size:12px}
+.sv-txt.sv-open{fill:var(--open)}
+.sv-floor{stroke:var(--ink2);stroke-width:2.2}
+.sv-body{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.sv-ring{fill:none;stroke:var(--accent);stroke-width:2}
+.sv-arrow{stroke:var(--minus);stroke-width:2.4}
+.sv-arrowd{stroke:var(--open);stroke-width:2;stroke-dasharray:5 4}
+.sv-ahead{fill:var(--minus)}
+.sv-ahead2{fill:var(--open)}
+.sv-tide{fill:none;stroke:var(--plane-line);stroke-width:1.2}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .glance .formula .row{grid-template-columns:1fr;gap:2px}
+  .glance td.c{white-space:normal}
+}
+.quote{font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<section id="s5">
+<h2>5 · The Lean proofs: links, status, gaps and the plan to close each</h2>
+<p>Public Lean links open the line at a release tag: the internal spaces' Lean in the public repository <code>particle-reconstruction-lean-proofs</code> at v1.2.0, Part I's in <code>lean-proofs</code> (folder <code>general-relativity</code>) at gr-site-v2.26.0. A statement in a local Lean root that is not public is named with its file and says so. "PROVED, REVIEW PENDING" means proved and public with no independent review yet: the reviews of this space's general Lean are owed (a6). The cited theorems, by point (49 declarations cited in all):</p>
+<table id="s5-table">
+<tr><th>Point</th><th>Lean</th><th>Where</th><th>Status</th><th>Review or note</th></tr>
+<tr><td>3.1</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1161"><code>receiver_variation</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1161"><code>Patterns/Analysis/Variation.lean</code>, line 1161</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6)</td></tr>
+<tr><td>3.1</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1172"><code>receiver_euler</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1172"><code>Patterns/Analysis/Variation.lean</code>, line 1172</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6)</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Spectra.lean#L244"><code>periodic_spectrum</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Spectra.lean#L244"><code>Patterns/Analysis/Spectra.lean</code>, line 244</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); shared by K_I, K_G and K_E</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1205"><code>waveEnergy_hasDerivAt</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1205"><code>Patterns/Analysis/Variation.lean</code>, line 1205</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); a step of receiver_energy_power</td></tr>
+<tr><td>3.3</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1276"><code>receiver_energy_power</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1276"><code>Patterns/Analysis/Variation.lean</code>, line 1276</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6)</td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L157"><code>tidal_differential</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L157"><code>Patterns/Analysis/Receivers.lean</code>, line 157</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6)</td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L821"><code>gc_tide_reading_zero</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L821"><code>Patterns/Finite/Algebra.lean</code>, line 821</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); the reading of one mode</td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L173"><code>cycle_mean</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L173"><code>Patterns/Analysis/Receivers.lean</code>, line 173</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); one mode: the general form is c2 (vii)</td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Numerics.lean#L221"><code>tide_reading</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Numerics.lean#L221"><code>Patterns/Finite/Numerics.lean</code>, line 221</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); one mode: the general form is c2 (vii)</td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Numerics.lean#L238"><code>tide_cycle_mean</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Numerics.lean#L238"><code>Patterns/Finite/Numerics.lean</code>, line 238</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); one mode: the general form is c2 (vii)</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L811"><code>gc_orientation_ratios</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L811"><code>Patterns/Finite/Algebra.lean</code>, line 811</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); an instance of c1 (held here)</td></tr>
+<tr><td>3.7</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L264"><code>local_on_complete</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L264"><code>Pilot/P/ManualLeaves.lean</code>, line 264</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); held by object-geometry, row G-i</td></tr>
+<tr><td>3.7</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Spin.lean#L246"><code>Spin.chart_connection_forms</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Spin.lean#L246"><code>Patterns/Analysis/Spin.lean</code>, line 246</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); space-spin&#x27;s, cited</td></tr>
+<tr><td>3.7</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Spin.lean#L267"><code>Spin.chart_curvature_integral</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Spin.lean#L267"><code>Patterns/Analysis/Spin.lean</code>, line 267</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); space-spin&#x27;s, cited</td></tr>
+<tr><td>3.8</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Clock.lean#L330"><code>clockStep_from_conservation</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Clock.lean#L330"><code>Proofs/General/Clock.lean</code>, line 330</a> (lean-proofs, gr-site-v2.26.0)</td><td><span class="pill fixed">PROVED</span></td><td>REV-10, its corrections applied</td></tr>
+<tr><td>3.8</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Scale.lean#L432"><code>Proofs/General/Scale.lean</code>, line 432</a> (lean-proofs, gr-site-v2.26.0)</td><td><span class="pill fixed">PROVED</span></td><td>REV-9, REV-10, their corrections applied</td></tr>
+<tr><td>3.8</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/FieldEquations.lean#L1007"><code>free_path</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/FieldEquations.lean#L1007"><code>Proofs/General/FieldEquations.lean</code>, line 1007</a> (lean-proofs, gr-site-v2.26.0)</td><td><span class="pill fixed">PROVED</span></td><td>REV-10, its corrections applied</td></tr>
+<tr><td>3.9</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Source.lean#L130"><code>complete_amount</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Source.lean#L130"><code>Proofs/General/Source.lean</code>, line 130</a> (lean-proofs, gr-site-v2.26.0)</td><td><span class="pill fixed">PROVED</span></td><td>Document 6&#x27;s status</td></tr>
+<tr><td>3.9</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/FieldEquations.lean#L654"><code>conserved_iff_clock_curvature_totals</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/FieldEquations.lean#L654"><code>Proofs/General/FieldEquations.lean</code>, line 654</a> (lean-proofs, gr-site-v2.26.0)</td><td><span class="pill fixed">PROVED</span></td><td>REV-10, its corrections applied</td></tr>
+<tr><td>3.9</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Source.lean#L387"><code>law_from_point_amount</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Source.lean#L387"><code>Proofs/General/Source.lean</code>, line 387</a> (lean-proofs, gr-site-v2.26.0)</td><td><span class="pill fixed">PROVED</span></td><td>REV-10, its corrections applied</td></tr>
+<tr><td>3.10</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Motion.lean#L180"><code>free_amount_constant_from_conservation</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Motion.lean#L180"><code>Proofs/General/Motion.lean</code>, line 180</a> (lean-proofs, gr-site-v2.26.0)</td><td><span class="pill fixed">PROVED</span></td><td>Document 6, 3.3 (iv)</td></tr>
+<tr><td>3.10</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>force_on_every_carrier</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>Proofs/General/FieldEquations.lean</code>, line 1655</a> (lean-proofs, gr-site-v2.26.0)</td><td><span class="pill fixed">PROVED</span></td><td>REV-13, its corrections applied</td></tr>
+<tr><td>3.10</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L215"><code>carried_residual</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L215"><code>Patterns/Analysis/Receivers.lean</code>, line 215</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); algebra only: its force input waits on c4</td></tr>
+<tr><td>3.11</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Motion.lean#L592"><code>moving_observer_reads</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Motion.lean#L592"><code>Proofs/General/Motion.lean</code>, line 592</a> (lean-proofs, gr-site-v2.26.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>review pending (GR_PROMPT.md section 2)</td></tr>
+<tr><td>3.12</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L760"><code>Pilot.Unfixed.Constants.aG</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L760"><code>Pilot/P/Constants.lean</code>, line 760</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); held here</td></tr>
+<tr><td>3.12</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L765"><code>Pilot.Unfixed.Constants.vG</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L765"><code>Pilot/P/Constants.lean</code>, line 765</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); held here</td></tr>
+<tr><td>3.12</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L770"><code>Pilot.Unfixed.Constants.κG</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L770"><code>Pilot/P/Constants.lean</code>, line 770</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); held here</td></tr>
+<tr><td>3.12</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L775"><code>Pilot.Unfixed.Constants.lamG</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L775"><code>Pilot/P/Constants.lean</code>, line 775</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); held here</td></tr>
+<tr><td>3.12</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1352"><code>Pilot.Fixes.Constants.aG_by_candidates</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1352"><code>Pilot/P/Constants.lean</code>, line 1352</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); held here</td></tr>
+<tr><td>3.12</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1384"><code>Pilot.Fixes.Constants.vG_by_candidates</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1384"><code>Pilot/P/Constants.lean</code>, line 1384</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); held here</td></tr>
+<tr><td>3.12</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1416"><code>Pilot.Fixes.Constants.κG_by_candidates</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1416"><code>Pilot/P/Constants.lean</code>, line 1416</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); held here</td></tr>
+<tr><td>3.12</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1448"><code>Pilot.Fixes.Constants.lamG_by_candidates</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1448"><code>Pilot/P/Constants.lean</code>, line 1448</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); held here</td></tr>
+<tr><td>3.12</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1736"><code>Pilot.Needed.Constants.cG_len</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1736"><code>Pilot/P/Constants.lean</code>, line 1736</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); held here</td></tr>
+<tr><td>3.12</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1740"><code>Pilot.Needed.Constants.cG_mode</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1740"><code>Pilot/P/Constants.lean</code>, line 1740</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); held here</td></tr>
+<tr><td>3.12</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1744"><code>Pilot.Needed.Constants.cG_energy</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1744"><code>Pilot/P/Constants.lean</code>, line 1744</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); held here</td></tr>
+<tr><td>3.12</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1748"><code>Pilot.Needed.Constants.cG_tide</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1748"><code>Pilot/P/Constants.lean</code>, line 1748</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); held here</td></tr>
+<tr><td>3.12</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L151"><code>Pilot.P.Constants.fits_shift</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L151"><code>Pilot/P/Constants.lean</code>, line 151</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); lib-anchors&#x27; (the joint register)</td></tr>
+<tr><td>3.12</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L79"><code>coord_fixed_of_combination</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L79"><code>Pilot/P/Lemmas.lean</code>, line 79</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6)</td></tr>
+<tr><td>3.12</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L90"><code>row_needed</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L90"><code>Pilot/P/Lemmas.lean</code>, line 90</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6)</td></tr>
+<tr><td>3.12</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L836"><code>gc_frequency_families</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L836"><code>Patterns/Finite/Algebra.lean</code>, line 836</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6)</td></tr>
+<tr><td>3.12</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L462"><code>factors_on_fibres</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L462"><code>Patterns/Finite/Algebra.lean</code>, line 462</a> (particle-reconstruction-lean-proofs, v1.2.0)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>public at v1.2.0; no independent review yet (SPEC a6); attr-standing-waves&#x27; C5 rests on it</td></tr>
+<tr><td>3.5</td><td><code class="np">unit_tidal_ratio_iff</code></td><td><code>particle-patterns/ParticlePatterns/Images.lean</code>, line 271 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>patterns root, local only; pattern-gravitational-coupling&#x27;s</td></tr>
+</table>
+<p class="small">Definitions cited: <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1156"><code>receiverAction</code></a> (3.1); <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L149"><code>axisQuadratic</code></a> (3.1); <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1270"><code>receiverEnergy</code></a> (3.3); <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L152"><code>receiverEnergyAt</code></a> (3.4); <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L241"><code>R_closing</code></a> (3.7); <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L461"><code>Pilot.Leaf.P7.O_oblique</code></a> (3.12); <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L459"><code>Pilot.Leaf.P7.O_moments_tide</code></a> (3.12).</p>
+<p>Cited from other documents' cards, proved in scratch and not yet frozen: <code>object-geometry</code>'s c6 <code>circle_modes_general</code> (3.2; register R119) and c1 (ii) <code>modal_totals_kept</code> (3.11). This page's own statements, none written yet:</p>
+<table id="s5-tocome">
+<tr><th>Card</th><th>Lean name</th><th>Status</th></tr>
+<tr><td>c1</td><td><a class="tcl" href="#card-c1"><code>receiver_frequency_ratio_general</code></a></td><td><span class="pill tc">TO COME</span></td></tr>
+<tr><td>c2</td><td><a class="tcl" href="#card-c2"><code>receiver_circle_modes_general</code></a></td><td><span class="pill tc">TO COME</span></td></tr>
+<tr><td>c3</td><td><a class="tcl" href="#card-c3"><code>tide_of_each_observer</code></a></td><td><span class="pill tc">TO COME</span></td></tr>
+<tr><td>c4</td><td><a class="tcl" href="#card-c4"><code>release_of_a_tide_dependent_store</code></a></td><td><span class="pill tc">TO COME</span></td></tr>
+<tr><td>c5</td><td><a class="tcl" href="#card-c5"><code>select_form_gc</code></a></td><td><span class="pill tc">TO COME</span></td></tr>
+</table>
+<p class="small">Lean on file that this page does not cite as a carrier, by the proof gate: statements of one mode (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L173"><code>cycle_mean</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Numerics.lean#L221"><code>tide_reading</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Numerics.lean#L238"><code>tide_cycle_mean</code></a>, <code>tide_zero_cases</code>: their general form is c2 (vii)); the design ranks <code>gDesign</code>, <code>g_design_rank</code> (at λ<sub>G</sub>χ = 1) and <code>g_design_rank_general</code> (rational Λ &gt; 0 only), not needed: <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L836"><code>gc_frequency_families</code></a> with the inverse of 3.5 carries the same; the target <code>Targets.external_moment_bound_goal</code> and its pilot closure, an expansion that is not exact (d3); the toy calculations <code>gc_ratio_30_60</code>, <code>gc_cos_squares</code>, <code>stroke_energy_identity</code>, <code>IVP.gc_stroke_exists</code>, <code>gc_stroke_unique</code>, <code>stroke_energy</code>, <code>tidal_stroke_goal</code>, <code>stroke_series_goal</code> (d2); and, not this document's, the older fall statements <code>monopole_release</code>, <code>centre_momentum_force</code>, <code>proper_time_derivative</code>, <code>Pilot.Closed.G_CENTRE_proper</code>, <code>G_CENTRE_vector</code> (the fall is Document 6's), <code>gc_torque_inverse</code> and <code>ForAll.P7.torsion_fixes_G</code> (the anchors file's and <code>force-gravity-overlap</code>'s).</p>
+
+<h3 id="s5-gaps">The gaps, and the plan to close each</h3>
+<table>
+<tr><th>Gap</th><th>What is missing</th><th>Plan, and its holder</th></tr>
+<tr><td>a1 · c1, c2</td><td>The derivations of c1 and of c2 (vi), (vii), general first, with their checks; then the Lean.</td><td>A derivation (template T1) and its independent check (T2); the freeze; the Lean drafted from the cards (pure mathematics); the minimum-chain audit before any of it is written. c2 (i) to (v) follow <code>object-geometry</code>'s c6 (queue R1). Holder: this document.</td></tr>
+<tr><td>a2 · c3</td><td>Each observer's tide from Part I's f and h.</td><td>DERIVE-TIDE (general relativity's ground), its check, then the card. It replaces the three forms of the tide on file (GP1's reading, GEO-X-14 (b), DEF G-2's form). Holder: this document.</td></tr>
+<tr><td>a3 · c4</td><td>What A3.1, A3.2, A3.4 give for a whole whose receiver's energy changes along its path; then what MICROSCOPE's η (OC-25) bounds on λ<sub>G</sub>.</td><td>DERIVE-RELEASE (general relativity's ground), its check, then the card; it replaces the route of <code>pattern-gravitational-coupling</code>'s n4. Holder: this document.</td></tr>
+<tr><td>a4 · DT-5 on K<sub>G</sub></td><td>τ<sub>G</sub> at a place is the clock of the observer on a platform there; the moving receiver from <code>moving_observer_reads</code>.</td><td>The general statement for every internal space is <code>object-geometry</code>'s a3 (register R097); K<sub>G</sub>'s is its instance.</td></tr>
+<tr><td>a5 · DT-7</td><td>Section 7.2 written as one section with each step's carrier; whether the loop of Figure B changes any clock rate.</td><td>After c3. Holder: this document.</td></tr>
+<tr><td>a6 · reviews</td><td>No independent review of the general K<sub>G</sub> Lean cited above; the claims page's statuses brought up to date.</td><td>One review (template T5) of 3.1 to 3.4's Lean and 3.12's; the wave claims that move here re-audited. Holder: the project manager's queue.</td></tr>
+<tr><td>a7 · docstrings</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L811"><code>gc_orientation_ratios</code></a> and the statements of one mode as "Instance of"; the K<sub>G</sub> constants as instances of the joint register; <code>g_design_rank_general</code> marked superseded.</td><td>The Lean writer of the patterns root, after c1 and c2. Holder: the Lean writer.</td></tr>
+<tr><td>a8 · labels</td><td>G-2 a DEFINITION; GP2 to GP4 UNTRACED and selected; the unit on K<sub>G</sub> is the axiom's s = ħ; GP1's reading IMPORT, replaced by c3; the moment expansion out; "a receiver on a platform".</td><td>The library's next edition. Holder: the project manager.</td></tr>
+<tr><td>a9 · physics derivations</td><td>One short physics derivation beside each proof in the minimum set (c1 to c4; the general Lean of 3.1 to 3.4 and 3.12).</td><td>Template T6, after the Lean. Holder: this document.</td></tr>
+<tr><td>c5 · the selector</td><td>The K<sub>G</sub> Form from the Geometry, Granularity and the Collapse (GP2 to GP4).</td><td>After <code>build-particle-overview</code>'s c2 (register R102). Holder: that card.</td></tr>
+<tr><td>The closing</td><td>Which cycle the axiom compares on K<sub>G</sub> (K-G.1) and the admission G<sub>G</sub> (K-G.2).</td><td>The K<sub>G</sub> instance of <code>object-granularity</code>'s general admission, c6 (register R045); an observation decides (n2).</td></tr>
+<tr><td>The pairing</td><td>Which pairing between K<sub>G</sub> and the other spaces the Geometry has.</td><td>The type is defined (DERIVE-OVERLAP's OV-0; register R107); which instance holds is not determined, and an observation decides (7.3).</td></tr>
+</table>
+</section>
+</main>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function markers(svg) {
+    var defs = el("defs", {}, svg);
+    ["plus", "minus", "zero"].forEach(function (k) {
+      var m = el("marker", {id: svg.id + "-ah-" + k, viewBox: "0 0 10 10", refX: "8", refY: "5",
+        markerWidth: "6", markerHeight: "6", orient: "auto-start-reverse", "class": "mk"}, defs);
+      el("path", {d: "M0 0 L10 5 L0 10 z", "class": "f-" + k}, m);
+    });
+  }
+  /* A closed wave on a circle: radius r0 plus amp times the profile.
+     The angle t is measured from the bottom of the circle, x = cx + r sin t, y = cy + r cos t. */
+  function ring(cx, cy, r0, amp, prof, steps) {
+    var d = "";
+    for (var i = 0; i <= steps; i++) {
+      var t = 2 * Math.PI * i / steps, r = r0 + amp * prof(t);
+      d += (i ? "L" : "M") + (cx + r * Math.sin(t)).toFixed(1) + " " + (cy + r * Math.cos(t)).toFixed(1);
+    }
+    return d + "Z";
+  }
+  /* the 2n still points of cos(n t) or sin(n t) */
+  function zeros(kind, n) {
+    var z = [];
+    for (var k = 0; k < 2 * n; k++) z.push(kind === "sin" ? k * Math.PI / n : (2 * k + 1) * Math.PI / (2 * n));
+    return z;
+  }
+  function profile(kind, n) {
+    return kind === "sin" ? function (t) { return Math.sin(n * t); } : function (t) { return Math.cos(n * t); };
+  }
+  function nodes(g, cx, cy, r0, list, r) {
+    list.forEach(function (t) {
+      el("circle", {cx: (cx + r0 * Math.sin(t)).toFixed(1), cy: (cy + r0 * Math.cos(t)).toFixed(1), r: r, "class": "node"}, g);
+    });
+  }
+
+  /* The space figure: the wave n = 2 on the circle, with a node at the place. */
+  var sp = document.getElementById("space");
+  markers(sp);
+  document.getElementById("space-e").setAttribute("marker-end", "url(#space-ah-minus)");
+  document.getElementById("space-theta").setAttribute("marker-end", "url(#space-ah-zero)");
+  var sw = document.getElementById("space-wave");
+  el("path", {d: ring(330, 160, 70, 11, profile("sin", 2), 120), "class": "wave"}, sw);
+  el("path", {d: ring(330, 160, 70, -11, profile("sin", 2), 120), "class": "wave-d"}, sw);
+  nodes(sw, 330, 160, 70, zeros("sin", 2), 3.5);
+
+  /* The gallery: n = 1, 2, 3 by the two shapes, and the first shape along the tide. */
+  var COLS = [
+    {title: "Shape 1: cos nθ", sub: "across the tide · F = 1", kind: "cos", F: 1},
+    {title: "Shape 2: sin nθ", sub: "across the tide · F = 1", kind: "sin", F: 1},
+    {title: "Shape 1, along the tide", sub: "F = 2: circle ÷ √2, swing × √2", kind: "cos", F: 2}
+  ];
+  var g = document.getElementById("gallery");
+  var cxs = [210, 430, 650], R0 = 40, A = 9;
+  COLS.forEach(function (c, j) {
+    el("text", {x: cxs[j], y: 24, "text-anchor": "middle", "class": "t-h"}, g).textContent = c.title;
+    el("text", {x: cxs[j], y: 43, "text-anchor": "middle", "class": "t-s"}, g).textContent = c.sub;
+  });
+  for (var n = 1; n <= 3; n++) {
+    var y = 125 + (n - 1) * 120;
+    el("text", {x: 14, y: y - 2, "class": "t-h"}, g).textContent = "n = " + n;
+    el("text", {x: 14, y: y + 15, "class": "t-s"}, g).textContent = (2 * n) + " still points";
+    COLS.forEach(function (c, j) {
+      var r = R0 / Math.sqrt(c.F), pr = profile(c.kind, n);
+      el("circle", {cx: cxs[j], cy: y, r: r.toFixed(1), "class": "ax"}, g);
+      el("path", {d: ring(cxs[j], y, r, A, pr, 120), "class": "env s-plus"}, g);
+      el("path", {d: ring(cxs[j], y, r, -A, pr, 120), "class": "env-d s-plus"}, g);
+      nodes(g, cxs[j], y, r, zeros(c.kind, n), 3);
+    });
+  }
+
+  /* The animation: the first shape on three held receivers, turned against the tide. */
+  var a = document.getElementById("anim");
+  markers(a);
+  var PANELS = [
+    {F: 1, ang: 90, lab: "across the tide", sub: "α = 90°, F = 1, ω × 1", lx: 8, ly: -36},
+    {F: 1.5, ang: 45, lab: "at 45°", sub: "α = 45°, F = 1.5, ω × 1.22", lx: 32, ly: -30},
+    {F: 2, ang: 0, lab: "along the tide", sub: "α = 0°, F = 2, ω × 1.41", lx: 38, ly: -8}
+  ];
+  var PCX = [140, 380, 620], PCY = 118, PR = 64, PA = 12, AXY = 250, EL = 40;
+  var ropes = [], envs = [], nodeGs = [];
+  PANELS.forEach(function (p, j) {
+    var cx = PCX[j], r = PR / Math.sqrt(p.F), rad = p.ang * Math.PI / 180;
+    p.r = r;
+    el("circle", {cx: cx, cy: PCY, r: r.toFixed(1), "class": "ax"}, a);
+    envs.push([el("path", {"class": "orbit s-plus"}, a), el("path", {"class": "orbit s-plus"}, a)]);
+    ropes.push(el("path", {"class": "rope s-plus"}, a));
+    nodeGs.push(el("g", {}, a));
+    el("line", {x1: cx - 58, y1: AXY, x2: cx + 58, y2: AXY, "class": "s-zero", "stroke-width": "1.6", "stroke-dasharray": "7 5"}, a);
+    el("line", {x1: cx, y1: AXY, x2: (cx + EL * Math.cos(rad)).toFixed(1), y2: (AXY - EL * Math.sin(rad)).toFixed(1),
+      "class": "s-minus", "stroke-width": "2.2", "marker-end": "url(#anim-ah-minus)"}, a);
+    el("text", {x: cx + p.lx, y: AXY + p.ly, "class": "t-h", "font-style": "italic"}, a).textContent = "e";
+    el("text", {x: cx, y: 284, "text-anchor": "middle", "class": "t-h"}, a).textContent = p.lab;
+    el("text", {x: cx, y: 302, "text-anchor": "middle", "class": "t-l"}, a).textContent = p.sub;
+  });
+  var leg = el("text", {x: 380, y: 324, "text-anchor": "middle", "class": "t-s"}, a);
+  el("tspan", {}, leg).textContent = "arrow: the marked direction e · dashed line: the tide's axis · drawn at λ";
+  el("tspan", {"font-size": "9", dy: "3"}, leg).textContent = "G";
+  el("tspan", {dy: "-3"}, leg).textContent = "χ = 1";
+
+  var N = 1, th = 0, playing = true, last = null;
+  function orbits() {
+    PANELS.forEach(function (p, j) {
+      var pr = profile("cos", N);
+      envs[j][0].setAttribute("d", ring(PCX[j], PCY, p.r, PA, pr, 120));
+      envs[j][1].setAttribute("d", ring(PCX[j], PCY, p.r, -PA, pr, 120));
+      while (nodeGs[j].firstChild) nodeGs[j].removeChild(nodeGs[j].firstChild);
+      nodes(nodeGs[j], PCX[j], PCY, p.r, zeros("cos", N), 3);
+    });
+  }
+  function draw() {
+    PANELS.forEach(function (p, j) {
+      var s = Math.cos(th * Math.sqrt(p.F));
+      ropes[j].setAttribute("d", ring(PCX[j], PCY, p.r, PA * s, profile("cos", N), 120));
+    });
+  }
+  function frame(t) {
+    if (last !== null && playing) th += N * 1.5 * Math.min(0.05, (t - last) / 1000);
+    last = t;
+    draw();
+    requestAnimationFrame(frame);
+  }
+  var playBtn = document.getElementById("play");
+  function setPlaying(p) { playing = p; playBtn.textContent = p ? "Pause" : "Play"; playBtn.setAttribute("aria-pressed", p ? "false" : "true"); }
+  playBtn.addEventListener("click", function () { setPlaying(!playing); });
+  Array.prototype.forEach.call(document.querySelectorAll(".controls button[data-n]"), function (b) {
+    b.addEventListener("click", function () {
+      N = +b.getAttribute("data-n");
+      Array.prototype.forEach.call(document.querySelectorAll(".controls button[data-n]"), function (o) {
+        o.setAttribute("aria-pressed", o === b ? "true" : "false");
+      });
+      orbits(); draw();
+    });
+  });
+  try { if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false); } catch (e) {}
+  th = 0.6;
+  orbits(); draw();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body></html>

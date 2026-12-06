@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The inertia space (K_I)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.approved{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:16px 20px;margin:0 0 14px;font-size:17.5px}
+.approved .who{display:block;font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--fixed);margin:0 0 6px}
+.chg{background:var(--accent-soft);border:1px dashed var(--accent);border-radius:3px;padding:0 4px;font-style:normal}
+.lnote{font:700 11px/1 system-ui,-apple-system,"Segoe UI",sans-serif;vertical-align:super;text-decoration:none;color:var(--open)}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df,.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto;color:var(--ink)}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.85}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.6;fill:none}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.orbit{stroke-width:1.2;fill:none;opacity:.35}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.s-acc{stroke:var(--accent)}
+.f-acc{fill:var(--accent)}
+.mk path{stroke:none}
+.lev{stroke:var(--minus);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-curve{fill:none;stroke:var(--accent);stroke-width:2.2}
+.sv-dot2{fill:var(--minus)}
+.sv-band{stroke:var(--accent);stroke-width:7;stroke-linecap:round;opacity:.75}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box3{fill:var(--open-bg);stroke:var(--open);stroke-width:1.2;stroke-dasharray:6 4}
+.sv-link{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.sv-tick{stroke:var(--minus);stroke-width:2.2;stroke-linecap:round}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:25%}
+#s5-table th:nth-child(3){width:26%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+table.hyp{font-size:14px}
+p.obj{font-style:italic}
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">Part III · Internal spaces: the "what" in a where, when, what Geometry · id <code>space-inertia</code></p>
+<h1 id="title">The inertia space (K<sub>I</sub>)</h1>
+<p class="sub" id="worktitle">Working title, the strongest statement its carriers hold: The Inertia Space (K<sub>I</sub>): On Its Selected Form, a Circle Whose Standing Waves Keep Their Energy Between Collapses and Occur at Every Positive Energy and Every Degree; a Store Carried on Its Centre's Clock Gives the Centre the Inertia E/C², and at Every Speed Below C, H = E/q and H² − C²|P|² = E²; at a Place of Clock Rate f the Centre's Clock Is f/γ and the Observer at Infinite Distance Reads fγE; No Variable of the Space Enters a Body's Fall</p>
+<p class="hint">The title above the working title is the author's index entry. The index line for the seven internal-space documents is his too: each refines its space and says how it sharpens the account of gravity above.</p>
+<div class="state" id="state"><b>State:</b> working page, first pass, built Sunday 6 December 2026 from what is on file that day. It derives nothing new and proves nothing new: every result below is cited from its carrier, at the carrier's strength, and every step not yet on file is named with its holder. No independent review and no round of editing yet. The working title says what the carriers hold today; its conditions are in the claim below: "carried" is the hypothesis that the store's action is written on its centre's clock (part (γ), not yet traced); the clock at rate f holds on the class with no term joining the time and a place, with a positive clock rate and an inner product for the rulers at the body's place; the fall is Document 6's, in every arrangement that does not change in time. The three constants of the space are not fixed.</div>
+
+<div class="claim" id="claim">
+<p class="lab">The claim in words (not load bearing)</p>
+<p class="words">The inertia space K<sub>I</sub> is a circle. On its selected Form, its standing waves have a whole degree n, each with 2n still points and its own rate nν<sub>I</sub>. A standing wave keeps its energy at every moment between collapses, and the energy of every smooth wave is the sum of its modes' energies. Every positive energy occurs at every degree; only the empty circle holds none.</p>
+<p class="words">A wave on the circle is a store of energy. When the store's action is written on the clock of its particle's centre, the centre gets the momentum P = EV/(C²q) and the energy H = E/q, with H² − C²|P|² = E², at every speed below C and in every direction, and its inertia at rest is exactly E/C²: the coefficient comes from the store's energy and the clock, not from a constant put in. At a place where the clock rate is f, the centre's clock is f/γ, by substitution into what an observer in motion reads, and the observer at infinite distance reads the store's energy as fγE. No variable of the space enters a body's fall.</p>
+<p class="words">What the standing-wave axiom admits on this circle depends on which cycle a complete wave closes: a floor ħν<sub>I</sub> with every energy above it, or a ladder of whole units ħν<sub>I</sub>. Which cycle it is, is not yet understood. The space's three constants a<sub>I</sub>, v<sub>I</sub>, κ<sub>I</sub> are not fixed; three named observations would fix them, and each is needed.</p>
+<p class="lab">The claim in mathematics (load bearing)</p>
+<p><b>(C1) The Form.</b> K<sub>I</sub> is an oriented circle, dℓ² = a<sub>I</sub>²dθ², dμ = dθ/(2π); its waves are real, 2π-periodic, mean-zero smooth data of finite energy; its action is</p>
+<span class="eq">S<sub>I</sub> = (κ<sub>I</sub>/2) ∫dτ<sub>I</sub> dμ (u̇² − ν<sub>I</sub>² u<sub>θ</sub>²),   ν<sub>I</sub> = v<sub>I</sub>/a<sub>I</sub>,   a<sub>I</sub>, v<sub>I</sub>, κ<sub>I</sub> &gt; 0</span>
+<p>(DEFINITION, GEO-I-1 and GEO-I-2; the premises IP1, IP2, IP4 <span class="label">UNTRACED</span>, selected, with no selector for K<sub>I</sub> on file; the variation read as physics <span class="label">IMPORT</span>; <a href="#p3-1">3.1</a>).</p>
+<p><b>(C2) The standing waves.</b> Where S<sub>I</sub> is stationary, ü = ν<sub>I</sub>² u<sub>θθ</sub> (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Variation.lean#L1146"><code>inertia_euler</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Variation.lean#L598"><code>euler_periodic</code></a>). The mean-zero periodic eigenfunctions have λ = n², n ≥ 1, and ω<sub>n</sub> = nν<sub>I</sub> (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Spectra.lean#L244"><code>periodic_spectrum</code></a>). At every phase θ<sub>0</sub>, the profiles φ<sub>n</sub> = √2 cos n(θ − θ<sub>0</sub>) and their sine partners are orthonormal in dμ with zero means, and φ<sub>n</sub> = 0 exactly at θ<sub>0</sub> + (2j + 1)π/(2n), j = 0, …, 2n − 1, in one turn (<a class="wc" href="../general-batch-4/codex_draft/GeneralBatch4.lean"><code>circle_profiles_any_phase</code></a>, <a class="wc" href="../general-batch-4/codex_draft/GeneralBatch4.lean"><code>circle_profile_zeros</code></a> with values in ℝ: this page's c2, a call of <code>object-geometry</code>'s c6). The wave u = Aφ<sub>n</sub> cos(nν<sub>I</sub>τ + δ) has, at every τ,</p>
+<span class="eq">E = κ<sub>I</sub>A²n²ν<sub>I</sub>²/2,   J = E/(nν<sub>I</sub>)</span>
+<p>(<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Inertia.lean#L108"><code>standing_energy</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Inertia.lean#L134"><code>standing_action</code></a>); for every C¹ periodic datum, E<sub>I</sub> is the sum of its modes' energies (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Pilot/MA/Closures.lean#L186"><code>inertia_modal_identification_goal_closed</code></a>; for every quadratic Form, <a class="wc" href="../general-batch-4/codex_draft/GeneralBatch4.lean"><code>modal_energy_sum</code></a>; <a href="#p3-2">3.2</a>).</p>
+<p><b>(C3) Kept between collapses.</b> For every C² periodic solution, E<sub>I</sub> is the same at every moment and the means of u and u̇ persist (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Variation.lean#L1255"><code>inertia_energy_const</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Variation.lean#L1322"><code>inertia_means_persist</code></a>); on modal and on C¹ data, E<sub>I</sub> = 0 exactly when u = u̇ = 0 (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Inertia.lean#L29"><code>inertia_zero_iff</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Variation.lean#L1381"><code>zero_of_energy_zero</code></a>); in a collapse the complete amount is kept (A3.1; how the collapse works is out of scope; <a href="#p3-3">3.3</a>).</p>
+<p><b>(C4) Every positive energy, at every degree.</b> For every κ<sub>I</sub>, ν<sub>I</sub> &gt; 0, every n ≥ 1 and every e &gt; 0 there is a height A with E = e, and E = e forces |A| = √(2e/κ<sub>I</sub>)/(nν<sub>I</sub>) (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Inertia.lean#L167"><code>inertia_positive_range</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L682"><code>inertia_positive_amplitude</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L784"><code>higgs_preparation_combination</code></a>). For all n, m ≥ 1 and every A: E(m, An/m) = E(n, A), ω<sub>m</sub>/ω<sub>n</sub> = m/n, J(m, An/m) = (n/m)J(n, A), by substitution. Two waves on one circle:</p>
+<span class="eq">E<sub>I</sub>[u + w] = E<sub>I</sub>[u] + E<sub>I</sub>[w] + κ<sub>I</sub>∫dμ (u̇ẇ + ν<sub>I</sub>² u<sub>θ</sub>w<sub>θ</sub>),   E<sub>I</sub>[λu] = λ²E<sub>I</sub>[u] for every λ,</span>
+<p>with a zero cross term between distinct modes (the polar identity of a quadratic form; c2; <a href="#p3-4">3.4</a>, <a href="#p3-5">3.5</a>).</p>
+<p><b>(C5) The store on its centre's clock.</b> Inertia is the attribute with the characteristics IN1 to IN3, the coefficient in P = HV/C² (DEFINITION, DEF I-1). For a store whose action is written on its centre's clock, L<sub>t</sub> = kL<sub>0</sub>(ẏ/k), with its coordinates in any normed space, ∂<sub>k</sub>[kL<sub>0</sub>(ẏ/k)] = −E (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/quarks/Quarks/Up/Inertia.lean#L328"><code>own_clock_deriv</code></a>); with q = √(1 − |V|²/C²), γ = 1/q, at every V with |V| &lt; C and in every direction,</p>
+<span class="eq">P = EV/(C²q),   H = E/q,   H² − C²|P|² = E²,   ∂P/∂V = (E/C²)(γ·id + γ³V⊗V/C²),   ∂P/∂V|<sub>V=0</sub> = E/C²</span>
+<p>(<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/quarks/Quarks/Up/Inertia.lean#L376"><code>carried_centre_momentum</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/quarks/Quarks/Up/Inertia.lean#L551"><code>finite_speed_tensor</code></a>); for N stores the centre term is −Σχ<sub>i</sub>E<sub>i</sub> (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/quarks/Quarks/Up/Inertia.lean#L358"><code>carried_stores_deriv</code></a>). Whatever clocks k<sub>i</sub> the entries keep, SA-5's pair for the whole holds at V exactly when K(V) = E<sub>0</sub>q(V) and dK(V) = E<sub>0</sub>dq(V), K = Σe<sub>i</sub>k<sub>i</sub> (<code class="np">pair_iff</code>). With each entry of nonzero energy keeping its own invariant on a forward clock and SA-5's value for the whole, every such entry rides the centre's clock at V, its derivative included, unless a positive entry and a negative entry both run off it, each faster (<code class="np">invariant_signed_dichotomy</code>); and there are clock families with which the whole obeys SA-5 at every velocity below C while chosen entries keep other clocks (<code class="np">both_sides_class</code>), each such entry of nonzero energy with −2 ≤ δ<sub>i</sub> ≤ 1 breaking its own invariant (<code class="np">carriage_unseen_by_the_whole_g</code>). The clock's three parts: (α) its rate, SA-5 <span class="label">FOLLOWS</span> on A3 with A3-M <span class="label">UNTRACED</span>; (β) every point of the circle on that one clock, <code class="np">one_clock</code> on two formal readings of the author's hints, with EXT-CLOCK <span class="label">UNTRACED</span>; (γ) the store's action written in its own time <span class="label">UNTRACED</span> (<a href="#p3-6">3.6</a>).</p>
+<p><b>(C6) At a place of clock rate f, in any motion; the fall.</b> Where the readings of the frame of the calculation have no term joining the time and a place, f &gt; 0 and the rulers h are an inner product at the body's place, and h(V, V) &lt; C²f², the observer on the platform there reads u = V/f, and</p>
+<span class="eq">f/γ(u) = √(f² − h(V, V)/C²) = k,   P<sub>i</sub> = E<sub>0</sub>h<sub>ij</sub>V<sup>j</sup>/(C²k),   H<sub>A</sub> = P<sub>i</sub>V<sup>i</sup> + kE<sub>0</sub> = fγ(u)E<sub>0</sub></span>
+<p>for every sign of E<sub>0</sub>; H<sub>A</sub> = f√(E<sub>0</sub>² + C²h<sup>ij</sup>P<sub>i</sub>P<sub>j</sub>) for E<sub>0</sub> ≥ 0 and −f√(…) for E<sub>0</sub> &lt; 0. The clock is a substitution into <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>moving_observer_reads</code></a> (<a class="wc" href="derive/scripts/DeriveInertiaA1Scratch.lean"><code>clock_substitution</code></a>, <a class="wc" href="derive/scripts/DeriveInertiaA1Scratch.lean"><code>centre_clock_is_M4</code></a>; in both directions, <a class="wc" href="reviews/CHECK-DERIVE-INERTIA-A1_work/CheckInertiaA1.lean"><code>clock_iff_speed</code></a>); each body keeps its own k (<a class="wc" href="derive/scripts/DeriveInertiaA1Scratch.lean"><code>n_wholes_n_clocks</code></a>); H<sub>A</sub> is A3.2 applied to SA-5's energy (<a class="wc" href="derive/scripts/DeriveInertiaA1Scratch.lean"><code>readings_at_rate_f</code></a>, <a class="wc" href="reviews/CHECK-DERIVE-INERTIA-A1_work/CheckInertiaA1.lean"><code>root_form_negative</code></a>). The fall: the holding acceleration a = C²∇ln f is the same for every body at a place, whatever its rest amount (<a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r61-ii">Document 6, 3.1 (ii)</a>), and in every arrangement that does not change in time the force on every carrier of energy is fixed in its even part by its energy as the platform reads it (<a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-ii">3.5 (ii)</a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>force_on_every_carrier</code></a>); a probe in free motion at rest relative to the platform has the acceleration −a (<a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-iv">3.5 (iv)</a>). No variable of K<sub>I</sub> enters (<a href="#p3-7">3.7</a>).</p>
+<p><b>(C7) The standing-wave axiom on each named cycle.</b> On D-SPACE, for every modal datum b of K<sub>I</sub> and the unit s = ħ: on the common phase the admitted energies are {0} ∪ [ħν<sub>I</sub>, ∞); on the time return they are ħν<sub>I</sub>ℕ; the two readings differ by Σ(n<sub>j</sub> − 1)|b<sub>j</sub>|² ≥ 0 (<a class="tcl" href="#card-c1"><code>inertia_admitted_image</code></a> <span class="pill tc">TO COME</span>, calling <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsCycles.lean#L240"><code>circle_closings</code></a> and <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53"><code>wholeTurn_iff</code></a>). Which cycle a complete inertia wave closes is not yet understood (<a href="#p3-8">3.8</a>).</p>
+<p><b>(C8) The reversals.</b> Every reversal on K<sub>I</sub> keeps E<sub>I</sub>, H<sub>I</sub> and the rest amount (<code class="np">stores_even</code>, <code class="np">rest_even</code>; <a href="#p3-9">3.9</a>).</p>
+<p><b>(C9) The constants.</b> Every point that agrees with every observation on file has a partner that differs in a<sub>I</sub>, one that differs in v<sub>I</sub> and one that differs in κ<sub>I</sub> (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Pilot/P/Constants.lean#L740"><code>aI</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Pilot/P/Constants.lean#L745"><code>vI</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Pilot/P/Constants.lean#L750"><code>κI</code></a>); the three named observations, the circumference, a timed mode and an energy at a known height, together fix the three (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Pilot/P/Constants.lean#L1224"><code>aI_by_candidates</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Pilot/P/Constants.lean#L1256"><code>vI_by_candidates</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Pilot/P/Constants.lean#L1288"><code>κI_by_candidates</code></a>), and none can be dropped (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Pilot/P/Constants.lean#L1720"><code>cI_len</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Pilot/P/Constants.lean#L1724"><code>cI_mode</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Pilot/P/Constants.lean#L1728"><code>cI_energy</code></a>). The unit of action is s = ħ, and C is the unit of every speed (<a href="#p3-10">3.10</a>).</p>
+<p><b>(C10) On a clock of rate f.</b> On dτ<sub>I</sub> = f dT each mode's energy is read fE and its action unchanged, so E<sub>I</sub> → fE<sub>I</sub>: the K<sub>I</sub> instance of <a class="wc" href="../general-batch-4/codex_draft/GeneralBatch4.lean"><code>modal_totals_kept</code></a> (<a class="wc" href="../general-batch-4/codex_draft/GeneralBatch4.lean"><code>clock_change_canonical</code></a>; per mode, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/quarks/Quarks/Up/Flavour.lean#L1186"><code>clock_registration</code></a>; <a href="#p3-11">3.11</a>).</p>
+<p class="small">Class of every statement: every degree, every phase and every height of the waves; N stores of a body and N bodies at N places with N clocks; every real normed or inner-product space of a store's coordinates and of the velocities; every clock rate f &gt; 0 at a body's place and every velocity below C there; rest energies of any sign where a statement says so. No number of bodies, no chosen particle, no approximation, no place singled out; there is no difference between inside and outside L. How the collapse works is out of scope.</p>
+</div>
+
+<dl class="dep" id="header">
+<dt>Requires</dt>
+<dd>Axiom A2 (the internal spaces) and axiom A3 (A3.1 to A3.4: the conservation laws as each observer reads them); the standing-wave axiom; the anchors AN-1 (ħ) and AN-2 (C); DEF I-1 (inertia); the Geometry's K<sub>I</sub> entries GEO-I-1 to GEO-I-3 and Granularity's GRN-60 with K-I.1 to K-I.7; SA-5 (energy and momentum of a moving body); <a class="wc" href="../attr-amount-of-energy/SPEC.md"><code>attr-amount-of-energy</code></a> (E3, the store on its own clock; C3, every store on the centre's clock); <a class="wc" href="../object-geometry/object-geometry.html"><code>object-geometry</code></a> (c1, the clock change over every mode; c3, the modal energy; c6, the circle modes); <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html">Document 6, "The Conservation Laws Give the Field Equations"</a> (3.1 (ii), 3.5 (ii), 3.5 (iv)); <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>moving_observer_reads</code></a>; OWN-1's <code class="np">one_clock</code>.</dd>
+<dt>Already proved (called)</dt>
+<dd>The Lean of points 3.2 to 3.11 in <a href="#s5">Section 5</a> (80 declarations): the variation, the spectrum, the energy, the action and the range of the standing waves; E3; C3's placed statements; SR-1; <code>moving_observer_reads</code> with the substitution of DERIVE-INERTIA-A1; OWN-1; the reversals; the Pilot's K<sub>I</sub> constants; the clock change.</dd>
+<dt>Proves here</dt>
+<dd><a class="tcl" href="#card-c1"><code>inertia_admitted_image</code></a> <span class="pill tc">TO COME</span> (c1, after its derivation T1). c2 is a call of <code>object-geometry</code>'s c6 (ii) with values in ℝ, frozen with it; no new proof. c3, the clock at rate f, is not needed: DERIVE-INERTIA-A1 found the substitution exact, and its check agreed that taking it away leaves no claim unproved.</dd>
+<dt>Exports</dt>
+<dd>The circle's spectrum with c2 to the gravitational-coupling and charge-coupling spaces (their circle Forms); the free image and c1's admitted images to <a class="wc" href="../pattern-inertia/SPEC.md"><code>pattern-inertia</code></a>; the store and its clock to <code>attr-amount-of-energy</code> and the particle documents; the state of the three constants.</dd>
+</dl>
+
+<nav class="toc" id="contents"><b>Contents</b>
+<ol>
+<li><a href="#against">Exactly where this goes against established physics</a></li>
+<li><a href="#s1">1 · Introduction, with pictures</a></li>
+<li><a href="#s2">2 · The points, in prose</a></li>
+<li><a href="#s3">3 · The mathematics of each point</a></li>
+<li><a href="#s4">4 · The Lean proof chain</a></li>
+<li><a href="#s5">5 · The Lean proofs, links and status</a></li>
+<li><a href="#s6">6 · Definitions</a></li>
+<li><a href="#s7">7 · Everything else</a></li>
+<li><a href="#appxA">Appendix A · Objections, each with where it is answered</a></li>
+<li><a href="#appxB">Appendix B · What is shown and what is not yet shown</a></li>
+<li><a href="#appxC">Appendix C · The Lean statements cited</a></li>
+<li><a href="#appxD">Appendix D · The function cards in full</a></li>
+</ol>
+</nav>
+
+</main></body></html>

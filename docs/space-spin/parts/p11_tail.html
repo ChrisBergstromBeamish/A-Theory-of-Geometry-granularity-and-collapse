@@ -1,0 +1,155 @@
+
+<footer id="foot">
+<p>A working document, in progress, of {{D:INDEX}} (<code>space-spin</code>, Part III: the internal spaces). Built {{BUILT}} from {{D:SPEC}}, the merged draft of its cards S1 and S2 ({{D:DRAFT}}, {{D:REPLY}}) with its three checks, and the published pages {{D:SUMMARY}} and {{D:CONSTRUCTION}} as sources of approved prose and of hints. Every proof here is in the general case: {{D:REQS}}. The pictures carry no result; Section 3 is load bearing.</p>
+</footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  /* Figure 3: the summary's animation of the wave in time and under a turn (adapted from "Spin at a Glance").
+     The top projection of degree l is z2^p conj(z1)^q; its intensity on the sphere of orientations, at angle th
+     from the axis, is sin^(2p)(th/2) cos^(2q)(th/2), the same all round each right circle. */
+  var NS = "http://www.w3.org/2000/svg";
+  var a = document.getElementById("anim");
+  if (!a) { return; }
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) { if (Object.prototype.hasOwnProperty.call(attrs, k)) { e.setAttribute(k, attrs[k]); } }
+    if (parent) { parent.appendChild(e); }
+    return e;
+  }
+  function setText(t, parts) {
+    while (t.firstChild) { t.removeChild(t.firstChild); }
+    var down = false;
+    parts.forEach(function (p) {
+      var sub = typeof p !== "string", ts = el("tspan", {}, t);
+      if (sub) { ts.setAttribute("font-size", "10"); ts.setAttribute("dy", "3"); down = true; }
+      else if (down) { ts.setAttribute("dy", "-3"); down = false; }
+      ts.textContent = sub ? p[0] : p;
+    });
+    return t;
+  }
+  function txt(parent, attrs, parts) { return setText(el("text", attrs, parent), parts); }
+  var PQ = {0: [0, 0], 1: [0, 1], 2: [0, 2], 3: [1, 2], 5: [2, 3]};
+  function intensity(l, th) {
+    var pq = PQ[l], s2 = Math.pow(Math.sin(th / 2), 2), c2 = Math.pow(Math.cos(th / 2), 2);
+    return Math.pow(s2, pq[0]) * Math.pow(c2, pq[1]);
+  }
+  function peak(l) {
+    var p = PQ[l][0], q = PQ[l][1];
+    if (p + q === 0) { return 1; }
+    var t = q / (p + q);
+    return Math.pow(1 - t, p) * Math.pow(t, q);
+  }
+  function setStops(gr, l) {
+    while (gr.firstChild) { gr.removeChild(gr.firstChild); }
+    var pk = peak(l);
+    for (var i = 0; i <= 32; i++) {
+      var o = i / 32, th = Math.acos(Math.max(-1, Math.min(1, 1 - 2 * o)));
+      var b = l === 0 ? 0.42 : intensity(l, th) / pk;
+      el("stop", {offset: o.toFixed(4), style: "stop-color:var(--accent);stop-opacity:" + (0.04 + 0.84 * b).toFixed(3)}, gr);
+    }
+  }
+  var defs = el("defs", {}, a);
+  var L = 1, t = 0, al = 0, playing = true, last = null;
+  var SX = 92, SY = 96, SR = 46, DX = 290, DY = 96, DR = 42;
+  var TX = 92, TY = 268, TRX = 52, TRY = 15, EX = 290, EY = 268, ER = 42;
+  var X0 = 440, PW = 140, YS = 270;
+  txt(a, {x: 14, y: 22, "class": "t-h"}, ["In time"]);
+  var agr = el("linearGradient", {id: "f3-fill", x1: "0", y1: "0", x2: "0", y2: "1"}, defs);
+  setStops(agr, 1);
+  el("circle", {cx: SX, cy: SY, r: SR, fill: "url(#f3-fill)"}, a);
+  el("ellipse", {cx: SX, cy: SY, rx: SR, ry: SR * 0.26, "class": "ax", style: "opacity:.35"}, a);
+  el("circle", {cx: SX, cy: SY, r: SR, "class": "sph"}, a);
+  el("line", {x1: SX, y1: SY - SR - 7, x2: SX, y2: SY + SR + 7, "class": "ax", "stroke-dasharray": "3 3"}, a);
+  txt(a, {x: SX, y: 166, "text-anchor": "middle", "class": "t-s"}, ["intensity: stays still"]);
+  el("circle", {cx: DX, cy: DY, r: DR, "class": "sph", style: "opacity:.35"}, a);
+  el("line", {x1: DX - DR - 6, y1: DY, x2: DX + DR + 6, y2: DY, "class": "ax", style: "opacity:.3"}, a);
+  el("line", {x1: DX, y1: DY - DR - 6, x2: DX, y2: DY + DR + 6, "class": "ax", style: "opacity:.3"}, a);
+  var hand1 = el("line", {x1: DX, y1: DY, x2: DX, y2: DY - DR, "class": "hand"}, a);
+  var tip1 = el("circle", {r: 4.5, "class": "f-acc"}, a);
+  txt(a, {x: DX, y: 166, "text-anchor": "middle", "class": "t-s"}, ["the value at one point: its phase turns"]);
+  txt(a, {x: 420, y: 60, "class": "t-h"}, ["ω", ["ℓ"], " = Ω", ["S"], " √(ℓ(ℓ + 2))"]);
+  var fq = txt(a, {x: 420, y: 82, "class": "t-l"}, [""]);
+  txt(a, {x: 420, y: 104, "class": "t-l"}, ["a higher degree turns faster:"]);
+  txt(a, {x: 420, y: 122, "class": "t-s"}, ["√3, √8 and √15 times Ω", ["S"], " for ℓ = 1, 2, 3"]);
+  var wd = txt(a, {x: 420, y: 142, "class": "t-s"}, [""]);
+  el("line", {x1: 10, y1: 186, x2: 750, y2: 186, "class": "ax", style: "opacity:.25"}, a);
+  txt(a, {x: 14, y: 208, "class": "t-h"}, ["Under a turn about the vertical axis"]);
+  el("line", {x1: TX, y1: 226, x2: TX, y2: 306, "class": "ax", "stroke-dasharray": "3 3"}, a);
+  el("ellipse", {cx: TX, cy: TY, rx: TRX, ry: TRY, "class": "sph", style: "opacity:.55"}, a);
+  var spoke = el("line", {x1: TX, y1: TY, "class": "spoke"}, a);
+  var body = el("circle", {r: 5, "class": "node"}, a);
+  var turned = txt(a, {x: TX, y: 330, "text-anchor": "middle", "class": "t-s"}, [""]);
+  el("circle", {cx: EX, cy: EY, r: ER, "class": "sph", style: "opacity:.35"}, a);
+  el("line", {x1: EX, y1: EY, x2: EX, y2: EY - ER, "class": "hand-ref"}, a);
+  var hand2 = el("line", {x1: EX, y1: EY, "class": "hand"}, a);
+  var tip2 = el("circle", {r: 4.5, "class": "f-acc"}, a);
+  txt(a, {x: EX, y: 330, "text-anchor": "middle", "class": "t-s"}, ["the turned wave against"]);
+  txt(a, {x: EX, y: 345, "text-anchor": "middle", "class": "t-s"}, ["an unturned copy (dashed)"]);
+  txt(a, {x: X0 + PW, y: 228, "text-anchor": "middle", "class": "t-s"}, ["the factor after each full turn"]);
+  el("line", {x1: X0, y1: YS, x2: X0 + 2 * PW, y2: YS, "class": "ax"}, a);
+  var facs = [];
+  ["0", "1 full turn", "2 full turns"].forEach(function (s, i) {
+    var x = X0 + i * PW;
+    el("line", {x1: x, y1: YS - 6, x2: x, y2: YS + 6, "class": "ax"}, a);
+    txt(a, {x: x, y: YS + 22, "text-anchor": "middle", "class": "t-s"}, [s]);
+    facs.push(txt(a, {x: x, y: YS - 14, "text-anchor": "middle", "class": "t-h"}, [""]));
+  });
+  var mark = el("circle", {cy: YS, r: 5, "class": "f-acc"}, a);
+  function setMode() {
+    setStops(agr, L);
+    setText(fq, ["for ℓ = " + L + ": ω = √" + (L * (L + 2)) + " Ω", ["S"]]);
+    setText(wd, [L === 2 ? "j = 1 is on the second winding, k = 2" : "on the winding |k| = 1"]);
+    [0, 1, 2].forEach(function (i) {
+      var neg = (L * i) % 2 === 1;
+      setText(facs[i], [neg ? "× (−1)" : "× 1"]);
+      facs[i].setAttribute("class", "t-h" + (neg ? " f-min" : ""));
+    });
+  }
+  function draw() {
+    var w = Math.sqrt(L * (L + 2)), ph = Math.PI / 2 - 0.55 * w * t;
+    var hx = DX + DR * Math.cos(ph), hy = DY - DR * Math.sin(ph);
+    hand1.setAttribute("x2", hx.toFixed(1)); hand1.setAttribute("y2", hy.toFixed(1));
+    tip1.setAttribute("cx", hx.toFixed(1)); tip1.setAttribute("cy", hy.toFixed(1));
+    var bx = TX + TRX * Math.sin(al), by = TY + TRY * Math.cos(al);
+    spoke.setAttribute("x2", bx.toFixed(1)); spoke.setAttribute("y2", by.toFixed(1));
+    body.setAttribute("cx", bx.toFixed(1)); body.setAttribute("cy", by.toFixed(1));
+    setText(turned, ["turned: " + (al / (2 * Math.PI)).toFixed(2) + " full turns"]);
+    var p2 = Math.PI / 2 - L * al / 2;
+    var ex = EX + ER * Math.cos(p2), ey = EY - ER * Math.sin(p2);
+    hand2.setAttribute("x2", ex.toFixed(1)); hand2.setAttribute("y2", ey.toFixed(1));
+    tip2.setAttribute("cx", ex.toFixed(1)); tip2.setAttribute("cy", ey.toFixed(1));
+    mark.setAttribute("cx", (X0 + PW * al / (2 * Math.PI)).toFixed(1));
+  }
+  function frame(now) {
+    if (last !== null && playing) {
+      var dt = Math.min(0.05, (now - last) / 1000);
+      t += dt;
+      al += 0.7 * dt;
+      if (al > 4 * Math.PI) { al -= 4 * Math.PI; }
+    }
+    last = now;
+    draw();
+    window.requestAnimationFrame(frame);
+  }
+  var playBtn = document.getElementById("play");
+  function setPlaying(p) { playing = p; playBtn.textContent = p ? "Pause" : "Play"; playBtn.setAttribute("aria-pressed", p ? "false" : "true"); }
+  playBtn.addEventListener("click", function () { setPlaying(!playing); });
+  Array.prototype.forEach.call(document.querySelectorAll("#fig3 .controls button[data-l]"), function (b) {
+    b.addEventListener("click", function () {
+      L = +b.getAttribute("data-l");
+      Array.prototype.forEach.call(document.querySelectorAll("#fig3 .controls button[data-l]"), function (o) {
+        o.setAttribute("aria-pressed", o === b ? "true" : "false");
+      });
+      setMode(); draw();
+    });
+  });
+  try { if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setPlaying(false); } } catch (e) { /* no matchMedia */ }
+  al = 2 * Math.PI * 0.55; t = 0.8;
+  setMode(); draw();
+  window.requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

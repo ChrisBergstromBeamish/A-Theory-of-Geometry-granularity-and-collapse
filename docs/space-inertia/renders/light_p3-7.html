@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The inertia space (K_I)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.approved{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:16px 20px;margin:0 0 14px;font-size:17.5px}
+.approved .who{display:block;font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--fixed);margin:0 0 6px}
+.chg{background:var(--accent-soft);border:1px dashed var(--accent);border-radius:3px;padding:0 4px;font-style:normal}
+.lnote{font:700 11px/1 system-ui,-apple-system,"Segoe UI",sans-serif;vertical-align:super;text-decoration:none;color:var(--open)}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df,.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto;color:var(--ink)}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.85}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.6;fill:none}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.orbit{stroke-width:1.2;fill:none;opacity:.35}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.s-acc{stroke:var(--accent)}
+.f-acc{fill:var(--accent)}
+.mk path{stroke:none}
+.lev{stroke:var(--minus);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-curve{fill:none;stroke:var(--accent);stroke-width:2.2}
+.sv-dot2{fill:var(--minus)}
+.sv-band{stroke:var(--accent);stroke-width:7;stroke-linecap:round;opacity:.75}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box3{fill:var(--open-bg);stroke:var(--open);stroke-width:1.2;stroke-dasharray:6 4}
+.sv-link{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.sv-tick{stroke:var(--minus);stroke-width:2.2;stroke-linecap:round}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:25%}
+#s5-table th:nth-child(3){width:26%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+table.hyp{font-size:14px}
+p.obj{font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<div class="blk" id="p3-7">
+<h3>3.7 · At a place of clock rate f, in any motion; the fall</h3>
+<p><b>The class.</b> K-CLASS: the readings of the frame of the calculation have no term joining the time and a place, so the platform's reading of a step (dt, dx) of a body is f dt on its clock and h(dx, dx) on its rulers. POS: at the body's place f is a positive real number and h is positive definite. BELOW-C: h(V, V) &lt; C²f². V is the body's velocity in A's time, f and h the clock rate and rulers of the observer on the platform at the body's place.</p>
+<p><b>(i) The velocity the platform reads, and the clock.</b> u = V/f, |u| = |V|/f. Substituted into <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>moving_observer_reads</code></a> (with its fx := f, its space of places the platform's rulers, its mx := 𝓜/f):</p>
+<span class="eq">f/γ(u) = f√(1 − h(V, V)/(C²f²)) = √(f² − h(V, V)/C²) = k</span>
+<p>exactly, with nothing left over (<a class="wc" href="derive/scripts/DeriveInertiaA1Scratch.lean"><code>clock_substitution</code></a>, <a class="wc" href="derive/scripts/DeriveInertiaA1Scratch.lean"><code>centre_clock_is_M4</code></a>); below C and at f &gt; 0, f/γ(u′) = k exactly when |u′| = |V|/f (<a class="wc" href="reviews/CHECK-DERIVE-INERTIA-A1_work/CheckInertiaA1.lean"><code>clock_iff_speed</code></a>). So 0 &lt; k ≤ f, k = f exactly when V = 0, and the amount the body's law holds is γ(u)𝓜/f = 𝓜/k (A3.3 with the body's own clock rate).</p>
+<p><b>(ii) N bodies, N clocks.</b> For every index set of bodies, k<sub>w</sub> = √(f(x<sub>w</sub>)² − h(x<sub>w</sub>)(V<sub>w</sub>, V<sub>w</sub>)/C²) for each (<a class="wc" href="derive/scripts/DeriveInertiaA1Scratch.lean"><code>n_wholes_n_clocks</code></a>); bodies at a common place keep equal clocks exactly when the platform reads equal speeds for them (<a class="wc" href="derive/scripts/DeriveInertiaA1Scratch.lean"><code>clock_of_each_whole</code></a>). The clock belongs to the body, not to the event.</p>
+<p><b>(iii) What A reads.</b> P<sub>i</sub> = E<sub>0</sub>h<sub>ij</sub>V<sup>j</sup>/(C²k) is SA-5's momentum γ(u)E<sub>0</sub>u/C² on the platform's rulers, and</p>
+<span class="eq">H<sub>A</sub> = P<sub>i</sub>V<sup>i</sup> + kE<sub>0</sub> = fγ(u)E<sub>0</sub> for every E<sub>0</sub>;   H<sub>A</sub> = f√(E<sub>0</sub>² + C²h<sup>ij</sup>P<sub>i</sub>P<sub>j</sub>) for E<sub>0</sub> ≥ 0, −f√(E<sub>0</sub>² + C²h<sup>ij</sup>P<sub>i</sub>P<sub>j</sub>) for E<sub>0</sub> &lt; 0</span>
+<p>(<a class="wc" href="derive/scripts/DeriveInertiaA1Scratch.lean"><code>readings_at_rate_f</code></a>, <a class="wc" href="reviews/CHECK-DERIVE-INERTIA-A1_work/CheckInertiaA1.lean"><code>root_form_negative</code></a>): A3.2's factor f applied to SA-5's energy. The coefficient at rest is E<sub>0</sub>h<sub>ij</sub>/C² in the velocity the platform reads, and E<sub>0</sub>h<sub>ij</sub>/(C²f) in A's coordinate velocity. Every statement of 3.6 (ii) to (iv) holds unchanged at every f &gt; 0: A's momentum equals the platform's, A's energy is f times it, A's inertia tensor is the platform's divided by f (<a class="wc" href="derive/scripts/DeriveInertiaA1Scratch.lean"><code>transport_readings</code></a>).</p>
+<p><b>(iv) Where the substitution stops.</b> Where f at the body's place is not a positive real number, or the rulers there are not an inner product, <code>moving_observer_reads</code> has no conjunct and neither has the substitution; for real f &lt; 0 the expression f/γ(V/f) is −k (<a class="wc" href="reviews/CHECK-DERIVE-INERTIA-A1_work/CheckInertiaA1.lean"><code>clock_sign_neg_f</code></a>), and no observer on a platform reads a speed there. Where the readings join the time and a place, k² differs from the square of that description's clock by 2b·V/C², and the platform's own reading gives k<sub>J</sub>/(1 − β/(C²f²)) instead of the body's k<sub>J</sub>; which clock a body keeps there is not yet understood.</p>
+<p><b>(v) The fall.</b> The holding force per unit rest amount is the same for every body at a place, for every rest amount μ ≠ 0 (<a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r61-ii">Document 6, 3.1 (ii)</a>, from <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330"><code>clockStep_from_conservation</code></a>); in every arrangement that does not change in time, every carrier of energy passing a place, with H its energy as the platform reads it and a = C²∇ln f, has h(F, v) = −(H/C²)h(a, v) and F(v) + F(−v) = −2(H/C²)a (<a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-ii">3.5 (ii)</a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>force_on_every_carrier</code></a>, with the paths <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1007"><code>free_path</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1111"><code>light_path</code></a>); a probe in free motion at rest relative to the platform has the acceleration −a (<a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-iv">3.5 (iv)</a>). K<sub>I</sub>'s store enters only through its energy, inside H; a<sub>I</sub>, v<sub>I</sub>, κ<sub>I</sub>, n and A do not enter. The places are joined by the bridge between them (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a>).</p>
+<table class="hyp">
+<tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>K-CLASS</td><td>HYPOTHESIS</td><td>(i) to (iii)</td><td>(iv): neither the library's form of the clock nor the platform's reading is carried</td></tr>
+<tr><td>POS</td><td>HYPOTHESIS (a hypothesis on the readings at the body's own place, not a region)</td><td>(i) to (iii)</td><td>(iv): no reading; the expressions differ in sign or by branch</td></tr>
+<tr><td>BELOW-C</td><td>HYPOTHESIS</td><td>a real clock k &gt; 0</td><td>no statement (past C both sides are zero by the Lean's conventions and carry no reading)</td></tr>
+<tr><td>SA-4: the platform's clock f and rulers h at a place</td><td>DEFINITION</td><td>u = V/f</td><td>no speed reading</td></tr>
+<tr><td><code>moving_observer_reads</code>: its clock is special relativity at a place</td><td>PROVED, review pending; CS-P11 IMPORT, reduced to SR-1's anchors (A3-M UNTRACED; S-H, S-I; BRIDGE HINT and LOCAL UNTRACED where f changes from place to place)</td><td>the clock f/γ as an amount A reads</td><td>(i) stands as an identity of the expressions; its reading as the body's clock does not</td></tr>
+<tr><td>A3.2; A3.3</td><td>AXIOM</td><td>H<sub>A</sub> = fγE<sub>0</sub>; the law of the moving body holds 𝓜/k</td><td>no conversion between observers</td></tr>
+<tr><td>For the fall: A3.1, A3.2, A3.4; Document 6's L10 and R</td><td>AXIOM; L10 UNTRACED; R HINT</td><td>(v)</td><td>(v) is Document 6's; nothing here replaces it</td></tr>
+</table>
+<p class="carried">Carrier: <a class="wc" href="derive/DERIVE-INERTIA-A1.md">DERIVE-INERTIA-A1</a> (steps 1 to 7), checked by <a class="wc" href="reviews/CHECK-DERIVE-INERTIA-A1.md">CHECK-DERIVE-INERTIA-A1</a> (the substitution exact; card c3 not needed) and fixed (15 corrections applied). The library's GEO-I-3 labelled the moving clock IMPORT; it is now a substitution, at the labels of <code>moving_observer_reads</code>.</p>
+</div>
+</main></body></html>

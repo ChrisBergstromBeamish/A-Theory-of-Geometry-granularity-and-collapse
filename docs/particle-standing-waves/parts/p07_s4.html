@@ -1,0 +1,36 @@
+
+<section id="s4">
+<h2 class="art-h"><span class="sn">4</span>The Lean proof chain</h2>
+<p class="art-lb"><b>Load bearing.</b> For each point: the Lean it calls and the cards it adds, short (inputs, output, pseudo code). The full cards are in <a href="#appxC">Appendix C</a>. Links and status: <a href="#s5">Section 5</a>. This page adds no new proof: c1 is a definition, c2 and c3 are calls.</p>
+
+<div class="pt" id="p4-1"><div class="k">4.1</div><div><h3>The description of a particle: c1 <code>WholeAcrossSpaces</code> (definition) and c2 <code>restriction_rate</code> (a call)</h3>
+<div class="card"><h3><code>WholeAcrossSpaces</code></h3>
+<dl class="io"><dt>Entries</dt><dd>a Geometry G (c5) with its finite index A of internal spaces, each with its <code>InternalForm</code> (c2); one history z over <code>G.Block</code>; Granularity's data g (<code>GranularityOver</code>) and a <code>DomainTest</code>; <code>whole : Whole g test z</code> (c3); for each a, the clock τ<sub>a</sub> of the whole and the restriction ρ<sub>a</sub> from the external block's values to K<sub>a</sub>'s, with <code>restricts</code>: the a-block at T is s<sub>a</sub>(τ<sub>a</sub>(T)) = ρ<sub>a</sub>(P(T)); the reading map R<sub>W</sub>; the set Y<sub>W</sub>.</dd>
+<dt>Output</dt><dd>A definition; no proof. No entry joins two internal Forms.</dd>
+<dt>Test</dt><dd>The export of <code>build_particle</code> at any observed whole (after queue P1), with a supplied restriction, is a member; each particle document's instance reads its census row through R<sub>W</sub>.</dd></dl></div>
+<div class="card"><h3><code>restriction_rate</code></h3>
+<dl class="io"><dt>Inputs</dt><dd>normed spaces E and V<sub>a</sub>; P : ℝ → E, τ<sub>a</sub> : ℝ → ℝ, s<sub>a</sub> : ℝ → V<sub>a</sub>, ρ<sub>a</sub> : E → V<sub>a</sub>, each differentiable at the point used; ρ<sub>a</sub> ∘ P = s<sub>a</sub> ∘ τ<sub>a</sub> on a neighbourhood of T.</dd>
+<dt>Output</dt><dd>Dρ<sub>a</sub>(P(T))(Ṗ(T)) = τ̇<sub>a</sub>(T) · ṡ<sub>a</sub>(τ<sub>a</sub>(T)).</dd>
+<dt>Pseudo code</dt><dd><ol class="pc"><li>the derivative of each side as a composition <span class="cm">-- Mathlib: HasFDerivAt.comp_hasDerivAt, HasDerivAt.scomp</span></li><li>the two sides are derivatives of functions equal near T <span class="cm">-- HasDerivAt.congr_of_eventuallyEq</span></li><li>so they agree <span class="cm">-- HasDerivAt.unique</span></li></ol></dd></dl></div>
+<p>Called with them: <code>Whole</code> and <code>decay_complete_iff</code> (FREEZE-GEO-DEFS); <code>Decay.Complete</code>; <code>same_clock_iff_fdr_integral_zero</code> (one clock exactly when the integral of f · dr is zero); <code>moving_observer_reads</code> (f/γ in motion); <code>build_particle</code> (<code>build-particle-overview</code> c1, to write; its draft is checked, its <code>joint</code> GAP at line 446 of the draft). Named, not imposed: <code>ClockOnPlatform</code> (c5), a3's target.</p></div></div>
+
+<div class="pt" id="p4-2"><div class="k">4.2</div><div><h3>The whole-turn test: called, no new proof</h3>
+<p><code>Decay.Complete</code> (the test at every frame); <code>wave_exists_iff_wholeTurn</code>: inputs s, J and a family of routes with TRIP-PHASE at action 2πJ; output: the wave exists ⟺ WholeTurn(s, J). The two domains: <code>attr-standing-waves</code>'s card C3 (any finite set of spaces, to state), with <code>dSpace_imp_dJoint</code> on the seven its instance. The closing: <code>R_closing</code>, <code>local_on_complete</code> (<code>object-geometry</code> G-i).</p></div></div>
+
+<div class="pt" id="p4-3"><div class="k">4.3</div><div><h3>One history and the product: called; the set Y<sub>W</sub> in c1</h3>
+<div class="card"><h3><code>product_image</code></h3>
+<dl class="io"><dt>Inputs</dt><dd>n; families X, Y : Fin n → Type; R : ∀ i, X i → Y i; A : ∀ i, Set (X i); a list y.</dd>
+<dt>Output</dt><dd>(∃ x, (∀ i, x i ∈ A i) ∧ (∀ i, R i (x i) = y i)) ↔ ∀ i, y i ∈ R i '' A i.</dd>
+<dt>Pseudo code</dt><dd><ol class="pc"><li>from left to right, read each coordinate <span class="cm">-- one witness per coordinate</span></li><li>from right to left, choose a witness at each coordinate <span class="cm">-- choice, coordinate by coordinate</span></li></ol></dd></dl></div>
+<p>Instances at n = 7: <code>common_history_subset</code>, <code>whole_in_product</code>. The strictness: <code>pattern-overview</code>'s c1 (to state). The converse: Y<sub>W</sub>, an entry of c1 (definition). The wholes a collapse leaves: <code>Decay.one_or_several</code>.</p></div></div>
+
+<div class="pt" id="p4-4"><div class="k">4.4</div><div><h3>What "completely" means: c3 <code>whole_description_complete_iff</code> (a call)</h3>
+<div class="card"><h3><code>whole_description_complete_iff</code></h3>
+<dl class="io"><dt>Inputs</dt><dd>H; a nonempty 𝓨; R<sub>W</sub> : H → 𝓡; Y : H → 𝓨.</dd>
+<dt>Output</dt><dd>(∃ b, Y = b ∘ R<sub>W</sub>) ↔ ∀ h h′, R<sub>W</sub> h = R<sub>W</sub> h′ → Y h = Y h′.</dd>
+<dt>Pseudo code</dt><dd><ol class="pc"><li><code>factors_on_fibres R_W Y</code> <span class="cm">-- attr-standing-waves C5, its one holder</span></li></ol></dd>
+<dt>Test</dt><dd>Two preparations with equal R<sub>W</sub> and different Y admit no b.</dd></dl></div></div></div>
+
+<div class="pt" id="p4-5"><div class="k">4.5</div><div><h3>Not yet understood: no card</h3>
+<p>Each item of <a href="#p3-5">3.5</a> is a derivation, a definition or an observation of its holder, listed in <a href="#s5">Section 5</a> and <a href="#s7-6">7.6</a>; none is a Lean statement of this page.</p></div></div>
+</section>

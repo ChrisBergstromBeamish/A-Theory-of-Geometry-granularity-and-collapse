@@ -1,0 +1,68 @@
+</main>
+<script>
+/* Moves picture 3 (the first frame is drawn by the build, so the page reads without this script).
+   The drawing uses one chosen height ratio and one chosen rate for the moving row; it carries nothing. */
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var svg = document.getElementById("anim");
+  if (!svg) return;
+  var ROWY = [72, 172, 272], RX = 240, AR = 30, AD = 8, TX0 = 340, TW = 230, PX = 675, VS = 20;
+  var S = [1, 2, 1], MOVING = [false, false, true], RATE = 0.8;
+  function ring(cx, cy, R, d, n) {
+    var s = "";
+    for (var i = 0; i <= 144; i++) {
+      var t = 2 * Math.PI * i / 144, r = R + d * Math.cos(n * t);
+      s += (i ? "L" : "M") + (cx - r * Math.sin(t)).toFixed(1) + " " + (cy - r * Math.cos(t)).toFixed(1);
+    }
+    return s + "Z";
+  }
+  function byId(k) { return document.getElementById(k); }
+  var N = 1, th = 0.6, th3 = 0.48, xpos = TW / 2, playing = true, last = null;
+  function nodes() {
+    for (var j = 0; j < 3; j++) {
+      var y = ROWY[j], amp = AD * S[j], g = byId("an-nodes-" + j);
+      byId("an-e1-" + j).setAttribute("d", ring(RX, y, AR, amp, N));
+      byId("an-e2-" + j).setAttribute("d", ring(RX, y, AR, -amp, N));
+      while (g.firstChild) g.removeChild(g.firstChild);
+      for (var k = 0; k < 2 * N; k++) {
+        var t = (2 * k + 1) * Math.PI / (2 * N), c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", (RX - AR * Math.sin(t)).toFixed(1));
+        c.setAttribute("cy", (y - AR * Math.cos(t)).toFixed(1));
+        c.setAttribute("r", "2.8"); c.setAttribute("class", "node");
+        g.appendChild(c);
+      }
+    }
+  }
+  function draw() {
+    for (var j = 0; j < 3; j++) {
+      var y = ROWY[j], c = Math.cos(MOVING[j] ? th3 : th), amp = AD * S[j];
+      byId("an-rope-" + j).setAttribute("d", ring(RX, y, AR, amp * c, N));
+      byId("an-dot-" + j).setAttribute("cy", (y - AR - amp * c).toFixed(1));
+      byId("an-p-" + j).setAttribute("cy", (y - VS * S[j] * c).toFixed(1));
+      if (MOVING[j]) byId("an-c-" + j).setAttribute("cx", (TX0 + (xpos % TW)).toFixed(1));
+    }
+  }
+  function frame(t) {
+    if (last !== null && playing) {
+      var dt = Math.min(0.05, (t - last) / 1000);
+      th += N * 1.5 * dt; th3 += RATE * N * 1.5 * dt; xpos += 60 * dt;
+    }
+    last = t; draw(); requestAnimationFrame(frame);
+  }
+  var playBtn = byId("play");
+  function setPlaying(p) { playing = p; playBtn.textContent = p ? "Pause" : "Play"; playBtn.setAttribute("aria-pressed", p ? "false" : "true"); }
+  playBtn.addEventListener("click", function () { setPlaying(!playing); });
+  var buttons = document.querySelectorAll(".controls button[data-n]");
+  Array.prototype.forEach.call(buttons, function (b) {
+    b.addEventListener("click", function () {
+      N = +b.getAttribute("data-n");
+      Array.prototype.forEach.call(buttons, function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      nodes(); draw();
+    });
+  });
+  try { if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false); } catch (e) {}
+  nodes(); draw(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How attributes can be explained by standing waves</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --g1:#2f5d8a; --g2:#2e6b3f; --g3:#8a5a12; --g4:#5b4a8a; --g5:#1f6a70; --g6:#b0412e; --g7:#6f6d67; --g8:#9a6d00;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.au{font-style:italic}
+.ap{background:var(--fixed-bg);border:1px solid var(--fixed);border-radius:6px;padding:10px 14px;margin:10px 0 14px}
+.ap .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 6px}
+.fq{font-style:italic}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ap table{background:var(--surface)}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card.scratch{border-left-color:var(--fz)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.2;fill:none}
+.sv-grid{stroke:var(--plane-line);stroke-width:1;fill:none;stroke-dasharray:3 4}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-min{fill:var(--minus)}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-s{font-size:11.5px}
+.sv-step{stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sv-step.sv-out{stroke:var(--minus)}
+.sv-dot{fill:var(--accent)}
+.sv-dot.sv-out{fill:var(--minus)}
+.sv-ring{fill:none;stroke:var(--plane-line);stroke-width:1.4;stroke-dasharray:5 4}
+.sv-turn{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.sv-sweep{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-vec{stroke:var(--accent);stroke-width:2.4}
+.sv-vec2{stroke:var(--fixed);stroke-width:2.4}
+.sv-head{fill:var(--accent)}
+.sv-head2{fill:var(--fixed)}
+.sv-headm{fill:var(--minus)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.3}
+.sv-box.sv-ext{fill:var(--plane);stroke:var(--ink2)}
+.sv-unit{fill:none;stroke:var(--ink2);stroke-width:1.4}
+.sv-ph{stroke:var(--minus);stroke-width:2.6}
+.sv-ph2{stroke:var(--fixed);stroke-width:2.6}
+.sv-cell{stroke:var(--surface);stroke-width:2}
+.sv-g1{fill:var(--g1)} .sv-g2{fill:var(--g2)} .sv-g3{fill:var(--g3)} .sv-g4{fill:var(--g4)}
+.sv-g5{fill:var(--g5)} .sv-g6{fill:var(--g6)} .sv-g7{fill:var(--g7)} .sv-g8{fill:var(--g8)}
+.sv-num{fill:var(--bg);font:700 12px system-ui,-apple-system,"Segoe UI",sans-serif}
+@keyframes swdraw{0%{stroke-dashoffset:560}70%,100%{stroke-dashoffset:0}}
+@keyframes swdraw2{0%{stroke-dashoffset:360}70%,100%{stroke-dashoffset:0}}
+.sw-in{stroke-dasharray:560;animation:swdraw 6s linear infinite}
+.sw-out{stroke-dasharray:360;animation:swdraw2 6s linear infinite}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important;stroke-dasharray:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:27%}
+#s5-table th:nth-child(3){width:25%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+</style>
+</head>
+<body>
+<main>
+<div class="blk" id="p3-1">
+<h3>3.1 Only standing waves exist (G) · AXIOM, with its consequences PROVED</h3>
+<p><b>The setting.</b> A family R of routes round a closed turn: the route that makes n trips contributes amp(n) ≠ 0, a size and a phase (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L85"><code>TripRoutes</code></a>). Every trip multiplies the contribution by one number u: amp(n + 1) = u·amp(n). The wave the trips leave exists when the average over the first N trips, S<sub>N</sub>/N with S<sub>N</sub> = Σ<sub>n&lt;N</sub> amp(n), has a nonzero limit (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L104"><code>WaveExists</code></a>). The whole-turn test is WholeTurn(s, J): e<sup>2πiJ/s</sup> = 1 (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L49"><code>WholeTurn</code></a>).</p>
+<p><b>(i) Any trip factor of size one.</b> For every R and every u with |u| = 1:</p>
+<span class="eq">the wave exists ⟺ u = 1;   the sums S<sub>N</sub> are bounded ⟺ u ≠ 1</span>
+<p>(<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L128"><code>waveExists_iff</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L145"><code>partialSum_bounded_iff</code></a> <span class="pill fixed">PROVED</span>); the attenuated average (1 − ρ)Σρ<sup>n</sup>amp(n) gives the same verdict as ρ → 1 (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L162"><code>abel_of_eachTrip</code></a> <span class="pill fixed">PROVED</span>).</p>
+<p><b>(ii) The axiom's phase.</b> With TRIP-PHASE, u = e<sup>iA/s</sup> and A = 2πJ (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L199"><code>TripPhase</code></a>), for every s ≠ 0 and every J:</p>
+<span class="eq">the wave exists ⟺ e<sup>2πiJ/s</sup> = 1 ⟺ J = n·s for an integer n ⟺ the sums S<sub>N</sub> have no bound</span>
+<p>(<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>wave_exists_iff_wholeTurn</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L227"><code>wave_exists_iff_int</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53"><code>wholeTurn_iff</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L234"><code>unbounded_iff_wholeTurn</code></a> <span class="pill fixed">PROVED</span>). For s &gt; 0 and J ≥ 0 the test passes exactly when J is a natural number of s (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L78"><code>wholeTurn_iff_nat</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>); a wave that passes with J &gt; 0 has J ≥ s (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L97"><code>wholeTurn_pos_ge</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>); one circuit multiplies the chart transition by e<sup>2πiQ/s</sup> (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L39"><code>transition_circuit</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>), and the action tensor's integral over the orientation sphere is 2πQ (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L29"><code>sphere_period</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>).</p>
+<p><b>(iii) A turn that returns the wave times σ.</b> For every σ with |σ| = 1, with TripPhaseReturn (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L194"><code>TripPhaseReturn</code></a>): the wave exists ⟺ σ·e<sup>iA/s</sup> = 1 (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L243"><code>wave_exists_iff_return</code></a> <span class="pill fixed">PROVED</span>). For σ ≠ 1 this uses TRIP-SIGN.</p>
+<p><b>(iv) A trip that loses size.</b> For every u with |u| &lt; 1: no wave, at any J (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L178"><code>no_wave_of_lossy</code></a> <span class="pill fixed">PROVED</span>).</p>
+<p>The four parts in one statement, and the same for every space at one unit: <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>standing_wave_test</code></a> <span class="pill vr">PROVED IN SCRATCH</span>, <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>signed_and_lossy</code></a> <span class="pill vr">PROVED IN SCRATCH</span>, <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>shared_action_unit</code></a> <span class="pill vr">PROVED IN SCRATCH</span> (every index of spaces, each with its own routes and reading, with s<sub>a</sub> = ħ for every a: each wave exists ⟺ J<sub>a</sub> ∈ ħℤ).</p>
+<p><b>The unit.</b> s = ħ = h/(2π), with h = 6.626 070 15 × 10⁻³⁴ J s exactly (the SI defining value; <span class="label">IMPORT</span> for the number, its uncertainty zero by the definition); ħ = 1.0545718176461563912624280033 × 10⁻³⁴ J s (anchor AN-1's evaluation to 40 digits, 29 significant digits shown). Planck's action: OBSERVED, used as the anchor (registry entry 3.1). One unit for every space: two holders on file give two labels, cited both (<a href="#s7-4">7.4</a>).</p>
+<div class="blk" id="unit-tests">
+<p class="lab">Tests of the unit (observations, from AN-1 at every digit it stores; they carry no step)</p>
+<p>Millikan 1916 and 1913, through the photoelectric relation and Stokes's drag with the slip correction (L5, L6: <span class="label">IMPORT</span>), give two routes for the unit: 1.04549264 × 10⁻²⁷ erg s (the published-charge route; the source quoted gives no uncertainty) and 1.04587872 × 10⁻²⁷ erg s, with the propagated uncertainty 0.00568 × 10⁻²⁷ erg s on the stated apparatus assumptions. They lie 0.86093497799148987475 % and 0.82432485874311616493 % below ħ = 1.0545718176461563912624280033 × 10⁻²⁷ erg s (100 × (1 − route/ħ); 20 significant digits shown). The second route's difference from ħ, 0.0086930976461563912624 × 10⁻²⁷ erg s, is 1.5304749377035900110 times its stated uncertainty. Recomputed for this page in 60-digit arithmetic, with π by Machin's formula: every digit shown agrees.</p>
+</div>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>ROUTE-TURN: the trips of a wave round its turn are routes, every trip number open</td><td>AXIOM (a part of the standing-wave axiom)</td><td>every amp(n) is a nonzero contribution</td><td>there is nothing to add; the test has no object</td></tr>
+<tr><td>ANCHOR-EXT: routes add with a size and a phase</td><td>OBSERVED, provisional (single-particle interference with opened routes; it registers no internal route)</td><td>the sum over trips is the wave's contribution</td><td>no sum, no verdict</td></tr>
+<tr><td>TRIP-PHASE: one trip multiplies by e<sup>iA/s</sup>, the same for every trip, with no loss</td><td>AXIOM (a part of the standing-wave axiom)</td><td>exists ⟺ J ∈ sℤ</td><td>every reading passes (3.2)</td></tr>
+<tr><td>EXIST-READING: the wave exists when the average over trips has a nonzero limit</td><td>AXIOM (a part of the standing-wave axiom)</td><td>bounded sums are no wave</td><td>the dichotomy stands ((i), mathematics) but says nothing of existence</td></tr>
+<tr><td>TRIP-SIGN: a return σ ≠ 1 multiplies each trip</td><td>UNTRACED</td><td>(iii) for every σ</td><td>(iii) at σ = 1 only; no result on this page uses σ ≠ 1</td></tr>
+<tr><td>AN-1: s = ħ</td><td>OBSERVED, used as the anchor; its number IMPORT (SI)</td><td>the unit is ħ</td><td>every statement holds for every s ≠ 0, with the unit not named</td></tr>
+<tr><td>One unit for every space</td><td>AN-1: AXIOM and DEFINED; the SPEC: HINT (<a href="#s7-4">7.4</a>)</td><td>s<sub>a</sub> = ħ on every space</td><td>each space has its own s<sub>a</sub> ≠ 0, each lattice s<sub>a</sub>ℤ</td></tr>
+<tr><td>TRIP-DOMAIN: which waves make their own trips</td><td>not yet understood (3.7)</td><td>the statement applies to a wave that makes its own trips</td><td>which waves those are stays open</td></tr>
+</table>
+<p class="nyu"><b>Not yet understood.</b> (a) Why one trip multiplies by e<sup>iA/s</sup>: the axiom, which the author says can be proved with the Geometry. The proof is card C6 (<a href="#card-C6">4.9</a>): no object file yet defines the multiplier of one trip; given it, what remains is that it depends on the trip only through its action, that trips compose as their actions add, continuity, and the slope 1/ħ. Step (4) is proved in scratch: a continuous character of size one has the form e<sup>ikA</sup> with one real k (<a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>phase_character</code></a> <span class="pill vr">PROVED IN SCRATCH</span>); the statement is on file as a goal (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsTargets.lean#L40"><code>TripPhase_goal</code></a> <span class="pill fz">GOAL</span>) and in the draft as a gap (<a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>phase_from_geometry</code></a> <span class="pill tc">GAP</span>). On file beside it: the Granularity document reaches the whole values on C-LIFT, “this axiom in that document's words”. (b) Which allowed waves are complete is not fixed by anything on file: for every closing comparison and every allowed wave, another closing comparison gives the opposite verdict on it (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Pilot/P/ManualLeaves.lean#L284"><code>verdict</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>), and every local result on allowed waves holds on every complete one whatever the closing is (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Pilot/P/ManualLeaves.lean#L264"><code>local_on_complete</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>); both held by <code>object-geometry</code>, row G-i.</p>
+<p class="carried">Carried by E1 and E2 (PROVED, public) on the three parts of the axiom; the unit by AN-1. HINT behind the axiom: the author's words of 30 November and 2 December 2026 (1.1). No number enters a step: the unit's digits are an anchor and its tests.</p>
+</div>
+</main></body></html>

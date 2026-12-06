@@ -2,9 +2,9 @@
 
 Working files, not releases. Published documents link from the index (README). Each row: the document's specification (SPEC), its derivations with the state each one's own state line gives (UNCHECKED; CHECKED AND FIXED; DONE), and the checks on file.
 
-**In all:** 90 documents; 25 published; 90 with a SPEC; 29 derivations (9 checked and fixed, 5 unchecked, the rest done or other); 60 checks.
+**In all:** 90 documents; 25 published; 90 with a SPEC; 30 derivations (10 checked and fixed, 5 unchecked, the rest done or other); 61 checks.
 
-Made 6 December 2026, 07:59 PST, from the working files.
+Made 6 December 2026, 12:05 PST, from the working files.
 
 
 ## Part 0: Housekeeping, and how to read these documents
@@ -39,7 +39,7 @@ Made 6 December 2026, 07:59 PST, from the working files.
 | **The probability as the square of the wave function, from the Collapse and M3,1. To be wri…** (`wf-born-rule`) |  | [SPEC](docs/wf-born-rule/SPEC.md) |  | 1 |
 | **How gravity flows naturally from the overlap. To be written.** (`force-gravity-overlap`) |  | [SPEC](docs/force-gravity-overlap/SPEC.md) |  |  |
 | **How the electrostatic force flows naturally from the overlap. To be written.** (`force-electrostatic-overlap`) |  | [SPEC](docs/force-electrostatic-overlap/SPEC.md) | [LOCAL-FACTOR](docs/force-electrostatic-overlap/derive/DERIVE-LOCAL-FACTOR.md) (checked and fixed); [ROUTE-A](docs/force-electrostatic-overlap/derive/DERIVE-ROUTE-A.md) (checked and fixed) | 2 |
-| **The where, when, what Geometry, only as far as the two documents below need it. To be wri…** (`geometry-where-when-what`) |  | [SPEC](docs/geometry-where-when-what/SPEC.md) | [APART](docs/geometry-where-when-what/derive/DERIVE-APART.md) (done) | 1 |
+| **The where, when, what Geometry, only as far as the two documents below need it. To be wri…** (`geometry-where-when-what`) |  | [SPEC](docs/geometry-where-when-what/SPEC.md) | [APART](docs/geometry-where-when-what/derive/DERIVE-APART.md) (done); [OVERLAP](docs/geometry-where-when-what/derive/DERIVE-OVERLAP.md) (checked and fixed) | 2 |
 | **How the weak nuclear force flows naturally from the overlap in the internal dimensions. T…** (`force-weak-overlap`) |  | [SPEC](docs/force-weak-overlap/SPEC.md) |  |  |
 | **How the strong nuclear force flows naturally from the overlap in the internal dimensions.…** (`force-strong-overlap`) |  | [SPEC](docs/force-strong-overlap/SPEC.md) |  |  |
 | **A force-carrying geometric excitation. To be rebuilt in the new form. (An earlier page: o…** (`force-carrying-excitation`) | yes | [SPEC](docs/force-carrying-excitation/SPEC.md) |  |  |

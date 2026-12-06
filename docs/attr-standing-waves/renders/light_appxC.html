@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How attributes can be explained by standing waves</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --g1:#2f5d8a; --g2:#2e6b3f; --g3:#8a5a12; --g4:#5b4a8a; --g5:#1f6a70; --g6:#b0412e; --g7:#6f6d67; --g8:#9a6d00;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --g1:#8db6dd; --g2:#8fd0a0; --g3:#e6b86a; --g4:#c3b5f0; --g5:#8fd6dc; --g6:#ee9481; --g7:#b5b2a8; --g8:#f0d36a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.au{font-style:italic}
+.ap{background:var(--fixed-bg);border:1px solid var(--fixed);border-radius:6px;padding:10px 14px;margin:10px 0 14px}
+.ap .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 6px}
+.fq{font-style:italic}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ap table{background:var(--surface)}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card.scratch{border-left-color:var(--fz)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.2;fill:none}
+.sv-grid{stroke:var(--plane-line);stroke-width:1;fill:none;stroke-dasharray:3 4}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-min{fill:var(--minus)}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-s{font-size:11.5px}
+.sv-step{stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.sv-step.sv-out{stroke:var(--minus)}
+.sv-dot{fill:var(--accent)}
+.sv-dot.sv-out{fill:var(--minus)}
+.sv-ring{fill:none;stroke:var(--plane-line);stroke-width:1.4;stroke-dasharray:5 4}
+.sv-turn{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.sv-sweep{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-vec{stroke:var(--accent);stroke-width:2.4}
+.sv-vec2{stroke:var(--fixed);stroke-width:2.4}
+.sv-head{fill:var(--accent)}
+.sv-head2{fill:var(--fixed)}
+.sv-headm{fill:var(--minus)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.3}
+.sv-box.sv-ext{fill:var(--plane);stroke:var(--ink2)}
+.sv-unit{fill:none;stroke:var(--ink2);stroke-width:1.4}
+.sv-ph{stroke:var(--minus);stroke-width:2.6}
+.sv-ph2{stroke:var(--fixed);stroke-width:2.6}
+.sv-cell{stroke:var(--surface);stroke-width:2}
+.sv-g1{fill:var(--g1)} .sv-g2{fill:var(--g2)} .sv-g3{fill:var(--g3)} .sv-g4{fill:var(--g4)}
+.sv-g5{fill:var(--g5)} .sv-g6{fill:var(--g6)} .sv-g7{fill:var(--g7)} .sv-g8{fill:var(--g8)}
+.sv-num{fill:var(--bg);font:700 12px system-ui,-apple-system,"Segoe UI",sans-serif}
+@keyframes swdraw{0%{stroke-dashoffset:560}70%,100%{stroke-dashoffset:0}}
+@keyframes swdraw2{0%{stroke-dashoffset:360}70%,100%{stroke-dashoffset:0}}
+.sw-in{stroke-dasharray:560;animation:swdraw 6s linear infinite}
+.sw-out{stroke-dasharray:360;animation:swdraw2 6s linear infinite}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important;stroke-dasharray:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:27%}
+#s5-table th:nth-child(3){width:25%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+</style>
+</head>
+<body>
+<main>
+<section id="appxC">
+<h2>Appendix C · The Lean statements cited</h2>
+<p class="small">Each statement copied character for character from its file by the build, from its keyword to the “:=” that opens its proof (a definition whole; a structure with its fields, their docstrings left out). Docstrings are the library's narrative and carry nothing; they are not printed.</p>
+<h3 id="cg-31">Point 3.1 · Only standing waves exist</h3>
+<div class="card" id="c-TripRoutes"><h4><code>TripRoutes</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · ROUTE-TURN with ANCHOR-EXT; TRIP-1: kernel replay, one independent review, one round of edits; public copy: earlier docstrings, the same statement (5.1) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L85"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 85</a> (particle-reconstruction-lean-proofs)</p><pre class="src">structure TripRoutes where
+  amp : ℕ → ℂ
+  isOpen : ∀ n, amp n ≠ 0</pre></div>
+<div class="card" id="c-TripPhase"><h4><code>TripPhase</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · TRIP-PHASE, the axiom; TRIP-1: kernel replay, one independent review, one round of edits; public copy: earlier docstrings, the same statement (5.1) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L199"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 199</a> (particle-reconstruction-lean-proofs)</p><pre class="src">def TripPhase (s A : ℝ) (R : TripRoutes) : Prop :=
+  R.EachTrip (Complex.exp (((A / s : ℝ) : ℂ) * Complex.I))</pre></div>
+<div class="card" id="c-TripPhaseReturn"><h4><code>TripPhaseReturn</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · TRIP-PHASE with the return; TRIP-SIGN for a return other than 1 · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L194"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 194</a> (particle-reconstruction-lean-proofs)</p><pre class="src">def TripPhaseReturn (s A : ℝ) (σ : ℂ) (R : TripRoutes) : Prop :=
+  R.EachTrip (σ * Complex.exp (((A / s : ℝ) : ℂ) * Complex.I))</pre></div>
+<div class="card" id="c-WaveExists"><h4><code>WaveExists</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · EXIST-READING, the axiom; ADMISSIBLE · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L104"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 104</a> (particle-reconstruction-lean-proofs)</p><pre class="src">def WaveExists (R : TripRoutes) : Prop := ∃ w : ℂ, w ≠ 0 ∧ Tendsto R.average atTop (𝓝 w)</pre></div>
+<div class="card" id="c-WholeTurn"><h4><code>WholeTurn</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the whole-turn test · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L49"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 49</a> (particle-reconstruction-lean-proofs)</p><pre class="src">def WholeTurn (s Q : ℝ) : Prop := Complex.exp (((Q / s) * (2 * π) : ℝ) * Complex.I) = 1</pre></div>
+<div class="card" id="c-waveExists_iff"><h4><code>waveExists_iff</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · TRIP-1: kernel replay, one independent review, one round of edits; public copy: earlier docstrings, the same statement (5.1) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L128"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 128</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem waveExists_iff {R : TripRoutes} {u : ℂ} (hu : ‖u‖ = 1) (hR : R.EachTrip u) :
+    R.WaveExists ↔ u = 1</pre></div>
+<div class="card" id="c-partialSum_bounded_iff"><h4><code>partialSum_bounded_iff</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · TRIP-1: kernel replay, one independent review, one round of edits; public copy: earlier docstrings, the same statement (5.1) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L145"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 145</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem partialSum_bounded_iff {R : TripRoutes} {u : ℂ} (hu : ‖u‖ = 1) (hR : R.EachTrip u) :
+    (∃ C : ℝ, ∀ N, ‖R.partialSum N‖ ≤ C) ↔ u ≠ 1</pre></div>
+<div class="card" id="c-abel_of_eachTrip"><h4><code>abel_of_eachTrip</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · TRIP-1: kernel replay, one independent review, one round of edits; public copy: earlier docstrings, the same statement (5.1) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L162"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 162</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem abel_of_eachTrip {R : TripRoutes} {u : ℂ} (hu : ‖u‖ = 1) (hR : R.EachTrip u) :
+    (∀ ρ : ℝ, 0 ≤ ρ → ρ &lt; 1 →
+      HasSum (fun n : ℕ =&gt; ((1 - ρ : ℝ) : ℂ) * ((ρ : ℂ) ^ n * R.amp n))
+        (R.amp 0 * abelValue u ρ)) ∧
+    Tendsto (fun ρ =&gt; R.amp 0 * abelValue u ρ) (𝓝[&lt;] 1)
+      (𝓝 (R.amp 0 * if u = 1 then 1 else 0))</pre></div>
+<div class="card" id="c-wave_exists_iff_wholeTurn"><h4><code>wave_exists_iff_wholeTurn</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · TRIP-1: kernel replay, one independent review, one round of edits; public copy: earlier docstrings, the same statement (5.1) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 219</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem wave_exists_iff_wholeTurn {s J : ℝ} {R : TripRoutes}
+    (hR : TripPhase s (2 * π * J) R) : R.WaveExists ↔ WholeTurn s J</pre></div>
+<div class="card" id="c-wave_exists_iff_int"><h4><code>wave_exists_iff_int</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · TRIP-1: kernel replay, one independent review, one round of edits; public copy: earlier docstrings, the same statement (5.1) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L227"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 227</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem wave_exists_iff_int {s J : ℝ} (hs : s ≠ 0) {R : TripRoutes}
+    (hR : TripPhase s (2 * π * J) R) : R.WaveExists ↔ ∃ m : ℤ, J = m * s</pre></div>
+<div class="card" id="c-unbounded_iff_wholeTurn"><h4><code>unbounded_iff_wholeTurn</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · TRIP-1: kernel replay, one independent review, one round of edits; public copy: earlier docstrings, the same statement (5.1) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L234"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 234</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem unbounded_iff_wholeTurn {s J : ℝ} {R : TripRoutes} (hR : TripPhase s (2 * π * J) R) :
+    (¬ ∃ C : ℝ, ∀ N, ‖R.partialSum N‖ ≤ C) ↔ WholeTurn s J</pre></div>
+<div class="card" id="c-wave_exists_iff_return"><h4><code>wave_exists_iff_return</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · TRIP-1: kernel replay, one independent review, one round of edits; public copy: earlier docstrings, the same statement (5.1) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L243"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 243</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem wave_exists_iff_return {s A : ℝ} {σ : ℂ} (hσ : ‖σ‖ = 1) {R : TripRoutes}
+    (hR : TripPhaseReturn s A σ R) :
+    R.WaveExists ↔ σ * Complex.exp (((A / s : ℝ) : ℂ) * Complex.I) = 1</pre></div>
+<div class="card" id="c-no_wave_of_lossy"><h4><code>no_wave_of_lossy</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · TRIP-1: kernel replay, one independent review, one round of edits; public copy: earlier docstrings, the same statement (5.1) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L178"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 178</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem no_wave_of_lossy {R : TripRoutes} {u : ℂ} (hu : ‖u‖ &lt; 1) (hR : R.EachTrip u) :
+    ¬ R.WaveExists</pre></div>
+<div class="card" id="c-wholeTurn_iff"><h4><code>wholeTurn_iff</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · public; its own review not read here (the SPEC) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 53</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem wholeTurn_iff {s Q : ℝ} (hs : s ≠ 0) : WholeTurn s Q ↔ ∃ n : ℤ, Q = n * s</pre></div>
+<div class="card" id="c-wholeTurn_iff_nat"><h4><code>wholeTurn_iff_nat</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · public; its own review not read here (the SPEC) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L78"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 78</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem wholeTurn_iff_nat {s Q : ℝ} (hs : 0 &lt; s) (hQ : 0 ≤ Q) :
+    WholeTurn s Q ↔ ∃ n : ℕ, Q = n * s</pre></div>
+<div class="card" id="c-wholeTurn_pos_ge"><h4><code>wholeTurn_pos_ge</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · public; its own review not read here (the SPEC) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L97"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 97</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem wholeTurn_pos_ge {s Q : ℝ} (hs : 0 &lt; s) (hQ : 0 &lt; Q) (h : WholeTurn s Q) : s ≤ Q</pre></div>
+<div class="card" id="c-transition_circuit"><h4><code>transition_circuit</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · public; its own review not read here (the SPEC) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L39"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 39</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem transition_circuit (s Q φ : ℝ) :
+    transition s Q (φ + 2 * π) =
+      transition s Q φ * Complex.exp (((Q / s) * (2 * π) : ℝ) * Complex.I)</pre></div>
+<div class="card" id="c-sphere_period"><h4><code>sphere_period</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · public; its own review not read here (the SPEC) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L29"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 29</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem sphere_period (Q : ℝ) :
+    (∫ _ in (0 : ℝ)..(2 * π), ∫ θ in (0 : ℝ)..π, Q / 2 * Real.sin θ) = 2 * π * Q</pre></div>
+<div class="card" id="c-standing_wave_test"><h4><code>standing_wave_test</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 4 December 2026, checked (AGREE); not frozen or placed · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 48 (index repository, working copy)</p><pre class="src">theorem standing_wave_test {s J : ℝ} (hs : s ≠ 0) (routes : TripRoutes) {existsWave : Prop}
+    (hRead : existsWave ↔ routes.WaveExists) (hPhase : TripPhase s (2 * π * J) routes) :
+    (existsWave ↔ WholeTurn s J) ∧ (WholeTurn s J ↔ InLattice s J) ∧
+    (existsWave ↔ InLattice s J) ∧
+    ((¬ ∃ c : ℝ, ∀ n, ‖routes.partialSum n‖ ≤ c) ↔ WholeTurn s J)</pre></div>
+<div class="card" id="c-signed_and_lossy"><h4><code>signed_and_lossy</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 4 December 2026, checked (AGREE); not frozen or placed · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 59 (index repository, working copy)</p><pre class="src">theorem signed_and_lossy (routes : TripRoutes) (s A : ℝ) {σ : ℂ} (hUnit : ‖σ‖ = 1) :
+    (∀ _hPhase : TripPhaseReturn s A σ routes, routes.WaveExists ↔
+      σ * Complex.exp (((A / s : ℝ) : ℂ) * Complex.I) = 1) ∧
+    (∀ u : ℂ, ‖u‖ &lt; 1 → routes.EachTrip u → ¬ routes.WaveExists)</pre></div>
+<div class="card" id="c-shared_action_unit"><h4><code>shared_action_unit</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 4 December 2026, checked (AGREE); not frozen or placed; correction K2 (its label) not yet applied · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 75 (index repository, working copy)</p><pre class="src">theorem shared_action_unit {I : Type*} (s : I → ℝ) (anchor : ℝ) (J : I → ℝ)
+    (routes : I → TripRoutes) (hAnchor : anchor = hbarSI) (hCommon : ∀ a, s a = anchor)
+    (hPhase : ∀ a, TripPhase (s a) (2 * π * J a) (routes a)) (a : I) :
+    s a = hbarSI ∧ ((routes a).WaveExists ↔ InLattice hbarSI (J a))</pre></div>
+<div class="card" id="c-TripPhase_goal"><h4><code>TripPhase_goal</code></h4><p class="gl">definition · <span class="pill fz">GOAL</span> · a goal statement on file, not proved (C6) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsTargets.lean#L40"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsTargets.lean</code>, line 40</a> (particle-reconstruction-lean-proofs)</p><pre class="src">def TripPhase_goal {W : Type*} (s : ℝ) (tripMultiplier turnReturn : W → ℂ) (turnAction : W → ℝ) :
+    Prop :=
+  ∀ w, tripMultiplier w = turnReturn w * Complex.exp (((turnAction w / s : ℝ) : ℂ) * Complex.I)</pre></div>
+<div class="card" id="c-phase_character"><h4><code>phase_character</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 4 December 2026, checked (AGREE); not frozen or placed; C6 step 4 · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 283 (index repository, working copy)</p><pre class="src">theorem phase_character (m : ℝ → ℂ) (hUnit : ∀ x, ‖m x‖ = 1) (hContinuous : Continuous m)
+    (hCompose : ∀ x y, m (x+y) = m x * m y) :
+    ∃! k : ℝ, ∀ x : ℝ, m x = Complex.exp ((↑(k*x) : ℂ) * Complex.I)</pre></div>
+<div class="card" id="c-phase_from_geometry"><h4><code>phase_from_geometry</code></h4><p class="gl">theorem · <span class="pill tc">GAP</span> · a GAP of the draft: not proved (C6; GAP-1, the derivation task DT-2) · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 336 (index repository, working copy)</p><pre class="src">theorem phase_from_geometry :
+    Targets.TripPhase_goal hbarSI geometryTrip.multiplier geometryTrip.returned geometryTrip.action</pre></div>
+<div class="card" id="c-local_on_complete"><h4><code>local_on_complete</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · held by object-geometry G-i; built in the Pilot, review state not read here · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Pilot/P/ManualLeaves.lean#L264"><code>Pilot/P/ManualLeaves.lean</code>, line 264</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem local_on_complete {X : Type} (Allowed Complete G Local : X → Prop)
+    (hR : Pilot.Leaf.P1.R_closing Allowed Complete G) (hL : Pilot.Leaf.P1.H_local Allowed Local) :
+    ∀ x : {x : X // Complete x}, Local x.val</pre></div>
+<div class="card" id="c-verdict"><h4><code>verdict</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · Pilot.Unfixed.ClosingP1.verdict; held by object-geometry G-i; review state not read here · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Pilot/P/ManualLeaves.lean#L284"><code>Pilot/P/ManualLeaves.lean</code>, line 284</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem verdict {X : Type} (Allowed G : X → Prop) (h : Pilot.Fits.ClosingP1 Allowed G)
+    (x0 : {x : X // Allowed x}) :
+    ∃ G&#x27; : X → Prop, Pilot.Fits.ClosingP1 Allowed G&#x27; ∧ ¬ (G&#x27; x0.val ↔ G x0.val)</pre></div>
+<h3 id="cg-32">Point 3.2 · The trip&#x27;s phase is load bearing</h3>
+<div class="card" id="c-tripPhase_not_implied_general"><h4><code>tripPhase_not_implied_general</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 4 December 2026, checked (AGREE); not frozen or placed; C2 · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 86 (index repository, working copy)</p><pre class="src">theorem tripPhase_not_implied_general {V : Type*} (turn : V → V) (x : V)
+    {s A J : ℝ} (hs : s ≠ 0) (hReturn : turn x = x) (hAction : A = 2 * π * J)
+    (hOff : ¬ InLattice s J) :
+    turn x = x ∧ returnRoutes.EachTrip 1 ∧ returnRoutes.WaveExists ∧
+      ¬ WholeTurn s J ∧ ¬ TripPhase s A returnRoutes</pre></div>
+<div class="card" id="c-returnRoutes"><h4><code>returnRoutes</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the routes whose trips add only what the turn returns · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L346"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 346</a> (particle-reconstruction-lean-proofs)</p><pre class="src">def returnRoutes : TripRoutes := ⟨fun _ =&gt; 1, fun _ =&gt; one_ne_zero⟩</pre></div>
+<div class="card" id="c-electric_turn_returns"><h4><code>electric_turn_returns</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · TRIP-1: kernel replay, one independent review, one round of edits; public copy: earlier docstrings, the same statement (5.1) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L319"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 319</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem electric_turn_returns {M : ℕ} (X P : Fin M → ℝ × ℝ) :
+    (fun n =&gt; rot (2 * π) (X n)) = X ∧ (fun n =&gt; rot (2 * π) (P n)) = P</pre></div>
+<div class="card" id="c-without_tripPhase_every_circulation"><h4><code>without_tripPhase_every_circulation</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · TRIP-1: kernel replay, one independent review, one round of edits; public copy: earlier docstrings, the same statement (5.1) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L353"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 353</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem without_tripPhase_every_circulation {M : ℕ} (X P : Fin M → ℝ × ℝ) :
+    ((fun n =&gt; rot (2 * π) (X n)) = X ∧ (fun n =&gt; rot (2 * π) (P n)) = P) ∧
+      returnRoutes.EachTrip 1 ∧ returnRoutes.WaveExists</pre></div>
+<h3 id="cg-33">Point 3.3 · One trip&#x27;s action is 2π times the reading</h3>
+<div class="card" id="c-turn_action_general"><h4><code>turn_action_general</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 4 December 2026, checked (AGREE); not frozen or placed; C1 · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 101 (index repository, working copy)</p><pre class="src">theorem turn_action_general {V ι : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [CompleteSpace V] [Fintype ι] (D : V →L[ℝ] V)
+    (hIso : ∀ t : ℝ, Isometry (exp (t • D) : V →L[ℝ] V)) (X P : ι → V) (T : ℝ) :
+    (∀ (t : ℝ) (x : V), HasDerivAt (fun u : ℝ =&gt; exp (u • D) x) (D (exp (t • D) x)) t) ∧
+    (∫ t in (0 : ℝ)..T, ∑ n, ⟪exp (t • D) (P n), D (exp (t • D) (X n))⟫_ℝ) =
+      T * (∑ n, ⟪P n, D (X n)⟫_ℝ) ∧
+    (∫ t in (0 : ℝ)..T, ∑ n, ⟪exp (t • D) (P n), deriv (fun u : ℝ =&gt; exp (u • D) (X n)) t⟫_ℝ) =
+      T * (∑ n, ⟪P n, D (X n)⟫_ℝ)</pre></div>
+<div class="card" id="c-wave_on_isometric_turn"><h4><code>wave_on_isometric_turn</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 4 December 2026, checked (AGREE); not frozen or placed · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 126 (index repository, working copy)</p><pre class="src">theorem wave_on_isometric_turn {V ι : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [CompleteSpace V] [Fintype ι] (D : V →L[ℝ] V)
+    (hIso : ∀ t : ℝ, Isometry (NormedSpace.exp (t • D) : V →L[ℝ] V)) (X P : ι → V)
+    {s : ℝ} (hs : s ≠ 0) (R : TripRoutes)
+    (hPhase : TripPhase s (∫ t in (0 : ℝ)..(2 * π), ∑ n,
+      ⟪NormedSpace.exp (t • D) (P n), deriv (fun u : ℝ =&gt; NormedSpace.exp (u • D) (X n)) t⟫_ℝ) R) :
+    R.WaveExists ↔ InLattice s (∑ n, ⟪P n, D (X n)⟫_ℝ)</pre></div>
+<div class="card" id="c-electric_turn_action"><h4><code>electric_turn_action</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · TRIP-1: kernel replay, one independent review, one round of edits; public copy: earlier docstrings, the same statement (5.1) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L311"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 311</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem electric_turn_action {M : ℕ} (X P : Fin M → ℝ × ℝ) :
+    (∫ ψ in (0 : ℝ)..(2 * π), turnOneForm X P ψ) = 2 * π * circulation X P</pre></div>
+<div class="card" id="c-electric_whole_turn"><h4><code>electric_whole_turn</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · TRIP-1: kernel replay, one independent review, one round of edits; public copy: earlier docstrings, the same statement (5.1) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L331"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 331</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem electric_whole_turn {s : ℝ} (hs : s ≠ 0) {M : ℕ} (X P : Fin M → ℝ × ℝ) {R : TripRoutes}
+    (hR : TripPhase s (∫ ψ in (0 : ℝ)..(2 * π), turnOneForm X P ψ) R) :
+    (R.WaveExists ↔
+      Complex.exp (((2 * π * circulation X P / s : ℝ) : ℂ) * Complex.I) = 1) ∧
+    (R.WaveExists ↔ ∃ m : ℤ, circulation X P = m * s)</pre></div>
+<div class="card" id="c-orbit_generator"><h4><code>orbit_generator</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 4 December 2026, checked (AGREE); not frozen or placed · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 138 (index repository, working copy)</p><pre class="src">theorem orbit_generator {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (k : ℝ) (x y : V) :
+    HasDerivAt (fun t : ℝ =&gt; Real.cos (t / k) • x + Real.sin (t / k) • y) ((1 / k) • y) 0</pre></div>
+<div class="card" id="c-spin_generator"><h4><code>spin_generator</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 4 December 2026, checked (AGREE); not frozen or placed; an instance of orbit_generator · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 523 (index repository, working copy)</p><pre class="src">theorem spin_generator {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [Module ℂ V]
+    (N : V →ₗ[ℂ] V) (x : V) :
+    HasDerivAt (fun t : ℝ =&gt; Real.cos (t / 2) • x + Real.sin (t / 2) • (-Complex.I • N x))
+      ((1 / 2 : ℝ) • (-Complex.I • N x)) 0</pre></div>
+<div class="card" id="c-ColourTurn_goal"><h4><code>ColourTurn_goal</code></h4><p class="gl">definition · <span class="pill fz">GOAL</span> · a goal statement on file, not proved · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsTargets.lean#L61"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsTargets.lean</code>, line 61</a> (particle-reconstruction-lean-proofs)</p><pre class="src">def ColourTurn_goal (s ν : ℝ) (colourTripMultiplier : Finset ℤ → (ℤ → ℂ) → ℂ) : Prop :=
+  (∀ S c, colourTripMultiplier S c =
+      Complex.exp (((2 * π * colourJ S c / s : ℝ) : ℂ) * Complex.I)) ∨
+  (∀ S c, colourTripMultiplier S c =
+      -Complex.exp (((2 * π * colourJ S c / s : ℝ) : ℂ) * Complex.I)) ∨
+  (∀ S c, colourTripMultiplier S c =
+      Complex.exp (((2 * π * (2 * colourJ S c) / s : ℝ) : ℂ) * Complex.I)) ∨
+  (∀ S c, colourTripMultiplier S c =
+      Complex.exp (((2 * π * colourI S c / s : ℝ) : ℂ) * Complex.I)) ∨
+  (∀ S c, colourTripMultiplier S c =
+      Complex.exp (((2 * π * (2 * colourE ν S c / ν) / s : ℝ) : ℂ) * Complex.I))</pre></div>
+<div class="card" id="c-CircleTurn_goal"><h4><code>CircleTurn_goal</code></h4><p class="gl">definition · <span class="pill fz">GOAL</span> · a goal statement on file, not proved · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsTargets.lean#L77"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsTargets.lean</code>, line 77</a> (particle-reconstruction-lean-proofs)</p><pre class="src">def CircleTurn_goal {ι : Type*} [Fintype ι] (s : ℝ) (deg : ι → ℕ) (k : ι → ℤ)
+    (tripMultiplier : (ι → ℂ) → ℂ) : Prop :=
+  (∀ b, tripMultiplier b =
+      Complex.exp (((2 * π * (∑ j, Complex.normSq (b j)) / s : ℝ) : ℂ) * Complex.I)) ∨
+  (∀ b, tripMultiplier b =
+      Complex.exp (((2 * π * (∑ j, (deg j : ℝ) * Complex.normSq (b j)) / s : ℝ) : ℂ) *
+        Complex.I)) ∨
+  (∀ b, tripMultiplier b =
+      Complex.exp (((2 * π * (∑ j, (k j : ℝ) * Complex.normSq (b j)) / s : ℝ) : ℂ) * Complex.I))</pre></div>
+<h3 id="cg-34">Point 3.4 · What an attribute is</h3>
+<div class="card" id="c-AttributeCard"><h4><code>AttributeCard</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the draft of 4 December 2026 · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 146 (index repository, working copy)</p><pre class="src">structure AttributeCard (H V Y : Type*) where
+  Characteristic : Type
+  shows : Characteristic → (H → V) → Prop
+  measured : H → Y</pre></div>
+<div class="card" id="c-attribute_by_characteristics"><h4><code>attribute_by_characteristics</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 4 December 2026, checked (AGREE); not frozen or placed; it restates its hypothesis (no claim beyond DEF Part 3) · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 154 (index repository, working copy)</p><pre class="src">theorem attribute_by_characteristics {H V Y : Type*} (card : AttributeCard H V Y)
+    (carries : (H → V) → Prop) (hName : ∀ r, carries r ↔ ∀ c, card.shows c r)
+    (r : H → V) : (∀ c, card.shows c r) ↔ carries r</pre></div>
+<h3 id="cg-35">Point 3.5 · The seven spaces and their attributes</h3>
+<div class="card" id="c-clockStep_from_conservation"><h4><code>clockStep_from_conservation</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-10, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330"><code>Proofs/General/Clock.lean</code>, line 330</a> (lean-proofs)</p><pre class="src">theorem clockStep_from_conservation (S : Setting) (f : ℝ × E3 → ℝ) (w : ℝ × E3 → E3 →L[ℝ] ℝ)
+    (μ : ℝ) (hμ : μ ≠ 0) (D : Set (ℝ × E3)) (hbal : BalanceOn S f w μ D) :
+    ClockStepOn S f (fun p =&gt; f p • w p) D ∧
+    ∀ (T : ℝ) (x x&#x27; : ℝ → E3) (a b : ℝ),
+      (∀ s ∈ Set.uIcc a b, ((T, x s) : ℝ × E3) ∈ D) →
+      (∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s) →
+      (∀ s ∈ Set.uIcc a b, 0 &lt; f (T, x s)) →
+      ContinuousOn (fun s =&gt; w (T, x s) (x&#x27; s) / S.c ^ 2) (Set.uIcc a b) →
+      ∫ s in a..b, w (T, x s) (x&#x27; s) / S.c ^ 2 = Real.log (f (T, x b) / f (T, x a))</pre></div>
+<div class="card" id="c-force_on_every_carrier"><h4><code>force_on_every_carrier</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-10, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>Proofs/General/FieldEquations.lean</code>, line 1655</a> (lean-proofs)</p><pre class="src">theorem force_on_every_carrier (C : ℝ) (hC : C ≠ 0) (a : E) (H : E → ℝ) (F : E → E)
+    (hHeven : ∀ v, H (-v) = H v) :
+    -- (i) the energy along a free path fixes the force along the motion
+    (∀ (v : E) (Hp : ℝ → ℝ) (τ₀ : ℝ), Hp τ₀ = H v →
+      HasDerivAt Hp (-(H v / C ^ 2) * inner ℝ a v) τ₀ →
+      HasDerivAt Hp (inner ℝ v (F v)) τ₀ →
+      inner ℝ (F v) v = -(H v / C ^ 2) * inner ℝ a v ∧
+      inner ℝ (F v + (H v / C ^ 2) • a) v = 0) ∧
+    -- (ii) the held box whose contents move fixes the even part
+    (∀ (μw : ℝ) (v : E),
+      (μw + H v / C ^ 2) • a + (-(μw • a)) + (1 / 2 : ℝ) • (F v + F (-v)) = 0 →
+      F v + F (-v) = -(2 * (H v / C ^ 2)) • a) ∧
+    -- (iii) a body at rest on a platform
+    ((μw : ℝ) → (μw + H 0 / C ^ 2) • a + (-(μw • a)) + (1 / 2 : ℝ) • (F 0 + F (-0)) = 0 →
+      F 0 = -(H 0 / C ^ 2) • a) ∧
+    -- (iv) the conservation laws as used leave the part odd in the velocity open
+    (∀ k : ℝ, ∀ v : E,
+      let G : E → E := fun w =&gt; (k * inner ℝ a w * (H w / C ^ 3)) •
+        (a - (inner ℝ a w / inner ℝ w w) • w)
+      inner ℝ (-(H v / C ^ 2) • a + G v) v = -(H v / C ^ 2) * inner ℝ a v ∧
+      (-(H v / C ^ 2) • a + G v) + (-(H (-v) / C ^ 2) • a + G (-v)) =
+        -(2 * (H v / C ^ 2)) • a ∧
+      G (-v) = -G v ∧
+      (k ≠ 0 → H v ≠ 0 → inner ℝ a v ≠ 0 → a - (inner ℝ a v / inner ℝ v v) • v ≠ 0 →
+        G v ≠ 0)) ∧
+    -- (v) with R, the force for every velocity
+    ((∀ v, F (-v) = F v) → (∀ v, F v + F (-v) = -(2 * (H v / C ^ 2)) • a) →
+      ∀ v, F v = -(H v / C ^ 2) • a)</pre></div>
+<div class="card" id="c-free_path"><h4><code>free_path</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-10, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1007"><code>Proofs/General/FieldEquations.lean</code>, line 1007</a> (lean-proofs)</p><pre class="src">theorem free_path {x v : ℝ → E3} {T : ℝ} {acc : E3} {E : ℝ} (hE : E ≠ 0) (hxV : x T ∈ V)
+    (hx : HasDerivAt x (v T) T) (hv : HasDerivAt v acc T) :
+    (HasDerivAt (carrierMomentum C f h E x v) (lawForce C f h E (x T) (v T)) T ↔
+      acc = straightestAcc C f h T (x T) (v T)) ∧
+    (acc = straightestAcc C f h T (x T) (v T) →
+      HasDerivAt (fun s =&gt; rulerForm h (x s) (v s) - C ^ 2 * f (x s) ^ 2)
+        (4 * (∑ l, v T l * pdS l f (x T)) / f (x T) *
+          (rulerForm h (x T) (v T) - C ^ 2 * f (x T) ^ 2)) T ∧
+      (rulerForm h (x T) (v T) &lt; C ^ 2 * f (x T) ^ 2 →
+        HasDerivAt
+          (fun s =&gt; f (x s) ^ 2 / Real.sqrt (f (x s) ^ 2 - rulerForm h (x s) (v s) / C ^ 2))
+          0 T))</pre></div>
+<div class="card" id="c-gc_orientation_ratios"><h4><code>gc_orientation_ratios</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · public; no independent review on file; held by space-gravitational-coupling · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L811"><code>Patterns/Finite/Algebra.lean</code>, line 811</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem gc_orientation_ratios (n v a lam chi : ℝ) (hn : n ≠ 0) (hv : v ≠ 0) (ha : a ≠ 0) :
+    let w2 : ℝ → ℝ</pre></div>
+<div class="card" id="c-ramsey_residual"><h4><code>ramsey_residual</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · public; no independent review on file; arithmetic on a reduced observation · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Gravity.lean#L127"><code>Patterns/Finite/Gravity.lean</code>, line 127</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem ramsey_residual : |((98120 : ℚ)/10^4 - 98049/10^4) / (18/10^4) - 3944/1000| &lt; 5/10^4</pre></div>
+<h3 id="cg-36">Point 3.6 · Between collapses the reading does not change</h3>
+<div class="card" id="c-turning_const_of_whole"><h4><code>turning_const_of_whole</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · space-charge c4; placed (LEAN-P1): lake build and leanchecker exit 0; no independent review on file · <code>Patterns/Spaces/Common.lean</code>, line 57 (patterns root, local only, not public)</p><pre class="src">theorem turning_const_of_whole {X : Type*} [TopologicalSpace X] {S : Set X}
+    (hS : IsPreconnected S) {s : ℝ} (hs : 0 &lt; s) {J : X → ℝ} (hJ : ContinuousOn J S)
+    (hwhole : ∀ x ∈ S, ∃ n : ℤ, J x = (n : ℝ) * s) :
+    ∀ x ∈ S, ∀ y ∈ S, J x = J y</pre></div>
+<div class="card" id="c-eq_of_isPreconnected_of_mem_zmultiples"><h4><code>eq_of_isPreconnected_of_mem_zmultiples</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · frozen and placed (plan/FROZEN.json); lake build and leanchecker exit 0; no independent review on file · <code>Patterns/Math/SpaceChargeMath.lean</code>, line 23 (patterns root, local only, not public)</p><pre class="src">theorem eq_of_isPreconnected_of_mem_zmultiples {X : Type*} [TopologicalSpace X] {S : Set X}
+    (hS : IsPreconnected S) {s : ℝ} (hs : s ≠ 0) {J : X → ℝ} (hJ : ContinuousOn J S)
+    (hwhole : ∀ x ∈ S, ∃ n : ℤ, J x = (n : ℝ) * s) :
+    ∀ x ∈ S, ∀ y ∈ S, J x = J y</pre></div>
+<div class="card" id="c-draft-turning_const_of_whole"><h4><code>turning_const_of_whole</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 4 December 2026, checked (AGREE); not frozen or placed; the stronger form (a common integer; no 0 &lt; s); one home for C4 is the controller&#x27;s (K5) · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 163 (index repository, working copy)</p><pre class="src">theorem turning_const_of_whole {T : Type*} [TopologicalSpace T] {K : Set T} {s : ℝ}
+    {J : T → ℝ} (hInterval : IsPreconnected K) (hForm : ContinuousOn J K)
+    (hWhole : ∀ t ∈ K, InLattice s (J t)) :
+    ∃ n : ℤ, ∀ t ∈ K, J t = n * s</pre></div>
+<div class="card" id="c-change_requires_collapse"><h4><code>change_requires_collapse</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 4 December 2026, checked (AGREE); not frozen or placed · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 182 (index repository, working copy)</p><pre class="src">theorem change_requires_collapse {s : ℝ} (J : ℝ → ℝ) (collapse : Set ℝ) (a b : ℝ)
+    (hEnds : InLattice s (J a) ∧ InLattice s (J b))
+    (hFree : Disjoint (uIcc a b) collapse →
+      ContinuousOn J (uIcc a b) ∧ ∀ t ∈ uIcc a b, InLattice s (J t)) :
+    InLattice s (J b - J a) ∧ (J b ≠ J a → ∃ t ∈ uIcc a b, t ∈ collapse)</pre></div>
+<h3 id="cg-37">Point 3.7 · Whole units space by space, or of the whole wave</h3>
+<div class="card" id="c-domain_tests_general"><h4><code>domain_tests_general</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 4 December 2026, checked (AGREE); not frozen or placed; C3 · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 198 (index repository, working copy)</p><pre class="src">theorem domain_tests_general {ι : Type*} [Fintype ι] {s : ℝ} (hs : 0 &lt; s)
+    (J : ι → ℝ) (whole : ℂ) (hProduct : whole = ∏ a, turnFactor (J a / s)) :
+    let per</pre></div>
+<div class="card" id="c-opposite_phase"><h4><code>opposite_phase</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 4 December 2026, checked (AGREE); not frozen or placed · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 215 (index repository, working copy)</p><pre class="src">theorem opposite_phase {u rest whole : ℂ} (hu : u ≠ 0) (hProduct : whole = u * rest) :
+    DJoint whole ↔ rest = u⁻¹</pre></div>
+<div class="card" id="c-DJoint"><h4><code>DJoint</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · D-JOINT: the whole wave&#x27;s return is 1 · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/DomainReadings.lean#L24"><code>collapse/collapse-from-observation/CollapseFromObservation/DomainReadings.lean</code>, line 24</a> (particle-reconstruction-lean-proofs)</p><pre class="src">def DJoint (whole : ℂ) : Prop := whole = 1</pre></div>
+<div class="card" id="c-turnFactor_add"><h4><code>turnFactor_add</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · public; no independent review on file · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/DomainReadings.lean#L80"><code>collapse/collapse-from-observation/CollapseFromObservation/DomainReadings.lean</code>, line 80</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem turnFactor_add (x y : ℝ) : turnFactor (x + y) = turnFactor x * turnFactor y</pre></div>
+<div class="card" id="c-product_turnFactors"><h4><code>product_turnFactors</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · TRIP-1&#x27;s library; any finite index (the SPEC) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/DomainReadings.lean#L88"><code>collapse/collapse-from-observation/CollapseFromObservation/DomainReadings.lean</code>, line 88</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem product_turnFactors {ι : Type*} (S : Finset ι) (x : ι → ℝ) :
+    (∏ i ∈ S, turnFactor (x i)) = turnFactor (∑ i ∈ S, x i)</pre></div>
+<h3 id="cg-38">Point 3.8 · Where the other rows live, and the test for a new space</h3>
+<div class="card" id="c-factors_on_fibres"><h4><code>factors_on_fibres</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · public; no independent review on file; held here for the series (C5) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L462"><code>Patterns/Finite/Algebra.lean</code>, line 462</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem factors_on_fibres {X Y Z : Type*} [Nonempty Z]
+    (r : X → Y) (b : X → Z) :
+    (∃ f : Y → Z, b = f ∘ r) ↔
+    ∀ x y, r x = r y → b x = b y</pre></div>
+<div class="card" id="c-existing_readings_carry_iff"><h4><code>existing_readings_carry_iff</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 4 December 2026, checked (AGREE); not frozen or placed; the exact form of C5 · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 230 (index repository, working copy)</p><pre class="src">theorem existing_readings_carry_iff {H B V : Type*} (R : H → B) (Y : H → V) :
+    ((∃ b : range R → V, Y = b ∘ rangeFactorization R) ↔ Function.FactorsThrough Y R) ∧
+    ((∃ b : B → V, Y = b ∘ R) ↔ Function.FactorsThrough Y R ∧ Nonempty (B → V)) ∧
+    (∀ _hTarget : Nonempty V, (∃ b : B → V, Y = b ∘ R) ↔ Function.FactorsThrough Y R)</pre></div>
+<div class="card" id="c-separating_pair_iff"><h4><code>separating_pair_iff</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 4 December 2026, checked (AGREE); not frozen or placed · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 252 (index repository, working copy)</p><pre class="src">theorem separating_pair_iff {H B V : Type*} (R : H → B) (Y : H → V) :
+    (¬ ∃ b : range R → V, Y = b ∘ rangeFactorization R) ↔
+      ∃ h h&#x27;, R h = R h&#x27; ∧ Y h ≠ Y h&#x27;</pre></div>
+<div class="card" id="c-overlap"><h4><code>overlap</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the type of GEO-X-10, any pairing of two fibres · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 261 (index repository, working copy)</p><pre class="src">noncomputable def overlap {H X E : Type*} [MeasurableSpace X] [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [CompleteSpace E] {A B : X → Type*}
+    (D : Set X) (ν : Measure X) (ca : H → ∀ x, A x) (cb : H → ∀ x, B x)
+    (pair : ∀ x, A x → B x → E) (h : H) : E :=
+  ∫ x in D, pair x (ca h x) (cb h x) ∂ν</pre></div>
+<div class="card" id="c-attribute_by_overlap"><h4><code>attribute_by_overlap</code></h4><p class="gl">theorem · <span class="pill vr">PROVED IN SCRATCH</span> · the draft of 4 December 2026, checked (AGREE); not frozen or placed; correction K3 (drop the unused hypothesis) not yet applied; C7&#x27;s criterion · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 270 (index repository, working copy)</p><pre class="src">theorem attribute_by_overlap {H X V E : Type*} [MeasurableSpace X] [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [CompleteSpace E] {A B : X → Type*}
+    (D : Set X) (ν : Measure X) (ca : H → ∀ x, A x) (cb : H → ∀ x, B x)
+    (pair : ∀ x, A x → B x → E) (Y : H → V)
+    (_hIntegral : ∀ h, IntegrableOn (fun x =&gt; pair x (ca h x) (cb h x)) D ν) :
+    let O</pre></div>
+<div class="card" id="c-combined_rows"><h4><code>combined_rows</code></h4><p class="gl">theorem · <span class="pill tc">GAP</span> · a GAP of the draft: not proved (GAP-2) · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 412 (index repository, working copy)</p><pre class="src">theorem combined_rows (r : CombinedRow) :
+    let d</pre></div>
+<div class="card" id="c-overlap_rows"><h4><code>overlap_rows</code></h4><p class="gl">theorem · <span class="pill tc">GAP</span> · a GAP of the draft: not proved (GAP-3; C7) · <a class="wc" href="../../docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean"><code>docs/attr-standing-waves/codex_draft/AttrStandingWaves.lean</code></a>, line 444 (index repository, working copy)</p><pre class="src">theorem overlap_rows (r : OverlapRow) :
+    let d</pre></div>
+<h3 id="cg-E">The block on established physics</h3>
+<div class="card" id="c-electric_energy_bound"><h4><code>electric_energy_bound</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · public; reviewed (plan/PROOFS.json) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Electric.lean#L192"><code>Patterns/Analysis/Electric.lean</code>, line 192</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem electric_energy_bound (hμ : 0 &lt; μ) (hv : 0 &lt; v) (hL : 0 &lt; L) (x : ModalState μ v L) :
+    Summable (fun n =&gt; |modeJ μ (x.X n) (x.V n)|) ∧
+      (∑&#x27; n, |modeJ μ (x.X n) (x.V n)|) ≤ electricEnergy x / om v L 1 ∧
+      om v L 1 * |electricJ x| ≤ electricEnergy x</pre></div>
+<div class="card" id="c-single_mode_realizable"><h4><code>single_mode_realizable</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · public; reviewed (plan/PROOFS.json) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L137"><code>Patterns/Finite/Algebra.lean</code>, line 137</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem single_mode_realizable (μ ω J I : ℝ) (hm : 0 &lt; μ) (hw : 0 &lt; ω) :
+    (∃ A B : ℝ, modeJ μ ω A B = J ∧ modeE μ ω A B / ω = I) ↔ |J| ≤ I</pre></div>
+</section>
+</main></body></html>

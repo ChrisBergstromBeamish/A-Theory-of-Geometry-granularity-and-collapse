@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Gravitational-Coupling Space (K_G)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --plus:#2f5d8a; --zero:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --plus:#8db6dd; --zero:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --plus:#8db6dd; --zero:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.small{font-size:14.5px;color:var(--ink2)}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px}
+.fig svg{display:block;width:100%;height:auto;color:var(--ink)}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:26%}
+#s5-table th:nth-child(3){width:26%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal;line-height:1.35;padding:1px 7px}
+/* the author's approved summary, carried word for word (Section 1) */
+.approved{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:16px 20px;margin:12px 0 18px}
+.approved .glance-h{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 8px}
+.repl{background:var(--open-bg);border-bottom:1px dashed var(--open);padding:0 2px}
+a.lflag{font:700 10.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;vertical-align:super;text-decoration:none;color:var(--open);margin-left:1px}
+.glance .formula{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:0 0 14px}
+.glance .formula .row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;padding:8px 0}
+.glance .formula .row+.row{border-top:1px dashed var(--line)}
+.glance .formula .flab{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.glance .feq{font:19px/1.5 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+.glance dl.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15.5px;color:var(--ink2)}
+.glance dl.key dt{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;color:var(--ink)}
+.glance dl.key dd{margin:0}
+.glance td.c{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:17px;white-space:nowrap}
+.glance .gpill{display:inline-block;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;margin-bottom:4px}
+.glance .gpill.gfixed{color:var(--fixed);background:var(--fixed-bg)}
+.glance .gpill.gopen{color:var(--open);background:var(--open-bg)}
+.glance ul.gaps{padding-left:20px;margin:0}
+.glance ul.gaps li{margin:0 0 12px}
+.glance .gnote{font-size:15px;color:var(--ink2)}
+.glance h4 .n{display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:13px;margin-right:6px}
+.wrap{overflow-x:auto}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+/* drawing classes of the carried figures */
+#space text,#gallery text,#anim text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.8}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.55;fill:none}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-zero{stroke:var(--zero)}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-zero{fill:var(--zero)} .f-acc{fill:var(--accent)}
+.env{stroke-width:2;fill:none}
+.env-d{stroke-width:1.5;fill:none;stroke-dasharray:4 4;opacity:.6}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.orbit{stroke-width:1.2;fill:none;opacity:.35}
+.mk path{stroke:none}
+/* Figures B and C */
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box3{fill:var(--open-bg);stroke:var(--open);stroke-width:1.2;stroke-dasharray:6 4}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-link.sv-dash{stroke:var(--open);stroke-dasharray:6 5}
+.sv-head{fill:var(--ink2)}
+.sv-head.sv-open{fill:var(--open)}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-mut{fill:var(--muted);font-size:12px}
+.sv-txt.sv-open{fill:var(--open)}
+.sv-floor{stroke:var(--ink2);stroke-width:2.2}
+.sv-body{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.sv-ring{fill:none;stroke:var(--accent);stroke-width:2}
+.sv-arrow{stroke:var(--minus);stroke-width:2.4}
+.sv-arrowd{stroke:var(--open);stroke-width:2;stroke-dasharray:5 4}
+.sv-ahead{fill:var(--minus)}
+.sv-ahead2{fill:var(--open)}
+.sv-tide{fill:none;stroke:var(--plane-line);stroke-width:1.2}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .glance .formula .row{grid-template-columns:1fr;gap:2px}
+  .glance td.c{white-space:normal}
+}
+.quote{font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<section id="s4">
+<h2>4 · The Lean proof chain: the function cards</h2>
+<p>The chain, in order: the Form (4.1) → the standing waves (4.2) → the work balance (4.3) → the tidal reading (4.4) → the ratios between orientations and places, card c1 (4.5, 4.6) → every degree at every energy and the closing (4.7) → the tide, card c3 (4.8) → the exact external reading (4.9) → the fall and the whole outside its class, card c4 (4.10) → the clocks (4.11) → the constants (4.12). The selector, card c5, stands under 4.1. Cards marked "called" exist; cards marked "to come" are this page's own and are not written yet. Each card is short; the Lean statements themselves, copied character for character, are in <a href="#appxC">Appendix C</a>; the long cards c3 and c4 are in <a href="#appxD">Appendix D</a>.</p>
+
+<div class="fn-card called" id="s4-1">
+<h3>4.1 The Form and its wave equation (called)</h3>
+<dl>
+<dt>Lean</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1161"><code>receiver_variation</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1172"><code>receiver_euler</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>; the action <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1156"><code>receiverAction</code></a>.</dd>
+<dt>Inputs</dt><dd>κ, ν, T real; F : ℝ → ℝ continuous; a smooth wave u periodic in θ with period 2π; for the Euler equation κ ≠ 0 and stationarity under every variation δ periodic in θ with δ = 0 at τ = 0 and τ = T.</dd>
+<dt>Output</dt><dd>The first variation −(κ/2π)∫∫(u<sub>ττ</sub> − ν²F(τ)u<sub>θθ</sub>)δu; and u<sub>ττ</sub> = ν²F(τ)u<sub>θθ</sub> at every interior point.</dd>
+<dt>Pseudo code</dt><dd>1 the first variation of a quadratic action (a library call); 2 the boundary term in θ cancels by periodicity; 3 the fundamental lemma gives the equation.</dd>
+</dl>
+</div>
+
+<div class="fn-card" id="card-c5">
+<h3>c5 · <a class="tcl" href="#card-c5"><code>select_form_gc</code></a> <span class="pill tc">TO COME</span> (to state)</h3>
+<dl>
+<dt>Inputs</dt><dd>SEL's K<sub>G</sub> inputs; the general selector <code>select_form(a)</code> of <code>build-particle-overview</code>'s card c2.</dd>
+<dt>Output</dt><dd>The Form of 3.1 (GP2 to GP4) as the selector's output on K<sub>G</sub>, or the alternatives of I-gc G told apart.</dd>
+<dt>Pseudo code</dt><dd>1 call <code>select_form(a)</code> at a = G. That card's derivation comes first.</dd>
+<dt>Test</dt><dd>The alternatives of I-gc G: the difference −ε/32 at r = 1/2, and the term −F<sub>G</sub>′z′/(2F<sub>G</sub>) of a storage coefficient per unit length.</dd>
+<dt>Freeze</dt><dd>No; it is an instance of the general selector and is stated after that card's derivation.</dd>
+</dl>
+</div>
+
+<div class="fn-card called" id="s4-2">
+<h3>4.2 The standing waves (called)</h3>
+<dl>
+<dt>Lean</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Spectra.lean#L244"><code>periodic_spectrum</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>.</dd>
+<dt>Inputs</dt><dd>φ, φ′ : ℝ → ℝ with φ′ the derivative of φ and −ℓφ the derivative of φ′; φ 2π-periodic; ∫<sub>0</sub><sup>2π</sup>φ = 0; φ not everywhere zero.</dd>
+<dt>Output</dt><dd>A positive whole number n with ℓ = n² and φ(x) = φ(0) cos nx + (φ′(0)/n) sin nx for every x.</dd>
+<dt>Pseudo code</dt><dd>1 for ℓ &gt; 0, the classification of solutions of φ″ = −ℓφ; 2 periodicity makes √ℓ a whole number; 3 for ℓ ≤ 0, periodicity and the zero mean leave only the zero wave, against the hypothesis.</dd>
+</dl>
+</div>
+
+<div class="fn-card" id="card-c2">
+<h3>c2 · <a class="tcl" href="#card-c2"><code>receiver_circle_modes_general</code></a> <span class="pill tc">TO COME</span> (to come; (vi) and (vii) held here)</h3>
+<dl>
+<dt>Inputs</dt><dd>κ, ν &gt; 0; F &gt; 0 constant for (i) to (v) and (vii); F(τ) continuous and the same at every point of the circle for (vi); smooth periodic data of zero mean.</dd>
+<dt>Output</dt><dd>(i) to (v), the K<sub>G</sub> instance of <code>object-geometry</code>'s c6 (V = ℝ): the spectrum; every finite sum solves, E = Σ<sub>j</sub>Ω<sub>j</sub>|b<sub>j</sub>|², Q = Σ<sub>j</sub>|b<sub>j</sub>|², with the part F multiplies entered once; each E<sub>j</sub> constant, b<sub>j</sub>(τ) = b<sub>j</sub>e<sup>−iΩ<sub>j</sub>τ</sup>, and (1/2π)∮Σp dz over 2π/Ω<sub>1</sub> is E/Ω<sub>1</sub>; the energy domain (a gap for its derivation); Ω<sub>1</sub>Q ≤ E with equality only on degree one, and the scaling by d. Held here: (vi) z<sub>n</sub>″ + n²ν²F(τ)z<sub>n</sub> = 0 for each coefficient; (vii) the cycle-mean tidal reading of every finite sum at constant F.</dd>
+<dt>Pseudo code</dt><dd>(i) to (v): calls of c6 there; (vi) separation of variables; (vii) the product of the derivatives of two distinct harmonics integrates to zero over the circle.</dd>
+<dt>Test</dt><dd>V = ℝ at constant F gives K<sub>G</sub>'s statements; one mode gives <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L173"><code>cycle_mean</code></a> and <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Numerics.lean#L221"><code>tide_reading</code></a>.</dd>
+<dt>Freeze</dt><dd>(i) to (v) with c6 there; (vi) and (vii) yes, after the derivation.</dd>
+</dl>
+</div>
+
+<div class="fn-card called" id="s4-3">
+<h3>4.3 The work balance (called)</h3>
+<dl>
+<dt>Lean</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1276"><code>receiver_energy_power</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, through <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1205"><code>waveEnergy_hasDerivAt</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>; the energy <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1270"><code>receiverEnergy</code></a>.</dd>
+<dt>Inputs</dt><dd>κ ≠ 0; F with derivative F′ at every s, F and F′ continuous; a smooth wave u, 2π-periodic in θ, solving u<sub>ττ</sub> = ν²F(τ)u<sub>θθ</sub>.</dd>
+<dt>Output</dt><dd>dE<sub>G</sub>/ds = (κν²/2) F′(s) · (1/2π)∫u<sub>θ</sub>² dθ at every s.</dd>
+<dt>Pseudo code</dt><dd>1 write E<sub>G</sub> as the wave energy with coefficient ν²F; 2 differentiate under the integral; 3 the wave equation and an integration by parts cancel every term but F′'s; the boundary products agree by periodicity.</dd>
+</dl>
+</div>
+
+<div class="fn-card called" id="s4-4">
+<h3>4.4 The tidal reading (called)</h3>
+<dl>
+<dt>Lean</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L157"><code>tidal_differential</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span> on <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L152"><code>receiverEnergyAt</code></a> and <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L149"><code>axisQuadratic</code></a>.</dd>
+<dt>Inputs</dt><dd>K, κ, ν, λ, D real; e : Fin 3 → ℝ; T, H real 3 × 3 matrices.</dd>
+<dt>Output</dt><dd>The derivative at t = 0 of E(T + tH) is (κν²λD/2) eᵀHe.</dd>
+<dt>Pseudo code</dt><dd>1 eᵀ(T + tH)e = eᵀTe + t eᵀHe; 2 differentiate the affine function.</dd>
+</dl>
+</div>
+
+<div class="fn-card" id="card-c1">
+<h3>4.5 c1 · <a class="tcl" href="#card-c1"><code>receiver_frequency_ratio_general</code></a> <span class="pill tc">TO COME</span> (to come; pure mathematics)</h3>
+<dl>
+<dt>Inputs</dt><dd>n ≠ 0; ν &gt; 0; λ ∈ ℝ; 𝒯, 𝒯′ real symmetric 3 × 3; e, e′ unit; F = 1 + λeᵀ𝒯e &gt; 0, F′ = 1 + λe′ᵀ𝒯′e′ &gt; 0.</dd>
+<dt>Output</dt><dd>(i) n²ν²F/(n²ν²F′) = F/F′; (ii) it is 1 exactly when λ(eᵀ𝒯e − e′ᵀ𝒯′e′) = 0; (iii) for every rotation R, (Re)ᵀ(R𝒯Rᵀ)(Re) = eᵀ𝒯e, and (−e)ᵀ𝒯(−e) = eᵀ𝒯e.</dd>
+<dt>Pseudo code</dt><dd>1 include <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L149"><code>axisQuadratic</code></a>; 2 the algebra of real numbers; 3 RᵀR = 1 for (iii).</dd>
+<dt>Test</dt><dd>𝒯 = 𝒯′ = χe<sub>ax</sub>e<sub>ax</sub>ᵀ with e at 0 and π/4 and e′ at π/2 gives <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L811"><code>gc_orientation_ratios</code></a> (its docstring then reads "Instance of c1"); λ = 0 gives 1 for every pair (the zero branch of <code class="np">unit_tidal_ratio_iff</code>); 𝒯 = 𝒯(x), 𝒯′ = 𝒯(y), e = e′ gives 3.6.</dd>
+<dt>Freeze</dt><dd>Yes, after its derivation (a1).</dd>
+</dl>
+</div>
+
+<div class="fn-card called" id="s4-6">
+<h3>4.6 The same receiver at places x and y</h3>
+<p style="margin:0">No card of its own: c1 with 𝒯 = 𝒯(x), 𝒯′ = 𝒯(y) and e = e′, by substitution; its premises (DT-5, ONE-RATE) are named in 3.6.</p>
+</div>
+
+<div class="fn-card called" id="s4-7">
+<h3>4.7 Every degree at every energy; the closing (called)</h3>
+<dl>
+<dt>Lean</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L241"><code>R_closing</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/ManualLeaves.lean#L264"><code>local_on_complete</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span> (<code>object-geometry</code>'s row G-i); the scaling is c2 (v).</dd>
+<dt>Inputs</dt><dd>Allowed, Complete, G : X → Prop on any type X; for <code>local_on_complete</code>, a statement Local that holds on every allowed wave.</dd>
+<dt>Output</dt><dd>Complete x ⟺ Allowed x ∧ G x; Local holds on every complete wave.</dd>
+<dt>Pseudo code</dt><dd>1 unfold the closing; 2 apply the statement on allowed waves.</dd>
+</dl>
+</div>
+
+<div class="fn-card" id="card-c3">
+<h3>4.8 c3 · <a class="tcl" href="#card-c3"><code>tide_of_each_observer</code></a> <span class="pill tc">TO COME</span> (to come; general relativity's ground)</h3>
+<dl>
+<dt>Inputs</dt><dd>An arrangement that does not change in time; f &gt; 0 with two continuous derivatives and rulers h with one (Document 6's class); an observer on a platform, or in free motion, at x; probes let go at rest at x and x + ξ.</dd>
+<dt>Output</dt><dd>Each observer's tide: the relative acceleration of the probes on its own clock and rulers, as a linear map of ξ, in terms of f and h.</dd>
+<dt>Pseudo code</dt><dd>1 <code>free_path</code> for each probe; 2 the equation of neighbouring straightest paths of −C²f²dT² + h; 3 each reading in the observer's units by the bridge; 4 GAP. The long card: <a href="#appxD-c3">Appendix D</a>.</dd>
+</dl>
+</div>
+
+<div class="fn-card called" id="s4-9">
+<h3>4.9 The exact external reading</h3>
+<p style="margin:0">No card of its own: <code>attr-amount-of-energy</code> 3.7 (A3.2 share by share), by substitution.</p>
+</div>
+
+<div class="fn-card called" id="s4-10">
+<h3>4.10 The fall (called)</h3>
+<dl>
+<dt>Lean</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>force_on_every_carrier</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/FieldEquations.lean#L1007"><code>free_path</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Motion.lean#L180"><code>free_amount_constant_from_conservation</code></a> <span class="pill fixed">PROVED</span>.</dd>
+<dt>Inputs</dt><dd>Document 6's class; a carrier of energy H ≠ 0 at a place, with any velocity; the observer on the platform there with its holding acceleration a.</dd>
+<dt>Output</dt><dd>The force at zero velocity is −(H/C²)·a; a probe let go at rest relative to the platform has −a; γ·f the same along every free path.</dd>
+<dt>Pseudo code</dt><dd>As Document 6, 3.3 (iv) and 3.5 (ii).</dd>
+</dl>
+</div>
+
+<div class="fn-card" id="card-c4">
+<h3>c4 · <a class="tcl" href="#card-c4"><code>release_of_a_tide_dependent_store</code></a> <span class="pill tc">TO COME</span> (to come; general relativity's ground)</h3>
+<dl>
+<dt>Inputs</dt><dd>Document 6's class; a whole of rest amount μ<sub>b</sub> &gt; 0 carrying a receiver whose energy E<sub>G</sub> follows 3.3 on the whole's own clock, with F<sub>G</sub> = 1 + λ<sub>G</sub>eᵀ𝒯(x(τ))e along its path (c3's tide); A3.1, A3.2, A3.4.</dd>
+<dt>Output</dt><dd>The acceleration of the whole let go at rest on a platform, exactly; its difference from −a; the class on which the difference is zero.</dd>
+<dt>Pseudo code</dt><dd>1 widen <code>free_amount_constant_from_conservation</code> to a carrier whose rest amount changes on its own clock: GAP; 2 <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1276"><code>receiver_energy_power</code></a>; 3 <code>force_on_every_carrier</code> at zero velocity; 4 a second route: the offset of the centre of the odds; 5 against GB2's Δa (HINT). The long card: <a href="#appxD-c4">Appendix D</a>.</dd>
+</dl>
+</div>
+
+<div class="fn-card called" id="s4-11">
+<h3>4.11 The clocks (called)</h3>
+<dl>
+<dt>Lean</dt><dd><code>object-geometry</code>'s c1 (ii) <code>modal_totals_kept</code> (proved in scratch, not frozen); <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Motion.lean#L592"><code>moving_observer_reads</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>.</dd>
+<dt>Inputs</dt><dd>f &gt; 0; the modal data of any internal Form; for a moving receiver its γ.</dd>
+<dt>Output</dt><dd>E′ = f·E, the actions and the degree unchanged; f/γ and γ times every amount for a receiver in motion.</dd>
+<dt>Pseudo code</dt><dd>1 the clock change rescales every frequency by f and leaves every |b<sub>j</sub>| unchanged; 2 <code>moving_observer_reads</code>.</dd>
+</dl>
+</div>
+
+<div class="fn-card called" id="s4-12">
+<h3>4.12 The constants (called)</h3>
+<dl>
+<dt>Lean</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L775"><code>Pilot.Unfixed.Constants.lamG</code></a> and its three partners, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1448"><code>Pilot.Fixes.Constants.lamG_by_candidates</code></a> and its three partners, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1748"><code>Pilot.Needed.Constants.cG_tide</code></a> and its three partners; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L836"><code>gc_frequency_families</code></a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L462"><code>factors_on_fibres</code></a>.</dd>
+<dt>Inputs</dt><dd>The observed values v and the constraints b on file; any point θ that agrees with them.</dd>
+<dt>Output</dt><dd>A partner that agrees and differs in each constant; agreement on the named rows fixes each; each row needed; the two families that keep every frequency.</dd>
+<dt>Pseudo code</dt><dd>1 a shift whose dot product with every row on file is zero (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L151"><code>Pilot.P.Constants.fits_shift</code></a>); 2 a combination of rows equal to the unit vector (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L79"><code>coord_fixed_of_combination</code></a>); 3 a shift whose dot product is zero with every row but one (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Lemmas.lean#L90"><code>row_needed</code></a>).</dd>
+</dl>
+</div>
+
+<p class="small" id="s4-gate"><b>The proof gate (G8).</b> New proofs this page adds: general N = 4 (c1, c3, c4, and c2's parts (vi) and (vii)); specific S = 0; worked examples W = 0; toy calculations T = 0. Card c5 is an instance of the general selector; c2 (i) to (v) are the K<sub>G</sub> instance of <code>object-geometry</code>'s c6, reported there. No number enters a general statement: the tide with one axis and the three angles of <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L811"><code>gc_orientation_ratios</code></a> become an instance of c1. No statement singles out a place.</p>
+</section>
+</main>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function markers(svg) {
+    var defs = el("defs", {}, svg);
+    ["plus", "minus", "zero"].forEach(function (k) {
+      var m = el("marker", {id: svg.id + "-ah-" + k, viewBox: "0 0 10 10", refX: "8", refY: "5",
+        markerWidth: "6", markerHeight: "6", orient: "auto-start-reverse", "class": "mk"}, defs);
+      el("path", {d: "M0 0 L10 5 L0 10 z", "class": "f-" + k}, m);
+    });
+  }
+  /* A closed wave on a circle: radius r0 plus amp times the profile.
+     The angle t is measured from the bottom of the circle, x = cx + r sin t, y = cy + r cos t. */
+  function ring(cx, cy, r0, amp, prof, steps) {
+    var d = "";
+    for (var i = 0; i <= steps; i++) {
+      var t = 2 * Math.PI * i / steps, r = r0 + amp * prof(t);
+      d += (i ? "L" : "M") + (cx + r * Math.sin(t)).toFixed(1) + " " + (cy + r * Math.cos(t)).toFixed(1);
+    }
+    return d + "Z";
+  }
+  /* the 2n still points of cos(n t) or sin(n t) */
+  function zeros(kind, n) {
+    var z = [];
+    for (var k = 0; k < 2 * n; k++) z.push(kind === "sin" ? k * Math.PI / n : (2 * k + 1) * Math.PI / (2 * n));
+    return z;
+  }
+  function profile(kind, n) {
+    return kind === "sin" ? function (t) { return Math.sin(n * t); } : function (t) { return Math.cos(n * t); };
+  }
+  function nodes(g, cx, cy, r0, list, r) {
+    list.forEach(function (t) {
+      el("circle", {cx: (cx + r0 * Math.sin(t)).toFixed(1), cy: (cy + r0 * Math.cos(t)).toFixed(1), r: r, "class": "node"}, g);
+    });
+  }
+
+  /* The space figure: the wave n = 2 on the circle, with a node at the place. */
+  var sp = document.getElementById("space");
+  markers(sp);
+  document.getElementById("space-e").setAttribute("marker-end", "url(#space-ah-minus)");
+  document.getElementById("space-theta").setAttribute("marker-end", "url(#space-ah-zero)");
+  var sw = document.getElementById("space-wave");
+  el("path", {d: ring(330, 160, 70, 11, profile("sin", 2), 120), "class": "wave"}, sw);
+  el("path", {d: ring(330, 160, 70, -11, profile("sin", 2), 120), "class": "wave-d"}, sw);
+  nodes(sw, 330, 160, 70, zeros("sin", 2), 3.5);
+
+  /* The gallery: n = 1, 2, 3 by the two shapes, and the first shape along the tide. */
+  var COLS = [
+    {title: "Shape 1: cos nθ", sub: "across the tide · F = 1", kind: "cos", F: 1},
+    {title: "Shape 2: sin nθ", sub: "across the tide · F = 1", kind: "sin", F: 1},
+    {title: "Shape 1, along the tide", sub: "F = 2: circle ÷ √2, swing × √2", kind: "cos", F: 2}
+  ];
+  var g = document.getElementById("gallery");
+  var cxs = [210, 430, 650], R0 = 40, A = 9;
+  COLS.forEach(function (c, j) {
+    el("text", {x: cxs[j], y: 24, "text-anchor": "middle", "class": "t-h"}, g).textContent = c.title;
+    el("text", {x: cxs[j], y: 43, "text-anchor": "middle", "class": "t-s"}, g).textContent = c.sub;
+  });
+  for (var n = 1; n <= 3; n++) {
+    var y = 125 + (n - 1) * 120;
+    el("text", {x: 14, y: y - 2, "class": "t-h"}, g).textContent = "n = " + n;
+    el("text", {x: 14, y: y + 15, "class": "t-s"}, g).textContent = (2 * n) + " still points";
+    COLS.forEach(function (c, j) {
+      var r = R0 / Math.sqrt(c.F), pr = profile(c.kind, n);
+      el("circle", {cx: cxs[j], cy: y, r: r.toFixed(1), "class": "ax"}, g);
+      el("path", {d: ring(cxs[j], y, r, A, pr, 120), "class": "env s-plus"}, g);
+      el("path", {d: ring(cxs[j], y, r, -A, pr, 120), "class": "env-d s-plus"}, g);
+      nodes(g, cxs[j], y, r, zeros(c.kind, n), 3);
+    });
+  }
+
+  /* The animation: the first shape on three held receivers, turned against the tide. */
+  var a = document.getElementById("anim");
+  markers(a);
+  var PANELS = [
+    {F: 1, ang: 90, lab: "across the tide", sub: "α = 90°, F = 1, ω × 1", lx: 8, ly: -36},
+    {F: 1.5, ang: 45, lab: "at 45°", sub: "α = 45°, F = 1.5, ω × 1.22", lx: 32, ly: -30},
+    {F: 2, ang: 0, lab: "along the tide", sub: "α = 0°, F = 2, ω × 1.41", lx: 38, ly: -8}
+  ];
+  var PCX = [140, 380, 620], PCY = 118, PR = 64, PA = 12, AXY = 250, EL = 40;
+  var ropes = [], envs = [], nodeGs = [];
+  PANELS.forEach(function (p, j) {
+    var cx = PCX[j], r = PR / Math.sqrt(p.F), rad = p.ang * Math.PI / 180;
+    p.r = r;
+    el("circle", {cx: cx, cy: PCY, r: r.toFixed(1), "class": "ax"}, a);
+    envs.push([el("path", {"class": "orbit s-plus"}, a), el("path", {"class": "orbit s-plus"}, a)]);
+    ropes.push(el("path", {"class": "rope s-plus"}, a));
+    nodeGs.push(el("g", {}, a));
+    el("line", {x1: cx - 58, y1: AXY, x2: cx + 58, y2: AXY, "class": "s-zero", "stroke-width": "1.6", "stroke-dasharray": "7 5"}, a);
+    el("line", {x1: cx, y1: AXY, x2: (cx + EL * Math.cos(rad)).toFixed(1), y2: (AXY - EL * Math.sin(rad)).toFixed(1),
+      "class": "s-minus", "stroke-width": "2.2", "marker-end": "url(#anim-ah-minus)"}, a);
+    el("text", {x: cx + p.lx, y: AXY + p.ly, "class": "t-h", "font-style": "italic"}, a).textContent = "e";
+    el("text", {x: cx, y: 284, "text-anchor": "middle", "class": "t-h"}, a).textContent = p.lab;
+    el("text", {x: cx, y: 302, "text-anchor": "middle", "class": "t-l"}, a).textContent = p.sub;
+  });
+  var leg = el("text", {x: 380, y: 324, "text-anchor": "middle", "class": "t-s"}, a);
+  el("tspan", {}, leg).textContent = "arrow: the marked direction e · dashed line: the tide's axis · drawn at λ";
+  el("tspan", {"font-size": "9", dy: "3"}, leg).textContent = "G";
+  el("tspan", {dy: "-3"}, leg).textContent = "χ = 1";
+
+  var N = 1, th = 0, playing = true, last = null;
+  function orbits() {
+    PANELS.forEach(function (p, j) {
+      var pr = profile("cos", N);
+      envs[j][0].setAttribute("d", ring(PCX[j], PCY, p.r, PA, pr, 120));
+      envs[j][1].setAttribute("d", ring(PCX[j], PCY, p.r, -PA, pr, 120));
+      while (nodeGs[j].firstChild) nodeGs[j].removeChild(nodeGs[j].firstChild);
+      nodes(nodeGs[j], PCX[j], PCY, p.r, zeros("cos", N), 3);
+    });
+  }
+  function draw() {
+    PANELS.forEach(function (p, j) {
+      var s = Math.cos(th * Math.sqrt(p.F));
+      ropes[j].setAttribute("d", ring(PCX[j], PCY, p.r, PA * s, profile("cos", N), 120));
+    });
+  }
+  function frame(t) {
+    if (last !== null && playing) th += N * 1.5 * Math.min(0.05, (t - last) / 1000);
+    last = t;
+    draw();
+    requestAnimationFrame(frame);
+  }
+  var playBtn = document.getElementById("play");
+  function setPlaying(p) { playing = p; playBtn.textContent = p ? "Pause" : "Play"; playBtn.setAttribute("aria-pressed", p ? "false" : "true"); }
+  playBtn.addEventListener("click", function () { setPlaying(!playing); });
+  Array.prototype.forEach.call(document.querySelectorAll(".controls button[data-n]"), function (b) {
+    b.addEventListener("click", function () {
+      N = +b.getAttribute("data-n");
+      Array.prototype.forEach.call(document.querySelectorAll(".controls button[data-n]"), function (o) {
+        o.setAttribute("aria-pressed", o === b ? "true" : "false");
+      });
+      orbits(); draw();
+    });
+  });
+  try { if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false); } catch (e) {}
+  th = 0.6;
+  orbits(); draw();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body></html>

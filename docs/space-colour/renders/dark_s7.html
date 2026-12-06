@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Colour Space (K_C)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --plus:#2f5d8a; --zero:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --plus:#8db6dd; --zero:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --plus:#8db6dd; --zero:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{overflow-x:auto}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.pl{background:var(--fixed-bg);color:var(--fixed);border:1px dashed var(--fixed)}
+.pill.sc{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.small{font-size:14.5px;color:var(--ink2)}
+.quote{font-style:italic}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:7%}
+#s5-table th:nth-child(2){width:33%}
+#s5-table th:nth-child(3){width:20%}
+#s5-table code{font-size:12px}
+/* the author's approved prose, carried word for word */
+.approved{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:16px 20px;margin:12px 0 18px}
+.approved .src-lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 8px}
+.approved h4{color:var(--accent)}
+.lmark{font:700 10.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--open);background:var(--open-bg);border:1px solid var(--open);border-radius:3px;padding:1px 4px;margin-left:3px;text-decoration:none;vertical-align:2px}
+.repl{border-bottom:2px dotted var(--open)}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:0 0 14px}
+.formula .row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;padding:6px 0}
+.formula .row+.row{border-top:1px dashed var(--line)}
+.formula .flab{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.formula .feq{font:19px/1.5 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 12px;font-size:15.5px;color:var(--ink2)}
+dl.key dt{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;color:var(--ink)}
+dl.key dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+.pillo{display:inline-block;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;margin-bottom:4px;color:var(--open);background:var(--open-bg)}
+td.c{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:17px;white-space:nowrap}
+ul.gaps{padding-left:20px;margin:0}
+ul.gaps li{margin:0 0 12px}
+/* drawing classes (the carried pictures, as the summary draws them) */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.8}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.55;fill:none}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-zero{stroke:var(--zero)}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-zero{fill:var(--zero)} .f-acc{fill:var(--accent)}
+.env{stroke-width:2.4;fill:none}
+.env-d{stroke-width:1.5;fill:none;stroke-dasharray:4 4;opacity:.6}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.o35{opacity:.35}
+.mk path{stroke:none}
+.ribbon{stroke:var(--muted);stroke-width:.9;fill:none;opacity:.35}
+.loop{stroke:var(--muted);stroke-width:1.3;fill:none;opacity:.75}
+.rung{stroke:var(--muted);stroke-width:1;opacity:.28}
+.tick{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.mbar{fill:var(--plane);stroke:var(--plane-line);stroke-width:1}
+/* drawing classes (the new pictures) */
+.sv-axis{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.sv-cone{fill:var(--accent-soft);stroke:none}
+.sv-edge{stroke:var(--accent);stroke-width:2.4}
+.sv-dot{fill:var(--accent)}
+.sv-dot2{fill:var(--minus)}
+.sv-dotz{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.sv-grey{fill:var(--plane-line)}
+.sv-greyline{stroke:var(--plane-line);stroke-width:1.4;stroke-dasharray:4 4}
+.sv-bar{fill:var(--accent);opacity:.85}
+.sv-bar2{fill:var(--minus);opacity:.85}
+.sv-base{stroke:var(--ink2);stroke-width:1.2}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-mut{fill:var(--muted)}
+.sv-b{font-weight:700}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .formula .row{grid-template-columns:1fr;gap:2px}
+  td.c{white-space:normal}
+}
+</style>
+</head>
+<body>
+<main>
+<section id="s7">
+<h2>7. Everything else</h2>
+
+<h3 id="s7-1">7.1 The derivation in outline, with its carriers</h3>
+<ol>
+<li>From A2, colour has a space K<sub>C</sub>; its Form is chosen by constraints (The author (2 December 2026): “Yes, we chose it using a consraint based approach. If we need it, we can ask Codex for the selctor which is the logic we used.”). The selector over every real loop: <code class="np">select_form_colour</code>; the inventory of the forward maps: DERIVE-COLOUR-C6 Step 1. Result: C0 is sufficient, not unique (3.1). The author (30 November 2026): “We don't get to make this decision. It's what the math and observations tell us.”</li>
+<li>On C0, the variation gives the equation of motion (3.1 (i)); the twist gives the half-odd spectrum (3.2).</li>
+<li>The energy splits by direction; the reading is their difference over ν; the cone (3.3, card c1).</li>
+<li>The power laws give what is kept (3.4); the fibre gives the free number of lines (3.6, card c3); the reflection reverses the reading (3.7).</li>
+<li>The cycles' actions and their closings on the standing-wave axiom (3.8 (i), (ii)); the lattice of closed cycles (card c6 (ii)); on READ-TURN the one turn and its closing under every reading of one trip (3.8 (iv); card c6 (iii) to state).</li>
+<li>The domains (3.9); the constants and their rows (3.10, card c4); the clock rate (3.11, the instance of <code>object-geometry</code> c1 (ii)).</li>
+<li>The cited account for gravity (3.12) and the decision with the exchanges (3.13) add no statement of their own.</li>
+</ol>
+<p>Each step's mathematics is general over its class (every value of the constants, every finite set of lines or every finite-energy family, every half-shift where stated). The derivation of c6 is <a class="wc" href="derive/DERIVE-COLOUR-C6.md">DERIVE-COLOUR-C6</a>, checked by <a class="wc" href="reviews/CHECK-COLOUR-C6.md">CHECK-COLOUR-C6</a> and fixed; the drafts of c1, c3, c4 and their check: <a class="wc" href="../general-batch-2/reviews/CHECK-DRAFT-GENERAL-BATCH-2.md">CHECK-DRAFT-GENERAL-BATCH-2</a>. The specification: <a class="wc" href="SPEC.md">SPEC</a>.</p>
+
+<h3 id="s7-2">7.2 Common specific cases, each solved by a general result</h3>
+<ul class="plain">
+<li>The twisted loop's and the periodic loop's targets (<a class="wc" href="../../docs/space-colour/derive/scripts/fix/DeriveColourC6.lean"><code>twisted_targets</code></a>, <a class="wc" href="../../docs/space-colour/derive/scripts/fix/DeriveColourC6.lean"><code>periodic_targets</code></a>): <code>select_form_colour</code> (i) at ε = ½ and 0.</li>
+<li>The occupied zero failing alone on TRIP-SIGN (<a class="wc" href="../../docs/space-colour/derive/scripts/fix/DeriveColourC6.lean"><code>twisted_zero_fails</code></a>): (ii) at ε = ½, the content of <code class="np">circuit_closing_excludes_zero</code>.</li>
+<li>The two loops being two Forms (<a class="wc" href="../../docs/space-colour/derive/scripts/fix/DeriveColourC6.lean"><code>twisted_ne_periodic</code></a>): (iii) at 0 and ½.</li>
+<li>The twisted loop's lattice of closed cycles: <code>closed_cycle_lattice_loop</code> at ε = ½ (3.8 (iii)).</li>
+<li>Three resolved harmonics, k harmonics, k lines (<code class="np">three_harmonics</code>, <code class="np">k_harmonics</code>, <code class="np">k_line_wave</code>): <code>line_count_iff</code> at one boundary reading.</li>
+<li>The lowest band's readings (<code class="np">lowest_band_readings</code>): <code>colour_cycle_actions</code> on one band.</li>
+<li>The numbers of a cone at ν = 2 (<code class="np">colour_examples</code>): <code>colour_cone</code>.</li>
+<li>A band pair being its own reflection (<code class="np">self_conjugate_pair</code>, <code class="np">neutral_pair_symmetric</code>): <code>reflection</code>.</li>
+<li>The electric and colour joint closing at the unit 1 (<code class="np">electric_colour_joint_only</code>): <code>attr-standing-waves</code> C3.</li>
+<li>The colour constants' Pilot statements: <code>fits_shift</code> and <code>space-charge</code> c5 for each constant and each row.</li>
+<li>The clock registration on one line or a finite band set (<code class="np">clock_registration</code>, <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>clock_registration_finite</code></a>): <code>object-geometry</code> c1 (ii).</li>
+<li>C0's exchange numbers: Step 7's statement on every colour Form of 𝔔<sub>iso</sub> with the approved row, with g = 2 on every level.</li>
+</ul>
+<p>Worked examples: none on this page (W = 0). The author (3 December 2026): “My expectation is we will ONLY include specific toy calculations of worked examples once the thoery is completed.” The construction page's two sources and its three-line preparation wait for his yes by name. Toy calculations: none (T = 0).</p>
+
+<h3 id="s7-3">7.3 What is not yet understood</h3>
+<p>The list, each item with its premise, what the mathematics gives with it and without it, and its holder, is <a href="#p3-14">3.14</a>. The open-proofs list is <a class="wc" href="OPEN_PROOFS.json"><code>OPEN_PROOFS.json</code></a>.</p>
+
+<h3 id="s7-4">7.4 What this page needs of the three objects</h3>
+<p>Written down, not derived; the file is <a class="wc" href="OBJECT_PROPERTIES.json"><code>OBJECT_PROPERTIES.json</code></a>.</p>
+<ul class="plain">
+<li><b>The Collapse.</b> It keeps the totals of the readings in every collapse (DERIVED from the conservation axiom: <code class="np">collapse_keeps_of_conservation</code>; central insight 6). Between collapses no drive acts on a colour wave (ROLLS-OCCUR, <span class="label">UNTRACED</span>). Which colour reading it keeps as the attribute: not yet understood. It gives a lone third zero odds where the third fails its own electric whole turn (<code>force-strong-overlap</code> S-1, on D-SPACE). A decay rate for CL3 needs the Collapse of the colour space: not yet understood. How the Collapse works is out of scope (registry 2.1).</li>
+<li><b>Granularity.</b> The standing-wave axiom on K<sub>C</sub>: the closings of 3.8 in the one unit ħ (central insight 5). Which closed cycle is the turn and what one trip is: not yet understood. The admission G<sub>C</sub> of complete packets (K-C.3): not yet understood; the author (16 November 2026): “The stability comes from the small amount of admissable possibilities that are passed from granularity to collapse.” Whether every physical wave is a finite sum of modes (DT-3): not yet understood. Which waves make their own trips (TRIP-DOMAIN): not yet understood.</li>
+<li><b>The Geometry.</b> K<sub>C</sub> just is (registry 1.2). Its Form: selected, sufficient and not unique. The angle between K<sub>C</sub> and any other space: not yet defined. τ<sub>C</sub>'s identification: missing. The mark: a chart as FREEZE-GEO-DEFS reads it. The constants: not fixed, each with its named measurement.</li>
+</ul>
+
+<h3 id="s7-5">7.5 The premise table and the law list</h3>
+<div class="wrap"><table>
+<tr><th>Premise</th><th>Label</th><th>Where used</th></tr>
+<tr><td>A2, one internal space per attribute</td><td>AXIOM; colour just is (registry 1.2); one space per attribute is the author's named assumption (GEO-X-2)</td><td>everywhere</td></tr>
+<tr><td>The standing-wave axiom (TRIP-PHASE, ROUTE-TURN, EXIST-READING)</td><td>AXIOM (the author's "yes", 2 December 2026)</td><td>3.8, 3.9</td></tr>
+<tr><td>ANCHOR-EXT</td><td>OBSERVED</td><td>3.8</td></tr>
+<tr><td>One unit s = ħ</td><td>FIXED on file (K-C.4, K-X.2, AN-1); ħ OBSERVED, used as the anchor (registry 3.1)</td><td>3.8, 3.10</td></tr>
+<tr><td>CC-P01, CC-P02 (C0)</td><td>UNTRACED, selected; sufficient, not unique (3.1)</td><td>every statement on C0</td></tr>
+<tr><td>QUAD (the class 𝔔); 𝔔<sub>iso</sub></td><td>UNTRACED; DEFINITION</td><td>3.8 (iv), 3.13</td></tr>
+<tr><td>The variation of the action as physics</td><td>IMPORT</td><td>3.1, the readings' names</td></tr>
+<tr><td>DEF C-1 (colour by CL1 to CL5)</td><td>DEFINITION; each CL<sub>i</sub> OBSERVED through a model labelled IMPORT</td><td>3.5</td></tr>
+<tr><td>SEL-Q.generic's colour row; the bound and the reversal as targets</td><td>EXPLANATION (method); the selector logic, HINT</td><td>3.1</td></tr>
+<tr><td>READ-TURN</td><td>UNTRACED</td><td>3.8 (iv)</td></tr>
+<tr><td>TRIP-SIGN, TRIP-CLOSED</td><td>UNTRACED</td><td>3.8</td></tr>
+<tr><td>D-SPACE, D-JOINT</td><td>DEFINITION; which is physical not yet understood</td><td>3.1 (iii), 3.9</td></tr>
+<tr><td>PRODUCT-RETURN; SHARES for colour</td><td>UNTRACED</td><td>3.9</td></tr>
+<tr><td>A3 items 1, 2, 5</td><td>AXIOM</td><td>3.4, 3.11, 3.12</td></tr>
+<tr><td>ROLLS-OCCUR (no drive between collapses)</td><td>UNTRACED</td><td>3.4</td></tr>
+<tr><td>DT-5 (dτ<sub>C</sub> = f dt)</td><td>UNTRACED</td><td>3.11</td></tr>
+<tr><td>AS-P11 (𝒫 is the physical reversal)</td><td>UNTRACED</td><td>3.7</td></tr>
+<tr><td>The share charges 2/3, −1/3 (SA-8); Q-READ, OPL-0107; SIGNED-B</td><td>OBSERVED with IMPORT contents, IMPORT; UNTRACED; IMPORT</td><td>3.9</td></tr>
+<tr><td>The forward equations of the constants</td><td>UNTRACED</td><td>3.10</td></tr>
+<tr><td>The approved colour row</td><td>HINT; its values UNTRACED</td><td>3.13</td></tr>
+<tr><td>The C-loop premise for separated wholes</td><td>UNTRACED</td><td>3.12</td></tr>
+<tr><td>The comparison theory (SU(3), three colours, eight carriers, its rate equations, the antisymmetry of like constituents)</td><td>IMPORT, comparison only</td><td>E1 to E3, 3.13</td></tr>
+</table></div>
+<p><b>The law list.</b> The standing-wave axiom (AXIOM, the author's). READ-TURN, TRIP-SIGN, TRIP-CLOSED (UNTRACED; for the author's review; every result on them says so). QUAD, CC-P01, CC-P02 (UNTRACED; already listed). The stationary action as physics (IMPORT). The conservation of a turn's reading under free evolution (DERIVED, mathematics on the Form). The comparison theory's laws (IMPORT; comparison only; nothing rests on them). <b>Unreviewed laws and imports the results rest on:</b> READ-TURN, TRIP-SIGN, TRIP-CLOSED, QUAD, CC-P01, CC-P02, the variation as physics, PRODUCT-RETURN, SHARES, ROLLS-OCCUR, DT-5, AS-P11, each where named.</p>
+
+<h3 id="s7-6">7.6 The earlier pages: what they said, and what today's carriers give</h3>
+<p>The published summary is carried in Section 1 as the author's approved prose. Each listed sentence stays as it is; here is what today's carriers give. Nothing published changes on this page.</p>
+<ul class="plain">
+<li id="L1"><b>L1.</b> The summary's <span class="wl">"It's orthogonal to space and time, and all other internal dimensions."</span> and <span class="wl">"It's orthogonal to space and time, and to all the other internal dimensions"</span> (its §2), and the caption's <span class="wl">"as a loop at right angles to them; time and the other internal dimensions are further directions, also at right angles"</span>: replaced by the standing exception; the angle between two spaces is not yet defined (3.1 (v)). The caption's clause is a third place, found in this build.</li>
+<li id="L2"><b>L2.</b> "The loop gives no whole steps …" and "with no whole steps": true of the Form alone; on the standing-wave axiom the reading of the cycle that is colour's turn lies on its lattice (3.8): stronger than the summary.</li>
+<li id="L3"><b>L3.</b> "why this reading is the colour charge" and "Taking this reading as the colour charge is premise CC-P04": now the author's definition by five characteristics, all not yet shown (3.5).</li>
+<li id="L4"><b>L4.</b> "These are premises CC-P01 and CC-P02 UNTRACED: the document selects them.": the selector is now written: sufficient, not unique (3.1 (ii) to (iv)).</li>
+<li id="L5"><b>L5.</b> "The comparison G<sub>C</sub> … is not yet constructed": on the axiom the admission is the cycle's lattice; open are the cycle (n1) and the domain (n4). "J = hI cos ϑ" holds on the common phase only (3.8 (ii)).</li>
+<li id="L6"><b>L6.</b> The constants: s = ħ is fixed by the axiom's unit (K-C.4): stronger than the summary's table, which lists three constants.</li>
+<li id="L7"><b>L7.</b> "No particle in the list has a measured colour reading …": stays; the patterns are <code>pattern-colour</code>'s.</li>
+<li id="L8"><b>L8.</b> Words. The summary's note uses <span class="wl">"count" twice ("the count of three", "it counts no colour")</span>; kept as the author's approved prose. The construction page's words, one by one, as the SPEC lists them: <span class="wl">"record" 26, "flux" 9, "field" as a thing (of 39 hits), "count" for energy (of 27), "mass" 3, "frame" 4, "horizon" 1, "pull" 2, "rule" 7, "fit" 5</span>; that page is not carried here.</li>
+<li id="L9"><b>L9.</b> The construction page's s<sub>C</sub> and J<sub>*</sub> as units: one unit s = ħ; J<sub>*</sub> is a preparation's normalization, not a unit (SPEC a2).</li>
+</ul>
+<p><b>The construction page</b> ("Color Charge from a Wave on an Oriented Internal Loop", a secondary document, moved). Where it said more or less than today's carriers: its §9 (the wave and its balance laws) is carried by 3.1 to 3.4 at the Lean's strength; its finite exchange test is a worked example (waits for the author's yes). Its §10 (two sources and their comparison) and §13 (a thirds decomposition of one preparation) are worked examples (d2). Its §§11 to 13 (the proton, whole readings, thirds) belong to <code>pattern-colour</code>, <code>quark-attributes</code> and <code>geometry-baryon-constraints</code>. Its §14: complete cancellation is <code class="np">complete_cancellation</code> (3.12); its separation question is answered on file by <code>unify-strong</code> A.5 (zero free separation work for separately prepared wholes), where the page said only that no separation-dependent energy was supplied; its "F<sub>r</sub> = −∂<sub>r</sub>U" is a gradient of a pair energy (IMPORT), and a force here is the offset of the Collapse's odds (central insight 4). Its "proposed colour identification is uncalibrated" is now the one unit s = ħ (L9).</p>
+
+<h3 id="s7-7">7.7 The proof gate</h3>
+<p>G1 to G10 for this document's statements, from the SPEC and the derivation: new proofs held here, general: c6 (i) and (ii) (placed), c1, c3, c4 (drafted), c6 (iii) (to state), and c2 (conditional): N = 6 without c2, 7 with it; specific proofs S = 0; worked examples W = 0; toy calculations T = 0. The instances are one sentence each (7.2). No statement uses an approximation (G3), and none singles out a place (G4). Every number on the page is produced by the mathematics (½, 2π, 4π, the dimensions), a label, or a constant fixed by definition; no colour constant has a value on file.</p>
+
+<h3 id="s7-8">7.8 Secondary documents, and the line to the neighbours</h3>
+<p>Secondary documents: the construction page, moved (above); SEL-Q.generic's colour row beside c6; the claims page, superseded by Section 5; the older six-coordinate sphere and the 26-dimension colour rows as hints only (the author, 2 December 2026: “We'll treat the 26D version as an earlier version which might provide hints.”); DEF Part 2. The line to <a class="wc" href="../pattern-colour/SPEC.md"><code>pattern-colour</code></a>: a statement over the waves of K<sub>C</sub> is this page's; one that names a particle, a listing row or a measured value is <code>pattern-colour</code>'s. <a class="wc" href="../quark-attributes/SPEC.md"><code>quark-attributes</code></a>: three shares per baryon (2.5). <a class="wc" href="../unify-strong/SPEC.md"><code>unify-strong</code></a>: the lone third (A.4), zero free separation work (A.5), the overlap (S-3, a5). <a class="wc" href="../attr-standing-waves/SPEC.md"><code>attr-standing-waves</code></a>: the axiom (3.1, 3.3), the domains (3.7), the test of 3.8. <a class="wc" href="../attr-antiparticle/SPEC.md"><code>attr-antiparticle</code></a>: the reversal (3.1). <a class="wc" href="../geometry-baryon-constraints/SPEC.md"><code>geometry-baryon-constraints</code></a>: the colour loop's room. <a class="wc" href="../build-particle-overview/SPEC.md"><code>build-particle-overview</code></a>: the selector and the complete-packet comparison (c2, c3). <a class="wc" href="../lib-anchors/SPEC.md"><code>lib-anchors</code></a>: the joint register.</p>
+
+<h3 id="s7-9">7.9 Set aside by the author</h3>
+<ul class="plain">
+<li>The Collapse's workings (registry 2.1): the event map of K<sub>C</sub> leaves; the totals kept and the odds stay.</li>
+<li>Worked examples, until the theory is complete (7.2).</li>
+<li>The 26-dimension version: hints only.</li>
+<li>The basis of the seven spaces: the author (1 December 2026): “after we finish, we can investigate a change of basis set”.</li>
+</ul>
+</section>
+</main><script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function markers(svg) {
+    var defs = el("defs", {}, svg);
+    ["plus", "minus", "zero"].forEach(function (k) {
+      var m = el("marker", {id: svg.id + "-ah-" + k, viewBox: "0 0 10 10", refX: "8", refY: "5",
+        markerWidth: "6", markerHeight: "6", orient: "auto-start-reverse", "class": "mk"}, defs);
+      el("path", {d: "M0 0 L10 5 L0 10 z", "class": "f-" + k}, m);
+    });
+  }
+  function icon(svg, kind, cx, cy, r) {
+    var mk = "url(#" + svg.id + "-ah-" + kind + ")";
+    if (kind === "plus") {
+      el("circle", {cx: cx, cy: cy, r: r, fill: "none", "class": "s-plus o35", "stroke-width": "1.6"}, svg);
+      el("path", {d: "M" + (cx + r) + " " + cy + " A" + r + " " + r + " 0 1 0 " + cx + " " + (cy + r),
+        fill: "none", "class": "s-plus", "stroke-width": "2", "marker-end": mk}, svg);
+    } else if (kind === "minus") {
+      el("circle", {cx: cx, cy: cy, r: r, fill: "none", "class": "s-minus o35", "stroke-width": "1.6"}, svg);
+      el("path", {d: "M" + (cx + r) + " " + cy + " A" + r + " " + r + " 0 1 1 " + cx + " " + (cy - r),
+        fill: "none", "class": "s-minus", "stroke-width": "2", "marker-end": mk}, svg);
+    } else {
+      var c = Math.cos(0.35), s = Math.sin(0.35);
+      el("path", {d: "M" + (cx + r * c) + " " + (cy - r * s) + " A" + r + " " + r + " 0 0 0 " + (cx - r * c) + " " + (cy - r * s),
+        fill: "none", "class": "s-zero", "stroke-width": "2", "marker-end": mk}, svg);
+      el("path", {d: "M" + (cx - r * c) + " " + (cy + r * s) + " A" + r + " " + r + " 0 0 0 " + (cx + r * c) + " " + (cy + r * s),
+        fill: "none", "class": "s-zero", "stroke-width": "2", "marker-end": mk}, svg);
+    }
+  }
+  function sub(t, main, low, rest) {
+    t.appendChild(document.createTextNode(main));
+    el("tspan", {"font-size": "9", dy: "3"}, t).textContent = low;
+    el("tspan", {dy: "-3"}, t).textContent = rest;
+    return t;
+  }
+  /* The loop seen face on, the mark at the top, theta increasing counterclockwise on the page.
+     The line of values is drawn radially (outward = positive) except in a short arc centred on the mark,
+     where it turns over through a drawn depth direction: the one twist. A value at theta is drawn with the
+     chart of [TW, 2pi + TW); each further circuit reverses its sign, w(theta + 2pi) = -w(theta). */
+  var ED = [0.62, -0.26], TW = 0.5;
+  function base(cx, cy, R, th) { return [cx - R * Math.sin(th), cy - R * Math.cos(th)]; }
+  function fibre(th) {
+    var er = [-Math.sin(th), -Math.cos(th)], al = 0, e = 2 * Math.PI - TW;
+    if (th > e) { var u = (th - e) / (2 * TW); al = Math.PI * u * u * (3 - 2 * u); }
+    return [Math.cos(al) * er[0] + Math.sin(al) * ED[0], Math.cos(al) * er[1] + Math.sin(al) * ED[1]];
+  }
+  function pt(cx, cy, R, th, s) {
+    var k = Math.floor((th - TW) / (2 * Math.PI)), t = th - 2 * Math.PI * k, sg = (k % 2 === 0) ? 1 : -1;
+    var b = base(cx, cy, R, t), n = fibre(t);
+    return [b[0] + sg * s * n[0], b[1] + sg * s * n[1]];
+  }
+  function curve(cx, cy, R, th0, th1, sfn, steps) {
+    var d = "";
+    for (var i = 0; i <= steps; i++) {
+      var th = th0 + (th1 - th0) * i / steps, p = pt(cx, cy, R, th, sfn(th));
+      d += (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1);
+    }
+    return d;
+  }
+  var C0 = TW, C1 = 2 * Math.PI + TW;
+  function ribbon(svg, cx, cy, R, W, rungs, loopCls) {
+    var k, th, p, q;
+    for (k = 0; k < rungs; k++) {
+      th = C0 + (2 * Math.PI - 2 * TW) * (k + 0.5) / rungs;
+      p = pt(cx, cy, R, th, -W); q = pt(cx, cy, R, th, W);
+      el("line", {x1: p[0].toFixed(1), y1: p[1].toFixed(1), x2: q[0].toFixed(1), y2: q[1].toFixed(1), "class": "rung"}, svg);
+    }
+    for (k = 0; k <= 6; k++) {
+      th = 2 * Math.PI - TW + 2 * TW * k / 6;
+      p = pt(cx, cy, R, th, -W); q = pt(cx, cy, R, th, W);
+      el("line", {x1: p[0].toFixed(1), y1: p[1].toFixed(1), x2: q[0].toFixed(1), y2: q[1].toFixed(1), "class": "rung", style: "opacity:.5"}, svg);
+    }
+    el("path", {d: curve(cx, cy, R, C0, C0 + 4 * Math.PI, function () { return W; }, 480), "class": "ribbon"}, svg);
+    el("circle", {cx: cx, cy: cy, r: R, "class": loopCls}, svg);
+    var m = base(cx, cy, R, 0);
+    el("line", {x1: m[0], y1: m[1] - 5, x2: m[0], y2: m[1] + 5, "class": "tick"}, svg);
+  }
+  function dirArrow(svg, kind, cx, cy, Ra, t0, t1) {
+    var mk = "url(#" + svg.id + "-ah-" + kind + ")", d = "";
+    var a0 = kind === "minus" ? t1 : t0, a1 = kind === "minus" ? t0 : t1;
+    for (var i = 0; i <= 24; i++) {
+      var b = base(cx, cy, Ra, a0 + (a1 - a0) * i / 24);
+      d += (i ? "L" : "M") + b[0].toFixed(1) + " " + b[1].toFixed(1);
+    }
+    el("path", {d: d, fill: "none", "class": "s-" + kind, "stroke-width": "1.8", "marker-end": mk}, svg);
+  }
+  var COLS = [
+    {kind: "plus", title: "Running the marked way", q: " > 0"},
+    {kind: "minus", title: "Running the other way", q: " < 0"},
+    {kind: "zero", title: "Standing: equal both ways", q: " = 0"}
+  ];
+
+  var sg = document.getElementById("space-loop");
+  if (sg) {
+    markers(sg);
+    var SCX = 330, SCY = 142, SR = 78, SW = 24, SA = 20;
+    ribbon(sg, SCX, SCY, SR, SW, 22, "dim");
+    el("path", {d: curve(SCX, SCY, SR, C0, C1, function (t) { return -SA * Math.cos(t / 2); }, 240), "class": "wave-d"}, sg);
+    el("path", {d: curve(SCX, SCY, SR, C0, C1, function (t) { return SA * Math.cos(t / 2); }, 240), "class": "wave"}, sg);
+    dirArrow(sg, "plus", SCX, SCY, SR + SW + 10, 1.05, 1.75);
+  }
+
+  var g = document.getElementById("gallery");
+  if (g) {
+    markers(g);
+    var cxs = [200, 420, 640], R = 36, W = 16, A = 11, PH0 = 1.0;
+    COLS.forEach(function (c, j) {
+      el("text", {x: cxs[j], y: 22, "text-anchor": "middle", "class": "t-h"}, g).textContent = c.title;
+      icon(g, c.kind, cxs[j] - 26, 46, 10);
+      sub(el("text", {x: cxs[j] - 9, y: 51, "class": "t-l"}, g), "J", "C", c.q);
+    });
+    [0.5, 1.5, 2.5].forEach(function (h, i) {
+      var y = 132 + i * 120;
+      el("text", {x: 14, y: y + 4, "class": "t-h"}, g).textContent = "|m| = " + (2 * h) + "/2";
+      COLS.forEach(function (c, j) {
+        var cx = cxs[j], cls = "s-" + c.kind;
+        ribbon(g, cx, y, R, W, 0, "loop");
+        if (c.kind === "zero") {
+          var B = A * Math.SQRT2;
+          el("path", {d: curve(cx, y, R, C0, C1, function (t) { return -B * Math.cos(h * t); }, 240), "class": "env-d " + cls}, g);
+          el("path", {d: curve(cx, y, R, C0, C1, function (t) { return B * Math.cos(h * t); }, 240), "class": "env " + cls}, g);
+          for (var k = 0; k < 2 * h; k++) {
+            var b = base(cx, y, R, (2 * k + 1) * Math.PI / (2 * h));
+            el("circle", {cx: b[0].toFixed(1), cy: b[1].toFixed(1), r: 3, "class": "node"}, g);
+          }
+        } else {
+          el("path", {d: curve(cx, y, R, C0, C1, function (t) { return A * Math.cos(h * t - PH0); }, 240), "class": "env " + cls}, g);
+          dirArrow(g, c.kind, cx, y, R + W + 7, 1.0, 1.9);
+        }
+      });
+    });
+  }
+
+  var a = document.getElementById("anim");
+  if (!a) return;
+  markers(a);
+  var CX = [140, 380, 620], CY = 132, AR = 60, AW = 22, AA = 14, NU = 2;
+  var ropes = [], dots = [], nodeG = [];
+  COLS.forEach(function (c, j) {
+    var cx = CX[j], cls = "s-" + c.kind;
+    icon(a, c.kind, cx - 30, 22, 9);
+    sub(el("text", {x: cx - 14, y: 27, "class": "t-h"}, a), "J", "C", c.q);
+    ribbon(a, cx, CY, AR, AW, 0, "loop");
+    if (c.kind !== "zero") dirArrow(a, c.kind, cx, CY, AR + AW + 7, 1.0, 1.8);
+    nodeG.push(el("g", {}, a));
+    ropes.push(el("path", {"class": "rope " + cls}, a));
+    dots.push(el("circle", {r: 4.5, "class": "f-" + c.kind}, a));
+    var ep = c.kind === "plus" ? 1 : c.kind === "minus" ? 0 : 0.5, y0 = 232, x0 = cx - 46, BW = 104;
+    sub(el("text", {x: x0 - 8, y: y0 + 4, "text-anchor": "end", "class": "t-l"}, a), "E", "+", "");
+    sub(el("text", {x: x0 - 8, y: y0 + 24, "text-anchor": "end", "class": "t-l"}, a), "E", "−", "");
+    el("rect", {x: x0, y: y0 - 5, width: BW, height: 10, rx: 2, "class": "mbar"}, a);
+    el("rect", {x: x0, y: y0 + 15, width: BW, height: 10, rx: 2, "class": "mbar"}, a);
+    if (ep > 0) el("rect", {x: x0, y: y0 - 5, width: BW * ep, height: 10, rx: 2, "class": "f-" + c.kind}, a);
+    if (ep < 1) el("rect", {x: x0, y: y0 + 15, width: BW * (1 - ep), height: 10, rx: 2, "class": "f-" + c.kind}, a);
+    var rd = c.kind === "plus" ? " = +E/ν" : c.kind === "minus" ? " = −E/ν" : " = 0";
+    sub(el("text", {x: cx, y: y0 + 52, "text-anchor": "middle", "class": "t-h"}, a), "J", "C", rd);
+  });
+  el("text", {x: 380, y: 318, "text-anchor": "middle", "class": "t-s"}, a).textContent =
+    "above: the wave on the loop, with its line of values; below: the energy running each way";
+
+  function wave(kind, h, t, ph) {
+    if (kind === "plus") return AA * Math.cos(h * t - ph);
+    if (kind === "minus") return AA * Math.cos(h * t + ph);
+    return AA * Math.SQRT2 * Math.cos(h * t) * Math.cos(ph);
+  }
+  var N = 0.5, ph = 0, playing = true, last = null;
+  function nodes() {
+    COLS.forEach(function (c, j) {
+      var gn = nodeG[j];
+      while (gn.firstChild) gn.removeChild(gn.firstChild);
+      if (c.kind !== "zero") return;
+      for (var k = 0; k < 2 * N; k++) {
+        var b = base(CX[j], CY, AR, (2 * k + 1) * Math.PI / (2 * N));
+        el("circle", {cx: b[0].toFixed(1), cy: b[1].toFixed(1), r: 3.2, "class": "node"}, gn);
+      }
+    });
+  }
+  function draw() {
+    COLS.forEach(function (c, j) {
+      ropes[j].setAttribute("d", curve(CX[j], CY, AR, C0, C1, function (t) { return wave(c.kind, N, t, ph); }, 260));
+      var p, td = N === 0.5 ? Math.PI / 2 : Math.PI / N;
+      if (c.kind === "plus") p = pt(CX[j], CY, AR, ph / N, AA);
+      else if (c.kind === "minus") p = pt(CX[j], CY, AR, -ph / N, AA);
+      else p = pt(CX[j], CY, AR, td, wave("zero", N, td, ph));
+      dots[j].setAttribute("cx", p[0].toFixed(1)); dots[j].setAttribute("cy", p[1].toFixed(1));
+    });
+  }
+  function frame(t) {
+    if (last !== null && playing) ph += NU * N * Math.min(0.05, (t - last) / 1000);
+    last = t;
+    draw();
+    requestAnimationFrame(frame);
+  }
+  var playBtn = document.getElementById("play");
+  function setPlaying(p) { playing = p; if (playBtn) { playBtn.textContent = p ? "Pause" : "Play"; playBtn.setAttribute("aria-pressed", p ? "false" : "true"); } }
+  if (playBtn) playBtn.addEventListener("click", function () { setPlaying(!playing); });
+  Array.prototype.forEach.call(document.querySelectorAll(".controls button[data-n]"), function (b) {
+    b.addEventListener("click", function () {
+      N = +b.getAttribute("data-n");
+      Array.prototype.forEach.call(document.querySelectorAll(".controls button[data-n]"), function (o) {
+        o.setAttribute("aria-pressed", o === b ? "true" : "false");
+      });
+      nodes(); draw();
+    });
+  });
+  try { if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false); } catch (e) {}
+  ph = 0.6;
+  nodes(); draw();
+  requestAnimationFrame(frame);
+})();
+</script></body></html>

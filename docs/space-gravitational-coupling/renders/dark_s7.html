@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Gravitational-Coupling Space (K_G)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --plus:#2f5d8a; --zero:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --plus:#8db6dd; --zero:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --plus:#8db6dd; --zero:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.small{font-size:14.5px;color:var(--ink2)}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px}
+.fig svg{display:block;width:100%;height:auto;color:var(--ink)}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:26%}
+#s5-table th:nth-child(3){width:26%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal;line-height:1.35;padding:1px 7px}
+/* the author's approved summary, carried word for word (Section 1) */
+.approved{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:16px 20px;margin:12px 0 18px}
+.approved .glance-h{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 8px}
+.repl{background:var(--open-bg);border-bottom:1px dashed var(--open);padding:0 2px}
+a.lflag{font:700 10.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;vertical-align:super;text-decoration:none;color:var(--open);margin-left:1px}
+.glance .formula{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:0 0 14px}
+.glance .formula .row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;padding:8px 0}
+.glance .formula .row+.row{border-top:1px dashed var(--line)}
+.glance .formula .flab{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.glance .feq{font:19px/1.5 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+.glance dl.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15.5px;color:var(--ink2)}
+.glance dl.key dt{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;color:var(--ink)}
+.glance dl.key dd{margin:0}
+.glance td.c{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:17px;white-space:nowrap}
+.glance .gpill{display:inline-block;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;margin-bottom:4px}
+.glance .gpill.gfixed{color:var(--fixed);background:var(--fixed-bg)}
+.glance .gpill.gopen{color:var(--open);background:var(--open-bg)}
+.glance ul.gaps{padding-left:20px;margin:0}
+.glance ul.gaps li{margin:0 0 12px}
+.glance .gnote{font-size:15px;color:var(--ink2)}
+.glance h4 .n{display:inline-block;min-width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:13px;margin-right:6px}
+.wrap{overflow-x:auto}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+/* drawing classes of the carried figures */
+#space text,#gallery text,#anim text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.8}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.55;fill:none}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-zero{stroke:var(--zero)}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-zero{fill:var(--zero)} .f-acc{fill:var(--accent)}
+.env{stroke-width:2;fill:none}
+.env-d{stroke-width:1.5;fill:none;stroke-dasharray:4 4;opacity:.6}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.orbit{stroke-width:1.2;fill:none;opacity:.35}
+.mk path{stroke:none}
+/* Figures B and C */
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box3{fill:var(--open-bg);stroke:var(--open);stroke-width:1.2;stroke-dasharray:6 4}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-link.sv-dash{stroke:var(--open);stroke-dasharray:6 5}
+.sv-head{fill:var(--ink2)}
+.sv-head.sv-open{fill:var(--open)}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-mut{fill:var(--muted);font-size:12px}
+.sv-txt.sv-open{fill:var(--open)}
+.sv-floor{stroke:var(--ink2);stroke-width:2.2}
+.sv-body{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.sv-ring{fill:none;stroke:var(--accent);stroke-width:2}
+.sv-arrow{stroke:var(--minus);stroke-width:2.4}
+.sv-arrowd{stroke:var(--open);stroke-width:2;stroke-dasharray:5 4}
+.sv-ahead{fill:var(--minus)}
+.sv-ahead2{fill:var(--open)}
+.sv-tide{fill:none;stroke:var(--plane-line);stroke-width:1.2}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .glance .formula .row{grid-template-columns:1fr;gap:2px}
+  .glance td.c{white-space:normal}
+}
+.quote{font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<section id="s7">
+<h2>7 · Everything else</h2>
+<p class="small">The author's words for this section (2 December 2026): “Move everything else here. We'll use this to build the math, and anything else we need to build.” The working area of the page; the claims rest on Sections 3 to 6.</p>
+
+<h3 id="s7-1">7.1 The derivation in outline, with its carriers</h3>
+<ol class="plain">
+<li>The Geometry holds K<sub>G</sub> as one of its seven internal spaces (A2; the compact line approved on 2 December 2026). Its Form is selected: GP2 to GP4, UNTRACED, with no selector yet (c5).</li>
+<li>Variation of the selected action gives the wave equation for every continuous F<sub>G</sub>(τ) (3.1: <code>receiver_euler</code>). At a frozen tide the spectrum is n², n ≥ 1 (3.2: <code>periodic_spectrum</code>); the sums, the energy and the zeros are <code>object-geometry</code>'s c6, instanced as c2 (i) to (v).</li>
+<li>Along every solution the energy changes at exactly (κ<sub>G</sub>ν<sub>G</sub>²/2)F<sub>G</sub>′D, for every λ<sub>G</sub> (3.3: <code>receiver_energy_power</code>); so the balance of work, which is A3.1 between collapses, leaves λ<sub>G</sub> free.</li>
+<li>The derivative of E<sub>G</sub> in the tide is 𝒬 (3.4: <code>tidal_differential</code>); G-2 is defined as the response it reads, beyond the exact external reading of 3.9 (A3.2 share by share).</li>
+<li>Substitution into Ω<sub>n</sub>² = n²ν<sub>G</sub>²F<sub>G</sub> gives the ratios between orientations and places (3.5, 3.6: c1; its one-axis instance <code>gc_orientation_ratios</code>).</li>
+<li>The scaling of the free wave and the standing-wave axiom with s = ħ give 3.7; which cycle is compared is not yet understood.</li>
+<li>The tide becomes each observer's reading from Part I's f and h (3.8: c3, owed).</li>
+<li>Document 6's fall covers every carrier whose rest amount is the same along its path; by step 3 a whole carrying a receiver in a changing tide is outside that class (3.10: c4, owed).</li>
+<li>Clocks: A3.2 with <code>object-geometry</code>'s c1 (ii) (3.11); DT-5 owed.</li>
+<li>Constants: the joint register's partners, fixes and needed rows (3.12).</li>
+</ol>
+
+<h3 id="s7-2">7.2 What K<sub>G</sub> gives Part I's account of gravity (2.13)</h3>
+<p>The index asks of each internal space that it refine its space and say how it sharpens the account of gravity. The author (4 December 2026): “Refine the internal spaces, and explain how this sharpens our explanation of gravity above.” On file, each step with its carrier:</p>
+<ol class="plain">
+<li>E<sub>G</sub> = Σ<sub>j</sub>Ω<sub>j</sub>|b<sub>j</sub>|², with U<sub>G</sub> inside it, is an entry of the complete amount 𝓜, added once (A3.1; c2 (ii)). Where λ<sub>G</sub>D ≠ 0 it depends on the tide at the receiver's place. F<sub>G</sub> is the only internal metric on file that depends on the place (GEO-G-1, X-m), so E<sub>G</sub> is the only internal entry on file whose own amount does.</li>
+<li>On a clock of rate f it is read f·E<sub>G</sub>, the degree and every action unchanged (A3.2; 3.11); its own reading also depends on the tide (3.6).</li>
+<li>The tide is Part I's (c3), and 𝓜 sets the curvature of M3,1 through law (T) (<a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-i">Document 6, 3.5 (i)</a>: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/FieldEquations.lean#L654"><code>conserved_iff_clock_curvature_totals</code></a> <span class="pill fixed">PROVED</span> with <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Source.lean#L387"><code>law_from_point_amount</code></a> <span class="pill fixed">PROVED</span>, on H-P, HINT). So the links run from the clocks and rulers of M3,1 to F<sub>G</sub>, to E<sub>G</sub>, to an entry of 𝓜, to the curvature (Figure B). Whether the loop changes any clock rate is not yet derived (a5, after c3).</li>
+<li>A whole carrying a receiver may fall differently from −a where the tide along e changes along its path: c4 (Figure C).</li>
+<li>The author (3 December 2026): “we just know that the curvature is determined by the potential energy's rest-energy equivalent”. Whether U<sub>G</sub> is such a potential energy, and where its rest-energy equivalent sits, is not yet understood. That question (d1) is back in scope for the part the overlap needs (the author, 6 December 2026, answering that question: “2. yes”); DERIVE-OVERLAP's OV-5 carries how an overlap's energy enters the totals of law (T), and nothing on file applies it to U<sub>G</sub> yet.</li>
+</ol>
+<figure class="fig" id="figB">
+<p class="figtitle">Figure B · What the space gives Part I's account of gravity: the loop, each arrow with its carrier</p>
+<svg viewBox="0 0 760 330" role="img" aria-label="Six boxes in a loop. Clocks and rulers of M3,1 lead, by a dashed arrow marked c3, to the tide at the receiver's place; the tide leads by GP2 to the factor F_G; F_G leads by 3.2 and 3.4 to the receiver's energy E_G; E_G leads by A3.1 to an entry of the complete amount; the complete amount leads by law (T) to the curvature of M3,1; a dashed arrow marked a5 closes the loop back to the clocks and rulers.">
+<defs>
+<marker id="bh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="sv-head" d="M0 0 L10 5 L0 10 z"/></marker>
+<marker id="bho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="sv-head sv-open" d="M0 0 L10 5 L0 10 z"/></marker>
+</defs>
+<rect class="sv-box" x="20" y="24" width="210" height="62" rx="6"/>
+<text class="sv-txt sv-b" x="125" y="50" text-anchor="middle">Clocks and rulers of M3,1</text>
+<text class="sv-txt sv-mut" x="125" y="70" text-anchor="middle">f, h (Part I, Document 6)</text>
+<rect class="sv-box3" x="275" y="24" width="210" height="62" rx="6"/>
+<text class="sv-txt sv-b" x="380" y="50" text-anchor="middle">The tide at the receiver's place</text>
+<text class="sv-txt sv-mut" x="380" y="70" text-anchor="middle">𝒯, each observer's reading</text>
+<rect class="sv-box2" x="530" y="24" width="210" height="62" rx="6"/>
+<text class="sv-txt sv-b" x="635" y="50" text-anchor="middle">F<tspan font-size="10" dy="3">G</tspan><tspan dy="-3"> = 1 + λ</tspan><tspan font-size="10" dy="3">G</tspan><tspan dy="-3"> eᵀ𝒯e</tspan></text>
+<text class="sv-txt sv-mut" x="635" y="70" text-anchor="middle">the circle's factor (GP2)</text>
+<rect class="sv-box2" x="530" y="196" width="210" height="62" rx="6"/>
+<text class="sv-txt sv-b" x="635" y="222" text-anchor="middle">E<tspan font-size="10" dy="3">G</tspan><tspan dy="-3">, with U</tspan><tspan font-size="10" dy="3">G</tspan><tspan dy="-3"> inside it</tspan></text>
+<text class="sv-txt sv-mut" x="635" y="242" text-anchor="middle">the receiver's energy (3.2, 3.4)</text>
+<rect class="sv-box" x="275" y="196" width="210" height="62" rx="6"/>
+<text class="sv-txt sv-b" x="380" y="222" text-anchor="middle">An entry of the amount 𝓜</text>
+<text class="sv-txt sv-mut" x="380" y="242" text-anchor="middle">added once (A3.1)</text>
+<rect class="sv-box" x="20" y="196" width="210" height="62" rx="6"/>
+<text class="sv-txt sv-b" x="125" y="222" text-anchor="middle">The curvature of M3,1</text>
+<text class="sv-txt sv-mut" x="125" y="242" text-anchor="middle">law (T), Document 6, 3.5 (i)</text>
+<line class="sv-link sv-dash" x1="232" y1="55" x2="271" y2="55" marker-end="url(#bho)"/>
+<text class="sv-txt sv-open" x="251" y="16" text-anchor="middle">c3, owed</text>
+<line class="sv-link" x1="487" y1="55" x2="526" y2="55" marker-end="url(#bh)"/>
+<text class="sv-txt sv-mut" x="507" y="16" text-anchor="middle">GP2</text>
+<line class="sv-link" x1="635" y1="88" x2="635" y2="192" marker-end="url(#bh)"/>
+<text class="sv-txt sv-mut" x="645" y="144">3.2, 3.4</text>
+<line class="sv-link" x1="528" y1="227" x2="489" y2="227" marker-end="url(#bh)"/>
+<text class="sv-txt sv-mut" x="508" y="282" text-anchor="middle">A3.1</text>
+<line class="sv-link" x1="273" y1="227" x2="234" y2="227" marker-end="url(#bh)"/>
+<text class="sv-txt sv-mut" x="253" y="282" text-anchor="middle">law (T)</text>
+<line class="sv-link sv-dash" x1="125" y1="194" x2="125" y2="90" marker-end="url(#bho)"/>
+<text class="sv-txt sv-open" x="135" y="138">a5: does the loop</text>
+<text class="sv-txt sv-open" x="135" y="156">change a clock rate?</text>
+<text class="sv-txt sv-mut" x="380" y="318" text-anchor="middle">solid: carried on file · dashed: owed (c3, a5) · no angle between spaces is drawn</text>
+</svg>
+<figcaption>The links run from the clocks and rulers of M3,1 to the tide (once c3 is derived), to the circle's factor F<sub>G</sub>, to the receiver's energy E<sub>G</sub>, which is an entry of the complete amount added once, and through law (T) to the curvature of M3,1, which the clock rate and rulers make. Whether this loop changes any clock rate is not yet derived (a5, after c3). The picture adds no claim.</figcaption>
+</figure>
+
+<p class="hint">Beside it, as hints that say where to look: the author (30 November 2026), “I think the internal dimensions are largely uneffected by GR.” (nothing here chooses λ<sub>G</sub>); and the author (30 November 2026), “curvature is a function of m3,1 not m3,m1,&lt;internal spaces&gt;”. The second is consistent with everything above: the circle's own curvature is zero, being one-dimensional, and its length follows the tide of M3,1, not the reverse; and the curvature is the mathematical curvature of M3,1 (central insight 7).</p>
+
+<h3 id="s7-3">7.3 How the decision on K<sub>G</sub> would be made (2.14)</h3>
+<p>The author (2 December 2026): “We need to "know how to make the decision". We don't need to make the decision.” K<sub>G</sub> is presented as axiom A2 has it. Since G-1 is carried by the clocks of M3,1 (3.4), K<sub>G</sub> carries G-2 alone (<code>attr-standing-waves</code> 3.5).</p>
+<p><b>A space of its own</b> is needed exactly when two preparations equal in every existing reading differ in a measured tidal response (<code>attr-standing-waves</code> C5, <code>existing_readings_carry_iff</code>, on <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L462"><code>factors_on_fibres</code></a>, 3.12). The measured set is empty (<code>pattern-gravitational-coupling</code> 3.7), so nothing on file shows K<sub>G</sub> needed, or not needed. What K<sub>G</sub> adds is the residual beyond the exact external reading of 3.9.</p>
+<p><b>A pairing between spaces, and a tilt.</b> The author's words, each a HINT: (26 November 2026) “Show how the tilt between the two spaces provides gravitational and charge coupling”; (2 December 2026) “these might be handled with tilt between the internal spaces (they're not orthoganal)”; (6 December 2026) “For gravity, the overlap of two particles on is m3,1. It's a little more complex because we have one internal space that discusses gravity. So, it _might_ be in that internal space.” and “we realized we needed the internal spaces which show the strength of the coupling”. And, on whether the Geometry may hold a pairing between spaces, the author (6 December 2026): “1. Yes, and we don't get to answer questions like this. We assume possibilities exist unless we can prove they can't.”</p>
+<p>What is on file since 6 December 2026 (<a class="wc" href="../geometry-where-when-what/derive/DERIVE-OVERLAP.md">DERIVE-OVERLAP</a>, checked by <a class="wc" href="../geometry-where-when-what/reviews/CHECK-DERIVE-OVERLAP.md">CHECK-DERIVE-OVERLAP</a> and fixed):</p>
+<ul class="plain">
+<li><b>The pairing is defined once, as a type</b> (OV-0, GEO-X-17 proposed): a domain over M3,1, a comparison space at each point, the comparison between two spaces with its units and its law of change, an inner product whose cross blocks may be zero or not, and a measure. It claims nothing physical. The approved "+" of the compact line is its instance with every cross block zero; the instances with cross blocks not zero are allowed by the author's yes above.</li>
+<li><b>K<sub>G</sub> already holds one comparison with M3:</b> GP2's registration B<sub>α</sub> of a tangent of the circle against the direction e (GEO-X-10 takes U<sub>G</sub> as an instance of its connection type).</li>
+<li><b>Gravity in K<sub>G</sub></b> (the author's hint of 6 December 2026) is DERIVE-OVERLAP's instance F1-G: the domain K<sub>G</sub> over M3,1, the receiver's energy density against the tide read along e, a cross term between K<sub>G</sub> and M3 whose strength λ<sub>G</sub> carries; allowed, and not fixed. Equal fall stays carried by M3,1 (3.10); a part in K<sub>G</sub> beside it, a tidal response that depends on what the whole carries, is what DO-6 and c4 would read.</li>
+<li><b>The strength of a coupling</b> between spaces is the size of its cross block, a constant of the Geometry, NOT FIXED; λ<sub>G</sub> is such a constant on file (DERIVE-OVERLAP, OV-1). A factor read from the physical volume is even in the cross block (OV-4).</li>
+<li><b>Which pairing the Geometry has</b>, and so the angle between K<sub>G</sub> and any other space, is not yet determined. The author (6 December 2026): “Agreed. We haven't determined the answer.”</li>
+</ul>
+<p><b>What decides:</b> a receiver on a platform turned in a tide that gradiometers read, after the exact subtraction of 3.9, with the oblique test (DO-6); two wholes let go side by side in a varying tide (c4); for a tilt itself, full-wave registrations on one identified preparation (GEO-X-9). The author's word beside it (2 December 2026): “there's a good chance that our seven attributes are not truly fundamental”.</p>
+
+<h3 id="s7-4">7.4 Worked examples, toy calculations and expansions</h3>
+<p>This page carries no worked example, no toy calculation and no thought experiment (G8: W = 0, T = 0). Set aside by the author's word: the worked examples and toy calculations on file (GP5's rotor; GP6's stroke with its ratio 7/5 between 30° and 60°, its work and its Airy values; the history of removing the tide; the half-amplitude stroke; GP1's profile cosh(kx); the sensitivity estimate at one radius), and the expansions that are not exact (the external reading in moments; "at monopole order"; the slow-change reading of the action under a changing tide). The ratio between two orientations is carried for every pair by c1, of which the one-axis statement is an instance.</p>
+
+<h3 id="s7-5">7.5 What is not yet understood (2.15): tasks for the mathematics or an observation</h3>
+<ul class="plain">
+<li><b>n1</b> The Form from the Geometry, Granularity and the Collapse (GP2 to GP4): c5. A third orientation or a driven quadrature tells the alternatives of 3.1 apart.</li>
+<li><b>n2</b> Which cycle the axiom compares on K<sub>G</sub> (K-G.1), and the admission G<sub>G</sub> (K-G.2): the K<sub>G</sub> instance of <code>object-granularity</code>'s general admission, c6. What decides: a calibrated action step on independently prepared receivers under continuous amplitude variation (I-gc Appendix D). The author (30 November 2026): “The science can tell us”.</li>
+<li><b>n3</b> The four constants: their named observations (3.12; AN-9; DO-6; ALPHA-g 2023, named and not read in).</li>
+<li><b>n4</b> Each observer's tide (c3); how e is carried on a moving receiver.</li>
+<li><b>n5</b> The fall of a whole whose receiver's energy changes along its path (c4), and what OC-25 bounds on λ<sub>G</sub> after it.</li>
+<li><b>n6</b> Which reading of K<sub>G</sub> a collapse keeps (COL G-1).</li>
+<li><b>n7</b> τ<sub>G</sub> (a4).</li>
+<li><b>n8</b> The energy domain (c2 (iv)) and the top frequency (GRN-U; QVET_1 DT-3).</li>
+<li><b>n9</b> The pairing of K<sub>G</sub> with M3 beyond B<sub>α</sub>, and with the other spaces: the type is defined (7.3); which instance the Geometry has is not determined.</li>
+</ul>
+
+<h3 id="s7-6">7.6 The premise table</h3>
+<table>
+<tr><th>Premise</th><th>Label</th><th>Where it is used</th></tr>
+<tr><td>A2: the Geometry holds K<sub>G</sub> among its seven internal spaces</td><td>AXIOM (the compact line, approved 2 December 2026)</td><td>throughout</td></tr>
+<tr><td>A3.1: every form of energy added once; the complete amount the same at every moment</td><td>AXIOM</td><td>3.3, 3.9, 3.10, 7.2</td></tr>
+<tr><td>A3.2: a reading belongs to the observer who makes it; f·E in the units of the observer at infinite distance</td><td>AXIOM</td><td>3.8, 3.9, 3.11</td></tr>
+<tr><td>A3.4: momentum conserved at every moment; every change at once</td><td>AXIOM</td><td>3.10 (through Document 6), c4</td></tr>
+<tr><td>The standing-wave axiom, with s = ħ</td><td>AXIOM; ħ an OBSERVED anchor (AN-1)</td><td>3.7</td></tr>
+<tr><td>GP2, GP3, GP4: the circle with e and F<sub>G</sub>; the quadratic action; periodic waves of zero mean</td><td>UNTRACED; selected, no selector yet</td><td>3.1 to 3.7, 3.12</td></tr>
+<tr><td>Stationary action gives the motion</td><td>IMPORT</td><td>3.1</td></tr>
+<tr><td>𝒯 supplied, symmetric</td><td>DEFINITION until c3</td><td>3.1 to 3.6</td></tr>
+<tr><td>GP1's tide 𝒯<sub>ij</sub> = C²R<sub>0̂i0̂j</sub> (the geodesic-deviation reading)</td><td>IMPORT, replaced by c3</td><td>3.8 (as a candidate only)</td></tr>
+<tr><td>G-2 is the tidal response</td><td>DEFINITION (DEF G-2)</td><td>3.4</td></tr>
+<tr><td>τ<sub>G</sub> is the platform's clock at the receiver's place</td><td>UNTRACED until DT-5 (a4)</td><td>3.6, 3.11</td></tr>
+<tr><td>ONE-RATE for the comparison clock</td><td>a premise (<code>units-distance-velocity</code>)</td><td>3.6</td></tr>
+<tr><td>The receiver carried on the whole's clock (OPL-0190, OPL-0265)</td><td>UNTRACED</td><td>3.10 (GB2 only)</td></tr>
+<tr><td>The work relation dE = F dx (OPL-0361)</td><td>to derive</td><td>3.10 (GB2 only)</td></tr>
+<tr><td>The force as −∇U<sub>G</sub></td><td>IMPORT (the author's word on forces excludes it as a premise)</td><td>3.10 (GB2 only)</td></tr>
+<tr><td>Special relativity at a place</td><td>IMPORT, reduced (through Document 6)</td><td>3.10, 3.11</td></tr>
+<tr><td>L10, the force on a body the same whatever else acts; R, free motion the same forwards and backwards</td><td>UNTRACED; HINT (through Document 6; R only for moving probes)</td><td>3.8, 3.10</td></tr>
+<tr><td>H-P: the curvature inside a region is set by the complete amount inside it</td><td>HINT (through Document 6's law (T))</td><td>7.2</td></tr>
+<tr><td>The observations on file; G as CODATA 2022 prints it</td><td>OBSERVED (none reads K<sub>G</sub>)</td><td>3.12</td></tr>
+<tr><td>COL G-2, G-3; COL G-1</td><td>FIXED (the library); NOT FIXED</td><td>3.3</td></tr>
+<tr><td>The pairing OV-0</td><td>DEFINITION (checked and fixed)</td><td>7.3</td></tr>
+<tr><td>I-gc's other Forms, GB2's Δa, the author's words</td><td>HINT</td><td>3.1, 3.10, 7.2, 7.3</td></tr>
+</table>
+
+<h3 id="s7-7">7.7 The law list: the unreviewed laws and imports the results rest on</h3>
+<ul class="plain">
+<li>GP2 to GP4: UNTRACED selections; every result of 3.1 to 3.7 and 3.12 rests on them.</li>
+<li>The variation as physics: IMPORT (3.1).</li>
+<li>GP1's metric and its geodesic-deviation reading of the tide: IMPORT, until c3 (3.8).</li>
+<li>The carriage (OPL-0190, OPL-0265, UNTRACED), the work relation (OPL-0361, to derive) and the force as −∇U<sub>G</sub> (IMPORT of the kind the author's word on forces excludes): they carry only the older difference GB2, a HINT until c4.</li>
+<li>Through Document 6: special relativity at a place (IMPORT, reduced), L10 (UNTRACED), R (HINT), H-P (HINT).</li>
+<li>ONE-RATE for the comparison clock of 3.6: a premise.</li>
+</ul>
+<p class="small">A3, the standing-wave axiom and AN-1 are the theory's own, not laws to review.</p>
+
+<h3 id="s7-8">7.8 The approved sentences that today's files make out of date, listed</h3>
+<p class="small">Each flag in Section 1 points here. Except L1, every sentence is left exactly as the author approved it.</p>
+<table>
+<tr><th>Flag</th><th>Where, in Section 1</th><th>What the files carry today</th></tr>
+<tr id="L1"><td>L1 (changed)</td><td>The opening's sentence on the dimension's angle to space, time and the other internal dimensions; the same clause at the start of "The Geometry"; and the first picture's two phrases on its angles.</td><td>Replaced in place by "the angle between two spaces is not yet defined": the standing exception of 2 December 2026 (THEORY_COMMON §3), and the author's "Agreed. We haven't determined the answer." of 6 December 2026 on changing the published summaries at the next release. The pairing between spaces is now a type with zero as one instance (7.3).</td></tr>
+<tr id="L2"><td>L2</td><td>"here it is derived, on two clock premises"; "so the energy cancels"; the formula's row 3 and its note "conditional on spin G1 IMPORT and spin G2 UNTRACED"; §3's last sentence; §5's item on the stores that ride on the clock.</td><td>Document 6, 3.5 (ii) and (iv), derives the fall from A3.1, A3.2 and A3.4 for every carrier whose rest amount is the same all along its path, light included, with special relativity at a place as its one import and no clock premise (<code>pattern-gravitational-coupling</code> R1). Stronger in its class; a whole whose receiver's energy changes along its path is outside it (c4).</td></tr>
+<tr id="L3"><td>L3</td><td>"<i>G</i> is fixed by Cavendish's torsion balance" and its table row; the note on the torsion reduction; the sources' sentence on the closing document's Cavendish row.</td><td>G is carried as CODATA 2022 prints it, "6.674 30(15) x 10-11 m3 kg-1 s-2"; Cavendish is history (QVET_2 L-1); G is not this space's constant, and λ<sub>G</sub> stays not fixed while G is fixed.</td></tr>
+<tr id="L4"><td>L4</td><td>The 34 fall comparisons and the one alarm, "3.944 quoted widths".</td><td>71/18 exactly; the comparisons and the alarm are <code>pattern-gravitational-coupling</code>'s (its R3); this page states none of them.</td></tr>
+<tr id="L5"><td>L5</td><td>§5: "Each is UNTRACED" (GP2 to GP4).</td><td>They are selections, to be the output of the selector (c5); the label stays UNTRACED.</td></tr>
+<tr id="L6"><td>L6</td><td>§5: "a physical lift or action unit for it is UNTRACED".</td><td>The unit is s = ħ by the axiom (K-G.3, K-X.2, AN-1): stronger, not weaker; which cycle is compared stays not yet understood (n2).</td></tr>
+<tr id="L7"><td>L7</td><td>"held receiver" (§4's note, §5, the third picture).</td><td>A receiver on a platform (the words of 3 December 2026).</td></tr>
+<tr id="L8"><td>L8</td><td>"after the body's external spatial energy moments are subtracted"; "that subtraction rests on the distributed-clock-energy identification UNTRACED".</td><td>The external reading is exact, Σ<sub>s</sub>f(x<sub>s</sub>)U<sub>s</sub> (A3.2 share by share; <code>attr-amount-of-energy</code> 3.7); the expansion in moments leaves (d3).</td></tr>
+<tr id="L9"><td>L9</td><td>"the clock rate of a frame at <b>X</b>"; "the publication page writes <i>c</i>".</td><td>The clock rate at X; C.</td></tr>
+<tr id="L10"><td>L10</td><td>"the local tide 𝒯".</td><td>Each observer's reading, from Part I's f and h (c3).</td></tr>
+<tr id="L11"><td>L11</td><td>§5: "How <i>G</i> connects to the overlaps", with its HINT.</td><td><code>force-gravity-overlap</code>'s and the anchors file's.</td></tr>
+<tr id="L12"><td>L12</td><td>Not in Section 1: the approved table of the seven spaces gives this space "Two readings: the response to gravity, fall (G-1); the tidal response of a held receiver (G-2)" (approved 2 December 2026); and the approved compact line's "+", which "claims no product of spaces, no shared metric and no coupling".</td><td>G-1 is now Part I's (<code>attr-standing-waves</code> 3.5): the table stands as approved, and the difference is listed. The "+" stands as approved; the author's yes of 6 December 2026 allows pairings between spaces, and GP2's registration is one; the library's line still carries the older words (for its next edition).</td></tr>
+<tr id="L13"><td>L13</td><td>§3: "in the worked example the squared-frequency ratio between 30° and 60° is 7/5"; the second and third pictures' "worked example's" value λ<sub>G</sub>χ = 1.</td><td>Worked examples wait until the theory is complete (d2); the ratio between every two orientations is c1's. The pictures' value is a drawing value and carries nothing.</td></tr>
+<tr id="L14"><td>L14</td><td>Words of today's list in the approved text: the word for adding up a number, three times (the table of geometries, the row of v<sub>G</sub>, the sources' sentence); and the Geometry's banned word for a form, used of a wave's profile (the second and third pictures).</td><td>Left as written; this page says "amount" or "number", and "profile".</td></tr>
+</table>
+
+<h3 id="s7-9">7.9 The earlier pages against today's carriers (for the next release; nothing published changes here)</h3>
+<ul class="plain">
+<li><b>The summary</b> said more than today's carriers on: G fixed by Cavendish (today: CODATA 2022's value, L3); the comparisons and the alarm (today <code>pattern-gravitational-coupling</code>'s, L4); the worked ratio 7/5 (a toy, L13); the form of the tide (the summary used a local tide whose form came from GP1's import; today each observer's tide is owed, c3, L10). It said less than today's carriers on: the fall (today derived from A3 with no clock premise, L2); the unit of action (today s = ħ by the axiom, L6); the external reading (today exact, L8).</li>
+<li><b>The construction page</b> ("An Independent Internal Space for Gravitational Coupling"): GP1's metric with its profile cosh(kx), GP5's rotor and GP6's stroke leave as toys (d2); its expansion of the external reading in moments leaves (d3); its words for the clock rate, the own clock, the tide's axis and for one boundary shared by every observer are replaced by today's (the clock rate, the own clock, the tide's axis, each observer's own causal boundary). It is a moved page, kept as a secondary document.</li>
+<li><b>The agreed appendix I-gc</b>: older than the v0.6 axioms; HINT or IMPORT until rebuilt (its other Forms in 3.1, its N in 3.7, its Appendix D in n2).</li>
+<li><b>The claims page</b> of the public Lean: its wave claims are superseded by Section 5. Its items G.MODE.spectrum, G.WORK.var, G.WORK.tensor, G.WORK.power, G.MODE.orient, G.MODE.zero and G.RANK.families514 have Lean; G.MODE.dispersion, G.MODE.action, G.MODE.multimode and G.EXTRA.367 wait on c2; G.PROFILE.tide waits on c3 and G.PROFILE.carried on c4; G.PROFILE.moment leaves (d3); the G.STROKE items are toys (d2).</li>
+<li>Nothing found rests on the first paper; no row of the 26-dimension Geometry is used.</li>
+</ul>
+
+<h3 id="s7-10">7.10 The line to the neighbours</h3>
+<p>A statement over the waves of K<sub>G</sub> is this document's; one that names a particle, a listing row or a measured value is <code>pattern-gravitational-coupling</code>'s or the anchors file's; the fall is Part I's (Document 6), and both cite it. <code>attr-amount-of-energy</code> 3.7 holds the exact external reading; <code>attr-standing-waves</code> holds C2 (the return selects nothing), C5 (the decision test) and the tension of its 3.5; <code>object-geometry</code> holds the circle modes (c6), the clock statement for every internal space (c1 (ii)) and the closing (row G-i); <code>space-spin</code> holds the chart theorems; <code>units-distance-velocity</code> holds ONE-RATE, which 3.6 tests; <code>force-gravity-overlap</code> holds the offset route c4 may take and G's connection to the overlaps; <code>momentum</code> holds the route of A3.4 from the Collapse and Granularity; <code>lib-anchors</code> holds the joint register; <code>geometry-where-when-what</code> holds the pairing between spaces (DERIVE-OVERLAP).</p>
+
+<h3 id="s7-11">7.11 Set aside by the author, with his words</h3>
+<ul class="plain">
+<li><b>d1</b> The Collapse's workings, so the intrinsic K<sub>G</sub> event (COL G-4: admission, support, map, recipients). The author (1 December 2026): “We might want to put a note saying "How collapse works is out of scope of this document".” The totals the Collapse keeps (A3) stay.</li>
+<li><b>d2</b> Worked examples and toy calculations. The author (3 December 2026): “My expectation is we will ONLY include specific toy calculations of worked examples once the thoery is completed.”</li>
+<li><b>d3</b> Expansions that are not exact. The author (3 December 2026): “We need to remove them because I can't think of a valid reason to use an approximation.”</li>
+<li><b>d4</b> The basis of the seven spaces (GEO X-c). The author (1 December 2026): “after we finish, we can investigate a change of basis set”.</li>
+<li><b>d5</b> The first paper. The author (25 November 2026): “Ignore paper number 1.” Nothing here rests on it.</li>
+</ul>
+</section>
+</main>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function markers(svg) {
+    var defs = el("defs", {}, svg);
+    ["plus", "minus", "zero"].forEach(function (k) {
+      var m = el("marker", {id: svg.id + "-ah-" + k, viewBox: "0 0 10 10", refX: "8", refY: "5",
+        markerWidth: "6", markerHeight: "6", orient: "auto-start-reverse", "class": "mk"}, defs);
+      el("path", {d: "M0 0 L10 5 L0 10 z", "class": "f-" + k}, m);
+    });
+  }
+  /* A closed wave on a circle: radius r0 plus amp times the profile.
+     The angle t is measured from the bottom of the circle, x = cx + r sin t, y = cy + r cos t. */
+  function ring(cx, cy, r0, amp, prof, steps) {
+    var d = "";
+    for (var i = 0; i <= steps; i++) {
+      var t = 2 * Math.PI * i / steps, r = r0 + amp * prof(t);
+      d += (i ? "L" : "M") + (cx + r * Math.sin(t)).toFixed(1) + " " + (cy + r * Math.cos(t)).toFixed(1);
+    }
+    return d + "Z";
+  }
+  /* the 2n still points of cos(n t) or sin(n t) */
+  function zeros(kind, n) {
+    var z = [];
+    for (var k = 0; k < 2 * n; k++) z.push(kind === "sin" ? k * Math.PI / n : (2 * k + 1) * Math.PI / (2 * n));
+    return z;
+  }
+  function profile(kind, n) {
+    return kind === "sin" ? function (t) { return Math.sin(n * t); } : function (t) { return Math.cos(n * t); };
+  }
+  function nodes(g, cx, cy, r0, list, r) {
+    list.forEach(function (t) {
+      el("circle", {cx: (cx + r0 * Math.sin(t)).toFixed(1), cy: (cy + r0 * Math.cos(t)).toFixed(1), r: r, "class": "node"}, g);
+    });
+  }
+
+  /* The space figure: the wave n = 2 on the circle, with a node at the place. */
+  var sp = document.getElementById("space");
+  markers(sp);
+  document.getElementById("space-e").setAttribute("marker-end", "url(#space-ah-minus)");
+  document.getElementById("space-theta").setAttribute("marker-end", "url(#space-ah-zero)");
+  var sw = document.getElementById("space-wave");
+  el("path", {d: ring(330, 160, 70, 11, profile("sin", 2), 120), "class": "wave"}, sw);
+  el("path", {d: ring(330, 160, 70, -11, profile("sin", 2), 120), "class": "wave-d"}, sw);
+  nodes(sw, 330, 160, 70, zeros("sin", 2), 3.5);
+
+  /* The gallery: n = 1, 2, 3 by the two shapes, and the first shape along the tide. */
+  var COLS = [
+    {title: "Shape 1: cos nθ", sub: "across the tide · F = 1", kind: "cos", F: 1},
+    {title: "Shape 2: sin nθ", sub: "across the tide · F = 1", kind: "sin", F: 1},
+    {title: "Shape 1, along the tide", sub: "F = 2: circle ÷ √2, swing × √2", kind: "cos", F: 2}
+  ];
+  var g = document.getElementById("gallery");
+  var cxs = [210, 430, 650], R0 = 40, A = 9;
+  COLS.forEach(function (c, j) {
+    el("text", {x: cxs[j], y: 24, "text-anchor": "middle", "class": "t-h"}, g).textContent = c.title;
+    el("text", {x: cxs[j], y: 43, "text-anchor": "middle", "class": "t-s"}, g).textContent = c.sub;
+  });
+  for (var n = 1; n <= 3; n++) {
+    var y = 125 + (n - 1) * 120;
+    el("text", {x: 14, y: y - 2, "class": "t-h"}, g).textContent = "n = " + n;
+    el("text", {x: 14, y: y + 15, "class": "t-s"}, g).textContent = (2 * n) + " still points";
+    COLS.forEach(function (c, j) {
+      var r = R0 / Math.sqrt(c.F), pr = profile(c.kind, n);
+      el("circle", {cx: cxs[j], cy: y, r: r.toFixed(1), "class": "ax"}, g);
+      el("path", {d: ring(cxs[j], y, r, A, pr, 120), "class": "env s-plus"}, g);
+      el("path", {d: ring(cxs[j], y, r, -A, pr, 120), "class": "env-d s-plus"}, g);
+      nodes(g, cxs[j], y, r, zeros(c.kind, n), 3);
+    });
+  }
+
+  /* The animation: the first shape on three held receivers, turned against the tide. */
+  var a = document.getElementById("anim");
+  markers(a);
+  var PANELS = [
+    {F: 1, ang: 90, lab: "across the tide", sub: "α = 90°, F = 1, ω × 1", lx: 8, ly: -36},
+    {F: 1.5, ang: 45, lab: "at 45°", sub: "α = 45°, F = 1.5, ω × 1.22", lx: 32, ly: -30},
+    {F: 2, ang: 0, lab: "along the tide", sub: "α = 0°, F = 2, ω × 1.41", lx: 38, ly: -8}
+  ];
+  var PCX = [140, 380, 620], PCY = 118, PR = 64, PA = 12, AXY = 250, EL = 40;
+  var ropes = [], envs = [], nodeGs = [];
+  PANELS.forEach(function (p, j) {
+    var cx = PCX[j], r = PR / Math.sqrt(p.F), rad = p.ang * Math.PI / 180;
+    p.r = r;
+    el("circle", {cx: cx, cy: PCY, r: r.toFixed(1), "class": "ax"}, a);
+    envs.push([el("path", {"class": "orbit s-plus"}, a), el("path", {"class": "orbit s-plus"}, a)]);
+    ropes.push(el("path", {"class": "rope s-plus"}, a));
+    nodeGs.push(el("g", {}, a));
+    el("line", {x1: cx - 58, y1: AXY, x2: cx + 58, y2: AXY, "class": "s-zero", "stroke-width": "1.6", "stroke-dasharray": "7 5"}, a);
+    el("line", {x1: cx, y1: AXY, x2: (cx + EL * Math.cos(rad)).toFixed(1), y2: (AXY - EL * Math.sin(rad)).toFixed(1),
+      "class": "s-minus", "stroke-width": "2.2", "marker-end": "url(#anim-ah-minus)"}, a);
+    el("text", {x: cx + p.lx, y: AXY + p.ly, "class": "t-h", "font-style": "italic"}, a).textContent = "e";
+    el("text", {x: cx, y: 284, "text-anchor": "middle", "class": "t-h"}, a).textContent = p.lab;
+    el("text", {x: cx, y: 302, "text-anchor": "middle", "class": "t-l"}, a).textContent = p.sub;
+  });
+  var leg = el("text", {x: 380, y: 324, "text-anchor": "middle", "class": "t-s"}, a);
+  el("tspan", {}, leg).textContent = "arrow: the marked direction e · dashed line: the tide's axis · drawn at λ";
+  el("tspan", {"font-size": "9", dy: "3"}, leg).textContent = "G";
+  el("tspan", {dy: "-3"}, leg).textContent = "χ = 1";
+
+  var N = 1, th = 0, playing = true, last = null;
+  function orbits() {
+    PANELS.forEach(function (p, j) {
+      var pr = profile("cos", N);
+      envs[j][0].setAttribute("d", ring(PCX[j], PCY, p.r, PA, pr, 120));
+      envs[j][1].setAttribute("d", ring(PCX[j], PCY, p.r, -PA, pr, 120));
+      while (nodeGs[j].firstChild) nodeGs[j].removeChild(nodeGs[j].firstChild);
+      nodes(nodeGs[j], PCX[j], PCY, p.r, zeros("cos", N), 3);
+    });
+  }
+  function draw() {
+    PANELS.forEach(function (p, j) {
+      var s = Math.cos(th * Math.sqrt(p.F));
+      ropes[j].setAttribute("d", ring(PCX[j], PCY, p.r, PA * s, profile("cos", N), 120));
+    });
+  }
+  function frame(t) {
+    if (last !== null && playing) th += N * 1.5 * Math.min(0.05, (t - last) / 1000);
+    last = t;
+    draw();
+    requestAnimationFrame(frame);
+  }
+  var playBtn = document.getElementById("play");
+  function setPlaying(p) { playing = p; playBtn.textContent = p ? "Pause" : "Play"; playBtn.setAttribute("aria-pressed", p ? "false" : "true"); }
+  playBtn.addEventListener("click", function () { setPlaying(!playing); });
+  Array.prototype.forEach.call(document.querySelectorAll(".controls button[data-n]"), function (b) {
+    b.addEventListener("click", function () {
+      N = +b.getAttribute("data-n");
+      Array.prototype.forEach.call(document.querySelectorAll(".controls button[data-n]"), function (o) {
+        o.setAttribute("aria-pressed", o === b ? "true" : "false");
+      });
+      orbits(); draw();
+    });
+  });
+  try { if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false); } catch (e) {}
+  th = 0.6;
+  orbits(); draw();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body></html>
