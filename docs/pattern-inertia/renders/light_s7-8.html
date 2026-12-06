@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The pattern in the inertia space (K_I)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.approved{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:16px 20px;margin:0 0 14px;font-size:17.5px}
+.approved .who{display:block;font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--fixed);margin:0 0 6px}
+.chg{background:var(--accent-soft);border:1px dashed var(--accent);border-radius:3px;padding:0 4px;font-style:normal}
+.lnote{font:700 11px/1 system-ui,-apple-system,"Segoe UI",sans-serif;vertical-align:super;text-decoration:none;color:var(--open)}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df,.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto;color:var(--ink)}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.85}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.6;fill:none}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.orbit{stroke-width:1.2;fill:none;opacity:.35}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.s-acc{stroke:var(--accent)}
+.f-acc{fill:var(--accent)}
+.mk path{stroke:none}
+.lev{stroke:var(--minus);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-curve{fill:none;stroke:var(--accent);stroke-width:2.2}
+.sv-dot2{fill:var(--minus)}
+.sv-band{stroke:var(--accent);stroke-width:7;stroke-linecap:round;opacity:.75}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box3{fill:var(--open-bg);stroke:var(--open);stroke-width:1.2;stroke-dasharray:6 4}
+.sv-link{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.sv-tick{stroke:var(--minus);stroke-width:2.2;stroke-linecap:round}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:25%}
+#s5-table th:nth-child(3){width:26%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+table.hyp{font-size:14px}
+p.obj{font-style:italic}
+.b-obs{fill:var(--accent)}
+.b-att{fill:var(--open);opacity:.8}
+.b-asg{fill:var(--minus)}
+.b-no{fill:var(--ink)}
+.b-blank{fill:var(--plane);stroke:var(--plane-line);stroke-width:1}
+rect.b-obs,rect.b-att,rect.b-asg,rect.b-no{stroke:var(--surface);stroke-width:.6}
+.band1{fill:var(--fixed-bg);opacity:.9}
+.band2{fill:var(--accent-soft);opacity:.7}
+.dotp{fill:var(--accent);stroke:var(--surface);stroke-width:1}
+.approved table{font-size:14.5px}
+.approved .m{white-space:nowrap}
+.setaside{background:var(--plane);border:1px dashed var(--plane-line);border-radius:4px;padding:8px 12px;margin:8px 0;font-size:15px}
+#s5-table th:nth-child(5){width:24%}
+</style>
+</head>
+<body>
+<main>
+<div id="s7-8"><h3>7.8 · The published page's scope, method and tests (carried)</h3>
+<div class="approved">
+<p><span class="who">The author (approved prose, “The pattern of the inertia space”, III-pat-in, 29 November 2026), section 1:</span> “The claims concern rest-energy readings on tagged wholes, free standing waves on the separate inertia circle, conditional centre response in a flat laboratory, and numerical identification from the frozen evidence. The following register states the outcome of checking the session’s proposed obligations against those claims.”<a class="lnote" href="#L12">L12</a></p>
+<table>
+<tr><th>“Exact obligation”</th><th>“Proof that the scope entails it”</th><th>“One closing relationship”</th><th>“State”</th></tr>
+<tr><td class="aq">“in-O1. For every identified positive store contribution, exhibit a free wave in its measured interval or show that the interval misses the image. For an unresolved contribution, give the placement on the measured total.”</td><td class="aq">“I-in says “The circle supplies <span class="m">E<sub>*</sub></span>. IP3 makes that energy contribute to the centre response.” The wave result is DERIVED on IP1/IP2/IP4 and the centre result also uses IP3. A claim that this wave can represent a reading entails evaluating its energy image. A claim on a whole also entails including its other identified stores once, by OP02-E3. The original proof’s unconditional whole-to-one-store step fails at that point.”</td><td class="aq">“<span class="m">E<sub>*</sub>[u<sub>i</sub>] + B<sub>i</sub> ∈ I<sub>i</sub></span> with <span class="m">u<sub>i</sub> ∈ 𝒮<sub>I</sub></span>, at the stated allocation.”</td><td class="aq">“Closed for free placement and symbolic total by (3)–(4). Physical ownership is the separate gap D2.”</td></tr>
+<tr><td class="aq">“in-O2. For each observed, assigned store interval, establish intersection with the physically admitted image and give the unused part of that image.”</td><td class="aq">“II-granularity’s inertia entry is “Stopped at [the cycle and action phase carried by a complete inertia preparation]”. Its free spectrum is DERIVED on IP1/IP2/IP4. An occurrence claimed as an admitted preparation entails one admissible preimage. Computing which admitted readings are unused entails knowing its image. Neither implication chooses a particular preimage from an energy-degenerate set.”</td><td class="aq">“<span class="m">∀ i, I<sub>i</sub><sup>I</sup> ∩ E<sub>*</sub>(𝒜<sub>I</sub>) ≠ ∅</span>, together with the set difference <span class="m">E<sub>*</sub>(𝒜<sub>I</sub>) ∖ P<sub>I</sub></span>.”</td><td class="aq">“Open, D1, at the exact I-in-N2 obstruction.”</td></tr>
+<tr><td class="aq">“in-O3. For every registered constant give its inverse from eligible anchors or the remaining direction and a measurement resolving it.”</td><td class="aq">“The agreed register says “A rest reading leaves <span class="m">C</span> free” and gives the circumference, known-degree frequency and energy–amplitude inverses. The claim to test numerical definition entails checking injectivity after allowing preparation freedom. Equal outputs on a family with changing constants disprove injectivity on that family by definition.”</td><td class="aq">“<span class="m">N − r = dim{indistinguishable constant directions}</span>, with an inverse for each direction.”</td><td class="aq">“Closed, equations (5)–(6) and N5. The verdict is rank zero.”</td></tr>
+<tr><td class="aq">“in-O4. In every claimed independent test, its measured response is distinct from the observations that set its inputs.”</td><td class="aq">“The anchor contract states “A read-back of the same value supplies no independent identification.” If <span class="m">F(c(a)) = a</span> by the fixing equation, its residual vanishes identically and cannot test the Form. This entailment is mathematical.”</td><td class="aq">“<span class="m">𝒪<sub>anchor</sub> ∩ 𝒪<sub>test</sub> = ∅</span> for each claimed independent test.”</td><td class="aq">“Closed. In the lepton calculation the inputs are <span class="m">e, μ</span> and the held-out measurement is <span class="m">τ</span>. In N the space-anchor and held-out calibration sets are both empty. The 24 arithmetic comparisons are expressly identified as such.”</td></tr>
+</table>
+<p>“Obligations that we are not required to follow. No term in (1)–(6) entails a Standard Model representation, a multiplet partner, a fixed number of families, an imported oscillator occupation rule, separate quark rest energies, or a coupling to a Higgs vacuum value. The sources of those demands are respectively gauge classification, multiplet classification, conventional particle assignment, quantum oscillator quantization, the quark calculation scheme and the Standard Model symmetry-breaking mechanism. A count observed in the listing needs no derivation to be reported as a count. No conservation equation requires re-derivation here of an already registered IP premise, identification of every whole with one inertia mode, or treating every allowed energy as an occurring particle. None of these demands supplies an entailment from the framework.”</p>
+<p>Section 2, Method: “Start from the readout. Identify the charge-specific property, apparatus, reference and reduction. For an event, close the measured energy and momentum balance on its actual participants. For an assigned store, invert (1), vary the centre action, and test admission separately. Compare the constants against independent anchor equations after allowing each preparation its own amplitude. The finite tests are the 110-row census, the 1,170-row coverage calculation, the named difference and relation tests, the same-energy overtone, the two-cycle admission test and the exact rank calculation. No space or additional physical law enters this route.”<a class="lnote" href="#L12">L12</a></p>
+<p>Section 6, Mathematical traceability:</p>
+<table>
+<tr><th>“Claim”</th><th>“Derivation, obligation and load-bearing inputs”</th></tr>
+<tr><td>“Frozen-value pattern and exceptions”</td><td>“V and P, in-O1/O4. Listing evaluations and named experimental reductions are IMPORT. Additional unreviewed physical laws for the census and arithmetic: none.”</td></tr>
+<tr><td>“Every positive store energy has a standing-wave witness”</td><td>“Equations (1) and (3), in-O1. Conditional on IP1, IP2, IP4. Further imports: none.”</td></tr>
+<tr><td>“The centre coefficient is <span class="m">e/C²</span>, and scalar occupancy has a measured preparation scale”</td><td>“M, in-O1/O3. Add IP3 clock and coupling. The scalar result also uses bounded spin G2, the explicit carried-store inventory and HG-P02/S126M.”</td></tr>
+<tr><td>“A physical list of complete packets is open”</td><td>“Two cycles and D1, in-O2. Uses IP1, IP2, IP4 for the returned waves. An action quantum contributes none to the proof.”</td></tr>
+<tr><td>“The four-constant test has rank zero”</td><td>“Equations (5)–(6), in-O3/O4. Conditional on the agreed Form and register. Additional unreviewed laws or calibration imports: none.”<a class="lnote" href="#L1">L1</a></td></tr>
+<tr><td>“Candidate whole and search constraints”</td><td>“L, in-O1/O2. Conditional on OPL-0003/0004, the stated free dispersion, measured endpoint evaluations and the specific search response when used. No exposure-independent exclusion is exported.”</td></tr>
+</table>
+<p>Section 7, Definition of completeness and completion tests:</p>
+<table>
+<tr><th>“Test”</th><th>“Result”</th></tr>
+<tr><td>“Account for every frozen row and distinguish a joint entry, blank, limit, estimate, pole and copied charge state”</td><td>“Constructed. 110 rows. The property-level corrections and the 1,170-row census are explicit.”<a class="lnote" href="#L12">L12</a></td></tr>
+<tr><td>“Exhibit mode, action, energy, inertia and limiting cases”</td><td>“Conditionally constructed on [IP1–IP4]. Equation (3), the empty wave, same-energy overtone and centre derivative give finite tests.”</td></tr>
+<tr><td>“Identify the complete admitted inertia spectrum”</td><td>“Stopped at [I-in-N2, no identified physical action-phase closing on a specified cycle].”</td></tr>
+<tr><td>“Compute numerical definition allowing unknown preparations”</td><td>“Constructed. Exact augmented and amplitude ranks both 39 on the distinct printed point targets. Constant rank zero, with the global four-direction proof for any number of targets.”<a class="lnote" href="#L1">L1</a></td></tr>
+<tr><td>“Independently check a physical energy–inertia pair for a frozen particle”</td><td>“Stopped at [missing independent signed preparation, primary readings and scale budgets in D3]. The quoted pion central value and the incompatible literal input were recomputed separately.”</td></tr>
+<tr><td>“Determine occupied seven-space wholes or exclude a whole from one unfilled energy”</td><td>“The free energy image is conditionally constructed. Physical identification stops at the admitted preparation-to-joint-reading map in I-orth and the specified search response.”</td></tr>
+</table>
+</div></div>
+</main></body></html>

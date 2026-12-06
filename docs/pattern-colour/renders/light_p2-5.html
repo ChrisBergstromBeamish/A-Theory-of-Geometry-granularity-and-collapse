@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Pattern in the Colour Space (K_C)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --plus:#2f5d8a; --zero:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --plus:#8db6dd; --zero:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --plus:#8db6dd; --zero:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{overflow-x:auto}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.pl{background:var(--fixed-bg);color:var(--fixed);border:1px dashed var(--fixed)}
+.pill.sc{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.pb{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.small{font-size:14.5px;color:var(--ink2)}
+.quote{font-style:italic}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:7%}
+#s5-table th:nth-child(2){width:33%}
+#s5-table th:nth-child(3){width:20%}
+#s5-table code{font-size:12px}
+/* the author's approved prose, carried word for word */
+.approved{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:16px 20px;margin:12px 0 18px}
+.approved .src-lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 8px}
+.approved h4{color:var(--accent)}
+.lmark{font:700 10.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--open);background:var(--open-bg);border:1px solid var(--open);border-radius:3px;padding:1px 4px;margin-left:3px;text-decoration:none;vertical-align:2px}
+.repl{border-bottom:2px dotted var(--open)}
+.lflag{background:var(--open-bg);border-radius:2px}
+.approved .m,.m{font-family:"Cambria Math","STIX Two Math",Cambria,Georgia,serif;white-space:nowrap}
+.approved .eq.m{white-space:normal}
+.approved details{margin:4px 0 12px;font-size:15.5px}
+.approved summary{cursor:pointer;color:var(--accent);font:600 13.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.approved table{font-size:14px}
+.toy{background:var(--surface);border:2px dashed var(--open);border-radius:6px;padding:14px 18px;margin:14px 0}
+.toy .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+.inst{background:var(--surface);border:2px dashed var(--rp);border-radius:6px;padding:14px 18px;margin:14px 0}
+.inst .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--rp);margin:0 0 6px}
+.sv-cell{fill:var(--plane);stroke:var(--plane-line);stroke-width:1}
+.sv-empty{fill:none;stroke:var(--plane-line);stroke-width:1.2;stroke-dasharray:4 3}
+.sv-nr{fill:var(--plane-line)}
+.sv-w{fill:var(--accent);opacity:.75}
+.sv-q{fill:var(--minus);opacity:.75}
+.sv-g{fill:var(--fixed);opacity:.85}
+.sv-x{fill:var(--muted);opacity:.85}
+.sv-imp{fill:var(--open)}
+@keyframes cyc3{0%,30%{opacity:1}36%,94%{opacity:0}100%{opacity:1}}
+.ph{opacity:0;animation:cyc3 9s infinite}
+.ph1{animation-delay:0s}.ph2{animation-delay:-6s}.ph3{animation-delay:-3s}
+@media (prefers-reduced-motion: reduce){.ph{animation:none;opacity:0}.ph2{opacity:1}}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:0 0 14px}
+.formula .row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;padding:6px 0}
+.formula .row+.row{border-top:1px dashed var(--line)}
+.formula .flab{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.formula .feq{font:19px/1.5 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 12px;font-size:15.5px;color:var(--ink2)}
+dl.key dt{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;color:var(--ink)}
+dl.key dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+.pillo{display:inline-block;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;margin-bottom:4px;color:var(--open);background:var(--open-bg)}
+td.c{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:17px;white-space:nowrap}
+ul.gaps{padding-left:20px;margin:0}
+ul.gaps li{margin:0 0 12px}
+/* drawing classes (the carried pictures, as the summary draws them) */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.8}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.55;fill:none}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-zero{stroke:var(--zero)}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-zero{fill:var(--zero)} .f-acc{fill:var(--accent)}
+.env{stroke-width:2.4;fill:none}
+.env-d{stroke-width:1.5;fill:none;stroke-dasharray:4 4;opacity:.6}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.o35{opacity:.35}
+.mk path{stroke:none}
+.ribbon{stroke:var(--muted);stroke-width:.9;fill:none;opacity:.35}
+.loop{stroke:var(--muted);stroke-width:1.3;fill:none;opacity:.75}
+.rung{stroke:var(--muted);stroke-width:1;opacity:.28}
+.tick{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.mbar{fill:var(--plane);stroke:var(--plane-line);stroke-width:1}
+/* drawing classes (the new pictures) */
+.sv-axis{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.sv-cone{fill:var(--accent-soft);stroke:none}
+.sv-edge{stroke:var(--accent);stroke-width:2.4}
+.sv-dot{fill:var(--accent)}
+.sv-dot2{fill:var(--minus)}
+.sv-dotz{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.sv-grey{fill:var(--plane-line)}
+.sv-greyline{stroke:var(--plane-line);stroke-width:1.4;stroke-dasharray:4 4}
+.sv-bar{fill:var(--accent);opacity:.85}
+.sv-bar2{fill:var(--minus);opacity:.85}
+.sv-base{stroke:var(--ink2);stroke-width:1.2}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-mut{fill:var(--muted)}
+.sv-b{font-weight:700}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .formula .row{grid-template-columns:1fr;gap:2px}
+  td.c{white-space:normal}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="blk" id="p2-5">
+<h3>2.5 What the observations on file read</h3>
+<p>Colour is, by definition, the attribute with five characteristics (DEF C-1): resolved structure of hadronic events (jets; CL1), the hadron-to-muon production ratio (CL2), the neutral pion's two-photon decay (CL3), three like constituents in one whole of spin 3/2 (CL4), and no isolated colour-bearing product detected (CL5). The reading of the colour space is not yet shown to have any of the five. Each observation behind them reads something else, at its own detector: the hadron-to-muon ratio, 1,400 points in 45 series from 0.300 to 188.700 GeV; the neutral pion, nine measurement lines; J = 3/2 on the ten Δ and Ω rows; tracks, energies and angles of jets and inelastic scattering; the daughter channels of H25 to H27; the searches, 218 measurement lines. Each is a constraint on a forward equation from a colour wave to that detector, not yet written, and each "three" read from them comes from the comparison theory's premises (Picture 4). The published page's account of each:</p>
+<div class="approved" id="ap-ratio">
+<p class="src-lab">The published page's evidence (P): the hadron-to-muon ratio · approved prose, carried word for word (source lines 183 to 185)</p>
+<h4>What the hadron-to-muon production ratio reads</h4>
+<p>The compilation has <b>1,400 energy points in 45 series</b>, from <span class="m">0.300</span> to <span class="m">188.700</span> GeV. It retains the collision energy, energy interval, ratio, upper and lower statistical errors, normalization uncertainty, source and point-dependent systematic terms. Additional lines can belong to the same point. The 876 <code>EXCLSUM 19</code> points are a sum of exclusive cross sections below 2 GeV. The header identifies measured channels, radiative-return analyses and an estimated <span class="m">K<sub>L</sub>K<sub>L</sub>(2π)<sup>0</sup></span> contribution. The compiled ratios are <b>IMPORT as reductions</b>. Selected tracks, detector energies and event counts are <b>OBSERVED in the respective experiments</b>. No line of the compilation contains an individual colour observation.</p>
+</div>
+
+<div class="approved" id="ap-denominator">
+<p class="src-lab">The published page's evidence (P): the denominators · approved prose, carried word for word (source lines 222 to 222)</p>
+<p><b>Denominator provenance by data set.</b> The reference in each cell is the exact short locator printed in the ratio file. For every cell, the experiment-level choice <i>counted muon pairs or calculated reference</i> is <b>unresolved in the frozen extract</b>. The extract does decide the denominator of the compiled column at the <span class="m">Z</span> peak. Its 16 points from 91.034 to 91.294 GeV, in the series ABREU 94, ABREU 94G, ACCIARRI 94, ACTON 93C, ALEXANDER 91C and BUSKULIC 93, <span class="lflag">lie between 3455.6 and 3540.1, 166 to 170 times the listing’s hadronic-to-muonic <span class="m">Z</span> width ratio</span><a class="lmark" href="#L13">L13</a> <span class="m">20.785 ± 0.033</span> (S044R9, <b>evaluated, IMPORT</b>). A ratio to muon pairs counted at the same energy would lie near the latter, conditional on the relation between on-peak event ratios and partial widths, <b>IMPORT</b>. At those energies the compiled <span class="m">R</span> is therefore a ratio to a calculated reference, not to a counted muon-pair rate. How each experiment normalized its hadronic numerator remains unresolved. For <code>EXCLSUM 19</code> the numerator is explicitly compiled and requires the normalization of each contributing channel. For <code>BAI 00C</code> the continuation lines explicitly identify electromagnetic effects. At <span class="m">2.600</span> GeV its <span class="m">R = 2.640 ± 0.050</span> statistical has a <span class="m">2.12%</span> luminosity-plus-Bhabha-background term and a <span class="m">2.60%</span> radiative-correction term, among the separate contributions. Neither term identifies a counted muon denominator. The file guide’s description of <span class="m">R</span> gives the measured quantity’s name. It does not document a measured muon control sample for each series.</p>
+</div>
+
+<p class="small">The published page's table of the 45 series and the points of each stays with that page (a secondary document of this one).</p>
+<div class="approved" id="ap-missing">
+<p class="src-lab">The published page's evidence (P): what is missing · approved prose, carried word for word (source lines 250 to 250)</p>
+<p>The missing product for each named source is its hadronic cross-section or ratio definition, selected muon control counts if used, luminosity determination, radiative factors and covariance. For <code>EXCLSUM 19</code> it also includes the compiler’s conversion to <span class="m">R</span>, exclusive-channel contributions and common errors. The compilation names hep-ph/0312114 for its compilation method and identifies the later channel updates in its header. The experiment-by-experiment denominator calculation stops there. Even perfect knowledge of those denominators would still require a colour-wave production equation to turn the rates into colour anchors.</p>
+</div>
+
+<div class="approved" id="ap-pion">
+<p class="src-lab">The published page's evidence (P): the neutral pion · approved prose, carried word for word (source lines 252 to 266)</p>
+<h4>The neutral pion</h4>
+<p>PDG S009T gives <span class="m">(8.43 ± 0.13) × 10<sup>−17</sup> s</span>, <b>evaluated, IMPORT</b>, AC, “OUR AVERAGE”, scale factor 1.245535. The underlying listing number is <span class="m">8.425512205250367 × 10<sup>−17</sup> s</span>, with symmetric error <span class="m">1.344748885230856 × 10<sup>−18</sup> s</span>. It identifies ATHERTON 1985 as the only direct lifetime measurement, and it states: “Most experiments measure the pi0 width which we convert to a lifetime.” The average uses the five lines the listing marks [A]: LARIN 2020, BYCHKOV 2009, WILLIAMS 1988, ATHERTON 1985 and BROWMAN 1974. The listing excludes the two 1970 Primakoff results because “they suffered model-related systematics unknown at the time”, and LARIN 2011 is superseded by LARIN 2020. Here are all nine measurement lines. The values are the experimental results as tabulated, in <span class="m">10<sup>−17</sup> s</span>. Two errors retain the order printed by the experiment.</p>
+<div class="wrap"><table>
+<tr><th>Experiment</th><th>Published method or channel</th><th>Tabulated result</th></tr>
+<tr><td>LARIN 2020, Science 368, 506</td><td>Primakoff production, <span class="m"><sup>12</sup>C</span> and <span class="m"><sup>28</sup>Si</span>, combined with PrimEx-I</td><td><span class="m">8.337 ± 0.056 ± 0.112</span></td></tr>
+<tr><td>BYCHKOV 2009, PRL 103, 051802</td><td><span class="m">π<sup>+</sup>→e<sup>+</sup>νγ</span>, using a conserved-vector-current relation</td><td><span class="m">8.5 ± 1.1</span></td></tr>
+<tr><td>WILLIAMS 1988, PR D38, 1365</td><td><span class="m">e<sup>+</sup>e<sup>−</sup>→e<sup>+</sup>e<sup>−</sup>π<sup>0</sup></span>, 1,182 events, two-photon width analysis</td><td><span class="m">8.4 ± 0.5 ± 0.5</span></td></tr>
+<tr><td>ATHERTON 1985, PL 158B, 81</td><td>Direct lifetime, counter technique</td><td><span class="m">8.97 ± 0.22 ± 0.17</span></td></tr>
+<tr><td>BROWMAN 1974, PRL 33, 1400</td><td>Primakoff production</td><td><span class="m">8.2 ± 0.4</span></td></tr>
+<tr><td>LARIN 2011, PRL 106, 162303</td><td>Primakoff production, superseded by the 2020 combination</td><td><span class="m">8.32 ± 0.15 ± 0.18</span></td></tr>
+<tr><td>BELLETTINI 1970, NC 66A, 243</td><td>Primakoff production</td><td><span class="m">5.6 ± 0.6</span></td></tr>
+<tr><td>KRYSHKIN 1970, JETP 30, 1037</td><td>Primakoff production</td><td><span class="m">9 ± 0.68</span></td></tr>
+<tr><td>BELLETTINI 1965B, NC 40A, 1139</td><td>Primakoff production</td><td><span class="m">7.3 ± 1.1</span></td></tr>
+</table></div>
+</div>
+
+<div class="approved" id="ap-likes">
+<p class="src-lab">The published page's evidence (P): like shares and resolved tracks · approved prose, carried word for word (source lines 289 to 299)</p>
+<h4>Like shares, resolved tracks and isolated products</h4>
+<p><b>The <span class="m">Δ</span> and <span class="m">Ω</span> entries.</b> All eight B033 rows and both S024 rows have listed <span class="m">J = 3/2</span>. This is a discrete spin designation with no numerical uncertainty supplied in that column. The extract holds no measurement line whose quantity is the spin of either entry; the J column is the value printed on the listing’s particle rows. B033 includes pion–nucleon partial-wave analyses. S024 includes daughter angular analyses such as the <span class="m">ΛK<sup>−</sup></span> channel. Reconstructing their spin evidence from detector observations requires the binned angular distributions, acceptance, polarization information where used and competing spin hypotheses. B033RE, for example, identifies the ARNDT 2006 pion–nucleon analysis. A pole position printed under B033RE is a separate observable. On the constituent classification the like-share examples are <span class="m">Δ<sup>++</sup></span> (<span class="m">uuu</span>), <span class="m">Δ<sup>−</sup></span> (<span class="m">ddd</span>), <span class="m">Ω<sup>−</sup></span> (<span class="m">sss</span>) and their conjugates. The two middle <span class="m">Δ</span> charge states have mixed flavour assignments.</p>
+<p>The conventional argument is a constituent-model reduction, <b>IMPORT</b>, and it has an exact mathematical strength. Assume three identical fermionic constituents, a symmetric orbital, spin and flavour factor, and antisymmetry of the full state. An additional factor of dimension <span class="m">d</span> then has to contain a nonzero alternating three-tensor. Its independent basis tensors are indexed by <span class="m">i &lt; j &lt; k</span>, so their number is <span class="m">C(d, 3)</span>. It is positive precisely for <span class="m">d ≥ 3</span>. Even on those comparison premises the argument gives a <b>lower bound</b>. Exact triplicity adds the minimal or fundamental-triplet assignment. A whole-spin reading alone supplies none of the constituent permutation premises.</p>
+<p><b>Jets and scattering.</b> TASSO at PETRA measured outgoing tracks and energies in planar multijet events. The 1969 inelastic electron–proton experiment measured scattered-electron energies and angles. These quantities are <b>OBSERVED at the primary experiments</b>. Their selected numerical histograms, covariances and migration matrices are absent. G021K separately lists five spin analyses, from DELPHI, OPAL, CELLO, PLUTO and TASSO, distinguishing spin one from spin zero, with no adopted numeric summary. A spin analysis and a count of eight independently identified colour exchanges have different readouts.</p>
+<p>For example, from measured momenta one can form <span class="m">S<sub>ij</sub> = Σ<sub>ℓ</sub>p<sub>ℓi</sub>p<sub>ℓj</sub>/Σ<sub>ℓ</sub>|<b>p</b><sub>ℓ</sub>|<sup>2</sup></span>. Two equal back-to-back tracks have eigenvalues <span class="m">(1,0,0)</span>. Three equal planar tracks at <span class="m">120°</span> give <span class="m">Σ<sub>ℓ</sub><b>p</b><sub>ℓ</sub> = 0</span> and eigenvalues <span class="m">(1/2,1/2,0)</span>, by summing the three outer products. A detector can distinguish those geometries even at equal total momentum. No index in <span class="m">S<sub>ij</sub></span> measures the colour of a share. In the published proton fixture, keeping the same selected events and aligned edges also gives <span class="m">C<sub>ij</sub> = Σ<sub>r,s = 0</sub><sup>1</sup>F<sub>2i+r,2j+s</sub></span> for <span class="m">100 MeV × 2°</span> versus <span class="m">50 MeV × 1°</span> bins. The finer histogram can distinguish occupancies with the same coarse sum. The proposed 10 GeV fixture has no identified measured histogram in this packet.</p>
+<p>For roster H25–H27 the detected channels are <span class="m">J/ψ p</span>, <span class="m">π<sup>±</sup>J/ψ</span> and <span class="m">D<sup>0</sup>D<sup>0</sup>π<sup>+</sup></span>. Positive-channel electric sums are respectively <span class="m">0+1, 1+0, 0+0+1</span>, in proton-charge units. These are constraints on the outgoing products. Recovering a colour reading through a balance would require the internal directional reading of the participants and the law accounting for its transfer. Neither comes from adding daughter electric charges.</p>
+</div>
+
+</div>
+</main></body></html>

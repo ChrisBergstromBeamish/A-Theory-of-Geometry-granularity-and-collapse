@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Pattern in the Colour Space (K_C)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --plus:#2f5d8a; --zero:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --plus:#8db6dd; --zero:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --plus:#8db6dd; --zero:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{overflow-x:auto}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.pl{background:var(--fixed-bg);color:var(--fixed);border:1px dashed var(--fixed)}
+.pill.sc{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.pb{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.small{font-size:14.5px;color:var(--ink2)}
+.quote{font-style:italic}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:7%}
+#s5-table th:nth-child(2){width:33%}
+#s5-table th:nth-child(3){width:20%}
+#s5-table code{font-size:12px}
+/* the author's approved prose, carried word for word */
+.approved{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:16px 20px;margin:12px 0 18px}
+.approved .src-lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 8px}
+.approved h4{color:var(--accent)}
+.lmark{font:700 10.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--open);background:var(--open-bg);border:1px solid var(--open);border-radius:3px;padding:1px 4px;margin-left:3px;text-decoration:none;vertical-align:2px}
+.repl{border-bottom:2px dotted var(--open)}
+.lflag{background:var(--open-bg);border-radius:2px}
+.approved .m,.m{font-family:"Cambria Math","STIX Two Math",Cambria,Georgia,serif;white-space:nowrap}
+.approved .eq.m{white-space:normal}
+.approved details{margin:4px 0 12px;font-size:15.5px}
+.approved summary{cursor:pointer;color:var(--accent);font:600 13.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.approved table{font-size:14px}
+.toy{background:var(--surface);border:2px dashed var(--open);border-radius:6px;padding:14px 18px;margin:14px 0}
+.toy .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+.inst{background:var(--surface);border:2px dashed var(--rp);border-radius:6px;padding:14px 18px;margin:14px 0}
+.inst .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--rp);margin:0 0 6px}
+.sv-cell{fill:var(--plane);stroke:var(--plane-line);stroke-width:1}
+.sv-empty{fill:none;stroke:var(--plane-line);stroke-width:1.2;stroke-dasharray:4 3}
+.sv-nr{fill:var(--plane-line)}
+.sv-w{fill:var(--accent);opacity:.75}
+.sv-q{fill:var(--minus);opacity:.75}
+.sv-g{fill:var(--fixed);opacity:.85}
+.sv-x{fill:var(--muted);opacity:.85}
+.sv-imp{fill:var(--open)}
+@keyframes cyc3{0%,30%{opacity:1}36%,94%{opacity:0}100%{opacity:1}}
+.ph{opacity:0;animation:cyc3 9s infinite}
+.ph1{animation-delay:0s}.ph2{animation-delay:-6s}.ph3{animation-delay:-3s}
+@media (prefers-reduced-motion: reduce){.ph{animation:none;opacity:0}.ph2{opacity:1}}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:0 0 14px}
+.formula .row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;padding:6px 0}
+.formula .row+.row{border-top:1px dashed var(--line)}
+.formula .flab{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.formula .feq{font:19px/1.5 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 12px;font-size:15.5px;color:var(--ink2)}
+dl.key dt{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;color:var(--ink)}
+dl.key dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+.pillo{display:inline-block;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;margin-bottom:4px;color:var(--open);background:var(--open-bg)}
+td.c{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:17px;white-space:nowrap}
+ul.gaps{padding-left:20px;margin:0}
+ul.gaps li{margin:0 0 12px}
+/* drawing classes (the carried pictures, as the summary draws them) */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.8}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.55;fill:none}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-zero{stroke:var(--zero)}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-zero{fill:var(--zero)} .f-acc{fill:var(--accent)}
+.env{stroke-width:2.4;fill:none}
+.env-d{stroke-width:1.5;fill:none;stroke-dasharray:4 4;opacity:.6}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.o35{opacity:.35}
+.mk path{stroke:none}
+.ribbon{stroke:var(--muted);stroke-width:.9;fill:none;opacity:.35}
+.loop{stroke:var(--muted);stroke-width:1.3;fill:none;opacity:.75}
+.rung{stroke:var(--muted);stroke-width:1;opacity:.28}
+.tick{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.mbar{fill:var(--plane);stroke:var(--plane-line);stroke-width:1}
+/* drawing classes (the new pictures) */
+.sv-axis{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.sv-cone{fill:var(--accent-soft);stroke:none}
+.sv-edge{stroke:var(--accent);stroke-width:2.4}
+.sv-dot{fill:var(--accent)}
+.sv-dot2{fill:var(--minus)}
+.sv-dotz{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.sv-grey{fill:var(--plane-line)}
+.sv-greyline{stroke:var(--plane-line);stroke-width:1.4;stroke-dasharray:4 4}
+.sv-bar{fill:var(--accent);opacity:.85}
+.sv-bar2{fill:var(--minus);opacity:.85}
+.sv-base{stroke:var(--ink2);stroke-width:1.2}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-mut{fill:var(--muted)}
+.sv-b{font-weight:700}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .formula .row{grid-template-columns:1fr;gap:2px}
+  td.c{white-space:normal}
+}
+</style>
+</head>
+<body>
+<main>
+<section id="appxC">
+<h2>Appendix C. The Lean statements</h2>
+<p class="small">Copied by the build, character for character, from their files (the statement only; the docstrings are the library's narrative and carry nothing). Each card says where the statement is and its status.</p>
+<h3 id="cg-31">Point 3.1 · The census and its routing</h3>
+<div class="card" id="c-CensusRow-readings"><h4><code>CensusRow.readings</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · particle-patterns, the census Lean (edition 3 the last with Lean); one independent review with its disposition; not public · <code>particle-patterns/ParticlePatterns/Reconciliation.lean</code>, line 214 (patterns root, local only, not public)</p><pre class="src">def CensusRow.readings (r : CensusRow) : (s : Space) → List (Item s)
+  | .electric =&gt; r.electricReadings
+  | .spin =&gt; r.spinReadings
+  | .inertia =&gt; r.inertiaReadings
+  | .colour | .flavour | .gravity | .receiver =&gt; []</pre></div>
+<div class="card" id="c-AllAdmitted"><h4><code>AllAdmitted</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · particle-patterns, the census Lean (edition 3 the last with Lean); one independent review with its disposition; not public · <code>particle-patterns/ParticlePatterns/Reconciliation.lean</code>, line 221 (patterns root, local only, not public)</p><pre class="src">def AllAdmitted (r : CensusRow) (s : Space) : Prop :=
+  ∀ v ∈ r.readings s, v.reading.Admitted</pre></div>
+<div class="card" id="c-Alarm"><h4><code>Alarm</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · particle-patterns, the census Lean (edition 3 the last with Lean); one independent review with its disposition; not public · <code>particle-patterns/ParticlePatterns/Reconciliation.lean</code>, line 225 (patterns root, local only, not public)</p><pre class="src">def Alarm (r : CensusRow) (s : Space) : Prop :=
+  ∃ v ∈ r.readings s, ¬ v.reading.Admitted</pre></div>
+<div class="card" id="c-Certifies"><h4><code>Certifies</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · particle-patterns, the census Lean (edition 3 the last with Lean); one independent review with its disposition; not public · <code>particle-patterns/ParticlePatterns/Reconciliation.lean</code>, line 236 (patterns root, local only, not public)</p><pre class="src">def Certifies (r : CensusRow) (s : Space) : Status → Prop
+  | .admitted =&gt; (r.readings s).isEmpty = false ∧ AllAdmitted r s
+  | .alarm =&gt; Alarm r s
+  | .noReading =&gt; (r.readings s).isEmpty = true</pre></div>
+<h3 id="cg-32">Point 3.2 · The test of one colour reading</h3>
+<div class="card" id="c-Reading-Admitted"><h4><code>Reading.Admitted</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · particle-patterns, the census Lean (edition 3 the last with Lean); one independent review with its disposition; not public · <code>particle-patterns/ParticlePatterns/Reconciliation.lean</code>, line 142 (patterns root, local only, not public)</p><pre class="src">def Reading.Admitted {s : Space} : Reading s → Prop
+  | .whole q =&gt; OnLattice q
+  | .share q =&gt; ShareAt q
+  | .wholeBand lo hi =&gt; (⌈lo⌉ : ℚ) ≤ hi
+  | .wholeAbsLimit u =&gt; 0 &lt; u
+  | .shareBand lo hi =&gt; lo ≤ hi ∧ ShareAt lo ∧ ShareAt hi
+  | .magnitude j =&gt; SpinAt j
+  | .character j b =&gt; SpinAt j ∧ SameCharacter j b
+  | .spinLower lo b =&gt;
+    let l := lowerSpinWitness lo b
+    2 * lo ≤ (l : ℚ) ∧ (b.map (fun n =&gt; decide ((l : ℤ) % 2 = n % 2))).getD true = true
+  | .colourPair ν e j =&gt; 0 &lt; ν ∧ ν * |j| ≤ e
+  | .flavourIndex n | .flavourGap n =&gt; 0 &lt; n
+  | .energy e =&gt; 0 &lt; e
+  | .energyBand lo hi =&gt; 0 &lt; lo ∧ lo ≤ hi
+  | .energyUpper u =&gt; 0 &lt; u
+  | .tidalRatio t r =&gt; 0 &lt; 1 + t ∧ r = 1 + t
+  | .release c f slope a =&gt; 0 &lt; c ∧ 0 &lt; f ∧ a = -(c ^ 2) * (slope / f)
+  | .force b η f =&gt; 0 &lt; η ∧ -|b| * η ≤ f ∧ f ≤ |b| * η</pre></div>
+<div class="card" id="c-colour_cone"><h4><code>colour_cone</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L324"><code>Patterns/Finite/Algebra.lean</code></a>, line 324 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem colour_cone (ν e j : ℝ) (hn : 0 &lt; ν) :
+    (∃ ep em : ℝ, 0 ≤ ep ∧ 0 ≤ em ∧ ep+em=e ∧ ep-em=ν*j) ↔
+    ν*|j| ≤ e</pre></div>
+<div class="card" id="c-colour_wave_cone"><h4><code>colour_wave_cone</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · Codex draft of General Batch 2, checked (CHECK-DRAFT-GENERAL-BATCH-2), corrections applied; not frozen · <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>docs/general-batch-2/codex_draft/GeneralBatch2.lean</code></a>, line 317 (index repository, working copy)</p><pre class="src">theorem colour_wave_cone (M ν : ℝ) (hM : 0 &lt; M) (hν : 0 &lt; ν) :
+    (∀ (w p : ℝ → ℝ) (_hw : ContDiff ℝ 1 w) (_hp : Continuous p)
+      (_hwT : Function.Antiperiodic w (2 * π)) (_hpT : Function.Antiperiodic p (2 * π)),
+      SliceLaws M ν w p) ∧
+    (∀ (E J : ℝ) (_cone : ν * |J| ≤ E), ∃ a, Realization M ν E J a)</pre></div>
+<div class="card" id="c-colour_closings"><h4><code>colour_closings</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean#L218"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean</code></a>, line 218 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem colour_closings {s ν : ℝ} (hs : s ≠ 0) (hν : ν ≠ 0) (S : Finset ℤ) (c : ℤ → ℂ)
+    {R₁ R₂ R₃ R₄ : TripRoutes}
+    (h₁ : TripPhaseReturn s
+      (∫ t in (0 : ℝ)..(2 * π), orbitOneForm (translationRates S) (onBands S c) t) (-1) R₁)
+    (h₂ : TripPhase s
+      (∫ t in (0 : ℝ)..(4 * π), orbitOneForm (translationRates S) (onBands S c) t) R₂)
+    (h₃ : TripPhase s (∫ t in (0 : ℝ)..(2 * π), orbitOneForm commonRates (onBands S c) t) R₃)
+    (h₄ : TripPhase s
+      (∫ t in (0 : ℝ)..(4 * π / ν), orbitOneForm (timeRates ν S) (onBands S c) t) R₄) :
+    (R₁.WaveExists ↔ ∃ n : ℤ, colourJ S c = (n + 1 / 2) * s) ∧
+    (R₂.WaveExists ↔ ∃ n : ℤ, 2 * colourJ S c = n * s) ∧
+    (R₃.WaveExists ↔ ∃ n : ℤ, colourI S c = n * s) ∧
+    (R₄.WaveExists ↔ ∃ n : ℤ, 2 * colourE ν S c / ν = n * s)</pre></div>
+<div class="card" id="c-circuit_closing_excludes_zero"><h4><code>circuit_closing_excludes_zero</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean#L258"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean</code></a>, line 258 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem circuit_closing_excludes_zero {s : ℝ} (hs : s ≠ 0) :
+    ¬ ∃ n : ℤ, (0 : ℝ) = (n + 1 / 2) * s</pre></div>
+<div class="card" id="c-closed_cycle_lattice_loop"><h4><code>closed_cycle_lattice_loop</code></h4><p class="gl">theorem · <span class="pill pl">PLACED, NOT PUBLIC</span> · frozen (plan/FROZEN.json), placed, verified; no independent review of the placed file yet · <code>Patterns/Round2/SpaceColour.lean</code>, line 188 (patterns root, local only, not public)</p><pre class="src">theorem closed_cycle_lattice_loop (ε α β γ : ℝ) :
+    (∀ b : ℤ, (b : ℝ) + ε ≠ 0 → ∃ k : ℤ, α * ((b : ℝ) + ε) + β + γ * |(b : ℝ) + ε| = k) ↔
+    (∃ p : ℤ, α + γ = p) ∧ (∃ q : ℤ, α - γ = q) ∧
+      (∃ k : ℤ, β + ε * (α + γ) = k) ∧ (∃ k : ℤ, β + ε * (α - γ) = k)</pre></div>
+<div class="card" id="c-chart_return_iff"><h4><code>chart_return_iff</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Colour.lean#L640"><code>Patterns/Analysis/Colour.lean</code></a>, line 640 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem chart_return_iff (I s : ℝ) (hs : 0 &lt; s) :
+    Complex.exp (((2 * π * I / s : ℝ) : ℂ) * Complex.I) = 1 ↔ ∃ n : ℤ, I = n * s</pre></div>
+<div class="card" id="c-leaf_reading_range"><h4><code>leaf_reading_range</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Colour.lean#L627"><code>Patterns/Analysis/Colour.lean</code></a>, line 627 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem leaf_reading_range {h I : ℝ} (hh : 0 &lt; h) (hI : 0 &lt; I) (j : ℝ) (hj : |j| ≤ h * I) :
+    ∃ ϑ ∈ Icc 0 π, h * I * Real.cos ϑ = j</pre></div>
+<div class="card" id="c-trip_readings"><h4><code>trip_readings</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · the checker&#x27;s scratch Lean (CHECK-COLOUR-C6), compiled, three standard axioms; on no freeze list yet · <a class="wc" href="../../docs/space-colour/reviews/check_colour_c6_scripts/CheckColourC6.lean"><code>docs/space-colour/reviews/check_colour_c6_scripts/CheckColourC6.lean</code></a>, line 70 (index repository, working copy)</p><pre class="src">theorem trip_readings (s : ℝ) (hs : s ≠ 0) :
+    (∀ J, T1 s J → T3 s J) ∧ (∀ J, T2 s J → T3 s J) ∧ (∀ J, ¬ (T1 s J ∧ T2 s J)) ∧
+    (∀ J, T3 s J → T1 s J ∨ T2 s J) ∧ (T3 s (s/2) ∧ T2 s (s/2) ∧ ¬ T1 s (s/2)) ∧
+    (T1 s 0 ∧ ¬ T2 s 0)</pre></div>
+<div class="card" id="c-ColourTurn_goal"><h4><code>ColourTurn_goal</code></h4><p class="gl">definition · <span class="pill df">GOAL</span> · a statement of what is open, not a theorem · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsTargets.lean#L61"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsTargets.lean</code></a>, line 61 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">def ColourTurn_goal (s ν : ℝ) (colourTripMultiplier : Finset ℤ → (ℤ → ℂ) → ℂ) : Prop :=
+  (∀ S c, colourTripMultiplier S c =
+      Complex.exp (((2 * π * colourJ S c / s : ℝ) : ℂ) * Complex.I)) ∨
+  (∀ S c, colourTripMultiplier S c =
+      -Complex.exp (((2 * π * colourJ S c / s : ℝ) : ℂ) * Complex.I)) ∨
+  (∀ S c, colourTripMultiplier S c =
+      Complex.exp (((2 * π * (2 * colourJ S c) / s : ℝ) : ℂ) * Complex.I)) ∨
+  (∀ S c, colourTripMultiplier S c =
+      Complex.exp (((2 * π * colourI S c / s : ℝ) : ℂ) * Complex.I)) ∨
+  (∀ S c, colourTripMultiplier S c =
+      Complex.exp (((2 * π * (2 * colourE ν S c / ν) / s : ℝ) : ℂ) * Complex.I))</pre></div>
+<div class="card" id="c-colour_candidates"><h4><code>colour_candidates</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · particle-patterns, the census Lean (edition 3 the last with Lean); one independent review with its disposition; not public · <code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 209 (patterns root, local only, not public)</p><pre class="src">theorem colour_candidates : UnifiedTargets.Confinement.colourCandidates</pre></div>
+<div class="card" id="c-neutral_pair_closings"><h4><code>neutral_pair_closings</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean#L294"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean</code></a>, line 294 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem neutral_pair_closings {ν : ℝ} (hν : ν ≠ 0) :
+    colourJ neutralBands neutralPair = 0 ∧ colourI neutralBands neutralPair = 1 ∧
+      2 * colourE ν neutralBands neutralPair / ν = 1 ∧
+      (∃ n : ℤ, 2 * colourJ neutralBands neutralPair = n * 1) ∧
+      (∃ n : ℤ, colourI neutralBands neutralPair = n * 1) ∧
+      (∃ n : ℤ, 2 * colourE ν neutralBands neutralPair / ν = n * 1) ∧
+      ¬ (∃ n : ℤ, colourJ neutralBands neutralPair = (n + 1 / 2) * 1)</pre></div>
+<h3 id="cg-33">Point 3.3 · The census verdict on K_C</h3>
+<div class="card" id="c-UnroutedVerdict"><h4><code>UnroutedVerdict</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · Codex draft of card C1 in this folder, checked (CHECK-DRAFT-PATTERN-MATH: AGREE; its correction D1, the routing&#x27;s label, applied in the file); not frozen, not placed · <a class="wc" href="../../docs/pattern-colour/codex_draft/PatternMath.lean"><code>docs/pattern-colour/codex_draft/PatternMath.lean</code></a>, line 20 (index repository, working copy)</p><pre class="src">abbrev UnroutedVerdict (s : Space) : Prop :=
+  (∀ r, Certifies r s .noReading ∧ ¬ Alarm r s) ∧
+  ∀ rs, Census.inventoryCounts rs s = (0, 0, rs.length) ∧
+    CensusEd2.inventoryCounts rs s = (0, 0, rs.length) ∧
+    CensusEd3.inventoryCounts rs s = (0, 0, rs.length)</pre></div>
+<div class="card" id="c-unrouted_no_reading_of_empty"><h4><code>unrouted_no_reading_of_empty</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · Codex draft of card C1 in this folder, checked (CHECK-DRAFT-PATTERN-MATH: AGREE; its correction D1, the routing&#x27;s label, applied in the file); not frozen, not placed · <a class="wc" href="../../docs/pattern-colour/codex_draft/PatternMath.lean"><code>docs/pattern-colour/codex_draft/PatternMath.lean</code></a>, line 29 (index repository, working copy)</p><pre class="src">theorem unrouted_no_reading_of_empty (s : Space)
+    (hEmpty : ∀ r : CensusRow, r.readings s = []) : UnroutedVerdict s</pre></div>
+<div class="card" id="c-unrouted_no_reading"><h4><code>unrouted_no_reading</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · Codex draft of card C1 in this folder, checked (CHECK-DRAFT-PATTERN-MATH: AGREE; its correction D1, the routing&#x27;s label, applied in the file); not frozen, not placed · <a class="wc" href="../../docs/pattern-colour/codex_draft/PatternMath.lean"><code>docs/pattern-colour/codex_draft/PatternMath.lean</code></a>, line 47 (index repository, working copy)</p><pre class="src">theorem unrouted_no_reading (s : Space) (hSpace : s ∈ [.colour, .flavour, .gravity, .receiver]) :
+    UnroutedVerdict s</pre></div>
+<div class="card" id="c-colour_no_reading"><h4><code>colour_no_reading</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · Codex draft of card C1 in this folder, checked (CHECK-DRAFT-PATTERN-MATH: AGREE; its correction D1, the routing&#x27;s label, applied in the file); not frozen, not placed · <a class="wc" href="../../docs/pattern-colour/codex_draft/PatternMath.lean"><code>docs/pattern-colour/codex_draft/PatternMath.lean</code></a>, line 283 (index repository, working copy)</p><pre class="src">theorem colour_no_reading : UnroutedVerdict .colour</pre></div>
+<div class="card" id="c-alarm_iff"><h4><code>alarm_iff</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · particle-patterns, the census Lean (edition 3 the last with Lean); one independent review with its disposition; not public · <code>particle-patterns/ParticlePatterns/Reconciliation.lean</code>, line 228 (patterns root, local only, not public)</p><pre class="src">theorem alarm_iff (r : CensusRow) (s : Space) : Alarm r s ↔ ¬ AllAdmitted r s</pre></div>
+<div class="card" id="c-CensusEd3-inventoryCounts"><h4><code>CensusEd3.inventoryCounts</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · particle-patterns, the census Lean (edition 3 the last with Lean); one independent review with its disposition; not public · <code>particle-patterns/ParticlePatterns/CensusEd3/Coverage.lean</code>, line 27 (patterns root, local only, not public)</p><pre class="src">def inventoryCounts (rs : List CensusRow) (s : Space) : ℕ × ℕ × ℕ :=
+  rs.foldl (fun (a, f, n) r =&gt;
+    if (r.readings s).isEmpty then (a, f, n+1)
+    else if (r.readings s).all (fun v =&gt; decide v.reading.Admitted) then (a+1, f, n)
+    else (a, f+1, n)) (0, 0, 0)</pre></div>
+<div class="card" id="c-CensusEd3-population_size"><h4><code>CensusEd3.population_size</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · particle-patterns, the census Lean (edition 3 the last with Lean); one independent review with its disposition; not public · <code>particle-patterns/ParticlePatterns/CensusEd3/Coverage.lean</code>, line 56 (patterns root, local only, not public)</p><pre class="src">theorem population_size : population.length = 1196</pre></div>
+<div class="card" id="c-Census-counts_colour"><h4><code>Census.counts_colour</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · particle-patterns, the census Lean (edition 3 the last with Lean); one independent review with its disposition; not public; edition 1 · <code>particle-patterns/ParticlePatterns/Census/Coverage.lean</code>, line 68 (patterns root, local only, not public)</p><pre class="src">theorem counts_colour : inventoryCounts population .colour = (0, 0, 1196)</pre></div>
+<div class="card" id="c-CensusEd2-counts_colour"><h4><code>CensusEd2.counts_colour</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · particle-patterns, the census Lean (edition 3 the last with Lean); one independent review with its disposition; not public; edition 2 · <code>particle-patterns/ParticlePatterns/CensusEd2/Coverage.lean</code>, line 68 (patterns root, local only, not public)</p><pre class="src">theorem counts_colour : inventoryCounts population .colour = (0, 0, 1196)</pre></div>
+<div class="card" id="c-CensusEd3-counts_colour"><h4><code>CensusEd3.counts_colour</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · particle-patterns, the census Lean (edition 3 the last with Lean); one independent review with its disposition; not public; edition 3 · <code>particle-patterns/ParticlePatterns/CensusEd3/Coverage.lean</code>, line 68 (patterns root, local only, not public)</p><pre class="src">theorem counts_colour : inventoryCounts population .colour = (0, 0, 1196)</pre></div>
+<h3 id="cg-34">Point 3.4 · The inventory and the placement test</h3>
+<div class="card" id="c-row_counts"><h4><code>row_counts</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review; a read-back of listed data: a check of observations, not a claim of the theory · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Census.lean#L1413"><code>Patterns/Finite/Census.lean</code></a>, line 1413 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem row_counts :
+    frozenRows.length = 110 ∧ wideRows.length = 1170 ∧ narrow.length = 109 ∧ wide.length = 1170</pre></div>
+<div class="card" id="c-row_25_is_Q123"><h4><code>row_25_is_Q123</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review; a read-back of listed data: a check of observations, not a claim of the theory · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Census.lean#L1418"><code>Patterns/Finite/Census.lean</code></a>, line 1418 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem row_25_is_Q123 :
+    (frozenRows.filter (fun x =&gt; x.id == &quot;Q123&quot;)).map (·.r) = [25]</pre></div>
+<h3 id="cg-35">Point 3.5 · What the observations on file read</h3>
+<div class="card" id="c-empty_signal"><h4><code>empty_signal</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L459"><code>Patterns/Analysis/Receivers.lean</code></a>, line 459 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem empty_signal {Z : Type*} [MeasurableSpace Z] (μZ : Measure Z) (rprod B Psurv acc eff Ri : Z → ℝ)
+    (h : ∀ ζ, rprod ζ = 0) (X : ℝ) :
+    X * ∫ ζ, rprod ζ * B ζ * Psurv ζ * acc ζ * eff ζ * Ri ζ ∂μZ = 0</pre></div>
+<div class="card" id="c-alternating_three_count"><h4><code>alternating_three_count</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review; the comparison&#x27;s arithmetic (IMPORT side) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L514"><code>Patterns/Finite/Algebra.lean</code></a>, line 514 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem alternating_three_count (d : ℕ) :
+    0 &lt; Nat.choose d 3 ↔ 3 ≤ d</pre></div>
+<div class="card" id="c-colour_census_goal"><h4><code>colour_census_goal</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Targets.lean#L125"><code>Patterns/Finite/Targets.lean</code></a>, line 125 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">def colour_census_goal (rPoints series exclsum peaks s009t : ℕ) (s027 : List ℕ) : Prop :=
+  rPoints = 1400 ∧ series = 45 ∧ exclsum = 876 ∧ peaks = 16 ∧ s009t = 9 ∧
+  s027 = [29, 8, 70, 61, 50] ∧ s027.sum = 218</pre></div>
+<div class="card" id="c-Pilot-Closed-colour_census_goal_closed"><h4><code>Pilot.Closed.colour_census_goal_closed</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review; a read-back of listed data: a check of observations, not a claim of the theory · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/MF/DataClosures.lean#L2166"><code>Pilot/MF/DataClosures.lean</code></a>, line 2166 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem Pilot.Closed.colour_census_goal_closed :
+    Patterns.Finite.Targets.colour_census_goal Pilot.Instance.ColourCensus.rPoints Pilot.Instance.ColourCensus.series Pilot.Instance.ColourCensus.exclsum Pilot.Instance.ColourCensus.peaks Pilot.Instance.ColourCensus.s009t Pilot.Instance.ColourCensus.s027</pre></div>
+<div class="card" id="c-Pilot-MF-Check-colour_peak_points"><h4><code>Pilot.MF.Check.colour_peak_points</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review; a read-back of listed data: a check of observations, not a claim of the theory · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/MF/DataClosures.lean#L2173"><code>Pilot/MF/DataClosures.lean</code></a>, line 2173 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem Pilot.MF.Check.colour_peak_points :
+    (Pilot.Instance.ColourCensus.peakPoints.map (·.series)).dedup.length = 6 ∧
+    [&quot;ABREU 94&quot;, &quot;ABREU 94G&quot;, &quot;ACCIARRI 94&quot;, &quot;ACTON 93C&quot;, &quot;ALEXANDER 91C&quot;, &quot;BUSKULIC 93&quot;].all (fun n =&gt; (Pilot.Instance.ColourCensus.peakPoints.map (·.series)).contains n) = true ∧
+    Pilot.Instance.ColourCensus.peakPoints.all (fun p =&gt; [&quot;ABREU 94&quot;, &quot;ABREU 94G&quot;, &quot;ACCIARRI 94&quot;, &quot;ACTON 93C&quot;, &quot;ALEXANDER 91C&quot;, &quot;BUSKULIC 93&quot;].contains p.series) = true ∧
+    Pilot.Instance.ColourCensus.peakPoints.all (fun p =&gt; decide (345558000 ≤ p.r) &amp;&amp; decide (p.r ≤ 354010000)) = true ∧
+    Pilot.Instance.ColourCensus.peakPoints.any (fun p =&gt; p.r == 345558000) = true ∧ Pilot.Instance.ColourCensus.peakPoints.any (fun p =&gt; p.r == 354010000) = true</pre></div>
+<h3 id="cg-36">Point 3.6 · The room the Form has</h3>
+<div class="card" id="c-colour_fibre"><h4><code>colour_fibre</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Colour.lean#L338"><code>Patterns/Analysis/Colour.lean</code></a>, line 338 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem colour_fibre (hν : 0 &lt; ν) (hM : 0 &lt; M) (e j : ℝ) :
+    {x : FEModes ν M | energy x = e ∧ reading x = j} =
+      directionalAllocations ν M ((e + ν * j) / 2) ((e - ν * j) / 2)</pre></div>
+<div class="card" id="c-line_count_iff"><h4><code>line_count_iff</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · Codex draft of General Batch 2, checked (CHECK-DRAFT-GENERAL-BATCH-2), corrections applied; not frozen · <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>docs/general-batch-2/codex_draft/GeneralBatch2.lean</code></a>, line 513 (index repository, working copy)</p><pre class="src">theorem line_count_iff {ν M : ℝ} (hν : 0 &lt; ν) (hM : 0 &lt; M) (e j : ℝ) (k : ℕ) :
+    (∃ x : FEModes ν M, energy x = e ∧ reading x = j ∧ HasOccupiedLines x k) ↔
+    (e = 0 ∧ j = 0 ∧ k = 0) ∨
+    (0 &lt; e ∧ ν * |j| ≤ e ∧ (if e = ν * |j| then 1 else 2) ≤ k)</pre></div>
+<div class="card" id="c-band_signed_action"><h4><code>band_signed_action</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L446"><code>Patterns/Finite/Algebra.lean</code></a>, line 446 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem band_signed_action (ν t : ℝ) (hn : 0 &lt; ν) :
+    (ν * max t 0 - ν * max (-t) 0) / ν = t ∧ 0 ≤ ν * max t 0 ∧ 0 ≤ ν * max (-t) 0</pre></div>
+<div class="card" id="c-three_harmonics"><h4><code>three_harmonics</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L421"><code>Patterns/Finite/Algebra.lean</code></a>, line 421 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem three_harmonics :
+    let ms : Fin 3 → ℚ := ![1/2, 3/2, 5/2]
+    let a2 : Fin 3 → ℚ := fun i =&gt; 1 / (24 * ms i ^ 2)
+    let Em : Fin 3 → ℚ := fun i =&gt; (2 * ms i) ^ 2 * a2 i
+    let Jm : Fin 3 → ℚ := fun i =&gt; (2 * ms i) * ms i * a2 i
+    (∀ i, Em i = 1/6) ∧ (∀ i, Jm i = 1/12) ∧ ∑ i, Em i = 1/2 ∧ ∑ i, Jm i = 1/4 ∧
+      (∀ i, Jm i / ((1:ℚ) * 2 / 8) = 1/3)</pre></div>
+<div class="card" id="c-k_harmonics"><h4><code>k_harmonics</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L438"><code>Patterns/Finite/Algebra.lean</code></a>, line 438 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem k_harmonics (k : ℕ) (hk : 0 &lt; k) :
+    (∑ _i : Fin k, (1:ℚ) / (2 * k)) = 1/2 ∧ (∑ _i : Fin k, ((1:ℚ) / (2 * k)) / 2) = 1/4</pre></div>
+<h3 id="cg-37">Point 3.7 · The common-neutral test</h3>
+<div class="card" id="c-factors_on_fibres"><h4><code>factors_on_fibres</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review; its one holder is attr-standing-waves 3.8, C5 · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L462"><code>Patterns/Finite/Algebra.lean</code></a>, line 462 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem factors_on_fibres {X Y Z : Type*} [Nonempty Z]
+    (r : X → Y) (b : X → Z) :
+    (∃ f : Y → Z, b = f ∘ r) ↔
+    ∀ x y, r x = r y → b x = b y</pre></div>
+<div class="card" id="c-common_neutral_no_function"><h4><code>common_neutral_no_function</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L480"><code>Patterns/Finite/Algebra.lean</code></a>, line 480 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem common_neutral_no_function :
+    ¬ ∃ f : ℝ → ℤ, (fun i : Fin 3 =&gt; ![(1:ℤ), 0, -1] i) = f ∘ (fun _ : Fin 3 =&gt; (0:ℝ))</pre></div>
+<div class="card" id="c-collapse_keeps_of_conservation"><h4><code>collapse_keeps_of_conservation</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review; held by object-collapse · <code>collapse/collapse-from-observation/CollapseFromObservation/ConservationAxiom.lean</code>, line 90 (patterns root, local only, not public)</p><pre class="src">theorem collapse_keeps_of_conservation (passes : Fin n → Prop)
+    (Occurs : (Fin n → ℂ) → (Fin n → ℂ) → Prop) (Conserved : (Fin n → ℝ) → Prop)
+    (hax : Conservation Occurs Conserved) (b : Fin n → ℂ) (hocc : RollsOccurAt passes Occurs b)
+    {q : Fin n → ℝ} (hq : Conserved q) (c : Fin n → ℂ) (hc : Roll passes b c) :
+    wtotal q c = wtotal q b</pre></div>
+<h3 id="cg-38">Point 3.8 · The searches</h3>
+<div class="card" id="c-electric_thirds"><h4><code>electric_thirds</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · particle-patterns, the census Lean (edition 3 the last with Lean); one independent review with its disposition; not public · <code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 59 (patterns root, local only, not public)</p><pre class="src">theorem electric_thirds : UnifiedTargets.Confinement.electricThirds</pre></div>
+<div class="card" id="c-separated_electric"><h4><code>separated_electric</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · particle-patterns, the census Lean (edition 3 the last with Lean); one independent review with its disposition; not public · <code>particle-patterns/ParticlePatterns/Confinement.lean</code>, line 94 (patterns root, local only, not public)</p><pre class="src">theorem separated_electric : UnifiedTargets.Confinement.separatedElectric</pre></div>
+<h3 id="cg-39">Point 3.9 · No colour constant is fixed</h3>
+<div class="card" id="c-fits_shift"><h4><code>fits_shift</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L151"><code>Pilot/P/Constants.lean</code></a>, line 151 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem fits_shift (v : Obs → ℝ) (b : Con → ℝ) (θ : Idx → ℝ) (h : Pilot.Fits.Constants v b θ) (k : Idx → ℚ)
+    (h1 : ∀ o, onFile o = true → qdot (row o) k = 0) (h2 : ∀ c, qdot (conRow c) k = 0) :
+    Pilot.Fits.Constants v b (θ + toReal k)</pre></div>
+<div class="card" id="c-Pilot-Unfixed-Constants-aC"><h4><code>Pilot.Unfixed.Constants.aC</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L700"><code>Pilot/P/Constants.lean</code></a>, line 700 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem aC (v : Obs → ℝ) (b : Con → ℝ) (θ : Idx → ℝ) (h : Pilot.Fits.Constants v b θ) :
+    ∃ θ&#x27;, Pilot.Fits.Constants v b θ&#x27; ∧ θ&#x27; .aC ≠ θ .aC</pre></div>
+<div class="card" id="c-Pilot-Unfixed-Constants--C"><h4><code>Pilot.Unfixed.Constants.νC</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L705"><code>Pilot/P/Constants.lean</code></a>, line 705 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem νC (v : Obs → ℝ) (b : Con → ℝ) (θ : Idx → ℝ) (h : Pilot.Fits.Constants v b θ) :
+    ∃ θ&#x27;, Pilot.Fits.Constants v b θ&#x27; ∧ θ&#x27; .νC ≠ θ .νC</pre></div>
+<div class="card" id="c-Pilot-Unfixed-Constants-MC"><h4><code>Pilot.Unfixed.Constants.MC</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L710"><code>Pilot/P/Constants.lean</code></a>, line 710 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem MC (v : Obs → ℝ) (b : Con → ℝ) (θ : Idx → ℝ) (h : Pilot.Fits.Constants v b θ) :
+    ∃ θ&#x27;, Pilot.Fits.Constants v b θ&#x27; ∧ θ&#x27; .MC ≠ θ .MC</pre></div>
+<div class="card" id="c-Pilot-Fixes-Constants-aC_by_candidates"><h4><code>Pilot.Fixes.Constants.aC_by_candidates</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L968"><code>Pilot/P/Constants.lean</code></a>, line 968 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem aC_by_candidates (θ θ&#x27; : Idx → ℝ) (h_cC_len : dot (row .cC_len) θ = dot (row .cC_len) θ&#x27;) :
+    θ .aC = θ&#x27; .aC</pre></div>
+<div class="card" id="c-Pilot-Fixes-Constants--C_by_candidates"><h4><code>Pilot.Fixes.Constants.νC_by_candidates</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1000"><code>Pilot/P/Constants.lean</code></a>, line 1000 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem νC_by_candidates (θ θ&#x27; : Idx → ℝ) (h_cC_mode : dot (row .cC_mode) θ = dot (row .cC_mode) θ&#x27;) :
+    θ .νC = θ&#x27; .νC</pre></div>
+<div class="card" id="c-Pilot-Fixes-Constants-MC_by_candidates"><h4><code>Pilot.Fixes.Constants.MC_by_candidates</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1032"><code>Pilot/P/Constants.lean</code></a>, line 1032 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem MC_by_candidates (θ θ&#x27; : Idx → ℝ) (h_cC_mode : dot (row .cC_mode) θ = dot (row .cC_mode) θ&#x27;) (h_cC_energy : dot (row .cC_energy) θ = dot (row .cC_energy) θ&#x27;) :
+    θ .MC = θ&#x27; .MC</pre></div>
+<div class="card" id="c-Pilot-Needed-Constants-cC_len"><h4><code>Pilot.Needed.Constants.cC_len</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1688"><code>Pilot/P/Constants.lean</code></a>, line 1688 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem cC_len (θ : Idx → ℝ) :
+    (∀ a, a ≠ .cC_len → dot (row a) (θ + toReal n_cC_len) = dot (row a) θ) ∧ dot (row .cC_len) (θ + toReal n_cC_len) ≠ dot (row .cC_len) θ</pre></div>
+<div class="card" id="c-Pilot-Needed-Constants-cC_mode"><h4><code>Pilot.Needed.Constants.cC_mode</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1692"><code>Pilot/P/Constants.lean</code></a>, line 1692 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem cC_mode (θ : Idx → ℝ) :
+    (∀ a, a ≠ .cC_mode → dot (row a) (θ + toReal n_cC_mode) = dot (row a) θ) ∧ dot (row .cC_mode) (θ + toReal n_cC_mode) ≠ dot (row .cC_mode) θ</pre></div>
+<div class="card" id="c-Pilot-Needed-Constants-cC_energy"><h4><code>Pilot.Needed.Constants.cC_energy</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L1696"><code>Pilot/P/Constants.lean</code></a>, line 1696 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem cC_energy (θ : Idx → ℝ) :
+    (∀ a, a ≠ .cC_energy → dot (row a) (θ + toReal n_cC_energy) = dot (row a) θ) ∧ dot (row .cC_energy) (θ + toReal n_cC_energy) ≠ dot (row .cC_energy) θ</pre></div>
+<div class="card" id="c-colour_forward_rows"><h4><code>colour_forward_rows</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · Codex draft of General Batch 2, checked (CHECK-DRAFT-GENERAL-BATCH-2), corrections applied; not frozen · <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>docs/general-batch-2/codex_draft/GeneralBatch2.lean</code></a>, line 583 (index repository, working copy)</p><pre class="src">theorem colour_forward_rows {a ν M A : ℝ} (k : ℤ) (z : ℂ)
+    (ha : 0 &lt; a) (hν : 0 &lt; ν) (hM : 0 &lt; M) (hA : 0 &lt; A) (hz : ‖z‖ = A) :
+    let F := ![∫ _θ in (0 : ℝ)..(2 * π), a, om ν k, lineE M ν k z]
+    F = ![2 * π * a, ν * |mh k|, M * ν ^ 2 * mh k ^ 2 * A ^ 2] ∧
+    (∀ i, log (F i) = ![log (2 * π), log |mh k|, log (mh k ^ 2 * A ^ 2)] i +
+       Pilot.Lin.dot (cProspective i) ![log a, log ν, log M]) ∧
+    cProspective = !![1, 0, 0; 0, 1, 0; 0, 2, 1] ∧
+    (∀ i j : Fin 3, cProspective i j =
+       row (![Obs.cC_len, .cC_mode, .cC_energy] i) (![PhysicalScale.aC, .νC, .MC] j)) ∧
+    (∀ (i : Fin 3) (c : PhysicalScale), c ≠ .aC → c ≠ .νC → c ≠ .MC →
+       row (![Obs.cC_len, .cC_mode, .cC_energy] i) c = 0)</pre></div>
+<div class="card" id="c-c_ranks"><h4><code>c_ranks</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Ranks.lean#L134"><code>Patterns/Finite/Ranks.lean</code></a>, line 134 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem c_ranks (R : Matrix (Fin 0) (Fin 3) ℚ) :
+    R.rank = 0 ∧ cProspective.det = 1 ∧ cProspective.rank = 3</pre></div>
+<div class="card" id="c-rank_no_rows"><h4><code>rank_no_rows</code></h4><p class="gl">theorem · <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> · patterns root, certified module; no independent review; its one holder is lib-anchors · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Ranks.lean#L39"><code>Patterns/Finite/Ranks.lean</code></a>, line 39 (patterns root; the same statement at the same line in the public particle-reconstruction repository, tag v1.2.0)</p><pre class="src">theorem rank_no_rows {n : Type*} [Fintype n] [DecidableEq n] (M : Matrix (Fin 0) n ℚ) :
+    M.rank = 0</pre></div>
+</section>
+</main></body></html>

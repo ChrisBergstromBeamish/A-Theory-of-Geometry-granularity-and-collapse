@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Pattern in the Colour Space (K_C)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --plus:#2f5d8a; --zero:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --plus:#8db6dd; --zero:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --plus:#8db6dd; --zero:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{overflow-x:auto}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.pl{background:var(--fixed-bg);color:var(--fixed);border:1px dashed var(--fixed)}
+.pill.sc{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.pb{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.small{font-size:14.5px;color:var(--ink2)}
+.quote{font-style:italic}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:7%}
+#s5-table th:nth-child(2){width:33%}
+#s5-table th:nth-child(3){width:20%}
+#s5-table code{font-size:12px}
+/* the author's approved prose, carried word for word */
+.approved{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:16px 20px;margin:12px 0 18px}
+.approved .src-lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 8px}
+.approved h4{color:var(--accent)}
+.lmark{font:700 10.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--open);background:var(--open-bg);border:1px solid var(--open);border-radius:3px;padding:1px 4px;margin-left:3px;text-decoration:none;vertical-align:2px}
+.repl{border-bottom:2px dotted var(--open)}
+.lflag{background:var(--open-bg);border-radius:2px}
+.approved .m,.m{font-family:"Cambria Math","STIX Two Math",Cambria,Georgia,serif;white-space:nowrap}
+.approved .eq.m{white-space:normal}
+.approved details{margin:4px 0 12px;font-size:15.5px}
+.approved summary{cursor:pointer;color:var(--accent);font:600 13.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.approved table{font-size:14px}
+.toy{background:var(--surface);border:2px dashed var(--open);border-radius:6px;padding:14px 18px;margin:14px 0}
+.toy .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+.inst{background:var(--surface);border:2px dashed var(--rp);border-radius:6px;padding:14px 18px;margin:14px 0}
+.inst .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--rp);margin:0 0 6px}
+.sv-cell{fill:var(--plane);stroke:var(--plane-line);stroke-width:1}
+.sv-empty{fill:none;stroke:var(--plane-line);stroke-width:1.2;stroke-dasharray:4 3}
+.sv-nr{fill:var(--plane-line)}
+.sv-w{fill:var(--accent);opacity:.75}
+.sv-q{fill:var(--minus);opacity:.75}
+.sv-g{fill:var(--fixed);opacity:.85}
+.sv-x{fill:var(--muted);opacity:.85}
+.sv-imp{fill:var(--open)}
+@keyframes cyc3{0%,30%{opacity:1}36%,94%{opacity:0}100%{opacity:1}}
+.ph{opacity:0;animation:cyc3 9s infinite}
+.ph1{animation-delay:0s}.ph2{animation-delay:-6s}.ph3{animation-delay:-3s}
+@media (prefers-reduced-motion: reduce){.ph{animation:none;opacity:0}.ph2{opacity:1}}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:0 0 14px}
+.formula .row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;padding:6px 0}
+.formula .row+.row{border-top:1px dashed var(--line)}
+.formula .flab{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.formula .feq{font:19px/1.5 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 12px;font-size:15.5px;color:var(--ink2)}
+dl.key dt{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;color:var(--ink)}
+dl.key dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+.pillo{display:inline-block;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;margin-bottom:4px;color:var(--open);background:var(--open-bg)}
+td.c{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:17px;white-space:nowrap}
+ul.gaps{padding-left:20px;margin:0}
+ul.gaps li{margin:0 0 12px}
+/* drawing classes (the carried pictures, as the summary draws them) */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.8}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.55;fill:none}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-zero{stroke:var(--zero)}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-zero{fill:var(--zero)} .f-acc{fill:var(--accent)}
+.env{stroke-width:2.4;fill:none}
+.env-d{stroke-width:1.5;fill:none;stroke-dasharray:4 4;opacity:.6}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.o35{opacity:.35}
+.mk path{stroke:none}
+.ribbon{stroke:var(--muted);stroke-width:.9;fill:none;opacity:.35}
+.loop{stroke:var(--muted);stroke-width:1.3;fill:none;opacity:.75}
+.rung{stroke:var(--muted);stroke-width:1;opacity:.28}
+.tick{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.mbar{fill:var(--plane);stroke:var(--plane-line);stroke-width:1}
+/* drawing classes (the new pictures) */
+.sv-axis{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.sv-cone{fill:var(--accent-soft);stroke:none}
+.sv-edge{stroke:var(--accent);stroke-width:2.4}
+.sv-dot{fill:var(--accent)}
+.sv-dot2{fill:var(--minus)}
+.sv-dotz{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.sv-grey{fill:var(--plane-line)}
+.sv-greyline{stroke:var(--plane-line);stroke-width:1.4;stroke-dasharray:4 4}
+.sv-bar{fill:var(--accent);opacity:.85}
+.sv-bar2{fill:var(--minus);opacity:.85}
+.sv-base{stroke:var(--ink2);stroke-width:1.2}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-mut{fill:var(--muted)}
+.sv-b{font-weight:700}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .formula .row{grid-template-columns:1fr;gap:2px}
+  td.c{white-space:normal}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="blk" id="p3-10">
+<h3>3.10 What the pattern leaves</h3>
+<p><b>Statement.</b> For every image R: P = ∅ ⟹ R ∖ P = R (a set identity; no Lean needed). With 3.3 and 3.4, P = ∅ on K<sub>C</sub>; so R(𝒜<sub>C</sub>) ∖ P = R(𝒜<sub>C</sub>) for every admitted image, on every cycle: every reading of the Form, and on the standing-wave axiom every point of the lattice of whichever cycle is colour's turn, is left. The census's colour candidate cells say the same: “All allowed signed readings on every half-odd band, the occupied directional zero and the empty wave.” The published page's account:</p>
+<div class="approved" id="ap-leaves">
+<p class="src-lab">The published page's “What the pattern leaves” (L), with its search reach · approved prose, carried word for word (source lines 721 to 741)</p>
+<h4>L · What the pattern leaves</h4>
+<p>The list for <code>III-patterns</code> is exact on the Form. Since <span class="m">P = ∅</span>, <span class="m">R(𝒮) ∖ P = ℝ</span> in action units. This includes zero. “No listed whole shows this reading” here means that no listed whole has an instrument identification of it. The physical occupancy of each reading is unknown.</p>
+<div class="wrap"><table>
+<tr><th>Reading without a measured placement</th><th>Wave realizing it</th><th>Constants and search reach</th></tr>
+<tr><td><span class="m">j &gt; 0</span></td><td>A single <span class="m">m = +1/2</span> line with <span class="m">E = νj</span>, <span class="m">|a<sub>m</sub>|<sup>2</sup> = 4j/(Mν)</span></td><td><span class="m">M,ν</span> set amplitude and energy. <span class="m">a</span> sets the physical arclength. Search reach requires a joint whole and its response as below.</td></tr>
+<tr><td><span class="m">j &lt; 0</span></td><td>A single <span class="m">m = −1/2</span> line with <span class="m">E = ν|j|</span>, <span class="m">|a<sub>m</sub>|<sup>2</sup> = 4|j|/(Mν)</span></td><td>Same dependencies. The sign is measured relative to the marked orientation.</td></tr>
+<tr><td><span class="m">j = 0</span>, positive energy <span class="m">e</span></td><td>Two lowest opposite directions with <span class="m">|a<sub>±</sub>|<sup>2</sup> = 2e/(Mν<sup>2</sup>)</span>. Equal magnitudes give the standing example.</td><td>A search sensitive only to signed total action could not distinguish this wave from vacuum. A wave-energy or resolved-profile instrument could.</td></tr>
+<tr><td><span class="m">j = 0, e = 0</span></td><td>The unique zero datum <span class="m">w = p = 0</span></td><td>No separate crossing is produced by the fixed-support vacuum fixture. The other six spaces and the whole’s preparation determine whether a given whole has a vacant colour component.</td></tr>
+</table></div>
+<p>For all four rows, general higher-energy representatives are given by the complete directional family in M. The physically available difference <span class="m">R(𝒜<sub>C</sub>) ∖ P</span> equals <span class="m">R(𝒜<sub>C</sub>)</span> as a set identity. Its elements await <span class="m">G<sub>C</sub></span>.</p>
+<p><b>Search reach for these readings.</b> S027C/D/FR applies to a produced, sufficiently long-lived object reaching the specified accelerator detector with the assumed electric response and kinematics. S027F requires an incident population with the stated direction, charge, penetration and cosmic exposure. S027RHO requires products retained in the sampled material in the residual-charge window. S015DY assumes long-lived spin-<span class="m">1/2</span> particles, specified weak and colour assignments and Drell–Yan-like photon or <span class="m">Z</span> production. HAYRAPETYAN 2025D reports 138 <span class="m">fb<sup>−1</sup></span> in its pair search. S056AXG tests specified octet gauge couplings and resonance channels. S056COS tests specified scalar production and decays, including a dijet analysis with <span class="m">k<sub>s</sub><sup>2</sup> = 1/2</span>. The fourth-generation and heavy-lepton sections would likewise require their particular production and decay assignments. No one of these signatures is a function of the sign or magnitude of <span class="m">J<sub>C</sub></span> given by the colour Form.</p>
+<p>For a proposed emitted whole with kinematics <span class="m">y</span>, define its produced distribution <span class="m">dN<sub>out</sub>(y,t)</span> over the actual exposure and the measured bin response <span class="m">A<sub>b</sub>(y,t)</span>, including acceptance, efficiency and migration. Its expected detectable yield is <span class="eq m">Y<sub>b</sub> = ∫A<sub>b</sub>(y,t) dN<sub>out</sub>(y,t),  𝔼[n<sub>b</sub>] = Y<sub>b</sub>+b<sub>b</sub>,</span> where <span class="m">b<sub>b</sub></span> is the expected background. The fixed-support free loop emits no whole across the detector boundary, so its contribution to that yield is <b>exactly zero</b>. This calculation covers that fixture alone.</p>
+</div>
+
+<p class="small">The published page's next paragraph gives the yield coefficients of three searches (CMS, DAMPE, Lee 2002); they wait, with the same decision as <code>pattern-charge</code>'s, until the theory is complete (the author's decision B14 (c), default), and are not carried here. Its paragraph on the joint image of the seven spaces is <code>pattern-overview</code>'s.</p>
+<div class="wrap"><table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>P = ∅ (3.3, 3.4)</td><td>DERIVED from the routing and the inventory</td><td>every reading is left</td><td>R ∖ P, reading by reading</td></tr>
+<tr><td>The admitted image 𝒜<sub>C</sub></td><td>AXIOM on the cycle; the cycle NOT FIXED (n1)</td><td>the lattice of colour's turn is left</td><td>the Form's whole cone is left</td></tr>
+</table></div>
+</div>
+</main></body></html>

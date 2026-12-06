@@ -1,0 +1,178 @@
+# make_open_proofs.py: writes ..\OPEN_PROOFS.json and ..\OBJECT_PROPERTIES.json for the page pattern-charge.
+# Written 6 December 2026 (BUILD wave 6), in the form of docs\unify-electrostatics\tools\make_open_proofs.py.
+# Run: python -I -B -X utf8 make_open_proofs.py
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DOC = os.path.dirname(HERE)
+D = "pattern-charge"
+
+OPEN = [
+    dict(ref="3.8; 2.8; the claim's D-SPACE clause",
+         statement="For every finite family of searches, all kappa, s > 0 with Delta = kappa s, every real q not in Delta Z, every family of modal waves of the selected Form with charges kappa J_Q (P5) each returning on its own turn (the standing-wave axiom on D-SPACE), every production measure on them and every response: the event {charge = q} has production measure zero, and the summed expected signal sum_k X_k * integral of production * acc * eff is zero.",
+         lean_name="PatternCharge.fractionalSignal (draft, line 261)",
+         state="proved in scratch (the Codex draft of 4 December 2026, compiled with the three standard axioms; checked: AGREE); not placed",
+         claim_served="2.8, 3.8: zero true rate and zero signal of a separated whole off Delta Z, for every search",
+         missing="Nothing in the mathematics: the freeze, the check and the placement wait for the batch after every article is built (msg_1449); the only Lean statement of this clause, so the candidate verdict is WRITE.",
+         objects="Granularity (the whole-turn test on D-SPACE); the Collapse (production as its outcomes); Geometry (K_Q's Form); observations: none (every search's model is a free input)",
+         kind="DERIVABLE (done in the draft, on AXW, D-SPACE, P5 and the step relation)",
+         general="yes", register_id=None),
+    dict(ref="3.6",
+         statement="For all mu, v, L, kappa, s > 0, Delta = kappa s and every set P of integers: Delta P lies in the returning image, the image equals Delta Z, and the image less Delta P equals Delta (Z less P).",
+         lean_name="PatternCharge.image (draft, line 126)",
+         state="proved in scratch (the draft; checked: AGREE); not placed",
+         claim_served="3.6 for every population (the census instance is sectorsLeft_proof)",
+         missing="Whether it is written or cited: turnImage_proof with whole_turn_charge and a set difference give it by substitution (candidate ONE-LINE in the minimum-chain audit).",
+         objects="Granularity (whole steps); Geometry (K_Q's Form)",
+         kind="DERIVABLE", general="yes", register_id=None),
+    dict(ref="3.8",
+         statement="For every finite family of preparations with zero true rate everywhere: the sum over the family of X_k times the integral of rate * acceptance * efficiency is zero.",
+         lean_name="PatternCharge.emptySignal (draft, line 249)",
+         state="proved in scratch (the draft; checked: AGREE); not placed",
+         claim_served="3.8, the finite family of searches",
+         missing="A sum of zeros from the public empty_signal: candidate ONE-LINE.",
+         objects="none of the three objects; each search's exposure and response IMPORT",
+         kind="DERIVABLE", general="yes", register_id=None),
+    dict(ref="3.7",
+         statement="For all integers a, b and every rational u <= 1: |a + b| < u implies a + b = 0.",
+         lean_name="PatternCharge.pairBound (draft, line 232)",
+         state="proved in scratch (the draft; checked: AGREE); not placed",
+         claim_served="2.6, 3.7: a pair bound under one step fixes the sum of steps",
+         missing="only_zero_under_one_step at z = a + b gives it: candidate ONE-LINE.",
+         objects="Granularity (whole steps); observations: S003DQ, S016DQ, S016DQ2",
+         kind="DERIVABLE", general="yes", register_id=None),
+    dict(ref="3.7",
+         statement="For all integers x, y with y != 0 and every u with u*|y| <= 1: |x/y + 1| < u implies x + y = 0 (a ratio bound under one step fixes a sum of steps).",
+         lean_name="ratioBound (CHECK-DRAFT correction C10; scratch file Scratch_PatternCharge.lean)",
+         state="stated; written in a scratch file not yet compiled",
+         claim_served="2.6, 3.7: the muonium ratio S004MEC fixes m(mu+) + m(e-) = 0",
+         missing="Compile and check the scratch statement (Mathlib only); then the minimum-chain audit.",
+         objects="Granularity (whole steps); observation: S004MEC, q(mu+)/q(e-) + 1 = (1.1 +- 2.1) x 10^-9",
+         kind="DERIVABLE", general="yes", register_id=None),
+    dict(ref="3.5; 2.3",
+         statement="For every finite set of daughters with integer steps d_i and every change of the apparatus: on A3 item 5 the parent's reading is sum d_i plus that change.",
+         lean_name="PatternCharge.daughterCharge (draft, line 294)",
+         state="proved in scratch (the draft; checked: AGREE); not placed",
+         claim_served="2.3, 3.5: the 247 cells read through a decay's daughters",
+         missing="Algebra on A3 item 5 (candidate ONE-LINE); the physical step it reads is DECAY-TOTALS (R132) with the daughters as complete wholes (R661).",
+         objects="the Collapse (keeps every declared total, C02; groups its outcome into wholes, C54); observations: the daughters' listed charges",
+         kind="DERIVABLE", general="yes", register_id="R132"),
+    dict(ref="3.5 (the certificates); 4.5",
+         statement="Each generated census certificate's docstring begins 'Instance of', naming 3.2 to 3.5 (gen_reconcile.py, gen_pairs.py); no proof changes.",
+         lean_name="the census certificates of editions 1 to 3; PairsEd3",
+         state="to come (the Lean writer, in the batch)",
+         claim_served="3.5: the certificates as instances of the general statement",
+         missing="A docstring change in the generators only (SPEC a1; THEORY_COMMON section 4).",
+         objects="none (form of the Lean)",
+         kind="DERIVABLE (docstrings only)", general="SPECIFIC by design: instances of the general statement, which is on file", register_id=None),
+    dict(ref="3.6, 3.9 (E1 proofs used)",
+         statement="One independent review of the earlier electric page's proofs used here: turnImage_proof, sectorsLeft_proof, observedInImage_proof, fracIds_proof, pairIds_proof, extra52 to extra414, anchorTestDisjoint_proof.",
+         lean_name="Pilot.Pages.InternalSpaces.Electric.E1 (Proofs.lean)",
+         state="proved, review pending",
+         claim_served="3.6 (every step has a wave; the steps left), 3.9 (anchors and tests apart)",
+         missing="The review (SPEC a4).",
+         objects="Granularity (whole steps); Geometry (K_Q's Form)",
+         kind="DERIVABLE (done; a review owed)", general="yes for turnImage_proof; SPECIFIC for the others (instances and arithmetic on source numbers)", register_id=None),
+    dict(ref="3.3, 3.5, 3.8 (physics derivations)",
+         statement="Three physics derivations beside the Lean: the windows and limits (3.3), the census statement with its waves (3.5), the searches (3.8).",
+         lean_name=None, state="owed derivation (not load bearing)",
+         claim_served="3.3, 3.5, 3.8",
+         missing="Written after the batch, one beside each Lean proof in the minimum set (SPEC a6).",
+         objects="as each point", kind="DERIVABLE", general="yes", register_id=None),
+    dict(ref="n1; 2.5, 2.8, 3.8",
+         statement="TRIP-DOMAIN: which waves make their own trips, so D-SPACE or D-JOINT.",
+         lean_name=None, state="owed derivation, or an observation decides",
+         claim_served="the physical reading of 2.5 and 3.8 (a lone third has no wave; zero rate off Delta Z)",
+         missing="A derivation from the Geometry of which cycles make trips, or a confirmed separated fractional whole (EP-12).",
+         objects="Granularity (G09) with the Collapse's domain (C09); observations: the fractional-charge searches (S027, OC-6)",
+         kind="JUST IS candidate, or OBSERVATION decides (the author: 'The science can tell us')", general="yes", register_id="R053"),
+    dict(ref="n2; 2.6",
+         statement="Which wave a tagged antiparticle prepares (AS-P11 or G4; which reversal reading is physical).",
+         lean_name=None, state="owed; an observation decides",
+         claim_served="2.6's reading of a tagged antiparticle (not a hypothesis of any statement)",
+         missing="A relative-parity reading on one fermion-antifermion system, or a forward map from a conjugate's wave to what an instrument registers.",
+         objects="Geometry (the reversal, Y38; which operation, Y40); the Collapse (annihilation); observations: the three pairs with charge observed on both signs",
+         kind="OBSERVATION decides", general="yes", register_id="R460"),
+    dict(ref="n3; 2.4",
+         statement="Why the listed wholes stop at +-2: which compositions of shares the electric space admits as wholes, for a whole of any number of parts.",
+         lean_name=None, state="owed derivation",
+         claim_served="2.4 (the occupied set K)",
+         missing="A general statement for a whole of any number of parts; on file only the composition H-ADD (UNTRACED, IMPORT) with the Delta exhaustion.",
+         objects="Granularity (which compositions are admitted wholes); observations: the census, nuclei at +3 (AMS)",
+         kind="DERIVABLE", general="yes", register_id="R455"),
+    dict(ref="n4; 2.8, 3.8",
+         statement="The rate at which a whole of a given step is made (a production map and a positive lower bound on a family's detectable rates).",
+         lean_name=None, state="owed derivation (Part VIII)",
+         claim_served="2.8: what a search for |m| >= 3 can reach",
+         missing="Writing the settled odds of a collapse (ODDS-1) for a production event; the production map.",
+         objects="the Collapse (its odds, C11; its outcomes); Granularity (the admitted wholes)",
+         kind="DERIVABLE", general="yes", register_id=None),
+    dict(ref="n5; 2.5",
+         statement="A part's charge inside a tagged whole: the signed moment <J[g_k]> = -J_k/2 read by a registered internal probe.",
+         lean_name=None, state="owed; an observation decides",
+         claim_served="2.5 (no measurement reads a part's charge)",
+         missing="A forward map from a share to what an instrument registers (R-PROBE); none on file.",
+         objects="the Collapse (what a tagging registers of a share, C29); Geometry (K_Q's modes)",
+         kind="OBSERVATION decides", general="yes", register_id="R456"),
+    dict(ref="3.2, 3.6, 3.8 (the step relation)",
+         statement="The step relation Delta = kappa_Q s: the charge step a measurement resolves is one unit of turning times kappa_Q.",
+         lean_name=None, state="owed (space-charge's)",
+         claim_served="the physical reading of 3.2, 3.6, 3.8",
+         missing="Traced by an observation (Millikan's drop differences against kappa_Q hbar), held by space-charge.",
+         objects="Granularity (whole steps); observations: Millikan 1913, 1916",
+         kind="OBSERVATION decides", general="yes", register_id="R466"),
+    dict(ref="3.2 (the axiom)",
+         statement="The standing-wave axiom from the Geometry: one trip multiplies a wave by its turn's return times exp(i A / hbar).",
+         lean_name=None, state="owed derivation (the axiom's file; space-charge b2)",
+         claim_served="3.2's physical reading (today on the AXIOM)",
+         missing="The Geometry's definition of a trip's multiplier.",
+         objects="Geometry (the turns, Y01); Granularity (G02)",
+         kind="DERIVABLE (the author: 'which we can prove with geometry')", general="yes", register_id="R426"),
+]
+
+PROPS = [
+    ("Collapse", "keeps every declared total", "Every collapse keeps the totals of the readings, charge among them (A3 item 5), so a parent's charge is the sum of its daughters' and the apparatus change.", "DERIVED (A3 item 5, AXIOM; collapse_keeps_of_conservation on ROLLS-OCCUR)", ["2.3", "3.5"], None),
+    ("Collapse", "ROLLS-OCCUR", "At the input that collapses, a roll the dice allow occurs, so A3 is read per roll there.", "JUST IS candidate (needed in more than one place)", ["2.3", "3.5"], None),
+    ("Collapse", "groups its outcome into outgoing wholes", "Each outgoing mode of a decay belongs to one outgoing whole, whose charge is its listed reading.", "JUST IS candidate (DAUGHTER-PARTITION; ledger C54)", ["2.3", "3.5"], "R661"),
+    ("Collapse", "a whole's charge changes only in a collapse", "Between collapses a whole's J_Q is continuous with values in s Z, so constant; a change is made only at a collapse, by whole steps.", "DERIVED (turning_const_of_whole; ledger C23)", ["2.4"], None),
+    ("Collapse", "zero odds for a separated fraction", "On D-SPACE a separated whole with charge off Delta Z has no wave, so no collapse outcome is one: its production measure is zero.", "DERIVED on D-SPACE (fractionalSignal, draft; ledger C33)", ["2.5", "2.8", "3.8"], None),
+    ("Collapse", "draws only among the options Granularity passes", "An option with positive odds passes Granularity's test (SOUND); production of an off-lattice whole is then excluded by the admission, not by the kept totals.", "NOT YET UNDERSTOOD as SOUND (ledger C10); the page uses the admission directly", ["2.8", "3.8"], None),
+    ("Collapse", "a kept total does not keep each piece", "A kept total of zero allows every separated pair (q, -q); the totals alone do not exclude a separated pair of fractions.", "DERIVED (ledger C45)", ["2.8", "Appendix A, 5"], None),
+    ("Collapse", "what a tagging registers of a share", "How an outside probe registers an internal mode of a whole (R-PROBE), so whether a part's charge inside a tagged whole can be read.", "NOT YET UNDERSTOOD (ledger C29)", ["2.5", "n5"], "R456"),
+    ("Collapse", "the rate of a given whole step", "Which wholes a collapse makes, and at what rate, from the settled odds (ODDS-1) written for a production event.", "NOT YET UNDERSTOOD (Part VIII)", ["2.8", "n4"], None),
+    ("Collapse", "its workings out of scope", "How a charge-changing collapse works is out of scope; only the kept totals and the odds are used.", "JUST IS (registry 2.1; the author, 1 December 2026)", ["d3"], None),
+    ("Granularity", "the whole-turn test", "A wave exists exactly when one trip round its turn multiplies it by 1, so J_Q in s Z and q in Delta Z.", "DERIVED on the AXIOM (whole_turn_charge, electric_trips; ledger G01, G02)", ["2.2", "3.2"], None),
+    ("Granularity", "one unit s = hbar", "The unit of the whole-turn test is the same on every internal space, s = hbar.", "JUST IS (registry 3.1; ledger G03)", ["2.2", "2.9"], None),
+    ("Granularity", "TRIP-DOMAIN", "Whether each internal space's wave makes its own trips (D-SPACE) or only a whole's joint wave returns (D-JOINT).", "JUST IS candidate, or an observation decides (ledger G09)", ["2.5", "2.8", "n1"], "R053"),
+    ("Granularity", "every step has a wave", "Every whole step m Delta, m in Z, is the charge of a returning modal wave, so every step with |m| >= 3 is allowed.", "DERIVED (turnImage_proof, review pending)", ["2.4", "3.6"], None),
+    ("Granularity", "a share closes only with its whole", "A lone share passes the whole test exactly when it is whole; a whole of parts passes exactly when its total is whole.", "DERIVED on D-SPACE (ledger G14)", ["2.5", "3.2"], None),
+    ("Granularity", "the action budget bounds the shares", "Inside one whole a part's share lies in [(J - I)/2, (J + I)/2], and every such share occurs.", "DERIVED (signed_shares, share_realization; ledger G15)", ["2.5", "3.4"], None),
+    ("Granularity", "the step relation", "The charge step a measurement resolves is one unit of turning times kappa_Q.", "NOT YET UNDERSTOOD (UNTRACED; an observation decides)", ["3.2", "3.6", "3.8"], "R466"),
+    ("Granularity", "which compositions of shares are wholes", "Which compositions of shares the electric space admits as wholes, for any number of parts (why the listed wholes stop at +-2).", "NOT YET UNDERSTOOD", ["2.4", "n3"], "R455"),
+    ("Geometry", "K_Q, the electric space", "Electric charge has its own internal space K_Q.", "JUST IS (registry 1.1; ledger Y02)", ["2.2"], None),
+    ("Geometry", "the selected electric Form", "The interval with held ends and two values (P1 to P4, P6), whose modal waves realize every step and every share.", "FIXED by selection, sufficient and not unique (SEL-01; ledger Y07)", ["3.4", "3.6"], "R102"),
+    ("Geometry", "the exact reversal", "Every whole has a reversal that turns every electric mode the other way: charge -q at equal energy; a whole fixed by it has charge 0.", "DERIVED (charge_odd, fixed_charge; ledger Y38)", ["2.6", "3.7"], None),
+    ("Geometry", "which operation is the antiparticle", "Which reversal reading a tagged antiparticle prepares.", "NOT YET UNDERSTOOD (ledger Y40)", ["2.6", "n2"], "R460"),
+    ("Geometry", "the constants of the Form", "No census reading fixes L_Q, v_Q, alpha_Q, kappa_Q or s: every listed charge is a ratio to the proton's step.", "DERIVED that the census fixes none (q_ratio_rank; ledger Y14)", ["2.9", "3.9"], None),
+]
+
+
+def main():
+    rows = []
+    for r in OPEN:
+        row = {"doc": D}
+        row.update(r)
+        rows.append(row)
+    with open(os.path.join(DOC, "OPEN_PROOFS.json"), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(rows, fh, ensure_ascii=False, indent=1)
+    props = [dict(object=o, property=p, statement=s, status=st, serves=sv, register_id=rid)
+             for o, p, s, st, sv, rid in PROPS]
+    with open(os.path.join(DOC, "OBJECT_PROPERTIES.json"), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(props, fh, ensure_ascii=False, indent=1)
+    print("OPEN_PROOFS rows", len(rows), "OBJECT_PROPERTIES rows", len(props),
+          {o: sum(1 for x in props if x["object"] == o) for o in ("Collapse", "Granularity", "Geometry")})
+
+
+if __name__ == "__main__":
+    main()

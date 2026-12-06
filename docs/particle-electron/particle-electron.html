@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The electron</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --s1:#2f5d8a; --s2:#8a3f6b; --s3:#2e6b3f; --s4:#8a5a12; --s5:#5b4a8a; --s6:#1f6a70; --s7:#b0412e;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --s1:#8db6dd; --s2:#e3a3c8; --s3:#8fd0a0; --s4:#e6b86a; --s5:#c3b5f0; --s6:#8fd6dc; --s7:#ee9481;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:880px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+blockquote.approved{margin:10px 0 14px;padding:8px 14px;border-left:4px solid var(--fixed);background:var(--fixed-bg);border-radius:4px}
+blockquote.approved .who{display:block;font:600 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fixed);margin-bottom:4px}
+.we{background:var(--fz-bg);border:1px solid var(--fz);border-left:5px solid var(--fz);border-radius:6px;padding:12px 18px;margin:14px 0}
+.we .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fz);margin:0 0 6px}
+.we .lab code,.we .lab a{text-transform:none;letter-spacing:0}
+.toy{background:var(--open-bg);border:1px dashed var(--open);border-radius:6px;padding:12px 18px;margin:14px 0}
+.toy .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.sc{background:var(--accent-soft);color:var(--accent);border:1px dashed var(--accent)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+pre.src code{background:none;padding:0;font:inherit;overflow-wrap:normal}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-b{font-weight:700}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-big{font-size:22px;font-weight:700;fill:var(--ink2)}
+.sv-box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.4}
+.sv-boxA{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.sv-boxF{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.4}
+.sv-boxO{fill:var(--open-bg);stroke:var(--open);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-grid{stroke:var(--line);stroke-width:1}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-pt{fill:var(--plane-line)}
+.sv-pt3{fill:var(--accent)}
+.sv-named{fill:var(--minus)}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-head{fill:var(--ink2)}
+.sv-dash{stroke:var(--open);stroke-width:1.6;stroke-dasharray:5 4;fill:none}
+.sv-cell{fill:var(--surface);stroke:var(--line);stroke-width:1}
+.sv-hdr{fill:var(--plane);stroke:var(--line);stroke-width:1}
+.sv-s1{fill:var(--s1)} .sv-s2{fill:var(--s2)} .sv-s3{fill:var(--s3)} .sv-s4{fill:var(--s4)} .sv-s5{fill:var(--s5)} .sv-s6{fill:var(--s6)} .sv-s7{fill:var(--s7)}
+.small{font-size:14.5px;color:var(--ink2)}
+.sv-wave{fill:none;stroke-width:2}
+.sv-up{stroke:var(--s7)} .sv-upf{fill:var(--s7)}
+.anim-note{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){.spin-anim,.move-anim{animation:none!important}}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:5%}
+#s5-table th:nth-child(2){width:22%}
+#s5-table th:nth-child(3){width:26%}
+#s5-table th:nth-child(4){width:15%}
+#s5-table th:nth-child(5){width:12%}
+#s5-table td{overflow-wrap:anywhere}
+#s5-table .pill{white-space:normal}
+#s5-table code{font-size:11.5px}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Part VII · Building the particles: the leptons · id <code>particle-electron</code></p>
+<h1>The electron</h1>
+<p class="sub" id="worktitle">Working title, the strongest statement its carriers hold: The Electron as One Observed Whole on the Seven Internal Spaces: On the Standing-Wave Axiom Its Listed Charge −1 Has a Wave, Its Rest Energy Read as One Store Has a Wave at Every Degree, Its Spin ½ Lies on the Occupied Winding, Four Spaces Give It No Reading, It Fixes No Constant of a Form, and the Positron Reading by Reading</p>
+<div class="state" id="state"><b>State:</b> working page, first pass, built Sunday 6 December 2026 from what is on file that day. It derives nothing new and proves nothing new: every result below is cited from its carrier, at the carrier's strength, and every step not yet on file is named with its holder. No independent review and no round of editing yet. The electron is built here as an instance of the one general construction (<code>build_particle</code>, <a class="wc" href="../build-particle-overview/build-particle-overview.html"><code>build-particle-overview</code></a> c1): a lepton is the observed whole itself, so its readings are the whole's own, where a quark's are shares of a hadron's. No statement on this page is a general result of its own where a general statement carries it. Why the working title is that strong: each of its clauses is an instance of a general statement on file (Section 3), and the census certificates of the electron's rows are instances of the pattern documents' one census statement. "Reconstructed" would claim more: the one general construction is drafted with named gaps, and no observation reads the electron's wave on each Form. The index title above is the author's.</div>
+
+<div class="claim" id="claim">
+<p class="lab">The claim in words (not load bearing)</p>
+<p class="words">The electron is observed first: a signed track, a trap, a beam. It is one standing wave at one place in M3,1, with one wave on each of its seven internal spaces, every part on the electron's own clock. Because a lepton is the observed whole itself, every reading below is the electron's own; nothing is a share of something larger.</p>
+<p class="words">Its listed charge −1 is a whole number of electric steps, so it passes Granularity's whole-turn test and has a wave; either sign has the same least electric energy, one unit circle in the first mode, and which spectrum with total −1 the electron holds is not yet understood. Its spin ½ lies on the occupied winding of the spin space, with the 4π return. Its rest energy passes as one total and fixes nothing about how that total divides among its stores. Colour, flavour, the gravitational coupling and the charge coupling give it no reading. Its magnetic moment lies along its spin with one signed coefficient that its observation fixes; the factor two does not follow. Its handedness in beta decay is a reading of the transition, not of a new space. Its stability is an instance of the decay document's general statement. It fixes no constant of any Form. The positron is its reversal, reading by reading. It shares its charge and spin with the muon and the tau; what separates the three is not yet understood.</p>
+<p class="lab">The claim in mathematics (load bearing)</p>
+<p><b>(C0) The instance.</b> For every observed whole W, the Forms F<sub>a</sub> = select_form(a), the standing-wave axiom on W, A3.4 on the event times and the anchors among the rows, <code>build_particle</code> exports, for each internal space a, a Form, an agreeing point in W's preparation, the wave, its admission verdict, each constant's state and the reversal readings (<a class="wc" href="../build-particle-overview/codex_draft/BuildParticleOverview.lean"><code>build_particle</code></a> <span class="pill tc">TO COME (DRAFTED WITH GAPS)</span>; <a class="wc" href="../build-particle-overview/build-particle-overview.html"><code>build-particle-overview</code></a> 3.9). The electron is the substitution W = the electron's observed preparations, its census row CEN-0009 entering as a constraint at its labels (card <a class="tcl" href="#card-c1"><code>electron_instance</code> (c1)</a> <span class="pill tc">TO COME</span>).</p>
+<p><b>(C1) The census rows, as constraints.</b> For every census row r and every space a: Certifies r a admitted ⟹ every value of R<sub>a</sub>(r) is admitted (<code class="np">admitted_every_value</code>, <code class="np">admitted_every_observed</code>); Alarm r a ⟺ ¬AllAdmitted r a (<code class="np">alarm_iff</code>); a cell is NO-READING exactly when R<sub>a</sub>(r) = [] (<code class="np">Certifies</code>). Instance: on CEN-0009 (e⁻) and CEN-0010 (e⁺) the electric, spin and inertia cells are admitted and the colour, flavour, gravitational-coupling, charge-coupling and sector cells are NO-READING, in each of editions 1 to 3 (<a href="#p3-1">3.1</a>).</p>
+<p><b>(C2) Charge.</b> For every rational q: the whole reading q is admitted ⟺ q ∈ ℤ ⟺ the electric return multiplier at q is 1 (<code class="np">lattice_iff</code>, <code class="np">electric_return</code>); for every s ≠ 0 and every turn of action 2πJ with TRIP-PHASE, a wave on the trips exists ⟺ J/s ∈ ℤ (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>wave_exists_iff_wholeTurn</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L227"><code>wave_exists_iff_int</code></a>). For every finite-energy modal state on the electric interval, ω₁|J<sub>Q</sub>| ≤ E<sub>Q</sub> (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L192"><code>electric_energy_bound</code></a>); for every finite set S of positive modes and every J with Σ<sub>n∈S</sub> J<sub>n</sub> = m, m ∈ ℤ, m ≠ 0 (units s):</p>
+<span class="eq">Σ<sub>n∈S</sub> n|J<sub>n</sub>| ≥ 1, and Σ<sub>n∈S</sub> n|J<sub>n</sub>| = 1 ⟹ every n with J<sub>n</sub> ≠ 0 has n = 1 and |J<sub>n</sub>| = 1   (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L774"><code>least_energy_whole_closed</code></a>).</span>
+<p>Instance: q = −1 passes; its least electric energy is ω₁s, the same for +1 (<a href="#p3-2">3.2</a>).</p>
+<p><b>(C3) Spin.</b> For every rational j: the reading of magnitude j is admitted ⟺ ∃ k ∈ ℤ, l ∈ ℕ with 2j = l on the winding k (<code class="np">spin_projection</code>). Instance: j = ½ on the occupied winding k = 1. For every kind of pattern on the three additions EX-P05 to EX-P07 (UNTRACED), exchange is a turn through 2π with sign (−1)<sup>2j</sup>, and no two patterns of half-integer spin share one complete state (<a class="wc" href="../attr-exclusion/attr-exclusion.html"><code>attr-exclusion</code></a> C3 to C5, proved in scratch); two electrons are its instance at j = ½ (<a href="#p3-3">3.3</a>).</p>
+<p><b>(C4) Rest energy.</b> For every D and every store energies e: exactly one b with D = Σ<sub>s</sub> e<sub>s</sub> + b (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L82"><code>signed_binding</code></a>); for D = E + remainder, E ≤ D ⟺ 0 ≤ remainder (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L20"><code>cap_iff_remainder</code></a>); for every modal state with |J<sub>Q</sub>| = s and E<sub>Q</sub> ≤ D, π s C/D ≤ L<sub>Q</sub> (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L41"><code>unit_charge_size</code></a>, on SPEED-C, HINT, and CAP, UNTRACED). A listed band [lo, hi] passes exactly when 0 &lt; lo ≤ hi, each passing value with a single-store wave at every degree (<a class="wc" href="../pattern-inertia/SPEC.md"><code>pattern-inertia</code></a> 2.2; I-store UNTRACED). Instance: D<sub>e</sub> = 0.51099895069 ± 0.00000000016 MeV passes as one total (<a href="#p3-4">3.4</a>).</p>
+<p><b>(C5) Four spaces with no reading.</b> For every row r: R<sub>C</sub>(r) = R<sub>F</sub>(r) = R<sub>G</sub>(r) = R<sub>E</sub>(r) = [] (<a class="wc" href="../pattern-colour/SPEC.md"><code>pattern-colour</code></a> 3.1 and 3.3, its card C1 held there). Instance: four NO-READING cells for e⁻ and for e⁺ (<a href="#p3-5">3.5</a>).</p>
+<p><b>(C6) Magnetism.</b> On one spin doublet every Hermitian bilinear vector reading is a multiple of <b>S</b>: one signed coefficient k remains; with the response of coefficient k (P8), r<sub>B</sub> = 1 + γ(k − 1) and r<sub>E</sub> = 1 − γ + kγβ² on every planar transverse bend at every speed, and boost carriage alone gives 1 − γ (<a class="wc" href="../attr-magnetism/attr-magnetism.html"><code>attr-magnetism</code></a> C4, C5). Exactly 2 does not follow. Instance: k<sub>e</sub> is a constraint now and an anchor once a construction contains P8's response (card <a class="tcl" href="#card-c2"><code>electron_spin_coefficient</code> (c2)</a> <span class="pill tc">TO COME</span>; <a href="#p3-6">3.6</a>).</p>
+<p><b>(C7) Handedness.</b> h = (2/Q)<b>S</b>·p̂ ∈ [−1, 1], both projections in the one spin doublet, h′ = (det R)h under every turn R; for a packet with rest energy the change between observers at one place leaves exactly two boost actions on the doublet, and one gives the shares (1 − v/C)/2 along the motion and (1 + v/C)/2 against it, at every speed, from one sign (<a class="wc" href="../attr-handedness/attr-handedness.html"><code>attr-handedness</code></a> C1, C3 to C5, proved in scratch). Instance: the electron's polarisation in beta decay is a reading of the transition (<a href="#p3-7">3.7</a>).</p>
+<p><b>(C8) Stability.</b> For every event, on A3, ROLLS-OCCUR at the parent's own wave and OCCUPY (UNTRACED): the split chance is zero ⟺ every passing separating option carries a conserved total other than the parent's (<a class="wc" href="../collapse-decay/codex_draft/CollapseDecay.lean"><code>stable_iff_no_separating_option</code></a> <span class="pill sc">PROVED IN SCRATCH, CHECKED</span>). Instance: the electron, on its complete geometry, not yet on file; the lifetime limit is a constraint (<a href="#p3-8">3.8</a>).</p>
+<p><b>(C9) The constants.</b> For every allowed set A with a point, every constant x and every finite eligible set of readings that fixes x on A: x is the same at every point of A, or every point of A has a partner in A with a different x; and some subset of least size fixes x (<a class="wc" href="../build-particle-overview/codex_draft/BuildParticleOverview.lean"><code>constants_procedure</code></a> <span class="pill sc">PROVED IN SCRATCH, CHECKED</span>). Instance: the electron's row fixes no constant of any Form (<a href="#p3-9">3.9</a>).</p>
+<p><b>(C10) The positron.</b> AS-E02's product 𝒞 on the seven spaces squares to one, reverses Q and keeps the energy of every store (DERIVED on AS-P03 to AS-P09 with AS-P14; <a class="wc" href="../attr-antiparticle/attr-antiparticle.html"><code>attr-antiparticle</code></a> C1); the reversal has six readings, from (−q, +E) to (iq, E) (<a class="wc" href="../build-particle-overview/codex_draft/BuildParticleOverview.lean"><code>reversal_readings</code></a>); for every J &gt; 0 and every e, a with e + a = 2e: a = e and the two members share one clock product (<code class="np">clocks_from_e6</code>); for every n, every readings q and every wave b with Σ<sub>j</sub> q<sub>j</sub>|b<sub>j</sub>|² = 0, the signed total of b equals that of the empty wave (<a class="wc" href="../general-batch-1/codex_draft/GeneralBatch1.lean"><code>kept_totals_allow_absence</code></a>). Instance: e⁺ reads +1 (OBSERVED); annihilation keeps the reading (+1, +E) and neither (+1, −E) nor (−i, E); that the observed positron is the 𝒞-image is UNTRACED (<a href="#p3-10">3.10</a>).</p>
+<p><b>(C11) The family.</b> The three listed charged wholes e⁻, μ⁻, τ⁻ share Q = −1 and J = ½ at their labels and differ in their rest energies; what separates them on the Forms is not yet understood (card <a class="tcl" href="#card-c3"><code>charged_family</code> (c3)</a> <span class="pill tc">TO COME</span>, held by <a class="wc" href="../pattern-flavour/SPEC.md"><code>pattern-flavour</code></a>; <a href="#p3-11">3.11</a>).</p>
+<p class="small">Class of every general statement: every census row and every space; every rational reading; every finite set of modes and every amplitude datum; every store list and total; every kind of pattern; every event and its options; every allowed set and constant; every n readings. No statement singles out a place, and none uses a number for its class: the electron's values enter only in the instances, as constraints at their labels. The one worked example this page could carry (card c1's substitution) waits for the author's yes by name and is not shown.</p>
+</div>
+
+<dl class="dep" id="header">
+<dt>Requires</dt>
+<dd>The construction it is an instance of: <a class="wc" href="../build-particle-overview/build-particle-overview.html"><code>build-particle-overview</code></a> c1, <code>build_particle</code>, with the Forms select_form(a): sufficient, not unique, on K<sub>Q</sub> (SEL-Q) and on K<sub>C</sub>; no Form selected on the other five. The standing-wave axiom (AXIOM, its whole-turn clause included); A3 (A3.1, each energy entered once; A3.4; item 5, the totals kept in every collapse); the anchors AN-1 (s = ħ), AN-2 (C), AN-8 (the unit: the proton's charge); OC-1 (census edition 5). The series' one holders it cites: <a class="wc" href="../pattern-overview/SPEC.md"><code>pattern-overview</code></a> 3.2 (the census statement), <a class="wc" href="../pattern-charge/SPEC.md"><code>pattern-charge</code></a>, <a class="wc" href="../pattern-spin/SPEC.md"><code>pattern-spin</code></a>, <a class="wc" href="../pattern-inertia/SPEC.md"><code>pattern-inertia</code></a>, <a class="wc" href="../pattern-colour/SPEC.md"><code>pattern-colour</code></a>, <a class="wc" href="../pattern-flavour/SPEC.md"><code>pattern-flavour</code></a> (card c3), <a class="wc" href="../pattern-gravitational-coupling/SPEC.md"><code>pattern-gravitational-coupling</code></a>; <a class="wc" href="../attr-exclusion/attr-exclusion.html"><code>attr-exclusion</code></a>, <a class="wc" href="../attr-magnetism/attr-magnetism.html"><code>attr-magnetism</code></a>, <a class="wc" href="../attr-handedness/attr-handedness.html"><code>attr-handedness</code></a>, <a class="wc" href="../attr-antiparticle/attr-antiparticle.html"><code>attr-antiparticle</code></a>; <a class="wc" href="../collapse-decay/SPEC.md"><code>collapse-decay</code></a> (3.4); <a class="wc" href="../object-collapse/object-collapse.html"><code>object-collapse</code></a> (OC-2). Part I for the fall: <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-ii">Document 6, 3.5 (ii)</a> and <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-iv">(iv)</a>.</dd>
+<dt>Already proved (called)</dt>
+<dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>wave_exists_iff_wholeTurn</code></a> <span class="pill fixed">PROVED, PUBLIC</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L227"><code>wave_exists_iff_int</code></a> <span class="pill fixed">PROVED, PUBLIC</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L192"><code>electric_energy_bound</code></a> <span class="pill fixed">PROVED, PUBLIC</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L774"><code>least_energy_whole_closed</code></a> <span class="pill fixed">PROVED, PUBLIC</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L82"><code>signed_binding</code></a> <span class="pill fixed">PROVED, PUBLIC</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L20"><code>cap_iff_remainder</code></a> <span class="pill fixed">PROVED, PUBLIC</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L41"><code>unit_charge_size</code></a> <span class="pill fixed">PROVED, PUBLIC</span>; in the patterns root: <code class="np">admitted_every_value</code> <span class="pill np">PROVED, NOT PUBLIC</span>, <code class="np">alarm_iff</code> <span class="pill np">PROVED, NOT PUBLIC</span>, <code class="np">lattice_iff</code> <span class="pill np">PROVED, NOT PUBLIC</span>, <code class="np">electric_return</code> <span class="pill np">PROVED, NOT PUBLIC</span>, <code class="np">spin_projection</code> <span class="pill np">PROVED, NOT PUBLIC</span>, <code class="np">clocks_from_e6</code> <span class="pill np">PROVED, NOT PUBLIC</span>, <code class="np">collapse_keeps_of_conservation</code> <span class="pill np">PROVED, NOT PUBLIC</span>; in checked drafts of other documents: <a class="wc" href="../build-particle-overview/codex_draft/BuildParticleOverview.lean"><code>constants_procedure</code></a> <span class="pill sc">PROVED IN SCRATCH, CHECKED</span>, <a class="wc" href="../build-particle-overview/codex_draft/BuildParticleOverview.lean"><code>reversal_readings</code></a> <span class="pill sc">PROVED IN SCRATCH, CHECKED</span>, <a class="wc" href="../collapse-decay/codex_draft/CollapseDecay.lean"><code>stable_iff_no_separating_option</code></a> <span class="pill sc">PROVED IN SCRATCH, CHECKED</span>, <a class="wc" href="../general-batch-1/codex_draft/GeneralBatch1.lean"><code>kept_totals_allow_absence</code></a> <span class="pill sc">PROVED IN SCRATCH, CHECKED</span>. The 48 census certificates of the electron's two rows (sixteen in each of editions 1 to 3, the same statements at the same lines) are instances by observation of <code>Certifies</code>.</dd>
+<dt>Proves here</dt>
+<dd>Nothing. No proof is written before every wave of pages is built. The author (6 December 2026): “Let's hold off on any proofs until all waves are built.” The cards still to come: <a class="tcl" href="#card-c1"><code>electron_instance</code> (c1)</a> <span class="pill tc">TO COME</span> (the instance, a substitution into <code>build_particle</code>), <a class="tcl" href="#card-c2"><code>electron_spin_coefficient</code> (c2)</a> <span class="pill tc">TO COME</span> (the spin coefficient, an instance of <code>attr-magnetism</code>'s general response, to state there first), <a class="tcl" href="#card-c3"><code>charged_family</code> (c3)</a> <span class="pill tc">TO COME</span> (held by <code>pattern-flavour</code>, cited), <a class="tcl" href="#card-c4"><code>kept_totals_allow_absence</code> (c4)</a> <span class="pill tc">TO COME</span> (held by <code>object-collapse</code> OC-2, drafted and checked there). The gate's report (G8): new proofs on this page N = 0, S = 0; on file, one SPECIFIC statement the page cites (<code>signed_total_allows_pair_absence</code>, two modes, an instance of OC-2) and one read-back of listed rows (<code>row_counts</code>); worked examples W = 0 shown (card c1's substitution waits for the author's yes by name); toy calculations T = 0.</dd>
+<dt>Exports</dt>
+<dd>The electron's row: its readings, admission verdicts, constants' state and reversal readings, as the substitution into <code>build_particle</code> (card <a class="tcl" href="#card-c1"><code>electron_instance</code> (c1)</a> <span class="pill tc">TO COME</span>); cited by <code>particle-muon</code>, <code>particle-tau</code> and the boson documents.</dd>
+</dl>
+
+<nav class="toc" id="contents"><b>Contents</b>
+<ol>
+<li><a href="#against">Exactly where this goes against established physics</a></li>
+<li><a href="#s1">1. Introduction</a> · <a href="#s2">2. The points in prose</a> · <a href="#s3">3. The mathematics of each point</a></li>
+<li><a href="#s4">4. The Lean proof chain</a> · <a href="#s5">5. The Lean proofs, links and status</a> · <a href="#s6">6. Definitions</a></li>
+<li><a href="#s7">7. Everything else</a>: the instance step by step, what is not yet understood, premises, laws, the family's readings, the common cases, the audit, the earlier pages, what is owed</li>
+<li><a href="#appxA">Appendix A. Objections</a> · <a href="#appxB">Appendix B. Shown and not yet shown</a> · <a href="#appxC">Appendix C. The Lean statements</a></li>
+</ol>
+</nav>
+
+<h2 id="against">Exactly where this goes against established physics</h2>
+<p>Each entry states the premise of established physics as that physics holds it, in its own domain; then what this document says; the mathematics that carries it; why the burden is on the premise; and the observation that could decide. Agreement is never a result here: where the two give the same thing, one sentence says so and the entry goes on to what this document adds. Entry E5 touches general relativity. None of the entries touches the step by which general relativity merges the frames' different values into one boundary, the part of general relativity in focus now: no reading of the electron on file gives a value of its own to each frame, and the agreed appendix on the leptons says that no result there tests that step.</p>
+
+<div class="e" id="E1"><h3>E1 · Dirac's factor two for a charge of spin ½, and its excess from quantum electrodynamics</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> The Dirac equation gives a point charge of spin ½ the moment factor g = 2 exactly, so that in a magnetic bend its spin turns at the rate of its velocity; quantum electrodynamics adds the excess (g − 2)/2 as a sum of radiative terms. Together they give the electron's magnetic moment as a property fixed by the premise.</dd>
+<dt>2. This document says</dt><dd>On one spin doublet the moment lies along the spin: in that class the direction is the same. Beyond it: what remains is one signed coefficient k; exactly 2 does not follow from the clocks and rulers; the electron's k<sub>e</sub> is fixed by its observation in the trap, not supplied by a premise.</dd>
+<dt>3. Our mathematics</dt><dd>On the doublet every Hermitian bilinear vector reading is a multiple of <b>S</b> (<code>doublet_vector_square</code>, <code>bloch_identity</code>, <code>doublet_allocations</code>, proved, review pending; on every multiplet <code>vector_reading_is_spin_multiple</code>, a gap, true by its check's argument); with P8's response of coefficient k, r<sub>B</sub> = 1 + γ(k − 1) and r<sub>E</sub> = 1 − γ + kγβ² on every planar transverse bend at every speed, boost carriage alone 1 − γ (derived on the earlier Magnetism page for that class and recomputed in November; its Lean M3 to come): <a class="wc" href="../attr-magnetism/attr-magnetism.html"><code>attr-magnetism</code></a> C4 and C5; <a href="#p3-6">3.6</a> here.</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The premise puts the value 2 into one equation for a point charge and the excess into a model of the radiative coupling; the trap's reading reaches g only through the trap's own identities (IMPORT). The clocks and rulers and Granularity carry the moment's direction and leave its size a coefficient. A fixed 2 is a further premise that no conservation argument on file supplies, and a k fixed by charge and inertia alone cannot hold for every species: the proton reads one sign and size, the neutron, with no charge, another.</dd>
+<dt>5. What would decide</dt><dd>r<sub>B</sub> or r<sub>E</sub> measured against speed with k fixed independently: they separate the carriages at every β, and in an electric bend of slowly moving polarised electrons r<sub>E</sub> = 1 − γ + kγβ² goes to zero at low speed for every fixed k. A second electron reading of k, to test the value the trap fixes: none named on file yet.</dd>
+</dl></div>
+
+<div class="e" id="E2"><h3>E2 · Three charged leptons as three species with fixed properties</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> The standard model lists the electron, the muon and the tau as three species of one charged lepton, each with its own fixed charge −1, spin ½ and rest energy, the three differing only in rest energy and in a flavour label that each carries as a property of its species.</dd>
+<dt>2. This document says</dt><dd>On the readings the listing prints (Q, J, D), the electron's whole meets each as a constraint at its label. Beyond it: the electron is one standing wave on seven internal spaces; its charge −1 admits several spectra, the least-energy one a single circle in the first mode; four spaces give it no reading; what separates the three charged wholes on the Forms is not yet understood (card c3, held by <code>pattern-flavour</code>).</dd>
+<dt>3. Our mathematics</dt><dd><code class="np">electric_return</code> and <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L774"><code>least_energy_whole_closed</code></a> (<a href="#p3-2">3.2</a>); the census statement <code class="np">admitted_every_value</code> with the electron's certificates (<a href="#p3-1">3.1</a>); on the flavour interval three pure modes can be prepared, and assigning them to the three charged wholes “fixes a dictionary by hand” (the agreed appendix on the leptons, III-40; <a href="#p3-11">3.11</a>).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The listing's own labels show what is read and what is assigned: the electron's −1 is the unit, an assignment; the muon's −1 is read through its daughters on charge conservation; J = ½ through a quantum-electrodynamic model of a beam's split. No observation on file reads which modal spectrum or which flavour mode a whole holds, so a fixed property set per species is a further premise.</dd>
+<dt>5. What would decide</dt><dd>An observation whose value depends on the spectrum a whole holds: none named yet, and a tagged modal reading is no anchor, by the decision the author accepted. The author (1 December 2026): “yes to all 6 questions above.” The rest energies of the muon and the tau test card c3 once it is stated: fixed on D<sub>e</sub>, tested on D<sub>μ</sub> and D<sub>τ</sub>.</dd>
+</dl></div>
+
+<div class="e" id="E3"><h3>E3 · Exchange antisymmetry from the spin–statistics theorem</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> In relativistic quantum theory the spin–statistics theorem (its premises: locality, Lorentz covariance, an energy bounded below) makes the joint wave of identical particles of half-integer spin change sign under exchange; the exclusion principle follows from it.</dd>
+<dt>2. This document says</dt><dd>On the three additions named below, for j = ½ the pair sign (−1)<sup>2j</sup> = −1, so two electrons never share one complete state, and the orbital families hold 2, 6, 10 and 14. Beyond it: the sign comes from the spin space, exchange being a turn of one pattern through 2π, on three additions that are not yet understood: the wave of N patterns (EX-P05), one sign for all pairs of a kind (EX-P06), and a direction-free pair admitted (EX-P07).</dd>
+<dt>3. Our mathematics</dt><dd><code>invariant_pair_sign</code> (C3), <code>kind_character</code> (C4), <code>antisymmetric_repeated_zero</code> (C5), <code>filled_family</code> (C7), proved in scratch: <a class="wc" href="../attr-exclusion/attr-exclusion.html"><code>attr-exclusion</code></a>; <a href="#p3-3">3.3</a> here.</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The premise derives the sign from the axioms of a relativistic quantum theory that this construction does not hold (comparison only). Here the sign follows from the 2π turn of the spin space on three named additions, each written as a hypothesis in every result that uses it; where they hold, nothing further is needed.</dd>
+<dt>5. What would decide</dt><dd>The positive-exchange doublet test (<code>attr-exclusion</code>); the free-electron coincidence deficit (Kiesel et al. 2002) as a constraint.</dd>
+</dl></div>
+
+<div class="e" id="E4"><h3>E4 · The CPT pairing: the positron's opposite charge, equal rest energy and equal lifetime</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> The CPT theorem of relativistic quantum theory (a local, Lorentz-covariant theory with a Hermitian energy operator) gives a particle and its antiparticle opposite charges and the same rest energy and lifetime.</dd>
+<dt>2. This document says</dt><dd>The opposite charge signs follow exactly, and the rest energies are equal wherever the rest energy is the single-entry sum of the stores. Beyond it: equal survival of the two signs is not yet understood; that the observed positron is the reversal's image of the electron is UNTRACED; and the reversal has six readings, of which annihilation keeps only those with the opposite charge and the same energy.</dd>
+<dt>3. Our mathematics</dt><dd>AS-E02's product 𝒞 (DERIVED on AS-P03 to AS-P09 with AS-P14; <a class="wc" href="../attr-antiparticle/attr-antiparticle.html"><code>attr-antiparticle</code></a> C1); <a class="wc" href="../build-particle-overview/codex_draft/BuildParticleOverview.lean"><code>reversal_readings</code></a>; <code class="np">clocks_from_e6</code>; <a href="#p3-10">3.10</a> here.</dd>
+<dt>4. Why the burden is on the premise</dt><dd>The premise takes both equalities from a theorem whose premises are not this construction's. Here the equal energy is derived from the stores and A3.1, the equal survival waits on the decay maps on the participating spaces, and the identification of the observed partner is named, not assumed.</dd>
+<dt>5. What would decide</dt><dd>An independent reading of the positron's rest energy: the value listed for it is the electron's node (S003M), shared by both rows. The charge comparison |q(e⁺) + q(e⁻)|/e &lt; 4 × 10⁻⁸ (S003DQ, a limit) is met by both readings. A comparison of the survival of the two signs: none on file.</dd>
+</dl></div>
+
+<div class="e" id="E5"><h3>E5 · Universality of free fall (general relativity)</h3><dl>
+<dt>1. The premise of established physics</dt><dd><span class="label">IMPORT</span> General relativity's equivalence principle (A2): freely falling test bodies with the same initial place and velocity fall alike; a structureless test body follows a geodesic of the one metric (A6); no internal constant couples a body to the tide (λ<sub>G</sub> = 0, GR1).</dd>
+<dt>2. This document says</dt><dd>A carrier of energy let go on a platform accelerates at −C²∇ln f, its amount of energy not entering, in every arrangement that does not change in time; the electron is an instance. Beyond it: equal fall is derived from the conservation laws, where general relativity assumes it; and the receiver's Form admits every λ<sub>G</sub> with 1 + λ<sub>G</sub>h &gt; 0, so the fall of a whole whose receiver is occupied may carry a tidal term no conservation argument removes.</dd>
+<dt>3. Our mathematics</dt><dd><a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-ii">Document 6, 3.5 (ii)</a> and <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-iv">(iv)</a>, cited for every carrier by <a class="wc" href="../pattern-gravitational-coupling/SPEC.md"><code>pattern-gravitational-coupling</code></a> 3.3.</dd>
+<dt>4. Why the burden is on the premise</dt><dd>That the two give the same fall for every carrier is agreement, never a result. General relativity assumes the universal coupling; here it follows from A3 for every carrier. Its further claim λ<sub>G</sub> = 0 is a premise with no conservation argument behind it: the burden is on it.</dd>
+<dt>5. What would decide</dt><dd>A rotated receiver on a platform with the tide measured independently; two bodies let go side by side in a measured varying tide (AN-9). For the free electron no fall observation is on file (<code>pattern-gravitational-coupling</code> 2.6; the evidence searched for Witteborn and Fairbank: none).</dd>
+</dl></div>
+
+<section id="s1">
+<h2>1. Introduction (not load bearing)</h2>
+<p><b>The idea in plain words.</b> We do not build the electron out of smaller pieces. We start from the electron as it has been seen: a track that bends one way in a magnet, a single electron held in a trap, a beam that splits in two. It is one standing wave at one place in space and time, and that wave has a part on each of seven small internal spaces, one for each attribute. Because the electron is seen whole, every reading of it is its own. A quark is different: what we see is a proton or a pion, and a quark is a share of that whole's wave.</p>
+<p>Then we take each internal space on its own and ask two questions. Does the reading the electron is listed with pass Granularity's test, so that a standing wave with that reading exists? And what does that reading fix, and what does it leave open? Granularity's test is the standing-wave axiom: a wave exists on a space exactly when one trip round its turn returns it to itself, which happens exactly when the action of the turn is a whole number of steps s = ħ.</p>
+<p><b>The Geometry.</b> The Geometry's compact line, approved by the author: Geometry = M³ + M¹ + K<sub>Q</sub> + K<sub>S</sub> + K<sub>C</sub> + K<sub>F</sub> + K<sub>I</sub> + K<sub>G</sub> + K<sub>E</sub>: seven internal spaces, nine internal dimensions; the “+” claims no product, no shared metric and no coupling. The angle between two spaces is not yet defined. Every internal wave of the electron keeps the electron's own clock.</p>
+<figure class="fig" id="fig1">
+<svg viewBox="0 0 880 380" role="img" aria-labelledby="fig1t fig1d">
+<title id="fig1t">The seven cells of the electron and of the positron</title>
+<desc id="fig1d">Two columns of seven cells, one row for each internal space. For the electron and for the positron the electric, spin and inertia cells hold a listed reading that is admitted; the colour, flavour, gravitational-coupling and charge-coupling cells hold no reading.</desc>
+<text class="sv-txt sv-b" x="250" y="28">e⁻ · CEN-0009</text>
+<text class="sv-txt sv-b" x="570" y="28">e⁺ · CEN-0010</text>
+<text class="sv-txt sv-mut" x="20" y="28">internal space</text>
+<g>
+<rect class="sv-hdr" x="20" y="44" width="210" height="36" rx="4"/><text class="sv-txt" x="30" y="67">K<tspan baseline-shift="sub" font-size="10">Q</tspan> electric charge</text>
+<rect class="sv-boxF" x="240" y="44" width="300" height="36" rx="4"/><text class="sv-txt" x="250" y="67">−1 · admitted (label: IMPORT, the unit)</text>
+<rect class="sv-boxF" x="560" y="44" width="300" height="36" rx="4"/><text class="sv-txt" x="570" y="67">+1 · admitted (label: OBSERVED)</text>
+
+<rect class="sv-hdr" x="20" y="88" width="210" height="36" rx="4"/><text class="sv-txt" x="30" y="111">K<tspan baseline-shift="sub" font-size="10">S</tspan> spin</text>
+<rect class="sv-boxF" x="240" y="88" width="300" height="36" rx="4"/><text class="sv-txt" x="250" y="111">½ · admitted (OBSERVED through a QED model)</text>
+<rect class="sv-boxF" x="560" y="88" width="300" height="36" rx="4"/><text class="sv-txt" x="570" y="111">½ · admitted (label: IMPORT)</text>
+
+<rect class="sv-hdr" x="20" y="132" width="210" height="36" rx="4"/><text class="sv-txt" x="30" y="155">K<tspan baseline-shift="sub" font-size="10">C</tspan> colour</text>
+<rect class="sv-boxO" x="240" y="132" width="300" height="36" rx="4"/><text class="sv-txt sv-mut" x="250" y="155">no reading</text>
+<rect class="sv-boxO" x="560" y="132" width="300" height="36" rx="4"/><text class="sv-txt sv-mut" x="570" y="155">no reading</text>
+
+<rect class="sv-hdr" x="20" y="176" width="210" height="36" rx="4"/><text class="sv-txt" x="30" y="199">K<tspan baseline-shift="sub" font-size="10">F</tspan> flavour</text>
+<rect class="sv-boxO" x="240" y="176" width="300" height="36" rx="4"/><text class="sv-txt sv-mut" x="250" y="199">no reading</text>
+<rect class="sv-boxO" x="560" y="176" width="300" height="36" rx="4"/><text class="sv-txt sv-mut" x="570" y="199">no reading</text>
+
+<rect class="sv-hdr" x="20" y="220" width="210" height="36" rx="4"/><text class="sv-txt" x="30" y="243">K<tspan baseline-shift="sub" font-size="10">I</tspan> inertia</text>
+<rect class="sv-boxF" x="240" y="220" width="300" height="36" rx="4"/><text class="sv-txt" x="250" y="243">0.51099895069 ± 0.00000000016 MeV · admitted</text>
+<rect class="sv-boxF" x="560" y="220" width="300" height="36" rx="4"/><text class="sv-txt" x="570" y="243">the same node (S003M) · admitted</text>
+
+<rect class="sv-hdr" x="20" y="264" width="210" height="36" rx="4"/><text class="sv-txt" x="30" y="287">K<tspan baseline-shift="sub" font-size="10">G</tspan> gravitational coupling</text>
+<rect class="sv-boxO" x="240" y="264" width="300" height="36" rx="4"/><text class="sv-txt sv-mut" x="250" y="287">no reading</text>
+<rect class="sv-boxO" x="560" y="264" width="300" height="36" rx="4"/><text class="sv-txt sv-mut" x="570" y="287">no reading</text>
+
+<rect class="sv-hdr" x="20" y="308" width="210" height="36" rx="4"/><text class="sv-txt" x="30" y="331">K<tspan baseline-shift="sub" font-size="10">E</tspan> charge coupling</text>
+<rect class="sv-boxO" x="240" y="308" width="300" height="36" rx="4"/><text class="sv-txt sv-mut" x="250" y="331">no reading</text>
+<rect class="sv-boxO" x="560" y="308" width="300" height="36" rx="4"/><text class="sv-txt sv-mut" x="570" y="331">no reading</text>
+</g>
+<text class="sv-txt sv-mut" x="20" y="368">solid: a listed reading, admitted by Granularity's test · dashed: no census column reads this space</text>
+</svg>
+<figcaption>Picture 1 (adds no claim). The census rows of the electron and the positron, cell by cell, at their edition-5 labels: three admitted readings and four spaces with no reading, the same for both signs (<a href="#p3-1">3.1</a>, <a href="#p3-5">3.5</a>). Each cell is a constraint on the electron's wave, never an identification of its modes.</figcaption>
+</figure>
+
+<p><b>How the electron is read.</b> The census of every listed particle (edition 5) gives the electron three readings that enter an internal space: its charge −1, its spin ½ and its rest energy. Each passes its space's test. The other four spaces, colour, flavour, the gravitational coupling and the charge coupling, have no column in the census that reads them, so for the electron they hold no reading at all. Every row of the census enters as a constraint on the Geometry at its label, never as an identification of the electron's modes.</p>
+<p><b>Charge.</b> On the electric interval a charge is a circulation of the wave's two values. The reading −1 is one whole step, so it passes. Among all waves with a whole, nonzero charge the least energy belongs to one unit circle in the first mode, and the same energy serves +1 and the neutral line: the sign is the direction of turning.</p>
+<figure class="fig" id="fig2">
+<svg viewBox="0 0 880 300" role="img" aria-labelledby="fig2t fig2d">
+<title id="fig2t">Three first-mode waves on the electric interval at one energy</title>
+<desc id="fig2d">Three panels show the value of the first-mode wave at one point of the electric interval as the clock runs. In the first the value goes round a unit circle one way, in the second the other way, and in the third it moves back and forth along a line. All three have the same energy; the circulations are minus one, plus one and zero.</desc>
+<g>
+<rect class="sv-box" x="20" y="20" width="260" height="240" rx="8"/>
+<line class="sv-axis" x1="60" y1="130" x2="240" y2="130"/><line class="sv-axis" x1="150" y1="45" x2="150" y2="215"/>
+<circle cx="150" cy="130" r="60" fill="none" stroke="var(--s1)" stroke-width="2.4"/>
+<path class="sv-head" d="M210 116 l-8 14 l16 0 z"/>
+<circle r="7" fill="var(--s7)"><animateMotion dur="4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="M150 70 A60 60 0 1 1 149.9 70"/></circle>
+<text class="sv-txt sv-b" x="34" y="240">J<tspan baseline-shift="sub" font-size="10">Q</tspan> = −s · the reading −1</text>
+</g>
+<g>
+<rect class="sv-box" x="310" y="20" width="260" height="240" rx="8"/>
+<line class="sv-axis" x1="350" y1="130" x2="530" y2="130"/><line class="sv-axis" x1="440" y1="45" x2="440" y2="215"/>
+<circle cx="440" cy="130" r="60" fill="none" stroke="var(--s2)" stroke-width="2.4"/>
+<path class="sv-head" d="M500 144 l-8 -14 l16 0 z"/>
+<circle r="7" fill="var(--s7)"><animateMotion dur="4s" repeatCount="indefinite" path="M440 70 A60 60 0 1 1 439.9 70"/></circle>
+<text class="sv-txt sv-b" x="324" y="240">J<tspan baseline-shift="sub" font-size="10">Q</tspan> = +s · the reading +1</text>
+</g>
+<g>
+<rect class="sv-box" x="600" y="20" width="260" height="240" rx="8"/>
+<line class="sv-axis" x1="640" y1="130" x2="820" y2="130"/><line class="sv-axis" x1="730" y1="45" x2="730" y2="215"/>
+<line x1="645" y1="130" x2="815" y2="130" stroke="var(--s3)" stroke-width="3"/>
+<circle r="7" cy="0" fill="var(--s7)"><animateMotion dur="4s" repeatCount="indefinite" path="M730 130 L815 130 L645 130 L730 130"/></circle>
+<text class="sv-txt sv-b" x="614" y="240">J<tspan baseline-shift="sub" font-size="10">Q</tspan> = 0 · neutral, same energy</text>
+</g>
+<text class="sv-txt sv-mut" x="20" y="288">each panel: the value plane at one point of the interval; all three carry the energy ω₁s</text>
+</svg>
+<figcaption>Picture 2 (adds no claim; animated, because the circulation is a motion). The first-mode wave on the electric interval with its two values going round a unit circle one way (circulation −s, the reading −1), the other way (+s, the reading +1), or back and forth on a line (0, neutral), all three at the energy ω₁s. The appendix on the leptons (III-40) derives the three on the electric P1 to P6 (UNTRACED); the general statement that one unit circle in the first mode is the least energy of every nonzero whole charge is <a href="#p3-2">3.2</a>. A headless render shows the first frame.</figcaption>
+</figure>
+
+<p><b>Spin.</b> On the spin space, the round three-sphere, a wave on the first winding changes sign under one full turn and returns under two. The electron's listed spin ½ lies there. Two electrons can never share one complete state: exchanging them is a turn of one pattern through 2π, which gives the sign −1, on three additions that are not yet understood.</p>
+<figure class="fig" id="fig3">
+<svg viewBox="0 0 880 300" role="img" aria-labelledby="fig3t fig3d">
+<title id="fig3t">The spin wave's sign through one and two full turns</title>
+<desc id="fig3d">A curve shows the sign factor of a spin one half wave as the physical turn angle grows from zero to four pi: plus one at zero, minus one at two pi, plus one again at four pi.</desc>
+<line class="sv-axis" x1="80" y1="150" x2="820" y2="150"/>
+<line class="sv-grid" x1="80" y1="70" x2="800" y2="70"/><line class="sv-grid" x1="80" y1="230" x2="800" y2="230"/>
+<path class="sv-wave" stroke="var(--s4)" d="M80.0 70.0 L87.5 70.2 L95.0 70.7 L102.5 71.5 L110.0 72.7 L117.5 74.2 L125.0 76.1 L132.5 78.3 L140.0 80.7 L147.5 83.5 L155.0 86.5 L162.5 89.9 L170.0 93.4 L177.5 97.3 L185.0 101.3 L192.5 105.6 L200.0 110.0 L207.5 114.6 L215.0 119.4 L222.5 124.3 L230.0 129.3 L237.5 134.4 L245.0 139.6 L252.5 144.8 L260.0 150.0 L267.5 155.2 L275.0 160.4 L282.5 165.6 L290.0 170.7 L297.5 175.7 L305.0 180.6 L312.5 185.4 L320.0 190.0 L327.5 194.4 L335.0 198.7 L342.5 202.7 L350.0 206.6 L357.5 210.1 L365.0 213.5 L372.5 216.5 L380.0 219.3 L387.5 221.7 L395.0 223.9 L402.5 225.8 L410.0 227.3 L417.5 228.5 L425.0 229.3 L432.5 229.8 L440.0 230.0 L447.5 229.8 L455.0 229.3 L462.5 228.5 L470.0 227.3 L477.5 225.8 L485.0 223.9 L492.5 221.7 L500.0 219.3 L507.5 216.5 L515.0 213.5 L522.5 210.1 L530.0 206.6 L537.5 202.7 L545.0 198.7 L552.5 194.4 L560.0 190.0 L567.5 185.4 L575.0 180.6 L582.5 175.7 L590.0 170.7 L597.5 165.6 L605.0 160.4 L612.5 155.2 L620.0 150.0 L627.5 144.8 L635.0 139.6 L642.5 134.4 L650.0 129.3 L657.5 124.3 L665.0 119.4 L672.5 114.6 L680.0 110.0 L687.5 105.6 L695.0 101.3 L702.5 97.3 L710.0 93.4 L717.5 89.9 L725.0 86.5 L732.5 83.5 L740.0 80.7 L747.5 78.3 L755.0 76.1 L762.5 74.2 L770.0 72.7 L777.5 71.5 L785.0 70.7 L792.5 70.2 L800.0 70.0"/>
+<circle class="sv-pt3" cx="80" cy="70" r="6"/><circle class="sv-named" cx="440" cy="230" r="6"/><circle class="sv-pt3" cx="800" cy="70" r="6"/>
+<text class="sv-txt" x="30" y="74">+1</text><text class="sv-txt" x="30" y="234">−1</text>
+<text class="sv-txt" x="74" y="176">0</text><text class="sv-txt" x="428" y="176">2π</text><text class="sv-txt" x="788" y="176">4π</text>
+<text class="sv-txt sv-b" x="460" y="250">a 2π turn: z ↦ −z, the wave changes sign</text>
+<text class="sv-txt sv-b" x="560" y="56">a 4π turn: the wave returns</text>
+<text class="sv-txt sv-mut" x="80" y="288">the physical turn angle →   the curve: the sign factor of a wave on the occupied winding k = 1 (spin ½)</text>
+</svg>
+<figcaption>Picture 3 (adds no claim). On the spin space, the round three-sphere, a wave on the occupied winding k = 1 changes sign under a physical turn of 2π and returns under 4π (<a class="wc" href="../space-spin/space-spin.html"><code>space-spin</code></a>; III-40's spin row). The listed spin ½ of the electron lies on that winding (<a href="#p3-3">3.3</a>).</figcaption>
+</figure>
+
+<p><b>Rest energy, magnetism, handedness, stability.</b> The listed rest energy passes as one total and says nothing about how it divides among the electron's stores. The magnetic moment lies along the spin with one signed coefficient, which the trap fixes; the factor two does not follow. The electron's handedness in beta decay belongs to the transition, not to a space of its own. Its stability is an instance of the decay document's general statement, on a complete geometry not yet on file.</p>
+<figure class="fig" id="fig4">
+<svg viewBox="0 0 880 270" role="img" aria-labelledby="fig4t fig4d">
+<title id="fig4t">The three listed charged wholes on one rest-energy axis</title>
+<desc id="fig4d">A logarithmic axis of rest energy from a tenth of a megaelectronvolt to ten thousand. Three points mark the electron, the muon and the tau at their listed rest energies. A band below says that all three share the charge reading minus one and the spin reading one half.</desc>
+<line class="sv-axis" x1="60" y1="150" x2="820" y2="150"/>
+<g>
+<line class="sv-axis" x1="60" y1="144" x2="60" y2="156"/><text class="sv-txt sv-mut" x="44" y="176">0.1</text>
+<line class="sv-axis" x1="210" y1="144" x2="210" y2="156"/><text class="sv-txt sv-mut" x="206" y="176">1</text>
+<line class="sv-axis" x1="360" y1="144" x2="360" y2="156"/><text class="sv-txt sv-mut" x="352" y="176">10</text>
+<line class="sv-axis" x1="510" y1="144" x2="510" y2="156"/><text class="sv-txt sv-mut" x="498" y="176">100</text>
+<line class="sv-axis" x1="660" y1="144" x2="660" y2="156"/><text class="sv-txt sv-mut" x="644" y="176">1000</text>
+<line class="sv-axis" x1="810" y1="144" x2="810" y2="156"/><text class="sv-txt sv-mut" x="796" y="176">10⁴</text>
+<text class="sv-txt sv-mut" x="690" y="200">rest energy D, MeV (logarithmic)</text>
+</g>
+<circle class="sv-named" cx="166.3" cy="150" r="8"/><circle class="sv-named" cx="513.6" cy="150" r="8"/><circle class="sv-named" cx="697.5" cy="150" r="8"/>
+<text class="sv-txt sv-b" x="120" y="96">e⁻ (CEN-0009)</text><text class="sv-txt" x="80" y="118">0.51099895069 ± 0.00000000016</text>
+<text class="sv-txt sv-b" x="470" y="70">μ⁻ (CEN-0011)</text><text class="sv-txt" x="440" y="92">105.6583755 ± 0.0000023</text>
+<text class="sv-txt sv-b" x="660" y="96">τ⁻ (CEN-0013)</text><text class="sv-txt" x="650" y="118">1776.93 ± 0.09</text>
+<line class="sv-dash" x1="166.3" y1="124" x2="166.3" y2="142"/><line class="sv-dash" x1="513.6" y1="98" x2="513.6" y2="142"/><line class="sv-dash" x1="697.5" y1="124" x2="697.5" y2="142"/>
+<rect class="sv-boxA" x="80" y="222" width="720" height="34" rx="6"/>
+<text class="sv-txt" x="96" y="244">shared, at their labels: the charge reading −1 and the spin reading ½; what separates the three is not yet understood</text>
+</svg>
+<figcaption>Picture 4 (adds no claim). The rest energies of the three listed charged wholes at the digits the listing prints, on a logarithmic axis (positions are drawing constants). No mode numbers are drawn: which Form data separate the three is card c3, held by <code>pattern-flavour</code> (<a href="#p3-11">3.11</a>, <a href="#s7-6">7.6</a>).</figcaption>
+</figure>
+
+<p><b>The positron.</b> Reversing every internal reading gives the positron's readings: charge +1, every store's energy kept. Read with one distance made imaginary, the reversal has six readings; annihilation keeps only the reading with the opposite charge and the same energy, and which reading is the physical positron is not yet understood. In annihilation the signed totals are kept while the pair ceases: a kept total does not keep each piece.</p>
+<figure class="fig" id="fig5">
+<svg viewBox="0 0 880 330" role="img" aria-labelledby="fig5t fig5d">
+<title id="fig5t">The positron's readings as a grid of charge and energy</title>
+<desc id="fig5d">A grid with two charge columns, plus one and minus i, and two energy rows, plus E and minus E. Readings one, four and five fall in the cell plus one, plus E, the only cell annihilation keeps. Reading two falls in plus one, minus E; reading three in minus i, plus E. The fourth cell is empty. Reading six stands apart, stopped at its readout.</desc>
+<text class="sv-txt sv-mut" x="30" y="30">the reversal of the electron (charge −1, energy E &gt; 0), read six ways</text>
+<text class="sv-txt sv-b" x="250" y="66">charge reading +1 (−q)</text>
+<text class="sv-txt sv-b" x="520" y="66">charge reading −i (iq)</text>
+<text class="sv-txt sv-b" x="60" y="128">energy +E</text>
+<text class="sv-txt sv-b" x="60" y="228">energy −E</text>
+<rect class="sv-boxF" x="200" y="84" width="260" height="84" rx="6"/>
+<text class="sv-txt sv-b" x="214" y="112">readings 1, 4 and 5</text>
+<text class="sv-txt" x="214" y="136">annihilation keeps this cell:</text>
+<text class="sv-txt" x="214" y="156">charges cancel, energies add</text>
+<rect class="sv-boxO" x="480" y="84" width="260" height="84" rx="6"/>
+<text class="sv-txt sv-b" x="494" y="112">reading 3</text>
+<text class="sv-txt" x="494" y="136">not kept by annihilation</text>
+<rect class="sv-boxO" x="200" y="184" width="260" height="84" rx="6"/>
+<text class="sv-txt sv-b" x="214" y="212">reading 2</text>
+<text class="sv-txt" x="214" y="236">not kept by annihilation</text>
+<rect class="sv-cell" x="480" y="184" width="260" height="84" rx="6"/>
+<text class="sv-txt sv-mut" x="494" y="230">no reading here</text>
+<rect class="sv-box" x="200" y="282" width="540" height="34" rx="6"/>
+<text class="sv-txt" x="214" y="304">reading 6: an added direction with its own data, stopped at its readout</text>
+</svg>
+<figcaption>Picture 5 (adds no claim). The six readings of the reversal, placed by their charge and energy at the electron's values (<a class="wc" href="../attr-antiparticle/attr-antiparticle.html"><code>attr-antiparticle</code></a> 3.4 and 3.5). Annihilation keeps only the cell of opposite charge and equal energy; which reading is the physical positron is not yet understood (<a href="#p3-10">3.10</a>).</figcaption>
+</figure>
+
+<p><b>The family.</b> The electron, the muon and the tau share the charge reading −1 and the spin reading ½, and differ in their rest energies. What separates the three on the Forms is not yet understood: the plan is to derive the form in general, fix it on one rest energy and test it on the other two.</p>
+<p class="hint">The author (26 November 2026), a hint: “standing waves that form a proton/neutron/electron/particle (all internal spaces subatomic particles form one complex standing wave)”</p>
+</section>
+
+<section id="s2">
+<h2>2. The points in prose (not load bearing)</h2>
+<p>Each point is said in plain words; its mathematics, with every hypothesis and its label, is the same number in <a href="#s3">Section 3</a>. The numbering runs in step: 2.k, 3.k, 4.k and 5.k are one point.</p>
+<div id="p2-1"><h3>2.1 An observed whole; its readings are its own</h3><p>The electron is an observed whole, and the one general construction takes it as its input: a lepton is the whole itself, so each of its readings is the whole's own, where a quark's readings are shares of a hadron's. Its census rows, for the electron and for the positron, enter as constraints at their labels. On each of them three cells are admitted (charge, spin, rest energy) and four hold no reading.</p></div>
+<div id="p2-2"><h3>2.2 Charge</h3><p>The listed −1 is a whole number of electric steps, so it passes Granularity's whole-turn test and has a wave. Either sign has the same least electric energy, one unit circle in the first mode. Which spectrum with total −1 the electron holds, no observation on file reads.</p></div>
+<div id="p2-3"><h3>2.3 Spin and exclusion</h3><p>Spin ½ lies on the occupied winding k = 1 of the spin space, with its 4π return. Two electrons exclude each other exactly: the exchange of two patterns of one kind is a turn of one pattern through 2π, with sign −1 for spin ½, on three additions that are not yet understood.</p></div>
+<div id="p2-4"><h3>2.4 Rest energy</h3><p>The listed rest energy passes on the inertia space, read as one store. It fixes one total and never how that total divides among the electron's stores, each entered once. With the hint that the internal wave runs at C, it also gives a floor on the length of the electric interval.</p></div>
+<div id="p2-5"><h3>2.5 Four spaces give no reading</h3><p>Colour, flavour, the gravitational coupling and the charge coupling give the electron no reading: no census column reads those spaces. On colour, an inactive space, an occupied neutral wave and the empty wave stay distinguishable possibilities.</p></div>
+<div id="p2-6"><h3>2.6 Magnetism</h3><p>On one spin doublet the moment lies along the spin, with one signed coefficient. The trap reads it. Exactly 2 does not follow. The coefficient is a constraint now, and an anchor once a construction contains the spin's response.</p></div>
+<div id="p2-7"><h3>2.7 Handedness</h3><p>The electron's longitudinal polarisation in beta decay is a reading of the transition, not of a new space: both projections of the spin on the motion lie in the one spin doublet and reverse in a mirror.</p></div>
+<div id="p2-8"><h3>2.8 Stability</h3><p>A whole is stable exactly when no separating option that passes Granularity's test carries its conserved totals. The electron is an instance of that general statement, on a complete geometry not yet on file; the searches for its decay are constraints.</p></div>
+<div id="p2-9"><h3>2.9 The constants</h3><p>The electron's row fixes no constant of any Form. Every constant is either fixed by the readings on file or shown free with the reading that would fix it; for the electron's spin response the coefficient stays free until card c2.</p></div>
+<div id="p2-10"><h3>2.10 The positron, reading by reading</h3><p>The reversal of the electron reverses its charge and keeps the energy of every store. Annihilation keeps only the reading with the opposite charge and the same energy. In annihilation the signed totals are kept while the pair ceases. That the observed positron is this reversal's image is not yet traced.</p></div>
+<div id="p2-11"><h3>2.11 The family</h3><p>The electron shares its charge and spin with the muon and the tau; what separates the three on the Forms is not yet understood. The plan: derive the form in general, fix it on one rest energy, test it on another.</p></div>
+<p>What is not yet understood, n1 to n6, is listed in <a href="#s7-3">7.3</a>.</p>
+</section>
+
+<section id="s3">
+<h2>3. The mathematics of each point (load bearing)</h2>
+<p>Each point gives the general statement (G), every hypothesis with its label, the Lean that carries it, and the electron's instance (I). Labels: DERIVED, OBSERVED, EXPLANATION, HINT, IMPORT, UNTRACED, and AXIOM or JUST IS where the axioms page or the registry holds the entry. A statement in Lean is cited with its status; its exact text is in <a href="#appxC">Appendix C</a>. The electron is an instance of the general construction <code>build_particle</code>; no point below proves anything of its own where a general statement carries it, and every value of the electron enters as a constraint at its label.</p>
+
+<div class="blk" id="p3-1"><h3>3.1 The observed whole and its census rows</h3>
+<p><b>(G)</b> The construction's input is an observed whole W, entered through a data edition and its agreement predicate (<a class="wc" href="../build-particle-overview/build-particle-overview.html"><code>build-particle-overview</code></a> 3.1). For every census row r and every space a ∈ {Q, S, C, F, I, G, E}, with R<sub>a</sub>(r) the readings the row routes to a: a cell is certified admitted exactly when R<sub>a</sub>(r) is not empty and every value in it is admitted, and NO-READING exactly when R<sub>a</sub>(r) = [] (<code class="np">Certifies</code>, <span class="pill df">DEFINITION</span>); a certified admitted cell has every value admitted (<code class="np">admitted_every_value</code> <span class="pill np">PROVED, NOT PUBLIC</span>), and so every value observed on the tag (<code class="np">admitted_every_observed</code> <span class="pill np">PROVED, NOT PUBLIC</span>); Alarm r a ⟺ ¬AllAdmitted r a (<code class="np">alarm_iff</code> <span class="pill np">PROVED, NOT PUBLIC</span>). The series holds this statement once, at <a class="wc" href="../pattern-overview/SPEC.md"><code>pattern-overview</code></a> 3.2. A row is a constraint at its labels, never an identification of modes: the decision the author accepted on 1 December 2026 (correction 11).</p>
+<p>The construction itself, for every observed whole: <a class="wc" href="../build-particle-overview/codex_draft/BuildParticleOverview.lean"><code>build_particle</code></a> <span class="pill tc">TO COME (DRAFTED WITH GAPS)</span> (drafted, checked, with named gaps: the bindings <code>december</code>, the joint gap, which is X-g at the observed whole, and the inventory of the anchors' rows). Its instance for the electron is card <a class="tcl" href="#card-c1"><code>electron_instance</code> (c1)</a> <span class="pill tc">TO COME</span>.</p>
+<p><b>(I)</b> W = the electron: census edition 5, rows CEN-0009 (e⁻) and CEN-0010 (e⁺). On each row the electric, spin and inertia cells are certified admitted and the colour, flavour, gravitational-coupling, charge-coupling and sector cells NO-READING: for the electron <code class="np">r0009_electric</code>, <code class="np">r0009_spin</code>, <code class="np">r0009_inertia</code>, <code class="np">r0009_colour</code>, <code class="np">r0009_flavour</code>, <code class="np">r0009_gravity</code>, <code class="np">r0009_receiver</code>, <code class="np">r0009_sector</code>; for the positron <code class="np">r0010_electric</code>, <code class="np">r0010_spin</code>, <code class="np">r0010_inertia</code>, <code class="np">r0010_colour</code>, <code class="np">r0010_flavour</code>, <code class="np">r0010_gravity</code>, <code class="np">r0010_receiver</code>, <code class="np">r0010_sector</code> (edition 3; the same sixteen statements stand at the same lines in editions 1 and 2, checked by this page's build: 48 certificates, each an instance of <code>Certifies</code> by observation). The labels, at edition 5: e⁻'s charge −1 IMPORT (an assignment: the unit, which no listing node measures); its J = ½ “OBSERVED through a QED model” (edition 3: “OBSERVED (source-measured)”; edition 5's label leads); its rest energy OBSERVED-as-evaluated. e⁺'s charge +1 OBSERVED (measured relative to the electron, S003DQ); its J IMPORT; its rest energy on the same node, S003M. The read-back <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Census.lean#L1413"><code>row_counts</code></a> <span class="pill fixed">PROVED, PUBLIC</span> checks the listed rows (SPECIFIC, a check of data).</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>The census rows (OC-1, edition 5)</td><td>OBSERVED at their labels; the family and flavour classifications IMPORT</td><td>the cells to certify</td><td>no input to the construction</td></tr>
+<tr><td>The routing of each column to one space (<code>CensusRow.readings</code>)</td><td>DEFINITION of the census Lean</td><td>R<sub>a</sub>(r) for each space</td><td>no cell to certify</td></tr>
+<tr><td>A row is a constraint, never an identification (correction 11)</td><td>decided on file (the author's yes); the reading of rows as constraints or anchors is his HINT</td><td>rows choose the Geometry and fix its numbers</td><td>a row would ask for a modal identification no instrument supplies</td></tr>
+<tr><td>X-g: one common preparation of the electron read on every space</td><td>NOT YET UNDERSTOOD (R436; <code>build_particle</code>'s joint gap)</td><td>the seven readings belong to one prepared electron</td><td>each cell stands alone, still a constraint</td></tr>
+</table></div>
+
+<div class="blk" id="p3-2"><h3>3.2 Charge</h3>
+<p><b>(G)</b> For every rational q: q lies on the lattice exactly when q is an integer (<code class="np">lattice_iff</code> <span class="pill np">PROVED, NOT PUBLIC</span>), and the whole reading q is admitted exactly when the electric return multiplier at q is 1 (<code class="np">electric_return</code> <span class="pill np">PROVED, NOT PUBLIC</span>). For every s ≠ 0 and every turn of action 2πJ with TRIP-PHASE: a wave on the trips exists ⟺ WholeTurn(s, J) (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>wave_exists_iff_wholeTurn</code></a> <span class="pill fixed">PROVED, PUBLIC</span>) ⟺ J/s is an integer (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L227"><code>wave_exists_iff_int</code></a> <span class="pill fixed">PROVED, PUBLIC</span>). The charge is read in units Δ = κ<sub>Q</sub>s<sub>Q</sub>, with q = κ<sub>Q</sub>J<sub>Q</sub> (P5).</p>
+<p>For every finite-energy modal state on the electric interval the circulations are summable, Σ|J<sub>n</sub>| ≤ E<sub>Q</sub>/ω₁, and ω₁|J<sub>Q</sub>| ≤ E<sub>Q</sub> (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L192"><code>electric_energy_bound</code></a> <span class="pill fixed">PROVED, PUBLIC</span>). For every finite set S of positive modes and every J with Σ<sub>n∈S</sub>J<sub>n</sub> = m, m a nonzero integer: Σ n|J<sub>n</sub>| ≥ 1, with equality only when every occupied mode is n = 1 with |J<sub>n</sub>| = 1 (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L774"><code>least_energy_whole_closed</code></a> <span class="pill fixed">PROVED, PUBLIC</span>, a general statement held today in the up quark's case file, moved unchanged into a general file by <code>quark-up</code> c1). The reflection D = diag(1, −1) of the value plane reverses J<sub>Q</sub> at equal E<sub>Q</sub> (III-40, derived there; held as Lean by <code>quark-up</code>).</p>
+<p><b>(I)</b> q = −1: on the lattice (m = −1), so it passes and has a wave. Its least electric energy is ω₁s<sub>Q</sub>, the same in the sector +1. The labels: −1 IMPORT (the assignment of the unit; AN-8 makes the proton's charge the unit); the positron's +1 OBSERVED; |q(e⁺) + q(e⁻)|/e &lt; 4 × 10⁻⁸ (S003DQ, a limit); on the proton's row |q<sub>p</sub> + q<sub>e</sub>|/e &lt; 1 × 10⁻²¹ (S016DQ, a limit), a constraint beside AN-8. Which spectrum with total −1 the electron holds: n1 (<a href="#s7-3">7.3</a>).</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>The electric Form, P1 to P6 (the oriented value plane, fixed ends, the action)</td><td>UNTRACED (SEL-Q: sufficient, not unique)</td><td>E<sub>Q</sub>, J<sub>Q</sub> and the modal readings</td><td>no electric wave to read</td></tr>
+<tr><td>q = κ<sub>Q</sub>J<sub>Q</sub> (P5)</td><td>UNTRACED</td><td>the listed charge read as a circulation</td><td>the test still holds for J; reading it as the charge stays open</td></tr>
+<tr><td>TRIP-PHASE (one trip multiplies the wave by e<sup>i·action/s</sup>)</td><td>UNTRACED (its derivation from the Geometry is owed, R426)</td><td>a wave exists ⟺ a whole turn</td><td>no admission test</td></tr>
+<tr><td>The standing-wave axiom's whole-turn clause</td><td>AXIOM</td><td>J = m s</td><td>every J would pass</td></tr>
+<tr><td>The census label of −1</td><td>IMPORT (an assignment)</td><td>the instance at m = −1</td><td>the general statement stands for every m</td></tr>
+</table></div>
+
+<div class="blk" id="p3-3"><h3>3.3 Spin and exclusion</h3>
+<p><b>(G)</b> For every rational j: the reading of magnitude j is admitted exactly when 2j is a natural number l on some winding k (<code class="np">spin_projection</code> <span class="pill np">PROVED, NOT PUBLIC</span>); on the occupied winding k = 1 exactly the half-odd values pass, and a whole J ≥ 1 needs an even winding (<a class="wc" href="../pattern-spin/SPEC.md"><code>pattern-spin</code></a> 2.2). A wave on the winding k = 1 changes sign under a physical turn of 2π and returns under 4π (<a class="wc" href="../space-spin/space-spin.html"><code>space-spin</code></a>).</p>
+<p>Exclusion, for every kind of pattern, on the three additions EX-P05 to EX-P07: the waves of N patterns of the kind carry one character of S<sub>N</sub>; on every direction-free isolated pair exchange is the turn of one pattern through 2π, with sign (−1)<sup>2j</sup>; and the antisymmetrised wave with a repeated state is zero, for every N in every basis (<a class="wc" href="../attr-exclusion/attr-exclusion.html"><code>attr-exclusion</code></a> C3 <code>invariant_pair_sign</code>, C4 <code>kind_character</code>, C5 <code>antisymmetric_repeated_zero</code>, proved in scratch); the orbital family of degree ℓ holds (2ℓ + 1)(2j + 1) (C7 <code>filled_family</code>, proved in scratch on the SU(2) character fact as a hypothesis). The November check of the earlier Exclusion page found that no new space is needed and that exclusion follows exactly from three additions (cited, not redone); after the repair of 27 November the three are not yet understood.</p>
+<p><b>(I)</b> j = ½: on the winding k = 1. Its label: “OBSERVED through a QED model” in edition 5 (Phipps and Taylor 1927: a beam split in two, read as 2J + 1 = 2 through the premise of space quantisation into 2J + 1 beams, IMPORT); “OBSERVED (source-measured)” in edition 3; edition 5's label leads. The positron's J: IMPORT. Two electrons exclude each other exactly; the orbital families hold 2, 6, 10 and 14 (ℓ = 0 to 3). The electron's spin identification (EX-P09) is IMPORT.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>The spin Form, A1 to A3 and M1 (the round three-sphere and the lift of a turn)</td><td>UNTRACED</td><td>the windings and the 4π return</td><td>no spin wave to read</td></tr>
+<tr><td>C-LIFT</td><td>AXIOM</td><td>one trip of the lift multiplies by its return</td><td>no admission on the spin space</td></tr>
+<tr><td>EX-P05: the wave of N patterns on N copies of one pattern's arguments</td><td>UNTRACED (R431)</td><td>an exchange to speak of</td><td>no joint wave</td></tr>
+<tr><td>EX-P06: one sign for all pairs of a kind</td><td>UNTRACED (R556)</td><td>one sign per kind</td><td>one free sign per kind</td></tr>
+<tr><td>EX-P07: a direction-free isolated pair is admitted</td><td>UNTRACED (R431, its admission part)</td><td>the sign is (−1)<sup>2j</sup></td><td>the spin does not fix the sign</td></tr>
+<tr><td>EX-P09: the electron's spin ½</td><td>IMPORT (the census label)</td><td>the instance j = ½</td><td>the general statement stands for every j</td></tr>
+</table></div>
+
+<div class="blk" id="p3-4"><h3>3.4 Rest energy</h3>
+<p><b>(G)</b> A listed band [lo, hi] passes exactly when 0 &lt; lo ≤ hi, and each passing value has the solved, periodic, mean-zero mode of that energy at every degree n ≥ 1, read as one store (<a class="wc" href="../pattern-inertia/SPEC.md"><code>pattern-inertia</code></a> 2.2; I-store). For every D and every store energies e there is exactly one b with D = Σ<sub>s</sub> e<sub>s</sub> + b (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L82"><code>signed_binding</code></a> <span class="pill fixed">PROVED, PUBLIC</span>; A3.1: each energy entered once). D fixes one total: among N stores the allocation keeps N − 1 free directions (<code>pattern-inertia</code> 2.5). For D = E + remainder: E ≤ D ⟺ 0 ≤ remainder (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L20"><code>cap_iff_remainder</code></a> <span class="pill fixed">PROVED, PUBLIC</span>). For every modal state on the electric interval with |J<sub>Q</sub>| = s and E<sub>Q</sub> ≤ D, and wave speed v = C: π s C/D ≤ L<sub>Q</sub> (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L41"><code>unit_charge_size</code></a> <span class="pill fixed">PROVED, PUBLIC</span>); beside it <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L25"><code>rest_size</code></a> <span class="pill fixed">PROVED, PUBLIC</span> and, for an occupied closed spin doublet, √3 s C/D ≤ r (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L58"><code>doublet_rest_size</code></a> <span class="pill fixed">PROVED, PUBLIC</span>).</p>
+<p><b>(I)</b> D<sub>e</sub> = 0.51099895069 ± 0.00000000016 MeV (node S003M, the listing's average of its measurements), OBSERVED-as-evaluated in edition 5; in SPEED-3's table of rows the same value is IMPORT, and SPEED-3's Part D says its reduction from the bound-electron ratio (Beier 2002) needs a magnetic factor the measurement does not supply. Both labels are cited; none is chosen. In Lean the row carries the band [51099895053/10¹¹, 10219979017/(2 · 10¹⁰)] MeV, exact fractions, in each of editions 1 to 3. The instance of <code>unit_charge_size</code> gives the floor L<sub>Q</sub> ≥ π s C/D<sub>e</sub>, and the instance of <code>doublet_rest_size</code> on the electron's spin doublet the floor r ≥ √3 s C/D<sub>e</sub>, each on SPEED-C (HINT) and CAP (UNTRACED), the second also on the spin Form and SIZE-S (UNTRACED); their values are worked examples and are not shown (<a href="#s7-2">7.2</a>). How D<sub>e</sub> divides among the stores: n2.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>I-store: the listed energy read as one store</td><td>UNTRACED</td><td>a single-store wave at every degree</td><td>every real D = e + B with e &gt; 0 and B free: no reading could fail</td></tr>
+<tr><td>A3.1: each energy entered once</td><td>AXIOM</td><td>the binding b is unique</td><td>no one total</td></tr>
+<tr><td>CAP: E ≤ D on the electron's tag</td><td>UNTRACED</td><td>the floor on L<sub>Q</sub></td><td>no floor</td></tr>
+<tr><td>SPEED-C: the internal wave runs at C</td><td>HINT</td><td>v = C in the floor</td><td>the floor in v: π s v/D ≤ L<sub>Q</sub></td></tr>
+<tr><td>The listed value of S003M</td><td>OBSERVED-as-evaluated (edition 5); IMPORT in SPEED-3</td><td>the instance</td><td>the general statement stands for every band</td></tr>
+</table>
+<p class="hint">The author (30 November 2026), a hint: “My intuition is that the wave is vibrating at a speed of C, but this is just a guess.”</p></div>
+
+<div class="blk" id="p3-5"><h3>3.5 Four spaces give no reading</h3>
+<p><b>(G)</b> For every row r: R<sub>C</sub>(r) = R<sub>F</sub>(r) = R<sub>G</sub>(r) = R<sub>E</sub>(r) = [], since the census routing sends no column to those spaces (a DEFINITION of the census Lean, resting on the inventory of the listing's columns, OBSERVED). So, for every row and each of the four spaces, the cell is NO-READING and never an alarm, and every population's cells are none admitted, none in alarm and all NO-READING (<a class="wc" href="../pattern-colour/SPEC.md"><code>pattern-colour</code></a> 3.1 and 3.3; its card C1, the series' one NO-READING statement, to write, held there and cited by <code>pattern-flavour</code>, <code>pattern-gravitational-coupling</code> and <code>pattern-charge-coupling</code>); in each of editions 1 to 3 the four spaces read none admitted, none in alarm and 1196 NO-READING.</p>
+<p><b>(I)</b> Four NO-READING cells for e⁻ and four for e⁺ (the certificates of 3.1). On colour, an inactive space, an occupied neutral wave (J<sub>C</sub> = 0) and the empty wave stay distinguishable possibilities: the lepton sources do not measure the marked directional energies (III-40). The flavour mode: n4.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>The census routing</td><td>DEFINITION, on the inventory of the listing's columns (OBSERVED)</td><td>four empty cells</td><td>a column read there would be tested as in 3.2 to 3.4</td></tr>
+<tr><td>No reading is an absence of observation, not an empty wave</td><td>DERIVED (the certificate kind: NO-READING is not an alarm)</td><td>the four spaces stay open for the electron</td><td>an absence would be read as a verdict</td></tr>
+</table></div>
+
+<div class="blk" id="p3-6"><h3>3.6 Magnetism</h3>
+<p><b>(G)</b> On one spin doublet every Hermitian bilinear vector reading is a multiple of the spin: M<sub>i</sub> = γJ<sub>i</sub>, one signed coefficient remaining (on the doublet: <code>doublet_vector_square</code>, <code>bloch_identity</code>, <code>doublet_allocations</code>, proved, review pending; on every multiplet: <code>vector_reading_is_spin_multiple</code>, a gap, true by its check's argument). Carried by boosts alone, a spin turns 1 − γ times per turn of the velocity; with P8's response of coefficient k, it turns r<sub>B</sub> = 1 + γ(k − 1) times in a magnetic bend and r<sub>E</sub> = 1 − γ + kγβ² times in a transverse electric bend, at every speed (derived on the earlier Magnetism page for planar transverse bends and recomputed in the November check; its Lean M3 to come). Every real k meets the frame relations. All of this is <a class="wc" href="../attr-magnetism/attr-magnetism.html"><code>attr-magnetism</code></a>'s, C4 and C5; the November check of the earlier page found that magnetism needs no new space and that exactly 2 does not follow (cited, not redone). This document holds no Lean of its own here.</p>
+<p><b>(I)</b> k<sub>e</sub>: the trap's ratio of two frequencies (MG-D03, Fan et al. 2023), on file at 1.00115965218059(13) (CA2b, its table row T09: OBSERVED as reported); reading that ratio as k<sub>e</sub> goes through the trap's own identities (IMPORT). It is a constraint now, and an anchor once a construction contains P8's response: card <a class="tcl" href="#card-c2"><code>electron_spin_coefficient</code> (c2)</a> <span class="pill tc">TO COME</span>. The earlier Magnetism page's rounded values are not carried (<a href="#s7-9">7.9</a>).</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>P7: the charge comparison on paths of M3,1</td><td>UNTRACED</td><td>the bends</td><td>no bend to read</td></tr>
+<tr><td>P8: the response of coefficient k</td><td>UNTRACED</td><td>r<sub>B</sub> and r<sub>E</sub> with k</td><td>boost carriage alone: 1 − γ</td></tr>
+<tr><td>The change of frame at one place (MG-P3)</td><td>IMPORT, reduced along one line by SR-1 (R113)</td><td>the triad's relations</td><td>no axes to compare</td></tr>
+<tr><td>The trap's identities (the ratio read as g/2)</td><td>IMPORT</td><td>the value of k<sub>e</sub></td><td>the ratio stays a constraint on the trap's own model</td></tr>
+</table>
+<p class="hint">The author (27 November 2026), on the offer that day to impose the factor two, a hint: “The observations above can be one of two things. 1. Constraints used to help us choose geomery, or 2. observations that can be used as anchors to fully numerically define the geometry.”</p></div>
+
+<div class="blk" id="p3-7"><h3>3.7 Handedness</h3>
+<p><b>(G)</b> For every spin doublet state u and every direction p̂: h = u<sup>†</sup>(p̂·σ)u = (2/Q)<b>S</b>·p̂ ∈ [−1, 1], with the eigenvalues ±1 both in the one doublet, and h′ = (det R)h under every turn and mirror R (C1 <code>handed_reading</code>, proved in scratch). For a packet with rest energy the change between observers at one place leaves exactly two boost actions on the doublet (C3 <code>two_boost_actions</code>, proved in scratch; the converse of the change of frame rests on A-1e and L-1e, UNTRACED), and one of them gives the shares (1 − v/C)/2 along the motion and (1 + v/C)/2 against it, at every speed, from one sign (C5 <code>boosted_shares</code>, <code>family_rigidity</code>, proved in scratch): <a class="wc" href="../attr-handedness/attr-handedness.html"><code>attr-handedness</code></a>. The signs of the longitudinal projection under the mirror and the reversal of the motion: <code class="np">spin_projection</code> <span class="pill np">PROVED, NOT PUBLIC</span> (HAND-1, audited at <code>attr-handedness</code> and <code>unify-weak</code>). The November check of the earlier page found no new space and no counterexample (cited).</p>
+<p><b>(I)</b> The electron's longitudinal polarisation in beta decay: the reference curve P<sub>∥</sub> = −v/C of beta polarimetry, met by the shares from one sign: a constraint on the transition, not a reading of a new space. Which boost action a decay's Collapse reads is not yet understood (ODD-SHARE); the weak mechanism is set aside. The author (6 December 2026): “sure. it can be set aside”</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>The one spin doublet (spin A1 to A3)</td><td>UNTRACED</td><td>both projections in one doublet</td><td>no doublet to read</td></tr>
+<tr><td>The change of frame at one place (SR-1); its converse (A-1e, L-1e)</td><td>DERIVED along one line; the converse UNTRACED</td><td>exactly two boost actions</td><td>no boost acts on the doublet</td></tr>
+<tr><td>Which action a decay's Collapse reads (ODD-SHARE)</td><td>NOT YET UNDERSTOOD; set aside with the weak mechanism</td><td>the sign of the electron's polarisation from the transition</td><td>both signs stand</td></tr>
+</table></div>
+
+<div class="blk" id="p3-8"><h3>3.8 Stability</h3>
+<p><b>(G)</b> For every event on finitely many options, every bin registration with the support of the face wave, and every chance function on the three chance premises, on A3, ROLLS-OCCUR at the parent's own wave b and OCCUPY: the split chance is zero exactly when every passing option with two or more outgoing wholes carries a conserved total incompatible with b's (<a class="wc" href="../collapse-decay/codex_draft/CollapseDecay.lean"><code>stable_iff_no_separating_option</code></a> <span class="pill sc">PROVED IN SCRATCH, CHECKED</span>: <a class="wc" href="../collapse-decay/SPEC.md"><code>collapse-decay</code></a> D-2 (ii), its 3.4; checked, agree after correction C1). ROLLS-OCCUR over every input vector would, with A3, make every conserved reading zero at every option (the check's K1); it is taken at the parent's own wave, which the universal form implies, so this statement only gets stronger. Beside it, A3 with ROLLS-OCCUR at the input that collapses keeps every conserved total (<code class="np">collapse_keeps_of_conservation</code> <span class="pill np">PROVED, NOT PUBLIC</span>).</p>
+<p><b>(I)</b> A line of <code>collapse-decay</code>'s list of common cases: the electron and the proton, “on their complete geometries, not yet on file; the null searches as constraints”. The electron's lifetime: &gt; 6.6 × 10²⁸ yr (node S003T, e → ν<sub>e</sub>γ and astrophysical limits), a lower limit at 90 % confidence, OBSERVED-as-evaluated: a constraint. The electron's separating options and their totals wait on its complete geometry: the Forms on the spaces where none is selected.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>A3 (<code>Conservation</code>)</td><td>AXIOM</td><td>every conserved total kept on every outcome</td><td>no test by totals</td></tr>
+<tr><td>ROLLS-OCCUR at the parent's own wave</td><td>JUST IS candidate (registry 2.1)</td><td>the test by totals reaches the outcome</td><td>no outcome is read</td></tr>
+<tr><td>OCCUPY: the wave occupies every passing option that carries the parent's totals</td><td>UNTRACED (R099)</td><td>“exactly when”</td><td>one direction only (D-2 (i)): no separating option carries the totals ⟹ stable</td></tr>
+<tr><td>The chance premises (merge, nonnegative, certain)</td><td>UNTRACED</td><td>the split chance is defined</td><td>no split chance</td></tr>
+<tr><td>The electron's complete geometry</td><td>NOT YET UNDERSTOOD</td><td>the list of its separating options</td><td>the instance waits</td></tr>
+</table></div>
+
+<div class="blk" id="p3-9"><h3>3.9 The constants</h3>
+<p><b>(G)</b> For every allowed set A with a point, every constant, every reading map and every finite eligible set E of readings that fixes the constant on A: the constant is the same at every point of A, or every point of A has a partner in A where it differs; and some subset of E of least size fixes it (<a class="wc" href="../build-particle-overview/codex_draft/BuildParticleOverview.lean"><code>constants_procedure</code></a> <span class="pill sc">PROVED IN SCRATCH, CHECKED</span>). The census fixes no constant of any Form: every listed charge is a ratio to the proton's step (<a class="wc" href="../pattern-charge/SPEC.md"><code>pattern-charge</code></a> 2.9); every J is a pure number (<code>pattern-spin</code> 2.10); every row carries its own amplitude, so the constants' rank is zero for any number of rows (<code>pattern-inertia</code> 2.10). s = ħ by the axiom and AN-1; C by AN-2.</p>
+<p><b>(I)</b> The electron's row fixes no constant of a Form; k<sub>e</sub> stays free until card c2 (3.6); every length stays a ratio until the author's question A7 is answered (<a href="#s7-10">7.10</a>). The specification's line for the values: “the exact data will be provided with the output of lean proof electron_instance.”</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>An agreeing point of the edition</td><td>DERIVED when discharged on an edition</td><td>the dichotomy and the least fixing set</td><td>no statement about an empty set</td></tr>
+<tr><td>The eligible readings fix the constant on A</td><td>a named mathematical premise</td><td>a least fixing set exists</td><td>the constant is free on the eligible readings</td></tr>
+<tr><td>AN-3, what small is</td><td>not registered (A7)</td><td>absolute lengths</td><td>every length a ratio</td></tr>
+</table></div>
+
+<div class="blk" id="p3-10"><h3>3.10 The positron</h3>
+<p><b>(G)</b> AS-E02's product 𝒞 = (D, the marked colour reflection or the identity, 1, 1, 1, 1, −1 on the receiver) on the seven spaces squares to one, reverses Q and keeps the energy of every store (electric, colour, flavour, spin, inertia, tidal response and the coupled energy); so a pattern and its 𝒞-image have equal energy on each space, and equal rest energy wherever that rest energy is the single-entry sum of the stores (DERIVED on AS-P03 to AS-P09, with AS-P14 for the centre reading; <a class="wc" href="../attr-antiparticle/attr-antiparticle.html"><code>attr-antiparticle</code></a> C1, in Lean reviewed and not public). The reversal has six readings: (−q, +E); (−q, −E); (iq, E); (−q, E); (−q, E); and a sixth stopped at its readout (<a class="wc" href="../build-particle-overview/codex_draft/BuildParticleOverview.lean"><code>reversal_readings</code></a> <span class="pill sc">PROVED IN SCRATCH, CHECKED</span>, readings 1 to 5, general in every μ, ω, κ, q, X, V, y). For every index of signed readings p, a and amounts e, e<sub>a</sub> read by one observer: (∀j, p<sub>j</sub> + a<sub>j</sub> = 0) ∧ e + e<sub>a</sub> = 2e ⟺ (∀j, a<sub>j</sub> = −p<sub>j</sub>) ∧ e<sub>a</sub> = e (<code>signed_content</code>, <code>attr-antiparticle</code> C5). For every J &gt; 0 and every e, a with e + a = 2e, two members whose clocks have the same positive action per unit phase have a = e, ωk = e/J and ω′k′ = ωk (<code class="np">clocks_from_e6</code> <span class="pill np">PROVED, NOT PUBLIC</span>, general in content). For every n, every readings q : Fin n → ℝ and every wave b with Σ<sub>j</sub> q<sub>j</sub>|b<sub>j</sub>|² = 0, the signed total of b equals that of the empty wave (<a class="wc" href="../general-batch-1/codex_draft/GeneralBatch1.lean"><code>kept_totals_allow_absence</code></a> <span class="pill sc">PROVED IN SCRATCH, CHECKED</span>, <code>object-collapse</code> OC-2); its two-mode case with readings +1 and −1 is <code class="np">signed_total_allows_pair_absence</code> <span class="pill np">PROVED, NOT PUBLIC</span>, an instance (card <a class="tcl" href="#card-c4"><code>kept_totals_allow_absence</code> (c4)</a> <span class="pill tc">TO COME</span>).</p>
+<p><b>(I)</b> e⁺ reads +1 (OBSERVED: a signed track, Anderson 1933; S003DQ measures it relative to the electron). Its listed rest energy is the electron's node S003M (an attribution on the CPT pairing, IMPORT); its J is IMPORT. At q = −1 the readings fall as Picture 5 shows: (+1, +E) for readings 1, 4 and 5; (+1, −E) for reading 2; (−i, E) for reading 3; reading 6 stopped. Annihilation keeps only (+1, +E). The pair becomes light (OBSERVED); the charge is zero before and after (OBSERVED); the kept signed totals allow the pair's pieces to be gone. How the pair's content passes into light stops at registry 2.1: the Collapse's workings are out of scope. That the observed positron is the 𝒞-image of the electron is UNTRACED (III-40), and which reading is physical is not yet understood (n6).</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>AS-P03 to AS-P09: the reversal on each of the seven spaces</td><td>UNTRACED</td><td>𝒞 on every space</td><td>the electric reflection alone</td></tr>
+<tr><td>AS-P14: the centre reading</td><td>UNTRACED</td><td>equal rest energies</td><td>equal store energies only</td></tr>
+<tr><td>G4: antimatter is matter with one distance made imaginary</td><td>HINT</td><td>six readings</td><td>𝒞's reading alone</td></tr>
+<tr><td>The observed positron is the 𝒞-image</td><td>UNTRACED</td><td>the readings are the positron's</td><td>they are the reversal's readings, not yet tied to the observed particle</td></tr>
+<tr><td>ROLLS-OCCUR and A3 item 5 (the totals kept in every collapse)</td><td>JUST IS candidate; AXIOM</td><td>the pair's signed totals kept</td><td>no statement about the outcome</td></tr>
+</table>
+<p class="hint">The author (1 December 2026), on the Collapse's workings: “Personally, I think this (explaining collapse) is where mysticism enters into the picture.”</p></div>
+
+<div class="blk" id="p3-11"><h3>3.11 The family</h3>
+<p><b>(G)</b> Not on file: card <a class="tcl" href="#card-c3"><code>charged_family</code> (c3)</a> <span class="pill tc">TO COME</span>, held by <a class="wc" href="../pattern-flavour/SPEC.md"><code>pattern-flavour</code></a> (its card c3, cited): for every electric reading m ≠ 0 and every spin j, which Form data can differ among the admitted wholes with readings (m, j), and which rest energies they admit; fixed on D<sub>e</sub>, tested on D<sub>μ</sub> and D<sub>τ</sub>. On file: on the flavour interval three pure modes can be prepared, and assigning them to the three charged wholes “fixes a dictionary by hand”; and “One total rest energy fixes neither the internal amplitude nor the three species” (III-40, a hint until rebuilt). The arithmetic of three listed rest energies, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Numerics.lean#L302"><code>lepton_ratio</code></a> <span class="pill fixed">PROVED, PUBLIC</span>, evaluates a relation that is IMPORT; nothing rests on it (<code>pattern-inertia</code> 2.9).</p>
+<p><b>(I)</b> The three listed charged wholes e⁻, μ⁻, τ⁻ share Q = −1 and J = ½ at their labels and differ in their rest energies (their values and labels: <a href="#s7-6">7.6</a>). The comparison of the muon's charge with the electron's: q(μ⁺)/q(e⁻) + 1 = (1.1 ± 2.1) × 10⁻⁹ (S004MEC, the listing's average), a constraint. What separates the three on the Forms: n4.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>The flavour Form</td><td>no Form selected (R102)</td><td>the modes that could separate the three</td><td>no flavour reading</td></tr>
+<tr><td>An assignment of modes to the three wholes</td><td>IMPORT (a dictionary by hand)</td><td>three labelled species</td><td>three wholes with the same Q and J and different D</td></tr>
+<tr><td>Card c3's statement</td><td>to state, at <code>pattern-flavour</code></td><td>the separation, fixed on one anchor and tested on two</td><td>n4 stands</td></tr>
+</table></div>
+</section>
+
+<section id="s4">
+<h2>4. The Lean proof chain</h2>
+<p>The chain is short because the electron proves nothing of its own: every point calls a general statement held elsewhere, and the one card that is this document's own, c1, is a substitution. Each entry below gives what goes in and what comes out; the four cards still to come are written as function cards (inputs, outputs, pseudo code, test). A green edge marks a statement that is called; an amber edge, a card to come.</p>
+
+<div class="fn-card called" id="chain-called"><dl>
+<dt>4.1 The census rows</dt><dd>In: a census row r, a space a. Out: Certifies r a s for s ∈ {admitted, NO-READING}; for admitted, every value admitted. Calls <code>admitted_every_value</code>, <code>admitted_every_observed</code>, <code>alarm_iff</code> (held at <code>pattern-overview</code> 3.2); the sixteen certificates are decided by the kernel on the row's data.</dd>
+<dt>4.2 Charge</dt><dd>In: q = −1 (a rational). Out: admitted; a wave on the trips. Calls <code>lattice_iff</code>, <code>electric_return</code>, <code>wave_exists_iff_wholeTurn</code>, <code>wave_exists_iff_int</code>; the least energy from <code>least_energy_whole_closed</code> and <code>electric_energy_bound</code>.</dd>
+<dt>4.3 Spin</dt><dd>In: j = ½. Out: admitted on the winding k = 1. Calls <code>spin_projection</code>; exclusion from <code>attr-exclusion</code>'s C3 to C5 at j = ½.</dd>
+<dt>4.4 Rest energy</dt><dd>In: the band of S003M. Out: admitted as one store; one total, its division free. Calls <code>pattern-inertia</code>'s band test, <code>signed_binding</code>, <code>cap_iff_remainder</code>; the floor <code>unit_charge_size</code>.</dd>
+<dt>4.5 Four spaces</dt><dd>In: the row's routing. Out: four NO-READING cells. Calls <code>pattern-colour</code>'s card C1 (to write there) through the certificates.</dd>
+<dt>4.6 Magnetism</dt><dd>In: the doublet, P7, P8. Out: the moment along the spin, one coefficient k. Calls <code>attr-magnetism</code>'s C4 and C5. Card <a class="tcl" href="#card-c2"><code>electron_spin_coefficient</code> (c2)</a> <span class="pill tc">TO COME</span>.</dd>
+<dt>4.7 Handedness</dt><dd>In: the doublet, the change of frame at one place. Out: both projections in one doublet; two boost actions; the shares from one sign. Calls <code>attr-handedness</code>'s C1, C3, C5 and HAND-1's sign table.</dd>
+<dt>4.8 Stability</dt><dd>In: an event, A3, ROLLS-OCCUR at the parent's wave, OCCUPY. Out: stable ⟺ no separating option carries the totals. Calls <code>stable_iff_no_separating_option</code> (<code>collapse-decay</code>).</dd>
+<dt>4.9 The constants</dt><dd>In: an edition with an agreeing point; the eligible readings. Out: each constant fixed or strongly free; a least fixing set. Calls <code>constants_procedure</code>.</dd>
+<dt>4.10 The positron</dt><dd>In: the electron's readings. Out: the reversal's readings; the annihilation constraint; the totals kept while the pair ceases. Calls <code>attr-antiparticle</code>'s C1, <code>reversal_readings</code>, <code>signed_content</code>, <code>clocks_from_e6</code>, and OC-2 <code>kept_totals_allow_absence</code> (card <a class="tcl" href="#card-c4"><code>kept_totals_allow_absence</code> (c4)</a> <span class="pill tc">TO COME</span>).</dd>
+<dt>4.11 The family</dt><dd>In: the three listed charged wholes. Out: what separates them, not yet understood. Card <a class="tcl" href="#card-c3"><code>charged_family</code> (c3)</a> <span class="pill tc">TO COME</span>, held by <code>pattern-flavour</code>.</dd>
+</dl></div>
+
+<div class="fn-card" id="card-c1"><h3>Card c1 · <code>electron_instance</code> (THE INSTANCE)</h3><dl>
+<dt>Claim served</dt><dd>C0, and the export of every point.</dd>
+<dt>In</dt><dd><code>build_particle</code> after <code>build-particle-overview</code>'s cards c1 to c3 and the freeze of its bindings <code>december</code>; W = the electron's tag (CEN-0009, a constraint); the general per-space statements of 3.2 to 3.10 after <code>quark-up</code> c1 has moved them into general files.</dd>
+<dt>Out</dt><dd>The electron's export: its Forms, readings, admission verdicts, constants' state and reversal readings.</dd>
+<dt>Pseudo code</dt><dd>(1) include <code>build_particle</code>; (2) substitute W; (3) call <code>electric_return</code> and <code>lattice_iff</code> at q = −1; (4) call <code>spin_projection</code> at j = ½; (5) call <code>pattern-inertia</code>'s band test; (6) cite the four NO-READING certificates; (7) call <code>constants_procedure</code>; (8) the reversal readings (3.10).</dd>
+<dt>Test</dt><dd>It imports only general files and Mathlib; its docstring begins “Instance of”; its only <code>sorry</code> are <code>build_particle</code>'s named gaps; its axioms are printed.</dd>
+<dt>Status</dt><dd>Steps 3 to 6 are possible today on the census; step 1 is not. It waits on those cards and on the author's yes by name (it is a worked example). The minimum-chain audit after the hold decides whether it is written.</dd>
+</dl></div>
+
+<div class="fn-card" id="card-c2"><h3>Card c2 · <code>electron_spin_coefficient</code></h3><dl>
+<dt>Claim served</dt><dd>C6 (3.6).</dd>
+<dt>In</dt><dd><code>attr-magnetism</code>'s general statement of the source-dependent spin response on one doublet, for every arrangement of N sources (P8; written there first, a derivation before any Lean); MG-D03.</dd>
+<dt>Out</dt><dd>k<sub>e</sub> as the instance of that statement; then k<sub>e</sub> fixed on MG-D03 and tested on a second electron reading (none named on file yet).</dd>
+<dt>Pseudo code</dt><dd>(1) call the general response; (2) substitute the electron's doublet; (3) fix k on the trap's ratio; (4) test on a second reading.</dd>
+<dt>Status</dt><dd>To state. It touches the comparison of clocks and rulers between frames at one place, so it is written by Claude.</dd>
+</dl></div>
+
+<div class="fn-card" id="card-c3"><h3>Card c3 · <code>charged_family</code> (held by <code>pattern-flavour</code>)</h3><dl>
+<dt>Claim served</dt><dd>C11 (3.11) and n4.</dd>
+<dt>Statement, for the reader</dt><dd>For every electric reading m ≠ 0 and spin j: which Form data can differ among the admitted wholes with readings (m, j), and the rest energies they admit; fix on D<sub>e</sub>, test on D<sub>μ</sub> and D<sub>τ</sub>.</dd>
+<dt>Status</dt><dd>To state, at its holder, with every input, label and stop as written there; cited here and by the muon's and the tau's documents.</dd>
+</dl></div>
+
+<div class="fn-card" id="card-c4"><h3>Card c4 · WIDEN <code>signed_total_allows_pair_absence</code> (held by <code>object-collapse</code> OC-2)</h3><dl>
+<dt>Claim served</dt><dd>C10 (3.10): in annihilation the signed totals are kept while the pair ceases.</dd>
+<dt>Statement</dt><dd>For every n, readings q : Fin n → ℝ and nonempty S with Σ<sub>j∈S</sub> q<sub>j</sub> = 0, occupying S and emptying it give one signed total: the instance of OC-2 <code>kept_totals_allow_absence</code> with b the indicator of S.</dd>
+<dt>Status</dt><dd>OC-2 is drafted and checked at its holder (proved in scratch); the two-mode statement on file becomes its instance; the freeze waits on the batch after the hold.</dd>
+</dl></div>
+</section>
+
+<section id="s5">
+<h2>5. The Lean proofs, links and status</h2>
+<p>Every declaration this page cites (43 in all, one definition included), with its file and line, its status and its class under the proof gate. PROVED, PUBLIC: in the public repository at v1.2.0; the link opens the line. PROVED, NOT PUBLIC: in the local patterns root, built there, to be made public later. PROVED IN SCRATCH, CHECKED: in the checked draft of another document, held in the index repository, compiled in a scratch copy and checked declaration by declaration, not frozen and not placed. TO COME (DRAFTED WITH GAPS): drafted and checked, with its gaps named. None of them is this document's own; the batch's minimum-chain audit, after every wave of pages is built, decides what is written.</p>
+<table id="s5-table"><tr><th>Point</th><th>Declaration</th><th>File, line</th><th>Status</th><th>Class</th><th>Note</th></tr>
+<tr><td>3.1</td><td><code class="np">admitted_every_value</code></td><td><code>particle-patterns/ParticlePatterns/Reconciliation.lean</code>, line 247 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>every row, every space; held for the series at pattern-overview 3.2</td></tr>
+<tr><td>3.1</td><td><code class="np">admitted_every_observed</code></td><td><code>particle-patterns/ParticlePatterns/Reconciliation.lean</code>, line 267 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>every row, every space; held at pattern-overview 3.2</td></tr>
+<tr><td>3.1</td><td><code class="np">alarm_iff</code></td><td><code>particle-patterns/ParticlePatterns/Reconciliation.lean</code>, line 228 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>every row, every space; held at pattern-overview 3.2</td></tr>
+<tr><td>3.1</td><td><code class="np">r0009_electric</code></td><td><code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 379 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (a census certificate: a constraint at its labels)</td><td>edition 3; the same statement at the same line in editions 1 and 2 (checked by this build)</td></tr>
+<tr><td>3.1</td><td><code class="np">r0009_spin</code></td><td><code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 380 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (a census certificate: a constraint at its labels)</td><td>edition 3; the same statement at the same line in editions 1 and 2 (checked by this build)</td></tr>
+<tr><td>3.1</td><td><code class="np">r0009_colour</code></td><td><code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 381 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (a census certificate: a constraint at its labels)</td><td>edition 3; the same statement at the same line in editions 1 and 2 (checked by this build)</td></tr>
+<tr><td>3.1</td><td><code class="np">r0009_flavour</code></td><td><code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 382 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (a census certificate: a constraint at its labels)</td><td>edition 3; the same statement at the same line in editions 1 and 2 (checked by this build)</td></tr>
+<tr><td>3.1</td><td><code class="np">r0009_inertia</code></td><td><code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 383 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (a census certificate: a constraint at its labels)</td><td>edition 3; the same statement at the same line in editions 1 and 2 (checked by this build)</td></tr>
+<tr><td>3.1</td><td><code class="np">r0009_gravity</code></td><td><code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 384 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (a census certificate: a constraint at its labels)</td><td>edition 3; the same statement at the same line in editions 1 and 2 (checked by this build)</td></tr>
+<tr><td>3.1</td><td><code class="np">r0009_receiver</code></td><td><code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 385 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (a census certificate: a constraint at its labels)</td><td>edition 3; the same statement at the same line in editions 1 and 2 (checked by this build)</td></tr>
+<tr><td>3.1</td><td><code class="np">r0009_sector</code></td><td><code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 386 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (a census certificate: a constraint at its labels)</td><td>edition 3; the same statement at the same line in editions 1 and 2 (checked by this build)</td></tr>
+<tr><td>3.1</td><td><code class="np">r0010_electric</code></td><td><code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 421 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (a census certificate: a constraint at its labels)</td><td>edition 3; the same statement at the same line in editions 1 and 2 (checked by this build)</td></tr>
+<tr><td>3.1</td><td><code class="np">r0010_spin</code></td><td><code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 422 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (a census certificate: a constraint at its labels)</td><td>edition 3; the same statement at the same line in editions 1 and 2 (checked by this build)</td></tr>
+<tr><td>3.1</td><td><code class="np">r0010_colour</code></td><td><code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 423 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (a census certificate: a constraint at its labels)</td><td>edition 3; the same statement at the same line in editions 1 and 2 (checked by this build)</td></tr>
+<tr><td>3.1</td><td><code class="np">r0010_flavour</code></td><td><code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 424 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (a census certificate: a constraint at its labels)</td><td>edition 3; the same statement at the same line in editions 1 and 2 (checked by this build)</td></tr>
+<tr><td>3.1</td><td><code class="np">r0010_inertia</code></td><td><code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 425 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (a census certificate: a constraint at its labels)</td><td>edition 3; the same statement at the same line in editions 1 and 2 (checked by this build)</td></tr>
+<tr><td>3.1</td><td><code class="np">r0010_gravity</code></td><td><code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 426 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (a census certificate: a constraint at its labels)</td><td>edition 3; the same statement at the same line in editions 1 and 2 (checked by this build)</td></tr>
+<tr><td>3.1</td><td><code class="np">r0010_receiver</code></td><td><code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 427 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (a census certificate: a constraint at its labels)</td><td>edition 3; the same statement at the same line in editions 1 and 2 (checked by this build)</td></tr>
+<tr><td>3.1</td><td><code class="np">r0010_sector</code></td><td><code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 428 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>INSTANCE (a census certificate: a constraint at its labels)</td><td>edition 3; the same statement at the same line in editions 1 and 2 (checked by this build)</td></tr>
+<tr><td>3.1</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Census.lean#L1413"><code>row_counts</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Census.lean#L1413"><code>Patterns/Finite/Census.lean</code>, line 1413</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>SPECIFIC</td><td>a read-back of the listed rows (the frozen list&#x27;s row 1 and the wider list&#x27;s row 9 among them)</td></tr>
+<tr><td>3.1</td><td><a class="wc" href="../build-particle-overview/codex_draft/BuildParticleOverview.lean"><code>build_particle</code></a></td><td><a class="wc" href="../build-particle-overview/codex_draft/BuildParticleOverview.lean"><code>build-particle-overview/codex_draft/BuildParticleOverview.lean</code></a>, line 438 (a checked draft in the index repository, proved in scratch, not frozen)</td><td><span class="pill tc">TO COME (DRAFTED WITH GAPS)</span></td><td>GENERAL, drafted with named gaps (held elsewhere)</td><td>the one general construction (build-particle-overview c1); its joint, inventory and bindings gaps</td></tr>
+<tr><td>3.2</td><td><code class="np">lattice_iff</code></td><td><code>particle-patterns/ParticlePatterns/Images.lean</code>, line 20 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL</td><td>every rational q</td></tr>
+<tr><td>3.2</td><td><code class="np">electric_return</code></td><td><code>particle-patterns/ParticlePatterns/Images.lean</code>, line 28 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL</td><td>every rational q: admitted exactly when the electric return multiplier is 1</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>wave_exists_iff_wholeTurn</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 219</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>a wave on the trips exists exactly when the whole-turn test passes</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L227"><code>wave_exists_iff_int</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L227"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 227</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>called (held elsewhere)</td><td>for s ≠ 0: exactly when J/s is an integer</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L192"><code>electric_energy_bound</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L192"><code>Patterns/Analysis/Electric.lean</code>, line 192</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>GENERAL</td><td>every finite-energy modal state: E_Q ≥ ω₁|J_Q|</td></tr>
+<tr><td>3.2</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L774"><code>least_energy_whole_closed</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L774"><code>quarks/Quarks/Up/Electric.lean</code>, line 774</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>GENERAL</td><td>every share list with a nonzero integer total; a general statement held in the up&#x27;s case file (moved by quark-up c1)</td></tr>
+<tr><td>3.3</td><td><code class="np">spin_projection</code></td><td><code>particle-patterns/ParticlePatterns/Images.lean</code>, line 188 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL</td><td>every rational j: admitted exactly when 2j is a natural number on a winding</td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L82"><code>signed_binding</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L82"><code>internal-wave-speed/InternalWaveSpeed/RestEnergy.lean</code>, line 82</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>GENERAL</td><td>every D and every store energies: one binding b</td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L20"><code>cap_iff_remainder</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L20"><code>internal-wave-speed/InternalWaveSpeed/RestEnergy.lean</code>, line 20</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>GENERAL</td><td>every D, E, remainder; CAP UNTRACED</td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L25"><code>rest_size</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L25"><code>internal-wave-speed/InternalWaveSpeed/RestEnergy.lean</code>, line 25</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>GENERAL</td><td>every floor K/r and cap D</td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L41"><code>unit_charge_size</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L41"><code>internal-wave-speed/InternalWaveSpeed/RestEnergy.lean</code>, line 41</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>GENERAL</td><td>every modal state with |J_Q| = s and E_Q ≤ D, on SPEED-C (HINT) and CAP (UNTRACED)</td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L58"><code>doublet_rest_size</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L58"><code>internal-wave-speed/InternalWaveSpeed/RestEnergy.lean</code>, line 58</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>GENERAL</td><td>every occupied closed spin doublet, every n ≥ 1, on CAP (UNTRACED) and SPEED-C (HINT)</td></tr>
+<tr><td>3.7</td><td><code class="np">spin_projection</code></td><td><code>particle-patterns/ParticlePatterns/Handedness.lean</code>, line 43 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>HAND-1 T1: the signs of the longitudinal projection; audited at attr-handedness</td></tr>
+<tr><td>3.8</td><td><code class="np">collapse_keeps_of_conservation</code></td><td><code>collapse/collapse-from-observation/CollapseFromObservation/ConservationAxiom.lean</code>, line 90 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>called (held elsewhere)</td><td>A3 with ROLLS-OCCUR at the input that collapses (reviewed, CHECK-LIB-ROLLS-OCCUR-AT)</td></tr>
+<tr><td>3.8</td><td><a class="wc" href="../collapse-decay/codex_draft/CollapseDecay.lean"><code>stable_iff_no_separating_option</code></a></td><td><a class="wc" href="../collapse-decay/codex_draft/CollapseDecay.lean"><code>collapse-decay/codex_draft/CollapseDecay.lean</code></a>, line 237 (a checked draft in the index repository, proved in scratch, not frozen)</td><td><span class="pill sc">PROVED IN SCRATCH, CHECKED</span></td><td>called (held elsewhere)</td><td>collapse-decay D-2 (ii): every event, on OCCUPY (UNTRACED) and ROLLS-OCCUR at the parent&#x27;s own wave</td></tr>
+<tr><td>3.9</td><td><a class="wc" href="../build-particle-overview/codex_draft/BuildParticleOverview.lean"><code>constants_procedure</code></a></td><td><a class="wc" href="../build-particle-overview/codex_draft/BuildParticleOverview.lean"><code>build-particle-overview/codex_draft/BuildParticleOverview.lean</code></a>, line 208 (a checked draft in the index repository, proved in scratch, not frozen)</td><td><span class="pill sc">PROVED IN SCRATCH, CHECKED</span></td><td>called (held elsewhere)</td><td>every allowed set with an agreeing point, every constant, every finite eligible set</td></tr>
+<tr><td>3.10</td><td><a class="wc" href="../build-particle-overview/codex_draft/BuildParticleOverview.lean"><code>reversal_readings</code></a></td><td><a class="wc" href="../build-particle-overview/codex_draft/BuildParticleOverview.lean"><code>build-particle-overview/codex_draft/BuildParticleOverview.lean</code></a>, line 268 (a checked draft in the index repository, proved in scratch, not frozen)</td><td><span class="pill sc">PROVED IN SCRATCH, CHECKED</span></td><td>called (held elsewhere)</td><td>the six readings (readings 1 to 5; the sixth stopped at its readout); held by attr-antiparticle</td></tr>
+<tr><td>3.10</td><td><code class="np">clocks_from_e6</code></td><td><code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 182 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>GENERAL</td><td>every J &gt; 0, e, a: e + a = 2e gives a = e and one clock product</td></tr>
+<tr><td>3.10</td><td><code class="np">signed_total_allows_pair_absence</code></td><td><code>collapse/collapse-from-observation/CollapseFromObservation/TotalsKept.lean</code>, line 288 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>SPECIFIC</td><td>two modes with readings +1 and −1: an instance of kept_totals_allow_absence</td></tr>
+<tr><td>3.10</td><td><a class="wc" href="../general-batch-1/codex_draft/GeneralBatch1.lean"><code>kept_totals_allow_absence</code></a></td><td><a class="wc" href="../general-batch-1/codex_draft/GeneralBatch1.lean"><code>general-batch-1/codex_draft/GeneralBatch1.lean</code></a>, line 245 (a checked draft in the index repository, proved in scratch, not frozen)</td><td><span class="pill sc">PROVED IN SCRATCH, CHECKED</span></td><td>called (held elsewhere)</td><td>object-collapse OC-2: every n, every readings q and every wave b with Σ q_j|b_j|² = 0</td></tr>
+<tr><td>3.11</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Numerics.lean#L302"><code>lepton_ratio</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Numerics.lean#L302"><code>Patterns/Finite/Numerics.lean</code>, line 302</a></td><td><span class="pill fixed">PROVED, PUBLIC</span></td><td>ARITHMETIC on source numbers (its relation IMPORT)</td><td>arithmetic on three listed rest energies; the relation it evaluates is IMPORT; nothing rests on it</td></tr>
+</table>
+<p class="small">Not in Lean on this page and cited from their holders' pages: <code>attr-exclusion</code>'s C3 to C5 and C7 (3.3), <code>attr-magnetism</code>'s doublet statements and its gap on every multiplet (3.6), <code>attr-handedness</code>'s C1, C3, C5 (3.7), <code>attr-antiparticle</code>'s C1 and <code>signed_content</code> (3.10), <code>pattern-colour</code>'s card C1 (3.5).</p>
+<h3>The cards still to come</h3>
+<table><tr><th>Card</th><th>Name</th><th>What it is</th><th>Status</th></tr>
+<tr><td>c1</td><td><a class="tcl" href="#card-c1"><code>electron_instance</code></a></td><td>THE INSTANCE</td><td><span class="pill tc">TO COME</span></td></tr>
+<tr><td>c2</td><td><a class="tcl" href="#card-c2"><code>electron_spin_coefficient</code></a></td><td>THE SPIN COEFFICIENT</td><td><span class="pill tc">TO COME</span></td></tr>
+<tr><td>c3</td><td><a class="tcl" href="#card-c3"><code>charged_family</code></a></td><td>THE CHARGED FAMILY (held by pattern-flavour)</td><td><span class="pill tc">TO COME</span></td></tr>
+<tr><td>c4</td><td><a class="tcl" href="#card-c4"><code>kept_totals_allow_absence</code></a></td><td>WIDEN, held by object-collapse OC-2</td><td><span class="pill tc">TO COME</span></td></tr>
+</table>
+<h3>The gaps, and the plan to close each</h3>
+<table>
+<tr><th>Gap</th><th>Where</th><th>Plan</th><th>Holder</th></tr>
+<tr><td>The general construction <code>build_particle</code>, of which this page is an instance; its joint gap X-g; its bindings <code>december</code>; the anchors' rows</td><td>3.1</td><td>The draft's correction round C1 to C17, the freeze of <code>december</code>, the minimum-chain audit, then card c1 here as its substitution</td><td><code>build-particle-overview</code> (R441); X-g at <code>particle-standing-waves</code> (R436)</td></tr>
+<tr><td>The Forms on the spaces where none is selected; the admission there</td><td>3.1, 3.5, 3.8</td><td>A derivation first (select_form on five spaces; the admission G<sub>a</sub>)</td><td><code>build-particle-overview</code> c2 (R102); <code>object-granularity</code> c6 (R045)</td></tr>
+<tr><td>The move of general statements out of the up quark's case files (<code>least_energy_whole_closed</code> among them)</td><td>3.2</td><td>Moved unchanged into general per-space files</td><td><code>quark-up</code> c1</td></tr>
+<tr><td>EX-P05 to EX-P07</td><td>3.3</td><td>Derivations: the wave of N patterns, one sign per kind, the direction-free pair's admission</td><td><code>attr-exclusion</code> (R431, R556)</td></tr>
+<tr><td>The spin coefficient's general response (P8)</td><td>3.6</td><td>A derivation at <code>attr-magnetism</code>, then card c2</td><td><code>attr-magnetism</code> (R107); this page (c2)</td></tr>
+<tr><td>OCCUPY; the electron's complete geometry</td><td>3.8</td><td>A derivation of OCCUPY; the Forms on every space</td><td><code>collapse-decay</code> (R099); the gaps above</td></tr>
+<tr><td>Which reversal reading is physical</td><td>3.10</td><td>An observation decides</td><td><code>attr-antiparticle</code> (R460)</td></tr>
+<tr><td>What separates the three charged wholes</td><td>3.11</td><td>Card c3, derived in general, fixed on D<sub>e</sub>, tested on D<sub>μ</sub> and D<sub>τ</sub></td><td><code>pattern-flavour</code></td></tr>
+</table>
+</section>
+
+<section id="s6">
+<h2>6. Definitions</h2>
+<dl class="dep">
+<dt>Observed whole</dt><dd>A particle as it is prepared and registered: here the electron of a signed track, a trap or a beam. The input of <code>build_particle</code>. A lepton is an observed whole itself; a quark is a share of an observed hadron.</dd>
+<dt>Instance</dt><dd>A substitution into a general statement, never a proof of its own. A worked example is an instance with numbers; it stands only in a block marked WORKED EXAMPLE and only with the author's yes by name.</dd>
+<dt>Census row, cell</dt><dd>A row of census edition 5 (OC-1), one listed charge state, with its values at their labels. R<sub>a</sub>(r): the readings the row routes to the internal space a. A cell is the pair (r, a).</dd>
+<dt>Certifies r a s</dt><dd>s = admitted: R<sub>a</sub>(r) is not empty and every reading in it is admitted. s = alarm: some reading fails. s = NO-READING: R<sub>a</sub>(r) is empty. Definition: <code>Certifies</code> (<a href="#appxC">Appendix C</a>).</dd>
+<dt>Constraint, anchor</dt><dd>A constraint is an observation used to help choose the Geometry; an anchor is an observation used to fix a number of the Geometry. Every census row is a constraint at its labels; none is an identification of modes.</dd>
+<dt>Admitted (a reading)</dt><dd>A whole reading q: q is an integer (the electric lattice). A magnitude j: 2j is a natural number on a winding k. A band [lo, hi] of rest energy: 0 &lt; lo ≤ hi.</dd>
+<dt>The whole-turn test</dt><dd>WholeTurn(s, J): the action 2πJ of one turn is a whole number of steps s, J = m s with m an integer. s = ħ (the standing-wave axiom and AN-1).</dd>
+<dt>Electric interval, J<sub>Q</sub>, E<sub>Q</sub>, ω₁</dt><dd>The electric Form: an interval of length L<sub>Q</sub> with fixed ends and an oriented two-valued wave; J<sub>Q</sub> its circulation, E<sub>Q</sub> its energy, ω<sub>n</sub> = nπv<sub>Q</sub>/L<sub>Q</sub> the frequency of mode n. q = κ<sub>Q</sub>J<sub>Q</sub> (P5, UNTRACED).</dd>
+<dt>Winding k</dt><dd>On the spin space, the round three-sphere, the winding of the lift; k = 1 is the occupied winding, on which a wave changes sign under a turn of 2π and returns under 4π.</dd>
+<dt>Store, binding, D</dt><dd>A store: one entry of energy of the whole, entered once (A3.1). The binding b: the signed remainder, D = Σ<sub>s</sub> e<sub>s</sub> + b. D: the whole's rest energy as one observer on a platform at its place reads it.</dd>
+<dt>CAP, SPEED-C, I-store</dt><dd>CAP: a wave's energy on one space does not exceed the whole's D (UNTRACED on a tag). SPEED-C: the internal wave runs at C (HINT). I-store: the listed rest energy read as one store (UNTRACED).</dd>
+<dt>k, r<sub>B</sub>, r<sub>E</sub>, γ, β</dt><dd>k: the one signed coefficient of P8's spin response. r<sub>B</sub>, r<sub>E</sub>: the turns of the spin per turn of the velocity in a magnetic and in a transverse electric bend. β = v/C; γ = 1/√(1 − β²).</dd>
+<dt>h, p̂</dt><dd>p̂: the unit direction of motion. h: the spin's projection on it, read on the doublet, in [−1, 1].</dd>
+<dt>Separating option, split chance, OCCUPY, ROLLS-OCCUR</dt><dd>A separating option: an outcome with two or more outgoing wholes. The split chance: the odds of the separating options that pass Granularity's test. OCCUPY: the wave occupies every passing option that carries the parent's totals (UNTRACED). ROLLS-OCCUR at a wave: the Collapse occurs at that wave (registry 2.1; JUST IS candidate). The Collapse's workings are out of scope.</dd>
+<dt>𝒞, the six readings</dt><dd>𝒞: AS-E02's product of the electric reflection D = diag(1, −1), the marked colour reflection or the identity, the identity on flavour, spin, inertia and the gravitational coupling, and −1 on the charge-coupling receiver. The six readings: the reversal read through G4 (one distance made imaginary), each on its own decoder.</dd>
+<dt>L in a Lean statement</dt><dd>In <code>electric_energy_bound</code> and <code>unit_charge_size</code>, L (and hL : 0 &lt; L) is the length L<sub>Q</sub> of the electric interval, a constant of the electric Form. It is not the length L of the relativity documents. No statement on this page is confined to a region, and there is no difference between inside and outside L. A-1e and L-1e are the names of two premises of the change of frame.</dd>
+<dt>Signed total</dt><dd>For readings q : Fin n → ℝ and a wave b on n modes: Σ<sub>j</sub> q<sub>j</sub>|b<sub>j</sub>|². A kept total does not keep each piece.</dd>
+</dl>
+</section>
+
+<section id="s7">
+<h2>7. Everything else</h2>
+
+<div id="s7-1"><h3>7.1 The instance, step by step, with its carriers</h3>
+<p>The proof gate decides how a particle is built. The author (3 December 2026): “Every single proof needs to be in the general case” and, for a document series (4 December 2026): “The case specific lean proof can ONLY use a generic lean proof and show that this is a valid example of the proof.” So the electron is an instance of <code>build_particle</code>, never a general result of its own. A lepton or a boson is the whole W itself; a quark is a share of a hadron's W: one statement, two kinds of instance, no second construction.</p>
+<table>
+<tr><th>Step of <code>build_particle</code></th><th>The electron's substitution</th><th>Carrier, with its state</th></tr>
+<tr><td>1. The observed whole W and the data edition</td><td>W = the electron's observed preparations: a signed track, a trap, a beam; census rows CEN-0009 and CEN-0010 as constraints</td><td>OC-1; correction 11; <code>Agrees</code> (overview 3.1)</td></tr>
+<tr><td>2. A Form on each space</td><td>K<sub>Q</sub>: SEL-Q's Form, sufficient, not unique; K<sub>C</sub>: sufficient, not unique; five spaces: none selected</td><td>overview 3.4; c2 there (R102)</td></tr>
+<tr><td>3. The whole's wave on each Form, and its admission</td><td>−1 on the electric lattice; ½ on the winding k = 1; the rest-energy band as one store; four cells with no reading</td><td>3.2 to 3.5 here</td></tr>
+<tr><td>4. One common preparation read on every space</td><td>not yet understood for the electron, as for every whole</td><td>the joint gap, X-g (R436)</td></tr>
+<tr><td>5. The checks against every observed whole; the Collapse's totals</td><td>the electron's certificates; its totals kept in every collapse; its stability as an instance</td><td>3.1, 3.8</td></tr>
+<tr><td>6. The constants</td><td>no Form constant fixed by the electron's row; k<sub>e</sub> free until c2; lengths as ratios until A7</td><td>3.9</td></tr>
+<tr><td>7. The reversal readings</td><td>the positron, reading by reading</td><td>3.10</td></tr>
+<tr><td>8. The export, with the readings on M³ + M¹</td><td>the electron's row, for the muon, the tau and the bosons</td><td>card c1, after the overview's c1</td></tr>
+</table>
+<p>What the instance inherits from the construction: its gaps, as its check corrected them: the bindings <code>december</code>; select_form on the spaces where none is selected; the admission on five spaces; the inventory rows for AN-1's holder, AN-2 and AN-3. How an outside probe registers an internal mode (R-PROBE, R456) is not yet understood; it is named once for the series, at <code>quark-up</code>.</p>
+</div>
+
+<div id="s7-2"><h3>7.2 Worked examples</h3>
+<p>None is shown. The author (3 December 2026): “My expectation is we will ONLY include specific toy calculations of worked examples once the thoery is completed.” Waiting for his yes by name: card c1's substitution with the electron's numbers; SPEED-3's electric floor at D<sub>e</sub> and its residual (display digits on file; to be recomputed at full precision if kept); the spin-doublet floor at D<sub>e</sub>. The census certificates are not worked examples: they are observations entered as constraints.</p>
+</div>
+
+<div id="s7-3"><h3>7.3 What is not yet understood</h3>
+<ol>
+<li><b>n1</b> Which modal spectrum with total −1 the electron's whole holds (correction 11: no tagged modal reading is an anchor; R-PROBE).</li>
+<li><b>n2</b> How D<sub>e</sub> divides among the electron's stores, each entered once, and CAP's sign on the electron's tag.</li>
+<li><b>n3</b> The value of k<sub>e</sub> from the construction: the source-dependent spin response (P8; card c2).</li>
+<li><b>n4</b> What separates the electron, the muon and the tau on the Forms (card c3, held by <code>pattern-flavour</code>).</li>
+<li><b>n5</b> <code>build_particle</code>'s gaps (7.1).</li>
+<li><b>n6</b> Which reversal reading is physical, and whether the two signs' survival is equal.</li>
+</ol>
+<p>Held elsewhere: exclusion's three additions EX-P05 to EX-P07 (<code>attr-exclusion</code>); the electron's complete geometry for its stability (<code>collapse-decay</code>); which boost action a decay's Collapse reads (ODD-SHARE, set aside with the weak mechanism).</p>
+</div>
+
+<div id="s7-4"><h3>7.4 The premise table</h3>
+<table>
+<tr><th>Premise</th><th>Label</th><th>Where</th></tr>
+<tr><td>A2: one internal space per attribute</td><td>AXIOM (registry 1.0 to 1.7)</td><td>3.1</td></tr>
+<tr><td>The standing-wave axiom, its whole-turn clause; C-LIFT</td><td>AXIOM</td><td>3.2, 3.3</td></tr>
+<tr><td>TRIP-PHASE</td><td>UNTRACED</td><td>3.2</td></tr>
+<tr><td>A3.1, A3.4, A3 item 5</td><td>AXIOM</td><td>3.4, 3.8, 3.10</td></tr>
+<tr><td>s = ħ (AN-1); the unit of charge (AN-8)</td><td>OBSERVED, used as anchors</td><td>3.2, 3.9</td></tr>
+<tr><td>C (AN-2)</td><td>JUST IS (registry 3.2)</td><td>3.4, 3.9</td></tr>
+<tr><td>The census rows (OC-1, edition 5)</td><td>OBSERVED at their labels; classifications IMPORT</td><td>3.1</td></tr>
+<tr><td>A row is a constraint (correction 11)</td><td>decided on file; the author's words HINT</td><td>3.1</td></tr>
+<tr><td>Electric P1 to P6; q = κ<sub>Q</sub>J<sub>Q</sub> (P5)</td><td>UNTRACED</td><td>3.2</td></tr>
+<tr><td>Spin A1 to A3, M1</td><td>UNTRACED</td><td>3.3, 3.7</td></tr>
+<tr><td>EX-P05 to EX-P07</td><td>UNTRACED</td><td>3.3</td></tr>
+<tr><td>EX-P09, the electron's spin ½; the positron's J</td><td>IMPORT</td><td>3.3, 3.10</td></tr>
+<tr><td>I-store; CAP; SIZE-S</td><td>UNTRACED</td><td>3.4</td></tr>
+<tr><td>SPEED-C</td><td>HINT</td><td>3.4</td></tr>
+<tr><td>D<sub>e</sub> (S003M)</td><td>OBSERVED-as-evaluated (edition 5); IMPORT (SPEED-3)</td><td>3.4</td></tr>
+<tr><td>P7, P8</td><td>UNTRACED</td><td>3.6</td></tr>
+<tr><td>The change of frame at one place (MG-P3; SR-1)</td><td>IMPORT, reduced along one line; its converse A-1e, L-1e UNTRACED</td><td>3.6, 3.7</td></tr>
+<tr><td>The trap's identities</td><td>IMPORT</td><td>3.6</td></tr>
+<tr><td>ROLLS-OCCUR</td><td>JUST IS candidate (registry 2.1)</td><td>3.8, 3.10</td></tr>
+<tr><td>OCCUPY; the chance premises</td><td>UNTRACED</td><td>3.8</td></tr>
+<tr><td>AS-P03 to AS-P09, AS-P14</td><td>UNTRACED</td><td>3.10</td></tr>
+<tr><td>G4: one distance made imaginary</td><td>HINT</td><td>3.10</td></tr>
+<tr><td>The observed positron is the 𝒞-image</td><td>UNTRACED</td><td>3.10</td></tr>
+<tr><td>The positron's rest energy on the electron's node</td><td>IMPORT (an attribution on the CPT pairing)</td><td>3.10</td></tr>
+<tr><td>An assignment of flavour modes to the three charged wholes</td><td>IMPORT</td><td>3.11</td></tr>
+<tr><td>The premises of E1 to E5</td><td>IMPORT, comparison only; used nowhere in the mathematics</td><td>the block on established physics</td></tr>
+</table>
+</div>
+
+<div id="s7-5"><h3>7.5 The law list</h3>
+<p>Every law is a red flag. None below carries a result of this page.</p>
+<table>
+<tr><th>Law</th><th>Label</th><th>Its place</th></tr>
+<tr><td>Dirac's g = 2 for a point charge of spin ½; the radiative excess</td><td>IMPORT, comparison only</td><td>E1; not used</td></tr>
+<tr><td>The spin–statistics theorem</td><td>IMPORT, comparison only</td><td>E3; the sign is derived on three named additions</td></tr>
+<tr><td>The CPT theorem</td><td>IMPORT, comparison only</td><td>E4; the equal store energies are derived (AS-E02)</td></tr>
+<tr><td>Universal coupling to the metric; λ<sub>G</sub> = 0</td><td>IMPORT, comparison only</td><td>E5; equal fall is derived (Document 6)</td></tr>
+<tr><td>The relation evaluated by <code>lepton_ratio</code></td><td>IMPORT</td><td>3.11; nothing rests on it</td></tr>
+<tr><td>The trap's identities (g/2 from two frequencies)</td><td>IMPORT</td><td>3.6; inside the reading of k<sub>e</sub></td></tr>
+<tr><td>Space quantisation into 2J + 1 beams</td><td>IMPORT</td><td>3.3; inside the label of J</td></tr>
+<tr><td>Special relativity at one place</td><td>IMPORT, reduced along one line by SR-1 (R113)</td><td>3.6, 3.7</td></tr>
+</table>
+</div>
+
+<div id="s7-6"><h3>7.6 The family's readings on file (observations, at full precision, no relation imposed)</h3>
+<table>
+<tr><th>Reading</th><th>e⁻ (CEN-0009)</th><th>μ⁻ (CEN-0011)</th><th>τ⁻ (CEN-0013)</th></tr>
+<tr><td>Q</td><td>−1 · IMPORT (the unit)</td><td>−1 · OBSERVED via daughters, on charge conservation (a named premise)</td><td>−1 · OBSERVED via daughters, on charge conservation (a named premise)</td></tr>
+<tr><td>J</td><td>½ · OBSERVED through a QED model</td><td>½ · IMPORT</td><td>½ · OBSERVED through a QED model</td></tr>
+<tr><td>D, MeV</td><td>0.51099895069 ± 0.00000000016 (S003M; the listing's average)</td><td>105.6583755 ± 0.0000023 (S004M; the listing's average)</td><td>1776.93 ± 0.09 as the listing prints it (S035M); the database's value 1776.93246513409, +0.08491495391323055, −0.08758019173411406</td></tr>
+<tr><td>Survival</td><td>&gt; 6.6 × 10²⁸ yr, a lower limit at 90 % confidence (S003T)</td><td>(2.1969811 ± 0.0000022) × 10⁻⁶ s as printed (S004T); the database's value 2.196981148893498 × 10⁻⁶ ± 2.196152998470871 × 10⁻¹² s</td><td>(2.903 ± 0.005) × 10⁻¹³ s as printed (S035T); the database's value 2.902908481725749 × 10⁻¹³ ± 5.252136673846729 × 10⁻¹⁶ s</td></tr>
+<tr><td>The spin coefficient</td><td>the trap's ratio 1.00115965218059(13) (CA2b T09); read as k<sub>e</sub> through the trap's identities, IMPORT</td><td>(g − 2)/2 = (11659207.15 ± 1.45) × 10⁻¹⁰ as the listing prints it (<code>attr-magnetism</code> 3.4), OBSERVED through a QED model; its reduction IMPORT</td><td>none on file</td></tr>
+</table>
+<p class="small">Rest energies and survival: OBSERVED-as-evaluated at edition 5. The database's values are the census's own entries for those cells, read by script; where the listing prints fewer digits both are given and neither is cut. The positron's and the antimuon's rows share their partners' nodes.</p>
+</div>
+
+<div id="s7-7"><h3>7.7 The common specific cases, each solved by a general statement</h3>
+<p>The author (3 December 2026): “We can create a list of common, specific cases.” One sentence each; no case has a proof of its own.</p>
+<ul>
+<li><b>Exclusion between electrons:</b> the instance at spin ½ of <code>attr-exclusion</code>'s general statement on every kind (C3 to C5), on its three named additions.</li>
+<li><b>The electron's stability:</b> an instance of <code>collapse-decay</code>'s D-2 (<code>stable_iff_no_separating_option</code>), on its complete geometry, not yet on file.</li>
+<li><b>Its charge on the lattice:</b> an instance of <code>electric_return</code> with the series' census statement (<code>pattern-overview</code> 3.2).</li>
+<li><b>Its spin on the occupied winding:</b> an instance of <code>spin_projection</code> (<code>pattern-spin</code> 2.2).</li>
+<li><b>Its least electric energy:</b> an instance of <code>least_energy_whole_closed</code> at a total of one step.</li>
+<li><b>The positron's equal store energies:</b> an instance of AS-E02 (<code>attr-antiparticle</code> C1).</li>
+<li><b>Annihilation keeps the signed totals while the pair ceases:</b> an instance of OC-2, <code>kept_totals_allow_absence</code>.</li>
+<li><b>Its fall at −C²∇ln f:</b> an instance of Document 6, 3.5 (ii) and (iv), for every carrier of energy (<code>pattern-gravitational-coupling</code> 3.3).</li>
+</ul>
+</div>
+
+<div id="s7-8"><h3>7.8 The audit of this page's own Lean (by reading; nothing built)</h3>
+<table>
+<tr><th>Statement held for the electron</th><th>Verdict</th><th>Why</th></tr>
+<tr><td>The sixteen certificates of edition 3, <code>r0009_*</code>, <code>r0010_*</code></td><td>ON CHAIN</td><td>C1's instance: the electron's rows as constraints; each is an instance of <code>Certifies</code> decided on the row's data, and its general form is on file (<code>admitted_every_value</code>, <code>alarm_iff</code>), so no general form is owed</td></tr>
+<tr><td>The same sixteen in editions 1 and 2 (32)</td><td>DUPLICATE</td><td>the same statements at the same lines; each belongs to its own edition's run</td></tr>
+<tr><td><code>row_counts</code></td><td>UNUSED</td><td>a check of the listed data (SPECIFIC); no claim of this page needs it</td></tr>
+<tr><td><code>lepton_ratio</code></td><td>UNUSED</td><td>arithmetic on three listed values; the relation is IMPORT and nothing rests on it. The patterns root's copy now differs from the public one (the database's value for the tau, a narrower bracket): the public statement is the one linked</td></tr>
+<tr><td><code>signed_binding</code>, <code>cap_iff_remainder</code>, <code>unit_charge_size</code>, <code>doublet_rest_size</code></td><td>ON CHAIN</td><td>3.4's one total and its floors</td></tr>
+<tr><td><code>rest_size</code></td><td>STEP</td><td>used inside <code>doublet_rest_size</code></td></tr>
+<tr><td><code>clocks_from_e6</code></td><td>ON CHAIN</td><td>3.10: equal energies of the two members; general in content, shared with <code>attr-antiparticle</code></td></tr>
+<tr><td><code>signed_total_allows_pair_absence</code></td><td>SPECIFIC</td><td>two modes with readings +1 and −1; its general form, OC-2 <code>kept_totals_allow_absence</code>, is on file in scratch; DUPLICATE once OC-2 is placed (card c4)</td></tr>
+</table>
+<p class="small">Numbers: 57 statements held for the electron; ON CHAIN 21, STEP 1, DUPLICATE 32 (the editions' copies), SPECIFIC 1, UNUSED 2. Statements held elsewhere and called are audited by their holders. Nothing is removed: all go to the minimum-chain audit after the hold.</p>
+</div>
+
+<div id="s7-9"><h3>7.9 The earlier pages, against today's carriers</h3>
+<p>No published page of this document exists, and none of the author's prose is approved for it; nothing is copied as approved. The sources that stood before, and where they said more or less than today's carriers (for the next edition; nothing published changes here):</p>
+<ul>
+<li><b>The Attributes pages (v2.6.0) and Decay §11 (v2.5.0):</b> prose, no Lean; hints until derived. Their November checks are cited at their verdicts, never redone: magnetism (mm1) needs no new space, and exactly 2 does not follow; handedness (wh1) needs no new space, and no counterexample was found; exclusion (ex1) needs no new space and follows exactly from three additions, which are not yet understood after the repair of 27 November; cu1: no additional internal space is shown to be needed; the antiparticle (ap1): the charge space's room for further signed readings is not carrying (as <code>attr-antiparticle</code> cites it).</li>
+<li><b>The earlier Magnetism page:</b> its rounded values of the electron's moment and ratio are not carried; the only electron value printed here is the trap's ratio at every digit on file.</li>
+<li><b>The appendix on the leptons (III-leptons, 29 November):</b> its III-40 bound and reflection are general in statement and cited; its words are rewritten here in today's words (an observer on a platform; the amount of energy; collapse; fix; observation; the causal boundary of a named frame); its statement about the angle between spaces is replaced by: the angle between two spaces is not yet defined. Its III-41 centre momentum (IP3) is UNTRACED and goes to Part I's general Lean (<code>moving_observer_reads</code>, by <code>quark-up</code> c4); momentum comes from the Collapse and Granularity, never as a law.</li>
+<li><b>CA2b (15 November):</b> an older construction on ten reference spaces, with two proposed laws and a chain from a pattern's frequency to D<sub>e</sub> through the evaluated value: hints only; nothing rests on them. Its summary: “The electron is written on its spaces, and nothing is fixed.”</li>
+<li><b>The offer of 27 November to impose the factor two:</b> set aside; k<sub>e</sub> stays a coefficient to fix.</li>
+<li><b>This document's specification (5 December), against later carriers:</b> colour now has a sufficient Form (<code>select_form_colour</code>, frozen, placed), where the specification said no Form is selected on six spaces; the stability statement D-2 is now drafted and checked (the specification: to derive); OC-2 is now drafted and checked; the handedness page now carries the shares from one sign at every speed. The page states each at its present strength.</li>
+</ul>
+</div>
+
+<div id="s7-10"><h3>7.10 What is owed, with its holder</h3>
+<table>
+<tr><th>Item</th><th>Holder</th><th>Register</th></tr>
+<tr><td>c1 <code>electron_instance</code></td><td>this document, after <code>build_particle</code></td><td>OPEN_PROOFS PEL01</td></tr>
+<tr><td><code>build_particle</code>, its bindings, its joint gap</td><td><code>build-particle-overview</code>; <code>particle-standing-waves</code></td><td>R441, R436</td></tr>
+<tr><td>select_form and the admission on the spaces where none is selected</td><td><code>build-particle-overview</code> c2; <code>object-granularity</code> c6</td><td>R102, R045</td></tr>
+<tr><td>The move to general files</td><td><code>quark-up</code> c1</td><td>—</td></tr>
+<tr><td>EX-P05 to EX-P07</td><td><code>attr-exclusion</code></td><td>R431, R556</td></tr>
+<tr><td>P8's general response; c2</td><td><code>attr-magnetism</code>; this document</td><td>R107</td></tr>
+<tr><td>OCCUPY; the complete geometry</td><td><code>collapse-decay</code></td><td>R099</td></tr>
+<tr><td>Which reversal reading is physical</td><td><code>attr-antiparticle</code></td><td>R460</td></tr>
+<tr><td>c3 <code>charged_family</code></td><td><code>pattern-flavour</code></td><td>—</td></tr>
+<tr><td>c4: OC-2's freeze and placement</td><td><code>object-collapse</code></td><td>R332 (ALREADY)</td></tr>
+<tr><td>R-PROBE</td><td>the series, at <code>quark-up</code></td><td>R456</td></tr>
+<tr><td>A7: what small is (the author's question, already asked)</td><td>the author; <code>lib-anchors</code></td><td>R668</td></tr>
+</table>
+<p>A7 in full, as it stands in the list of questions: registry entry 3.3 and AN-3 are not yet registered; name one vibration now, or keep every length as a ratio for now. For the electron it fixes the absolute lengths of the Forms it is read on; on file the electron gives only floors, L<sub>Q</sub> ≥ π s C/D<sub>e</sub>, on SPEED-C and CAP, and those register no vibration.</p>
+</div>
+</section>
+
+<section id="appxA">
+<h2>Appendix A. Objections, each with the place that answers it</h2>
+<p>For every check of this page: the objections below are unfounded where the place named answers them; whoever raises one again names what that place leaves open.</p>
+<table>
+<tr><th>Objection</th><th>The answer, and where</th></tr>
+<tr><td>The electron's factor two is a prediction of the standard theory; a theory that does not give it is weaker.</td><td>The factor two is a premise of one equation for a point charge, and its excess a radiative model; here the moment's direction follows on the doublet and its size is one coefficient that the trap fixes. A fixed 2 has no conservation argument behind it, and a k fixed by charge and inertia alone cannot hold for every species (E1; 3.6).</td></tr>
+<tr><td>The census certificates show that the electron has been reconstructed.</td><td>They are instances of <code>Certifies</code> on observed rows, entered as constraints at their labels; the construction is drafted with named gaps, and the title does not say “reconstructed” (3.1; the state box).</td></tr>
+<tr><td>Exclusion is assumed.</td><td>It follows from the 2π turn of the spin space on three additions, each named as UNTRACED in every result that uses it (3.3; E3).</td></tr>
+<tr><td>The positron is the CPT image of the electron by definition.</td><td>That identification is UNTRACED and named; the reversal has six readings, of which annihilation keeps only one cell; the equal store energies are derived, the equal survival is not yet understood (3.10; E4).</td></tr>
+<tr><td>The electron's stability is just its observed lifetime.</td><td>Stability is a general statement about the passing separating options and the conserved totals; the lifetime limit is a constraint on the instance (3.8).</td></tr>
+<tr><td>The electron falls like every test body by the equivalence principle; nothing here is new.</td><td>Equal fall is derived from A3 for every carrier of energy (Document 6), where general relativity assumes it; the tidal constant λ<sub>G</sub> = 0 is a premise with no conservation argument (E5).</td></tr>
+<tr><td>Four spaces with no reading mean the electron has no colour and no flavour.</td><td>No reading is an absence of observation, not an empty wave; on colour, an inactive space, an occupied neutral wave and the empty wave stay distinguishable (3.5).</td></tr>
+<tr><td>The rest energy is a fixed property of the electron's one store.</td><td>The listed value fixes one total; its division among the stores keeps free directions (3.4; n2).</td></tr>
+<tr><td>Without an absolute size the electron is not described.</td><td>Every length stays a ratio until a vibration is registered (A7); on file are floors on the Forms' sizes, each on named premises (3.4, 3.9, 7.10).</td></tr>
+<tr><td>Three charged leptons with one charge and one spin are three species by definition.</td><td>Assigning modes to species is a dictionary by hand (IMPORT); what separates the three is card c3 (E2; 3.11).</td></tr>
+</table>
+</section>
+
+<section id="appxB">
+<h2>Appendix B. What is shown and what is not yet shown</h2>
+<table>
+<tr><th>Shown, with its carrier</th><th>Not yet shown, with its holder</th></tr>
+<tr><td>Every census cell of the electron and the positron certified: three admitted, four NO-READING, in each of editions 1 to 3 (3.1)</td><td>One common preparation of the electron read on every space (X-g, R436)</td></tr>
+<tr><td>The charge −1 passes the whole-turn test; the least electric energy of every nonzero whole charge is one unit circle in the first mode (3.2)</td><td>Which spectrum with total −1 the electron holds (n1)</td></tr>
+<tr><td>Spin ½ on the winding k = 1; exclusion for every kind on three named additions (3.3)</td><td>The three additions EX-P05 to EX-P07 (<code>attr-exclusion</code>)</td></tr>
+<tr><td>The rest energy passes as one total; one binding for every store list; the floors on the Forms' sizes on SPEED-C and CAP (3.4)</td><td>How D<sub>e</sub> divides among the stores (n2)</td></tr>
+<tr><td>Four spaces read nothing for the electron (3.5)</td><td>The Forms and the admission on the spaces where none is selected (R102, R045)</td></tr>
+<tr><td>The moment along the spin on the doublet; one coefficient; r<sub>B</sub> and r<sub>E</sub> in k (3.6)</td><td>k<sub>e</sub> from a construction (n3; c2)</td></tr>
+<tr><td>Both helicities in one doublet; two boost actions; the shares from one sign (3.7)</td><td>Which action a decay's Collapse reads (set aside)</td></tr>
+<tr><td>Stable ⟺ no passing separating option carries the totals, on OCCUPY (3.8)</td><td>The electron's complete geometry; OCCUPY (R099)</td></tr>
+<tr><td>Each constant fixed or strongly free with a least fixing set; no Form constant fixed by the electron's row (3.9)</td><td>The anchors' rows; A7</td></tr>
+<tr><td>𝒞 reverses Q and keeps every store's energy; six readings; annihilation's constraint; kept totals allow the pair to cease (3.10)</td><td>Which reading is physical; equal survival (n6; R460)</td></tr>
+<tr><td>The three charged wholes share Q and J at their labels (3.11)</td><td>What separates them on the Forms (n4; c3)</td></tr>
+</table>
+</section>
+
+<section id="appxC">
+<h2>Appendix C. The Lean statements, as their files hold them</h2>
+<p>Each statement is copied character for character from its file at the line named (the statement only; the proof and the docstring are not printed), with its status and its class under the proof gate. The certificates are shown for edition 3; the build checks that editions 1 and 2 hold the same statements at the same lines.</p>
+<h3 id="cg-31">Point 3.1 · The observed whole and its census rows</h3>
+<div class="card" id="c-Certifies"><h4><code>Certifies</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · class: DEFINITION · a passing cell needs a reading; an empty list has its own certificate · <code>particle-patterns/ParticlePatterns/Reconciliation.lean</code>, line 236 (patterns root, local only, not public)</p><pre class="src"><code>def Certifies (r : CensusRow) (s : Space) : Status → Prop</code>
+<code>  | .admitted =&gt; (r.readings s).isEmpty = false ∧ AllAdmitted r s</code>
+<code>  | .alarm =&gt; Alarm r s</code>
+<code>  | .noReading =&gt; (r.readings s).isEmpty = true</code></pre></div>
+<div class="card" id="c-admitted_every_value"><h4><code>admitted_every_value</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · every row, every space; held for the series at pattern-overview 3.2 · <code>particle-patterns/ParticlePatterns/Reconciliation.lean</code>, line 247 (patterns root, local only, not public)</p><pre class="src"><code>theorem admitted_every_value {r : CensusRow} {s : Space} (h : Certifies r s .admitted) :</code>
+<code>    ∀ v ∈ r.readings s, v.reading.Admitted</code></pre></div>
+<div class="card" id="c-admitted_every_observed"><h4><code>admitted_every_observed</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · every row, every space; held at pattern-overview 3.2 · <code>particle-patterns/ParticlePatterns/Reconciliation.lean</code>, line 267 (patterns root, local only, not public)</p><pre class="src"><code>theorem admitted_every_observed {r : CensusRow} {s : Space} (h : Certifies r s .admitted) :</code>
+<code>    ∀ v ∈ r.readings s, IsObservedOnTag r v → v.reading.Admitted</code></pre></div>
+<div class="card" id="c-alarm_iff"><h4><code>alarm_iff</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · every row, every space; held at pattern-overview 3.2 · <code>particle-patterns/ParticlePatterns/Reconciliation.lean</code>, line 228 (patterns root, local only, not public)</p><pre class="src"><code>theorem alarm_iff (r : CensusRow) (s : Space) : Alarm r s ↔ ¬ AllAdmitted r s</code></pre></div>
+<div class="card" id="c-ed3-r0009_electric"><h4><code>r0009_electric</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (a census certificate: a constraint at its labels) · edition 3; the same statement at the same line in editions 1 and 2 (checked by this build) · <code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 379 (patterns root, local only, not public)</p><pre class="src"><code>theorem r0009_electric : Certifies r0009 .electric .admitted</code></pre></div>
+<div class="card" id="c-ed3-r0009_spin"><h4><code>r0009_spin</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (a census certificate: a constraint at its labels) · edition 3; the same statement at the same line in editions 1 and 2 (checked by this build) · <code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 380 (patterns root, local only, not public)</p><pre class="src"><code>theorem r0009_spin : Certifies r0009 .spin .admitted</code></pre></div>
+<div class="card" id="c-ed3-r0009_colour"><h4><code>r0009_colour</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (a census certificate: a constraint at its labels) · edition 3; the same statement at the same line in editions 1 and 2 (checked by this build) · <code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 381 (patterns root, local only, not public)</p><pre class="src"><code>theorem r0009_colour : Certifies r0009 .colour .noReading</code></pre></div>
+<div class="card" id="c-ed3-r0009_flavour"><h4><code>r0009_flavour</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (a census certificate: a constraint at its labels) · edition 3; the same statement at the same line in editions 1 and 2 (checked by this build) · <code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 382 (patterns root, local only, not public)</p><pre class="src"><code>theorem r0009_flavour : Certifies r0009 .flavour .noReading</code></pre></div>
+<div class="card" id="c-ed3-r0009_inertia"><h4><code>r0009_inertia</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (a census certificate: a constraint at its labels) · edition 3; the same statement at the same line in editions 1 and 2 (checked by this build) · <code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 383 (patterns root, local only, not public)</p><pre class="src"><code>theorem r0009_inertia : Certifies r0009 .inertia .admitted</code></pre></div>
+<div class="card" id="c-ed3-r0009_gravity"><h4><code>r0009_gravity</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (a census certificate: a constraint at its labels) · edition 3; the same statement at the same line in editions 1 and 2 (checked by this build) · <code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 384 (patterns root, local only, not public)</p><pre class="src"><code>theorem r0009_gravity : Certifies r0009 .gravity .noReading</code></pre></div>
+<div class="card" id="c-ed3-r0009_receiver"><h4><code>r0009_receiver</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (a census certificate: a constraint at its labels) · edition 3; the same statement at the same line in editions 1 and 2 (checked by this build) · <code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 385 (patterns root, local only, not public)</p><pre class="src"><code>theorem r0009_receiver : Certifies r0009 .receiver .noReading</code></pre></div>
+<div class="card" id="c-ed3-r0009_sector"><h4><code>r0009_sector</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (a census certificate: a constraint at its labels) · edition 3; the same statement at the same line in editions 1 and 2 (checked by this build) · <code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 386 (patterns root, local only, not public)</p><pre class="src"><code>theorem r0009_sector : SectorCertifies r0009 .noReading</code></pre></div>
+<div class="card" id="c-ed3-r0010_electric"><h4><code>r0010_electric</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (a census certificate: a constraint at its labels) · edition 3; the same statement at the same line in editions 1 and 2 (checked by this build) · <code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 421 (patterns root, local only, not public)</p><pre class="src"><code>theorem r0010_electric : Certifies r0010 .electric .admitted</code></pre></div>
+<div class="card" id="c-ed3-r0010_spin"><h4><code>r0010_spin</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (a census certificate: a constraint at its labels) · edition 3; the same statement at the same line in editions 1 and 2 (checked by this build) · <code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 422 (patterns root, local only, not public)</p><pre class="src"><code>theorem r0010_spin : Certifies r0010 .spin .admitted</code></pre></div>
+<div class="card" id="c-ed3-r0010_colour"><h4><code>r0010_colour</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (a census certificate: a constraint at its labels) · edition 3; the same statement at the same line in editions 1 and 2 (checked by this build) · <code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 423 (patterns root, local only, not public)</p><pre class="src"><code>theorem r0010_colour : Certifies r0010 .colour .noReading</code></pre></div>
+<div class="card" id="c-ed3-r0010_flavour"><h4><code>r0010_flavour</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (a census certificate: a constraint at its labels) · edition 3; the same statement at the same line in editions 1 and 2 (checked by this build) · <code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 424 (patterns root, local only, not public)</p><pre class="src"><code>theorem r0010_flavour : Certifies r0010 .flavour .noReading</code></pre></div>
+<div class="card" id="c-ed3-r0010_inertia"><h4><code>r0010_inertia</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (a census certificate: a constraint at its labels) · edition 3; the same statement at the same line in editions 1 and 2 (checked by this build) · <code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 425 (patterns root, local only, not public)</p><pre class="src"><code>theorem r0010_inertia : Certifies r0010 .inertia .admitted</code></pre></div>
+<div class="card" id="c-ed3-r0010_gravity"><h4><code>r0010_gravity</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (a census certificate: a constraint at its labels) · edition 3; the same statement at the same line in editions 1 and 2 (checked by this build) · <code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 426 (patterns root, local only, not public)</p><pre class="src"><code>theorem r0010_gravity : Certifies r0010 .gravity .noReading</code></pre></div>
+<div class="card" id="c-ed3-r0010_receiver"><h4><code>r0010_receiver</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (a census certificate: a constraint at its labels) · edition 3; the same statement at the same line in editions 1 and 2 (checked by this build) · <code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 427 (patterns root, local only, not public)</p><pre class="src"><code>theorem r0010_receiver : Certifies r0010 .receiver .noReading</code></pre></div>
+<div class="card" id="c-ed3-r0010_sector"><h4><code>r0010_sector</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: INSTANCE (a census certificate: a constraint at its labels) · edition 3; the same statement at the same line in editions 1 and 2 (checked by this build) · <code>particle-patterns/ParticlePatterns/CensusEd3/Batch01.lean</code>, line 428 (patterns root, local only, not public)</p><pre class="src"><code>theorem r0010_sector : SectorCertifies r0010 .noReading</code></pre></div>
+<div class="card" id="c-row_counts"><h4><code>row_counts</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: SPECIFIC · a read-back of the listed rows (the frozen list&#x27;s row 1 and the wider list&#x27;s row 9 among them) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Census.lean#L1413"><code>Patterns/Finite/Census.lean</code>, line 1413</a></p><pre class="src"><code>theorem row_counts :</code>
+<code>    frozenRows.length = 110 ∧ wideRows.length = 1170 ∧ narrow.length = 109 ∧ wide.length = 1170</code></pre></div>
+<div class="card" id="c-build_particle"><h4><code>build_particle</code></h4><p class="gl">theorem · <span class="pill tc">TO COME (DRAFTED WITH GAPS)</span> · class: GENERAL, drafted with named gaps (held elsewhere) · the one general construction (build-particle-overview c1); its joint, inventory and bindings gaps · <a class="wc" href="../build-particle-overview/codex_draft/BuildParticleOverview.lean"><code>build-particle-overview/codex_draft/BuildParticleOverview.lean</code></a>, line 438 (a checked draft in the index repository, proved in scratch, not frozen)</p><pre class="src"><code>theorem build_particle (W : december.Tag) (hObserved : december.observed W)</code>
+<code>    (F : (a : Space) → Form a) (hForms : ∀ a, Sufficient december a (F a))</code>
+<code>    (hA2 : ∀ a, ∃ z, december.onWhole a (F a) W z) (hG1 : G1On december W)</code>
+<code>    {ι : Type} (time : ι → ℝ) (T : ℝ) (hA3 : Quarks.Core.H.I03_TIME time T)</code>
+<code>    (hAnchors : december.anchorRows ⊆ december.rows) :</code>
+<code>    ∃ p : Export december W, p.form = F ∧ (∀ row ∈ december.anchorRows, row p.θ) ∧</code>
+<code>      ∀ i, time i = T</code></pre></div>
+<h3 id="cg-32">Point 3.2 · Charge</h3>
+<div class="card" id="c-lattice_iff"><h4><code>lattice_iff</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL · every rational q · <code>particle-patterns/ParticlePatterns/Images.lean</code>, line 20 (patterns root, local only, not public)</p><pre class="src"><code>theorem lattice_iff (q : ℚ) : OnLattice q ↔ ∃ m : ℤ, (q : ℝ) = m</code></pre></div>
+<div class="card" id="c-electric_return"><h4><code>electric_return</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL · every rational q: admitted exactly when the electric return multiplier is 1 · <code>particle-patterns/ParticlePatterns/Images.lean</code>, line 28 (patterns root, local only, not public)</p><pre class="src"><code>theorem electric_return (q : ℚ) : (Reading.whole q).Admitted ↔</code>
+<code>    Quarks.Core.Types.Electric.returnMultiplier (q : ℝ) 1 = 1</code></pre></div>
+<div class="card" id="c-wave_exists_iff_wholeTurn"><h4><code>wave_exists_iff_wholeTurn</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · a wave on the trips exists exactly when the whole-turn test passes · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 219</a></p><pre class="src"><code>theorem wave_exists_iff_wholeTurn {s J : ℝ} {R : TripRoutes}</code>
+<code>    (hR : TripPhase s (2 * π * J) R) : R.WaveExists ↔ WholeTurn s J</code></pre></div>
+<div class="card" id="c-wave_exists_iff_int"><h4><code>wave_exists_iff_int</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: called (held elsewhere) · for s ≠ 0: exactly when J/s is an integer · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L227"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 227</a></p><pre class="src"><code>theorem wave_exists_iff_int {s J : ℝ} (hs : s ≠ 0) {R : TripRoutes}</code>
+<code>    (hR : TripPhase s (2 * π * J) R) : R.WaveExists ↔ ∃ m : ℤ, J = m * s</code></pre></div>
+<div class="card" id="c-electric_energy_bound"><h4><code>electric_energy_bound</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: GENERAL · every finite-energy modal state: E_Q ≥ ω₁|J_Q| · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L192"><code>Patterns/Analysis/Electric.lean</code>, line 192</a></p><pre class="src"><code>theorem electric_energy_bound (hμ : 0 &lt; μ) (hv : 0 &lt; v) (hL : 0 &lt; L) (x : ModalState μ v L) :</code>
+<code>    Summable (fun n =&gt; |modeJ μ (x.X n) (x.V n)|) ∧</code>
+<code>      (∑&#x27; n, |modeJ μ (x.X n) (x.V n)|) ≤ electricEnergy x / om v L 1 ∧</code>
+<code>      om v L 1 * |electricJ x| ≤ electricEnergy x</code></pre></div>
+<div class="card" id="c-least_energy_whole_closed"><h4><code>least_energy_whole_closed</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: GENERAL · every share list with a nonzero integer total; a general statement held in the up&#x27;s case file (moved by quark-up c1) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Electric.lean#L774"><code>quarks/Quarks/Up/Electric.lean</code>, line 774</a></p><pre class="src"><code>theorem least_energy_whole_closed : Quarks.Up.Targets.Electric.least_energy_whole_goal</code></pre><p class="gl">The goal it closes, frozen: <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Targets/Electric.lean#L125"><code>quarks/Quarks/Up/Targets/Electric.lean</code>, line 125</a></p><pre class="src"><code>def least_energy_whole_goal : Prop :=</code>
+<code>  ∀ (S : Finset ℕ) (J : ℕ → ℝ), (∀ n ∈ S, 0 &lt; n) → (∃ m : ℤ, m ≠ 0 ∧ ∑ n ∈ S, J n = m) →</code>
+<code>    1 ≤ ∑ n ∈ S, (n : ℝ) * |J n| ∧</code>
+<code>      (∑ n ∈ S, (n : ℝ) * |J n| = 1 → ∀ n ∈ S, J n ≠ 0 → n = 1 ∧ |J n| = 1)</code></pre></div>
+<h3 id="cg-33">Point 3.3 · Spin</h3>
+<div class="card" id="c-spin_projection"><h4><code>spin_projection</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL · every rational j: admitted exactly when 2j is a natural number on a winding · <code>particle-patterns/ParticlePatterns/Images.lean</code>, line 188 (patterns root, local only, not public)</p><pre class="src"><code>theorem spin_projection (j : ℚ) : (Reading.magnitude j).Admitted ↔</code>
+<code>    ∃ (k : ℤ) (l : ℕ), 2 * j = (l : ℚ) ∧ OnWinding k l</code></pre></div>
+<h3 id="cg-34">Point 3.4 · Rest energy</h3>
+<div class="card" id="c-signed_binding"><h4><code>signed_binding</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: GENERAL · every D and every store energies: one binding b · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L82"><code>internal-wave-speed/InternalWaveSpeed/RestEnergy.lean</code>, line 82</a></p><pre class="src"><code>theorem signed_binding (D : ℝ) (e : Store → ℝ) :</code>
+<code>    ∃! b : ℝ, D = (∑ s, e s) + b</code></pre></div>
+<div class="card" id="c-cap_iff_remainder"><h4><code>cap_iff_remainder</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: GENERAL · every D, E, remainder; CAP UNTRACED · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L20"><code>internal-wave-speed/InternalWaveSpeed/RestEnergy.lean</code>, line 20</a></p><pre class="src"><code>theorem cap_iff_remainder {D E remainder : ℝ} (hCount : D = E + remainder) :</code>
+<code>    E ≤ D ↔ 0 ≤ remainder</code></pre></div>
+<div class="card" id="c-rest_size"><h4><code>rest_size</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: GENERAL · every floor K/r and cap D · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L25"><code>internal-wave-speed/InternalWaveSpeed/RestEnergy.lean</code>, line 25</a></p><pre class="src"><code>theorem rest_size {K r E D : ℝ} (hr : 0 &lt; r) (hD : 0 &lt; D)</code>
+<code>    (hFloor : K / r ≤ E) (hCap : E ≤ D) :</code>
+<code>    K / D ≤ r ∧ (r = K / D ↔ E = K / r ∧ E = D)</code></pre></div>
+<div class="card" id="c-unit_charge_size"><h4><code>unit_charge_size</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: GENERAL · every modal state with |J_Q| = s and E_Q ≤ D, on SPEED-C (HINT) and CAP (UNTRACED) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L41"><code>internal-wave-speed/InternalWaveSpeed/RestEnergy.lean</code>, line 41</a></p><pre class="src"><code>theorem unit_charge_size {μ v L s C D : ℝ} (hμ : 0 &lt; μ) (hv : 0 &lt; v)</code>
+<code>    (hL : 0 &lt; L) (hD : 0 &lt; D) (x : Patterns.Analysis.Electric.ModalState μ v L)</code>
+<code>    (hSpeed : SpeedC v C) (hTag : |Patterns.Analysis.Electric.electricJ x| = s)</code>
+<code>    (hCap : Patterns.Analysis.Electric.electricEnergy x ≤ D) : π * s * C / D ≤ L</code></pre></div>
+<div class="card" id="c-doublet_rest_size"><h4><code>doublet_rest_size</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: GENERAL · every occupied closed spin doublet, every n ≥ 1, on CAP (UNTRACED) and SPEED-C (HINT) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-wave-speed/InternalWaveSpeed/RestEnergy.lean#L58"><code>internal-wave-speed/InternalWaveSpeed/RestEnergy.lean</code>, line 58</a></p><pre class="src"><code>theorem doublet_rest_size {E D s C r : ℝ} {n : ℕ} (hn : 0 &lt; n)</code>
+<code>    (hr : 0 &lt; r) (hD : 0 &lt; D) (hs : 0 &lt; s) (hc : 0 &lt; C)</code>
+<code>    (hDoublet : E = n * (√3 * s * C / r)) (hCap : E ≤ D) :</code>
+<code>    √3 * s * C / D ≤ r ∧ (r = √3 * s * C / D ↔ n = 1 ∧ E = D)</code></pre></div>
+<h3 id="cg-37">Point 3.7 · Handedness</h3>
+<div class="card" id="c-hand-spin_projection"><h4><code>spin_projection</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · HAND-1 T1: the signs of the longitudinal projection; audited at attr-handedness · <code>particle-patterns/ParticlePatterns/Handedness.lean</code>, line 43 (patterns root, local only, not public)</p><pre class="src"><code>theorem spin_projection (s p : Fin 3 → ℝ) :</code>
+<code>    (∑ i, s i * (-p i)) = -(∑ i, s i * p i) ∧</code>
+<code>    (∑ i, (-s i) * (-p i)) = ∑ i, s i * p i</code></pre></div>
+<h3 id="cg-38">Point 3.8 · Stability</h3>
+<div class="card" id="c-collapse_keeps_of_conservation"><h4><code>collapse_keeps_of_conservation</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: called (held elsewhere) · A3 with ROLLS-OCCUR at the input that collapses (reviewed, CHECK-LIB-ROLLS-OCCUR-AT) · <code>collapse/collapse-from-observation/CollapseFromObservation/ConservationAxiom.lean</code>, line 90 (patterns root, local only, not public)</p><pre class="src"><code>theorem collapse_keeps_of_conservation (passes : Fin n → Prop)</code>
+<code>    (Occurs : (Fin n → ℂ) → (Fin n → ℂ) → Prop) (Conserved : (Fin n → ℝ) → Prop)</code>
+<code>    (hax : Conservation Occurs Conserved) (b : Fin n → ℂ) (hocc : RollsOccurAt passes Occurs b)</code>
+<code>    {q : Fin n → ℝ} (hq : Conserved q) (c : Fin n → ℂ) (hc : Roll passes b c) :</code>
+<code>    wtotal q c = wtotal q b</code></pre></div>
+<div class="card" id="c-stable_iff_no_separating_option"><h4><code>stable_iff_no_separating_option</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH, CHECKED</span> · class: called (held elsewhere) · collapse-decay D-2 (ii): every event, on OCCUPY (UNTRACED) and ROLLS-OCCUR at the parent&#x27;s own wave · <a class="wc" href="../collapse-decay/codex_draft/CollapseDecay.lean"><code>collapse-decay/codex_draft/CollapseDecay.lean</code></a>, line 237 (a checked draft in the index repository, proved in scratch, not frozen)</p><pre class="src"><code>theorem stable_iff_no_separating_option {I F : Type} {W : I → Type} {k m : ℕ}</code>
+<code>    (ev : Event W (Fin k) F) (passes : Fin k → Prop) (b : Fin k → ℂ) (B : Fin k → Fin m → ℂ)</code>
+<code>    (h : ℝ → ℝ) {Occurs Conserved} (ax : Conservation Occurs Conserved)</code>
+<code>    (occurs : RollsOccurAt passes Occurs b) (merge : ChanceMerge h) (nn : ChanceNonneg h)</code>
+<code>    (certain : ChanceCertain h) (live : 0 &lt; Defined.survivingAction passes B)</code>
+<code>    (support : ∀ o, B o ≠ 0 ↔ b o ≠ 0)</code>
+<code>    (occupy : ∀ o, passes o → ¬ incompatible ev b Conserved o → b o ≠ 0) :</code>
+<code>    splitChance ev (Defined.odds passes B h) = 0 ↔</code>
+<code>      ∀ o, passes o → 2 ≤ ev.count o → incompatible ev b Conserved o</code></pre></div>
+<h3 id="cg-39">Point 3.9 · The constants</h3>
+<div class="card" id="c-constants_procedure"><h4><code>constants_procedure</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH, CHECKED</span> · class: called (held elsewhere) · every allowed set with an agreeing point, every constant, every finite eligible set · <a class="wc" href="../build-particle-overview/codex_draft/BuildParticleOverview.lean"><code>build-particle-overview/codex_draft/BuildParticleOverview.lean</code></a>, line 208 (a checked draft in the index repository, proved in scratch, not frozen)</p><pre class="src"><code>theorem constants_procedure (allowed : Set Θ) (value : Θ → ℝ) (read : O → Θ → ℝ)</code>
+<code>    (eligible : Finset O) (hCompatible : allowed.Nonempty)</code>
+<code>    (hInventory : FixesOn allowed value read eligible) :</code>
+<code>    allowed.Nonempty ∧</code>
+<code>    ((∀ x ∈ allowed, ∀ y ∈ allowed, value x = value y) ∨</code>
+<code>      ∀ x ∈ allowed, ∃ y ∈ allowed, value y ≠ value x) ∧</code>
+<code>    ∃ J ⊆ eligible, FixesOn allowed value read J ∧</code>
+<code>      ∀ S ⊆ eligible, FixesOn allowed value read S → J.card ≤ S.card</code></pre></div>
+<h3 id="cg-310">Point 3.10 · The positron</h3>
+<div class="card" id="c-reversal_readings"><h4><code>reversal_readings</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH, CHECKED</span> · class: called (held elsewhere) · the six readings (readings 1 to 5; the sixth stopped at its readout); held by attr-antiparticle · <a class="wc" href="../build-particle-overview/codex_draft/BuildParticleOverview.lean"><code>build-particle-overview/codex_draft/BuildParticleOverview.lean</code></a>, line 268 (a checked draft in the index repository, proved in scratch, not frozen)</p><pre class="src"><code>theorem reversal_readings (μ ω κ q : ℝ) (X V : ℝ × ℝ) (y : ℝ)</code>
+<code>    (hRead : Quarks.Core.H.EL_P5 q κ (circulation μ (X,V))) :</code>
+<code>    let u := (X,V)</code>
+<code>    let e := electricEnergy μ ω u</code>
+<code>    let xI := planeContinue (planeEmbed X)</code>
+<code>    let vI := planeContinue (planeEmbed V)</code>
+<code>    (κ * circulation μ (electricD u) = -q ∧ electricEnergy μ ω (electricD u) = e) ∧</code>
+<code>    ((κ : ℂ) * modeJC μ xI vI = -q ∧ modeEC μ ω xI vI = -(e : ℂ)) ∧</code>
+<code>    ((κ : ℂ) * modeJC μ xI (planeEmbed V) = Complex.I * q ∧</code>
+<code>      modeEC μ (-Complex.I * ω) xI (planeEmbed V) = e) ∧</code>
+<code>    ((κ : ℂ) * modeJC μ xI vI = -q ∧ modeEH μ ω xI vI = e) ∧</code>
+<code>    ((fun p : ElectricMode × ℝ =&gt; (κ * circulation μ p.1, electricEnergy μ ω p.1))</code>
+<code>      (electricD u, -y) = (-q, e))</code></pre></div>
+<div class="card" id="c-clocks_from_e6"><h4><code>clocks_from_e6</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: GENERAL · every J &gt; 0, e, a: e + a = 2e gives a = e and one clock product · <code>particle-patterns/ParticlePatterns/AntiParityDecide.lean</code>, line 182 (patterns root, local only, not public)</p><pre class="src"><code>theorem clocks_from_e6 {J e a : ℝ} (hJ : 0 &lt; J) (balance : e+a = 2*e)</code>
+<code>    {ω k ω&#x27; k&#x27; : ℂ} (p : clockEnergy J ω k e) (q : clockEnergy J ω&#x27; k&#x27; a) :</code>
+<code>    a = e ∧ ω*k = ((e/J : ℝ) : ℂ) ∧ ω&#x27;*k&#x27; = ω*k</code></pre></div>
+<div class="card" id="c-signed_total_allows_pair_absence"><h4><code>signed_total_allows_pair_absence</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · class: SPECIFIC · two modes with readings +1 and −1: an instance of kept_totals_allow_absence · <code>collapse/collapse-from-observation/CollapseFromObservation/TotalsKept.lean</code>, line 288 (patterns root, local only, not public)</p><pre class="src"><code>theorem signed_total_allows_pair_absence :</code>
+<code>    weightedTotal (n := 2) ![1, -1] ![1, 1] = weightedTotal (n := 2) ![1, -1] ![0, 0]</code></pre></div>
+<div class="card" id="c-kept_totals_allow_absence"><h4><code>kept_totals_allow_absence</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH, CHECKED</span> · class: called (held elsewhere) · object-collapse OC-2: every n, every readings q and every wave b with Σ q_j|b_j|² = 0 · <a class="wc" href="../general-batch-1/codex_draft/GeneralBatch1.lean"><code>general-batch-1/codex_draft/GeneralBatch1.lean</code></a>, line 245 (a checked draft in the index repository, proved in scratch, not frozen)</p><pre class="src"><code>theorem kept_totals_allow_absence {n : ℕ} (q : Fin n → ℝ) (b : Fin n → ℂ)</code>
+<code>    (hZero : ∑ j, q j * Complex.normSq (b j) = 0) :</code>
+<code>    CollapseFromObservation.TotalsKept.weightedTotal q b =</code>
+<code>      CollapseFromObservation.TotalsKept.weightedTotal q 0</code></pre></div>
+<h3 id="cg-311">Point 3.11 · The family</h3>
+<div class="card" id="c-lepton_ratio"><h4><code>lepton_ratio</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED, PUBLIC</span> · class: ARITHMETIC on source numbers (its relation IMPORT) · arithmetic on three listed rest energies; the relation it evaluates is IMPORT; nothing rests on it · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Numerics.lean#L302"><code>Patterns/Finite/Numerics.lean</code>, line 302</a></p><pre class="src"><code>theorem lepton_ratio :</code>
+<code>    (0.66666446335 : ℝ) &lt; ((mE + mMu + mTau : ℚ) : ℝ) /</code>
+<code>      (Real.sqrt (mE : ℝ) + Real.sqrt (mMu : ℝ) + Real.sqrt (mTau : ℝ))^2 ∧</code>
+<code>    ((mE + mMu + mTau : ℚ) : ℝ) /</code>
+<code>      (Real.sqrt (mE : ℝ) + Real.sqrt (mMu : ℝ) + Real.sqrt (mTau : ℝ))^2 &lt; 0.66666446345</code></pre></div>
+</section>
+<p class="small">Working page of the index repository, first pass, built Sunday 6 December 2026. Sources: <code>docs/particle-electron/SPEC.md</code> and the files it names. Lean roots of the cited proofs: the public repository <code>particle-reconstruction-lean-proofs</code> (v1.2.0), the local patterns root, and the checked drafts of other documents in the index repository.</p>
+</main>
+</body>
+</html>

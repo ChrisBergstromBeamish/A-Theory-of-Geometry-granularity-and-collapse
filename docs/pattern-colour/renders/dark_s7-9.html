@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Pattern in the Colour Space (K_C)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --plus:#2f5d8a; --zero:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --plus:#8db6dd; --zero:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --plus:#8db6dd; --zero:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{overflow-x:auto}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.pl{background:var(--fixed-bg);color:var(--fixed);border:1px dashed var(--fixed)}
+.pill.sc{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.pb{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.small{font-size:14.5px;color:var(--ink2)}
+.quote{font-style:italic}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:7%}
+#s5-table th:nth-child(2){width:33%}
+#s5-table th:nth-child(3){width:20%}
+#s5-table code{font-size:12px}
+/* the author's approved prose, carried word for word */
+.approved{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:16px 20px;margin:12px 0 18px}
+.approved .src-lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 8px}
+.approved h4{color:var(--accent)}
+.lmark{font:700 10.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--open);background:var(--open-bg);border:1px solid var(--open);border-radius:3px;padding:1px 4px;margin-left:3px;text-decoration:none;vertical-align:2px}
+.repl{border-bottom:2px dotted var(--open)}
+.lflag{background:var(--open-bg);border-radius:2px}
+.approved .m,.m{font-family:"Cambria Math","STIX Two Math",Cambria,Georgia,serif;white-space:nowrap}
+.approved .eq.m{white-space:normal}
+.approved details{margin:4px 0 12px;font-size:15.5px}
+.approved summary{cursor:pointer;color:var(--accent);font:600 13.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.approved table{font-size:14px}
+.toy{background:var(--surface);border:2px dashed var(--open);border-radius:6px;padding:14px 18px;margin:14px 0}
+.toy .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+.inst{background:var(--surface);border:2px dashed var(--rp);border-radius:6px;padding:14px 18px;margin:14px 0}
+.inst .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--rp);margin:0 0 6px}
+.sv-cell{fill:var(--plane);stroke:var(--plane-line);stroke-width:1}
+.sv-empty{fill:none;stroke:var(--plane-line);stroke-width:1.2;stroke-dasharray:4 3}
+.sv-nr{fill:var(--plane-line)}
+.sv-w{fill:var(--accent);opacity:.75}
+.sv-q{fill:var(--minus);opacity:.75}
+.sv-g{fill:var(--fixed);opacity:.85}
+.sv-x{fill:var(--muted);opacity:.85}
+.sv-imp{fill:var(--open)}
+@keyframes cyc3{0%,30%{opacity:1}36%,94%{opacity:0}100%{opacity:1}}
+.ph{opacity:0;animation:cyc3 9s infinite}
+.ph1{animation-delay:0s}.ph2{animation-delay:-6s}.ph3{animation-delay:-3s}
+@media (prefers-reduced-motion: reduce){.ph{animation:none;opacity:0}.ph2{opacity:1}}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:0 0 14px}
+.formula .row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;padding:6px 0}
+.formula .row+.row{border-top:1px dashed var(--line)}
+.formula .flab{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.formula .feq{font:19px/1.5 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 12px;font-size:15.5px;color:var(--ink2)}
+dl.key dt{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;color:var(--ink)}
+dl.key dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+.pillo{display:inline-block;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;margin-bottom:4px;color:var(--open);background:var(--open-bg)}
+td.c{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:17px;white-space:nowrap}
+ul.gaps{padding-left:20px;margin:0}
+ul.gaps li{margin:0 0 12px}
+/* drawing classes (the carried pictures, as the summary draws them) */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.8}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.55;fill:none}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-zero{stroke:var(--zero)}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-zero{fill:var(--zero)} .f-acc{fill:var(--accent)}
+.env{stroke-width:2.4;fill:none}
+.env-d{stroke-width:1.5;fill:none;stroke-dasharray:4 4;opacity:.6}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.o35{opacity:.35}
+.mk path{stroke:none}
+.ribbon{stroke:var(--muted);stroke-width:.9;fill:none;opacity:.35}
+.loop{stroke:var(--muted);stroke-width:1.3;fill:none;opacity:.75}
+.rung{stroke:var(--muted);stroke-width:1;opacity:.28}
+.tick{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.mbar{fill:var(--plane);stroke:var(--plane-line);stroke-width:1}
+/* drawing classes (the new pictures) */
+.sv-axis{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.sv-cone{fill:var(--accent-soft);stroke:none}
+.sv-edge{stroke:var(--accent);stroke-width:2.4}
+.sv-dot{fill:var(--accent)}
+.sv-dot2{fill:var(--minus)}
+.sv-dotz{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.sv-grey{fill:var(--plane-line)}
+.sv-greyline{stroke:var(--plane-line);stroke-width:1.4;stroke-dasharray:4 4}
+.sv-bar{fill:var(--accent);opacity:.85}
+.sv-bar2{fill:var(--minus);opacity:.85}
+.sv-base{stroke:var(--ink2);stroke-width:1.2}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-mut{fill:var(--muted)}
+.sv-b{font-weight:700}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .formula .row{grid-template-columns:1fr;gap:2px}
+  td.c{white-space:normal}
+}
+</style>
+</head>
+<body>
+<main>
+<h3 id="s7-9">7.9 The published page's codes, scope, obligations, method and tests</h3>
+<div class="approved" id="ap-codes">
+<p class="src-lab">The published page's codes of the inventory (V) · approved prose, carried word for word (source lines 45 to 50)</p>
+<div class="wrap"><table>
+<tr><th>Code</th><th>Meaning on this space</th></tr>
+<tr><td>W</td><td><b>No measurement on this space.</b> The whole or particle entry has no calibrated colour instrument, <span class="m">R<sub>C</sub></span> number, uncertainty or colour balance in the evidence. A singlet designation, where made, is <b>IMPORT</b> from the classification. Colour preparation values fixed: <b>0</b>.</td></tr>
+<tr><td>Q</td><td><b>No measurement on this space.</b> The quark or antiquark label refers to a share interpreted inside a whole. Fundamental or conjugate colour is <b>IMPORT</b>. No individual red, green or blue value, signed action, instrument uncertainty or colour balance is supplied. Colour preparation values fixed: <b>0</b>.</td></tr>
+<tr><td>G</td><td><b>No measurement on this space.</b> The gluon entry has one property in the extract, G021K, with five spin analyses (“Spin 1, not 0”) and no summary value. The adjoint assignment is <b>IMPORT</b>. No individual exchange colour, signed action, uncertainty or colour balance is supplied. Colour preparation values fixed: <b>0</b>.</td></tr>
+<tr><td>X</td><td>Joint listing without a particle row. No colour measurement. A count of particle preparation values does not apply.</td></tr>
+</table></div>
+</div>
+
+<div class="approved" id="ap-obligations">
+<p class="src-lab">The published page's scope and obligations (its §1) · approved prose, carried word for word (source lines 776 to 787)</p>
+<h4>1. Scope</h4>
+<p>The question is which existing particles have measured colour readings, which waves match them, which readings the Form allows that no existing particle shows (L), and how many independent colour constants those observations fix. The internal experiment uses the marked closed circle at fixed external support. The experimental comparisons retain their own beams, targets, clocks, instruments and selections.</p>
+<div class="wrap"><table>
+<tr><th>Exact obligation</th><th>Proof that it follows</th><th>One closing relationship</th><th>State</th></tr>
+<tr><td><b>col-O1.</b> For every frozen row with a measured colour action and bound, exhibit an allowed wave within the bound or demonstrate the lack of a witness.</td><td><span class="lflag">CC-P04 states “<span class="m">R<sub>C</sub>(h) = J<sub>C</sub>[s<sub>C</sub>(h)]</span> in action units, with marked reflection as candidate physical reversal.” <b>UNTRACED</b>, I-col §3.</span><a class="lmark" href="#L3">L3</a> An experimentally identified <span class="m">h</span> with that reading defines an interval. The claimed placement entails a preimage in <span class="m">𝒮</span>. An empty preimage would identify the exact failed placement. Extending this entailment to a spin, rate or unmeasured share label fails at the reading’s type.</td><td>On the successful-placement domain, <span class="m">∀i ∈ D<sub>whole</sub>, R(𝒮) ∩ [a<sub>i</sub>−δ<sub>i</sub>,a<sub>i</sub>+δ<sub>i</sub>] ≠ ∅</span>. An empty intersection is the alarm branch.</td><td><b>Closed on the empty direct-reading domain.</b></td></tr>
+<tr><td><b>col-O2.</b> Give the physical admission image, its coverage of measured values and its remaining readings to the extent constructed.</td><td>II-granularity defines “<span class="m">𝒜<sub>a</sub> = {w ∈ 𝒲<sub>a</sub> | G<sub>a</sub>(w)}</span>”. It is the definition of admission in the Granularity object as that agreed document writes it, the admission question of GE §17 and DY §9 (reference (i) of the register); its physical content is the comparison <span class="m">G<sub>a</sub></span>, which is not constructed on this space. A claimed realized colour value needs a witness in that image. A claim to enumerate available readings also entails giving its set difference. This entails existence of an admitted representative for each observed interval. It imposes no admission demand on every mathematical representative in the fibre.</td><td><span class="m">P ⊆ R(𝒜<sub>C</sub>)</span>, with explicit <span class="m">R(𝒜<sub>C</sub>) ∖ P</span>.</td><td><b>Open.</b> Empty <span class="m">P</span> settles inclusion. <span class="lflag">The explicit physical image stops at <span class="m">G<sub>C</sub></span>.</span><a class="lmark" href="#L1">L1</a></td></tr>
+<tr><td><b>col-O3.</b> For every constant give its measured inverse or its surviving family and fixing measurement.</td><td>The author asks for “a test to make sure they're fully numerically defined”, <span class="repl"><b>HINT</b>, 29 November 2026.</span><a class="lmark" href="#L10">L10</a> The operative claim is this document’s numerical-definition test. I-col gives the three forward measurements under “Constants and independent anchors”. Equal anchor data define an equivalence class of constants. Full physical fixing requires a single identified triple with separate tests. Otherwise the count owes the surviving directions. The rank and global positive families are <b>DERIVED</b> in N.</td><td><span class="m">F<sup>−1</sup>(eligible anchor data)</span> is exhibited, with each of its <span class="m">N−r</span> free directions and a fixing observation, or a tested unique inverse at full rank.</td><td><b>Closed as a test.</b> <span class="m">N−r = 3</span>, with all three families and measurements given.</td></tr>
+<tr><td><b>col-O4.</b> In every identification, keep observations for fixing separate from observations for testing.</td><td>The evidence contract states “A read-back of the same value supplies no independent identification.” <b>DERIVED</b> as logic on an inverse’s image: if <span class="m">c = F<sup>−1</sup>(a)</span>, then <span class="m">F(c) = a</span> by construction. That equality has no independent outcome with which to test the identification. This document claims separate tests in N5, and a test whose outcome is fixed by construction cannot fail, so the disjointness is owed by that claim.</td><td><span class="m">𝒪<sub>anchor</sub> ∩ 𝒪<sub>test</sub> = ∅</span> in each calculation.</td><td><b>Closed.</b> Physical anchor set <span class="m">∅</span>. Scored physical holdout set <span class="m">∅</span>. Prospective independent tests are named in N5.</td></tr>
+</table></div>
+<p><b>Obligations that we are not required to follow.</b> The group representation, a prescribed quantum action step, exact reproduction of classified constituent labels, membership of an available reading in a conventional multiplet, eight physical exchanges, short-distance running and a rising separation potential each require comparison-theory premises listed in Appendix C. The local loop action and closed balances entail none of these demands. Stating a measured count would require the observations carrying it. Deriving that count before reporting it would be an additional demand with no entailment. Re-deriving the physical selections CC-P01–P04 here would repeat the question assigned to their premise entries. The results using them are explicitly conditional on those IDs.</p>
+</div>
+
+<div class="approved" id="ap-method">
+<p class="src-lab">The published page's method (its §2) · approved prose, carried word for word (source lines 789 to 793)</p>
+<h4>2. Method</h4>
+<p>Work backward from a particle placement to an instrument reading, its units and a tagged wave. Check the source columns and the experimental reductions. Then calculate forward from the signed return through the spectrum, directional energies, reading range and complete-packet test. Finally compare eligible anchor equations with the independent constants. Each step has a finite endpoint in V, P, M, A, N or L.</p>
+<p>The only two-copy operation used here compares matched loops at registered times. The free example uses no exchange. The work readout uses a prescribed drive and accounts for its work on the wave. The tagged proton experiment keeps its original probe and external detector. A resolved component is compared only after the whole has been prepared.</p>
+</div>
+
+<div class="approved" id="ap-tests">
+<p class="src-lab">The published page's completion tests (its §7) · approved prose, carried word for word (source lines 855 to 866)</p>
+<h4>7. Definition of completeness and completion tests</h4>
+<div class="wrap"><table>
+<tr><th>Test</th><th>Result</th></tr>
+<tr><td>Account for every frozen row and test the wider range</td><td><b>Pass.</b> 110 source rows including Q123, 109 particle rows, 1,170 wider rows.</td></tr>
+<tr><td>Check every ratio series, S009T line and S027 measurement line</td><td><b>Pass for coverage.</b> 45 series, 1,400 points, 9 lifetime entries, 218 search entries. Original denominator procedures stop at the named primary extracts.</td></tr>
+<tr><td>Reconstruct both directional endpoints and test a forbidden endpoint</td><td><b>Pass conditional on CC-P01/P02.</b> Constructive inverse on <span class="m">e ≥ ν|j|</span>. The explicit negative directional energy rejects the trial outside it.</td></tr>
+<tr><td>Distinguish cancelled reading, cancelled wave and phase at fixed reading</td><td><b>Pass.</b> Occupied zero has energy <span class="m">1/2</span> in the fixture. Complete cancellation has energy zero. The registered phase test changes its overlap at fixed individual readings.</td></tr>
+<tr><td>Obtain three physical share labels from the spectrum</td><td><b>Fail</b> for that identification from the spectrum: no distinguished three-valued share readout follows from it. The explicit <span class="m">k</span>-line family preserves the tested whole reading for every <span class="m">k ≥ 1</span>.</td></tr>
+<tr><td>Give the complete admitted set</td><td><span class="lflag"><b>Stopped at the physical <span class="m">G<sub>C</sub></span>.</b></span><a class="lmark" href="#L1">L1</a> Empty observed support closes only the placement test.</td></tr>
+<tr><td>Separate physical numerical fixing from example reproduction</td><td><b>Pass.</b> The program reproduced the four fixtures and ranks <span class="m">0</span> and <span class="m">3</span> for available and prospective anchors respectively. Physical numerical definition is <b>not numerically defined</b>, <span class="m">0/3</span>.</td></tr>
+<tr><td>Evaluate a physical detector exclusion for a specified loop reading</td><td><b>Not evaluated.</b> Exposure coefficients and the zero-crossing fixture are calculated. The required produced populations and detector responses are identified in Appendix D.</td></tr>
+</table></div>
+</div>
+
+
+
+</main></body></html>

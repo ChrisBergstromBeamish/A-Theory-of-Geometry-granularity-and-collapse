@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The pattern in the electric charge space (pattern-charge, first pass)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#77756f;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#c9d2db;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf;
+  --plus:#2f5d8a; --minus:#b0412e; --zero:#6f6d67; --owed:#8a5a12;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+    --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a; --owed:#e6b86a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+  --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a; --owed:#e6b86a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+p{margin:0 0 14px}
+.art-top{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.art-index{font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin:0 0 10px}
+.art-title{font-size:27px;line-height:1.25;margin:0 0 14px;font-weight:700}
+.sub{color:var(--ink2);margin:0 0 22px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--open);background:var(--open-bg);border-radius:6px;padding:8px 12px;margin:0 0 22px}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:18px 22px 12px;font-size:17px;margin:0 0 14px}
+.claim p{margin:0 0 10px}
+ol.arg{margin:0 0 10px;padding-left:24px}
+ol.arg li{margin:0 0 8px}
+.m{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.scope{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:14px 0 6px;font-size:15px;color:var(--ink2)}
+dl.scope dt{font:600 12.5px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+dl.scope dd{margin:0}
+nav.art-toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px;font-size:15.5px;margin:28px 0 34px}
+nav.art-toc ol{margin:6px 0 0;padding-left:22px}
+nav.art-toc li{margin:2px 0}
+h2.art-h{display:block;font:700 25px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;color:var(--ink);border-top:3px solid var(--accent);padding-top:16px;margin:60px 0 6px}
+h2.art-h .sn{color:var(--accent);margin-right:10px}
+.art-lb{font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+h3{font:600 16.5px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:22px 0 8px;color:var(--ink)}
+.pt{display:grid;grid-template-columns:50px 1fr;gap:4px 12px;margin:0 0 16px}
+.pt .k{font:700 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent)}
+.pt h3{margin:0 0 4px}
+.pt p{margin:0 0 8px}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px 8px;margin:0 0 20px}
+.blk>h3{margin:0 0 10px;font-size:17px}
+.blk>h3 .k{color:var(--accent);margin-right:8px}
+.lbl{font-size:15px;color:var(--ink2);margin:0 0 10px}
+.label{font:600 11.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 5px;white-space:nowrap}
+.owed{color:var(--owed);font-weight:600}
+h2.dep{font:700 22px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;color:var(--ink);display:block;margin:34px 0 6px;border-top:3px solid var(--minus);padding-top:14px}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 16px 4px;margin:0 0 14px}
+.e>h3{margin:0 0 8px;font-size:16.5px}
+.e>h3 .k{color:var(--minus);margin-right:8px}
+dl.e5{display:grid;grid-template-columns:170px 1fr;gap:6px 14px;margin:0 0 8px;font-size:15.5px}
+dl.e5 dt{font:600 12.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted)}
+dl.e5 dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:0 0 18px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:600 12px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+.wrap{overflow-x:auto}
+.io{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;margin:0 0 10px;font-size:15.5px}
+.io>dt{font:600 12.5px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.io>dd{margin:0;min-width:0}
+ol.pc{font:14px/1.55 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px 10px 38px;margin:4px 0 14px;overflow-x:auto}
+ol.pc li{margin:0 0 3px}
+code{font:13.5px ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;overflow-wrap:anywhere}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px 6px;min-width:0;margin:0 0 16px}
+.card h3{margin:0 0 6px;overflow-wrap:anywhere;font:600 14.5px/1.4 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+.card .gl{font-size:14.5px;color:var(--ink2);margin:0 0 6px}
+.card .cp{margin:0 0 8px;font-size:14.5px;overflow-wrap:anywhere}
+pre.src{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 6px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font:12.5px/1.45 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+ul.plain{padding-left:20px;margin:0 0 14px}
+ul.plain li{margin:0 0 8px}
+ol.steps{padding-left:28px;margin:0 0 14px}
+ol.steps li{margin:0 0 8px}
+p.obj{font-style:italic;margin:0 0 4px}
+.ans{margin:0 0 16px;font-size:15.5px}
+.pill{display:inline-block;font:600 11.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.pill.fixed{color:var(--fixed);background:var(--fixed-bg)}
+.pill.open{color:var(--open);background:var(--open-bg)}
+.note{font-size:15px;color:var(--ink2)}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+/* drawing classes */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:11.5px;opacity:.85}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1;fill:none}
+.ink{stroke:var(--ink);fill:none;stroke-width:1.4}
+.thin{stroke:var(--ink);fill:none;stroke-width:1}
+.dash{stroke:var(--owed);fill:none;stroke-width:1.6;stroke-dasharray:6 5}
+.box{fill:var(--surface);stroke:var(--ink2);stroke-width:1.2}
+.boxo{fill:var(--open-bg);stroke:var(--owed);stroke-width:1.4;stroke-dasharray:6 4}
+.boxc{fill:var(--bg);stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3}
+.wp{fill:var(--plus);fill-opacity:.16;stroke:var(--plus);stroke-width:1.4}
+.wm{fill:var(--minus);fill-opacity:.16;stroke:var(--minus);stroke-width:1.4}
+.wr{fill:var(--accent);fill-opacity:.10;stroke:var(--accent);stroke-width:1.8}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-acc{fill:var(--accent)} .f-ink{fill:var(--ink)} .f-owed{fill:var(--owed)}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-acc{stroke:var(--accent)}
+.arr{stroke:var(--accent);stroke-width:2.4;fill:none;stroke-linecap:round}
+.arrp{stroke:var(--plus);stroke-width:2.4;fill:none;stroke-linecap:round}
+.arrm{stroke:var(--minus);stroke-width:2.4;fill:none;stroke-linecap:round}
+.arrk{stroke:var(--ink);stroke-width:2.6;fill:none;stroke-linecap:round}
+.band{fill:var(--fixed);fill-opacity:.14;stroke:var(--fixed);stroke-width:1;stroke-dasharray:4 3}
+.dot{fill:var(--accent)}
+.hollow{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.still{display:none}
+.tl{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.lt{stroke:var(--fixed);stroke-width:2.2;fill:none;stroke-dasharray:3 4}
+.lvl{stroke:var(--accent);stroke-width:1.6;fill:none}
+.f-zero{fill:var(--zero)} .f-none{fill:var(--line)} .f-fixed{fill:var(--fixed)}
+.carried{background:var(--bg);border:1px dashed var(--plane-line);border-left:4px solid var(--fixed);border-radius:6px;padding:10px 16px 4px;margin:6px 0 18px;font-size:15.5px}
+.carried>.from{font:600 11.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--fixed);margin:0 0 8px}
+.carried table{font-size:14px}
+.carried details{margin:0 0 10px}
+.disp{text-align:center;margin:8px 0 12px}
+.deadlink{color:var(--ink2)}
+.stmt{background:var(--plane);border-radius:4px;padding:8px 12px;margin:6px 0 10px}
+.cnt{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion: reduce){ .anim{display:none} .still{display:inline} }
+@media (max-width:640px){
+  .art-title{font-size:23px}
+  dl.scope,dl.e5,.io{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main>
+
+
+<p class="art-top">Part VII · the patterns · <code>pattern-charge</code></p>
+<p class="art-index">Index entry: <b>The pattern in the electric charge space (K<sub>Q</sub>).</b></p>
+<h1 class="art-title" id="title">The Pattern in the Electric Charge Space (K<sub>Q</sub>): Every Charge Reading of the 2026 Particle Census Passes the Space's Test, With No Alarm, and on the Standing-Wave Axiom Each Has a Wave; Most Passing Cells Rest on the Listing's Assignments; the Listed Wholes Sit Only at the Steps −2 to +2, Every Larger Step Having a Wave and No Listed Particle; the Listed Thirds Fail the Whole Test and Pass Only as Parts of a Whole; and the Census Fixes No Constant</h1>
+<p class="sub">This page sets every electric charge that the Particle Data Group's 2026 database lists, 1,196 rows in all (the census), against the charges the electric space allows, and says what each passing value rests on, what the pattern leaves open, and what no row reads. The test of one reading and the space's image are cited from <a href="../space-charge/space-charge.html"><code>space-charge</code></a>; the census statement over every space is cited from <code>pattern-overview</code> 3.2. Each result is carried at the strength of the place that carries it.</p>
+<p class="state" id="state">Working document, first pass, Sunday 6 December 2026. Built from the specification (<a href="SPEC.md">SPEC.md</a>, its technical part), the census files, the Lean on file and the published page "The pattern of the electric charge space" (v2.10.0), whose prose the author approved and which is carried here word for word where it carries over, each passage marked. Nothing is derived new, and no proof of any kind is written: the author holds every proof until every article of the index is built (6 December 2026). No review of this page and no edit round yet.</p>
+
+<div class="claim" id="claim">
+<p><b>The claim</b> (in words; not load bearing). Every electric charge in the census passes the electric space's test: a whole charge passes exactly when it is a whole number of steps, a window exactly when it holds a whole step, and a share of a whole always. Of the 1,196 rows, 1,195 carry a charge, and every one of them passes; no row raises an alarm; one row, f₀(2330), gives no charge. On the standing-wave axiom each passing value has a wave: a whole step is the charge of a wave that returns after one trip round its turn, and a share is the charge of a part inside such a wave. What the passing values rest on is said plainly: 8 are observations on the particle's own tag, 247 are read through the daughters of a decay on the axiom that every collapse keeps the total charge, 25 are carried from a partner row, 901 are the listing's own assignments, 2 are search hypotheses, and 12 are parts that every value passes. The whole particles sit at the five steps −2, −1, 0, +1, +2 and nowhere else; every larger step has a wave and no listed particle, and lithium nuclei, observed at +3, lie outside the listing. The twelve quark rows carry thirds, which fail the whole test and pass as parts; where each space's wave makes its own trips, a third alone has no wave, so a separated third is never produced and its true signal in every search is zero. The listed charges are opposite on every particle–antiparticle pair found without using charge; the two exceptions are the listing's own flags on μ⁻ and τ⁻, which their explicitly listed partners resolve. The census fixes none of the space's constants, because every listed charge is a ratio to the proton's.</p>
+<p><b>Exactly</b> (load bearing):</p>
+<ol class="arg">
+<li><a href="#p3-2">3.2</a> (cited; general) For every q ∈ ℚ: Admitted(whole q) ⟺ ∃m ∈ ℤ, q = m ⟺ the return multiplier at q is 1; and for every family of trip routes whose one trip has phase 2πq: Admitted(whole q) ⟺ the wave exists. With P5 (q = κ<sub>Q</sub>J<sub>Q</sub>, a definition) and the step relation Δ = κ<sub>Q</sub>s, s = ħ: on the standing-wave axiom every wave that makes its own trips has charge in Δℤ (<code>space-charge</code> 3.8).</li>
+<li><a href="#p3-3">3.3</a> (general) For all lo, hi, u ∈ ℚ: Admitted(band [lo, hi]) ⟺ ∃m ∈ ℤ ∩ [lo, hi]; Admitted(|q| &lt; u) ⟺ ∃m ∈ ℤ, |m| &lt; u; ⌈lo⌉ = ⌊hi⌋ = m ⟹ m is the only step in the band; 0 &lt; u ≤ 1 ⟹ 0 is the only step under u.</li>
+<li><a href="#p3-4">3.4</a> (cited; general) For every q ∈ ℚ: Admitted(share q); every share window with lo ≤ hi is admitted; and for every reading J and action budget I with |J| ≤ I, every share j with |j| + |J − j| ≤ I is the share of a part in a wave with readings (J, I) (<code>space-charge</code> 3.10).</li>
+<li><a href="#p3-5">3.5</a> (cited; the census statement of <code>pattern-overview</code> 3.2 at the electric space) For every census row r: a certificate of admission gives every reading of r Admitted; Alarm ⟺ not every reading Admitted; the same on the readings observed on the row's own tag. Instances (constraints, read at their labels): in every census edition, 1,196 rows give 1,195 admitted cells, 0 alarms and 1 with no reading; the 1,195 rest on 8 · 247 · 25 · 901 · 2 · 12 (own tag · through daughters · attribution · assignment · search hypothesis · part with no test; editions 2 to 5).</li>
+<li><a href="#p3-6">3.6</a> (general) For every occupied set P ⊆ ℤ: ΔP ⊆ Δℤ, the image, and the steps left are Δ(ℤ ∖ P), each with a wave that returns. Instance P = K = {−2, …, 2} (the census's whole charges): the steps left are {mΔ : |m| ≥ 3}.</li>
+<li><a href="#p3-7">3.7</a> For every pair found by entry and Monte Carlo number, never by charge, Q<sub>a</sub> + Q<sub>ā</sub> = 0 is tested: 663 of the 665 cases pass; a row flagged as its own partner needs q = −q, so q = 0, and the two such rows at −1 (μ⁻, τ⁻) are alarms on the listing's flag (IMPORT), while their explicit partner rows pass; for every two integer steps whose sum is bounded by u ≤ 1 in step units, the sum is 0. The reversal gives −q at equal energy (<code>space-charge</code> 3.5); a whole fixed by the reversal has charge 0.</li>
+<li><a href="#p3-8">3.8</a> For every finite family of preparations, every exposure and every response: zero true rate everywhere ⟹ the expected detected signal s<sub>det</sub> = Σ<sub>k</sub> 𝒳<sub>k</sub> ∫ r<sub>k</sub> a<sub>k</sub> ε<sub>k</sub> dy = 0. On the axiom with each space's wave making its own trips (D-SPACE), P5 and the step relation: every charge off Δℤ has zero true production for every production measure and zero detected signal for every search, every preparation and every response. A whole of any step |m| ≥ 3 has a wave and no rate from its charge alone.</li>
+<li><a href="#p3-9">3.9</a> (cited) Every listed charge is m<sub>i</sub>Δ/(m<sub>p</sub>Δ) = m<sub>i</sub>/m<sub>p</sub>: its row in the logarithmic register of the space's five constants is zero, so the census fixes no constant (<code>space-charge</code> 3.11).</li>
+</ol>
+<p>The class of every statement: every rational reading, every window, every row of the census and of any population, every occupied set of steps, every pair, every finite family of searches; no reading, row or search is singled out. The census rows enter only as instances of the general statements, read as constraints at their own labels. No region named by L enters any hypothesis: there is no difference between inside and outside L.</p>
+<p><b>In plain words</b> (not load bearing). The electric space allows whole charges in equal steps, and fractions only as parts of a whole. Every particle the 2026 database lists has a charge the space allows; most of those charges are the database's own assignments rather than measurements, and the page says which are which. The whole particles use only five steps; the larger steps are allowed and empty in the list. A lone fraction of a step cannot exist if each space's wave must close on its own, so a search for one finds no real signal, and the searches on file are read at their own numbers of events. Nothing in the census tells us the size of the space.</p>
+</div>
+
+<dl class="scope" id="header">
+<dt>Requires</dt><dd>The standing-wave axiom (AXIOM, the author's yes of 2 December 2026); DEF Q-1 (P5, q = κ<sub>Q</sub>J<sub>Q</sub>; QD2, the unit e = q<sub>p</sub>); A3 item 5 (the totals of the readings are kept in every collapse); OC-1 (census edition 5); <a href="../space-charge/space-charge.html#p3-5"><code>space-charge</code> 3.5</a>, <a href="../space-charge/space-charge.html#p3-8">3.8</a>, <a href="../space-charge/space-charge.html#p3-9">3.9</a>, <a href="../space-charge/space-charge.html#p3-10">3.10</a>, <a href="../space-charge/space-charge.html#p3-11">3.11</a>; <code>pattern-overview</code> 3.2 (the census statement over every space).</dd>
+<dt>Already proved</dt><dd>Called, never restated: the general electric tests of the census Lean (Lean root, not public; one independent review with its disposition); <code>empty_signal</code>, <code>q_ratio_rank</code>, <code>signed_shares</code>, <code>share_realization</code>, <code>whole_turn_charge</code> (public, release v1.2.0); <code>turnImage_proof</code> and the page proofs of the earlier electric page (Lean root; proved, review pending). Statuses in <a href="#s5">Section 5</a>.</dd>
+<dt>Proves here</dt><dd>Nothing new: every proof waits for the batch after every article is built. One statement of the checked draft of 4 December 2026 carries a clause that no placed theorem carries: <code>fractionalSignal</code> (3.8, the zero true rate and zero signal off Δℤ on D-SPACE); it waits for that batch, with the draft's other general statements, under the minimum-chain audit (<a href="#s5">Section 5</a>).</dd>
+<dt>Exports</dt><dd>The census verdict on the electric space (1,195 · 0 · 1 in every edition, with its bases); the occupied set K = {−2, −1, 0, +1, +2}; the steps left, {mΔ : |m| ≥ 3}; the pair verdict (663 of 665); the zero signal of a separated fraction on D-SPACE (held here for the pattern series).</dd>
+<dt>Gate report</dt><dd>New proofs, general: N = 0; specific: S = 0; worked examples W = 0; toy calculations T = 0 (the two yields of the published page leave the document on the default of the author's decision P1, Section 7.8). The census certificates are instances by observation, constraints by the author's word, not new proofs.</dd>
+</dl>
+
+<nav class="art-toc" aria-label="Contents">
+<b>Contents</b>
+<ol start="0">
+<li><a href="#against">Exactly where this goes against established physics</a></li>
+<li><a href="#s1">Introduction, with pictures</a></li>
+<li><a href="#s2">The points, in prose</a></li>
+<li><a href="#s3">The mathematics of each point</a></li>
+<li><a href="#s4">The Lean proof chain</a></li>
+<li><a href="#s5">The Lean proofs: links, status, gaps and plans</a></li>
+<li><a href="#s6">Definitions</a></li>
+<li><a href="#s7">Everything else: the derivation in outline, what is not yet understood, premises and laws, the published page's other parts</a></li>
+</ol>
+<p>Appendices: <a href="#appxA">A. Objections, each with the place that answers it</a> · <a href="#appxB">B. What is shown and what is not yet shown</a></p>
+</nav>
+
+
+<h2 class="dep" id="against">Exactly where this goes against established physics</h2>
+<p class="lbl">Each block is written as a bridge, then an extension: the established premise in its own terms and its domain, what agrees and on which carrier, then what the mathematics here adds, at full strength. Agreement is never a result here; where the two part, the burden is on the established premise, and the observation that would decide is named.</p>
+
+<div class="e" id="E1">
+<h3><span class="k">E1</span>Whole charges through assigned representations</h3>
+<dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> In the Standard Model, charge comes in whole units through the representations and hypercharges assigned to each family (in the convention Q = T₃ + Y/2), and each quark's third is fixed by its assignment.</dd>
+<dt>2. This document says</dt><dd>Bridge: every charge the census gives passes the electric test, 1,195 of 1,195, and on the listing's own assignments the representation premise gives the same values. Extension: on the standing-wave axiom every wave that makes its own trips, of every family, has q ∈ Δℤ with one step Δ = κ<sub>Q</sub>ħ, and no representation enters (<a href="#p3-2">3.2</a>; <code>space-charge</code> 3.8). The electric Form does not fix the thirds: every share passes (<a href="#p3-4">3.4</a>). The listed thirds are assignments that the electric Form does not select; on file only the additive premise H-ADD with the exhaustion of the Δ family selects them (<code>quark-attributes</code>, UNTRACED and IMPORT there).</dd>
+<dt>3. Our mathematics</dt><dd>3.2 (the whole test is the lattice, for every rational reading), 3.4 (every share passes), 3.6 (every step of Δℤ has a wave).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>Whole steps follow for every wave that makes its own trips, with no assignment; so the premise that whole units need the assignments is not needed for the listed wholes. Agreement on the 901 assigned cells is no result: the listing writes its assignments on the same lattice, so an assigned cell could not have raised an alarm (<a href="#p2-3">2.3</a>).</dd>
+<dt>5. What would decide</dt><dd>The signed moment ⟨J[g<sub>k</sub>]⟩ = −J<sub>k</sub>/2 of a part, read on a tagged whole (none on file, n5); a confirmed separated fractional whole, which would select the joint domain D-JOINT (n1; the searches on file are read at their own numbers of events in <a href="#p2-8">2.8</a>).</dd>
+</dl></div>
+
+<div class="e" id="E2">
+<h3><span class="k">E2</span>The antiparticle's charge from the CPT pairing</h3>
+<dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> An antiparticle carries the opposite charge, by the CPT theorem; the census carries this pairing on its flagged cells and on 25 rows it makes itself as conjugates.</dd>
+<dt>2. This document says</dt><dd>Bridge: on every pair found by entry and Monte Carlo number, never by charge, the listed charges are opposite: 663 of 665 cases, the two others being the listing's own self flags on μ⁻ and τ⁻, which their explicitly listed partners resolve (<a href="#p2-6">2.6</a>). Extension: the reversal of the electric wave gives −q at equal energy for every whole, and a whole fixed by it has charge 0 (<a href="#p3-7">3.7</a>; <code>space-charge</code> 3.5). Which wave a tagged antiparticle prepares is not yet understood (n2): the antiparticle as the reversed wave (AS-P11) is UNTRACED.</dd>
+<dt>3. Our mathematics</dt><dd>3.7 (pairs, self flags, sums bounded under one step, the reversal).</dd>
+<dt>4. Why the burden is on the premise</dt><dd>No result here rests on the CPT theorem: the pair test reads the listed charges after the pairing is made, and the 25 census-made rows are kept apart as attributions. Agreement on charge is no result: the reversal here and the CPT operation part on parity (census section S4).</dd>
+<dt>5. What would decide</dt><dd>A relative-parity reading on one fermion–antifermion system (not on file). The three pairs with charge observed on both signs (μ⁻ and μ⁺, ν<sub>e</sub> and ν̄<sub>e</sub>, p and p̄) bound the sum of the two steps.</dd>
+</dl></div>
+
+<div class="e" id="E3">
+<h3><span class="k">E3</span>General relativity with Maxwell's equations: the balance of a charge-changing event</h3>
+<dl class="e5">
+<dt>1. The premise</dt><dd><span class="label">IMPORT</span> In general relativity with Maxwell's equations charge is kept locally (∇<sub>μ</sub>J<sup>μ</sup> = 0): the balance of a charge-changing event is carried by a current through every surface around it and by changes of the electromagnetic quantities that move at the speed of light. (Comparison side only; no formula of general relativity is a premise here.)</dd>
+<dt>2. This document says</dt><dd>Bridge: both keep the total charge of every complete event, and the 247 cells read through a decay's daughters use exactly that total. Extension: A3 item 5 keeps the totals of the readings in every collapse, and A3.4 has every change act at once (<code>gr-doc5-at-once</code>, reviewed); no statement here has a propagation time or a current between places, and the daughter reading needs only the totals.</dd>
+<dt>3. Our mathematics</dt><dd>2.3 and 3.5 (the daughter cells on A3 item 5); none of 3.1 to 3.9 has a propagation time.</dd>
+<dt>4. Why the burden is on the premise</dt><dd>No result here uses a current or a change that moves at C; the totals are all that the census reading of a parent's charge needs.</dd>
+<dt>5. What would decide</dt><dd>None named yet for charge.</dd>
+</dl></div>
+
+<p class="note"><b>Not touched.</b> General relativity's step that merges the frames' different values into one boundary for every frame: no census row gives the readings of more than one frame. The Einstein–Maxwell premise that the electric part of the source is set by q is <code>space-charge</code>'s block E1; no census row reads the electric wave's energy (<a href="#p2-10">2.10</a>).</p>
+
+
+<h2 class="art-h" id="s1"><span class="sn">1</span>Introduction, with pictures</h2>
+<p class="art-lb">Not load bearing</p>
+
+<p>The electric space K<sub>Q</sub> is the internal space whose standing waves carry electric charge (<a href="../space-charge/space-charge.html"><code>space-charge</code></a>). That page says which charges the space allows. This page asks the observed particles. The author (30 November 2026): "make sure the rest of the observed particles (all particles in the SM + all particles found in particle accelerators fit the pattern)". The population is the census: every particle row of the Particle Data Group's 2026 database, 1,196 rows, read in five label editions. Each row's charge is set against the space's test. A row is a constraint, read at its own label; it is never an anchor here, because the census fixes no constant (<a href="#p2-9">2.9</a>). The author (27 November 2026): "The observations above can be one of two things. 1. Constraints used to help us choose geomery, or 2. observations that can be used as anchors to fully numerically define the geometry."</p>
+<p>Four pictures carry the page. Figure C shows where the census's charges sit, and which whole steps are empty. Figure D shows what the passing values rest on. Figure E shows the particle–antiparticle pairs. Figure F sets the searches for fractional and for larger charges against the whole steps.</p>
+
+<figure id="figC">
+<p class="figtitle">Figure C · Where the census's charges sit</p>
+<svg viewBox="0 0 680 330" role="img" aria-labelledby="figC-t figC-d">
+<title id="figC-t">Figure C · The electric cells of census edition 5 by listed charge</title>
+<desc id="figC-d">Bars over the whole steps −2 to +2 give the census cells at each whole charge: -2: 26, -1: 282, 0: 567, +1: 282, +2: 26. Four outlined thin bars between them mark the twelve thirds, three cells each. Open circles at −4, −3, +3 and +4 mark whole steps that have a wave and no census cell; a diamond at +3 marks lithium nuclei, observed outside the listing.</desc>
+<line class="grid" x1="40" y1="200.0" x2="640" y2="200.0" opacity=".5"/>
+<line class="grid" x1="40" y1="150.0" x2="640" y2="150.0" opacity=".5"/>
+<line class="grid" x1="40" y1="100.0" x2="640" y2="100.0" opacity=".5"/>
+<line class="grid" x1="40" y1="50.0" x2="640" y2="50.0" opacity=".5"/>
+<line class="ink" x1="40" y1="250" x2="640" y2="250"/>
+<rect class="f-minus" x="185.0" y="240.8" width="30" height="9.2" rx="2"><title>-2: 26 cells (26 listed rows, 0 census-made conjugates, 0 search entries)</title></rect>
+<text class="t-l" x="200.0" y="234.8" text-anchor="middle">26</text>
+<rect class="f-minus" x="255.0" y="150.5" width="30" height="99.5" rx="2"><title>-1: 282 cells (259 listed rows, 23 census-made conjugates, 0 search entries)</title></rect>
+<text class="t-l" x="270.0" y="144.5" text-anchor="middle">282</text>
+<rect class="f-zero" x="325.0" y="50.0" width="30" height="200.0" rx="2"><title>0: 567 cells (563 listed rows, 2 census-made conjugates, 2 search entries)</title></rect>
+<text class="t-l" x="340.0" y="44.0" text-anchor="middle">567</text>
+<rect class="f-plus" x="395.0" y="150.5" width="30" height="99.5" rx="2"><title>+1: 282 cells (282 listed rows, 0 census-made conjugates, 0 search entries)</title></rect>
+<text class="t-l" x="410.0" y="144.5" text-anchor="middle">282</text>
+<rect class="f-plus" x="465.0" y="240.8" width="30" height="9.2" rx="2"><title>+2: 26 cells (26 listed rows, 0 census-made conjugates, 0 search entries)</title></rect>
+<text class="t-l" x="480.0" y="234.8" text-anchor="middle">26</text>
+<rect x="288.3" y="240" width="10" height="10" rx="1" fill="none" stroke="var(--minus)" stroke-width="2"><title>-2/3: 3 cells (parts, read as shares)</title></rect>
+<text class="t-s" x="293.3" y="236" text-anchor="middle">3</text>
+<rect x="311.7" y="240" width="10" height="10" rx="1" fill="none" stroke="var(--minus)" stroke-width="2"><title>-1/3: 3 cells (parts, read as shares)</title></rect>
+<text class="t-s" x="316.7" y="236" text-anchor="middle">3</text>
+<rect x="358.3" y="240" width="10" height="10" rx="1" fill="none" stroke="var(--plus)" stroke-width="2"><title>1/3: 3 cells (parts, read as shares)</title></rect>
+<text class="t-s" x="363.3" y="236" text-anchor="middle">3</text>
+<rect x="381.7" y="240" width="10" height="10" rx="1" fill="none" stroke="var(--plus)" stroke-width="2"><title>2/3: 3 cells (parts, read as shares)</title></rect>
+<text class="t-s" x="386.7" y="236" text-anchor="middle">3</text>
+<circle class="hollow" cx="60.0" cy="250" r="5"><title>-4: a wave exists (3.6); no census cell</title></circle>
+<circle class="hollow" cx="130.0" cy="250" r="5"><title>-3: a wave exists (3.6); no census cell</title></circle>
+<circle class="hollow" cx="550.0" cy="250" r="5"><title>+3: a wave exists (3.6); no census cell</title></circle>
+<circle class="hollow" cx="620.0" cy="250" r="5"><title>+4: a wave exists (3.6); no census cell</title></circle>
+<path class="f-acc" d="M 543.0 224 l 7 -9 l 7 9 l -7 9 z" opacity=".9"><title>+3: lithium nuclei, observed (AMS), outside the listing</title></path>
+<text class="t-s" x="550.0" y="208" text-anchor="middle">Li, observed</text>
+<text class="t-s" x="95.0" y="236" text-anchor="middle">|m| ≥ 3: a wave, no cell</text>
+<g class="t-s" text-anchor="middle"><text x="60.0" y="270">−4</text><text x="130.0" y="270">−3</text><text x="200.0" y="270">−2</text><text x="270.0" y="270">−1</text><text x="340.0" y="270">0</text><text x="410.0" y="270">+1</text><text x="480.0" y="270">+2</text><text x="550.0" y="270">+3</text><text x="620.0" y="270">+4</text></g>
+<text class="t-l" x="340" y="294" text-anchor="middle">listed charge, in units of the proton's charge (whole steps m; thirds between)</text>
+</svg>
+<figcaption><b>What it shows.</b> The 1,195 electric cells of census edition 5 that carry a charge, by listed charge. Filled bars are whole charges: 26 at −2, 282 at −1, 567 at 0, 282 at +1 and 26 at +2 (1,183 in all: 1,156 listed rows that are neither quarks nor search entries, 25 conjugates the census makes itself, 2 search entries). The small outlined bars are the twelve quark rows, three at each of −2/3, −1/3, +1/3 and +2/3, read as parts. The open circles at −4, −3, +3 and +4 stand for every whole step with |m| ≥ 3: each has a wave (<a href="#p3-6">3.6</a>) and no census cell. The diamond marks lithium nuclei, observed at +3 outside the listing. <b>What it does not show.</b> Why the listed wholes stop at ±2 (not yet understood, n3), or which of the bars are measured: Figure D says that. Tallied by the build program from the census file. It adds no claim: it is 2.4 and 2.5 drawn. (This is the earlier electric page's Figure C, moved here and rebuilt on the census.)</figcaption>
+</figure>
+
+<figure id="figD">
+<p class="figtitle">Figure D · What each passing value rests on</p>
+<svg viewBox="0 0 680 250" role="img" aria-labelledby="figD-t figD-d">
+<title id="figD-t">Figure D · The 1,196 electric cells by what each rests on</title>
+<desc id="figD-d">One bar of 1,196 cells split by basis: 8 on the row's own tag; 247 through a decay's daughters (A3 item 5); 25 attributions; 901 assignments of the listing; 2 search hypotheses; 12 parts, with no test; 1 no charge given.</desc>
+<rect class="f-fixed" x="40.00" y="60" width="4.01" height="36"><title>on the row's own tag: 8 cells</title></rect>
+<rect class="f-plus" x="44.01" y="60" width="123.91" height="36"><title>through a decay's daughters (A3 item 5): 247 cells</title></rect>
+<rect class="f-owed" x="167.93" y="60" width="12.54" height="36"><title>attributions: 25 cells</title></rect>
+<rect class="f-zero" x="180.47" y="60" width="452.01" height="36"><title>assignments of the listing: 901 cells</title></rect>
+<rect class="f-minus" x="632.47" y="60" width="1.00" height="36"><title>search hypotheses: 2 cells</title></rect>
+<rect class="f-ink" x="633.48" y="60" width="6.02" height="36"><title>parts, with no test: 12 cells</title></rect>
+<rect class="f-none" x="639.50" y="60" width="0.80" height="36"><title>no charge given: 1 cells</title></rect>
+<rect x="40" y="60" width="600" height="36" fill="none" stroke="var(--ink2)" stroke-width="1"/>
+<rect class="f-fixed" x="40" y="116" width="14" height="14" stroke="var(--ink2)" stroke-width=".6"/>
+<text class="t-l" x="62" y="128"><tspan font-weight="600">8</tspan> · on the row's own tag</text>
+<rect class="f-plus" x="360" y="116" width="14" height="14" stroke="var(--ink2)" stroke-width=".6"/>
+<text class="t-l" x="382" y="128"><tspan font-weight="600">247</tspan> · through a decay's daughters (A3 item 5)</text>
+<rect class="f-owed" x="40" y="146" width="14" height="14" stroke="var(--ink2)" stroke-width=".6"/>
+<text class="t-l" x="62" y="158"><tspan font-weight="600">25</tspan> · attributions</text>
+<rect class="f-zero" x="360" y="146" width="14" height="14" stroke="var(--ink2)" stroke-width=".6"/>
+<text class="t-l" x="382" y="158"><tspan font-weight="600">901</tspan> · assignments of the listing</text>
+<rect class="f-minus" x="40" y="176" width="14" height="14" stroke="var(--ink2)" stroke-width=".6"/>
+<text class="t-l" x="62" y="188"><tspan font-weight="600">2</tspan> · search hypotheses</text>
+<rect class="f-ink" x="360" y="176" width="14" height="14" stroke="var(--ink2)" stroke-width=".6"/>
+<text class="t-l" x="382" y="188"><tspan font-weight="600">12</tspan> · parts, with no test</text>
+<rect class="f-none" x="40" y="206" width="14" height="14" stroke="var(--ink2)" stroke-width=".6"/>
+<text class="t-l" x="62" y="218"><tspan font-weight="600">1</tspan> · no charge given</text>
+<text class="t-s" x="40" y="40">census edition 5 (the electric labels are those of editions 2 to 5)</text>
+</svg>
+<figcaption><b>What it shows.</b> The 1,196 electric cells as one bar, split by what each rests on: an observation on the row's own tag; an observation read through a decay's daughters, which rests on A3 item 5 (the totals are kept in every collapse) and on the daughters' own listed charges; an attribution from a partner row; an assignment of the listing; a search hypothesis; a part, which every value passes; and the one row with no charge. <b>What it does not show.</b> Which assignments a future measurement would confirm. An assigned cell "is a statement about an assignment, never about an observation" (the census README). It adds no claim: it is 2.3 drawn.</figcaption>
+</figure>
+
+<figure id="figE">
+<p class="figtitle">Figure E · Particle and antiparticle, mirrored across zero</p>
+<svg viewBox="0 0 680 300" role="img" aria-labelledby="figE-t figE-d">
+<title id="figE-t">Figure E · The 665 cases of the pair table, mirrored across zero</title>
+<desc id="figE-d">Each particle–antiparticle pair is drawn as an arc joining minus its charge to plus its charge: |q| = 0: 211 pairs; |q| = 1/3: 3 pairs; |q| = 2/3: 3 pairs; |q| = 1: 280 pairs; |q| = 2: 26 pairs. The 138 self-flagged rows at zero sit at zero; the two self-flagged rows at −1 (μ⁻, τ⁻) are drawn in the alarm colour, each joined by a dashed arc to its explicitly listed partner at +1.</desc>
+<line class="ink" x1="60" y1="220" x2="620" y2="220"/>
+<line class="thin" x1="100.0" y1="215" x2="100.0" y2="225"/>
+<line class="thin" x1="220.0" y1="215" x2="220.0" y2="225"/>
+<line class="thin" x1="340.0" y1="215" x2="340.0" y2="225"/>
+<line class="thin" x1="460.0" y1="215" x2="460.0" y2="225"/>
+<line class="thin" x1="580.0" y1="215" x2="580.0" y2="225"/>
+<text class="t-l" x="340" y="34" text-anchor="middle">particle–antiparticle pairs by |q|: 0: 211 · 1/3: 3 · 2/3: 3 · 1: 280 · 2: 26</text>
+<path class="ink" d="M 340.0 220 c -18 -28 18 -28 0 0"><title>|q| = 0: 211 pairs</title></path>
+<path class="ink" d="M 300.0 220 A 40.0 24.0 0 0 1 380.0 220"><title>|q| = 1/3: 3 pairs</title></path>
+<circle class="dot" cx="300.0" cy="220" r="3"/>
+<circle class="dot" cx="380.0" cy="220" r="3"/>
+<path class="ink" d="M 260.0 220 A 80.0 48.0 0 0 1 420.0 220"><title>|q| = 2/3: 3 pairs</title></path>
+<circle class="dot" cx="260.0" cy="220" r="3"/>
+<circle class="dot" cx="420.0" cy="220" r="3"/>
+<path class="ink" d="M 220.0 220 A 120.0 72.0 0 0 1 460.0 220"><title>|q| = 1: 280 pairs</title></path>
+<text class="t-l" x="340" y="142.0" text-anchor="middle">280 at |q| = 1</text>
+<circle class="dot" cx="220.0" cy="220" r="3"/>
+<circle class="dot" cx="460.0" cy="220" r="3"/>
+<path class="ink" d="M 100.0 220 A 240.0 144.0 0 0 1 580.0 220"><title>|q| = 2: 26 pairs</title></path>
+<text class="t-l" x="340" y="70.0" text-anchor="middle">26 at |q| = 2</text>
+<circle class="dot" cx="100.0" cy="220" r="3"/>
+<circle class="dot" cx="580.0" cy="220" r="3"/>
+<circle cx="220.0" cy="246" r="5" fill="var(--minus)"><title>μ⁻ and τ⁻: listed with the self flag at −1 (alarm on the flag)</title></circle>
+<path class="dash" d="M 220.0 246 Q 340 290 460.0 246"/>
+<circle cx="460.0" cy="246" r="5" fill="var(--plus)"><title>μ⁺ and τ⁺: their explicit partners at +1</title></circle>
+<text class="t-s" x="220.0" y="270" text-anchor="middle">μ⁻, τ⁻ (self flag)</text>
+<text class="t-s" x="460.0" y="270" text-anchor="middle">μ⁺, τ⁺ (explicit rows)</text>
+<text class="t-s" x="340.0" y="240" text-anchor="middle">138 self-flagged at 0</text>
+<g class="t-s" text-anchor="middle"><text x="100.0" y="294">−2</text><text x="220.0" y="294">−1</text><text x="340.0" y="294">0</text><text x="460.0" y="294">+1</text><text x="580.0" y="294">+2</text></g>
+</svg>
+<figcaption><b>What it shows.</b> The census pair table: 523 particle–antiparticle pairs, found by entry and Monte Carlo number and never by charge, each an arc from −|q| to +|q| (211 at |q| = 0, 3 at 1/3, 3 at 2/3, 280 at 1, 26 at 2); 138 rows the listing flags as their own partner, all at 0; and the two rows the listing flags as their own partner at −1, μ⁻ and τ⁻, beside their explicitly listed partners μ⁺ and τ⁺ at +1. <b>What it does not show.</b> Which wave a tagged antiparticle prepares (n2). It adds no claim: it is 2.6 drawn.</figcaption>
+</figure>
+
+<figure id="figF">
+<p class="figtitle">Figure F · The searches, against the whole steps</p>
+<svg viewBox="0 0 680 340" role="img" aria-labelledby="figF-t figF-d">
+<title id="figF-t">Figure F · Search windows and numbers of events against the whole steps of charge</title>
+<desc id="figF-d">A horizontal axis of the size of a charge, in units of the proton's charge, from 0 to beyond 3, with the whole steps 0, 1, 2 and 3 drawn as vertical lines. Rows: CMS 2013 at one third and two thirds, zero events; OPAL 1995 at two thirds and four thirds, zero; DAMPE 2022 at two thirds, zero; Lee 2002, the residual band from 0.15 to 0.85, zero drops; Halyo 2000 at one third, one drop; Basile 1991 at one third, one event on each of two lines; LaRue 1977 to 1981 at one third, one to four events per line; Ghosh 1992 at four, five, seven and eight thirds, events printed 0, 2, 0, 6; Clark 1981 at two; Kinoshita 1982 from three upwards.</desc>
+<g class="t-s">
+<line class="lvl" x1="200" y1="34" x2="200" y2="284" stroke-dasharray="4 4"/>
+<line class="lvl" x1="330" y1="34" x2="330" y2="284" stroke-dasharray="4 4"/>
+<line class="lvl" x1="460" y1="34" x2="460" y2="284" stroke-dasharray="4 4"/>
+<line class="lvl" x1="590" y1="34" x2="590" y2="284" stroke-dasharray="4 4"/>
+<text x="200" y="26" text-anchor="middle">step 0</text><text x="330" y="26" text-anchor="middle">step 1</text><text x="460" y="26" text-anchor="middle">step 2</text><text x="590" y="26" text-anchor="middle">step 3 (Li, observed)</text>
+<text x="8" y="54">CMS, Chatrchyan 2013</text>
+<rect class="hollow" x="239.3" y="46" width="8" height="8"/><rect class="hollow" x="282.7" y="46" width="8" height="8"/><text x="296" y="54">0</text>
+<text x="8" y="78">OPAL, Akers 1995</text>
+<rect class="hollow" x="282.7" y="70" width="8" height="8"/><rect class="hollow" x="369.3" y="70" width="8" height="8"/><text x="383" y="78">0</text>
+<text x="8" y="102">DAMPE, Alemanno 2022</text>
+<rect class="hollow" x="282.7" y="94" width="8" height="8"/><text x="296" y="102">0</text>
+<text x="8" y="126">Lee 2002 (drops)</text>
+<rect x="219.5" y="118" width="91" height="8" fill="none" stroke="var(--accent)" stroke-width="1.6"/><text x="316" y="126">0 drops of 1.7 × 10⁷</text>
+<text x="8" y="150">Halyo 2000 (drops)</text>
+<circle cx="243.3" cy="146" r="4.5" fill="var(--owed)"/><text x="252" y="150">1 (not confirmed by Lee 2002)</text>
+<text x="8" y="174">Basile 1991</text>
+<circle cx="243.3" cy="170" r="4.5" fill="var(--owed)"/><text x="252" y="174">1 and 1 (two lines)</text>
+<text x="8" y="198">LaRue 1977 to 1981</text>
+<circle cx="243.3" cy="194" r="4.5" fill="var(--owed)"/><text x="252" y="198">1 to 4 per line (Phillips 1988: a magnetic effect)</text>
+<text x="8" y="222">Ghosh 1992 (emulsion)</text>
+<rect class="hollow" x="369.3" y="214" width="8" height="8"/><circle cx="416.7" cy="218" r="4.5" fill="var(--owed)"/><rect class="hollow" x="499.3" y="214" width="8" height="8"/><circle cx="546.7" cy="218" r="4.5" fill="var(--owed)"/>
+<text x="373" y="236" text-anchor="middle">0</text><text x="417" y="236" text-anchor="middle">2</text><text x="503" y="236" text-anchor="middle">0</text><text x="547" y="236" text-anchor="middle">6</text>
+<text x="8" y="256">Clark 1981 (++ leptons)</text>
+<rect class="hollow" x="456" y="248" width="8" height="8"/>
+<text x="8" y="278">Kinoshita 1982 (plastic)</text>
+<path class="arr" d="M 590 274 L 650 274"/><path class="arr" d="M 644 269 L 650 274 L 644 279"/><text x="600" y="268">3 to 180</text>
+<line class="ink" x1="200" y1="292" x2="660" y2="292"/>
+<text x="200" y="308" text-anchor="middle">0</text><text x="243.3" y="308" text-anchor="middle">1/3</text><text x="286.7" y="308" text-anchor="middle">2/3</text><text x="330" y="308" text-anchor="middle">1</text><text x="373.3" y="308" text-anchor="middle">4/3</text><text x="416.7" y="308" text-anchor="middle">5/3</text><text x="460" y="308" text-anchor="middle">2</text><text x="503.3" y="308" text-anchor="middle">7/3</text><text x="546.7" y="308" text-anchor="middle">8/3</text><text x="590" y="308" text-anchor="middle">3</text>
+<text class="t-l" x="430" y="330" text-anchor="middle">size of the charge searched, in units of the proton's charge</text>
+</g>
+</svg>
+<figcaption><b>What it shows.</b> Where the searches on file looked, against the whole steps. Hollow squares are windows with zero events; filled circles are windows whose listing prints a nonzero number of events; the band is Lee 2002's residual window, "between 0.15 e and 0.85 e" in its own words. The S027 listing (2026 edition, no summary value) prints nonzero events in nine entries: Ghosh 1992, Basile 1991 (two lines), Halyo 2000, LaRue 1981 (two), LaRue 1979 and LaRue 1977 (two). Every number of events stands at its own reduction (IMPORT). <b>What it does not show.</b> Whether any nonzero number of events is a separated fractional whole: that is each search's own reduction. On D-SPACE the true rate of a separated fraction is zero whatever the numbers of events (<a href="#p3-8">3.8</a>); a confirmed separated fraction would select D-JOINT (n1). Ghosh 1992's note assigns its events differently (2 at 5/3 and 4 at 7/3); which the listing means is not settled on file. The Kinoshita and Clark rows are drawn from the published page's passages. It adds no claim: it is 2.8 drawn.</figcaption>
+</figure>
+
+<h3 id="s1-carried">The published page's opening, carried word for word</h3>
+<p class="note">The author approved the prose of the internal-space pages (1 December 2026). The author (1 December 2026): "The prose there is perfect." The passages below are the published page's abstract, its table <i>The pattern of this space</i> and its three summaries, copied by program (only the typesetting of the mathematics changes). They speak of the frozen list of 109 rows, which the census of 1,196 rows has since replaced, and some of their sentences are out of date: each is listed in <a href="#p7-7">7.7</a> with what holds today, and none is changed.</p>
+<div class="carried">
+<p class="from">Published page, v2.10.0 · the abstract</p>
+<p><b>Abstract.</b> The 97 whole-particle rows in the frozen list occupy five listed charge positions, from <span class="m">−2</span> through <span class="m">+2</span> in units of the proton charge. The twelve quark and antiquark rows carry four fractional assignments. The electric interval gives an exact explanation of why these are different mathematical questions. Turning a whole wave and its momentum through <span class="m">2π</span> gives action <span class="m">2πJ<sub>Q</sub></span>. On the physical closing premise CU-P11, complete electric waves have integer charge in units of <span class="m">κs<sub>*</sub></span>. A component of one such wave can carry any real share within its action budget. The particle evidence tests relative charges, neutrality and event sums. Its eligible absolute-calibration rank is <b>zero of five</b>. A measured primitive increment fixes precisely one combination, <span class="m">κs<sub>*</sub></span>. The primary transit series needed for that numerical determination is absent from the frozen evidence.</p>
+</div>
+<div class="carried">
+<p class="from">Published page, v2.10.0 · The pattern of this space</p>
+<div class="wrap"><table class="carried-t"><thead><tr><th>Question</th><th>Result</th></tr></thead><tbody><tr><td>What the existing particles show</td><td>The frozen whole-particle charge column contains 3 entries at <span class="m">−2</span>, 22 at <span class="m">−1</span>, 44 at 0, 25 at <span class="m">+1</span> and 3 at <span class="m">+2</span>. Experiments behind these entries measure different things, including a neutron beam displacement, charged tracks, frequencies, molecular neutrality and the signs of daughters at a vertex.</td></tr><tr><td>The pattern</td><td>Every frozen whole-particle entry lies in <span class="m">{−2,−1,0,1,2}</span>. Every identifiable particle–antiparticle pair in the table has opposite listed charges. The twelve quark rows are assignments of <span class="m">±1/3,±2/3</span>. No instrument in the packet resolves those signed electric modes inside a tagged whole.</td></tr><tr><td>The standing waves that give it</td><td>Both senses of a circular standing wave give opposite signs. A linearly oscillating standing wave has positive energy and zero charge. The signed whole-turn comparison gives every sector <span class="m">m ∈ ℤ</span> on CU-P11. The Geometry also gives explicit thirds inside a returning whole.</td></tr><tr><td>What the particles fix</td><td>A sufficiently tight charge bound can pick out one integer sector on a registered common lattice. A charge-balanced channel can fix the parent’s sector from independently identified daughters. Charge ratios leave the absolute spacing undetermined.</td></tr><tr><td>The numerical test</td><td><b>Not numerically defined</b> from eligible anchors in this packet. <span class="m">N = 5, r = 0, N−r = 5</span>. The primary spacing equation has rank one. The published SI conversion is separately available as <b>evaluated, IMPORT</b>.</td></tr><tr><td>What is not yet understood</td><td>What physically selects the signed action-phase return, which internal preparation belongs to each independently tagged whole, and how to register its internal ruler, clock, stored energy and signed action against measurements.</td></tr></tbody></table></div>
+</div>
+<div class="carried">
+<p class="from">Published page, v2.10.0 · §8, the three summaries</p>
+<p><b>For a child.</b> A standing wave can turn one way, turn the other way, or move along a line. That gives it a positive, negative or zero charge reading. In the particle list the whole objects have five charge positions. The wave calculation allows more. Small parts of one wave can carry thirds even when the whole adds to one. The measurements compare charges very accurately, but they do not tell us the size of the internal interval. <span class="deadlink">See the math</span></p>
+<p><b>For a physics teacher.</b> The fixed-end interval gives discrete frequencies and continuous signed circulation. Comparing the action phase after one complete rotation gives integer charge on the physical closing premise. Relative-charge bounds and daughter signs select particular sectors. They leave the dimensions of the wave undetermined. An absolute elementary increment would determine <span class="m">κs<sub>*</sub></span>. A separately measured internal frequency, ruler and owned energy would distinguish geometries with the same charge pattern. <span class="deadlink">See the math</span></p>
+<p><b>For a theoretical physicist.</b> The rotation moment is <span class="m">J<sub>Q</sub> = Σ<sub>n</sub>ϵ(X<sub>n</sub>,P<sub>n</sub>)</span>, with orbit action <span class="m">2πJ<sub>Q</sub></span>. The conditional complete image is <span class="m">κs<sub>*</sub>ℤ</span>. At fixed <span class="m">I,J<sub>Q</sub></span>, a resolved component has precisely the interval (3). In the frozen whole-particle catalogue the occupied image is <span class="m">Δ{−2,−1,0,1,2}</span>. Normalized sector observables annihilate all five constant directions after allowing the unmeasured preparations to vary. <b>The lattice, its witnesses and the bounded share interval are conditionally constructed on their named premises. The numerical verdict for the supplied particle evidence is <span class="m">r = 0</span> of <span class="m">N = 5</span>.</b> <span class="deadlink">See the math</span> · <span class="deadlink">Rank and exact degeneracy</span></p>
+</div>
+
+
+<h2 class="art-h" id="s2"><span class="sn">2</span>The points, in prose</h2>
+<p class="art-lb">Not load bearing · point 2.k is 3.k, 4.k and 5.k</p>
+
+<div class="pt" id="p2-1"><div class="k">2.1</div><div>
+<h3>The census is the observed population, read as constraints</h3>
+<p>The population is every particle row of the Particle Data Group's 2026 database: 1,196 rows, one of them an entry with no particle row and 25 of them conjugates that the census makes itself where the database lists only one sign. The census has five label editions; each labels every value as an observation on the row's own tag, an observation through a named premise, an attribution, an assignment of the listing, or a search hypothesis. The electric labels are the same in editions 2 to 5 (compared column by column by program); edition 1 had 253 of today's observations still as assignments. Edition 5 is the one read here (OC-1); the Lean exists for editions 1 to 3. Each row is a constraint at its own label, never an anchor, on the author's word (1 December 2026, item 3 of the six he answered "yes to all 6 questions above."): census rows as constraints. The frozen list of 109 rows and the wider list of 1,170 rows of the published page stay with that page.</p>
+</div></div>
+
+<div class="pt" id="p2-2"><div class="k">2.2</div><div>
+<h3>The test of one reading</h3>
+<p>A reading of a row on the electric space is one of four kinds, each in units of the proton's charge. A whole charge passes exactly when it is a whole number of steps; on the standing-wave axiom that is exactly when a wave with that charge returns after one trip round its turn. A window [lo, hi] passes exactly when it holds a whole step; a window narrower than one step, with no whole number strictly inside it but one, picks out that step alone. A limit |q| &lt; u passes exactly when some whole step lies under it; a limit of at most one step picks out step 0 alone. A share, the charge of a part inside a whole, always passes: every share occurs inside some whole wave. Which test a row receives follows the listing's family flag: a quark row is read as a share, every other row as a whole (IMPORT).</p>
+</div></div>
+
+<div class="pt" id="p2-3"><div class="k">2.3</div><div>
+<h3>The result: every charge passes, and what each passing value rests on</h3>
+<p>In every edition, 1,195 cells pass, none raises an alarm, and one, f₀(2330), carries no charge. Said plainly, what the 1,195 rest on (editions 2 to 5): 8 are observations on the row's own tag (e⁺, γ, μ⁺, n, ν<sub>e</sub>, ν̄<sub>e</sub>, p, p̄); 247 are observations through the daughters of a decay, which rest on A3 item 5 (the totals of the readings are kept in every collapse) and on the daughters' own listed charges, and being whole numbers they cannot fail the test apart from those labels; 25 are attributions, carried from a partner row; 901 are assignments of the listing, each "a statement about an assignment, never about an observation" (the census README); 2 are search hypotheses; and 12 are parts, which every value passes, so they carry no test. Most passing cells rest on the listing's assignments, and the listing writes its assignments on the same lattice, so an assigned cell could not have raised an alarm. Agreement there is no result.</p>
+</div></div>
+
+<div class="pt" id="p2-4"><div class="k">2.4</div><div>
+<h3>Five occupied whole steps; every larger step has a wave</h3>
+<p>The whole charges of the census sit at the five steps −2, −1, 0, +1 and +2, and nowhere else (Figure C). The whole steps no listed particle has are exactly those of size 3 or more, and each of them has a wave: a wave that returns after one trip and carries exactly that step. Outside the listing, lithium nuclei at +3 are observed. Why the listed wholes stop at ±2 is not yet understood (n3).</p>
+<div class="carried">
+<p class="from">Published page, v2.10.0 · P, "Wholes" and "Range"; L, "What the pattern leaves"</p>
+<p><b>Wholes.</b> Let <span class="m">K = {−2,−1,0,1,2}</span>. Among the 97 frozen whole-particle rows, <span class="m">{Q<sub>i</sub>} = K</span>, with no exception. Among the 1,158 wider rows after removing the twelve named quark and antiquark rows, the image is also exactly <span class="m">K</span>. The second statement concerns the wider <b>listing</b>, including its provisional entries. The evidence-bearing whole-charge positions reach both endpoints. For example, the identified <span class="m">Λ<sub>c</sub><sup>+</sup>K<sup>−</sup>π<sup>+</sup>π<sup>+</sup></span> channel has total <span class="m">+2</span>, and <span class="m">Λ̄<sub>c</sub><sup>−</sup>π<sup>−</sup></span> has total <span class="m">−2</span>, conditional on the daughter charges and OPL-0240. For those two channels the supplied evidence gives no continuous bound on departure from 2. Their charge determination is by signed particle identification.</p>
+<p><b>Range.</b> The five whole positions describe the two specified tables. Outside that population, the agreed electric-charge publication names AMS lithium nuclei with charge <span class="m">+3e</span>, and STAR doubly charged helium and antihelium. The instruments read ionization along trajectories, with curvature and time of flight in the STAR identification. Thus there is already a measured whole outside the tabulated range when nuclei are included. <span class="deadlink">Published charge observations, CU-P01/P12</span></p>
+<div class="wrap"><table class="carried-t"><thead><tr><th>Readings for the closing document</th><th>Witness and dependence</th><th>Search or observation that bears on them</th></tr></thead><tbody><tr><td><b>Every complete electric sector <span class="m">mΔ</span> with <span class="m">|m| ≥ 3</span></b> is absent from both particle charge columns</td><td>On any <span class="m">n</span>, use a circle of sense <span class="m">sgn m</span> with <span class="m">r<sup>2</sup> = |m|s<sub>*</sub>/(μω<sub>n</sub>)</span>. Its energy is <span class="m">|m|s<sub>*</sub>ω<sub>n</sub></span>. Its charge depends only on <span class="m">κs<sub>*</sub></span> and <span class="m">m</span>.</td><td>S015EE, Kinoshita 1982, used highly ionizing tracks in plastic at 29 GeV for charge magnitudes 3–180 and a quoted rest-energy range below 14.5 GeV. S015DY/S015CH include searches with specified charges 3–8, and separate highly ionizing searches at 6, 10 and 17. S015XL includes a Drell–Yan long-lived pair model at magnitudes 2–7. These require the stated production, lifetime, kinematics and detector response. The lithium observation already fills <span class="m">+3e</span> outside the catalogues.</td></tr><tr><td>Larger magnitudes in incident cosmic matter</td><td>Same wave for every <span class="m">m</span>, including signs and magnitudes outside particular accelerator selections.</td><td>S015F includes Yock 1975’s <span class="m">|Q| &gt; 7</span> incoming-particle search and Saito 1990’s two candidates near charge 14. S015ION selected <span class="m">30 ≤ Z/β ≤ 100</span>, so velocity matters. S015FQ’s Adriani search assumed quark matter with <span class="m">Z = 1,…,8</span>. None supplies a production rate for a new whole from its electric charge alone.</td></tr><tr><td>The same <span class="m">m = ±2</span> on a <b>different kind</b> of whole</td><td>The doubly charged wave already occurs in the table. A heavy lepton identification would be an additional claim.</td><td>S025MDC/S025DB, Clark 1981, used 209 GeV muons. The <span class="m">++</span> branch assumed production in <span class="m">μ<sup>+</sup>n</span> and decay to two positive muons and a neutrino. The 1–9 GeV range at 90% assumes full weak coupling to the muon. The cross-section-times-branching result uses Fig. 2. It imposes no restriction on a doubly charged hadron or an unspecified wave.</td></tr><tr><td><b>Every noninteger total charge</b> on the unrestricted Form</td><td>Set <span class="m">r<sup>2</sup> = |q|/(κμω<sub>n</sub>)</span> and choose the sign. Its multiplier is <span class="m">e<sup>2πiq/Δ</sup></span>. It fails the complete signed-turn condition whenever <span class="m">q/Δ ∉ ℤ</span>.</td><td>S027C/D/FR, F and RHO test travelling or material candidates in particular fractional-charge windows. S015DY, S015F and S015CNM also cover selected small charges and bound-to-matter hypotheses. A freely travelling product, a net charge on a drop, and an internal mode have different detection conditions.</td></tr><tr><td><b>Every real component charge <span class="m">κj</span></b> in the interval (3), all real values if <span class="m">I</span> is free</td><td>Use two orthogonal circles and, if needed, a neutral line wave. Classified thirds are four specified component values. No individual Fourier share, including a third, has been measured on the tagged interval in this packet.</td><td>The relevant observation is the signed moment in M. A search for a free carrier has no acceptance for a component that stays in its whole merely by virtue of its fractional modal reading.</td></tr></tbody></table></div>
+<p>Thus the electric <b>whole</b> result for the closing table is</p>
+<p class="disp m">R(𝒜<sub>q</sub>)∖ΔK = {mκs<sub>*</sub>:m ∈ ℤ, |m| ≥ 3}.</p>
+<p>For the Form before admission, the corresponding set is <span class="m">ℝ∖ΔK</span> in charge units. If the comparison is specifically with the four classified share values, remove those four values from the share interval (3) after conversion to charge. The seven-space image on actual tagged preparations is the image of a <b>common preparation map</b>. Its individual projections cannot establish realizability of a new whole. <span class="deadlink">Joint-image calculation</span></p>
+</div>
+</div></div>
+
+<div class="pt" id="p2-5"><div class="k">2.5</div><div>
+<h3>The thirds pass only as parts</h3>
+<p>The twelve quark rows carry the four thirds ±1/3 and ±2/3. Each fails the whole test and passes as a share. Where each space's wave makes its own trips (the domain D-SPACE), a third alone has no wave; a whole made of parts passes exactly when its total is whole. No measurement on file reads a part's charge inside a tagged whole (n5). The top quark's observed window, 0.64 ± 0.08, holds +2/3 and a continuum of other shares, so it tests nothing on this space. The thirds themselves are assignments of the listing; the electric Form does not select them (E1).</p>
+<div class="carried">
+<p class="from">Published page, v2.10.0 · P, "Inside wholes"</p>
+<p><b>Inside wholes.</b> Exactly Q001, Q002, Q003, Q004, Q005 and Q007 and their antiparticles fall outside <span class="m">K</span> in each catalogue, with the signs in V. On those rows the classification predicate is</p>
+<p class="disp m">Q<sub>u,c,t</sub> = +2/3,  Q<sub>d,s,b</sub> = −1/3,  Q<sub>f̄</sub> = −Q<sub>f</sub> .</p>
+<p>It has twelve assigned instances and no exception. The observed top discriminator is within <span class="m">0.33</span> of its quoted combined standard uncertainty from <span class="m">2/3</span>. It measures a specific association of tracks. A second pertinent observable is the ratio of hadron production to muon-pair production. For example, the compilation gives <span class="m">1.32228±0.13060</span> in its error columns at <span class="m">1.00000</span> GeV, <code>EXCLSUM 19</code>. A rate ratio at a collision energy does not read a signed mode of one whole. Inferring charge squares or their multiplicity from it requires a production and detection equation. <span class="deadlink">Q007TQ</span> · <span class="deadlink">Compilation, line 448 and header</span></p>
+</div>
+</div></div>
+
+<div class="pt" id="p2-6"><div class="k">2.6</div><div>
+<h3>Particle and antiparticle</h3>
+<p>The census pairs every row with its partner by entry and Monte Carlo number, never by charge, and then reads the charges (Figure E). On 663 of the 665 cases the listed charges are opposite, or zero for a row that is its own partner. The two others are the listing's self flags on μ⁻ and τ⁻: a row that is its own partner needs q = −q, so q = 0, and these rows are listed at −1. The alarm rests on the flag (IMPORT); the explicitly listed rows μ⁺ and τ⁺ give the opposite charges, and those pairs pass. Three pairs have charge observed on both signs: μ⁻ and μ⁺, ν<sub>e</sub> and ν̄<sub>e</sub>, p and p̄. The precision comparisons on file bound the sum of the two steps of a pair, and a bound under one step fixes that sum at zero. The reversal of the electric wave gives −q at the same energy; which wave a tagged antiparticle prepares is not yet understood (n2).</p>
+<div class="carried">
+<p class="from">Published page, v2.10.0 · P, "Particle and antiparticle"</p>
+<p><b>Particle and antiparticle.</b> Every represented distinct pair obeys <span class="m">Q<sub>i</sub>+Q<sub>ī</sub> = 0</span> in the catalogue. There are 48 such pairs in the frozen table, six of them quark pairs. Beside them stand eight unpaired self-conjugate neutral rows and five rows without a distinct listed partner or a self-conjugate flag, so that <span class="m">2·48+8+5 = 109</span> numeric rows are accounted for. The five are <span class="m">K<sub>S</sub>,K<sub>L</sub>,P<sub>c</sub>(4312)<sup>+</sup>,Z<sub>c</sub>(3900)<sup>+</sup>,T<sub>cc</sub><sup>+</sup></span>. The wider counts are 500, 138 and 32 respectively. No tested pair fails. The extract labels <span class="m">μ<sup>−</sup></span> and <span class="m">τ<sup>−</sup></span> <code>S</code> despite explicitly supplying their opposite Monte Carlo numbers and antiparticles. Pairing the explicit rows resolves both cases without using charge to choose a partner. Quantitative opposition is measured at the pair-specific precisions in V. A classified conjunction supplies no experimental bound on a pair difference.</p>
+</div>
+</div></div>
+
+<div class="pt" id="p2-7"><div class="k">2.7</div><div>
+<h3>Neutral wholes</h3>
+<p>The neutron's charge window is far narrower than one step, and it picks out step 0. So do the photon's limit and the neutrinos' limit. These are the census's observations on the rows' own tags.</p>
+<div class="carried">
+<p class="from">Published page, v2.10.0 · P, "Relative precision", with its mathematics</p>
+<p><b>Relative precision.</b> For the neutron, zero lies inside Baumann’s interval <span class="m">[−1.5,0.7]×10<sup>−21</sup>e</span>. The value <span class="m">0</span> also lies inside the published muonium anomaly interval <span class="m">[−1.0,3.2]×10<sup>−9</sup></span>. The <span class="m">p,e<sup>−</sup></span> sum, the <span class="m">e<sup>+</sup>,e<sup>−</sup></span> sum, the <span class="m">p,p̄</span> sum and the photon have the distinct bounds and assumptions in V. No common uncertainty can be inferred for the other 97-row positions by copying any one bound. In particular, S066CHR has no six independent flavour-and-sign measurements at <span class="m">4×10<sup>−35</sup>e</span>.</p>
+<details class="carried-d"><summary>See the math</summary>
+<p>For the stated <span class="m"><sup>32</sup>S<sup>19</sup>F<sub>6</sub></span> composition, the numbers of protons and electrons are <span class="m">16+6(9) = 70</span> each. The neutron number is <span class="m">16+6(10) = 76</span>. On the additive molecular-response reduction,</p>
+<p class="disp m">Q<sub>mol</sub> = 70(q<sub>p</sub>+q<sub>e<sup>−</sup></sub>)+76q<sub>n</sub> .</p>
+<p>Writing <span class="m">B<sub>M</sub>,B<sub>n</sub></span> for simultaneous bounds on <span class="m">|Q<sub>mol</sub>|,|q<sub>n</sub>|</span> gives</p>
+<p class="disp m">|q<sub>p</sub>+q<sub>e<sup>−</sup></sub>| = (1/70)|Q<sub>mol</sub>−76q<sub>n</sub>| ≤ (B<sub>M</sub>+76B<sub>n</sub>)/70.</p>
+<p>This inverse needs two signals. A separate neutron beam supplies the second one. Using the published beta-decay reduction instead also uses <span class="m">q<sub>n</sub> = q<sub>p</sub>+q<sub>e<sup>−</sup></sub>+q<sub>ν̄<sub>e</sub></sub></span> and the treatment of the neutrino charge at that sensitivity. Counting the Bressi neutron inference as independent of the Bressi proton–electron inference would use the same sound signal twice. The gas-response amplitude, isotope treatment and covariance needed to recalculate a joint confidence bound are absent.</p>
+<p>On a common lattice of known spacing <span class="m">Δ</span>, if <span class="m">B<sub>n</sub> &lt; Δ</span> then <span class="m">m<sub>n</sub> = 0</span>. If <span class="m">(B<sub>M</sub>+76B<sub>n</sub>)/70 &lt; Δ</span>, then <span class="m">m<sub>p</sub>+m<sub>e<sup>−</sup></sub> = 0</span>. The reason is that the only integer of magnitude less than one is zero. This gives <b>exact sector equalities at the coverage and on the hypotheses of the bounds</b>. For the neutron the condition holds by a wide margin. Baumann’s cold-neutron deflection, which the listing describes as a deflection measurement and whose notes name no quantum-electrodynamic or general-relativistic step, gives <span class="m">|q<sub>n</sub>| ≤ 1.5×10<sup>−21</sup>e</span> at 68%. On CU-P11, the common calibration and the primitive identification <span class="m">Δ = q<sub>p</sub></span>, <span class="m">m<sub>n</sub> = 0</span> is therefore <b>fixed</b> by an eligible anchor at that coverage. The same integer argument applies to a properly reduced particle–antiparticle sum. A value <span class="m">m<sub>p</sub> = +1</span> requires the additional primitive-sector identification.</p>
+</details>
+</div>
+</div></div>
+
+<div class="pt" id="p2-8"><div class="k">2.8</div><div>
+<h3>The searches</h3>
+<p>On the standing-wave axiom, where each space's wave makes its own trips, a separated whole whose charge is not a whole number of steps has no wave, so its true rate and its detected signal are zero, for every search, every preparation and every detector response. The searches on file are constraints at their own numbers of events. Lee 2002 found none between 0.15 e and 0.85 e among 1.7 × 10⁷ drops. The S027 listing (2026 edition, no summary value) prints nonzero events in nine entries: Ghosh 1992, Basile 1991 (two), Halyo 2000, LaRue 1981 (two), LaRue 1979 and LaRue 1977 (two). Lee 2002 did not confirm Halyo 2000's drop, and LaRue's group later reported a magnetic effect that could account for theirs (Phillips 1988). Whether a nonzero number of events is a separated fractional whole is each search's own reduction (IMPORT); a confirmed one would select the joint domain D-JOINT (n1). A whole of three or more steps has a wave, and its charge alone gives it no rate (n4). Figure F draws the windows.</p>
+<div class="carried">
+<p class="from">Published page, v2.10.0 · L, "What the fractional searches found"</p>
+<p><b>What the fractional searches found.</b> S027C has 29 measurement lines, S027D eight, S027FR 70, S027F 61 and S027RHO 50. A line can be a second charge or energy window of the same exposure. Adding the lines as independent experiments would give an incorrect yield.</p>
+<div class="wrap"><table class="carried-t"><thead><tr><th>Sample</th><th>Reported observation and coverage</th></tr></thead><tbody><tr><td>Accelerators</td><td>CMS, Chatrchyan 2013AR, reports zero candidates in its <span class="m">±1/3,±2/3</span> search in <span class="m">5.0 fb<sup>−1</sup></span> at 7 TeV. The cross-section interpretation uses long-lived, pair-produced spin-<span class="m">1/2</span> objects neutral under the specified colour and weak groups. OPAL, Akers 1995R, reports zero in its stated <span class="m">2/3</span> and <span class="m">4/3</span> windows. Its multihadron production analysis assumes a stable particle and a stated phase-space distribution. Basile 1991 lists a candidate in the third-charge neutrino-beam selections. The two quoted normalized limits do not establish two independent carriers. <span class="deadlink">S027C/FR and S015DY/EE</span></td></tr><tr><td>Cosmic rays</td><td>DAMPE, Alemanno 2022, used tracking and calorimetry over <span class="m">2.3×10<sup>7</sup></span> s. The entry for <span class="m">|q| = 2e/3</span> reports zero events and an incident rate below <span class="m">6.2×10<sup>−10</sup> cm<sup>−2</sup> sr<sup>−1</sup> s<sup>−1</sup></span> at 90%. The geometric acceptance, efficiencies and event-by-event cuts are needed to recompute it. S027F also retains earlier unusual-event reports. S015F lists three fractional-charge candidates for Yock 1981. These entries cannot be summarized as a universal zero count. <span class="deadlink">S027F and S015F</span> · <a href="https://doi.org/10.1103/PhysRevD.106.063026">DAMPE</a></td></tr><tr><td>Drops and levitated matter</td><td>Lee 2002 reports zero candidates in 70.1 mg of silicone oil for <span class="m">0.18e ≤ |Q<sub>residual</sub>| ≤ 0.82e</span>, with abundance limit <span class="m">1.17×10<sup>−22</sup></span> per nucleon at 95%. Halyo 2000 reports one in 17.4 mg above <span class="m">0.16e</span>, and <span class="m">4.71×10<sup>−22</sup></span> per nucleon at 95%. LaRue 1981 reports four positive-third and four negative-third entries in levitated niobium. The PDG note cites a magnetic effect reported by the authors that could account for the apparent fractions. A bulk residual does not identify a separately propagating carrier. <span class="deadlink">S027RHO, notes 1–4</span> · <a href="https://doi.org/10.1103/PhysRevD.66.012002">Lee</a> · <a href="https://doi.org/10.1103/PhysRevLett.46.967">LaRue</a></td></tr></tbody></table></div>
+</div>
+</div></div>
+
+<div class="pt" id="p2-9"><div class="k">2.9</div><div>
+<h3>The census fixes no constant of the space</h3>
+<p>Every listed charge is a ratio to the proton's step, so the step's size cancels from it, and so does every constant of the space. The census fixes none of them. Which constants are fixed, and by which observations, is <code>space-charge</code>'s 2.11: κ<sub>Q</sub> by Millikan's 1916 readings through their reductions, the unit s = ħ by the axiom, and the length, the wave speed and the storage constant not yet.</p>
+</div></div>
+
+<div class="pt" id="p2-10"><div class="k">2.10</div><div>
+<h3>No row reads the electric wave's energy</h3>
+<p>No census quantity reads the energy of a particle's electric wave. So no row bears on how charge enters the complete amount of energy that gravity holds (<code>space-charge</code> 2.14), and the electric test reads neither a rate nor an energy: a charge that passes leaves both free.</p>
+</div></div>
+
+<div class="pt" id="p2-11"><div class="k">2.11</div><div>
+<h3>What is not yet understood</h3>
+<p>Five things, each a task for the mathematics or waiting on an observation, each in <a href="#p7-3">7.3</a>: which waves make their own trips (n1); which wave a tagged antiparticle prepares (n2); why the listed wholes stop at ±2 (n3); the rate at which a whole of a given step is made (n4); and a part's charge inside a tagged whole (n5).</p>
+</div></div>
+
+
+<h2 class="art-h" id="s3"><span class="sn">3</span>The mathematics of each point</h2>
+<p class="art-lb">Load bearing</p>
+<p class="lbl">Notation. Q = q/e with e = q<sub>p</sub> &gt; 0 (QD2, a decision). Δ = κ<sub>Q</sub>s, with s = ħ by the axiom and AN-1, one unit for every internal space. A reading of a row on K<sub>Q</sub> is one of: whole q, share q, band [lo, hi], limit |q| &lt; u, share band [lo, hi]; Admitted is the test of each (<a href="#s6">Section 6</a>). K = {−2, −1, 0, 1, 2}. Labels in full: AXIOM, DEFINITION and DECISION are the library's labels for the core; every other premise carries DERIVED, OBSERVED, EXPLANATION, HINT, IMPORT or UNTRACED.</p>
+
+<div class="blk" id="p3-1">
+<h3><span class="k">3.1</span>The readings of a row</h3>
+<div class="stmt">For every census row r with listed charge v: R<sub>Q</sub>(r) = [share v] if r's family flag is Q, else [whole v]; followed by each electric property window of r as printed (band, limit or share band). A row with no listed charge and no window has R<sub>Q</sub>(r) = [ ].</div>
+<p>Instances, read at their labels: the photon's limit |q| &lt; 10⁻⁴⁶ (node S000Q); the neutron's band [−1 × 10⁻²¹, 6 × 10⁻²²], the listing's average (−2 ± 8) × 10⁻²² (node S017Q); the top quark's share band [14/25, 18/25], that is 0.64 ± 0.08 (node Q007TQ). Every other row has its listed charge alone.</p>
+<p><b>Labels.</b> A definition of the census Lean. The values at their census labels: OBSERVED on the row's own tag; OBSERVED through a decay's daughters on A3 item 5; attribution (IMPORT: the CPT pairing or the database's practice for charge states); assignment (IMPORT); search hypothesis (IMPORT). The routing of quark rows to shares rests on the listing's family flag (IMPORT). <b>Carried by</b> <code>CensusRow.electricReadings</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Reconciliation.lean" data-line="173" data-name="CensusRow.electricReadings">(Lean root, particle-patterns/ParticlePatterns/Reconciliation.lean, line 173; not public)</span>.</p>
+<div class="carried">
+<p class="from">Published page, v2.10.0 · V, "The values": its opening and its two tables</p>
+<p>Write <span class="m">q<sub>p</sub> &gt; 0</span> for the proton reference and <span class="m">Q<sub>i</sub> = q<sub>i</sub>/q<sub>p</sub></span> for a catalogue coordinate. Write <span class="m">Δ = κs<sub>*</sub> &gt; 0</span> for the spacing furnished by the electric construction. Identifying <span class="m">q<sub>p</sub> = Δ</span> is the primitive-sector identification. On that identification the usual positive unit <span class="m">e</span>, <span class="m">q<sub>p</sub></span> and <span class="m">Δ</span> have the same magnitude. Keeping the symbols distinct until the identification is made prevents a calibration from being counted twice.</p>
+<p>The source is the Particle Data Group’s 2026 database release of 30 May 2026. The charge column is an assigned number with <b>no row-level charge uncertainty or evaluation type</b>. The codes attached to rest energies, widths and lifetimes in the adjacent columns belong to those quantities. Below, an instrument signal is <b>OBSERVED in the cited experiment</b>. The PDG reduction of it is <b>evaluated, IMPORT</b>. The primary instrument series are absent from this packet. <span class="deadlink">Evidence register</span> · <span class="deadlink">Frozen rows</span></p>
+<div class="wrap"><table class="carried-t"><thead><tr><th>Entry</th><th>What was read</th><th>Published result and what it tests</th></tr></thead><tbody><tr><td>S003DQ</td><td>Hughes 1992 combined Rydberg-energy and cyclotron-frequency ratios. Anderson’s cloud-chamber photograph separately gives track curvature on either side of a lead plate, with the direction needed to determine the sign.</td><td><span class="m">|q<sub>e<sup>+</sup></sub>+q<sub>e<sup>−</sup></sub>|/e &lt; 4×10<sup>−8</sup></span>, <b>BEST LIMIT</b>, confidence level unspecified in the extract. Hughes is marked <code>RVUE</code>. The number bounds a pair. Schaefer 1995 and Mueller 1992 give theoretical vacuum-polarization bounds of <span class="m">2×10<sup>−18</sup></span> and <span class="m">10<sup>−18</sup></span>. Those are explicitly QED-dependent. <span class="deadlink">S003DQ</span> · <a href="https://doi.org/10.1103/PhysRevLett.69.578">Hughes</a> · <a href="https://doi.org/10.1103/PhysRev.43.491">Anderson</a></td></tr><tr><td>S004MEC</td><td>Meyer 2000 measured the <span class="m">1s</span>–<span class="m">2s</span> muonium frequency interval.</td><td><span class="m">q<sub>μ<sup>+</sup></sub>/q<sub>e<sup>−</sup></sub>+1 = (1.1±2.1)×10<sup>−9</sup></span>, <b>OUR AVERAGE</b>, one experiment. Bound-state spectroscopy supplies the conversion to a charge ratio at this precision. It gives one relation between two tagged charges. <span class="deadlink">S004MEC</span> · <a href="https://doi.org/10.1103/PhysRevLett.84.1136">Meyer</a></td></tr><tr><td>S016DQ</td><td>Bressi 2011 measured the acoustic response of <span class="m">SF<sub>6</sub></span> to an alternating voltage. Dylla–King used an earlier gas apparatus. Marinelli used magnetic levitation.</td><td><span class="m">|q<sub>p</sub>+q<sub>e<sup>−</sup></sub>|/e &lt; 10<sup>−21</sup></span>, <b>BEST LIMIT</b>, confidence level unspecified here. Bressi’s published reduction uses charge balance in neutron beta decay. The direct gas reading constrains the molecular combination in P below. Bressi reports an accuracy problem in the earlier Dylla–King experiment. The separate Marinelli line quotes <span class="m">0.8×10<sup>−21</sup></span>. Sengupta’s <span class="m">3.2×10<sup>−20</sup></span> uses the difference between the observed rate of rotational energy loss of the binary pulsar PSR B1913+16 and the rate predicted by general relativity, as the listing’s note 2 states it. <span class="deadlink">S016DQ</span> · <a href="https://doi.org/10.1103/PhysRevA.83.052101">Bressi</a></td></tr><tr><td>S017Q</td><td>Baumann 1988 measured cold-neutron beam deflection. Gähler 1982 used a separate cold-neutron beam. The Bressi gas result also enters the average.</td><td>Baumann gives <span class="m">q<sub>n</sub>/e = (−0.4±1.1)×10<sup>−21</sup></span>, 68% interval. Gähler gives <span class="m">(−15±22)×10<sup>−21</sup></span>, 90% interval. Bressi gives <span class="m">(−0.1±1.1)×10<sup>−21</sup></span> on its reduction. PDG prints <span class="m">(−2±8)×10<sup>−22</sup>e</span>, <b>OUR AVERAGE</b>. Averaging the two selected equal-error values gives <span class="m">−2.5×10<sup>−22</sup>e</span> with error <span class="m">1.1×10<sup>−21</sup>/√2 = 7.78×10<sup>−22</sup>e</span>, reproducing the numerical database fields. <span class="deadlink">S017Q</span> · <a href="https://doi.org/10.1103/PhysRevD.37.3107">Baumann</a></td></tr><tr><td>S016DQ2</td><td>Hori 2011 measured antiprotonic-helium transitions. Its inference also uses the Gabrielse 1999 trap comparison.</td><td><span class="m">|q<sub>p</sub>+q<sub>p̄</sub>|/e &lt; 7×10<sup>−10</sup></span>, 90%, <b>BEST LIMIT</b>. The charge bound uses the atomic transition calculation and the charge-to-inertia constraint. The PDG note identifies the shared trap input to the Hori results. Bound-state QED enters the interpretation at the precision of this test. <span class="deadlink">S016DQ2</span> · <a href="https://doi.org/10.1038/nature10260">Hori</a></td></tr><tr><td>S016CMR, S016DMM</td><td>Borchert 2022 and Ulmer 2015 compared trap frequencies. Let <span class="m">D<sub>i</sub></span> denote the inertial coefficient entering the cyclotron response.</td><td><span class="m">(|q<sub>p̄</sub>|/D<sub>p̄</sub>)/(q<sub>p</sub>/D<sub>p</sub>) = 1.000000000003±0.000000000016</span>, <b>OUR AVERAGE</b>. S016DMM gives the same ratio minus one, <span class="m">(0.3±1.6)×10<sup>−11</sup></span>, <b>OUR EVALUATION</b>. Neither operation eliminates the independent inertia ratio. <span class="deadlink">S016CMR</span> · <a href="https://doi.org/10.1038/s41586-021-04203-w">Borchert</a></td></tr><tr><td>S000Q</td><td>Altschul 2007 used radio interference fringes. Semertzidis 2003 used laboratory laser-light deflection.</td><td>PDG’s <span class="m">|q<sub>γ</sub>|/e &lt; 10<sup>−46</sup></span>, <b>BEST LIMIT</b>, uses a mixed-charge Aharonov–Bohm phase model. The same reference gives <span class="m">10<sup>−32</sup></span> for a single charge sign. The laboratory line gives <span class="m">8.5×10<sup>−17</sup></span>. The extract supplies no confidence level for these three lines. The phase and deflection responses belong to their respective reductions. <span class="deadlink">S000Q</span> · <a href="https://doi.org/10.1103/PhysRevLett.98.261801">Interference</a> · <a href="https://doi.org/10.1103/PhysRevD.67.017701">Laboratory deflection</a></td></tr><tr><td>S066CHR</td><td>Caprini 2005 used cosmological charge asymmetry. Laboratory inputs include recoil spectra in reactor germanium detectors and solar-neutrino xenon detectors.</td><td><span class="m">|q<sub>ν</sub>|/e &lt; 4×10<sup>−35</sup></span>, 95%, <b>BEST LIMIT</b>, assumes no anticorrelation of the different cosmic charge asymmetries. LZ quotes <span class="m">2.24×10<sup>−13</sup></span>, 90%, on its solar recoil model. CONUS quotes <span class="m">3.3×10<sup>−12</sup></span>, 90%, from reactor-on/off spectra. Chen quotes <span class="m">2.1×10<sup>−12</sup></span>, 90%, for reactor electron antineutrinos with an atomic-response calculation. These have different incident populations and detector equations. <span class="deadlink">S066CHR and its 18 measurement lines</span> · <a href="https://doi.org/10.1103/PhysRevD.108.072006">LZ</a> · <a href="https://doi.org/10.1140/epjc/s10052-022-10722-1">CONUS</a></td></tr><tr><td>Q007TQ</td><td>ATLAS measured lepton signs and charged tracks in tagged jets in <span class="m">2.05 fb<sup>−1</sup></span> of 7 TeV proton collisions. A lepton–jet association and a calibrated jet-charge estimator enter the reduction.</td><td>ATLAS reports <span class="m">0.64±0.02(stat.)±0.08(syst.)</span> in charge units. PDG gives <span class="m">0.64±0.08</span>, <b>OUR AVERAGE</b>. Quadrature gives <span class="m">0.08246</span>. The analysis distinguishes the <span class="m">+2/3</span> and exotic <span class="m">−4/3</span> assignments by more than eight standard deviations on its templates. The experiment reads tracks and their associations. There is no measurement here of a standing-wave coefficient <span class="m">J<sub>n</sub></span>. <span class="deadlink">Q007TQ</span> · <a href="https://doi.org/10.1007/JHEP11(2013">ATLAS</a>031)</td></tr></tbody></table></div>
+<div class="wrap"><table class="carried-t"><thead><tr><th>Listed <span class="m">Q</span></th><th><span class="m">−2</span></th><th><span class="m">−1</span></th><th><span class="m">−2/3</span></th><th><span class="m">−1/3</span></th><th><span class="m">0</span></th><th><span class="m">+1/3</span></th><th><span class="m">+2/3</span></th><th><span class="m">+1</span></th><th><span class="m">+2</span></th><th>Numeric rows</th></tr></thead><tbody><tr><td>Frozen</td><td>3</td><td>22</td><td>3</td><td>3</td><td>44</td><td>3</td><td>3</td><td>25</td><td>3</td><td>109</td></tr><tr><td>Wider PDG extract</td><td>26</td><td>259</td><td>3</td><td>3</td><td>565</td><td>3</td><td>3</td><td>282</td><td>26</td><td>1,170</td></tr></tbody></table></div>
+<p>These are counts of <b>listing rows</b>. The wider extract includes search and proposed-particle entries. The charge column has no missing value in those 1,170 rows. Its counts do not provide 1,170 instrument measurements. <span class="deadlink">Wider population</span></p>
+</div>
+</div>
+
+<div class="blk" id="p3-2">
+<h3><span class="k">3.2</span>The test of a whole</h3>
+<div class="stmt">For every q ∈ ℚ: Admitted(whole q) ⟺ ∃m ∈ ℤ, q = m ⟺ returnMultiplier(q, 1) = 1.<br>For every q ∈ ℚ and every family r of trip routes whose one trip has phase 2πq (TripPhase 1 (2πq) r): Admitted(whole q) ⟺ r's wave exists.</div>
+<p>Physical reading (cited, <a href="../space-charge/space-charge.html#p3-8"><code>space-charge</code> 3.8</a>): for every s &gt; 0, a wave that makes its own trips exists ⟺ e<sup>2πiJ<sub>Q</sub>/s</sup> = 1 ⟺ J<sub>Q</sub> ∈ sℤ; with P5, ⟺ q ∈ Δℤ. Listed instance: each of ±1/3 and ±2/3 is admitted as a share and not as a whole.</p>
+<p class="note">q a reading in units of e; m the number of steps; returnMultiplier(q, 1) = e<sup>2πiq</sup>, one trip's multiplier at the unit step.</p>
+<p><b>Labels.</b> The standing-wave axiom: AXIOM (the author's yes of 2 December 2026); its proof from the Geometry is owed (<code>space-charge</code> b2). P5, q = κ<sub>Q</sub>J<sub>Q</sub>: DEFINITION (DEF Q-1). QD2: DECISION. The step relation Δ = κ<sub>Q</sub>s: UNTRACED. TURN-Q, the turn the axiom compares: UNTRACED (the selector's output). Which waves make their own trips (D-SPACE or D-JOINT): not yet understood (n1). <b>Carried by</b> <code>lattice_iff</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Images.lean" data-line="20" data-name="lattice_iff">(Lean root, particle-patterns/ParticlePatterns/Images.lean, line 20; not public)</span>, <code>electric_return</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Images.lean" data-line="28" data-name="electric_return">(Lean root, particle-patterns/ParticlePatterns/Images.lean, line 28; not public)</span>, <code>electric_trips</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Images.lean" data-line="34" data-name="electric_trips">(Lean root, particle-patterns/ParticlePatterns/Images.lean, line 34; not public)</span>; the physical reading, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L387">whole_turn_charge</a> (cited through <code>space-charge</code> 3.8); the listed instance, <code>fractional_roles</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Images.lean" data-line="103" data-name="fractional_roles">(Lean root, particle-patterns/ParticlePatterns/Images.lean, line 103; not public)</span>.</p>
+</div>
+
+<div class="blk" id="p3-3">
+<h3><span class="k">3.3</span>Windows and limits</h3>
+<div class="stmt">For all lo, hi ∈ ℚ: Admitted(band [lo, hi]) ⟺ ∃m ∈ ℤ, lo ≤ m ≤ hi.<br>For every u ∈ ℚ: Admitted(|q| &lt; u) ⟺ ∃m ∈ ℤ, |m| &lt; u.<br>For all lo, hi ∈ ℚ and m, z ∈ ℤ with ⌈lo⌉ = m = ⌊hi⌋: lo ≤ z ≤ hi ⟺ z = m.<br>For every u ∈ ℚ with 0 &lt; u ≤ 1 and every z ∈ ℤ: |z| &lt; u ⟺ z = 0.</div>
+<p>Instances (constraints at their labels): the neutron's band [−1 × 10⁻²¹, 6 × 10⁻²²] has ⌈lo⌉ = 0 = ⌊hi⌋, so m<sub>n</sub> = 0; Baumann 1988's own reading, (−0.4 ± 1.1) × 10⁻²¹ e at 68%, spans [−1.5, 0.7] × 10⁻²¹ and gives the same; the photon's limit u = 10⁻⁴⁶ and the neutrino's |q|/e &lt; 4 × 10⁻³⁵ (node S066CHR, on its evaluation's population and charge-asymmetry assumptions) are at most one step, so each picks out step 0 alone.</p>
+<p><b>Labels.</b> Mathematics. The windows: OBSERVED as the listing evaluates them (census labels), each with its reduction (IMPORT), as table V prints them. <b>Carried by</b> <code>charge_window</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Images.lean" data-line="40" data-name="charge_window">(Lean root, particle-patterns/ParticlePatterns/Images.lean, line 40; not public)</span>, <code>neutral_window</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Images.lean" data-line="47" data-name="neutral_window">(Lean root, particle-patterns/ParticlePatterns/Images.lean, line 47; not public)</span>, <code>unique_sector_in_band</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Images.lean" data-line="55" data-name="unique_sector_in_band">(Lean root, particle-patterns/ParticlePatterns/Images.lean, line 55; not public)</span>, <code>only_zero_under_one_step</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Images.lean" data-line="63" data-name="only_zero_under_one_step">(Lean root, particle-patterns/ParticlePatterns/Images.lean, line 63; not public)</span>.</p>
+</div>
+
+<div class="blk" id="p3-4">
+<h3><span class="k">3.4</span>Shares</h3>
+<div class="stmt">For every q ∈ ℚ: Admitted(share q). For all lo, hi ∈ ℚ: Admitted(share band [lo, hi]) ⟺ lo ≤ hi (and every share in it is admitted).<br>For all real J, I with |J| ≤ I and every real j: |j| + |J − j| ≤ I ⟺ (J − I)/2 ≤ j ≤ (J + I)/2, and every such j is the share of a part in a wave with readings (J, I) (cited, <a href="../space-charge/space-charge.html#p3-10"><code>space-charge</code> 3.10</a>).</div>
+<p>Instances: at J = 1 (a whole of one step), every rational q is the share of a part, with action budget |q| + |1 − q|; the top quark's share band [14/25, 18/25] holds +2/3 and every share between its ends.</p>
+<p><b>Labels.</b> The Form: P1 to P4 and P6 selected, sufficient and not unique (SEL-01; UNTRACED as physics). <b>Carried by</b> <code>share_admitted</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Images.lean" data-line="74" data-name="share_admitted">(Lean root, particle-patterns/ParticlePatterns/Images.lean, line 74; not public)</span>, <code>share_window</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Images.lean" data-line="78" data-name="share_window">(Lean root, particle-patterns/ParticlePatterns/Images.lean, line 78; not public)</span>; the general realization, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L165">signed_shares</a> and <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L184">share_realization</a>; the instance at J = 1, <code>share_in_unit_whole</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Images.lean" data-line="94" data-name="share_in_unit_whole">(Lean root, particle-patterns/ParticlePatterns/Images.lean, line 94; not public)</span>.</p>
+</div>
+
+<div class="blk" id="p3-5">
+<h3><span class="k">3.5</span>The census statement at the electric space, and its instances</h3>
+<div class="stmt">Cited from <code>pattern-overview</code> 3.2, at σ = K<sub>Q</sub>, not restated: for every row r, Certifies(r, Q, admitted) ⟹ every reading of R<sub>Q</sub>(r) is Admitted; Alarm(r, Q) ⟺ not every reading is Admitted; the same on the readings observed on the row's own tag. With 3.2 to 3.4, every admitted reading has its wave: a whole step has a wave that returns (3.6), a window holds a step with its wave, and a share is a part of a whole's wave.</div>
+<p>Instances (constraints, read at their labels; not new proofs): in each census edition with Lean (1 to 3), 1,196 certificates on the electric space, 1,195 admitted, 0 alarms, 1 with no reading; editions 4 and 5 relabel only spin and parity, and their 22 electric columns equal edition 3's. The bases of the 1,195, editions 2 to 5: 8 on the row's own tag, 247 through a decay's daughters, 25 attributions, 901 assignments, 2 search hypotheses, 12 parts with no test; edition 1: 2, 0, 25, 1,154, 2, 12. For the 247: for every finite set of daughters with whole steps d<sub>i</sub> and every change of the apparatus, A3 item 5 gives the parent's reading as Σd<sub>i</sub> plus that change, so the parent's step is whole whenever the daughters' are.</p>
+<p><b>Labels.</b> The census values at their labels (3.1). Census rows as constraints: HINT, the author's "yes to all 6 questions above." (1 December 2026). A3 item 5: AXIOM. <b>Carried by</b> <code>admitted_every_value</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Reconciliation.lean" data-line="247" data-name="admitted_every_value">(Lean root, particle-patterns/ParticlePatterns/Reconciliation.lean, line 247; not public)</span>, <code>alarm_iff</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Reconciliation.lean" data-line="228" data-name="alarm_iff">(Lean root, particle-patterns/ParticlePatterns/Reconciliation.lean, line 228; not public)</span>, <code>admitted_every_observed</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Reconciliation.lean" data-line="267" data-name="admitted_every_observed">(Lean root, particle-patterns/ParticlePatterns/Reconciliation.lean, line 267; not public)</span>, <code>observed_alarm_iff</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Reconciliation.lean" data-line="270" data-name="observed_alarm_iff">(Lean root, particle-patterns/ParticlePatterns/Reconciliation.lean, line 270; not public)</span> (<code>pattern-overview</code>'s); the certificates, generated per edition (Lean root, <code>particle-patterns/ParticlePatterns/CensusEd3/</code>; not public); the joint form with the waves, <a class="dl" href="codex_draft/PatternCharge.lean" data-line="300" data-name="rowWaves">rowWaves</a> <span class="note">(the checked draft, line 300; not placed)</span>; the daughter sum, <a class="dl" href="codex_draft/PatternCharge.lean" data-line="294" data-name="daughterCharge">daughterCharge</a> <span class="note">(the checked draft, line 294; not placed)</span>.</p>
+</div>
+
+<div class="blk" id="p3-6">
+<h3><span class="k">3.6</span>The image, and the steps left</h3>
+<div class="stmt">For all μ, v, L, κ, s &gt; 0 with Δ = κs: the set of charges κJ<sub>Q</sub>(y) of modal waves y that return (e<sup>i∮Θ(y)/s</sup> = 1) is Δℤ; every step mΔ, m ∈ ℤ, has such a wave.<br>So for every occupied set P ⊆ ℤ: ΔP ⊆ Δℤ, and Δℤ ∖ ΔP = Δ(ℤ ∖ P), each element with a wave that returns.</div>
+<p>Instance P = K, the census's whole charges (26, 282, 567, 282, 26 cells at −2 to +2, tallied by program; no whole charge outside K): the steps left are {mΔ : m ∈ ℤ, |m| ≥ 3}. Outside the listing, lithium nuclei are observed at +3, a step in Δℤ, with no rate from the charge alone.</p>
+<p><b>Labels.</b> As 3.2 (the axiom, P5, the step relation, TURN-Q); s = ħ (AN-1). The lithium reading: OBSERVED (AMS ionization), its charge identification an IMPORT reduction. <b>Carried by</b> every step, <code>turnImage_proof</code> <span class="where" data-root="Pilot/Pages/InternalSpaces/Electric/E1/Proofs.lean" data-line="224" data-name="turnImage_proof">(Lean root, Pilot/Pages/InternalSpaces/Electric/E1/Proofs.lean, line 224; not public)</span> (cited through <code>space-charge</code> 3.8; proved, review pending), and the inclusion, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L387">whole_turn_charge</a>; the set of steps left, <code>Candidate</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Reconciliation.lean" data-line="297" data-name="Candidate">(Lean root, particle-patterns/ParticlePatterns/Reconciliation.lean, line 297; not public)</span> (a definition) and, for every P, <a class="dl" href="codex_draft/PatternCharge.lean" data-line="126" data-name="image">image</a> <span class="note">(the checked draft, line 126; not placed)</span>; the instance P = K, <code>sectorsLeft_proof</code> <span class="where" data-root="Pilot/Pages/InternalSpaces/Electric/E1/Proofs.lean" data-line="232" data-name="sectorsLeft_proof">(Lean root, Pilot/Pages/InternalSpaces/Electric/E1/Proofs.lean, line 232; not public)</span> and, on the frozen list, <code>observedInImage_proof</code> <span class="where" data-root="Pilot/Pages/InternalSpaces/Electric/E1/Proofs.lean" data-line="401" data-name="observedInImage_proof">(Lean root, Pilot/Pages/InternalSpaces/Electric/E1/Proofs.lean, line 401; not public)</span> (proved, review pending).</p>
+</div>
+
+<div class="blk" id="p3-7">
+<h3><span class="k">3.7</span>Particle and antiparticle</h3>
+<div class="stmt">For every pair of rows (a, b) found by entry and Monte Carlo number, with listed charges x, y: the pair passes ⟺ x + y = 0; a row flagged as its own partner passes ⟺ x = 0.<br>For all a, b ∈ ℤ and every u ≤ 1: |a + b| &lt; u ⟹ a + b = 0.<br>For every whole w and the reversal 𝒞 of the electric wave (with every colour and flavour action): charge(𝒞w) = −charge(w), and 𝒞w = w ⟹ charge(w) = 0.</div>
+<p>Instances (constraints at their labels): the census pair table, 665 cases (523 particle–antiparticle pairs, 140 self-flagged rows, 2 self-flagged rows with an explicit partner), 663 pass; the two others are μ⁻ (CEN-0011) and τ⁻ (CEN-0013), listed at −1 with the self flag (IMPORT), while their explicit pairs with μ⁺ (CEN-0012) and τ⁺ (CEN-0014) pass. Sums bounded under one step, each fixing m<sub>a</sub> + m<sub>b</sub> = 0 on a common lattice: |q<sub>e⁺</sub> + q<sub>e⁻</sub>|/e &lt; 4 × 10⁻⁸ (S003DQ); |q<sub>p</sub> + q<sub>e⁻</sub>|/e &lt; 10⁻²¹ (S016DQ); |q<sub>p</sub> + q<sub>p̄</sub>|/e &lt; 7 × 10⁻¹⁰ at 90% (S016DQ2). The muonium ratio q<sub>μ⁺</sub>/q<sub>e⁻</sub> + 1 = (1.1 ± 2.1) × 10⁻⁹ (S004MEC) bounds a ratio, not a sum; the general statement that turns such a ratio bound into a sum of steps is written only in a scratch file not yet compiled (owed, <a href="#s5">Section 5</a>). The trap ratios S016CMR and S016DMM bound a charge-over-inertia ratio and leave the inertia ratio free.</p>
+<p><b>Labels.</b> The listing's pairing: IMPORT. The antiparticle as the reversed wave, AS-P11: UNTRACED (G4 central principle); not a hypothesis of any statement here. The CPT pairing: IMPORT (the 25 census-made rows). Each bound's reduction: IMPORT, as table V prints it. <b>Carried by</b> <code>charge_odd</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Reversal.lean" data-line="256" data-name="charge_odd">(Lean root, particle-patterns/ParticlePatterns/Reversal.lean, line 256; not public)</span>, <code>fixed_charge</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Reversal.lean" data-line="268" data-name="fixed_charge">(Lean root, particle-patterns/ParticlePatterns/Reversal.lean, line 268; not public)</span>; the bounded sum, <code>only_zero_under_one_step</code> <span class="where" data-root="particle-patterns/ParticlePatterns/Images.lean" data-line="63" data-name="only_zero_under_one_step">(Lean root, particle-patterns/ParticlePatterns/Images.lean, line 63; not public)</span> at z = a + b (also <a class="dl" href="codex_draft/PatternCharge.lean" data-line="232" data-name="pairBound">pairBound</a> <span class="note">(the checked draft, line 232; not placed)</span>); the pair test, <a class="dl" href="codex_draft/PatternCharge.lean" data-line="221" data-name="pair">pair</a> <span class="note">(the checked draft, line 221; not placed)</span>; the pair table, Lean root <code>particle-patterns/ParticlePatterns/PairsEd3.lean</code> (generated, 665 theorems; not public).</p>
+</div>
+
+<div class="blk" id="p3-8">
+<h3><span class="k">3.8</span>The searches</h3>
+<div class="stmt">For every finite family of preparations k, measures μ<sub>k</sub>, exposures 𝒳<sub>k</sub> and responses a<sub>k</sub>, ε<sub>k</sub>: if the true rate r<sub>k</sub> is zero everywhere for every k, then s<sub>det</sub> = Σ<sub>k</sub> 𝒳<sub>k</sub> ∫ r<sub>k</sub>(y) a<sub>k</sub>(y) ε<sub>k</sub>(y) dμ<sub>k</sub> = 0.<br>For all κ, s &gt; 0 with Δ = κs, every real q ∉ Δℤ, every family of modal waves with charges κJ<sub>Q</sub> (P5) each returning on its own turn (the axiom on D-SPACE), every production measure on them and every response: the event {charge = q} has production measure zero, and its summed expected signal is zero.<br>For every test that reads only the charge, and every charge that passes it: every rate and every electric energy pass with it.</div>
+<p>Instances: on D-SPACE, a separated whole of charge ±1/3, ±2/3 (or any charge off Δℤ) has zero true rate in every search on file. The searches on file at their own numbers of events (<a href="#p2-8">2.8</a>; Figure F): each is a constraint at its own reduction, and none is a theorem's hypothesis.</p>
+<p><b>Labels.</b> The axiom on TURN-Q (UNTRACED) and D-SPACE (EP-12, not yet understood); P5: DEFINITION; the step relation: UNTRACED. Each search's exposure, acceptance, efficiency and number of events: IMPORT, at its own reduction. <b>Carried by</b> <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L459">empty_signal</a> (one preparation; held here for the pattern series), every finite family, <a class="dl" href="codex_draft/PatternCharge.lean" data-line="249" data-name="emptySignal">emptySignal</a> <span class="note">(the checked draft, line 249; not placed)</span>; the zero rate off Δℤ, <a class="dl" href="codex_draft/PatternCharge.lean" data-line="261" data-name="fractionalSignal">fractionalSignal</a> <span class="note">(the checked draft, line 261; not placed)</span>, the only Lean statement of this clause; the free rate and energy, <a class="dl" href="codex_draft/PatternCharge.lean" data-line="313" data-name="chargeOnly">chargeOnly</a> <span class="note">(the checked draft, line 313; not placed)</span>, <a class="dl" href="codex_draft/PatternCharge.lean" data-line="541" data-name="unmeasured">unmeasured</a> <span class="note">(the checked draft, line 541; not placed)</span>.</p>
+<div class="carried">
+<p class="from">Published page, v2.10.0 · L, equation (5) (its two yields leave the page on the default of decision P1, 7.8)</p>
+<p>For a preparation with exposure <span class="m">𝒳<sub>k</sub></span>, differential true production rate <span class="m">r<sub>k</sub>(y)</span>, geometric and kinematic acceptance <span class="m">a<sub>k</sub>(y)</span>, and detection efficiency <span class="m">ε<sub>k</sub>(y)</span>, the expected detected signal is</p>
+<p class="disp m">s<sub>det</sub> = Σ<sub>k</sub>𝒳<sub>k</sub>∫<sub>𝒴<sub>signal</sub></sub> r<sub>k</sub>(y)a<sub>k</sub>(y)ε<sub>k</sub>(y) dy .  (5)</p>
+<p>On CU-P11 the true separated fractional-product support is empty, and <b><span class="m">s<sub>det</sub> = 0</span></b>. Backgrounds and bulk residuals are different candidate sources. For an admitted higher integer there is a wave, but no production rate in (1) or (2).</p>
+</div>
+</div>
+
+<div class="blk" id="p3-9">
+<h3><span class="k">3.9</span>The census fixes no constant</h3>
+<div class="stmt">For every listed whole charge m<sub>i</sub>Δ and the proton's m<sub>p</sub>Δ, m<sub>p</sub> ≠ 0, Δ ≠ 0: (m<sub>i</sub>Δ)/(m<sub>p</sub>Δ) = m<sub>i</sub>/m<sub>p</sub>; its row in the logarithmic register of (L<sub>Q</sub>, v<sub>Q</sub>, α<sub>Q</sub>, κ<sub>Q</sub>, s) is zero, of rank 0. So the census fixes no constant of the space (cited, <a href="../space-charge/space-charge.html#p3-11"><code>space-charge</code> 3.11</a>, not proved again).</div>
+<p>Separate tests, kept apart from any anchor: the three residuals of table V, 0.4/1.1 = 4/11, 1.1/2.1 = 11/21 and 15/22 (exact; 0.36, 0.52 and 0.68 at two decimals, as the page shows them); the identifiers used as anchors and as tests are disjoint.</p>
+<p><b>Labels.</b> QD2: DECISION; mathematics. <b>Carried by</b> <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Ranks.lean#L63">q_ratio_rank</a> (<code>space-charge</code>'s); the joint register, <code>fits_shift</code> (<code>lib-anchors</code>', cited); <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Numerics.lean#L177">q_separate_tests</a>; <code>anchorTestDisjoint_proof</code> <span class="where" data-root="Pilot/Pages/InternalSpaces/Electric/E1/Proofs.lean" data-line="427" data-name="anchorTestDisjoint_proof">(Lean root, Pilot/Pages/InternalSpaces/Electric/E1/Proofs.lean, line 427; not public)</span>.</p>
+</div>
+
+
+<h2 class="art-h" id="s4"><span class="sn">4</span>The Lean proof chain</h2>
+<p class="art-lb">Load bearing · the function cards, short</p>
+<p class="lbl">No new card is written here: every statement is called from the library, and the census certificates are instances by substitution. Each card gives the inputs (what Lean takes as given), the outputs (what is proved) and the pseudo code. The statements of the checked draft of 4 December 2026 are listed where they are the only statement of a step; they are a draft, checked and not placed, and they wait for the batch after every article is built.</p>
+
+<div class="card" id="s4-1"><h3>4.1 · CensusRow.electricReadings (a definition)</h3>
+<dl class="io"><dt>Inputs</dt><dd>A census row r: its listed charge (a rational or none) with its label, its family flag, its electric property windows with their labels.</dd>
+<dt>Outputs</dt><dd>R<sub>Q</sub>(r), the list of its electric readings.</dd></dl>
+<ol class="pc"><li>if r has a charge v: if the family flag is Q then [share v] else [whole v]</li><li>append each window as printed: band, limit or share band</li></ol></div>
+
+<div class="card" id="s4-2"><h3>4.2 · lattice_iff → electric_return → electric_trips</h3>
+<dl class="io"><dt>Inputs</dt><dd>q ∈ ℚ; for the third, a family of trip routes r and the hypothesis that one trip has phase 2πq (the axiom's form on the route).</dd>
+<dt>Outputs</dt><dd>Admitted(whole q) ⟺ ∃m ∈ ℤ, q = m ⟺ e<sup>2πiq</sup> = 1 ⟺ r's wave exists.</dd></dl>
+<ol class="pc"><li>whole q is admitted exactly when q = ⌊q⌋ (the definition)</li><li>q = ⌊q⌋ ⟺ q is an integer</li><li>return_one_iff: e<sup>2πiq·1</sup> = 1 ⟺ q ∈ ℤ</li><li>wave_exists_iff_int: with the trip phase, the wave exists ⟺ q ∈ ℤ</li></ol></div>
+
+<div class="card" id="s4-3"><h3>4.3 · charge_window, neutral_window, unique_sector_in_band, only_zero_under_one_step</h3>
+<dl class="io"><dt>Inputs</dt><dd>lo, hi, u ∈ ℚ; integers m, z; for the last, 0 &lt; u ≤ 1.</dd>
+<dt>Outputs</dt><dd>The four equivalences of 3.3.</dd></dl>
+<ol class="pc"><li>a band holds an integer ⟺ ⌈lo⌉ ≤ hi; take m = ⌈lo⌉</li><li>a limit holds an integer ⟺ 0 &lt; u; take m = 0</li><li>⌈lo⌉ = ⌊hi⌋ = m squeezes every z in the band to m</li><li>|z| &lt; u ≤ 1 gives −1 &lt; z &lt; 1, so z = 0</li></ol></div>
+
+<div class="card" id="s4-4"><h3>4.4 · share_admitted, share_window; the general realization signed_shares, share_realization</h3>
+<dl class="io"><dt>Inputs</dt><dd>q ∈ ℚ, or a band [lo, hi]; for the realization, real J, I, j with |J| ≤ I.</dd>
+<dt>Outputs</dt><dd>Every share is admitted; a share band is admitted ⟺ lo ≤ hi; every j in [(J − I)/2, (J + I)/2] is the share of a part in a wave with readings (J, I).</dd></dl>
+<ol class="pc"><li>ShareAt q: with i = |q| + |1 − q|, (1 − i)/2 ≤ q ≤ (1 + i)/2 by the triangle inequality</li><li>the realization builds two modes of the Form carrying j and J − j within the budget</li><li>share_in_unit_whole is the case J = 1 (an instance, listed in 4.10)</li></ol></div>
+
+<div class="card" id="s4-5"><h3>4.5 · The census certificates (one card for all)</h3>
+<dl class="io"><dt>Inputs</dt><dd>The census rows of an edition, generated from the hash-verified census files.</dd>
+<dt>Outputs</dt><dd>For each row, Certifies(r, electric, s) for its status s: 1,196 theorems per edition.</dd></dl>
+<ol class="pc"><li>for each row: decide the status by kernel computation (decide +kernel)</li><li>read each admitted certificate through admitted_every_value (pattern-overview 3.2) and 3.2 to 3.4</li><li>owed (a1): each docstring to begin "Instance of", naming 3.2 to 3.5 (the generators, no proof changed)</li></ol></div>
+
+<div class="card" id="s4-6"><h3>4.6 · turnImage_proof, whole_turn_charge → image (draft) → sectorsLeft_proof</h3>
+<dl class="io"><dt>Inputs</dt><dd>μ, v, L, κ, s &gt; 0; Δ = κs (the step relation, a hypothesis); an occupied set P ⊆ ℤ.</dd>
+<dt>Outputs</dt><dd>The returning image is Δℤ; Δℤ ∖ ΔP = Δ(ℤ ∖ P); at P = K, {mΔ : |m| ≥ 3}.</dd></dl>
+<ol class="pc"><li>for each m: one mode, X₁ = (1, 0), V₁ = (0, ms/μ), gives J<sub>Q</sub> = ms and a return</li><li>whole_turn_charge: a return gives J<sub>Q</sub> ∈ sℤ, so the charge is in Δℤ</li><li>set difference by cancelling κs ≠ 0</li></ol></div>
+
+<div class="card" id="s4-7"><h3>4.7 · The pair table, charge_odd, fixed_charge, only_zero_under_one_step</h3>
+<dl class="io"><dt>Inputs</dt><dd>The pair cases found by entry and Monte Carlo number; a whole w and the reversal 𝒞; two integer steps and a bound u ≤ 1.</dd>
+<dt>Outputs</dt><dd>Each case's verdict; charge(𝒞w) = −charge(w); 𝒞w = w ⟹ charge 0; |a + b| &lt; u ⟹ a + b = 0.</dd></dl>
+<ol class="pc"><li>each case: compare the listed charges after the pairing, by kernel computation</li><li>the reversal turns every electric mode the other way, so each circulation changes sign</li><li>a fixed whole equals its negative, so its charge is 0</li><li>apply only_zero_under_one_step at z = a + b</li></ol></div>
+
+<div class="card" id="s4-8"><h3>4.8 · empty_signal → emptySignal (draft) → fractionalSignal (draft)</h3>
+<dl class="io"><dt>Inputs</dt><dd>A finite family of preparations with measures, exposures and responses; κ, s &gt; 0, Δ = κs; q ∉ Δℤ; waves with charges κJ<sub>Q</sub> each returning on its own turn; a production measure.</dd>
+<dt>Outputs</dt><dd>Zero rate ⟹ zero signal; the event {charge = q} has measure zero and zero summed signal.</dd></dl>
+<ol class="pc"><li>empty_signal: a rate zero everywhere integrates to zero, times any exposure</li><li>sum the zeros over the family</li><li>whole_turn_charge: every returning wave has charge in Δℤ, so the event {charge = q} is empty</li><li>an empty event has measure zero; apply the two steps above</li></ol></div>
+
+<div class="card" id="s4-9"><h3>4.9 · q_ratio_rank, q_separate_tests</h3>
+<dl class="io"><dt>Inputs</dt><dd>The logarithmic row of a charge ratio over (L<sub>Q</sub>, v<sub>Q</sub>, α<sub>Q</sub>, κ<sub>Q</sub>, s); the three residuals of table V.</dd>
+<dt>Outputs</dt><dd>The row is zero, of rank 0; the residuals equal 4/11, 11/21 and 15/22 and their two-decimal displays.</dd></dl>
+<ol class="pc"><li>m<sub>i</sub>Δ/(m<sub>p</sub>Δ): every logarithmic derivative cancels</li><li>the rank of the zero matrix is 0</li><li>the residuals by exact arithmetic</li></ol></div>
+
+<div class="card" id="s4-10"><h3>4.10 · Instances, read-backs and arithmetic (listed, each with its general statement)</h3>
+<p class="cp">Instances by a chosen number: <code>share_in_unit_whole</code> (J = 1; of 4.4), <code>complementary_circles</code> (modes 1 and 2 in one whole of one step; of 4.4), <code>fractional_roles</code> (the four thirds; of 4.2 and 4.4), <code>sectorsLeft_proof</code> (P = K; of 4.6), <code>observedInImage_proof</code> (P = K on the frozen list; of 4.6), <code>extra217_proof</code> (a duplicate of <code>only_zero_under_one_step</code>: cite the general). Generated certificates: 1,196 per edition (of 4.5) and the 665 pair cases (of 4.7). Read-backs of listed data (observations, not claims of the theory): <code>fracIds_proof</code>, <code>pairIds_proof</code> and the public census read-backs of the frozen list (<code>row_counts</code>, <code>charge_histograms</code>, <code>conjugate_census</code> and their companions), which stay with the published page. Arithmetic on source numbers (checks of observations, Section 7): <code>extra52_proof</code>, <code>extra57_proof</code>, <code>extra200_proof</code>, <code>extra204_215_proof</code>, <code>extra227_proof</code>, <code>extra414_proof</code>, <code>q_separate_tests</code>, <code>anchorTestDisjoint_proof</code>. Toy calculations: <code>cmsYield_proof</code>, <code>leeCount_proof</code>, <code>lee_expectation</code> (they carry rounded inputs; out on P1's default).</p></div>
+
+
+<h2 class="art-h" id="s5"><span class="sn">5</span>The Lean proofs: links, status, gaps and plans</h2>
+<p class="art-lb">Load bearing</p>
+<p class="lbl">Where each statement lives. <b>Public</b>: release v1.2.0 of <code>particle-reconstruction-lean-proofs</code>, with the status its claims page gives after its independent audit (LEAN-3). <b>Lean root</b>: the project's working Lean folder <code>patterns</code>, not public; the census Lean (<code>particle-patterns</code>) had one independent review with its disposition, and its scan of axioms is clean (only the three standard ones) on 9,639 theorems per edition; where it is published is the author's question B10. <b>The checked draft</b>: <a href="codex_draft/PatternCharge.lean">codex_draft/PatternCharge.lean</a>, 28 theorems, compiled on 4 December 2026 with only the three standard axioms, and checked independently the same day (25 agree, 3 agree after correction, none disagrees; <a href="reviews/CHECK-DRAFT-PATTERN-CHARGE.md">the check</a>); not placed, not public. No proof of any kind is written before every article is built (the author, 6 December 2026); each gap below waits for that batch, and for its minimum-chain audit, which writes only what a claim needs and nothing on file carries.</p>
+<div class="wrap"><table id="s5-table">
+<thead><tr><th>Point</th><th>Lean</th><th>Status</th><th>Gap, and the plan to close it</th></tr></thead>
+<tbody>
+<tr><td>3.1</td><td><code>CensusRow.electricReadings</code></td><td>Lean root; a definition</td><td>Publication (B10).</td></tr>
+<tr><td>3.2</td><td><code>lattice_iff</code>, <code>electric_return</code>, <code>electric_trips</code>; <code>whole_turn_charge</code></td><td>Lean root, proved, reviewed once; <code>whole_turn_charge</code> public, verified under stated premises</td><td>The axiom's proof from the Geometry (<code>space-charge</code> b2; register R426 TRIP-PHASE); the step relation (R466, an observation). Not this page's to write.</td></tr>
+<tr><td>3.3</td><td><code>charge_window</code>, <code>neutral_window</code>, <code>unique_sector_in_band</code>, <code>only_zero_under_one_step</code></td><td>Lean root, proved, reviewed once</td><td>A physics derivation beside the Lean (a6). Publication (B10).</td></tr>
+<tr><td>3.4</td><td><code>share_admitted</code>, <code>share_window</code>; <code>signed_shares</code>, <code>share_realization</code></td><td>Lean root, proved, reviewed once; the two general ones public, verified under stated premises</td><td>None.</td></tr>
+<tr><td>3.5</td><td><code>pattern-overview</code>'s four census theorems; the certificates; <code>rowWaves</code>, <code>daughterCharge</code> (draft)</td><td>Lean root, proved, reviewed once; certificates proved for editions 1 to 3; draft checked</td><td>a1: the certificates' docstrings to begin "Instance of", naming 3.2 to 3.5 (the generators; no proof changes). A physics derivation (a6). The two draft statements are steps a substitution gives (the minimum-chain audit decides).</td></tr>
+<tr><td>3.6</td><td><code>turnImage_proof</code>, <code>sectorsLeft_proof</code>, <code>observedInImage_proof</code>; <code>Candidate</code>; <code>image</code> (draft)</td><td>Lean root, proved, review pending; draft checked</td><td>a4: one independent review of the earlier electric page's proofs used here. <code>image</code> (every P) is <code>turnImage_proof</code> and <code>whole_turn_charge</code> with a set difference: the minimum-chain audit decides whether it is written or cited by substitution.</td></tr>
+<tr><td>3.7</td><td><code>charge_odd</code>, <code>fixed_charge</code>; the pair table; <code>pair</code>, <code>pairBound</code> (draft)</td><td>Lean root, proved, reviewed once; draft checked</td><td>The statement that turns a ratio bound into a sum of steps (<code>ratioBound</code>, the check's correction C10) is in a scratch file not yet compiled: compile it and audit it in the batch. Which wave a tagged antiparticle prepares (n2) waits on an observation.</td></tr>
+<tr><td>3.8</td><td><code>empty_signal</code>; <code>emptySignal</code>, <code>fractionalSignal</code>, <code>chargeOnly</code>, <code>unmeasured</code> (draft)</td><td><code>empty_signal</code> public, verified under stated premises; the rest draft, checked</td><td><code>fractionalSignal</code> is the only Lean statement of the zero rate off Δℤ on D-SPACE: a claim of this page needs it and nothing placed carries it, so it is the one candidate to write (it is already proved in the draft: freeze, check, place). The others follow by substitution. A physics derivation (a6).</td></tr>
+<tr><td>3.9</td><td><code>q_ratio_rank</code>, <code>q_separate_tests</code>; <code>anchorTestDisjoint_proof</code></td><td>Public, verified under stated premises; the last in the Lean root, proved, review pending</td><td>a4 for <code>anchorTestDisjoint_proof</code>.</td></tr>
+</tbody></table></div>
+<p class="note">Owed besides the Lean (list (a) of the specification): a2, the census labels brought to edition 5, done here by program for the electric cells (their labels equal edition 3's); a3, the population stated (<a href="#p2-1">2.1</a>); a5, the word check of the carried prose (<a href="#p7-7">7.7</a>); a7, Figures C to F and the block on established physics (done here). Every owed item, with its holder, is a row of <a href="OPEN_PROOFS.json">OPEN_PROOFS.json</a>.</p>
+
+
+<h2 class="art-h" id="s6"><span class="sn">6</span>Definitions</h2>
+<p class="art-lb">Load bearing</p>
+<div class="wrap"><table>
+<thead><tr><th>Object</th><th>Definition</th></tr></thead>
+<tbody>
+<tr><td>The census</td><td>Every particle row of the Particle Data Group's database release of 30 May 2026, 1,196 rows (with 25 conjugate rows the census makes where only one sign is listed, and one entry with no particle row), in five label editions (OC-1 reads edition 5). Files: <code>quarks\evidence\census-ed5\</code> in the Lean root.</td></tr>
+<tr><td>A label; a basis</td><td>Each value's label in the census: OBSERVED on the row's own tag; OBSERVED through a named premise (for charge: through a decay's daughters, on A3 item 5); NOT-GIVEN; IMPORT. The basis of a passing cell: observation on the own tag; observation through a named premise; attribution (a value carried from another row); assignment (an IMPORT value of the listing); search hypothesis; no test (every reading in the cell passes every input of its kind).</td></tr>
+<tr><td>Q, e, K</td><td>Q = q/e, the charge in units of the proton's, e = q<sub>p</sub> &gt; 0 (QD2, a decision). K = {−2, −1, 0, 1, 2}.</td></tr>
+<tr><td>Δ, s</td><td>Δ = κ<sub>Q</sub>s, the step of charge; s = ħ, the unit of action, one for every internal space (the axiom and AN-1). The step relation, that the step a measurement resolves is one unit of turning times κ<sub>Q</sub>, is UNTRACED.</td></tr>
+<tr><td>Reading</td><td>A reading of a row on K<sub>Q</sub>: whole q, share q, band [lo, hi], limit |q| &lt; u, share band [lo, hi], each q, lo, hi, u ∈ ℚ, in units of e.</td></tr>
+<tr><td>Admitted</td><td>whole q: q = ⌊q⌋. share q: with i = |q| + |1 − q|, (1 − i)/2 ≤ q ≤ (1 + i)/2 (true for every q). band: ⌈lo⌉ ≤ hi. limit: 0 &lt; u. share band: lo ≤ hi and both ends admitted as shares.</td></tr>
+<tr><td>R<sub>Q</sub>(r)</td><td>The list of a row's electric readings (3.1).</td></tr>
+<tr><td>Certifies, Alarm</td><td>Certifies(r, Q, admitted): R<sub>Q</sub>(r) is not empty and every reading is Admitted. Certifies(r, Q, noReading): R<sub>Q</sub>(r) is empty. Alarm(r, Q): some reading is not Admitted. A reading is observed on the row's own tag when its quantity is on the row's list of values observed on its own tag.</td></tr>
+<tr><td>Occupied set; Candidate</td><td>The occupied set P ⊆ ℤ of a population: the whole steps some row carries. Candidate(allowed, occupied, x): x is allowed and not occupied. The steps left: Δℤ ∖ ΔP.</td></tr>
+<tr><td>The image</td><td>The charges κ<sub>Q</sub>J<sub>Q</sub>(y) of the modal waves y of the selected Form that return after one trip, e<sup>i∮Θ(y)/s</sup> = 1 (<code>space-charge</code> 3.7, 3.8).</td></tr>
+<tr><td>A share; the action budget</td><td>A share j: the turning carried by a part of one whole wave, J − j by the rest; the budget I = Σ<sub>n</sub> E<sub>n</sub>/ω<sub>n</sub> (<code>space-charge</code> 3.10).</td></tr>
+<tr><td>D-SPACE, D-JOINT</td><td>The two domains of the axiom: each internal space's wave makes its own trips (u<sub>a</sub> = 1 for every space a), or only a whole's joint wave across the seven spaces returns (Π<sub>a</sub>u<sub>a</sub> = 1) (<code>space-charge</code> 3.9).</td></tr>
+<tr><td>A pair case</td><td>Two census rows paired by entry and Monte Carlo number, never by charge: a particle and its antiparticle; a row the listing flags as its own partner; a self-flagged row with an explicitly listed partner.</td></tr>
+<tr><td>The reversal 𝒞</td><td>On a whole of the seven spaces: every electric mode turned the other way (each mode reflected in its value plane), with a colour action and a flavour action, the identity on spin, inertia and the gravitational coupling, and −1 on the charge coupling's receiver (<code>attr-antiparticle</code> C1).</td></tr>
+<tr><td>s<sub>det</sub></td><td>The expected detected signal of a search: Σ<sub>k</sub> 𝒳<sub>k</sub> ∫ r<sub>k</sub>(y) a<sub>k</sub>(y) ε<sub>k</sub>(y) dy, with 𝒳<sub>k</sub> the exposure of preparation k, r<sub>k</sub> its true rate density, a<sub>k</sub> its acceptance and ε<sub>k</sub> its efficiency (equation (5)).</td></tr>
+</tbody></table></div>
+
+
+<h2 class="art-h" id="s7"><span class="sn">7</span>Everything else</h2>
+<p class="art-lb">The working area: the derivation in outline, what is not yet understood, premises and laws, and the published page's other parts</p>
+
+<h3 id="p7-1">7.1 The derivation in outline, with its carriers</h3>
+<ol class="steps">
+<li>The space's image (cited): on the standing-wave axiom a wave that makes its own trips has J<sub>Q</sub> ∈ sℤ; with P5 its charge is in Δℤ, and every step of Δℤ has such a wave (<code>space-charge</code> 3.8; <code>whole_turn_charge</code>, <code>turnImage_proof</code>). A part inside a whole carries any share within the budget (<code>space-charge</code> 3.10).</li>
+<li>The test of one reading, in units of e (3.2 to 3.4): the image's whole steps become the lattice ℤ, a window must hold a step, a share always passes. The equivalences are integer arithmetic (the census Lean's general tests).</li>
+<li>The readings of a row (3.1): the listed charge as a whole or, for a quark row, as a share, and each printed window.</li>
+<li>The census statement (3.5, <code>pattern-overview</code> 3.2): a row passes when every reading passes, and an alarm is exactly a failing reading.</li>
+<li>The instances: the certificates decide every row of editions 1 to 3 by kernel computation (1,195 · 0 · 1 each); editions 4 and 5 carry edition 3's electric columns unchanged.</li>
+<li>The image against the population (3.6): the census's whole steps are exactly K; Δℤ ∖ ΔK = {mΔ : |m| ≥ 3}, each with a wave.</li>
+<li>The pairs (3.7) and the searches (3.8): the pair table read after the pairing; a bound under one step fixes a sum of steps; off Δℤ, no returning wave, so an empty event, zero production and zero signal.</li>
+<li>The constants (3.9): every census reading is a ratio to the proton's step, so its register row is zero.</li>
+</ol>
+
+<h3 id="p7-2">7.2 Worked examples</h3>
+<p>None. The census rows are instances by observation of the general statements, read as constraints, not worked examples (<code>pattern-overview</code> 3.2; the author's word that the census rows are constraints). The three-mode wave carrying thirds inside one whole (J<sub>Q</sub>/s = 1, I/s = 5/3, E<sub>Q</sub>/(ω₁s) = 3), cited by the published page's completion tests, is <code>space-charge</code>'s worked example and awaits the author's yes by name there (its D3); nothing here uses it.</p>
+
+<h3 id="p7-3">7.3 What is not yet understood</h3>
+<p><b>n1. Which waves make their own trips: D-SPACE or D-JOINT</b> (EP-12; register R053 TRIP-DOMAIN; central insight 9). The author (30 November 2026): "The science can tell us, but we need a standing wave in all internal dimensions, and it can't interfere with itself in the past and future." And: "But, we need to allow for this idea." On D-SPACE a separated fraction has no wave (3.8); on D-JOINT a part could pass with another space carrying the missing phase (<code>space-charge</code> 3.9). What decides: a confirmed separated fractional whole would select D-JOINT. Lee 2002 found none between 0.15 e and 0.85 e among 1.7 × 10⁷ drops; the S027 listing prints nonzero numbers of events in nine entries, each at its own reduction (2.8).</p>
+<p><b>n2. Which wave a tagged antiparticle prepares</b> (AS-P11, UNTRACED; G4; register R460 ANTI-REVERSAL). The author (30 November 2026): "We don't get to make this decision. It's what the math and observations tell us." The reversal gives −q at equal energy (3.7); <code>attr-antiparticle</code> lists the readings an antiparticle could have on the electric plane and which observation tells them apart. Charge is observed on both signs on three pairs.</p>
+<p><b>n3. Why the listed wholes stop at ±2.</b> On file only on the composition H-ADD (UNTRACED, IMPORT; <code>quark-attributes</code>): no general statement is on file for a whole of any number of parts. Nuclei reach +3, so the stop belongs to which compositions of shares are admitted as wholes, not to the electric space alone (register R455 SHARE-PREMISES).</p>
+<p><b>n4. The rate at which a whole of a given step is made.</b> None follows from the charge alone (3.8). The odds of a collapse are settled (the odds are the shares of physical volume, ODDS-1, <code>odds_eq_share_of_physical_volume</code>); writing them for a production event, with a production map and a positive lower bound on a family's detectable rates, is Part VIII's task (<code>bsm-pattern</code>, <code>bsm-new-particles</code>).</p>
+<p><b>n5. A part's charge inside a tagged whole.</b> The signed moment ⟨J[g<sub>k</sub>]⟩ = −J<sub>k</sub>/2 is <code>space-charge</code>'s; no registered internal probe that reads it is on file (what a tagging registers of a share: the Collapse's property C29 in its list of properties).</p>
+<p class="note">Set aside by the author, and kept out: d1, the fourth column of the published page's table: "set it aside." (2 December 2026); d2, the page's demands of individual placement of each row (item 3 of his "yes to all 6 questions above." of 1 December 2026: census rows as constraints); d3, the inner workings of a charge-changing event. The author (1 December 2026): "We might want to put a note saying" ... "How collapse works is out of scope of this document". The totals kept in every collapse (A3 item 5) and the odds (n4) stay in scope.</p>
+
+<h3 id="p7-4">7.4 The premise table</h3>
+<div class="wrap"><table>
+<thead><tr><th>Premise</th><th>Label</th><th>Where it is used</th><th>Could Granularity or the Collapse carry it?</th></tr></thead>
+<tbody>
+<tr><td>The standing-wave axiom</td><td>AXIOM (the author's yes, 2 December 2026); its proof from the Geometry owed</td><td>3.2, 3.6, 3.8</td><td>Granularity: its admissible waves are this test (Granularity's list of properties, G01, G02)</td></tr>
+<tr><td>TURN-Q, the turn the axiom compares on K<sub>Q</sub></td><td>UNTRACED (the selector's output)</td><td>3.2, 3.8</td><td>Granularity with the Geometry: which closed cycle is compared (G10)</td></tr>
+<tr><td>D-SPACE (which waves make their own trips)</td><td>not yet understood (EP-12); JUST IS candidate, or an observation decides</td><td>3.8, the physical reading of 3.2 and 2.5</td><td>Granularity (G09), with the Collapse's domain (C09)</td></tr>
+<tr><td>P5, q = κ<sub>Q</sub>J<sub>Q</sub></td><td>DEFINITION (DEF Q-1)</td><td>3.2, 3.6, 3.8</td><td>None needed</td></tr>
+<tr><td>QD2, e = q<sub>p</sub></td><td>DECISION</td><td>every reading in units of e; 3.9</td><td>None needed</td></tr>
+<tr><td>The step relation Δ = κ<sub>Q</sub>s</td><td>UNTRACED; an observation decides (register R466)</td><td>3.2, 3.6, 3.8</td><td>Granularity (whole steps)</td></tr>
+<tr><td>s = ħ, one unit for every space</td><td>JUST IS (registry 3.1); Planck's constant OBSERVED, used as the anchor; h exact by the SI</td><td>Δ throughout</td><td>Granularity's unit (G03)</td></tr>
+<tr><td>The Form (P1 to P4, P6)</td><td>selected, sufficient and not unique (SEL-01); UNTRACED as physics</td><td>3.4, 3.6</td><td>P6's finiteness could be Granularity's; the rest no carrier on file</td></tr>
+<tr><td>A3 item 5: the totals of the readings are kept in every collapse</td><td>AXIOM</td><td>2.3, 3.5 (the 247 daughter cells)</td><td>The Collapse: it keeps every declared total (C02), on ROLLS-OCCUR (C03, JUST IS candidate)</td></tr>
+<tr><td>Each daughter of a decay is a complete whole whose listed charge is its reading</td><td>JUST IS candidate (register R661)</td><td>2.3, 3.5</td><td>The Collapse: it groups its outcome into outgoing wholes (C54)</td></tr>
+<tr><td>The census values at their labels</td><td>OBSERVED (8 own tag; 247 through daughters); IMPORT (25 attributions, 901 assignments, 2 search hypotheses)</td><td>3.1, 3.5, 3.6</td><td>No: observations and the listing's values</td></tr>
+<tr><td>Quark rows read as shares (the family flag)</td><td>IMPORT</td><td>3.1, 2.5</td><td>What a share is, and what a tagging registers of it: the Collapse (C29), with insight 10</td></tr>
+<tr><td>The listing's pairing by entry and Monte Carlo number</td><td>IMPORT</td><td>3.7</td><td>No</td></tr>
+<tr><td>AS-P11, the antiparticle as the reversed wave</td><td>UNTRACED (G4 central principle); not a hypothesis here</td><td>n2 only</td><td>The Geometry's reversal (Y38, DERIVED) and which operation is physical (Y40)</td></tr>
+<tr><td>The CPT pairing (census-made rows, attributions)</td><td>IMPORT</td><td>2.3 (25 cells), comparison E2</td><td>No</td></tr>
+<tr><td>Each search's exposure, acceptance, efficiency, response and number of events</td><td>IMPORT, at its own reduction</td><td>2.8, 3.8 instances</td><td>The Collapse: what a detector registers (a forward map; C29)</td></tr>
+<tr><td>Each precision bound's reduction (S003DQ, S016DQ, S016DQ2, S000Q, S066CHR, S017Q)</td><td>IMPORT; the readings OBSERVED</td><td>2.6, 2.7, 3.3, 3.7</td><td>No</td></tr>
+<tr><td>Lithium nuclei at +3 (AMS)</td><td>OBSERVED; the charge identification an IMPORT reduction</td><td>2.4, 3.6</td><td>No</td></tr>
+<tr><td>Census rows as constraints</td><td>HINT (the author's "yes to all 6 questions above.", 1 December 2026)</td><td>the reading of every instance</td><td>Not a premise of the mathematics</td></tr>
+</tbody></table></div>
+
+<h3 id="p7-5">7.5 The law list</h3>
+<div class="wrap"><table>
+<thead><tr><th>Law</th><th>Label</th><th>What rests on it</th><th>Disposition</th></tr></thead>
+<tbody>
+<tr><td>Charge balances across a complete event (the published page's OPL-0240)</td><td>Now A3 item 5, AXIOM</td><td>The 247 daughter cells</td><td>Carried by the axiom; the Collapse keeps every declared total (C02)</td></tr>
+<tr><td>The step relation Δ = κ<sub>Q</sub>s</td><td>UNTRACED</td><td>The physical reading of 3.2, 3.6, 3.8</td><td>On the law list for review; an observation decides (R466)</td></tr>
+<tr><td>The CPT theorem; the Gell-Mann–Nishijima relation Q = T₃ + Y/2</td><td>IMPORT, comparison side</td><td>Nothing (E1, E2)</td><td>Comparison only; the second is on the register's law list (R459)</td></tr>
+<tr><td>The laws inside each experiment's reduction (molecular additivity; charge balance in neutron beta decay; bound-state quantum electrodynamics; an Aharonov–Bohm phase model; cosmological charge asymmetries; production models)</td><td>IMPORT</td><td>Each window's value, at its label</td><td>Load bearing only for the instance it reduces; no general statement rests on one</td></tr>
+<tr><td>Equation (5), the expected signal of a search</td><td>A definition of the quantity; each search's model of it IMPORT</td><td>3.8</td><td>The theorem holds for every rate, exposure and response</td></tr>
+</tbody></table></div>
+<p class="note">Unreviewed laws and imports the results rest on: the selected Form (UNTRACED), TURN-Q (UNTRACED), D-SPACE (not yet understood), the step relation (UNTRACED), the listing's assignments, attributions and pairing (IMPORT, at their cells), and the experiments' reductions (IMPORT, at their windows). No result rests on a formula of general relativity, and nothing rests on the first paper.</p>
+
+<h3 id="p7-6">7.6 The published page's other parts, carried word for word</h3>
+<p class="note">Its scope's obligations, its method and its completion tests, copied by program. Their sentences that are out of date are listed in 7.7.</p>
+<div class="carried">
+<p class="from">Published page, v2.10.0 · §1, Scope: the obligations q-O1 to q-O4</p>
+<div class="wrap"><table class="carried-t"><thead><tr><th>Exact obligation</th><th>Proof that it is an obligation</th><th>One closing relationship</th><th>State</th></tr></thead><tbody><tr><td><b>q-O1.</b> For every measured electric observable used, exhibit a permitted wave or set of waves whose reading lies in its reported acceptance region, or identify the incompatible premise.</td><td>Electric P5 says “<span class="m">q = κJ<sub>Q</sub>, κ &gt; 0</span> with a signed reference”, <b>UNTRACED</b>, I-q §3, and I-q §3 gives its use as “Every physical electric reading.” A measured electric observable on the claimed participants is then a function of their readings <span class="m">κJ<sub>Q</sub></span>. If no permitted wave or set of waves gives a value in the reported region, P5 fails on that observation. First evaluate that reading on the claimed participants. Then apply the actual experimental function to it. Finally compare with the reported interval. For a one-particle instrument the function is the identity. The proposed extension from a joint bound to one absolute charge fails at the second step.</td><td><span class="m">H<sub>k</sub>(R(u<sub>i<sub>1</sub></sub>),…,R(u<sub>i<sub>t</sub></sub>)) ∈ C<sub>k</sub>, u<sub>i<sub>j</sub></sub> ∈ 𝒮</span>.</td><td>Closed for the charge-level readings and stated reductions in V–M. Identification at the raw-detector level is open precisely for the missing maps and data in Appendix D.</td></tr><tr><td><b>q-O2.</b> Within the constructed electric admission domain, give its charge image, test the supported whole positions, and give the set difference.</td><td>CU-P11 says “Every complete electric wave implements the signed action-phase return in one <span class="m">s<sub>*</sub></span>”, <b>UNTRACED</b>, I-q §3. Equation (2) maps such a packet to an integer sector. Each supported whole position must therefore have a witness in that image on the common calibration. The document claims in its Scope the readings that the admission allows and no listed particle shows (L). That claim is the set difference. A measured value needs at least one admissible preimage. It cannot by itself select every microscopic preparation with that reading.</td><td><span class="m">P ⊆ R(𝒜<sub>q</sub>)</span>, with <span class="m">R(𝒜<sub>q</sub>)∖P</span> evaluated on the specified population.</td><td>Closed conditional on P5, CU-P11, the primitive reference and the per-channel inputs in V. Deriving CU-P11 has the exact stop in Appendix D.</td></tr><tr><td><b>q-O3.</b> For each independent constant of the five-constant Form, give its inverse or exhibit all freedoms that preserve the available observations and the readings that would resolve them.</td><td>The document claims in its Scope the count of the test of numerical definition (N). The governing master defines a physically fixed space as having “independent constants fixed”, a scope definition, <b>EXPLANATION</b>, and no step of the proof rests on that sentence. The numerical claim requires checking injectivity of its observable map. The log rows establish its local rank. The explicit family proves the global degeneracy on each fixed discrete branch.</td><td><span class="m">{c':F(c') = F(c)}</span> equals the family in N3 for the available calibrated charge coordinates, allowing the unmeasured preparations to vary.</td><td>The obligation to determine the count is closed. Physical fixing by (4) is open.</td></tr><tr><td><b>q-O4.</b> An observation used to fix a constant or share cannot also be its independent forward test in the same calculation.</td><td>“A read-back of the same value supplies no independent identification”, governing master, anchor contract, <b>EXPLANATION</b>. Substituting an inverse into its own forward equation reproduces its input identically wherever the inverse exists. An independent test must be capable of returning a different result.</td><td><span class="m">𝒪<sub>anchor</sub>∩𝒪<sub>test</sub> = ∅</span>, with shared calibration covariances retained.</td><td>Closed. Absolute packet anchors are empty. N5 names the separate relative tests. The H-ADD input and test sets are disjoint. The tests of the share values that can return a different result are the two nucleon charges (M). The antiproton value <span class="m">−1</span> is the reversal of the measured proton total, not a separate test of the share values.</td></tr></tbody></table></div>
+</div>
+<div class="carried">
+<p class="from">Published page, v2.10.0 · §2, Method</p>
+<p>Start with the observable needed to identify the charge. Read its unit, participants and detector operation, and distinguish a tag, a direct bound and a channel sum. On the internal clock, calculate the circulation of the fixed-end wave, turn its displacement and momentum together, and compare whole and component readings. Finally vary the five constants and the unmeasured preparations, and test which laboratory readings change. The programme is finite because the catalogues are finite and equations (1)–(3) cover the entire infinite wave family analytically. <span class="deadlink">Values</span> · <span class="deadlink">Wave calculation</span> · <span class="deadlink">Numerical test</span></p>
+</div>
+<div class="carried">
+<p class="from">Published page, v2.10.0 · §7, the completion tests</p>
+<div class="wrap"><table class="carried-t"><thead><tr><th>Finite test</th><th>Result</th></tr></thead><tbody><tr><td>Account for 110 frozen table lines, including Q123, and all 1,170 wider rows</td><td><b>Pass.</b> Exact frequencies and all twelve fractional exceptions printed.</td></tr><tr><td>Pair using identifiers or explicit adjacent particle/antiparticle rows, independently of charge</td><td><b>Pass.</b> Zero charge-sum failures in 48 frozen and 500 wider distinct pairs. Unpaired rows enumerated or counted separately.</td></tr><tr><td>Exhibit positive-energy signed and neutral preparations, exact turn and sector energies</td><td><b>Pass on the stated Form.</b> Physical whole admission is <b>conditional on CU-P11</b>.</td></tr><tr><td>Realize the thirds inside one returning whole and test each as a separated product</td><td><b>Pass on the stated Form and closing.</b> <span class="m">J<sub>Q</sub>/s<sub>*</sub> = 1, I/s<sub>*</sub> = 5/3, E<sub>Q</sub>/(ω<sub>1</sub>s<sub>*</sub>) = 3</span>.</td></tr><tr><td>Separate charge, charge-to-inertia ratio, channel balance and assigned internal share</td><td><b>Pass at the level of the supplied instrument descriptions and reductions.</b> Raw event and calibration inversions identified in Appendix D are <b>not evaluated</b>.</td></tr><tr><td>Count all five constants, compute the eligible rank and exhibit the degeneracy</td><td><b>Pass.</b> Eligible rank zero. Absolute-spacing design rank one. Full resolving design rank five.</td></tr><tr><td>Identify further particles from an unfilled electric sector</td><td>The one-space result is <b>constructed</b> as a set difference. A tagged whole is <b>stopped at the missing joint preparation-to-reading map</b> in I-orth.</td></tr></tbody></table></div>
+</div>
+
+<h3 id="p7-7">7.7 Where the published page says more or less than today's carriers</h3>
+<p class="note">For the next release; nothing published changes here. Each row names the carried sentence and what holds today.</p>
+<div class="wrap"><table>
+<thead><tr><th></th><th>The published page</th><th>Today</th></tr></thead>
+<tbody>
+<tr><td>L1</td><td>CU-P11, "UNTRACED" (the abstract, the table "The pattern of this space", the teacher's summary, the mathematics under "Relative precision", equation (5)'s paragraph, q-O2, the completion tests)</td><td>The standing-wave axiom, AXIOM (the author's yes of 2 December 2026). Stronger than the page.</td></tr>
+<tr><td>L2</td><td>"Electric P5 ... UNTRACED" (q-O1)</td><td>A definition (DEF Q-1).</td></tr>
+<tr><td>L3</td><td>OPL-0240, IMPORT (P, "Wholes")</td><td>A3 item 5, AXIOM.</td></tr>
+<tr><td>L4</td><td>"No tested pair fails" (P, "Particle and antiparticle"); "48 frozen and 500 wider distinct pairs" (completion tests): 548</td><td>107 of the frozen list's 108 distinct (entry, Monte Carlo) keys are also in the wider list, so 548 is a number of checks in two overlapping lists, not of distinct pairs. The census pair table has 665 cases: 663 pass, and two alarms on the listing's self flags (2.6).</td></tr>
+<tr><td>L7</td><td>A word outside today's list, in the carried prose, eleven times: V's opening (<span class="cq">"from being counted twice"</span>); V's wider table (<span class="cq">"These are counts of listing rows"</span>, <span class="cq">"Its counts do not provide 1,170 instrument measurements"</span>); P, "Particle and antiparticle" (<span class="cq">"The wider counts are 500, 138 and 32"</span>); the mathematics under "Relative precision" (<span class="cq">"Counting the Bressi neutron inference"</span>); the searches' table (<span class="cq">"a universal zero count"</span>); q-O3 (<span class="cq">"the count of the test"</span>, <span class="cq">"determine the count"</span>); the completion tests (<span class="cq">"counted separately"</span>, <span class="cq">"Count all five constants"</span>); and once in equation (5)'s left-out yields</td><td>Each stands for a number of rows, of pairs, of constants or of events, or for adding up; listed one by one for the author, none changed.</td></tr>
+<tr><td>L17</td><td>Two more words outside today's list, in the carried prose: <span class="cq">"the numerical database fields"</span> (V's table, S017Q), meaning the columns of a database; <span class="cq">"travelling or material candidates"</span> and <span class="cq">"A freely travelling product"</span> (L's table), of particles in motion</td><td>The first names the columns of a database and the second particles in motion; neither names a thing the word list excludes, nor a change said to move. Listed, not changed.</td></tr>
+<tr><td>L9</td><td>The frozen list (97 whole rows, 109 numeric rows, the bins 3, 22, 44, 25, 3) and the wider list of 1,170 rows</td><td>The census of 1,196 rows: wholes 26, 282, 567, 282, 26 at −2 to +2, twelve thirds, one row with no charge (Figure C).</td></tr>
+<tr><td>L10</td><td>"Its eligible absolute-calibration rank is zero of five"; "The primary transit series needed for that numerical determination is absent"; "Not numerically defined ... N = 5, r = 0"; q-O3's "Physical fixing by (4) is open"</td><td>For the particle evidence, unchanged: the census fixes no constant (3.9). For the space, <code>space-charge</code> 3.11 now has κ<sub>Q</sub> fixed through Millikan's 1916 readings (IMPORT reductions) and the unit s = ħ by the axiom, with Millikan's 1913 drops as a test of it. Stronger than the page.</td></tr>
+<tr><td>L11</td><td>"The Geometry also gives explicit thirds inside a returning whole"; the completion test "Realize the thirds inside one returning whole"</td><td>The general statement is 3.4 (every share inside a whole); the explicit three-mode wave is <code>space-charge</code>'s worked example, awaiting the author's yes (7.2).</td></tr>
+<tr><td>L12</td><td>"the primitive identification Δ = q<sub>p</sub>, m<sub>n</sub> = 0 is therefore fixed by an eligible anchor" (under "Relative precision")</td><td>m<sub>n</sub> = 0 is picked by the neutron's window under one step (3.3), with the unit by QD2 (a decision).</td></tr>
+<tr><td>L13</td><td><span class="cq">"would give an incorrect yield"</span> (the searches' paragraph)</td><td>A verdict word outside today's list, in approved prose: listed, not changed.</td></tr>
+<tr><td>L14</td><td>Equation (5)'s paragraph: the two yields (a hypothetical CMS cross section; Lee's oil at the published limit)</td><td>Left out on the default of decision P1 (7.8).</td></tr>
+<tr><td>L15</td><td>Lee 2002's window "0.18e ≤ |Q<sub>residual</sub>| ≤ 0.82e" (searches' table)</td><td>Lee 2002's own text reads "between 0.15 e and 0.85 e"; which window the listing prints is to be read at the source (the page's table is carried as it is).</td></tr>
+<tr><td>L16</td><td>"Use two orthogonal circles" (L's table)</td><td>The two circles are two modes of one wave on K<sub>Q</sub>; the sentence says nothing about the angle between internal spaces, which is not yet defined.</td></tr>
+</tbody></table></div>
+<p class="note">Not carried, so not listed again: L5 and L6, two sentences of the published page's Appendix C (one with general relativity's term for a boundary, one that names a store as a thing), replaced here by the block on established physics; L8, the two sentences of N5 and N6 that fail the proof gate's G3 (they move with N to <code>space-charge</code>). Nothing found rests on the first paper.</p>
+
+<h3 id="p7-8">7.8 The toy yields (the author's decision P1, on its default)</h3>
+<p>The published page multiplies a hypothetical 1 fb cross section by the CMS exposure, and Lee's oil by the published limit, and says itself that this "does not reproduce the experiment's confidence procedure"; no result rests on either. Under the proof gate these are toy calculations, and the specification's default is that they leave the document; this page applies the default. The second also carries a rounded number: it uses 6.022 × 10²³ for Avogadro's number, which is exact by definition at 6.022 140 76 × 10²³, and carries the rounded 4.22 into 4.94. Whether they stay instead, in a box marked as a toy calculation and recomputed at full precision, is the author's question P1.</p>
+
+<h3 id="p7-9">7.9 Secondary documents</h3>
+<ol class="steps">
+<li>The published "The pattern of the electric charge space" (v2.10.0), as a moved page with its frozen lists and its program: <a href="https://github.com/ChrisBergstromBeamish/general-relativity/blob/main/Internal-Spaces/Electric-Charge/Patterns.md">general-relativity, Internal-Spaces/Electric-Charge/Patterns.md</a>.</li>
+<li>The census editions 1 to 5 (summaries, label conventions, the 2026 listings), as the evidence page (Lean root, <code>quarks\evidence\census-ed5\</code>; not public).</li>
+<li>The census pair table, charge column, with the two self-flag rows (Lean root, <code>particle-patterns/ParticlePatterns/PairsEd3.lean</code>).</li>
+<li><a href="../unit-electric-charge/unit-electric-charge.html"><code>unit-electric-charge</code></a>, for the measured unit of charge (Millikan, Anderson, STAR, AMS).</li>
+<li>The search listings S015, S025 and S027 with equation (5), shared with Part VIII.</li>
+<li>The claims page of the electric space (LEAN-3): <a href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/internal-spaces/Electric-Charge/README.md">particle-reconstruction-lean-proofs, internal-spaces/Electric-Charge</a>, which Section 5 now supersedes for this page.</li>
+<li>The draft of 4 December 2026 and its independent check: <a href="codex_draft/CODEX_REPLY.md">codex_draft/CODEX_REPLY.md</a>, <a href="reviews/CHECK-DRAFT-PATTERN-CHARGE.md">reviews/CHECK-DRAFT-PATTERN-CHARGE.md</a>.</li>
+</ol>
+
+
+<h2 class="art-h" id="appxA"><span class="sn">A</span>Objections, each with the place that answers it</h2>
+<p class="art-lb">For every review: the objections that do not hold, each with the place on this page that answers it</p>
+<p class="obj">1. Most passing cells are the listing's own assignments, so the census shows nothing.</p>
+<p class="ans">The page says so itself, in its title, in 2.3 and in Figure D: 901 of the 1,195 are assignments, and agreement there is no result. The census is a set of constraints at their labels (2.1). The tests that could have failed are the 8 observations on the rows' own tags, the 247 read through daughters, the windows of the neutron, the photon and the neutrinos (2.7), the pair table (2.6) and the thirds under the whole test (2.5).</p>
+<p class="obj">2. The whole test is empty: listed charges are whole numbers by construction.</p>
+<p class="ans">For the assignments, yes (2.3). It is not empty as a test: the twelve thirds fail it (3.2's listed instance), and a window passes only when it holds a step, which for the neutron's window picks step 0 alone (3.3).</p>
+<p class="obj">3. The top quark's charge is measured (0.64 ± 0.08), so a fractional charge is observed.</p>
+<p class="ans">3.4: the window holds +2/3 and a continuum of other shares, and every share passes; it reads tracks in jets, not a part inside a tagged whole. What would read a part is named in n5; none is on file.</p>
+<p class="obj">4. Searches have reported fractional charges (LaRue, Halyo, Basile, Ghosh), so a separated fraction exists.</p>
+<p class="ans">2.8 and Figure F: every number of events stands at its own reduction (IMPORT), and two have follow-ups on file that read against them. The theory's zero true rate holds on D-SPACE (3.8); a confirmed separated fraction would select D-JOINT, a domain this page keeps open on the author's word (n1). Neither outcome is an alarm against the axiom.</p>
+<p class="obj">5. Conservation of charge alone forbids a separated fraction.</p>
+<p class="ans">It does not: a kept total of zero allows a separated pair (q, −q) (the Collapse's list of properties, C45, DERIVED). On this page the exclusion comes from the admission on D-SPACE (3.8), not from the kept totals.</p>
+<p class="obj">6. Whole charges need the Standard Model's representations, or a monopole.</p>
+<p class="ans">E1 and 3.2: on the standing-wave axiom every wave that makes its own trips has a whole number of steps, with no representation and no monopole.</p>
+<p class="obj">7. μ⁻ and τ⁻ fail the pair test, so the pairs fail.</p>
+<p class="ans">2.6 and 3.7: the two alarms rest on the listing's flag that each row is its own partner (IMPORT); their explicitly listed partners μ⁺ and τ⁺ give the opposite charges, and those pairs pass.</p>
+<p class="obj">8. The theory should say why the wholes stop at ±2; something has to be imposed to stop them there.</p>
+<p class="ans">Nothing is imposed. Why they stop is not yet understood (n3), with the question it belongs to named (which compositions of shares are admitted as wholes); nuclei at +3 show that the electric space alone does not stop at ±2.</p>
+<p class="obj">9. If the census fixes no constant, the space has no numbers.</p>
+<p class="ans">3.9 says only that the census fixes none; <code>space-charge</code> 3.11 fixes κ<sub>Q</sub> and the unit by other observations and names the three measurements that would fix the rest.</p>
+
+<h2 class="art-h" id="appxB"><span class="sn">B</span>What is shown and what is not yet shown</h2>
+<div class="wrap"><table>
+<thead><tr><th>Statement</th><th>State</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>The test of one reading: whole, window, limit, share</td><td>Shown, for every rational reading (Lean root)</td><td>3.2 to 3.4</td></tr>
+<tr><td>Every census charge passes; no alarm; one row with no charge</td><td>Shown, in every edition, as instances (generated certificates)</td><td>3.5</td></tr>
+<tr><td>Each passing reading has its wave</td><td>Shown on the axiom with P5 and the step relation (the image, Lean root and public); the joint form in the checked draft</td><td>3.5, 3.6</td></tr>
+<tr><td>What each passing value rests on</td><td>Shown (the census's labels, tallied by program)</td><td>2.3, Figure D</td></tr>
+<tr><td>The listed wholes sit at −2 to +2 only; every larger step has a wave</td><td>Shown (the census tallied; the image)</td><td>3.6</td></tr>
+<tr><td>The thirds fail the whole test and pass as parts</td><td>Shown; that a lone third has no wave, on D-SPACE</td><td>3.2, 3.4</td></tr>
+<tr><td>Opposite charges on every pair found without using charge, but for the two self flags</td><td>Shown on the pair table (663 of 665)</td><td>3.7</td></tr>
+<tr><td>A bound under one step fixes a step, or a sum of steps</td><td>Shown</td><td>3.3, 3.7</td></tr>
+<tr><td>Zero true rate and zero signal for every charge off Δℤ</td><td>Shown on D-SPACE, in the checked draft (<code>fractionalSignal</code>); not placed</td><td>3.8</td></tr>
+<tr><td>The census fixes no constant</td><td>Shown (public)</td><td>3.9</td></tr>
+<tr><td>A muonium-type ratio bound fixes a sum of steps</td><td>Not yet shown: the statement is in a scratch file not yet compiled</td><td>3.7</td></tr>
+<tr><td>Which waves make their own trips; which wave an antiparticle prepares; why wholes stop at ±2; the rate of a given step; a part's charge inside a whole</td><td>Not yet understood</td><td>7.3, n1 to n5</td></tr>
+</tbody></table></div>
+
+
+<footer id="foot">
+<p><code>pattern-charge</code> · first pass, 6 December 2026 · built by <code>tools/build.py</code> from <code>parts/</code>; the published page's prose copied by program from its Markdown, the figures C to E tallied from census edition 5 and the pair table. The requirements of the proofs: every result is carried by mathematics in the general sense (every reading, every row, every population; nothing dropped as small; no place singled out; there is no difference between inside and outside L). Worked examples carry nothing and are expected only once the theory is complete.</p>
+</footer>
+</main>
+</body>
+</html>

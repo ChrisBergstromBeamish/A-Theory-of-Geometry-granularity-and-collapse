@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Pattern in the Colour Space (K_C)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+  --plus:#2f5d8a; --zero:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+    --plus:#8db6dd; --zero:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  --plus:#8db6dd; --zero:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{overflow-x:auto}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.pl{background:var(--fixed-bg);color:var(--fixed);border:1px dashed var(--fixed)}
+.pill.sc{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.pb{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.small{font-size:14.5px;color:var(--ink2)}
+.quote{font-style:italic}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:7%}
+#s5-table th:nth-child(2){width:33%}
+#s5-table th:nth-child(3){width:20%}
+#s5-table code{font-size:12px}
+/* the author's approved prose, carried word for word */
+.approved{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:16px 20px;margin:12px 0 18px}
+.approved .src-lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--fixed);margin:0 0 8px}
+.approved h4{color:var(--accent)}
+.lmark{font:700 10.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--open);background:var(--open-bg);border:1px solid var(--open);border-radius:3px;padding:1px 4px;margin-left:3px;text-decoration:none;vertical-align:2px}
+.repl{border-bottom:2px dotted var(--open)}
+.lflag{background:var(--open-bg);border-radius:2px}
+.approved .m,.m{font-family:"Cambria Math","STIX Two Math",Cambria,Georgia,serif;white-space:nowrap}
+.approved .eq.m{white-space:normal}
+.approved details{margin:4px 0 12px;font-size:15.5px}
+.approved summary{cursor:pointer;color:var(--accent);font:600 13.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+.approved table{font-size:14px}
+.toy{background:var(--surface);border:2px dashed var(--open);border-radius:6px;padding:14px 18px;margin:14px 0}
+.toy .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+.inst{background:var(--surface);border:2px dashed var(--rp);border-radius:6px;padding:14px 18px;margin:14px 0}
+.inst .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--rp);margin:0 0 6px}
+.sv-cell{fill:var(--plane);stroke:var(--plane-line);stroke-width:1}
+.sv-empty{fill:none;stroke:var(--plane-line);stroke-width:1.2;stroke-dasharray:4 3}
+.sv-nr{fill:var(--plane-line)}
+.sv-w{fill:var(--accent);opacity:.75}
+.sv-q{fill:var(--minus);opacity:.75}
+.sv-g{fill:var(--fixed);opacity:.85}
+.sv-x{fill:var(--muted);opacity:.85}
+.sv-imp{fill:var(--open)}
+@keyframes cyc3{0%,30%{opacity:1}36%,94%{opacity:0}100%{opacity:1}}
+.ph{opacity:0;animation:cyc3 9s infinite}
+.ph1{animation-delay:0s}.ph2{animation-delay:-6s}.ph3{animation-delay:-3s}
+@media (prefers-reduced-motion: reduce){.ph{animation:none;opacity:0}.ph2{opacity:1}}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin:0 0 14px}
+.formula .row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;padding:6px 0}
+.formula .row+.row{border-top:1px dashed var(--line)}
+.formula .flab{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.formula .feq{font:19px/1.5 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 12px;font-size:15.5px;color:var(--ink2)}
+dl.key dt{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;color:var(--ink)}
+dl.key dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+.pillo{display:inline-block;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;margin-bottom:4px;color:var(--open);background:var(--open-bg)}
+td.c{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:17px;white-space:nowrap}
+ul.gaps{padding-left:20px;margin:0}
+ul.gaps li{margin:0 0 12px}
+/* drawing classes (the carried pictures, as the summary draws them) */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.8}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.55;fill:none}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-zero{stroke:var(--zero)}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-zero{fill:var(--zero)} .f-acc{fill:var(--accent)}
+.env{stroke-width:2.4;fill:none}
+.env-d{stroke-width:1.5;fill:none;stroke-dasharray:4 4;opacity:.6}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.o35{opacity:.35}
+.mk path{stroke:none}
+.ribbon{stroke:var(--muted);stroke-width:.9;fill:none;opacity:.35}
+.loop{stroke:var(--muted);stroke-width:1.3;fill:none;opacity:.75}
+.rung{stroke:var(--muted);stroke-width:1;opacity:.28}
+.tick{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.mbar{fill:var(--plane);stroke:var(--plane-line);stroke-width:1}
+/* drawing classes (the new pictures) */
+.sv-axis{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.sv-cone{fill:var(--accent-soft);stroke:none}
+.sv-edge{stroke:var(--accent);stroke-width:2.4}
+.sv-dot{fill:var(--accent)}
+.sv-dot2{fill:var(--minus)}
+.sv-dotz{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.sv-grey{fill:var(--plane-line)}
+.sv-greyline{stroke:var(--plane-line);stroke-width:1.4;stroke-dasharray:4 4}
+.sv-bar{fill:var(--accent);opacity:.85}
+.sv-bar2{fill:var(--minus);opacity:.85}
+.sv-base{stroke:var(--ink2);stroke-width:1.2}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-mut{fill:var(--muted)}
+.sv-b{font-weight:700}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .formula .row{grid-template-columns:1fr;gap:2px}
+  td.c{white-space:normal}
+}
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">Part VII · The patterns of the internal spaces · id <code>pattern-colour</code></p>
+<h1>The Pattern in the Colour Space (K<sub>C</sub>)</h1>
+<p class="sub" id="worktitle">Working title, the strongest statement its carriers hold: No Particle on File Has a Colour Reading, So Every Census Cell on K<sub>C</sub> Has No Reading and None Can Raise an Alarm, and Every Reading the Space Allows Is Left; the Three Colours Are Assignments That No Observation on File Reads, and No Search on File Reads Colour; at Every Colour Reading With Positive Energy the Number of the Wave's Lines Is Free From the Fewest Up; and No Observation on File Fixes a Constant of the Space</p>
+<div class="state" id="state"><b>State:</b> working page, first pass, built Sunday 6 December 2026 from what is on file that day. It derives nothing new and proves nothing new: every result below is cited from its carrier, at the carrier's strength, and every step not yet on file is named with its holder. This document's one Lean card, C1, is drafted and checked, not frozen: the author holds every proof until all the waves of documents are built (the author (6 December 2026): “Let's hold off on any proofs until all waves are built.”). No independent review and no round of editing yet. The heading is the index entry's title; the working title says what the carriers hold today and is the author's to change.</div>
+
+<div class="claim" id="claim">
+<p class="lab">The claim in words (not load bearing)</p>
+<p class="words">The census of the particles on file, 1,196 rows of the Particle Data Group's 2026 listing, routes no quantity to the colour space: no column, property or reduction of the listing reads a colour value with its uncertainty. So every colour cell of the census has no reading; none is admitted, and none can raise an alarm. That holds for every space the census routes nothing to and for every population of rows, and the census's colour verdict is one general statement, not 1,196 separate ones.</p>
+<p class="words">What the observations on file do read (rates, lifetimes, angles, tracks, channels, candidate numbers) are constraints, each at its own detector, on a forward equation from a colour wave that is not yet written. The three colours, the eight exchanges and the colour-neutral wholes are the comparison theory's assignments, and no observation on file reads them; no search on file identifies a product by a colour-sensitive reading. The colour space has room for every reading its Form allows: a zero reading that carries energy, distinct from the empty wave, and, at every reading with positive energy, any number of lines from the fewest up, so a whole reading does not tell how many colours there are. No observation on file fixes any of the space's three constants. With nothing placed, every reading the space allows is left.</p>
+<p class="lab">The claim in mathematics (load bearing)</p>
+<p><b>(C1) The census on K<sub>C</sub></b> (<a href="#p3-1">3.1</a>, <a href="#p3-3">3.3</a>). For every census row r, R<sub>C</sub>(r) = [ ] (the census routing, a DEFINITION resting on the OBSERVED inventory of the listing). For every space σ with R<sub>σ</sub>(r) = [ ] for every row r: every row certifies NO-READING on σ and raises no alarm there, and for every population rs the numbers of ADMITTED, ALARM and NO-READING cells are (0, 0, |rs|), in each of the three census editions that have Lean. At σ = colour, on each edition's 1,196 rows: (0, 0, 1196).</p>
+<p><b>(C2) The test of one reading</b> (<a href="#p3-2">3.2</a>; <code>space-colour</code>'s, cited). On the selected Form C0 (CC-P01, CC-P02, <span class="label">UNTRACED</span>; sufficient and not unique), a reading (ν, e, j) is admitted exactly when 0 &lt; ν and ν|j| ≤ e, and every such reading is carried by a wave. On the standing-wave axiom, in the one unit s = ħ, each closed cycle of a colour wave puts a lattice on its reading: the circuit with its sign inside one trip, J<sub>C</sub> ∈ ħ(ℤ + ½), which excludes J<sub>C</sub> = 0; the double circuit, 2J<sub>C</sub> ∈ ħℤ; the common phase, I<sub>C</sub> ∈ ħℤ, with J<sub>C</sub> then filling [−hI<sub>C</sub>, hI<sub>C</sub>] on a band h; the free return, 2E<sub>C</sub>/ν<sub>C</sub> ∈ ħℤ. The closed cycles of the three motions are a lattice of rank three; on READ-TURN (<span class="label">UNTRACED</span>) colour's turn is the circuit, and 2J<sub>C</sub> ∈ ħℤ on every reading of one trip.</p>
+<p><b>(C3) The inventory and the placement test</b> (<a href="#p3-4">3.4</a>). Placement(D) ⟺ ∀ i ∈ D, R ∩ [a<sub>i</sub> − δ<sub>i</sub>, a<sub>i</sub> + δ<sub>i</sub>] ≠ ∅. On file, D<sub>whole</sub> = ∅ (no tagged whole has a measured signed colour value with its uncertainty) and D<sub>share</sub> = ∅ (no share has an individually read colour label), so the placement holds on the empty domain and no alarm exists, for every image R. Three colours, eight exchanges and colour-neutral wholes are assignments of the comparison theory (<span class="label">IMPORT</span>), with no experimental uncertainty.</p>
+<p><b>(C4) What the observations read; the searches</b> (<a href="#p3-5">3.5</a>, <a href="#p3-8">3.8</a>). For every exposure and every bin response A<sub>b</sub>: Y<sub>b</sub> = ∫A<sub>b</sub> dN<sub>out</sub> and 𝔼[n<sub>b</sub>] = Y<sub>b</sub> + b<sub>b</sub>; dN<sub>out</sub> = 0 ⟹ Y<sub>b</sub> = 0. A family of observations constrains a colour wave u only through a forward map F<sub>k</sub>(u; apparatus); none is on file. No search on file has a colour-sensitive predicate. On D-SPACE a lone third fails its own electric whole turn, whatever its colour return.</p>
+<p><b>(C5) The room the Form has</b> (<a href="#p3-6">3.6</a>, <a href="#p3-7">3.7</a>). For every ν<sub>C</sub>, M<sub>C</sub> &gt; 0, every e, j and every k: a finite-energy family with energy e, reading j and exactly k occupied lines exists exactly when (e, j, k) = (0, 0, 0), or e &gt; 0, ν<sub>C</sub>|j| ≤ e and k ≥ k₀ (k₀ = 1 on the edge e = ν<sub>C</sub>|j|, 2 inside). The occupied zero (J<sub>C</sub> = 0 at E<sub>C</sub> &gt; 0) is not the empty wave (E<sub>C</sub> = J<sub>C</sub> = 0). For every r and b: a function f with b = f ∘ r exists exactly when b is constant on the fibres of r; so any assignment that gives two wholes with different classified values the same colour reading leaves no function from the reading to that value.</p>
+<p><b>(C6) No constant fixed</b> (<a href="#p3-9">3.9</a>; <code>space-colour</code>'s, cited). Every set of the constants a<sub>C</sub>, ν<sub>C</sub>, M<sub>C</sub> that agrees with every row on file has a partner that agrees and differs in a<sub>C</sub>, and likewise for ν<sub>C</sub> and M<sub>C</sub>; each is fixed by its named observation (ℓ = 2πa<sub>C</sub>, ω<sub>h</sub> = ν<sub>C</sub>|h|, E<sub>ref</sub> = M<sub>C</sub>ν<sub>C</sub>²h²A₀²), and none of the three can be left out. The unit is fixed: s = ħ.</p>
+<p><b>(C7) What the pattern leaves</b> (<a href="#p3-10">3.10</a>). The set P of placed colour readings is empty, and P = ∅ ⟹ R ∖ P = R for every image R: every reading of the Form, and on the standing-wave axiom every point of the lattice of whichever cycle is colour's turn, is left.</p>
+<p class="small">Class of every statement: every census row, every population of rows, every space the census routes nothing to, every edition with Lean; every reading of the cone; every value of the constants; every exposure and response. The census's numbers (1,196 rows; the published page's 110 and 1,170) are observations put into these general statements. No statement singles out a place, a clock or a number of bodies. Where a statement holds on a named premise (READ-TURN, TRIP-SIGN, D-SPACE), the premise is in the statement.</p>
+</div>
+
+<dl class="dep" id="header">
+<dt>Requires</dt>
+<dd>The census, OC-1 (edition 5; Lean for editions 1 to 3); DEF C-1 (colour is the attribute with CL1 to CL5); the standing-wave axiom with its one unit s = ħ (AN-1; the registry of things that just are, entry 3.1, OBSERVED, used as the anchor); A3 item 5; <a class="wc" href="../space-colour/space-colour.html"><code>space-colour</code></a> 3.3, 3.6, 3.8 and 3.10 (the Form's readings, its lines, its cycles and its constants); <a class="wc" href="../pattern-overview/SPEC.md"><code>pattern-overview</code></a> 3.2 (<code>Certifies</code>, <code>alarm_iff</code>); <a class="wc" href="../pattern-charge/SPEC.md"><code>pattern-charge</code></a> 3.8 (<code>empty_signal</code>); <a class="wc" href="../attr-standing-waves/attr-standing-waves.html"><code>attr-standing-waves</code></a> 3.8 (<code>factors_on_fibres</code>).</dd>
+<dt>Already proved (called)</dt>
+<dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L324"><code>colour_cone</code></a> <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Colour.lean#L338"><code>colour_fibre</code></a> <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsColour.lean#L218"><code>colour_closings</code></a> <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span>, <code class="np">closed_cycle_lattice_loop</code> <span class="pill pl">PLACED, NOT PUBLIC</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Colour.lean#L640"><code>chart_return_iff</code></a> <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Colour.lean#L627"><code>leaf_reading_range</code></a> <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span>, <code class="np">alarm_iff</code> <span class="pill np">PROVED, NOT PUBLIC</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Receivers.lean#L459"><code>empty_signal</code></a> <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Algebra.lean#L462"><code>factors_on_fibres</code></a> <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span>, <code class="np">electric_thirds</code> <span class="pill np">PROVED, NOT PUBLIC</span>, <code class="np">separated_electric</code> <span class="pill np">PROVED, NOT PUBLIC</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Pilot/P/Constants.lean#L151"><code>fits_shift</code></a> <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span> and the nine colour statements of the Pilot, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Finite/Ranks.lean#L39"><code>rank_no_rows</code></a> <span class="pill pb">PROVED, PUBLIC (v1.2.0)</span>; drafted and checked, held by <code>space-colour</code>: <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>colour_wave_cone</code></a> <span class="pill sc">PROVED IN SCRATCH</span>, <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>line_count_iff</code></a> <span class="pill sc">PROVED IN SCRATCH</span>, <a class="wc" href="../../docs/general-batch-2/codex_draft/GeneralBatch2.lean"><code>colour_forward_rows</code></a> <span class="pill sc">PROVED IN SCRATCH</span>, <a class="wc" href="../../docs/space-colour/reviews/check_colour_c6_scripts/CheckColourC6.lean"><code>trip_readings</code></a> <span class="pill sc">PROVED IN SCRATCH</span>.</dd>
+<dt>Proves here</dt>
+<dd>Card C1: <a class="wc" href="../../docs/pattern-colour/codex_draft/PatternMath.lean"><code>unrouted_no_reading_of_empty</code></a> <span class="pill sc">PROVED IN SCRATCH</span>, the general statement, with its card form <a class="wc" href="../../docs/pattern-colour/codex_draft/PatternMath.lean"><code>unrouted_no_reading</code></a> <span class="pill sc">PROVED IN SCRATCH</span> at the four spaces the census routes nothing to, drafted and checked; to freeze when the author lifts his hold on the proofs. Nothing else: every other statement is called, or is an instance by substitution.</dd>
+<dt>Exports</dt>
+<dd>The census verdict on K<sub>C</sub> and P = ∅ to <a class="wc" href="../pattern-overview/SPEC.md"><code>pattern-overview</code></a> and <a class="wc" href="../bsm-pattern/SPEC.md"><code>bsm-pattern</code></a>; C1 to <a class="wc" href="../pattern-flavour/SPEC.md"><code>pattern-flavour</code></a> 3.1, <a class="wc" href="../pattern-gravitational-coupling/SPEC.md"><code>pattern-gravitational-coupling</code></a> 3.1 and <a class="wc" href="../pattern-charge-coupling/SPEC.md"><code>pattern-charge-coupling</code></a> 3.3, each its instance; the observation side of the number of exchanges (CB2) to <a class="wc" href="../particle-gluon/SPEC.md"><code>particle-gluon</code></a> g3; the candidate cells of colour to the census's joint table.</dd>
+</dl>
+
+<nav class="toc" id="contents"><b>Contents</b>
+<ol>
+<li><a href="#against">Exactly where this goes against established physics</a></li>
+<li><a href="#s1">1. The introduction, with pictures</a></li>
+<li><a href="#s2">2. The points, in prose</a></li>
+<li><a href="#s3">3. The mathematics of each point</a></li>
+<li><a href="#s4">4. The Lean proof chain</a></li>
+<li><a href="#s5">5. The Lean proofs: links, status, gaps and plans</a></li>
+<li><a href="#s6">6. Definitions</a></li>
+<li><a href="#s7">7. Everything else</a></li>
+<li><a href="#appxA">Appendix A. Objections</a> · <a href="#appxB">Appendix B. Shown and not yet shown</a> · <a href="#appxC">Appendix C. The Lean statements</a></li>
+</ol></nav>
+
+</main></body></html>

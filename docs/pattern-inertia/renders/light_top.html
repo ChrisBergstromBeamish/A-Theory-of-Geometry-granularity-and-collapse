@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The pattern in the inertia space (K_I)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.approved{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:16px 20px;margin:0 0 14px;font-size:17.5px}
+.approved .who{display:block;font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--fixed);margin:0 0 6px}
+.chg{background:var(--accent-soft);border:1px dashed var(--accent);border-radius:3px;padding:0 4px;font-style:normal}
+.lnote{font:700 11px/1 system-ui,-apple-system,"Segoe UI",sans-serif;vertical-align:super;text-decoration:none;color:var(--open)}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df,.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto;color:var(--ink)}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.85}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.6;fill:none}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.orbit{stroke-width:1.2;fill:none;opacity:.35}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.s-acc{stroke:var(--accent)}
+.f-acc{fill:var(--accent)}
+.mk path{stroke:none}
+.lev{stroke:var(--minus);stroke-width:1.4;stroke-dasharray:6 4}
+.sv-curve{fill:none;stroke:var(--accent);stroke-width:2.2}
+.sv-dot2{fill:var(--minus)}
+.sv-band{stroke:var(--accent);stroke-width:7;stroke-linecap:round;opacity:.75}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box3{fill:var(--open-bg);stroke:var(--open);stroke-width:1.2;stroke-dasharray:6 4}
+.sv-link{stroke:var(--ink2);stroke-width:1.4;fill:none}
+.sv-tick{stroke:var(--minus);stroke-width:2.2;stroke-linecap:round}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:25%}
+#s5-table th:nth-child(3){width:26%}
+#s5-table th:nth-child(4){width:19%}
+#s5-table code{font-size:12px}
+#s5-table .pill{white-space:normal}
+table.hyp{font-size:14px}
+p.obj{font-style:italic}
+.b-obs{fill:var(--accent)}
+.b-att{fill:var(--open);opacity:.8}
+.b-asg{fill:var(--minus)}
+.b-no{fill:var(--ink)}
+.b-blank{fill:var(--plane);stroke:var(--plane-line);stroke-width:1}
+rect.b-obs,rect.b-att,rect.b-asg,rect.b-no{stroke:var(--surface);stroke-width:.6}
+.band1{fill:var(--fixed-bg);opacity:.9}
+.band2{fill:var(--accent-soft);opacity:.7}
+.dotp{fill:var(--accent);stroke:var(--surface);stroke-width:1}
+.approved table{font-size:14.5px}
+.approved .m{white-space:nowrap}
+.setaside{background:var(--plane);border:1px dashed var(--plane-line);border-radius:4px;padding:8px 12px;margin:8px 0;font-size:15px}
+#s5-table th:nth-child(5){width:24%}
+</style>
+</head>
+<body>
+<main>
+
+<p class="kicker">Part VII · Particle reconstruction: the Standard Model · the patterns · id <code>pattern-inertia</code></p>
+<h1 id="title">The pattern in the inertia space (K<sub>I</sub>)</h1>
+<p class="sub" id="worktitle">Working title, the strongest statement its carriers hold: The Pattern in the Inertia Space (K<sub>I</sub>): On the Selected Form, Every Rest Energy in the Particle Census, Read as One Store, Has a Standing Wave at Every Degree (No Alarm); a Whole's Rest Energy Fixes Only Its Total; the Listing Fixes None of the Circle's Three Constants</p>
+<p class="hint">The title above the working title is the author's index entry, under his heading "The patterns:" of Part VII.</p>
+<div class="state" id="state"><b>State:</b> working page, first pass, built Sunday 6 December 2026 from what is on file that day. It derives nothing new and proves nothing new: every result below is cited from its carrier, at the carrier's strength, and every step not yet on file is named with its holder. No independent review and no round of editing yet. The working title's conditions: "On the Selected Form" is the circle Form of <code>space-inertia</code>, whose premises IP1, IP2 and IP4 are not yet traced (no selector for K<sub>I</sub> is on file); "Read as One Store" is the census's reading I-store, a choice and not a finding; "No Alarm" is the census statement at the inertia space, in every edition; "Fixes None" holds with each row carrying its own amplitude. What the standing-wave axiom adds on this space waits on which cycle a complete wave closes, so the title does not say it.</div>
+
+<div class="claim" id="claim">
+<p class="lab">The claim in words (not load bearing)</p>
+<p class="words">The particle census reads one rest energy for each of its 1,196 rows where the listing gives one: 1,034 rows carry a reading (957 bands, 75 locations, 2 upper limits) and 162 are blank. On the inertia space's selected Form every positive energy is the energy of a standing wave at every degree. So each listed location or band, read as the energy of one store, has its wave at every degree, and an upper limit is passed by every energy below it. In every edition 1,034 cells pass, none raises an alarm and 162 give no reading. Only 297 of the passing cells rest on an observation on the row's own tag; 725 are carried from another row and 10 are the listing's assignments.</p>
+<p class="words">A passing cell is a witness, never an allocation. Reading a whole's rest energy as one store is a choice the census makes; with a binding entry of either sign no listed value could fail at all. A whole's rest energy fixes one total: among N stores every allocation has others with the same total and the same centre readings at every speed, so N − 1 directions stay free. A store off its centre's clock is seen only when the centre moves.</p>
+<p class="words">What the standing-wave axiom adds here waits on which cycle a complete wave closes; on either cycle the census will then constrain ν<sub>I</sub> without fixing it (c2, to come). The particle and antiparticle readings include zero within twice their printed errors. Differences within families are resolved, a direct difference often far more finely than its two endpoints; the relations among energies are the comparison literature's, and nothing here rests on them. Every energy not listed is a candidate with its wave. The census fixes none of the circle's constants, because every row brings its own amplitude. No independently calibrated pair of energy and inertia on one prepared particle is on file.</p>
+<p class="lab">The claim in mathematics (load bearing)</p>
+<p><b>(C1) The readings.</b> For every census row r, the inertia reading R<sub>I</sub>(r) is the row's listed rest energy as one reading, in MeV, at exact rational values: <code>energy e</code> for a location, <code>energyBand lo hi</code> for a band, <code>energyUpper u</code> for an upper limit, and none for a blank (<code class="np">CensusRow.inertiaReadings</code>, DEFINITION). Labels at census edition 5: OBSERVED as evaluated (605), OBSERVED as a range (419), <span class="label">IMPORT</span> (10), not given (162); every value through the listing's reduction (PDG-reduction, <span class="label">IMPORT</span>; <a href="#p3-1">3.1</a>).</p>
+<p><b>(C2) The test of one reading, and its waves.</b> Admitted(<code>energy e</code>) ⟺ 0 &lt; e; Admitted(<code>energyBand lo hi</code>) ⟺ 0 &lt; lo ∧ lo ≤ hi; Admitted(<code>energyUpper u</code>) ⟺ 0 &lt; u (<code class="np">Reading.Admitted</code>, DEFINITION). For every κ, ν &gt; 0, every n ≥ 1, every phase θ<sub>0</sub>, δ and every e &gt; 0, with A = √(2e/κ)/(nν),</p>
+<span class="eq">u = A√2 cos n(θ − θ<sub>0</sub>) cos(nντ + δ):   u<sub>ττ</sub> = ν²u<sub>θθ</sub>,   u(θ + 2π) = u(θ),   ∫u dμ = 0,   E = e at every τ,   J = e/(nν)</span>
+<p>(<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Inertia.lean#L167"><code>inertia_positive_range</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/quarks/Quarks/Up/Inertia.lean#L204"><code>standing_wave_on_wave</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/quarks/Quarks/Up/Inertia.lean#L118"><code>wave_equation</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/quarks/Quarks/Up/Inertia.lean#L135"><code>wave_periodic</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/quarks/Quarks/Up/Inertia.lean#L143"><code>wave_mean_zero</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Inertia.lean#L108"><code>standing_energy</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Analysis/Inertia.lean#L134"><code>standing_action</code></a>). So every admitted location has its wave at every degree (<code class="np">inertia_image</code>); every point of an admitted band is positive and has one (<code class="np">energy_band</code>); an upper limit u &gt; 0 is admitted, with energies 0 &lt; e &lt; u below it (<code class="np">energyUpper_admitted</code>, <code class="np">energy_limit</code>): it can never fail. On the Form's premises IP1, IP2, IP4 <span class="label">UNTRACED</span> (the selector's output, none written for K<sub>I</sub>) and the reading I-store, e = D <span class="label">UNTRACED</span> (<a href="#p3-2">3.2</a>).</p>
+<p><b>(C3) The census, every edition.</b> The series' one census statement, <code>pattern-overview</code> 3.2, at the inertia space: Certifies r I admitted ⟹ every reading of R<sub>I</sub>(r) is Admitted; Alarm r I ⟺ ¬AllAdmitted r I; and the same on the readings observed on the row's own tag (<code class="np">Certifies</code>, <code class="np">admitted_every_value</code>, <code class="np">alarm_iff</code>, <code class="np">admitted_every_observed</code>, <code class="np">observed_alarm_iff</code>). With (C2), each passing reading has its single-store wave at every degree. The 1,196 certificates of each edition with Lean (1 to 3) give</p>
+<span class="eq">ADMITTED 1,034 · ALARM 0 · NO-READING 162;   bases (editions 2 to 5): observation 297 · attribution 725 (420 + 281 + 24) · assignment 10 · no test 2;   kinds: 957 bands · 75 locations · 2 upper limits</span>
+<p>and the 20 rest-energy columns of editions 3 and 5 are the same, entry by entry (<a href="#p3-3">3.3</a>).</p>
+<p><b>(C4) What a passing cell means.</b> Write a whole's rest energy D<sub>r</sub> = e<sub>r</sub> + B<sub>r</sub>, with e<sub>r</sub> the inertia store and B<sub>r</sub> its other stores and its binding of either sign, each once. The census's test reads B<sub>r</sub> = 0 (I-store). Without I-store, every real D<sub>r</sub> is e<sub>r</sub> + (D<sub>r</sub> − e<sub>r</sub>) with any e<sub>r</sub> &gt; 0, so no reading of a whole's rest energy could fail and an alarm would rest on I-store alone. In general, over every finite index with two distinct members and every additive commutative group with a nonzero element, a sum fixes no part (<a class="wc" href="../general-batch-1/codex_draft/GeneralBatch1.lean"><code>sum_fixes_no_part</code></a>; <a href="#p3-4">3.4</a>).</p>
+<p><b>(C5) A whole's rest energy fixes one total.</b> For every N ≥ 2 stores with real energies of any sign, every allocation e has another with the same Σe<sub>i</sub> and the same centre momentum and energy at every velocity (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/quarks/Quarks/Up/Inertia.lean#L846"><code>allocation_freedom</code></a>, an instance of <a class="wc" href="../general-batch-1/codex_draft/GeneralBatch1.lean"><code>sum_fixes_no_part</code></a>); the redistributions that keep the total form a space of dimension N − 1 (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/quarks/Quarks/Up/Inertia.lean#L816"><code>redistributions_rank</code></a>). An independent change of each store alone, with each store's conversion into the centre's units, fixes the allocation (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/quarks/Quarks/Up/Inertia.lean#L799"><code>ownership_data_fixes</code></a>); that relationship for a named whole, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/quarks/Quarks/Up/Inertia.lean#L953"><code>ownership_map</code></a>, is not yet understood. Whatever clocks k<sub>i</sub> the entries keep, SA-5's pair for the whole holds at V exactly when K(V) = E<sub>0</sub>q(V) and dK(V) = E<sub>0</sub>dq(V), K = Σe<sub>i</sub>k<sub>i</sub> (<code class="np">pair_iff</code>); with each entry on the centre's clock or the laboratory's, k<sub>i</sub> = χ<sub>i</sub>q + (1 − χ<sub>i</sub>), at V ≠ 0 it holds exactly when the entries off the centre's clock add to zero, and at rest every allocation reads the same (<a href="#p3-5">3.5</a>).</p>
+<p><b>(C6) The standing-wave axiom on K<sub>I</sub>.</b> On each named cycle of the periodic circle, the wave the trips leave exists exactly when its reading, Σ|b<sub>j</sub>|² on the common phase, Σn<sub>j</sub>|b<sub>j</sub>|² on the time return, passes the whole-turn test (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/collapse/collapse-from-observation/CollapseFromObservation/TripsCycles.lean#L240"><code>circle_closings</code></a>). On D-SPACE with s = ħ, <code>space-inertia</code>'s card <a class="tcl" href="../space-inertia/space-inertia.html#card-c1"><code>inertia_admitted_image</code></a> <span class="pill tc">TO COME</span> gives the admitted images {0} ∪ [ħν<sub>I</sub>, ∞) and ħν<sub>I</sub>ℕ; this page's <a class="tcl" href="#card-c2"><code>census_on_admitted_image</code></a> <span class="pill tc">TO COME</span> gives, on each, the set 𝒩 of ν<sub>I</sub> &gt; 0 at which every census reading meets the image, written exactly, with 𝒩 ≠ ∅. Which cycle a complete inertia wave closes is not yet understood (K-I.1; <a href="#p3-6">3.6</a>).</p>
+<p><b>(C7) Particle and antiparticle.</b> Every reversal keeps every store's energy, and on an identified inventory, each store entered once, the rest total (<code class="np">stores_even</code>, <code class="np">rest_even</code>; <code>attr-antiparticle</code>'s). Eleven signed whole-energy comparisons are constraints, OBSERVED through their reductions: the seven point residuals include zero within twice their printed errors, and the neutron's and the W's lie outside one (<a href="#p3-7">3.7</a>).</p>
+<p><b>(C8) Differences, orderings and relations.</b> For every linear combination Σg<sub>j</sub>X<sub>j</sub> of readings with standard errors σ<sub>j</sub>, σ ≤ Σ|g<sub>j</sub>|σ<sub>j</sub>, from |Cov(X<sub>j</sub>, X<sub>k</sub>)| ≤ σ<sub>j</sub>σ<sub>k</sub> (mathematics; its Lean statement to come). A measured difference d constrains only (e<sub>i</sub> + B<sub>i</sub>) − (e<sub>j</sub> + B<sub>j</sub>); for two single-store targets every e<sub>j</sub> &gt; max(0, −d) with e<sub>i</sub> = e<sub>j</sub> + d realizes it (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Algebra.lean#L774"><code>inertia_difference_freedom</code></a>). The relations among energies are the comparison literature's choices (<span class="label">IMPORT</span>, explanation only; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Numerics.lean#L338"><code>held_out_roots</code></a> for the algebra of one); nothing rests on them (<a href="#p3-8">3.8</a>, <a href="#p3-9">3.9</a>).</p>
+<p><b>(C9) The unoccupied energies.</b> For every set P of listed locations, every e &gt; 0 outside P (on the interval reading, outside every listed band) is a Candidate (<code class="np">Candidate</code>) with its wave at every degree (C2); once c1 is written, the candidates on each cycle are c1's image minus P (<a href="#p3-10">3.10</a>).</p>
+<p><b>(C10) The constants.</b> For every m and every M ∈ ℚ<sup>m×4</sup>, rank[M | 2·Id<sub>m</sub>] = m and the marginal rank of the four columns is 0 (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Ranks.lean#L153"><code>nuisance_amplitude_rank</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Ranks.lean#L172"><code>nuisance_marginal_rank</code></a>; for every number of columns, <a class="tcl" href="#card-c3"><code>nuisance_rank_any</code></a> <span class="pill tc">TO COME</span>): with each row's own amplitude, no combination of constants is fixed by any number of rows. a<sub>I</sub>, v<sub>I</sub>, κ<sub>I</sub> are not fixed (<code>space-inertia</code>'s C9); the unit of action is s = ħ (AN-1) and C is the unit of every speed (AN-2), exact by the definition of the metre (<a href="#p3-11">3.11</a>).</p>
+<p><b>(C11) Energy against inertia.</b> For every e, W, C, I with e + W ≥ 0: e + W = √(e² + C²I²) ⟺ 2eW + W² − C²I² = 0 (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/Patterns/Finite/Numerics.lean#L400"><code>impulse_residual</code></a>). No independently measured quartet (e, W, C, I) on one prepared particle is on file (<a href="#p3-12">3.12</a>).</p>
+<p class="small">Class of every statement: every census row and every reading kind; every κ, ν &gt; 0, every degree n ≥ 1, every phase and every positive energy; N stores with real energies of any sign; every velocity below C in every direction; every number m of rows. The census rows are observations put into general statements as constraints, not cases proved one by one. No approximation and no place singled out; there is no difference between inside and outside L. How the collapse works is out of scope.</p>
+</div>
+
+<dl class="dep" id="header">
+<dt>Requires</dt>
+<dd>Axiom A2 (the internal spaces) and axiom A3 (A3.1 to A3.4); the standing-wave axiom; the anchors AN-1 (ħ) and AN-2 (C); DEF I-1 (inertia); SA-5; the census, editions 1 to 5 (the Particle Data Group's 2026 database, 1,196 rows); <a class="wc" href="../space-inertia/space-inertia.html"><code>space-inertia</code></a> (the circle's waves, the free image, the constants, its card c1); <a class="wc" href="../pattern-overview/SPEC.md"><code>pattern-overview</code></a> 3.2 (the census statement); <a class="wc" href="../attr-amount-of-energy/attr-amount-of-energy.html"><code>attr-amount-of-energy</code></a> (C3, the stores on the centre's clock); <a class="wc" href="../attr-antiparticle/attr-antiparticle.html"><code>attr-antiparticle</code></a> (the reversals); <code>bsm-pattern</code>'s c1 (a sum fixes no part).</dd>
+<dt>Already proved (called)</dt>
+<dd>The Lean of points 3.1 to 3.12 in <a href="#s5">Section 5</a> (33 declarations): the census's readings, test and certificates; the circle's standing waves; the allocation, the redistributions and the ownership data; C3's K-form; the closings on each cycle; the reversals; the difference freedom; the rank of the constants; the impulse residual.</dd>
+<dt>Proves here</dt>
+<dd><a class="tcl" href="#card-c2"><code>census_on_admitted_image</code></a> <span class="pill tc">TO COME</span> (c2, after c1 and its own derivation T1) and <a class="tcl" href="#card-c3"><code>nuisance_rank_any</code></a> <span class="pill tc">TO COME</span> (c3, frozen now): two general statements, N = 2, S = 0, W = 0, T = 0. c1 is <code>space-inertia</code>'s and is reported there.</dd>
+<dt>Exports</dt>
+<dd>The census verdict on K<sub>I</sub> (1,034 / 0 / 162, with the bases) to <code>pattern-overview</code>; the occupied set and the candidates; the constraint 𝒩 on ν<sub>I</sub> (c2) to <code>space-inertia</code> and <code>lib-anchors</code>; the allocation freedom to the particle documents.</dd>
+</dl>
+
+<nav class="toc" id="contents"><b>Contents</b>
+<ol>
+<li><a href="#against">Exactly where this goes against established physics</a></li>
+<li><a href="#s1">1 · Introduction, with pictures</a></li>
+<li><a href="#s2">2 · The points, in prose</a></li>
+<li><a href="#s3">3 · The mathematics of each point</a></li>
+<li><a href="#s4">4 · The Lean proof chain</a></li>
+<li><a href="#s5">5 · The Lean proofs, links and status</a></li>
+<li><a href="#s6">6 · Definitions</a></li>
+<li><a href="#s7">7 · Everything else</a></li>
+<li><a href="#appxA">Appendix A · Objections, each with where it is answered</a></li>
+<li><a href="#appxB">Appendix B · What is shown and what is not yet shown</a></li>
+<li><a href="#appxC">Appendix C · The Lean statements cited</a></li>
+<li><a href="#appxD">Appendix D · The function cards in full</a></li>
+</ol>
+</nav>
+
+
+</main></body></html>
