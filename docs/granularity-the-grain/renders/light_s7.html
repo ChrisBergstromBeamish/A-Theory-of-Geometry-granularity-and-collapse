@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Grain</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.pl{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.sc{background:var(--plane);color:var(--fz);border:1px dashed var(--fz)}
+.idx{font-size:15.5px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--plane-line);border-radius:6px;padding:10px 14px;margin:0 0 18px}
+blockquote.fq{margin:8px 0 14px;padding:8px 14px;border-left:3px solid var(--plane-line);background:var(--surface);font-size:15.5px}
+.sv-grid{stroke:var(--plane-line);stroke-width:.7;opacity:.7}
+.sv-gr{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-gr2{fill:var(--open-bg);stroke:var(--open);stroke-width:1.2}
+.sv-floor{stroke:var(--minus);stroke-width:2;stroke-dasharray:7 5}
+.sv-pt{fill:var(--accent)}
+.sv-pt2{fill:var(--open)}
+.sv-sweep{stroke:var(--minus);stroke-width:2}
+.sv-tick{stroke:var(--accent);stroke-width:2.2}
+.sv-tick2{stroke:var(--open);stroke-width:2.2}
+@keyframes sweep{from{transform:translateX(0)}to{transform:translateX(560px)}}
+.anim.sweep{animation:sweep 9s linear infinite}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-bar{fill:var(--plane-line);opacity:.75}
+.sv-odds{fill:none;stroke:var(--accent);stroke-width:1.6}
+.sv-curve{fill:none;stroke:var(--accent);stroke-width:2.2}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-b{font-weight:700}
+.sv-c0{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 4}
+.sv-c1{stroke:var(--accent);stroke-width:2}
+.sv-arrow{stroke:var(--minus);stroke-width:2.4}
+.sv-head{fill:var(--minus)}
+.sv-contour{fill:none;stroke:var(--plane-line);stroke-width:1.1}
+.sv-body{fill:var(--ink2)}
+.sv-wave{fill:var(--accent);opacity:.16}
+.sv-wave-c{fill:var(--ink2)}
+.sv-dot{fill:var(--minus)}
+.sv-bell{fill:none;stroke:var(--accent);stroke-width:2}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box2.sv-open{fill:var(--open-bg);stroke:var(--open);stroke-dasharray:6 4}
+.sv-box3{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-link.sv-dash{stroke:var(--open);stroke-dasharray:6 5}
+#fig3 .sv-head{fill:var(--ink2)}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:31%}
+#s5-table th:nth-child(3){width:24%}
+#s5-table th:nth-child(4){width:20%}
+#s5-table code{font-size:12px}
+.quote{font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<section id="s7">
+<h2>7 · Everything else</h2>
+
+<h3 id="s7-1">7.1 The derivation in outline, with its carriers</h3>
+<p>The mathematics is the derivation <a class="wc" href="../object-granularity/derive/DERIVE-GRAIN-PREMISE.md">DERIVE-GRAIN-PREMISE</a> (written and checked on 6 December 2026), after its independent check <a class="wc" href="../object-granularity/reviews/CHECK-DERIVE-GRAIN-PREMISE.md">CHECK-DERIVE-GRAIN-PREMISE</a> (24 corrections, all applied in the check's words), the fix that applied them, and the consistency pass <a class="wc" href="../../reviews/SERIES-ALIGN-10.md">SERIES-ALIGN-10</a> (which read the fix's edits beyond the check's corrections against the check: kept where the check carries them, the earlier text restored where it does not). The specification is <a class="wc" href="SPEC.md">this document's SPEC</a>. Point by point:</p>
+<table>
+<tr><th>Page</th><th>Derivation</th><th>The check</th><th>Lean</th></tr>
+<tr><td>3.1 GRAIN-U, U-i, A1</td><td>sections 2, 3; 4.1</td><td>K-X.7 named under A1</td><td>U-i's chain; <code>calibrated_packet</code></td></tr>
+<tr><td>3.2 the grain in time</td><td>4.2</td><td>correction 5 (signed frequencies)</td><td><code>pure_time</code>, <code>grain_sites</code> (ii), g3</td></tr>
+<tr><td>3.3 the grain in space and time</td><td>4.3; 4.4</td><td>L1 (stronger than written: no CB-INSIDE, no finite energy); V2</td><td>g1, <code>ms25_strict</code>, g3</td></tr>
+<tr><td>3.4 the internal spaces</td><td>4.5</td><td>corrections 9 and 11</td><td>GP-3</td></tr>
+<tr><td>3.5 Theorem 4.4</td><td>4.4</td><td>corrections 1, 2, 15, 18, 21; V4; L2, L3</td><td>g1, g2</td></tr>
+<tr><td>3.6 N patterns, observers, histories</td><td>4.6 to 4.8; section 6</td><td>the tick's check (C10-9: floors, never reached)</td><td><code>least_step_bound</code>, <code>least_step</code>, <code>class_floor_strict</code>, <code>dt10</code></td></tr>
+<tr><td>3.7 U-v</td><td>4.9</td><td>correction 10</td><td>c3, c4</td></tr>
+<tr><td>3.8 where a distance goes to 0</td><td>section 7</td><td>corrections 12, 14, 19, 22</td><td><code>grain_sites</code></td></tr>
+<tr><td>3.9 the Clay problems</td><td>section 14</td><td>corrections 13, 15, 16</td><td>none (logic)</td></tr>
+</table>
+
+<h3 id="s7-2">7.2 The author's words on the grain, and how each is carried</h3>
+<p class="small">Each is a HINT: it says where to look; the mathematics carries the result. His words of 2 December, 5 December and 13 November 2026 are quoted whole in 2.1 and 2.9.</p>
+<ul class="plain">
+<li class="hint">The author (19 November 2026), a side note to a message on another subject: “Let's add on more HYPOTHESIS AXIOM that is not lead bearing. We believe that the universe is fundamentally granular and not continious. If the universe is continious, because the frame of reference would be changing as the motion was happeing. But, the logic is cleaner if the universe if fundamentally granular and happens in steps. The motion happens, then the change in the frame of reference happens. but our Axoim is that the universe is fundamentally granular.” On 2 December 2026 he asked for "the PREMISE and proof" (2.1). The later words lead, and the mathematics carries them: GRAIN-U is DERIVED from the standing-wave axiom and the Collapse's successor test, on the premises listed at their labels, and it is load bearing. "Happens in steps" is 3.6 (iii).</li>
+<li>His words of 17 October 2026 (Section 1) are what is proved: the grain is in the distinguishable placements and waves of each pattern, each observer's own; space and time is not a lattice.</li>
+<li class="hint">The author (1 December 2026): “We previously proved a minimum distance, and time is a distance. Let's find the proof and reference it here.” Carried: the floor in the combined length is C times the floor in time (3.3, step 6).</li>
+<li class="hint">The author (5 December 2026), one sentence: “Granularity is smallest at the persent, and grows in the past and future.” Not yet derived: it would enter through the energy and the threshold as O reads configurations in its past and future. The derivation is owed (list (a) a6 of the specification, DERIVE-GRAIN-EPOCH, held here).</li>
+<li class="hint">The author (17 November 2026), one sentence: “We'll show that planks constant is constant in this frame of reference, but get's more and more granular compared to someone else's frame of reference which is constant throughout the thought experiment.” The time floor read by A at a place of clock rate f, τ<sub>own</sub>/f (3.6 (ii)), has its form; HINT, not load bearing, and the same owed derivation a6 takes it further.</li>
+</ul>
+
+<h3 id="s7-3">7.3 Worked examples, toy calculations, thought experiments</h3>
+<p>None (W = 0, T = 0, no thought experiment). The pictures of Section 1 are drawings and carry nothing. The library holds, beside the five placed statements, examples that meet each statement's hypotheses with one chosen member (a guard that the hypotheses can be met); they carry no claim and are not cited here.</p>
+
+<h3 id="s7-4">7.4 Common specific cases, each solved by a general result</h3>
+<p class="small">A list the author asked for on 3 December 2026: each common specific case with one sentence that names the general result solving it. No case on the list carries anything or has a proof of its own.</p>
+<ul class="plain">
+<li><b>A packet of one frequency.</b> Its overlap with every delayed copy is 1 (<code>common_frequency</code>): the grain in time, 3.2, with a set of one member.</li>
+<li><b>One two-mode packet that is not read inside the causal boundary</b> (<code>ms26_needs_inside</code>): an instance of L3, itself an instance of g2 (3.5).</li>
+<li><b>One wave on the electric line that occupies every mode</b> (the object file's U-4 witness): an instance of c3 with ω<sub>n</sub> = nω₁ and c<sub>n</sub> = 1 (3.7).</li>
+<li><b>The electric line under a floor ħ on every band</b>, n ≤ E L<sub>Q</sub>/(π v<sub>Q</sub> ħ): c4 at σ = ħ (3.7); the floor is not derived.</li>
+<li><b>The minimum-scale library's two-mode packet of equal shares</b> (its (41)): an instance of the least step of <code>object-granularity</code> 3.5 (iii).</li>
+<li><b>A point source at zero distance</b>: the bound at coincidence (the object file's U-2, row 6) with 3.8.</li>
+<li><b>The textbook's one least length for every observer</b>: 3.6 (ii) gives each observer's own floor; one length for every observer is not derived.</li>
+</ul>
+
+<h3 id="s7-5">7.5 What is not yet understood, and the owed items with their holders</h3>
+<p>The derivation's own list is quoted word for word in <a href="#appxB">Appendix B</a>. Each item, with what it blocks and who holds it:</p>
+<table>
+<tr><th>Item</th><th>What it blocks</th><th>Holder</th></tr>
+<tr><td>A3 and A4 from the three objects</td><td>the physical reading of every statement here; CONT</td><td>the library (A3's home X-20); <code>object-collapse</code> (A4's successor test)</td></tr>
+<tr><td>A6 and A7 (a cap and one threshold for each class); their values E<sub>cap,O</sub>, η<sub>max,O</sub></td><td>the class floors' values (no statement here holds a value)</td><td>the library's anchors (AN-3: what small is)</td></tr>
+<tr><td>K-X.7 (J = Q for a packet's own cycle)</td><td>A1 for a packet, hence τ<sub>O</sub>, ℓ<sub>O</sub>, CONT-O</td><td>the library</td></tr>
+<tr><td>CB-INSIDE for a physical packet</td><td>ℓ(P, η), ℓ<sub>O</sub>, CONT-O in space</td><td>the library; an observation can decide (Section <a href="#E1">E1</a>, a3)</td></tr>
+<tr><td>A2 for an interacting pattern</td><td>the explicit grains for an interacting pattern</td><td>the library</td></tr>
+<tr><td>TRIP-DOMAIN</td><td>U-v (3.7)</td><td>the standing-wave axiom's domain; the author's words of 30 November 2026 stand</td></tr>
+<tr><td>The admission (an action floor) on colour, flavour, inertia, the two couplings and the electric zero sector</td><td>U-iv there (3.4)</td><td><code>object-granularity</code>, card c6</td></tr>
+<tr><td>A grain common to every observer and epoch; the space part of each observer's grain on another observer's instruments</td><td>3.6 (ii) beyond time</td><td><code>collapse-minimum-step</code> (DERIVE-STEP-OBS, not yet checked)</td></tr>
+<tr><td>The grain at other moments, past and future (DERIVE-GRAIN-EPOCH)</td><td>the author's words of 5 December on the present and of 17 November (7.2)</td><td>this document, list (a) a6</td></tr>
+<tr><td>PROD-OV, how overlaps of several patterns and spaces combine</td><td>3.6 (i); 3.8's comparison across patterns</td><td>the library</td></tr>
+<tr><td>Whether every collapse step takes at least τ<sub>O</sub> of O's time</td><td>3.6 (iii)'s bound on collapses beyond the tick statement</td><td><code>object-collapse</code> with <code>object-granularity</code> 3.5</td></tr>
+<tr><td>Which top frequency ω<sub>max</sub> is; whether Ω*<sub>O</sub> is the author's fundamental frequency</td><td>3.6 (iv)</td><td><code>object-granularity</code> 3.5 (v)</td></tr>
+<tr><td>Whether the physical pairing of A4 is the pairing by action shares</td><td>the explicit grains (the existence of a grain holds for every finite pairing of this kind)</td><td><code>object-collapse</code></td></tr>
+<tr><td>B54's sources and the Clay problems' official statements and status, read at source</td><td>3.8's comparison only</td><td>this document, list (a) a2</td></tr>
+<tr><td>The deciding observations at their primary sources</td><td>E1 to E3</td><td>this document, list (a) a3 (none is on file)</td></tr>
+</table>
+
+<h3 id="s7-6">7.6 What older pages said, and what this page says</h3>
+<p>No page of this id existed before. Older forms of the grain stand in the object file of Granularity (its GRN-U, U-1 to U-9), in <code>object-granularity</code> 3.7, in the gap list's B54 row and in the past-zero rounds. This page no longer says: "one 4-D grain" (replaced by the least step at its proved strength); "They prove it" as the author's words for the option of 8 November (his words are those of 13 November, 2.9); "a velocity difference across a separation below the grain is not a reading of anything" (the check's correction 12; 3.8); that τ<sub>O</sub> is "the least pure-time step" or ℓ(P, η) "the least length" (both are floors, never reached); that <code>ms26_needs_inside</code> carries CB-INSIDE's need (L3 does) or that <code>smaller_action_same_pairing</code> carries A1's need (L2 does). It never says that the one-pattern grain fails to single out this theory, or that the premise rests on the class floor alone: as a physical statement the one-pattern grain rests on A3 and A4, premises of this theory, and Theorem 4.4 carries the conclusion in the sense CONT as well as CONT-O.</p>
+<p><b>What <code>cosmo-closure</code> asked "The grain" to hold</b> (<a class="wc" href="../cosmo-closure/derive/PART_B_CLOSURE.md">PART_B_CLOSURE</a>, section 5), answered:</p>
+<ol>
+<li>"The least separation" is here the floor of separations between distinguishable configurations: d(P, η), τ(P, η), ℓ(P, η), and the class floors τ<sub>O</sub>, ℓ<sub>O</sub>, never reached; the least step that is attained is NEAREST's (<code>object-granularity</code> 3.5 (iii)).</li>
+<li>In space and time, with its premises at their labels: 3.1 to 3.5.</li>
+<li>The anchor: E<sub>cap,O</sub> and η<sub>max,O</sub>, not yet fixed; the top frequency of U-v; what small is (AN-3). No value is given here.</li>
+<li>One own number for every observer: not derived; each observer's own, converted by A3.2 (3.6 (ii)); the space part is <code>collapse-minimum-step</code>'s.</li>
+<li>ℓ = C·τ is an identity of the two floors for one pattern's configurations (3.3, step 6); for changes of internal values only, U-iv gives finitely many distinguishable waves and no length; each space's least length per least time step is <code>object-granularity</code> 3.8.</li>
+<li>The author's words of 5 December as this document's premise: the document states GRAIN-U, derived on its labelled premises, not a premise that no step is taken over a continuum; for placements of one pattern the separation of <code>grain_sites</code> is DERIVED (3.8); the rest is Document 11's NU-14.</li>
+</ol>
+
+<h3 id="s7-7">7.7 The gate (PROOF_GATE, G1 to G10)</h3>
+<p>New proofs on this page: N = 0, S = 0; worked examples W = 0; toy calculations T = 0; thought experiments 0. Held by this document and placed: five general statements (g1, g2, GP-3, c3 (ii), c4). G3: the numbers in statements are produced by the mathematics (2, 8, ½, π, 5/4) or are the allowed n + 1 coordinates; m and N are arbitrary. G4: no place is singled out. Every cited Lean statement is GENERAL by the gate (the check's section 11; the frozen rows); <code>ms26_needs_inside</code> (one two-mode packet) and the electric line's one-wave witness are SPECIFIC and are not called (7.4).</p>
+
+<h3 id="s7-8">7.8 The premise table</h3>
+<table>
+<tr><th>#</th><th>Premise</th><th>Label</th><th>What rests on it</th></tr>
+<tr><td>P1</td><td>The standing-wave axiom: a wave exists ⟺ e<sup>2πiJ/s</sup> = 1 ⟺ J = n·s; s = ħ (AN-1)</td><td>AXIOM (the author's, 2 December 2026)</td><td>U-i; A1; H-FLOOR on spin and the electric sectors J ≠ 0</td></tr>
+<tr><td>P2</td><td>A1: Q = n·ħ, n ≥ 1</td><td>DERIVED on P1 with K-X.7 (UNTRACED) and CAL (OBSERVED, the anchor)</td><td>the class floors τ<sub>O</sub>, ℓ<sub>O</sub>; CONT-O</td></tr>
+<tr><td>P3</td><td>A2: E = ∫ω<sub>j</sub>|b<sub>j</sub>|² dμ, every ω<sub>j</sub> ≥ 0, finite</td><td>DERIVED on each named free positive-frequency family; UNTRACED for an interacting pattern</td><td>the explicit grains τ(P, η), ℓ(P, η) and the class floors; not CONT for one pattern</td></tr>
+<tr><td>P4</td><td>A3: the displaced configuration is D2</td><td>UNTRACED (home X-20, not fixed)</td><td>U-ii (time part), U-iii; CONT</td></tr>
+<tr><td>P5</td><td>A4: a registered change is distinguishable at η &lt; 1 in the pairing by action shares</td><td>UNTRACED</td><td>the physical reading of U-ii to U-iv and of Theorem 4.4; the explicit grains depend on the pairing, the existence of a grain for one pattern holds for every finite pairing of this kind</td></tr>
+<tr><td>P6</td><td>A6: 0 &lt; E ≤ E<sub>cap,O</sub> &lt; ∞ for the class</td><td>UNTRACED (E<sub>cap,O</sub> not yet fixed)</td><td>τ<sub>O</sub>, ℓ<sub>O</sub>, U-iv</td></tr>
+<tr><td>P7</td><td>A7: η ≤ η<sub>max,O</sub> &lt; 1 for the class</td><td>UNTRACED (η<sub>max,O</sub> not yet fixed)</td><td>τ<sub>O</sub>, ℓ<sub>O</sub></td></tr>
+<tr><td>P8</td><td>CB-INSIDE: ω<sub>j</sub>² − C²‖k<sub>j</sub>‖² ≥ 0 for every mode as O reads it</td><td>UNTRACED</td><td>ℓ(P, η) and U-iii's number; ℓ<sub>O</sub> and CONT-O in space; not the positive separation, nor finiteness, for one pattern</td></tr>
+<tr><td>P9</td><td>SUCC-OPT; NEAREST</td><td>UNTRACED; AXIOM (the author's label: "something that just is")</td><td>3.6 (iii); SUCC-OPT also the place where P-HIST stops (E1)</td></tr>
+<tr><td>P10</td><td>SPEC-DISC</td><td>DERIVED on each selected Form's spectrum; the Forms UNTRACED as physical selections</td><td>U-iv; c4's finiteness</td></tr>
+<tr><td>P11</td><td>H-FLOOR(a)</td><td>DERIVED on spin and the electric sectors J ≠ 0; MISSING elsewhere</td><td>U-iv</td></tr>
+<tr><td>P12</td><td>K-X.7: J = Q for a packet's own cycle</td><td>UNTRACED</td><td>A1 for a packet, hence τ<sub>O</sub>, ℓ<sub>O</sub>, CONT-O</td></tr>
+<tr><td>P13</td><td>A3.2 and the clock rate's definition; the clock step</td><td>AXIOM (A3.2); DERIVED</td><td>3.6 (ii)</td></tr>
+<tr><td>P14</td><td>PROD-OV</td><td>UNTRACED</td><td>3.6 (i) only</td></tr>
+<tr><td>P15</td><td>"A collapse happens only at a tick"</td><td>HINT, adopted (the Collapse's statement)</td><td>3.6 (iii)'s conditional bound only</td></tr>
+<tr><td>P16</td><td>The Clay problems' statements and status; Ehrenfest, Poincaré, FIRAS, Planck 2018; the quantum speed limits; Galerkin systems; the Lipschitz existence theorem</td><td>IMPORT (read at source by a2)</td><td>3.8 and the block on established physics, comparison only; nothing in 3.1 to 3.7</td></tr>
+<tr><td>P17</td><td>The author's words</td><td>HINT</td><td>narrative only</td></tr>
+<tr><td>P18</td><td>Mathlib</td><td>mathematics</td><td>every Lean statement</td></tr>
+<tr><td>P19</td><td>C, the speed in ℓ and in CB-INSIDE (the minimum-scale library's c read as C)</td><td>IMPORT (to be relabelled SA-6 by <code>units-distance-velocity</code>)</td><td>ℓ(P, η), ℓ<sub>O</sub>, CB-INSIDE's form; not U-ii, not CONT</td></tr>
+</table>
+
+<h3 id="s7-9">7.9 The law list</h3>
+<table>
+<tr><th>Law met</th><th>Label</th><th>What rests on it</th><th>Verdict</th></tr>
+<tr><td>The standing-wave axiom</td><td>AXIOM</td><td>U-i, A1, H-FLOOR</td><td>the author's axiom; not re-examined here</td></tr>
+<tr><td>A4 read as "a registered change is distinguishable at η &lt; 1"</td><td>UNTRACED</td><td>GRAIN-U's physical reading; CONT</td><td>no derivation from the three objects on file; on the author's law list</td></tr>
+<tr><td>A7, one threshold below one for a class</td><td>UNTRACED</td><td>the class floors</td><td>on the law list (among the minimum-scale library's premises)</td></tr>
+<tr><td>CB-INSIDE</td><td>UNTRACED</td><td>ℓ(P, η), ℓ<sub>O</sub>, CONT-O in space</td><td>on the law list (its Lean form restates its own hypothesis)</td></tr>
+<tr><td>NEAREST</td><td>AXIOM, the author's label</td><td>3.6 (iii)</td><td>the author's (the registry of things that just are, 2.2)</td></tr>
+<tr><td>S-BAND</td><td>not a premise on file</td><td>U-v, if it held</td><td>not adopted; not offered</td></tr>
+<tr><td>PROD-OV</td><td>UNTRACED</td><td>3.6 (i)</td><td>on the law list; 3.6 (i) is marked conditional on it</td></tr>
+<tr><td>P1, P2, P3 of the vacuum sum; P-HIST, GR2′</td><td>IMPORT (the textbook's; general relativity's)</td><td>nothing; examined</td><td>P2 not taken (A2); P-HIST stops holding at d(P, η) (E1)</td></tr>
+</table>
+<p><b>Unreviewed laws, UNTRACED premises and imports, by result.</b> 3.1 to 3.3: A3, A4 (one pattern); with A2 for an interacting pattern, A6, A7 and K-X.7 (the explicit grains and the class floors); CB-INSIDE and P19 (ℓ, ℓ<sub>O</sub>). 3.4: the Forms of SPEC-DISC, A6. 3.5: A3, A4 (CONT); A3, A4, A6, A7, K-X.7, with A2 for an interacting pattern, CB-INSIDE in space (CONT-O). 3.6: PROD-OV (i); SUCC-OPT, CB-INSIDE and the tick statement (iii; the tick statement for the conditional bound only). 3.7: S-BAND (named, not used). 3.8: the IMPORTs of P16. 3.9: the continuum premise of E4 (IMPORT, under test).</p>
+
+<h3 id="s7-10">7.10 The supports</h3>
+<p>Secondary documents: the author's words on the grain (7.2, 2.1, 2.9); the derivation with its check and the consistency pass (7.1); B54's sources and the observations at their sources (to come: a2, a3); the common specific cases (7.4); the object file's list of where the written proof was searched for (its U-2), as hints. Lean proofs: Section 5. Physics derivations: one short derivation beside each of the five placed statements, to come after their review.</p>
+</section>
+</main></body></html>

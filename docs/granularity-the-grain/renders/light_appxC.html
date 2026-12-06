@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Grain</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.pl{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.sc{background:var(--plane);color:var(--fz);border:1px dashed var(--fz)}
+.idx{font-size:15.5px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--plane-line);border-radius:6px;padding:10px 14px;margin:0 0 18px}
+blockquote.fq{margin:8px 0 14px;padding:8px 14px;border-left:3px solid var(--plane-line);background:var(--surface);font-size:15.5px}
+.sv-grid{stroke:var(--plane-line);stroke-width:.7;opacity:.7}
+.sv-gr{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-gr2{fill:var(--open-bg);stroke:var(--open);stroke-width:1.2}
+.sv-floor{stroke:var(--minus);stroke-width:2;stroke-dasharray:7 5}
+.sv-pt{fill:var(--accent)}
+.sv-pt2{fill:var(--open)}
+.sv-sweep{stroke:var(--minus);stroke-width:2}
+.sv-tick{stroke:var(--accent);stroke-width:2.2}
+.sv-tick2{stroke:var(--open);stroke-width:2.2}
+@keyframes sweep{from{transform:translateX(0)}to{transform:translateX(560px)}}
+.anim.sweep{animation:sweep 9s linear infinite}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-bar{fill:var(--plane-line);opacity:.75}
+.sv-odds{fill:none;stroke:var(--accent);stroke-width:1.6}
+.sv-curve{fill:none;stroke:var(--accent);stroke-width:2.2}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-b{font-weight:700}
+.sv-c0{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 4}
+.sv-c1{stroke:var(--accent);stroke-width:2}
+.sv-arrow{stroke:var(--minus);stroke-width:2.4}
+.sv-head{fill:var(--minus)}
+.sv-contour{fill:none;stroke:var(--plane-line);stroke-width:1.1}
+.sv-body{fill:var(--ink2)}
+.sv-wave{fill:var(--accent);opacity:.16}
+.sv-wave-c{fill:var(--ink2)}
+.sv-dot{fill:var(--minus)}
+.sv-bell{fill:none;stroke:var(--accent);stroke-width:2}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box2.sv-open{fill:var(--open-bg);stroke:var(--open);stroke-dasharray:6 4}
+.sv-box3{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-link.sv-dash{stroke:var(--open);stroke-dasharray:6 5}
+#fig3 .sv-head{fill:var(--ink2)}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:31%}
+#s5-table th:nth-child(3){width:24%}
+#s5-table th:nth-child(4){width:20%}
+#s5-table code{font-size:12px}
+.quote{font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<section id="appxC">
+<h2>Appendix C · The Lean statements</h2>
+<p class="small">Each statement is copied by the build from its file, character for character, from its keyword to the ":=" that opens its proof (a definition whole); docstrings are not printed. By point.</p>
+<h3 id="cg-31">Point 3.1 · The task in mathematics: GRAIN-U, and the whole values it starts from</h3>
+<div class="card" id="c-wave_exists_iff_wholeTurn"><h4><code>wave_exists_iff_wholeTurn</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · the standing-wave axiom&#x27;s equivalence · <a class="lp" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219"><code>collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean</code>, line 219</a> (particle-reconstruction-lean-proofs v1.2.0)</p><pre class="src">theorem wave_exists_iff_wholeTurn {s J : ℝ} {R : TripRoutes}
+    (hR : TripPhase s (2 * π * J) R) : R.WaveExists ↔ WholeTurn s J</pre></div>
+<div class="card" id="c-wholeTurn_iff"><h4><code>wholeTurn_iff</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · <a class="lp" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53"><code>collapse/collapse-from-observation/CollapseFromObservation/Admission.lean</code>, line 53</a> (particle-reconstruction-lean-proofs v1.2.0)</p><pre class="src">theorem wholeTurn_iff {s Q : ℝ} (hs : s ≠ 0) : WholeTurn s Q ↔ ∃ n : ℤ, Q = n * s</pre></div>
+<div class="card" id="c-least_sector"><h4><code>least_sector</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · <a class="lp" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Action.lean#L17"><code>minimum-scale/MinimumScale/Action.lean</code>, line 17</a> (particle-reconstruction-lean-proofs v1.2.0)</p><pre class="src">theorem least_sector {s : ℝ} (hs : 0 &lt; s) :
+    IsLeast {Q : ℝ | 0 &lt; Q ∧ WholeTurn s Q} s</pre></div>
+<div class="card" id="c-action_difference"><h4><code>action_difference</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · <a class="lp" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Action.lean#L23"><code>minimum-scale/MinimumScale/Action.lean</code>, line 23</a> (particle-reconstruction-lean-proofs v1.2.0)</p><pre class="src">theorem action_difference {s Q R : ℝ} (hs : 0 &lt; s) (hQ : WholeTurn s Q)
+    (hR : WholeTurn s R) (hd : R ≠ Q) : s ≤ |R - Q|</pre></div>
+<div class="card" id="c-calibrated_packet"><h4><code>calibrated_packet</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · A1 for a packet; its hypothesis hcycle is K-X.7 (UNTRACED) · <a class="lp" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Action.lean#L61"><code>minimum-scale/MinimumScale/Action.lean</code>, line 61</a> (particle-reconstruction-lean-proofs v1.2.0)</p><pre class="src">theorem calibrated_packet {s hbar J Q : ℝ} {R : TripRoutes}
+    (hs : 0 &lt; s) (hpositive : 0 &lt; Q) (hcycle : J = Q) (hcal : s = hbar)
+    (hphase : TripPhase s (2 * π * J) R) (hw : R.WaveExists) :
+    (∃ n : ℕ+, Q = (n : ℝ) * hbar) ∧ hbar ≤ Q</pre></div>
+<h3 id="cg-32">Point 3.2 · The grain in time</h3>
+<div class="card" id="c-phase_estimate"><h4><code>phase_estimate</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · <a class="lp" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Pairing.lean#L114"><code>minimum-scale/MinimumScale/Pairing.lean</code>, line 114</a> (particle-reconstruction-lean-proofs v1.2.0)</p><pre class="src">theorem phase_estimate (x : Space) (t D : ℝ) (hQ : 0 &lt; P.Q)
+    (hphase : ∀ j, |P.phase x t j| ≤ P.ω j * D) :
+    ‖1 - P.pairing x t‖ ≤ ∫ j, P.share j * |P.phase x t j| ∂μ ∧
+    ∫ j, P.share j * |P.phase x t j| ∂μ ≤ (P.E / P.Q) * D</pre></div>
+<div class="card" id="c-pure_time"><h4><code>pure_time</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · no successor hypothesis; no read-inside premise · <a class="lp" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Pairing.lean#L232"><code>minimum-scale/MinimumScale/Pairing.lean</code>, line 232</a> (particle-reconstruction-lean-proofs v1.2.0)</p><pre class="src">theorem pure_time (t : ℝ) {η : ℝ} (hQ : 0 &lt; P.Q) (hE : 0 &lt; P.E)
+    (hA4 : ‖P.pairing 0 t‖ ≤ η) : (1 - η) * P.Q / P.E ≤ |t|</pre></div>
+<div class="card" id="c-grain_sites"><h4><code>grain_sites</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · independently checked (plan/PROOFS.json); part (ii) is called · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/PastZero2.lean#L952"><code>Proofs/General/PastZero2.lean</code>, line 952</a> (lean-proofs)</p><pre class="src">theorem grain_sites {X : Type*} [MetricSpace X] [ProperSpace X] (S : Set X)
+    {ℓ : ℝ} (hℓ : 0 &lt; ℓ) (hs : S.Pairwise fun x y =&gt; ℓ ≤ dist x y) :
+    (∀ (T : Type) (p q : T → S) (t : T), dist (p t : X) (q t : X) &lt; ℓ ↔ p t = q t) ∧
+      ∀ B : Set X, Bornology.IsBounded B → (S ∩ B).Finite</pre></div>
+<div class="card" id="c-distinguishable_times"><h4><code>distinguishable_times</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · scratch Lean in the index repository (call chain g3); standard axioms; not placed in a library · <a class="wc" href="../../docs/object-granularity/derive/scripts/GrainPremise.lean"><code>docs/object-granularity/derive/scripts/GrainPremise.lean</code></a>, line 64 (index repository, working copy)</p><pre class="src">theorem distinguishable_times (P : Packet μ) {η : ℝ} (hQ : 0 &lt; P.Q) (hE : 0 &lt; P.E)
+    (hη : η &lt; 1) (S : Set ℝ) (hS : S.Pairwise fun a b =&gt; ‖P.pairing 0 (b - a)‖ ≤ η) :
+    S.Pairwise (fun a b =&gt; (1 - η) * P.Q / P.E ≤ dist a b) ∧
+      ∀ B : Set ℝ, Bornology.IsBounded B → (S ∩ B).Finite</pre></div>
+<div class="card" id="c-common_frequency"><h4><code>common_frequency</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · a common specific case (Section 7.4) · <a class="lp" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Pairing.lean#L213"><code>minimum-scale/MinimumScale/Pairing.lean</code>, line 213</a> (particle-reconstruction-lean-proofs v1.2.0)</p><pre class="src">theorem common_frequency (t Ω : ℝ) (hQ : 0 &lt; P.Q) (hΩ : ∀ j, P.ω j = Ω) :
+    ‖P.pairing 0 t‖ = 1</pre></div>
+<h3 id="cg-33">Point 3.3 · The grain in space and time</h3>
+<div class="card" id="c-ovl"><h4><code>ovl</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the overlap of a displaced configuration (the frozen definition) · <code>Patterns/Round2/GranularityTheGrain.lean</code>, line 56 (patterns root, local only, not public); the frozen text: <a class="wc" href="../../freeze_cores/Round2_GrainTheGrainCore.lean">Round2_GrainTheGrainCore.lean</a></p><pre class="src">noncomputable def ovl (μ : Measure ι) (p : ι → ℝ) (k : ι → Space) (ω : ι → ℝ)
+    (a : Space × ℝ) : ℂ :=
+  ∫ j, p j • Packet.phasor (⟪k j, a.1⟫ - ω j * a.2) ∂μ</pre></div>
+<div class="card" id="c-distinguishable_finite_action"><h4><code>distinguishable_finite_action</code></h4><p class="gl">theorem · <span class="pill pl">PLACED, NOT PUBLIC</span> · plan/FROZEN.json row 56, held by this document; placed 6 December 2026 (built, kernel-checked, standard axioms); independent review to come · <code>Patterns/Round2/GranularityTheGrain.lean</code>, line 700 (patterns root, local only, not public); the frozen text: <a class="wc" href="../../reviews/CHECK-FREEZE-ROUND2_work/lean/Replacements_Patterns.lean">Replacements_Patterns.lean</a></p><pre class="src">theorem distinguishable_finite_action (μ : Measure ι) (p : ι → ℝ) (k : ι → Space)
+    (ω : ι → ℝ) (hp : Integrable p μ) (hk : ∀ x : Space, Measurable fun j =&gt; ⟪k j, x⟫)
+    (hω : Measurable ω) (hp1 : ∫ j, p j ∂μ = 1) {η : ℝ} (hη : η &lt; 1) :
+    ∃ δ &gt; 0, ∀ S : Set (Space × ℝ), S.Pairwise (fun a b =&gt; ‖ovl μ p k ω (b - a)‖ ≤ η) →
+      S.Pairwise (fun a b =&gt; δ ≤ dist a b) ∧
+        ∀ B : Set (Space × ℝ), Bornology.IsBounded B → (S ∩ B).Finite</pre></div>
+<div class="card" id="c-least_step_exists"><h4><code>least_step_exists</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · built, local only, not in release 1.2.0 (kernel replay exit 0) · <code>minimum-scale/MinimumScale/LeastStep.lean</code>, line 166 (patterns root, local only, not public)</p><pre class="src">theorem least_step_exists (P : Packet μ) {c η : ℝ} (hc : 0 &lt; c) (hA8 : (Pass P η).Nonempty) :
+    ∃ s ∈ Pass P η, ∀ s&#x27; ∈ Pass P η, d c s ≤ d c s&#x27;</pre></div>
+<div class="card" id="c-packet_step"><h4><code>packet_step</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · <a class="lp" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Pairing.lean#L166"><code>minimum-scale/MinimumScale/Pairing.lean</code>, line 166</a> (particle-reconstruction-lean-proofs v1.2.0)</p><pre class="src">theorem packet_step (x : Space) (t : ℝ) {c η : ℝ}
+    (hc : 0 &lt; c) (hQ : 0 &lt; P.Q) (hE : 0 &lt; P.E)
+    (hA4 : ‖P.pairing x t‖ ≤ η) (hA5 : ∀ j, ‖P.k j‖ ≤ P.ω j / c) :
+    (1 - η) * P.Q * c / P.E ≤ ‖x‖ + c * |t|</pre></div>
+<div class="card" id="c-ms25_strict"><h4><code>ms25_strict</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · built, local only, not in release 1.2.0; no successor hypothesis · <code>minimum-scale/MinimumScale/LeastStep.lean</code>, line 71 (patterns root, local only, not public)</p><pre class="src">theorem ms25_strict (P : Packet μ) (x : Space) (t : ℝ) {c η : ℝ}
+    (hc : 0 &lt; c) (hQ : 0 &lt; P.Q) (hE : 0 &lt; P.E) (hη : η &lt; 1)
+    (hA4 : ‖P.pairing x t‖ ≤ η) (hIn : P.ReadInside c) :
+    (1 - η) * P.Q * c / P.E &lt; ‖x‖ + c * |t|</pre></div>
+<div class="card" id="c-d_le_dist"><h4><code>d_le_dist</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · scratch Lean in the index repository (a step of g3); standard axioms; not placed in a library · <a class="wc" href="../../docs/object-granularity/derive/scripts/GrainPremise.lean"><code>docs/object-granularity/derive/scripts/GrainPremise.lean</code></a>, line 77 (index repository, working copy)</p><pre class="src">theorem d_le_dist {c : ℝ} (hc : 0 &lt; c) (a b : Space × ℝ) :
+    ‖(b - a).1‖ + c * |(b - a).2| ≤ (1 + c) * dist a b</pre></div>
+<div class="card" id="c-distinguishable_placements"><h4><code>distinguishable_placements</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · scratch Lean in the index repository (call chain g3); standard axioms; not placed in a library · <a class="wc" href="../../docs/object-granularity/derive/scripts/GrainPremise.lean"><code>docs/object-granularity/derive/scripts/GrainPremise.lean</code></a>, line 92 (index repository, working copy)</p><pre class="src">theorem distinguishable_placements (P : Packet μ) {c η : ℝ} (hc : 0 &lt; c) (hQ : 0 &lt; P.Q)
+    (hE : 0 &lt; P.E) (hη : η &lt; 1) (hIn : P.ReadInside c) (S : Set (Space × ℝ))
+    (hS : S.Pairwise fun a b =&gt; ‖P.pairing (b - a).1 (b - a).2‖ ≤ η) :
+    S.Pairwise (fun a b =&gt; (1 - η) * P.Q * c / P.E &lt; ‖(b - a).1‖ + c * |(b - a).2|) ∧
+      ∀ B : Set (Space × ℝ), Bornology.IsBounded B → (S ∩ B).Finite</pre></div>
+<h3 id="cg-34">Point 3.4 · The grain on each internal space</h3>
+<div class="card" id="c-partOn"><h4><code>partOn</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the part of a wave on a finite set of modes (the frozen definition) · <code>Patterns/Round2/GranularityTheGrain.lean</code>, line 36 (patterns root, local only, not public); the frozen text: <a class="wc" href="../../freeze_cores/Round2_GrainCore.lean">Round2_GrainCore.lean</a></p><pre class="src">noncomputable def partOn {ι : Type*} [DecidableEq ι] (S : Finset ι)
+    (u : lp (fun _ : ι =&gt; ℂ) 2) : lp (fun _ : ι =&gt; ℂ) 2 :=
+  ∑ i ∈ S, lp.single 2 i (u i)</pre></div>
+<div class="card" id="c-distinguishable_waves_finite"><h4><code>distinguishable_waves_finite</code></h4><p class="gl">theorem · <span class="pill pl">PLACED, NOT PUBLIC</span> · plan/FROZEN.json row 55, held by this document; placed 6 December 2026 (built, kernel-checked, standard axioms); independent review to come · <code>Patterns/Round2/GranularityTheGrain.lean</code>, line 560 (patterns root, local only, not public); the frozen text: <a class="wc" href="../../reviews/CHECK-FREEZE-ROUND2_work/lean/Replacements_Mathlib.lean">Replacements_Mathlib.lean</a></p><pre class="src">theorem distinguishable_waves_finite {ι : Type*} [Countable ι] [DecidableEq ι]
+    (ω : ι → ℝ) (hω : ∀ i, 0 ≤ ω i) (hdisc : ∀ Ω : ℝ, {i | ω i ≤ Ω}.Finite) {K η : ℝ}
+    (hK : 0 ≤ K) (hη0 : 0 ≤ η) (hη1 : η &lt; 1) :
+    (∀ F : Set (lp (fun _ : ι =&gt; ℂ) 2),
+      (∀ u ∈ F, ‖u‖ = 1 ∧ Summable (fun i =&gt; ω i * ‖u i‖ ^ 2) ∧ ∑&#x27; i, ω i * ‖u i‖ ^ 2 ≤ K) →
+      F.Pairwise (fun u v =&gt; ‖(inner ℂ u v : ℂ)‖ ≤ η) → F.Finite) ∧
+    (∀ u : lp (fun _ : ι =&gt; ℂ) 2, ‖u‖ = 1 → Summable (fun i =&gt; ω i * ‖u i‖ ^ 2) →
+      ∑&#x27; i, ω i * ‖u i‖ ^ 2 ≤ K →
+      (∀ Ω : ℝ, K / (1 - η ^ 2) &lt; Ω →
+        η &lt; ‖partOn (hdisc Ω).toFinset u‖ ∧
+        inner ℂ u (((‖partOn (hdisc Ω).toFinset u‖ : ℝ) : ℂ)⁻¹ • partOn (hdisc Ω).toFinset u) =
+          ((‖partOn (hdisc Ω).toFinset u‖ : ℝ) : ℂ)) ∧
+      (∀ Ω : ℝ, partOn (hdisc Ω).toFinset u ≠ 0 →
+        (∑ i ∈ (hdisc Ω).toFinset, ω i * ‖u i‖ ^ 2) / ‖partOn (hdisc Ω).toFinset u‖ ^ 2 ≤
+          ∑&#x27; i, ω i * ‖u i‖ ^ 2)) ∧
+    ({i | 0 &lt; ω i}.Infinite → ∀ K&#x27; : ℝ, 0 &lt; K&#x27; →
+      (∀ i, 0 &lt; ω i →
+        ∑&#x27; j, ω j * ‖(lp.single 2 i ((Real.sqrt (K&#x27; / ω i) : ℝ) : ℂ) :
+          lp (fun _ : ι =&gt; ℂ) 2) j‖ ^ 2 = K&#x27;) ∧
+      (∀ i j, 0 &lt; ω i → 0 &lt; ω j → i ≠ j →
+        inner ℂ (lp.single 2 i ((Real.sqrt (K&#x27; / ω i) : ℝ) : ℂ) : lp (fun _ : ι =&gt; ℂ) 2)
+          (lp.single 2 j ((Real.sqrt (K&#x27; / ω j) : ℝ) : ℂ) : lp (fun _ : ι =&gt; ℂ) 2) = 0) ∧
+      ((fun i =&gt; (lp.single 2 i ((Real.sqrt (K&#x27; / ω i) : ℝ) : ℂ) : lp (fun _ : ι =&gt; ℂ) 2)) &#x27;&#x27;
+        {i | 0 &lt; ω i}).Infinite)</pre></div>
+<div class="card" id="c-unit_sep"><h4><code>unit_sep</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · scratch Lean in the index repository (a step of GP-3); standard axioms; not placed in a library · <a class="wc" href="../../docs/object-granularity/derive/scripts/GrainPremise.lean"><code>docs/object-granularity/derive/scripts/GrainPremise.lean</code></a>, line 292 (index repository, working copy)</p><pre class="src">theorem unit_sep {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] {u v : E}
+    (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) {η : ℝ} (h : ‖(inner ℂ u v : ℂ)‖ ≤ η) :
+    Real.sqrt (2 * (1 - η)) ≤ ‖u - v‖</pre></div>
+<div class="card" id="c-tail_share_le"><h4><code>tail_share_le</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · scratch Lean in the index repository (a step of GP-3); standard axioms; not placed in a library · <a class="wc" href="../../docs/object-granularity/derive/scripts/GrainPremise.lean"><code>docs/object-granularity/derive/scripts/GrainPremise.lean</code></a>, line 268 (index repository, working copy)</p><pre class="src">theorem tail_share_le {κ : Type*} (ω p : κ → ℝ) (hω : ∀ i, 0 ≤ ω i) (hp : ∀ i, 0 ≤ p i)
+    (hs : Summable p) (hsum : Summable fun i =&gt; ω i * p i) {Ω : ℝ} (hΩ : 0 &lt; Ω) :
+    ∑&#x27; i, (if Ω &lt; ω i then p i else 0) ≤ (∑&#x27; i, ω i * p i) / Ω</pre></div>
+<div class="card" id="c-finite_of_near_finite_dim"><h4><code>finite_of_near_finite_dim</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · scratch Lean in the index repository (a step of GP-3); standard axioms; not placed in a library · <a class="wc" href="../../docs/object-granularity/derive/scripts/GrainPremise.lean"><code>docs/object-granularity/derive/scripts/GrainPremise.lean</code></a>, line 310 (index repository, working copy)</p><pre class="src">theorem finite_of_near_finite_dim {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    (V : Submodule ℂ E) [FiniteDimensional ℂ V] (P : E → E) (hP : ∀ u, P u ∈ V)
+    (F : Set E) (hunit : ∀ u ∈ F, ‖u‖ = 1) {η τ : ℝ}
+    (htail : ∀ u ∈ F, ‖u - P u‖ ≤ τ) (hτ : 2 * τ &lt; Real.sqrt (2 * (1 - η)))
+    (hpair : F.Pairwise fun u v =&gt; ‖(inner ℂ u v : ℂ)‖ ≤ η) : F.Finite</pre></div>
+<div class="card" id="c-truncated_mean_core"><h4><code>truncated_mean_core</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · scratch Lean in the index repository (the check&#x27;s Lean); standard axioms; not placed in a library · <a class="wc" href="../../docs/object-granularity/reviews/check_derive_grain_premise_scripts/CheckGrain.lean"><code>docs/object-granularity/reviews/check_derive_grain_premise_scripts/CheckGrain.lean</code></a>, line 267 (index repository, working copy)</p><pre class="src">theorem truncated_mean_core {A B a b Ω : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hA : A ≤ Ω * a)
+    (hB : Ω * b ≤ B) : A * (a + b) ≤ (A + B) * a</pre></div>
+<h3 id="cg-35">Point 3.5 · A continuous universe is impossible: Theorem 4.4</h3>
+<div class="card" id="c-scale"><h4><code>scale</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · the scaled packet (the frozen definition) · <code>Patterns/Round2/GranularityTheGrain.lean</code>, line 61 (patterns root, local only, not public); the frozen text: <a class="wc" href="../../freeze_cores/Round2_GrainTheGrainCore.lean">Round2_GrainTheGrainCore.lean</a></p><pre class="src">noncomputable def scale {μ : Measure ι} (P : Packet μ) (lx lt d : ℝ) (hlt : 0 ≤ lt) :
+    Packet μ where
+  b := fun j =&gt; d • P.b j
+  k := fun j =&gt; lx • P.k j
+  ω := fun j =&gt; lt * P.ω j
+  measurable_b := P.measurable_b.const_smul d
+  measurable_projection := fun x =&gt; by
+    have : (fun j =&gt; ⟪lx • P.k j, x⟫) = fun j =&gt; lx * ⟪P.k j, x⟫ := by
+      funext j; rw [real_inner_smul_left]
+    rw [this]
+    exact (P.measurable_projection x).const_mul lx
+  measurable_ω := P.measurable_ω.const_mul lt
+  nonneg_ω := fun j =&gt; mul_nonneg hlt (P.nonneg_ω j)
+  action_finite := by
+    refine (P.action_finite.const_mul (d ^ 2)).congr (Filter.Eventually.of_forall fun j =&gt; ?_)
+    simp only
+    rw [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
+  energy_finite := by
+    refine (P.energy_finite.const_mul (lt * d ^ 2)).congr (Filter.Eventually.of_forall fun j =&gt; ?_)
+    simp only
+    rw [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs]
+    ring</pre></div>
+<div class="card" id="c-packet_scaling"><h4><code>packet_scaling</code></h4><p class="gl">theorem · <span class="pill pl">PLACED, NOT PUBLIC</span> · plan/FROZEN.json row 57, held by this document; placed 6 December 2026 (built, kernel-checked, standard axioms); independent review to come · <code>Patterns/Round2/GranularityTheGrain.lean</code>, line 615 (patterns root, local only, not public); the frozen text: <a class="wc" href="../../reviews/CHECK-FREEZE-ROUND2_work/lean/Replacements_Patterns.lean">Replacements_Patterns.lean</a></p><pre class="src">theorem packet_scaling {μ : Measure ι} (P : Packet μ) (lx : ℝ) {lt d : ℝ} (hlt : 0 ≤ lt)
+    (hd : d ≠ 0) :
+    (scale P lx lt d hlt).Q = d ^ 2 * P.Q ∧
+      (scale P lx lt d hlt).E = d ^ 2 * lt * P.E ∧
+      (∀ j, (scale P lx lt d hlt).share j = P.share j) ∧
+      ∀ x t, (scale P lx lt d hlt).pairing x t = P.pairing (lx • x) (lt * t)</pre></div>
+<div class="card" id="c-no_class_floor_without_action_floor"><h4><code>no_class_floor_without_action_floor</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · scratch Lean in the index repository (L2, an instance of g2); standard axioms; not placed in a library · <a class="wc" href="../../docs/object-granularity/reviews/check_derive_grain_premise_scripts/CheckGrain.lean"><code>docs/object-granularity/reviews/check_derive_grain_premise_scripts/CheckGrain.lean</code></a>, line 193 (index repository, working copy)</p><pre class="src">theorem no_class_floor_without_action_floor {μ : Measure ι} (P : Packet μ) {η t₀ : ℝ}
+    (ht : ‖P.pairing 0 t₀‖ ≤ η) {l : ℝ} (hl : 0 &lt; l) :
+    (scaleTime P l (Real.sqrt l)⁻¹ hl.le).E = P.E ∧
+      (scaleTime P l (Real.sqrt l)⁻¹ hl.le).Q = P.Q / l ∧
+      ‖(scaleTime P l (Real.sqrt l)⁻¹ hl.le).pairing 0 (t₀ / l)‖ ≤ η</pre></div>
+<div class="card" id="c-no_space_floor_without_inside"><h4><code>no_space_floor_without_inside</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · scratch Lean in the index repository (L3, an instance of g2); standard axioms; not placed in a library · <a class="wc" href="../../docs/object-granularity/reviews/check_derive_grain_premise_scripts/CheckGrain.lean"><code>docs/object-granularity/reviews/check_derive_grain_premise_scripts/CheckGrain.lean</code></a>, line 229 (index repository, working copy)</p><pre class="src">theorem no_space_floor_without_inside {μ : Measure ι} (P : Packet μ) {η : ℝ} {x₀ : Space}
+    (hx : ‖P.pairing x₀ 0‖ ≤ η) {l : ℝ} (hl : 0 &lt; l) :
+    (scaleSpace P l).Q = P.Q ∧ (scaleSpace P l).E = P.E ∧
+      ‖(scaleSpace P l).pairing (l⁻¹ • x₀) 0‖ ≤ η ∧ ‖l⁻¹ • x₀‖ = ‖x₀‖ / l</pre></div>
+<div class="card" id="c-rescaled_comparison"><h4><code>rescaled_comparison</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · an instance of g2 (the coefficients only) · <a class="lp" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Pairing.lean#L257"><code>minimum-scale/MinimumScale/Pairing.lean</code>, line 257</a> (particle-reconstruction-lean-proofs v1.2.0)</p><pre class="src">theorem rescaled_comparison {d : ℝ} (hd : 0 &lt; d) :
+    (P.rescale d).Q = d ^ 2 * P.Q ∧ (P.rescale d).E = d ^ 2 * P.E ∧
+    ∀ x t, (P.rescale d).pairing x t = P.pairing x t</pre></div>
+<div class="card" id="c-smaller_action_same_pairing"><h4><code>smaller_action_same_pairing</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · keeps every overlap and Q/E; not the carrier of A1&#x27;s need · <a class="lp" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Pairing.lean#L274"><code>minimum-scale/MinimumScale/Pairing.lean</code>, line 274</a> (particle-reconstruction-lean-proofs v1.2.0)</p><pre class="src">theorem smaller_action_same_pairing (hQ : 0 &lt; P.Q) {ε : ℝ} (hε : 0 &lt; ε) :
+    ∃ S : Packet μ, 0 &lt; S.Q ∧ S.Q &lt; ε ∧ ∀ x t, S.pairing x t = P.pairing x t</pre></div>
+<div class="card" id="c-class_floor_strict"><h4><code>class_floor_strict</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · scratch Lean in the index repository (CHECK-DERIVE-TICK&#x27;s Lean); standard axioms; not placed in a library · <a class="wc" href="../../docs/object-granularity/reviews/check_derive_tick_scripts/CheckTick.lean"><code>docs/object-granularity/reviews/check_derive_tick_scripts/CheckTick.lean</code></a>, line 542 (index repository, working copy)</p><pre class="src">theorem class_floor_strict (P : Packet μ) {t η ηmax ħ cap : ℝ} (hħ : 0 &lt; ħ) (hQ : ħ ≤ P.Q)
+    (hE : 0 &lt; P.E) (hcap : P.E ≤ cap) (hη : η ≤ ηmax) (hηmax : ηmax &lt; 1)
+    (hA4 : ‖P.pairing 0 t‖ ≤ η) :
+    (1 - ηmax) * ħ / cap &lt; 5 / 4 * ((1 - ηmax) * ħ / cap) ∧
+      5 / 4 * ((1 - ηmax) * ħ / cap) ≤ |t|</pre></div>
+<h3 id="cg-36">Point 3.6 · N patterns, every observer, every history</h3>
+<div class="card" id="c-clockStep_from_conservation"><h4><code>clockStep_from_conservation</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-10, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Clock.lean#L330"><code>Proofs/General/Clock.lean</code>, line 330</a> (lean-proofs)</p><pre class="src">theorem clockStep_from_conservation (S : Setting) (f : ℝ × E3 → ℝ) (w : ℝ × E3 → E3 →L[ℝ] ℝ)
+    (μ : ℝ) (hμ : μ ≠ 0) (D : Set (ℝ × E3)) (hbal : BalanceOn S f w μ D) :
+    ClockStepOn S f (fun p =&gt; f p • w p) D ∧
+    ∀ (T : ℝ) (x x&#x27; : ℝ → E3) (a b : ℝ),
+      (∀ s ∈ Set.uIcc a b, ((T, x s) : ℝ × E3) ∈ D) →
+      (∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s) →
+      (∀ s ∈ Set.uIcc a b, 0 &lt; f (T, x s)) →
+      ContinuousOn (fun s =&gt; w (T, x s) (x&#x27; s) / S.c ^ 2) (Set.uIcc a b) →
+      ∫ s in a..b, w (T, x s) (x&#x27; s) / S.c ^ 2 = Real.log (f (T, x b) / f (T, x a))</pre></div>
+<div class="card" id="c-bridge_between_two_places"><h4><code>bridge_between_two_places</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-9, REV-10, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>Proofs/General/Scale.lean</code>, line 432</a> (lean-proofs)</p><pre class="src">theorem bridge_between_two_places (S : Setting) (f m : E → ℝ) (g : E → E →L[ℝ] ℝ)
+    (x x&#x27; : ℝ → E) (a b : ℝ)
+    (hx : ∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s)
+    (hstep : ∀ s ∈ Set.uIcc a b, HasFDerivAt f ((1 / S.c ^ 2) • g (x s)) (x s))
+    (hpos : ∀ s ∈ Set.uIcc a b, 0 &lt; f (x s))
+    (hk : ContinuousOn (fun s =&gt; g (x s) (x&#x27; s) / (S.c ^ 2 * f (x s))) (Set.uIcc a b))
+    (hmP : f (x a) * m (x a) = S.M) (hmQ : f (x b) * m (x b) = S.M) :
+    bridgeFactor f (x a) (x b) = Real.exp (-fdrIntegral S.c f g x x&#x27; a b) ∧
+      f (x b) / f (x a) = (bridgeFactor f (x a) (x b))⁻¹ ∧
+      m (x b) / m (x a) = bridgeFactor f (x a) (x b) ∧
+      (∀ R : E, bridgeFactor f (x a) R = bridgeFactor f (x a) (x b) * bridgeFactor f (x b) R) ∧
+      (fdrIntegral S.c f g x x&#x27; a b = 0 ↔ f (x b) = f (x a)) ∧
+      (fdrIntegral S.c f g x x&#x27; a b = 0 ↔ m (x b) = m (x a)) ∧
+      ∀ (γ : ℝ → ℝ) (vQ : E),
+        (∀ s ∈ Set.uIcc a b,
+          HasDerivAt γ (-(γ s * (g (x s) (x&#x27; s) / (S.c ^ 2 * f (x s))))) s) →
+        γ b ^ 2 * (1 - ‖vQ‖ ^ 2 / S.c ^ 2) = 1 →
+        γ b = γ a * bridgeFactor f (x a) (x b) ∧
+          ‖vQ‖ ^ 2 = S.c ^ 2 * (1 - (γ a * bridgeFactor f (x a) (x b))⁻¹ ^ 2) ∧
+          fallerH S.c vQ vQ = (γ a * bridgeFactor f (x a) (x b)) ^ 2 • vQ ∧
+          (∀ w : E, inner ℝ vQ w = 0 → fallerH S.c vQ w = w) ∧
+          (vQ = 0 ↔ (γ a * bridgeFactor f (x a) (x b)) ^ 2 = 1) ∧
+          ((∀ ξ : E, fallerH S.c vQ ξ = ξ) ↔ vQ = 0)</pre></div>
+<div class="card" id="c-same_clock_iff_fdr_integral_zero"><h4><code>same_clock_iff_fdr_integral_zero</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · GR_PROMPT.md section 2: proved, reviewed · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/FieldEquations/SameClock.lean#L72"><code>Proofs/FieldEquations/SameClock.lean</code>, line 72</a> (lean-proofs)</p><pre class="src">theorem same_clock_iff_fdr_integral_zero (f g : ℝ → ℝ) (c a b : ℝ)
+    (hstep : ∀ s ∈ Set.uIcc a b, HasDerivAt f (g s / c ^ 2) s)
+    (hpos : ∀ s ∈ Set.uIcc a b, 0 &lt; f s)
+    (hk : ContinuousOn (fun s =&gt; g s / (c ^ 2 * f s)) (Set.uIcc a b)) :
+    f a = f b ↔ ∫ s in a..b, g s / (c ^ 2 * f s) = 0</pre></div>
+<div class="card" id="c-moving_observer_reads"><h4><code>moving_observer_reads</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · GR_PROMPT.md section 2: proved, review pending · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>Proofs/General/Motion.lean</code>, line 592</a> (lean-proofs)</p><pre class="src">theorem moving_observer_reads (S : Setting) (fx mx : ℝ) (hfx : 0 &lt; fx) (hmx : fx * mx = S.M)
+    (u : E) (hu : ‖u‖ ^ 2 &lt; S.c ^ 2) :
+    1 ≤ energyFactor S.c u ∧ energyFactor S.c u ^ 2 * fallerF S.c u = 1 ∧
+      (∀ τ : ℝ, energyFactor S.c u * (τ - 1 / S.c ^ 2 * ‖u‖ * (‖u‖ * τ)) =
+        τ / energyFactor S.c u) ∧
+      0 &lt; fx / energyFactor S.c u ∧ fx / energyFactor S.c u ≤ fx ∧
+      (∀ mP : ℝ, fx / energyFactor S.c u * mP = S.M →
+        mP = energyFactor S.c u * mx ∧ lengthOf S mP = energyFactor S.c u * lengthOf S mx) ∧
+      (∀ (τ : ℝ) (ξ : E), -(S.c ^ 2 * τ ^ 2) + ‖ξ + τ • u‖ ^ 2 =
+        -(S.c ^ 2 * fallerF S.c u * (τ - inner ℝ u ξ / (S.c ^ 2 * fallerF S.c u)) ^ 2) +
+          inner ℝ ξ (fallerH S.c u ξ)) ∧
+      fallerF S.c (-u) = fallerF S.c u ∧ (∀ ξ : E, fallerH S.c (-u) ξ = fallerH S.c u ξ) ∧
+      fallerH S.c u u = energyFactor S.c u ^ 2 • u ∧
+      (∀ w : E, inner ℝ u w = 0 → fallerH S.c u w = w) ∧
+      (u = 0 ↔ fx / energyFactor S.c u = fx) ∧
+      ∀ (f₀ : E → ℝ) (g : E → E →L[ℝ] ℝ) (y y&#x27; : ℝ → E) (a b : ℝ) (I : Set ℝ)
+        (γ₀ : ℝ → ℝ) (M : ℝ → ℝ → ℝ),
+        (∀ s ∈ Set.uIcc a b, HasDerivAt y (y&#x27; s) s) →
+        (∀ s ∈ Set.uIcc a b, HasFDerivAt f₀ ((1 / S.c ^ 2) • g (y s)) (y s)) →
+        (∀ s ∈ Set.uIcc a b, 0 &lt; f₀ (y s)) →
+        ContinuousOn (fun s =&gt; g (y s) (y&#x27; s) / (S.c ^ 2 * f₀ (y s))) (Set.uIcc a b) →
+        (∀ s ∈ Set.uIcc a b, I ∈ 𝓝 s) →
+        f₀ (y b) = fx → γ₀ a = 1 →
+        (∀ t ∈ I, ∀ μ : ℝ, M t μ = M a μ) →
+        (∀ t ∈ I, HasDerivAt (M t) (γ₀ t * f₀ (y t)) 0) →
+        γ₀ b ^ 2 * (1 - ‖u‖ ^ 2 / S.c ^ 2) = 1 →
+        energyFactor S.c u = bridgeFactor f₀ (y a) (y b) ∧
+          energyFactor S.c u = Real.exp (-fdrIntegral S.c f₀ g y y&#x27; a b) ∧
+          fx / energyFactor S.c u = fx ^ 2 / f₀ (y a)</pre></div>
+<div class="card" id="c-least_step_bound"><h4><code>least_step_bound</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · built, local only, not in release 1.2.0 · <code>minimum-scale/MinimumScale/LeastStep.lean</code>, line 356 (patterns root, local only, not public)</p><pre class="src">theorem least_step_bound (cfg : ℕ → Space × ℝ) (Pk : ℕ → Packet μ) {s c cap η ηmax : ℝ}
+    (hSucc : ∀ k, cfg (k + 1) - cfg k ∈ Pass (Pk k) η) (hIn : ∀ k, (Pk k).ReadInside c)
+    (hA1 : ∀ k, ∃ n : ℕ+, (Pk k).Q = (n : ℝ) * s) (hA6 : ∀ k, 0 &lt; (Pk k).E ∧ (Pk k).E ≤ cap)
+    (hA7 : η ≤ ηmax ∧ ηmax &lt; 1) (hs : 0 &lt; s) (hc : 0 &lt; c) :
+    ∀ k, (1 - ηmax) * s * c / cap &lt; d c (cfg (k + 1) - cfg k)</pre></div>
+<div class="card" id="c-least_step"><h4><code>least_step</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · built, local only, not in release 1.2.0; on NEAREST · <code>minimum-scale/MinimumScale/LeastStep.lean</code>, line 407 (patterns root, local only, not public)</p><pre class="src">theorem least_step (cfg : ℕ → Space × ℝ) (Pk : ℕ → Packet μ) {c η : ℝ}
+    (hSucc : ∀ k, cfg (k + 1) - cfg k ∈ Pass (Pk k) η)
+    (hNear : Nearest c η cfg Pk) :
+    ∀ k, d c (cfg (k + 1) - cfg k) = sInf (d c &#x27;&#x27; Pass (Pk k) η)</pre></div>
+<div class="card" id="c-dt10"><h4><code>dt10</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · scratch Lean in the index repository (the check&#x27;s Lean); standard axioms; not placed in a library · <a class="wc" href="../../docs/object-granularity/reviews/check_derive_grain_premise_scripts/CheckGrain.lean"><code>docs/object-granularity/reviews/check_derive_grain_premise_scripts/CheckGrain.lean</code></a>, line 247 (index repository, working copy)</p><pre class="src">theorem dt10 {η h Ecap : ℝ} (hη0 : 0 ≤ η) (hη1 : η &lt; 1) (hh : 0 &lt; h) (hE : 0 &lt; Ecap) :
+    Real.pi / (Ecap / (h * (1 - η ^ 2))) = Real.pi * (1 + η) * ((1 - η) * h / Ecap) ∧
+      ((1 - η) * h / Ecap) * (Ecap / (h * (1 - η ^ 2))) = 1 / (1 + η) ∧
+      Real.pi / (Ecap / h) = Real.pi / (1 - η) * ((1 - η) * h / Ecap) ∧
+      1 &lt; Real.pi * (1 + η) ∧ 1 &lt; Real.pi / (1 - η)</pre></div>
+<h3 id="cg-37">Point 3.7 · What the grain does not carry</h3>
+<div class="card" id="c-whole_value_leaves_modes_unbounded"><h4><code>whole_value_leaves_modes_unbounded</code></h4><p class="gl">theorem · <span class="pill sc">PROVED IN SCRATCH</span> · scratch Lean in the index repository (c3 (i); not frozen); standard axioms; not placed in a library · <a class="wc" href="../../docs/object-granularity/derive/scripts/GrainPremise.lean"><code>docs/object-granularity/derive/scripts/GrainPremise.lean</code></a>, line 174 (index repository, working copy)</p><pre class="src">theorem whole_value_leaves_modes_unbounded (ω c : ℕ → ℝ) (hω : ∀ n, 0 ≤ ω n)
+    (hc : ∀ n, 0 &lt; c n) {T : ℝ} (hT : 0 &lt; T) :
+    ∃ q : ℕ → ℝ, (∀ n, 0 &lt; q n) ∧ Summable q ∧ Summable (fun n =&gt; c n * q n) ∧
+      ∑&#x27; n, c n * q n = T ∧ Summable (fun n =&gt; ω n * q n)</pre></div>
+<div class="card" id="c-modes_unbounded_near_one_mode"><h4><code>modes_unbounded_near_one_mode</code></h4><p class="gl">theorem · <span class="pill pl">PLACED, NOT PUBLIC</span> · plan/FROZEN.json row 53, held by this document; placed 6 December 2026 (built, kernel-checked, standard axioms); independent review to come (c3, output (ii)) · <code>Patterns/Round2/GranularityTheGrain.lean</code>, line 203 (patterns root, local only, not public); the frozen text: <a class="wc" href="../../freeze_cores/Round2_GrainCore.lean">Round2_GrainCore.lean</a></p><pre class="src">theorem modes_unbounded_near_one_mode (ω c : ℕ → ℝ) (hω : ∀ n, 0 ≤ ω n)
+    (hc : ∀ n, 0 &lt; c n) {T : ℝ} (hT : 0 &lt; T) (n₀ : ℕ) {ε : ℝ} (hε : 0 &lt; ε) :
+    ∃ q : ℕ → ℝ, (∀ n, 0 &lt; q n) ∧ Summable q ∧ Summable (fun n =&gt; c n * q n) ∧
+      ∑&#x27; n, c n * q n = T ∧ Summable (fun n =&gt; ω n * q n) ∧
+      ∑&#x27; n, ω n * q n ≤ ω n₀ * T / c n₀ + ε</pre></div>
+<div class="card" id="c-finite_modes_under_band_trips"><h4><code>finite_modes_under_band_trips</code></h4><p class="gl">theorem · <span class="pill pl">PLACED, NOT PUBLIC</span> · plan/FROZEN.json row 54, held by this document; placed 6 December 2026 (built, kernel-checked, standard axioms); independent review to come (c4) · <code>Patterns/Round2/GranularityTheGrain.lean</code>, line 109 (patterns root, local only, not public); the frozen text: <a class="wc" href="../../freeze_cores/Round2_GrainCore.lean">Round2_GrainCore.lean</a></p><pre class="src">theorem finite_modes_under_band_trips {κ : Type*} (ω q : κ → ℝ) (hω : ∀ i, 0 ≤ ω i)
+    (hq : ∀ i, 0 ≤ q i) (hsum : Summable fun i =&gt; ω i * q i) {σ : ℝ} (hσ : 0 &lt; σ)
+    (hfloor : ∀ i, q i = 0 ∨ σ ≤ q i) :
+    (∀ i, q i ≠ 0 → ω i ≤ (∑&#x27; i, ω i * q i) / σ) ∧
+      ((∀ Ω : ℝ, {i | ω i ≤ Ω}.Finite) → {i | q i ≠ 0}.Finite)</pre></div>
+</section>
+</main></body></html>

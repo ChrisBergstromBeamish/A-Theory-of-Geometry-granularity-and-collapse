@@ -2,9 +2,9 @@
 
 Working files, not releases. Published documents link from the index (README). Each row: the document's specification (SPEC), its derivations with the state each one's own state line gives (UNCHECKED; CHECKED AND FIXED; DONE), and the checks on file.
 
-**In all:** 90 documents; 25 published; 90 with a SPEC; 29 derivations (8 checked and fixed, 6 unchecked, the rest done or other); 60 checks.
+**In all:** 90 documents; 25 published; 90 with a SPEC; 29 derivations (9 checked and fixed, 5 unchecked, the rest done or other); 60 checks.
 
-Made 6 December 2026, 07:22 PST, from the working files.
+Made 6 December 2026, 07:59 PST, from the working files.
 
 
 ## Part 0: Housekeeping, and how to read these documents
@@ -24,7 +24,7 @@ Made 6 December 2026, 07:22 PST, from the working files.
 | **The field equations, derived from conservation (f · dr).** (`gr-field-equations`) | yes | [SPEC](docs/gr-field-equations/SPEC.md) |  |  |
 | **Einstein's field equations beside ours, with Einstein's definition of conservation and hi…** (`gr-compared-einsteins-definition`) | yes | [SPEC](docs/gr-compared-einsteins-definition/SPEC.md) |  |  |
 | **Einstein's field equations beside ours, with the conservation laws' definition of conserv…** (`gr-compared-our-definition`) |  | [SPEC](docs/gr-compared-our-definition/SPEC.md) |  |  |
-| **Document 5: Conservation Requires That Changes Are Instantaneous** (`gr-doc5-at-once`) | yes | [SPEC](docs/gr-doc5-at-once/SPEC.md) | [FREE-FAMILY](docs/gr-doc5-at-once/derive/DERIVE-FREE-FAMILY.md) (checked and fixed); [MOMENTUM-UNITS](docs/gr-doc5-at-once/derive/DERIVE-MOMENTUM-UNITS.md) (checked and fixed); [ONSET](docs/gr-doc5-at-once/derive/DERIVE-ONSET.md) (checked and fixed); [THEOREM-A-N](docs/gr-doc5-at-once/derive/DERIVE-THEOREM-A-N.md) (checked and fixed); [THEOREM-T-FAMILIES](docs/gr-doc5-at-once/derive/DERIVE-THEOREM-T-FAMILIES.md) (unchecked) | 5 |
+| **Document 5: Conservation Requires That Changes Are Instantaneous** (`gr-doc5-at-once`) | yes | [SPEC](docs/gr-doc5-at-once/SPEC.md) | [FREE-FAMILY](docs/gr-doc5-at-once/derive/DERIVE-FREE-FAMILY.md) (checked and fixed); [MOMENTUM-UNITS](docs/gr-doc5-at-once/derive/DERIVE-MOMENTUM-UNITS.md) (checked and fixed); [ONSET](docs/gr-doc5-at-once/derive/DERIVE-ONSET.md) (checked and fixed); [THEOREM-A-N](docs/gr-doc5-at-once/derive/DERIVE-THEOREM-A-N.md) (checked and fixed); [THEOREM-T-FAMILIES](docs/gr-doc5-at-once/derive/DERIVE-THEOREM-T-FAMILIES.md) (checked and fixed) | 5 |
 | **Document 9: The Conservation Laws Give the Clock Rate, the Rulers and the Light Paths of…** (`gr-doc9-round-star`) | yes | [SPEC](docs/gr-doc9-round-star/SPEC.md) |  |  |
 | **Document 10: One Causal Boundary for Every Observer Holds Exactly Where the Integral of f…** (`gr-doc10-causal-boundary`) | yes | [SPEC](docs/gr-doc10-causal-boundary/SPEC.md) | [JOIN](docs/gr-doc10-causal-boundary/derive/DERIVE-JOIN.md) (unchecked); [OWN-SURFACE-GENERAL](docs/gr-doc10-causal-boundary/derive/DERIVE-OWN-SURFACE-GENERAL.md) (checked and fixed) | 2 |
 | **Document 11: A's Time Along a Body Has No Bound Where the Clock Rate Is Zero and Runs the…** (`gr-doc11-beyond`) | yes | [SPEC](docs/gr-doc11-beyond/SPEC.md) | [MEETING-CLASS](docs/gr-doc11-beyond/derive/DERIVE-MEETING-CLASS.md) (?); [RAINBOW-EDGE](docs/gr-doc11-beyond/derive/DERIVE-RAINBOW-EDGE.md) (unchecked) | 2 |

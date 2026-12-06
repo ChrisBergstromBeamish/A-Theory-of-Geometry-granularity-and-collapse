@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The framework: which object owns what, and how they work together (working page, in progress)</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#77756f;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#c9d2db;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf;
+  --plus:#2f5d8a; --minus:#b0412e; --zero:#6f6d67;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+    --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#94928b;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#3b4753;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a;
+  --plus:#8db6dd; --minus:#ee9481; --zero:#a3a19a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:820px;margin:0 auto;padding:40px 16px 64px}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 28px;font-style:italic}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:40px 0 12px;display:flex;gap:10px;align-items:baseline}
+h2 .n{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:14px}
+h3{font:600 16px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;margin:22px 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+.summary{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:20px 22px;font-size:18px}
+.formula{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin:0 0 14px}
+.formula .row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:baseline;padding:8px 0}
+.formula .row+.row{border-top:1px dashed var(--line)}
+.formula .lab{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.eq{font:20px/1.5 "Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.key{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:15.5px;color:var(--ink2)}
+dl.key dt{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;color:var(--ink)}
+dl.key dd{margin:0}
+figure{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14.5px;color:var(--ink2);margin-top:8px}
+.figtitle{font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:600 12.5px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--bg)}
+tr:last-child td{border-bottom:none}
+td.c{font-family:"Cambria Math",Cambria,Georgia,serif;font-style:italic;font-size:17px;white-space:nowrap}
+.pill{display:inline-block;font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:4px 8px;border-radius:999px;margin-bottom:4px}
+.pill.fixed{color:var(--fixed);background:var(--fixed-bg)}
+.pill.open{color:var(--open);background:var(--open-bg)}
+.label{font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 5px;white-space:nowrap}
+.note{font-size:15px;color:var(--ink2)}
+ul.gaps{padding-left:20px;margin:0}
+ul.gaps li{margin:0 0 12px}
+.wrap{overflow-x:auto}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:14px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.controls button{font:inherit;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.controls .sp{flex:1}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink2)}
+footer a,main a{color:var(--accent)}
+/* drawing classes */
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:currentColor}
+.t-h{font-size:13.5px;font-weight:600}
+.t-l{font-size:13px}
+.t-s{font-size:12px;opacity:.8}
+.ax{stroke:var(--muted);stroke-width:1.2;opacity:.55;fill:none}
+.bar{stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+.node{fill:var(--ink)}
+.plane{fill:var(--plane);stroke:var(--plane-line);stroke-width:1.2}
+.grid{stroke:var(--plane-line);stroke-width:1}
+.dim{stroke:var(--accent);stroke-width:3;stroke-linecap:round;fill:none}
+.wave{stroke:var(--accent);stroke-width:2;fill:none}
+.wave-d{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:5 5;opacity:.6}
+.s-plus{stroke:var(--plus)} .s-minus{stroke:var(--minus)} .s-zero{stroke:var(--zero)}
+.f-plus{fill:var(--plus)} .f-minus{fill:var(--minus)} .f-zero{fill:var(--zero)} .f-acc{fill:var(--accent)}
+.env{stroke-width:2;fill:none}
+.env-d{stroke-width:1.5;fill:none;stroke-dasharray:4 4;opacity:.6}
+.ring{stroke-width:1.4;fill:none;opacity:.7}
+.rope{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.orbit{stroke-width:1.2;fill:none;opacity:.35}
+.o35{opacity:.35}
+.mk path{stroke:none}
+@media (max-width:600px){
+  h1{font-size:28px}
+  .formula .row{grid-template-columns:1fr;gap:2px}
+  .eq{font-size:18px}
+  td.c{white-space:normal}
+}
+</style>
+<style>
+/* The article's own additions (from the electric charge article's shell). The style block above is unchanged. */
+.art-top{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.art-title{font-size:30px;line-height:1.22;margin:0 0 14px;font-weight:700}
+.art-note{font-size:15px;color:var(--ink2);margin:0 0 18px}
+nav.art-toc{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px;font-size:15.5px;margin:28px 0 34px}
+nav.art-toc ol{margin:6px 0 0;padding-left:22px}
+nav.art-toc li{margin:2px 0}
+nav.art-toc p.appx{margin:6px 0 0 22px}
+h2.art-h{display:block;font:700 25px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;letter-spacing:0;text-transform:none;color:var(--ink);border-top:3px solid var(--accent);padding-top:16px;margin:64px 0 6px}
+h2.art-h .sn{color:var(--accent);margin-right:10px}
+.art-lb{font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 22px}
+.art-lb b{color:var(--ink2)}
+.pt{display:grid;grid-template-columns:54px 1fr;gap:4px 12px;margin:0 0 16px}
+.pt .k{font:700 16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent)}
+.pt h3{margin:0 0 4px}
+.pt p{margin:0 0 8px}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px 8px;margin:0 0 20px}
+.blk>h3{margin:0 0 10px;font-size:17px}
+.blk>h3 .k{color:var(--accent);margin-right:8px}
+.lbl{font-size:15px;color:var(--ink2);margin:0 0 10px}
+.io{display:grid;grid-template-columns:118px 1fr;gap:6px 14px;margin:0 0 10px;font-size:15.5px}
+.io>dt{font:600 12.5px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.io>dd{margin:0;min-width:0}
+.io ul{margin:0;padding-left:18px}
+.io li{margin:0 0 4px}
+ol.pc{font:14px/1.55 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px 12px 10px 38px;margin:4px 0 14px;overflow-x:auto}
+ol.pc li{margin:0 0 3px}
+ol.pc .cm{color:var(--muted)}
+code{font:13.5px ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;overflow-wrap:anywhere}
+.pill.rp{color:var(--fixed);background:var(--bg);border:1px dashed var(--fixed)}
+.pill.df{color:var(--ink2);background:var(--bg);border:1px solid var(--ink2)}
+table.art-t{font-size:14.5px;margin:0 0 20px}
+table.art-t td{padding:8px 10px}
+table.art-t th{padding:8px 10px}
+table.art-t td.m{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:16px}
+ul.plain{padding-left:20px;margin:0 0 14px}
+ul.plain li{margin:0 0 8px}
+ul.fl{columns:2 280px;column-gap:24px;font-size:13.5px;padding:12px 16px 12px 34px;margin:0 0 18px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+ul.fl li{break-inside:avoid;margin:0 0 3px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px 4px;min-width:0;margin:0 0 16px}
+.card h3{margin:0 0 6px;overflow-wrap:anywhere;font:600 14.5px/1.4 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+.card .gl{font-size:14.5px;color:var(--ink2);margin:0 0 6px}
+.card .cp{margin:0 0 8px;font-size:14.5px;overflow-wrap:anywhere}
+pre.src code,.card h3 code,.card .gl code{font:inherit}
+pre.src{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 4px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font:12.5px/1.45 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace}
+ol.steps{padding-left:28px;margin:0 0 14px}
+ol.steps li{margin:0 0 8px}
+/* This document's own blocks. */
+.claim{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:6px;padding:18px 22px 12px;font-size:18px;margin:0 0 14px}
+.claim p{margin:0 0 10px}
+.claim .eqi{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif}
+dl.scope{display:grid;grid-template-columns:128px 1fr;gap:5px 14px;margin:0 0 6px;font-size:15px;color:var(--ink2)}
+dl.scope dt{font:600 12.5px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+dl.scope dd{margin:0}
+h2.dep{font:700 22px/1.25 Georgia,"Iowan Old Style","Palatino Linotype",serif;letter-spacing:0;text-transform:none;color:var(--ink);display:block;margin:34px 0 6px;border-top:3px solid var(--minus);padding-top:14px}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 16px 4px;margin:0 0 14px}
+.e>h3{margin:0 0 8px;font-size:16.5px}
+.e>h3 .k{color:var(--minus);margin-right:8px}
+dl.e5{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;margin:0 0 8px;font-size:15.5px}
+dl.e5>dt{font:600 12px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+dl.e5>dd{margin:0;min-width:0}
+.sbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 6px}
+.sbs>div{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:16.5px}
+.sbs>div b{display:block;font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.partline{border-left:3px solid var(--minus);padding:2px 0 2px 10px;font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:16.5px}
+.partline b{font:600 11.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--minus);margin-right:6px}
+.cmp{border-left:4px solid var(--open);background:var(--open-bg);padding:10px 14px;border-radius:4px;margin:0 0 14px;font-size:15.5px}
+.cmp b.side{font:600 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--open)}
+/* A formula with its Lean link beside it. */
+.fr{display:grid;grid-template-columns:1fr minmax(170px,38%);gap:4px 14px;align-items:baseline;padding:6px 0;border-top:1px dashed var(--line)}
+.fr:first-of-type{border-top:none}
+.fr .fx{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;font-size:17px;min-width:0}
+.fr .lx{font-size:13px;color:var(--muted);min-width:0;text-align:right}
+.fr .lx code{font-size:12.5px}
+.fr.hd .fx{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:15.5px;color:var(--ink2)}
+.frs{margin:0 0 10px}
+dl.e5>dt.w,dl.e5>dd.w{grid-column:1/-1}
+dl.e5>dt.w{margin-top:4px}
+dl.e5>dd p{margin:0 0 6px}
+ol.how{margin:2px 0 6px;padding-left:24px}
+ol.how li{margin:0 0 3px}
+ol.arg{margin:0 0 10px;padding-left:26px}
+ol.arg li{margin:0 0 5px}
+a.ll{text-decoration:none;border-bottom:1px dotted var(--accent)}
+/* A general Lean proof that is being written: a visible placeholder until it is public. */
+.ph{font:600 13px/1.5 ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;color:var(--open);background:var(--open-bg);border:1px dashed var(--open);border-radius:3px;padding:0 4px;white-space:nowrap}
+/* The four-part header under the claim. */
+.hdr4{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 18px 6px;margin:0 0 14px;font-size:15px}
+.hdr4>h2{font:700 13px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;border:none;padding:0}
+.hdr4 dl{display:grid;grid-template-columns:128px 1fr;gap:6px 14px;margin:0 0 8px}
+.hdr4 dt{font:600 12.5px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.hdr4 dd{margin:0;min-width:0}
+.hdr4 ul{margin:0;padding-left:18px}
+.hdr4 li{margin:0 0 4px}
+.hdr4 table.art-t{font-size:13.5px;margin:4px 0 8px}
+/* A toy calculation: it carries nothing. */
+.toy{border:2px dashed var(--muted);border-radius:6px;padding:10px 14px 4px;margin:4px 0 14px;font-size:15px;background:var(--bg)}
+.toy>p.toyh{font:700 12.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
+.toy p{margin:0 0 8px}
+.mv{opacity:.9}
+@media (prefers-reduced-motion: reduce){ .mv{display:none} }
+@media (max-width:600px){
+  .pt{grid-template-columns:1fr}
+  .io{grid-template-columns:1fr;gap:2px}
+  dl.scope,dl.e5{grid-template-columns:1fr;gap:2px}
+  .sbs{grid-template-columns:1fr}
+  .fr{grid-template-columns:1fr}
+  .fr .lx{text-align:left}
+  .art-title{font-size:25px}
+  .hdr4 dl{grid-template-columns:1fr;gap:2px}
+}
+</style>
+<style>
+/* objects-framework: this page's own additions; the two style blocks above are Document 3's, unchanged. */
+.wip{font:600 12.5px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--open);background:var(--open-bg);border:1px dashed var(--open);border-radius:4px;padding:6px 10px;margin:0 0 16px}
+.idx{font-size:15.5px;color:var(--ink2);margin:0 0 14px}
+.pill.fz{color:var(--accent);background:var(--accent-soft)}
+.pill.dr{color:var(--open);background:var(--open-bg)}
+.pill.ow{color:var(--minus);background:var(--bg);border:1px dashed var(--minus)}
+.pill.sp{color:var(--muted);background:var(--bg);border:1px solid var(--muted)}
+.qa{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:0 0 12px;color:var(--ink2);font-size:15.5px}
+.approved{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fixed);border-radius:6px;padding:12px 16px;margin:0 0 14px}
+.approved .eq{font-size:21px}
+.tag{font:600 11.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+table.map td:first-child{white-space:nowrap;font-weight:600}
+.owed li{margin:0 0 8px}
+.home-geo{color:var(--accent)} .home-grn{color:var(--fixed)} .home-col{color:var(--minus)} .home-file{color:var(--open)}
+.s-geo{stroke:var(--accent)} .s-grn{stroke:var(--fixed)} .s-col{stroke:var(--minus)} .s-file{stroke:var(--open)} .s-mut{stroke:var(--muted)}
+.f-geo{fill:var(--accent)} .f-grn{fill:var(--fixed)} .f-col{fill:var(--minus)} .f-file{fill:var(--open)} .f-mut{fill:var(--muted)}
+.f-geo-s{fill:var(--accent-soft)} .f-grn-s{fill:var(--fixed-bg)} .f-col-s{fill:var(--bg)} .f-file-s{fill:var(--open-bg)} .f-surf{fill:var(--surface)}
+.thin{stroke-width:1.2;fill:none}
+.mid{stroke-width:2;fill:none}
+.dash{stroke-dasharray:5 4}
+.arrow{stroke:var(--muted);stroke-width:1.2;fill:none}
+/* Picture 3: the chain over one moment, then the phases turning (motion is the idea). */
+.ch-rm{animation:chrm 9s ease-in-out infinite}
+.ch-x{animation:chx 9s ease-in-out infinite;opacity:0}
+.ch-bar{transform-box:fill-box;transform-origin:50% 100%;animation:chbar 9s ease-in-out infinite}
+.ch-pick{animation:chpick 9s ease-in-out infinite;opacity:0}
+.ch-turn{transform-box:fill-box;transform-origin:50% 50%;animation:chturn 9s linear infinite}
+.ch-cap1{animation:chcap1 9s step-end infinite}
+.ch-cap2{animation:chcap2 9s step-end infinite;opacity:0}
+.ch-cap3{animation:chcap3 9s step-end infinite;opacity:0}
+.ch-cap4{animation:chcap4 9s step-end infinite;opacity:0}
+@keyframes chrm{0%,18%{opacity:1}28%,92%{opacity:.18}100%{opacity:1}}
+@keyframes chx{0%,18%{opacity:0}26%,92%{opacity:1}100%{opacity:0}}
+@keyframes chbar{0%,32%{transform:scaleY(.04)}46%,92%{transform:scaleY(1)}100%{transform:scaleY(.04)}}
+@keyframes chpick{0%,52%{opacity:0}58%,92%{opacity:1}100%{opacity:0}}
+@keyframes chturn{0%,66%{transform:rotate(0deg)}96%{transform:rotate(-540deg)}100%{transform:rotate(-540deg)}}
+@keyframes chcap1{0%{opacity:1}22%{opacity:0}100%{opacity:0}}
+@keyframes chcap2{0%{opacity:0}22%{opacity:1}36%{opacity:0}100%{opacity:0}}
+@keyframes chcap3{0%{opacity:0}36%{opacity:1}52%{opacity:0}100%{opacity:0}}
+@keyframes chcap4{0%{opacity:0}52%{opacity:1}100%{opacity:0}}
+.ch-cap5{animation:chcap5 9s step-end infinite;opacity:0}
+@keyframes chcap5{0%{opacity:0}66%{opacity:1}96%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){
+  .ch-rm{animation:none;opacity:.18} .ch-x{animation:none;opacity:1}
+  .ch-bar{animation:none;transform:none} .ch-pick{animation:none;opacity:1}
+  .ch-turn{animation:none}
+  .ch-cap1,.ch-cap2,.ch-cap3,.ch-cap5{animation:none;opacity:0} .ch-cap4{animation:none;opacity:1}
+}
+.lay{font:600 12px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif}
+</style>
+</head>
+<body>
+<main>
+
+<p class="art-top">Part IV · the three objects · <code>objects-framework</code></p>
+<p class="wip">Working page, first pass, in progress (build wave 2, 6 December 2026). Every result on this page is cited from its carrier at the carrier's strength; nothing new is derived here. Where a carrier is not yet on file, the page says what is not yet understood and who holds it.</p>
+<h1 class="art-title" id="title">Which Object Holds What, and How the Three Work Together: Every Item Tabled Has One Home; Granularity Removes Options, the Geometry Sets Each Remaining Option's Factors and Carries the Waves Between Collapses, and the Collapse Rolls Among What Is Left on Every Space, Each on Its Own, at One Moment for N Bodies at N Places, Keeping Every Conserved Total; the Offset of Its Odds' Centre Is the Force</h1>
+<p class="idx">The index entry: <b>The framework: which object owns what, and how they work together.</b> The index title stays as it is; the title above is the strongest statement the carriers hold, and its conditions, in the claim box below, are part of it.</p>
+<p class="qa">The author (13 November 2026): "Geometry weights the dice, and granularity removes some values from the dice" … "Collapse rolls the dice."</p>
+<p class="qa">The author (2 December 2026): "The manth needs to be load bearing and we need to fully define all three objects. I think the library files should also include notes on how each are used."</p>
+
+<div class="claim" id="claim">
+<p><b>The claim</b> (in words; not load bearing). Every item of the library that the table of homes lists has exactly one home: the Geometry, Granularity, the Collapse, or one of the five files beside them (axiom A3, the standing-wave axiom, the anchors, the registry of what just is, the secondary axioms); every other entry that names the item points to its home. The three objects work together as one chain. Granularity removes the options whose waves do not pass its whole-turn test. The Geometry gives each remaining option its two factors, the wave's share there and the physical volume per unit of grid volume on the rulers there, and carries every wave between collapses, each mode turning in phase and keeping its share. The Collapse draws one option among those with positive odds; its odds are the shares of physical volume over the options that pass (on REGION-ACTION and the three chance premises, UNTRACED), so more curvature gives higher odds. It acts on every space, each on its own. It acts at one moment for N bodies at N places: the conservation laws (A3.1 and A3.4, which hold in at least one time) keep the account in a time exactly when the jumps at each of its moments add to zero, so wherever a set of jumps adds to zero only as a union of classes of the Collapse's pairing (ISO), each jump and its compensation share a moment of every such time, and wherever that pairing reaches every part from every event (CONN), the time is unique up to relabeling. A clock rate fixes no offset between places, and which observers' moments these are is not named by the conservation laws: the onset lags at three or more sites decide it, free of every synchronization. Every roll that occurs keeps every conserved total, by axiom A3 (the outcome's form waits on N5). The offset of the odds' centre from the centre of the shares is the force; its statement for every wave is <code>force-gravity-overlap</code>'s F-2, to come. How the Collapse works stays out of scope.</p>
+<p><b>In plain words</b> (not load bearing). Think of a die. Granularity takes some faces off. The Geometry makes the faces that are left bigger or smaller: a face is bigger where the wave is stronger and where space is more curved. The Collapse rolls it. Every part of the world rolls at the same moment, and nothing is created or lost by the roll. Between rolls the waves just turn, like the hands of a clock. Which roll comes up is not something this page explains; that it happens, and what it keeps, is.</p>
+<p><b>Exactly</b> (load bearing), the statements with their carriers:</p>
+<ol class="arg">
+<li><b>3.1</b> holder : 𝕀 → {GEO, GRN, COL, A3, SWA, AN, REG, SEC} is a function on the items tabled (the twenty-two items of the table of homes and the three its check settled from words on file); every other entry naming x is a pointer, whose state is the home's (DEFINITION, the author's division; a home changes no result, label or state).</li>
+<li><b>K1</b> 𝒜<sub>a</sub> ⊆ 𝒲<sub>a</sub>; a wave exists ⟺ e<sup>2πiJ/s</sup> = 1 ⟺ J ∈ sℤ (<code>wave_exists_iff_wholeTurn</code>, <code>wholeTurn_iff</code>, PROVED, public).</li>
+<li><b>K2</b> ¬passes(o) ⟹ odds(o) = 0; odds(o) &gt; 0 ⟺ passes(o) ∧ b<sub>o</sub> ≠ 0; the passing odds add to 1, on ChanceMerge, ChanceNonneg and ChanceCertain (UNTRACED) (<code>zero_odds_of_merge</code>, <code>rejected_odds_zero</code>, <code>positive_odds_iff</code>, <code>surviving_odds_sum_one</code>, PROVED, not public).</li>
+<li><b>K3</b> odds(o) = p̃<sub>o</sub>w<sub>o</sub> / Σ<sub>passes</sub> p̃w exactly when REGION-ACTION holds (<code>filtered_odds</code>, <code>c3_odds_eq_f1_odds_iff</code>); p<sub>i</sub>w<sub>i</sub>/Σ<sub>j</sub>p<sub>j</sub>w<sub>j</sub> is the share of physical volume (<code>odds_eq_share_of_physical_volume</code>), and it rises with w<sub>i</sub> (<code>odds_gt_flat_iff</code>); w<sub>i</sub> = √det h<sub>i</sub> on the rulers at option i (<code>wf-born-rule</code> C2, in scratch).</li>
+<li><b>K4</b> Choice = {o : odds(o) &gt; 0}; which o is drawn: out of scope (registry 2.1); the force is the offset centre(p̃, w, x) − Σp̃x/Σp̃ = Cov<sub>p̃</sub>(x, w)/E<sub>p̃</sub>[w] (<code>filtered_centre</code>, <code>filtered_mean</code>); for every wave, F-2 (to come).</li>
+<li><b>K5</b> one T and one label for every block and frame; a change of one dimension of one space leaves every other dimension and space as it was (<code>dimension_replace_only</code>); per-dimension, per-space and joint maps reach exactly the candidates (<code>some_map_iff_candidate</code>, <code>some_block_map_iff_candidate</code>).</li>
+<li><b>K6</b> ∀ q, Conserved q → ∀ b c, Occurs b c → wtotal q c = wtotal q b, from A3 as axiom (<code>collapse_keeps_of_conservation</code>, on the outcome type <code>Roll</code>, which RC-6 retires as physics; the outcome's form waits on N5).</li>
+<li><b>K7</b> For every finite set J of jumps d<sub>i</sub> in any additive group and every time with moments m<sub>i</sub>: the account is the same at every moment ⟺ ∀ s, Σ<sub>m<sub>i</sub> = s</sub> d<sub>i</sub> = 0 (TC-2); on ISO, a jump and its compensation share a moment of every time that keeps it; on ISO and CONN, two such times T, T′ have the same moments and T′ = φ∘T (TC-3); dτ = f dT holds in T and in every T + k, k a function of the place (TC-1); the lags m<sub>ij</sub> are φ<sub>j</sub> − φ<sub>i</sub> for one φ ⟺ m<sub>ij</sub> + m<sub>jk</sub> = m<sub>ik</sub> for every three sites, free of every clock offset (TC-4). All nine statements FROZEN, held here.</li>
+<li><b>K8</b> b<sub>j</sub>(u) = b<sub>j</sub>(u*)e<sup>−iω<sub>j</sub>(u−u*)</sup> on every space: every |b<sub>j</sub>|² and every modal total Σq<sub>j</sub>|b<sub>j</sub>|² kept (<code>weightedTotal_phaseMap</code>, <code>all_totals_iff_shares</code>, finite modes, PROVED); for any index set, FE-1 (to state, held by <code>object-geometry</code>).</li>
+<li><b>K9</b> the minimum step between successive configurations and its pure-time case (<code>ms26</code>, <code>pure_time</code>, PROVED), and NEAREST, the least passing step (AXIOM; registry 2.2).</li>
+<li><b>K10</b> the Collapse at T sets the centre for t + 1 (COL-17, PROSE ONLY; <code>shiftHistory</code>, a definition); <code>momentum</code> M-1 to M-6, to come.</li>
+</ol>
+<dl class="scope">
+<dt>Terms</dt><dd>𝒲<sub>a</sub>: the waves on space a; 𝒜<sub>a</sub>: those Granularity admits; passes(o): Granularity's test of option o; b<sub>o</sub>: the wave's part at o; p̃: the share restricted to the passing options; w: the physical volume per unit of grid volume; f: the clock rate of an observer on a platform as a share of A's, A the observer at infinite distance; T + k: a time shifted at each place by an amount k of the place alone. The rest: <a href="#s6">Section 6</a>.</dd>
+<dt>Exact scope</dt><dd>Every item tabled; every option set, every wave, every space, every arrangement of N bodies of any form at N places with N clocks; every observer, on a platform or in motion; every time; every finite set of jumps with values in any group of totals; every set of sites. No number of bodies, no chosen particle, no place singled out, no estimate in place of an exact value. L enters nowhere: there is no difference between inside and outside L.</dd>
+<dt>Lean</dt><dd><span class="pill fixed">PROVED</span> built, kernel-checked, public (its review state beside it). <span class="pill rp">PROVED, NOT PUBLIC</span> built in the patterns root, not yet in a public repository. <span class="pill fz">FROZEN</span> the statement frozen for the Lean writer (step T3), proved in the derivation's scratch Lean, not yet in a Lean root. <span class="pill dr">SCRATCH</span> proved in a derivation's scratch, not frozen. <span class="pill df">DEFINITION</span> no proof. <span class="pill ow">TO COME</span> not yet written. <span class="pill sp">SPECIFIC</span> leaves this page; its general statement is named.</dd>
+</dl>
+</div>
+
+<div class="hdr4" id="header">
+<h2>Requires · already proved · proves here · exports</h2>
+<dl>
+<dt>1. Requires</dt><dd>The library: the v0.6 principles; <code>A3_AND_P0_v0.6.md</code> (axiom A3); <code>AXIOM_STANDING_WAVES_v0.5.md</code> (SWA); <code>ANCHORS_v0.2.md</code>; the registry of what just is (v0.7); <code>SECONDARY_AXIOMS_v0.6.md</code>. The three object files, as their v0.3 candidates stand (the Geometry, Granularity, the Collapse). Documents: <a href="../object-geometry/SPEC.md"><code>object-geometry</code></a> (c5 <code>Geometry</code>; c1 <code>modal_totals_kept</code>); <a href="../object-granularity/SPEC.md"><code>object-granularity</code></a> (what an option is; the filter; the tick's size); <a href="../object-collapse/SPEC.md"><code>object-collapse</code></a> (COL-10, where the moment of 3.10 lands); <a href="../wf-born-rule/wf-born-rule.html"><code>wf-born-rule</code></a> (the odds: C1, C2, C3, C6); <a href="../force-gravity-overlap/force-gravity-overlap.html"><code>force-gravity-overlap</code></a> (F-2); <a href="../gr-field-equations/SPEC.md"><code>gr-field-equations</code></a> (A3.2, the bridge); <a href="../gr-doc5-at-once/SPEC.md"><code>gr-doc5-at-once</code></a> (Document 5); <a href="../momentum/SPEC.md"><code>momentum</code></a> (M-1 to M-6); <a href="../geometry-where-when-what/geometry-where-when-what.html"><code>geometry-where-when-what</code></a> (the overlap's data on an internal space).</dd>
+<dt>2. Already proved</dt><dd>Called, not proved again: <code>wave_exists_iff_wholeTurn</code>, <code>wholeTurn_iff</code>; <code>zero_odds_of_merge</code>, <code>rejected_odds_zero</code>, <code>positive_odds_iff</code>, <code>surviving_odds_sum_one</code>; <code>filtered_odds</code>, <code>c3_odds_eq_f1_odds_iff</code>, <code>filtered_centre</code>, <code>filtered_mean</code>; <code>odds_eq_share_of_physical_volume</code>, <code>iso_on_local_rulers</code>, <code>odds_gt_flat_iff</code>, <code>centre_eq_odds_mean</code>, <code>offset_eq</code>; <code>dimension_replace_only</code>, <code>some_map_iff_candidate</code>, <code>some_block_map_iff_candidate</code>; <code>collapse_keeps_of_conservation</code>, <code>faces_agree_of_conservation</code>, <code>mixed_every_whole_outcome_changes</code>, <code>dice_keeps_on_whole</code>; <code>at_once_from_energy</code>, <code>delayed_law_breaks_energy</code>, <code>delayed_law_breaks_momentum</code> (reviewed); <code>momentum_every_time_local_balance</code>, <code>local_balance_no_exchange</code>, <code>periodic_every_time_no_exchange</code>; <code>faller_split</code>, <code>free_amount_constant</code>, <code>bridge_between_two_places</code>, <code>same_clock_iff_fdr_integral_zero</code>, <code>clock_one_iff_fdr_integral_to_infinity_zero</code>, <code>moving_observer_reads</code>; <code>weightedTotal_phaseMap</code>, <code>all_totals_iff_shares</code>, <code>free_evolution_conserves</code>; <code>ms26</code>, <code>pure_time</code>, <code>least_step</code>; <code>zero_mixed_derivative</code>. Their links and states: <a href="#s5">Section 5</a>.</dd>
+<dt>3. Proves here</dt><dd><div class="wrap"><table class="art-t">
+<thead><tr><th>Card</th><th>Statement</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>TC-1</td><td><code>rate_fixes_no_offset</code>: a clock rate in T is the same in T + k; a rate fixes no offset (<a href="#p3-10">3.10</a> (i))</td><td><span class="pill fz">FROZEN</span> 6 December 2026, 06:38 PST</td></tr>
+<tr><td>TC-2</td><td><code>account_kept_iff_each_moment_balances</code>, with <code>account</code>; companion <code>compensation_apart_without_iso</code> (a general counterexample) (<a href="#p3-10">3.10</a> (iii))</td><td><span class="pill fz">FROZEN</span> 06:38 PST</td></tr>
+<tr><td>TC-3</td><td><code>moments_fixed_by_pairing</code>; companions <code>moments_agree_where_pairing_reaches</code> and <code>offsets_free_between_unreached_groups</code> (a general counterexample) (<a href="#p3-10">3.10</a> (iv))</td><td><span class="pill fz">FROZEN</span> 06:38 PST</td></tr>
+<tr><td>TC-4</td><td><code>onset_lags_decide</code>; <code>swapped_pairs_not_enough</code> (a general counterexample); <code>swapped_pairs_enough_at_most_two_sites</code> (<a href="#p3-10">3.10</a> (viii))</td><td><span class="pill fz">FROZEN</span> 06:38 PST</td></tr>
+<tr><td>3.1, 3.2</td><td>the homes and pointers; the compact lines, "+", the three layers</td><td><span class="pill df">DEFINITION</span> the author's division and notation; not load bearing</td></tr>
+</tbody></table></div>
+<p class="lbl"><b>Gate report (G8):</b> new proofs N = 9 statements in four cards (TC-1 to TC-4), every one GENERAL, three of them general counterexamples; S = 0; worked examples W = 0; toy calculations T = 0. All nine were proved in the derivation's scratch Lean (DERIVE-T, checked and corrected) and frozen with this document as their holder. Specific Lean on file is named only with a stub to its general statement (<a href="#s5">Section 5</a>). No place is singled out (G4).</p></dd>
+<dt>4. Exports</dt><dd>The table of homes (<a href="#p3-1">3.1</a>), so that a card cites a home and never a pointer. The chain K1 to K10 (<a href="#p3-7">3.7</a>) to <code>object-geometry</code>, <code>object-granularity</code>, <code>object-collapse</code>, the force documents, <code>momentum</code> and Parts V to VIII. The moment of 3.10 (TC-1 to TC-4) to <code>object-collapse</code> COL-10 and TM-3, and to <code>gr-doc5-at-once</code>. What is still to define about the three together, each with its holder (<a href="#p3-9">3.9</a>).</dd>
+</dl>
+</div>
+
+<h2 class="dep" id="against">Exactly where this goes against established physics (bridge, then extension)</h2>
+<p class="lbl">Each premise is stated as its holders state it, labelled IMPORT, and used nowhere in the mathematics. Agreement is never a result. Where the two differ, the burden is on the premise.</p>
+
+<div class="e" id="E1"><h3><span class="k">E1</span>A thing between bodies that holds energy</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>General relativity and the theories of standard physics (IMPORT, comparison side): a field, in their term (here no field is a thing), stands between bodies, holds energy and momentum, and carries a change at C.</dd>
+<dt>Bridge</dt><dd>Clocks and rulers do differ from place to place, and those differences are what gravity acts through: in this theory they are the Geometry's (<a href="#p3-3">3.3</a>), read by the integral of f · dr between places.</dd>
+<dt>Extension</dt><dd>No item of the table of homes is such a thing; each of its jobs has a home (<a href="#p3-8">3.8</a>). Document 5: under every law in which a change of one body acts on the others only after the time light takes, the amount of energy is not the same at every moment after a change (<code>delayed_law_breaks_energy</code>, reviewed), on the hypothesis that only bodies and light hold energy. Without that hypothesis an entry given to the clocks and rulers can take up the missing amount; whether Einstein's entry ((8), (8a), 25 November 1915) takes up exactly that amount on a solution is not computed. The burden is on the premise that something between the bodies holds it.</dd>
+<dt>Decides</dt><dd>Clocked onsets at separated sites (central result 5; the tests of <a href="#p3-10">3.10</a> (viii)); not yet made.</dd>
+</dl></div>
+
+<div class="e" id="E2"><h3><span class="k">E2</span>Measured quantities as operators</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>Quantum mechanics (IMPORT): measured quantities are operators, their values are eigenvalues, and a measurement projects the state onto one of them.</dd>
+<dt>Bridge</dt><dd>Measured values are discrete, and outcomes occur with definite odds.</dd>
+<dt>Extension</dt><dd>The allowed values are the standing-wave axiom's J = n·s with Granularity's filter, and the odds are the Collapse's (K1 to K3). For every number of options, a whole outcome drawn from a wave on two of them changes a total (<code>mixed_every_whole_outcome_changes</code>), so with A3 a wave spans only options with the same conserved totals (<code>faces_agree_of_conservation</code>, on <code>Roll</code>, the outcome type RC-6 retires as physics). The outcome's form waits on N5.</dd>
+<dt>Decides</dt><dd>No observation is named on file.</dd>
+</dl></div>
+
+<div class="e" id="E3"><h3><span class="k">E3</span>One joint state of all attributes</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>The standard reading of internal attributes (IMPORT; the internal-geometry appendix IIG, line 646, of these: they ‘have no derivation’): a particle's attributes share one joint state, a product of internal spaces with a common metric, speed or symmetry group.</dd>
+<dt>Bridge</dt><dd>Each attribute has its own allowed values, and a particle carries all of them at once.</dd>
+<dt>Extension</dt><dd>"+" claims no product of spaces, no shared metric and no coupling (DEFINITION, approved); the free equations separate on the free domain (<code>zero_mixed_derivative</code>); per-dimension, per-space and joint maps reach the same candidates (K5). The angle between two spaces is not yet defined (<a href="#p3-9">3.9</a> (ii)).</dd>
+<dt>Decides</dt><dd>Full-wave registrations on one identified preparation (GEO-X-9); not made.</dd>
+</dl></div>
+
+<div class="e" id="E4"><h3><span class="k">E4</span>No moment across places is singled out</h3>
+<dl class="e5">
+<dt>The premise</dt><dd>General relativity, with special relativity before it (RS, IMPORT, comparison side, stated in words; no formula taken): for events at separated places, "at once" has no meaning shared by every observer; each family of observers in relative motion assigns its own moments, every assignment is equally valid, no observation singles one out, and the observers' different values are merged into one description in which no moment across places is singled out.</dd>
+<dt>Bridge</dt><dd>(1) Each family's own moments do differ, exactly as RS says: by u·dl/(C²f) per ruler step (DT-2 (i), on special relativity at a place, an IMPORT reduced on file); the light-speed axiom is local. (2) In every arrangement in which nothing changes, every time keeps every account (DT-5 (i)): there nothing singles out a moment, in either description. (3) A3.2 makes every reading the observer's own.</dd>
+<dt>Extension</dt><dd>(1) At every change of the Collapse's kind whose jump and compensation are at separated places (under CONN, every change), the account is kept only in times whose moments put each balanced class at one moment (DT-3, on ISO and EXIST-T); on ISO and CONN that is one moment up to relabeling (DT-4). The jump and its compensation are a pair of events, the same for every observer, so "no meaning shared by every observer" stops holding at every such change. (2) Where parts exchange momentum, under HOLD-P no open set of linear times of A's description keeps their momenta (Theorem T1), and a law that every observer in uniform motion writes alike keeps them in no time: "every assignment is equally valid" stops holding there. (3) The triangle test, the lag differences and the one-site lead single out the moments, free of every synchronization (DT-10): "no observation singles one out" stops holding. (4) Nothing is merged: each observer's readings stay its own and convert by A3.2, γ, the bridge and the families' offsets (DT-1, DT-2, DT-9).</dd>
+<dt>The burden</dt><dd>On RS. With it, no change acts at once at separated places; with it and general relativity's further premise that what a change acts on follows the change in every family's own moments (together the class 𝔇), every delayed law leaves the amount of energy not the same at every moment after a change of the Collapse's kind, wherever that change alters, by more than one common acceleration, what the present arrangement gives the parts of another body (Theorem B, on H1; at N clock rates, DT-8). Keeping the totals under RS needs an entry held by something other than the bodies and light. This tests RS together with H1, not one of Einstein's three objects (his test, his one fixed number, a solution).</dd>
+<dt>Decides</dt><dd>(i) The triangle test of clocked onsets at three or more separated sites; (ii) the swapped-site comparison at each pair, by every family of observers, in relative motion included; (iii) the one-site lead of the light over the onset, on one clock; (iv) the lag differences against a family's own convention, which name the family at the sites measured. None is made; the size of the onset at a separated site, which the instruments must resolve, is not yet computed (<a href="#s7-2">7.2</a>, NU-6).</dd>
+</dl></div>
+
+<nav class="art-toc" aria-label="Contents">
+<b>Contents</b>
+<ol>
+<li><a href="#s1">Introduction, with pictures</a></li>
+<li><a href="#s2">What this document explains and claims</a></li>
+<li><a href="#s3">The mathematics of each point</a></li>
+<li><a href="#s4">The Lean proof chain</a></li>
+<li><a href="#s5">The Lean proofs: links, status, gaps</a></li>
+<li><a href="#s6">Definitions</a></li>
+<li><a href="#s7">Everything else: the derivation in outline, what is not yet understood, the premise table, the law list, what is owed</a></li>
+</ol>
+<p class="appx">Appendices: <a href="#appxA">A. Objections</a> · <a href="#appxB">B. What is shown and what is not yet shown</a> · <a href="#appxC">C. The function cards in full</a></p>
+</nav>
+
+<section id="s1">
+<h2 class="art-h"><span class="sn">1</span>Introduction, with pictures</h2>
+<p class="art-lb"><b>Not load bearing.</b> The pictures add no claim; every statement they illustrate is in Section 3, with its carrier.</p>
+
+<p>The theory is built from three objects: the Geometry, Granularity and the Collapse. This page does two things for them. It gives every item of the library one home, so that a card cites the home and never a copy. And it writes, as one chain of statements in mathematics, how the three work together, each link with its home, its Lean and its premises at their labels.</p>
+<p>The author's picture is a die. The Geometry sets how big each face is. Granularity takes faces off. The Collapse rolls it. On this page the picture becomes the chain: Granularity's test removes the options whose waves are not whole; the Geometry gives each remaining option two factors, the wave's share there and the physical volume per unit of grid volume there; the Collapse draws one option with odds proportional to the product. The roll happens on every space, each on its own, and at one moment for every body at every place. What the Collapse does keeps every conserved total. Between rolls each wave only turns in phase.</p>
+
+<figure id="fig1">
+<p class="figtitle">Picture 1 · The die: faces removed, faces sized, the roll out of scope</p>
+<svg viewBox="0 0 760 300" role="img" aria-labelledby="fig1t fig1d">
+<title id="fig1t">The die of the author's picture</title>
+<desc id="fig1d">Six faces in a row. Granularity removes two of them (crossed out). Under the four that remain, a bar shows each face's size, the product of the wave's share and the physical volume factor. A dashed box at the right stands for the roll, whose workings are out of scope.</desc>
+<text class="t-h home-grn" x="30" y="24">Granularity: does option o pass?</text>
+<g>
+<rect class="f-surf s-mut mid" x="30" y="40" width="58" height="58" rx="8"/><text class="t-h" x="52" y="75">o₁</text>
+<g class="o35"><rect class="f-surf s-mut mid" x="110" y="40" width="58" height="58" rx="8"/><text class="t-h" x="132" y="75">o₂</text></g>
+<path class="s-grn" stroke-width="3" d="M106 36 L172 102 M172 36 L106 102"/>
+<rect class="f-surf s-mut mid" x="190" y="40" width="58" height="58" rx="8"/><text class="t-h" x="212" y="75">o₃</text>
+<rect class="f-surf s-mut mid" x="270" y="40" width="58" height="58" rx="8"/><text class="t-h" x="292" y="75">o₄</text>
+<g class="o35"><rect class="f-surf s-mut mid" x="350" y="40" width="58" height="58" rx="8"/><text class="t-h" x="372" y="75">o₅</text></g>
+<path class="s-grn" stroke-width="3" d="M346 36 L412 102 M412 36 L346 102"/>
+<rect class="f-surf s-mut mid" x="430" y="40" width="58" height="58" rx="8"/><text class="t-h" x="452" y="75">o₆</text>
+</g>
+<text class="t-h home-geo" x="30" y="132">Geometry: each remaining face's size, p̃·w</text>
+<line class="ax" x1="30" y1="250" x2="500" y2="250"/>
+<rect class="f-geo" x="44" y="190" width="30" height="60"/>
+<text class="t-s" x="136" y="270">0</text>
+<rect class="f-geo" x="204" y="150" width="30" height="100"/>
+<rect class="f-geo" x="284" y="214" width="30" height="36"/>
+<text class="t-s" x="368" y="270">0</text>
+<rect class="f-geo" x="444" y="172" width="30" height="78"/>
+<text class="t-s" x="30" y="290">odds(o) = p̃ₒwₒ / Σ p̃w over the faces that pass (K2, K3)</text>
+<rect class="f-surf s-col mid dash" x="530" y="40" width="210" height="210" rx="10"/>
+<text class="t-h home-col" x="548" y="66">Collapse: the roll</text>
+<text class="t-l" x="548" y="94">draws one face with</text>
+<text class="t-l" x="548" y="112">odds &gt; 0 (K4)</text>
+<text class="t-l" x="548" y="142">which face: out of scope</text>
+<text class="t-l" x="548" y="160">(registry 2.1)</text>
+<text class="t-l" x="548" y="190">keeps every conserved</text>
+<text class="t-l" x="548" y="208">total (A3; K6)</text>
+<path class="arrow" d="M500 145 L526 145 M520 140 L526 145 L520 150"/>
+</svg>
+<figcaption>The faces are options; a face is removed when its wave does not pass Granularity's test, and its odds are then zero. The bars are drawn, not computed. How the roll picks a face is not part of the theory's mathematics: the Collapse obeys conservation, and its workings are out of scope.</figcaption>
+</figure>
+
+<p>The second thing the page fixes is where each item lives. The author asked for one holder per item, with the other files pointing to it, and gave the division in his own words: the odds to the Collapse, the options and the filter to Granularity, the odds' factors to the Geometry, and the overlap as a quantity to the Geometry. Five files sit beside the three objects and hold what belongs to no object: the conservation laws (axiom A3), the equation of the whole values (the standing-wave axiom), the anchors ħ and C, what just is (the registry), and the named premise REGION-ACTION (the secondary axioms).</p>
+
+<figure id="fig2">
+<p class="figtitle">Picture 2 · The map of homes</p>
+<svg viewBox="0 0 760 420" role="img" aria-labelledby="fig2t fig2d">
+<title id="fig2t">Three objects and five files, each item in one home</title>
+<desc id="fig2d">Three circles for the Geometry, Granularity and the Collapse, each listing the items it holds; five boxes below for axiom A3, the standing-wave axiom, the anchors, the registry and the secondary axioms; thin arrows from an item to the file that holds its equation or its premise.</desc>
+<circle class="f-geo-s s-geo mid" cx="130" cy="150" r="122"/>
+<circle class="f-grn-s s-grn mid" cx="380" cy="150" r="122"/>
+<circle class="f-surf s-col mid" cx="630" cy="150" r="122"/>
+<text class="t-h home-geo" x="88" y="52">Geometry</text>
+<text class="t-s" x="40" y="80">• events, each frame's readings</text>
+<text class="t-s" x="40" y="100">• one wave per attribute, its Form</text>
+<text class="t-s" x="40" y="120">• the standing waves</text>
+<text class="t-s" x="40" y="140">• waves between collapses</text>
+<text class="t-s" x="40" y="160">• the odds' factors p, w</text>
+<text class="t-s" x="40" y="180">• the overlap as a quantity</text>
+<text class="t-s" x="40" y="200">• terms of a comparison</text>
+<text class="t-s" x="40" y="220">• clocks, rulers, curvature</text>
+<text class="t-h home-grn" x="340" y="52">Granularity</text>
+<text class="t-s" x="292" y="80">• the values allowed</text>
+<text class="t-s" x="292" y="100">• what an option is, options</text>
+<text class="t-s" x="292" y="120">• the filter passes</text>
+<text class="t-s" x="292" y="140">• values in every dimension</text>
+<text class="t-s" x="292" y="160">• the floor; the minimum step</text>
+<text class="t-s" x="292" y="180">• the grain's size</text>
+<text class="t-s" x="292" y="200">• the top frequency</text>
+<text class="t-s" x="292" y="220">• packet action Q = Σ|b|²</text>
+<text class="t-h home-col" x="598" y="52">Collapse</text>
+<text class="t-s" x="546" y="80">• it occurs; the draw</text>
+<text class="t-s" x="546" y="100">• what is there after (type)</text>
+<text class="t-s" x="546" y="120">• the odds; the tick</text>
+<text class="t-s" x="546" y="140">• the moment (COL-10)</text>
+<text class="t-s" x="546" y="160">• old and new pairing (X-20)</text>
+<text class="t-s" x="546" y="180">• motion to the next frame</text>
+<text class="t-s" x="546" y="200">• stability; its domain</text>
+<text class="t-s" x="546" y="220">• all actions; the force</text>
+<rect class="f-file-s s-file thin" x="10" y="318" width="136" height="80" rx="6"/>
+<text class="t-h home-file" x="22" y="340">A3</text><text class="t-s" x="22" y="360">conserved totals;</text><text class="t-s" x="22" y="378">momentum</text>
+<rect class="f-file-s s-file thin" x="160" y="318" width="136" height="80" rx="6"/>
+<text class="t-h home-file" x="172" y="340">Standing waves</text><text class="t-s" x="172" y="360">J = n·s; trip domain;</text><text class="t-s" x="172" y="378">"admissible"</text>
+<rect class="f-file-s s-file thin" x="310" y="318" width="136" height="80" rx="6"/>
+<text class="t-h home-file" x="322" y="340">Anchors</text><text class="t-s" x="322" y="360">s* = ħ (AN-1);</text><text class="t-s" x="322" y="378">C (AN-2)</text>
+<rect class="f-file-s s-file thin" x="460" y="318" width="136" height="80" rx="6"/>
+<text class="t-h home-file" x="472" y="340">Registry</text><text class="t-s" x="472" y="360">2.1 to 2.3:</text><text class="t-s" x="472" y="378">what just is</text>
+<rect class="f-file-s s-file thin" x="610" y="318" width="140" height="80" rx="6"/>
+<text class="t-h home-file" x="622" y="340">Secondary axioms</text><text class="t-s" x="622" y="360">REGION-ACTION</text><text class="t-s" x="622" y="378">(UNTRACED)</text>
+<path class="arrow" d="M318 256 L240 316 M232 313 L240 316 L237 308"/>
+<path class="arrow" d="M410 268 L388 316 M386 307 L388 316 L394 310"/>
+<path class="arrow" d="M592 264 L540 316 M538 307 L540 316 L547 313"/>
+<path class="arrow" d="M664 267 L680 316 M674 309 L680 316 L683 307"/>
+<path class="arrow" d="M560 258 L110 318 M118 313 L110 318 L119 321"/>
+</svg>
+<figcaption>Each dot is one item with one home. The thin arrows run from an object to a file beside it that holds the equation or a premise of one of its items: the values allowed to the standing-wave axiom; the odds to REGION-ACTION; motion to the next frame to registry 2.3; the packet action's unit to the anchor AN-1; what every collapse keeps, and the forces at one moment, to A3. The full table: <a href="#p3-1">3.1</a>.</figcaption>
+</figure>
+
+<p>The third picture is the chain over one moment. It moves, because motion is the idea: options appear on every space; Granularity removes some; the Geometry sizes the rest; the Collapse draws one on each space, at one moment; then, until the next collapse, every wave turns in phase and keeps each mode's share.</p>
+
+<figure id="fig3">
+<p class="figtitle">Picture 3 · The chain over one moment, then the phases turning (animated)</p>
+<svg viewBox="0 0 760 330" role="img" aria-labelledby="fig3t fig3d">
+<title id="fig3t">The chain of the three objects over one moment</title>
+<desc id="fig3d">Three rows, one per space. On each row six options. Some options fade and are crossed out (Granularity). Bars grow above the others (the Geometry's factors). One option on each row is ringed at the same moment T, marked by a vertical line (the Collapse). Then a dial on each row turns (free evolution between collapses).</desc>
+<text class="t-s" x="20" y="64">M³ + M¹</text>
+<text class="t-s" x="20" y="144">an internal space</text>
+<text class="t-s" x="20" y="224">another internal space</text>
+<line class="ax" x1="140" y1="72" x2="560" y2="72"/>
+<line class="ax" x1="140" y1="152" x2="560" y2="152"/>
+<line class="ax" x1="140" y1="232" x2="560" y2="232"/>
+<g>
+<rect class="f-geo ch-bar" x="164" y="32" width="14" height="32"/>
+<g class="ch-rm"><circle class="f-surf s-mut mid" cx="241" cy="72" r="8"/></g><path class="s-grn ch-x" stroke-width="2.4" d="M233 64 L249 80 M249 64 L233 80"/>
+<rect class="f-geo ch-bar" x="304" y="20" width="14" height="44"/>
+<rect class="f-geo ch-bar" x="374" y="44" width="14" height="20"/>
+<g class="ch-rm"><circle class="f-surf s-mut mid" cx="451" cy="72" r="8"/></g><path class="s-grn ch-x" stroke-width="2.4" d="M443 64 L459 80 M459 64 L443 80"/>
+<rect class="f-geo ch-bar" x="514" y="36" width="14" height="28"/>
+<circle class="f-surf s-mut mid" cx="171" cy="72" r="8"/><circle class="f-surf s-mut mid" cx="311" cy="72" r="8"/><circle class="f-surf s-mut mid" cx="381" cy="72" r="8"/><circle class="f-surf s-mut mid" cx="521" cy="72" r="8"/>
+<circle class="s-col ch-pick" stroke-width="3" fill="none" cx="311" cy="72" r="14"/>
+</g>
+<g>
+<g class="ch-rm"><circle class="f-surf s-mut mid" cx="171" cy="152" r="8"/></g><path class="s-grn ch-x" stroke-width="2.4" d="M163 144 L179 160 M179 144 L163 160"/>
+<rect class="f-geo ch-bar" x="234" y="104" width="14" height="40"/>
+<rect class="f-geo ch-bar" x="304" y="120" width="14" height="24"/>
+<g class="ch-rm"><circle class="f-surf s-mut mid" cx="381" cy="152" r="8"/></g><path class="s-grn ch-x" stroke-width="2.4" d="M373 144 L389 160 M389 144 L373 160"/>
+<rect class="f-geo ch-bar" x="444" y="96" width="14" height="48"/>
+<rect class="f-geo ch-bar" x="514" y="126" width="14" height="18"/>
+<circle class="f-surf s-mut mid" cx="241" cy="152" r="8"/><circle class="f-surf s-mut mid" cx="311" cy="152" r="8"/><circle class="f-surf s-mut mid" cx="451" cy="152" r="8"/><circle class="f-surf s-mut mid" cx="521" cy="152" r="8"/>
+<circle class="s-col ch-pick" stroke-width="3" fill="none" cx="451" cy="152" r="14"/>
+</g>
+<g>
+<rect class="f-geo ch-bar" x="164" y="190" width="14" height="34"/>
+<rect class="f-geo ch-bar" x="234" y="204" width="14" height="20"/>
+<g class="ch-rm"><circle class="f-surf s-mut mid" cx="311" cy="232" r="8"/></g><path class="s-grn ch-x" stroke-width="2.4" d="M303 224 L319 240 M319 224 L303 240"/>
+<rect class="f-geo ch-bar" x="374" y="180" width="14" height="44"/>
+<g class="ch-rm"><circle class="f-surf s-mut mid" cx="451" cy="232" r="8"/></g><path class="s-grn ch-x" stroke-width="2.4" d="M443 224 L459 240 M459 224 L443 240"/>
+<g class="ch-rm"><circle class="f-surf s-mut mid" cx="521" cy="232" r="8"/></g><path class="s-grn ch-x" stroke-width="2.4" d="M513 224 L529 240 M529 224 L513 240"/>
+<circle class="f-surf s-mut mid" cx="171" cy="232" r="8"/><circle class="f-surf s-mut mid" cx="241" cy="232" r="8"/><circle class="f-surf s-mut mid" cx="381" cy="232" r="8"/>
+<circle class="s-col ch-pick" stroke-width="3" fill="none" cx="171" cy="232" r="14"/>
+</g>
+<g class="ch-pick"><line class="s-col" stroke-width="1.6" stroke-dasharray="4 4" x1="596" y1="18" x2="596" y2="252"/><text class="t-s home-col" x="584" y="272">one T</text></g>
+<g><circle class="f-surf s-mut thin" cx="660" cy="66" r="20"/><g class="ch-turn"><circle cx="660" cy="66" r="20" fill="none" stroke="none"/><line class="s-geo" stroke-width="2.4" x1="660" y1="66" x2="660" y2="48"/></g></g>
+<g><circle class="f-surf s-mut thin" cx="660" cy="146" r="20"/><g class="ch-turn"><circle cx="660" cy="146" r="20" fill="none" stroke="none"/><line class="s-geo" stroke-width="2.4" x1="660" y1="146" x2="676" y2="140"/></g></g>
+<g><circle class="f-surf s-mut thin" cx="660" cy="226" r="20"/><g class="ch-turn"><circle cx="660" cy="226" r="20" fill="none" stroke="none"/><line class="s-geo" stroke-width="2.4" x1="660" y1="226" x2="648" y2="212"/></g></g>
+<text class="t-s" x="626" y="272">each mode's phase</text>
+<text class="t-h ch-cap1" x="20" y="312">Options on every space, at every frame.</text>
+<text class="t-h ch-cap2 home-grn" x="20" y="312">Granularity removes the options that do not pass (K1, K2).</text>
+<text class="t-h ch-cap3 home-geo" x="20" y="312">The Geometry sets each remaining option's factors p̃·w (K3).</text>
+<text class="t-h ch-cap4 home-col" x="20" y="312">The Collapse draws one on every space, each on its own, at one moment (K4, K5, K7).</text>
+<text class="t-h ch-cap5 home-geo" x="20" y="312">Between collapses each wave turns in phase; every |bⱼ|² is kept (K8).</text>
+</svg>
+<figcaption>With reduced motion the picture shows its last step held still. The rows are spaces; the picture does not say which spaces, how many options, or which option is drawn: the chain holds for every space and every option set (<a href="#p3-7">3.7</a>).</figcaption>
+</figure>
+
+<p>Each object is written in the three layers the author set: a compact line, then each space in its own block, then each space's constants, fixed or not, with what would fix each. The Geometry's compact line is approved; Granularity's is proposed and with the author; the Collapse has only an older form that was never put to him.</p>
+
+<figure id="fig4">
+<p class="figtitle">Picture 4 · The three layers of each object, by state</p>
+<svg viewBox="0 0 760 330" role="img" aria-labelledby="fig4t fig4d">
+<title id="fig4t">Three layers of each object</title>
+<desc id="fig4d">For each object a stack of three layers. Layer 1 says whether its compact line is approved, proposed, or only an older form. Layer 2 gives the number of entries. Layer 3 is a bar split by state: fixed, not fixed, free by result.</desc>
+<text class="t-h home-geo" x="40" y="24">Geometry</text>
+<text class="t-h home-grn" x="290" y="24">Granularity</text>
+<text class="t-h home-col" x="540" y="24">Collapse</text>
+<rect class="f-surf s-geo thin" x="30" y="36" width="220" height="56" rx="5"/><text class="lay" x="40" y="56">Layer 1 · compact line</text><text class="t-s" x="40" y="78">APPROVED (the author)</text>
+<rect class="f-surf s-grn thin" x="280" y="36" width="220" height="56" rx="5"/><text class="lay" x="290" y="56">Layer 1 · compact line</text><text class="t-s" x="290" y="78">PROPOSED, with the author</text>
+<rect class="f-surf s-col thin" x="530" y="36" width="220" height="56" rx="5"/><text class="lay" x="540" y="56">Layer 1 · compact form</text><text class="t-s" x="540" y="78">only an older form, not put to him</text>
+<rect class="f-surf s-geo thin" x="30" y="104" width="220" height="70" rx="5"/><text class="lay" x="40" y="124">Layer 2 · each space</text><text class="t-s" x="40" y="146">nine blocks and the spaces</text><text class="t-s" x="40" y="164">together: 68 entries</text>
+<rect class="f-surf s-grn thin" x="280" y="104" width="220" height="70" rx="5"/><text class="lay" x="290" y="124">Layer 2 · each space</text><text class="t-s" x="290" y="146">36 entries, 31 tallied:</text><text class="t-s" x="290" y="164">20 DEFINED, 11 not yet</text>
+<rect class="f-surf s-col thin" x="530" y="104" width="220" height="70" rx="5"/><text class="lay" x="540" y="124">Layer 2 · each space</text><text class="t-s" x="540" y="146">38 entries, 34 tallied:</text><text class="t-s" x="540" y="164">25 DEFINED, 9 not yet</text>
+<text class="lay" x="40" y="200">Layer 3 · constants: 90</text>
+<rect class="f-grn" x="40" y="210" width="75.6" height="22"/><rect class="f-file" x="115.6" y="210" width="113.3" height="22"/><rect class="f-mut" x="228.9" y="210" width="11.1" height="22"/>
+<text class="lay" x="290" y="200">Layer 3 · constants: 76</text>
+<rect class="f-grn" x="290" y="210" width="100" height="22"/><rect class="f-file" x="390" y="210" width="94.7" height="22"/><rect class="f-mut" x="484.7" y="210" width="5.3" height="22"/>
+<text class="lay" x="540" y="200">Layer 3 · constants: 75</text>
+<rect class="f-grn" x="540" y="210" width="93.3" height="22"/><rect class="f-file" x="633.3" y="210" width="101.3" height="22"/><rect class="f-mut" x="734.6" y="210" width="5.3" height="22"/>
+<text class="t-s" x="40" y="252">34 · 51 · 5</text><text class="t-s" x="290" y="252">38 · 36 · 2</text><text class="t-s" x="540" y="252">35 · 38 · 2</text>
+<rect class="f-grn" x="40" y="280" width="14" height="14"/><text class="t-s" x="60" y="292">FIXED</text>
+<rect class="f-file" x="140" y="280" width="14" height="14"/><text class="t-s" x="160" y="292">NOT FIXED</text>
+<rect class="f-mut" x="270" y="280" width="14" height="14"/><text class="t-s" x="290" y="292">FREE BY RESULT</text>
+<text class="t-s" x="40" y="318">The tallies of the v0.3 candidates, by program; pointer rows apart; doubles among the constants still in (3.2).</text>
+</svg>
+<figcaption>The bar widths are the tallies of <a href="#p3-2">3.2</a> drawn to scale. "Not yet" in Layer 2 gathers the entries tallied MISSING, admission MISSING, DEFINED TWICE, HIDDEN CHOICE, PROSE ONLY and OUT OF SCOPE.</figcaption>
+</figure>
+
+<p>The Geometry's compact line is the one formula on this page the author approved. It names nine terms; "+" says that the Geometry has each term as its own space, and claims no product, no shared metric and no coupling between them. Nothing is drawn between the terms below, because the line claims nothing there.</p>
+
+<figure id="fig5">
+<p class="figtitle">Picture 5 · The nine terms of the compact line</p>
+<svg viewBox="0 0 760 130" role="img" aria-labelledby="fig5t fig5d">
+<title id="fig5t">The nine terms of the Geometry's compact line</title>
+<desc id="fig5d">Nine boxes in a row, M cubed, M one, then K with the subscripts Q, S, C, F, I, G, E, separated by plus signs; no line joins any two boxes.</desc>
+<text class="t-h" x="12" y="72">Geometry =</text>
+<rect class="f-geo-s s-geo thin" x="100" y="46" width="56" height="40" rx="5"/><text class="t-h" x="116" y="72">M³</text>
+<text class="t-h" x="160" y="72">+</text>
+<rect class="f-geo-s s-geo thin" x="174" y="46" width="56" height="40" rx="5"/><text class="t-h" x="190" y="72">M¹</text>
+<text class="t-h" x="234" y="72">+</text>
+<rect class="f-surf s-geo thin" x="248" y="46" width="56" height="40" rx="5"/><text class="t-h" x="262" y="72">K_Q</text>
+<text class="t-h" x="308" y="72">+</text>
+<rect class="f-surf s-geo thin" x="322" y="46" width="56" height="40" rx="5"/><text class="t-h" x="337" y="72">K_S</text>
+<text class="t-h" x="382" y="72">+</text>
+<rect class="f-surf s-geo thin" x="396" y="46" width="56" height="40" rx="5"/><text class="t-h" x="410" y="72">K_C</text>
+<text class="t-h" x="456" y="72">+</text>
+<rect class="f-surf s-geo thin" x="470" y="46" width="56" height="40" rx="5"/><text class="t-h" x="485" y="72">K_F</text>
+<text class="t-h" x="530" y="72">+</text>
+<rect class="f-surf s-geo thin" x="544" y="46" width="56" height="40" rx="5"/><text class="t-h" x="561" y="72">K_I</text>
+<text class="t-h" x="604" y="72">+</text>
+<rect class="f-surf s-geo thin" x="618" y="46" width="56" height="40" rx="5"/><text class="t-h" x="632" y="72">K_G</text>
+<text class="t-h" x="678" y="72">+</text>
+<rect class="f-surf s-geo thin" x="692" y="46" width="56" height="40" rx="5"/><text class="t-h" x="707" y="72">K_E</text>
+<text class="t-s" x="100" y="112">outside: where and when</text>
+<text class="t-s" x="248" y="112">inside: what, one space per attribute, each sitting over every event</text>
+</svg>
+<figcaption>The approved line and its table of dimensions, word for word, are in <a href="#p3-2">3.2</a>.</figcaption>
+</figure>
+
+<p>The last picture is about the moment. The derivation on file shows that the conservation laws ask one thing of a moment shared by separated bodies: the jumps at each moment add to zero. They do not say whose clocks show that moment. What does is an observation that needs no synchronized clocks: at three or more sites, the lags between a change at one site and the onset at another must add up around every loop.</p>
+
+<figure id="fig6">
+<p class="figtitle">Picture 6 · The triangle test of the onset lags</p>
+<svg viewBox="0 0 760 250" role="img" aria-labelledby="fig6t fig6d">
+<title id="fig6t">Three sites and the lags between them</title>
+<desc id="fig6d">Three sites at the corners of a triangle with arrows between them labelled with lags. Beside it the statement: the lags come from one moment exactly when, for every three sites, the lag from the first to the second plus the lag from the second to the third equals the lag from the first to the third.</desc>
+<circle class="f-col" cx="80" cy="200" r="8"/><text class="t-h" x="54" y="228">site i</text>
+<circle class="f-col" cx="320" cy="200" r="8"/><text class="t-h" x="304" y="228">site k</text>
+<circle class="f-col" cx="200" cy="40" r="8"/><text class="t-h" x="180" y="24">site j</text>
+<path class="arrow" d="M88 190 L192 52 M184 54 L192 52 L192 60"/><text class="t-l" x="104" y="116">m_ij</text>
+<path class="arrow" d="M208 52 L312 190 M304 186 L312 190 L312 182"/><text class="t-l" x="272" y="116">m_jk</text>
+<path class="arrow" d="M90 200 L310 200 M302 196 L310 200 L302 204"/><text class="t-l" x="186" y="192">m_ik</text>
+<text class="t-h" x="380" y="70">one moment for all sites</text>
+<text class="t-l" x="380" y="96">⟺ m_ij + m_jk = m_ik for every three sites</text>
+<text class="t-l" x="380" y="122">(every closed loop of lags adds to zero;</text>
+<text class="t-l" x="380" y="142">free of every clock offset: TC-4)</text>
+<text class="t-l" x="380" y="178">swapped pairs alone (m_ij + m_ji = 0) do not</text>
+<text class="t-l" x="380" y="198">decide one moment at three or more sites</text>
+</svg>
+<figcaption>Each lag is two readings, each on its own site's clock, taken into one time through each clock's rate. No measured lag is shown: none is on file (<a href="#p3-10">3.10</a> (viii)).</figcaption>
+</figure>
+</section>
+
+<section id="s2">
+<h2 class="art-h"><span class="sn">2</span>What this document explains and claims</h2>
+<p class="art-lb"><b>Not load bearing.</b> The points in prose; point 2.k is carried by 3.k.</p>
+
+<div class="pt" id="p2-1"><div class="k">2.1</div><div><h3>One home for each item</h3>
+<p>Every item of the library that the table lists has one home, and every other file that names it points there. A pointer keeps the item's name and home; its state is the home's state; what the home lacks stays beside it, marked as kept. Moving an item to its home changes no result, no label and no state. The division into homes is the author's, and his words settle only the division.</p>
+<p class="qa">The author (2 December 2026), to one holder for each item: "2: yes." The author (2 December 2026), to the four recommended holders: "yes to all four recommendations and your interpretation as everything that happens." The author (2 December 2026), to the Geometry as the holder of the overlap as a quantity: "sure."</p>
+<p class="qa">The author (13 November 2026): "Geometry weights the dice, and granularity removes some values from the dice" … "Collapse rolls the dice."</p></div></div>
+
+<div class="pt" id="p2-2"><div class="k">2.2</div><div><h3>Three layers for each object</h3>
+<p>Each object is written in three layers: a compact line; each space in its own block; each space's constants, fixed or not, each with what would fix it.</p>
+<p class="qa">The author (2 December 2026): "1.The overview in compact notation 2. Each space 3. Constants (this could be an appendix - one appendix per space showing what is needed for it to be fully numerically defined and unique." The author (2 December 2026), in the same message: "We probably need three layers of abstraction for the other objects as well."</p></div></div>
+
+<div class="pt" id="p2-3"><div class="k">2.3</div><div><h3>The Geometry</h3>
+<p>The Geometry holds where and when (the events, and each observer's clock and rulers); what (one wave per attribute, on that attribute's own space, with its Form and its constants); the standing waves themselves; the waves between collapses; each option's two factors, the wave's share and the physical volume per unit of grid volume; the overlap as a quantity; the terms of a comparison; and the clocks, rulers and curvature of M3,1 that gravity acts through.</p></div></div>
+
+<div class="pt" id="p2-4"><div class="k">2.4</div><div><h3>Granularity</h3>
+<p>Granularity holds the values that are allowed (their equation stays the standing-wave axiom's); what an option is, the options passed to the Collapse, and the filter; values in every dimension; the floor, the minimum step and the grain's size; the top frequency; and the packet action, the sum of the squared mode amplitudes.</p>
+<p class="qa">The author (2 December 2026): "Remember that it's a tensor field that operates on geometry."</p></div></div>
+
+<div class="pt" id="p2-5"><div class="k">2.5</div><div><h3>The Collapse</h3>
+<p>The Collapse holds that it occurs; the draw; what is there after, as a type; the odds; the tick; the moment shared by separated bodies; the pairing of an old and a new configuration; motion to the next frame; stability; its domain; and everything that happens. It obeys conservation; how it works is out of scope.</p>
+<p class="qa">The author (1 December 2026): "Collapse obeys conservation." The author (1 December 2026), in the same message: "How collapse works is out of scope of this document".</p></div></div>
+
+<div class="pt" id="p2-6"><div class="k">2.6</div><div><h3>Beside the three</h3>
+<p>Five files hold what belongs to no object: the conserved totals and momentum (axiom A3); the equation of the whole values, the trip domain and the word "admissible" (the standing-wave axiom); ħ as the one unit of every space and C as the unit of every speed (the anchors); what just is (the registry, entries 2.1 to 2.3); and REGION-ACTION, a named premise (the secondary axioms).</p></div></div>
+
+<div class="pt" id="p2-7"><div class="k">2.7</div><div><h3>How they work together</h3>
+<p>Granularity removes options. The Geometry sets each remaining option's factors. The Collapse rolls on every space at once, each space on its own, and keeps every conserved total. The offset of its odds' centre is the force. It carries motion to the next frame. Between collapses each wave turns in phase and keeps each mode's share. These are ten links, K1 to K10, each with one home and its carriers.</p></div></div>
+
+<div class="pt" id="p2-8"><div class="k">2.8</div><div><h3>No fields, no operators</h3>
+<p>Nothing on the table of homes is a field or an operator. Each job that standard physics gives a field or an operator has a home among the three objects and the files beside them.</p>
+<p class="qa">The author (2 December 2026): "In our system, operators and fields don't exist. So, these documents need to explain how our objects provide the same constructs. As an example, the gravitational field doesn't exist, it falls naturally from the overlaps."</p></div></div>
+
+<div class="pt" id="p2-9"><div class="k">2.9</div><div><h3>Still to define, and who holds each</h3>
+<p>Seven things about the three together are still to define or only partly defined: the Geometry as one object (now a frozen definition at its holder); the pairing between two spaces; the admission on five internal spaces; the moment shared by separated bodies (now derived as far as point 2.10 says); an option as a place (now defined at its holder, with one premise left); the overlap as a quantity; and the mathematics of the registry's "no finer than an internal space" (now stated at its holder on a premise of the registry's). Each has one holder, and the page says what each still needs.</p></div></div>
+
+<div class="pt" id="p2-10"><div class="k">2.10</div><div><h3>The moment at which the Collapse acts on separated bodies</h3>
+<p>The conservation laws keep the account in a time exactly when, at each of its moments, the jumps there add to zero. So a jump and the compensation that balances it alone sit at one moment of every time that keeps the account, wherever the two are, and where the Collapse's pairing reaches every part, that time is one time up to a relabeling. Clock rates, the bridge between places and the families of observers in free motion fix rates, not which events at separated places share a moment. The conservation laws do not say whose clocks show the moment; the onset lags at three or more sites decide it, free of every synchronization, and none is made yet. Each observer reads the change on its own clock, and nothing is merged.</p>
+<p class="qa">The author (22 November 2026): "I think they all change instantanously. The reason it looks that way is because we're observing them thru light. And the signal takes time to reach us."</p></div></div>
+</section>
+
+<section id="s3">
+<h2 class="art-h"><span class="sn">3</span>The mathematics of each point</h2>
+<p class="art-lb"><b>Load bearing.</b> Labels: DERIVED, OBSERVED, EXPLANATION, HINT, IMPORT, UNTRACED; DEFINITION, AXIOM and HYPOTHESIS as the files give them. Every statement is over every item, option set, wave, space, arrangement, observer and time of the class named.</p>
+
+<div class="blk" id="p3-1"><h3><span class="k">3.1</span>One home (DEFINITION; not load bearing)</h3>
+<p>Let 𝕀 be the items tabled: the twenty-two items of the table of homes (<code>WHO_HOLDS_WHAT_v0.1.md</code>, sections 2 and 7) and the three its check settled from words on file (<code>CHECK-OBJ.md</code> section 6: stability, the grain's size, the Collapse's domain). Then</p>
+<p class="eq">holder : 𝕀 → {GEO, GRN, COL, A3, SWA, AN, REG, SEC}</p>
+<p>is a function. Every other entry that names x ∈ 𝕀 is a <b>pointer</b>: it keeps x's name and home; the home's state is its state; what the home lacks stays beside it, marked as kept. A home changes no result, no label and no state. The author's words settle only the division, which is his (2.1). Its carrier is a program check, never Lean: <code>check.py</code> of the specification's "For Codex" item 1, still to write (<a href="#s7-5">7.5</a>).</p>
+<div class="wrap"><table class="art-t map" id="t31">
+<thead><tr><th>Home</th><th>Items</th></tr></thead>
+<tbody>
+<tr><td class="home-geo">GEO</td><td>events and each frame's readings, dτ = f dt, dℓ<sub>d</sub> = B<sub>d</sub> dx<sub>d</sub> (FD, SA-4); one wave per attribute, φ<sub>a,x</sub> : K<sub>a,x</sub> → V<sub>a</sub>, with its Form; the standing waves themselves; free evolution between collapses (GEO-X-20); the odds' factors p<sub>i</sub>, w<sub>i</sub> (GEO-X-19); the overlap as a quantity (D-13); the terms of a comparison 𝒪<sub>ab</sub> (GEO-E08); the clocks, rulers and curvature of M<sup>3,1</sup></td></tr>
+<tr><td class="home-grn">GRN</td><td>the values allowed (their equation the standing-wave axiom's); what an option is, the options, the filter <code>passes</code> (GRN-OPT); values in every dimension; the floor; the minimum step and its pure-time case (GRN-20, GRN-25); the grain's size; the top frequency (GRN-U, K-X.13); the packet action Q = Σ<sub>j</sub>|b<sub>j</sub>|²</td></tr>
+<tr><td class="home-col">COL</td><td>that it occurs; the draw; what is there after, as a type; the odds (COL-7, X-7); the tick (TM-5, COL-20: a collapse happens only at a tick; the tick's size is Granularity's, held by <code>object-granularity</code> 3.5 (v)); the moment shared by separated bodies (COL-10, TM-3); the pairing of an old and a new configuration (X-20); motion to the next frame (COL-17, pointing to registry 2.3); all actions, everything that happens; stability (COL-22, as the candidates hold it; another default stands open, <a href="#s7-5">7.5</a>); its domain (COL-3, X-6); the force as the offset (COL-24, F1); the placements of N whole units (not solvable until N5)</td></tr>
+<tr><td class="home-file">A3</td><td>the conserved totals; the forces at one moment; momentum, linear and angular (its item 4; central result 11)</td></tr>
+<tr><td class="home-file">SWA</td><td>J = n·s, its equation; the trip domain TRIP-DOMAIN; ADMISSIBLE, the word "admissible" for a standing wave that can exist</td></tr>
+<tr><td class="home-file">AN</td><td>s* = ħ, one unit for every space (AN-1); C, the unit of every speed (AN-2)</td></tr>
+<tr><td class="home-file">REG</td><td>registry entries 2.1 to 2.3: the Collapse occurs and obeys conservation; it acts no finer than an internal space; it happens at all times and carries motion to the next frame</td></tr>
+<tr><td class="home-file">SEC</td><td>REGION-ACTION, a named premise beside P-AA-SAMPLE (UNTRACED)</td></tr>
+<tr><td>none</td><td>how the Collapse works</td></tr>
+</tbody></table></div>
+<p class="qa">The author (1 December 2026): "How collapse works is out of scope of this document"</p>
+<p class="note">"Every item tabled" is narrower than "every item": doubles among the constants remain in the candidates until the holder round (H1 to H13, <a href="#s7-5">7.5</a>). It widens when that round closes them.</p>
+</div>
+
+<div class="blk" id="p3-2"><h3><span class="k">3.2</span>The three layers</h3>
+<p>Each object is written in three layers (2.2). The tallies are the v0.3 candidates', by program (<code>FIX_LOG_2.md</code> section 3): items · FIXED · NOT FIXED · FREE BY RESULT, pointer rows apart, the doubles of <a href="#s7-5">7.5</a> still in. Every Layer 3 row names what would fix it.</p>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Layer</th><th>Geometry</th><th>Granularity</th><th>Collapse</th></tr></thead>
+<tbody>
+<tr><td>1, compact line</td><td><b>Approved</b> by the author (below)</td><td><b>Proposed</b>, with the author (A10): Grn = ( 𝒜<sub>a</sub> = { w ∈ 𝒲<sub>a</sub> ∩ T<sub>a</sub> : e<sup>2πi J<sub>a</sub>(w)/s</sup> = 1 }, 𝖦<sub>a</sub> = Q<sub>a</sub> da<sub>a</sub>, s = ħ ), a ∈ {M3, 1, Q, S, C, F, I, G, E}</td><td><b>Only an older form, never put to him</b> (II-C): ℓ ∈ Λ<sub>a</sub>(H⁻), X⁺ = 𝒞<sup>(a)</sup><sub>T*,ℓ</sub>(H⁻), (u⁺<sub>b,d</sub>, π⁺<sub>b,d</sub>) = π<sub>b,d</sub>X⁺; Λ<sub>a</sub> and 𝒞's values out of scope</td></tr>
+<tr><td>1, ten lines</td><td>0.1 to 0.10; as one object: c5 <code>Geometry</code>, a frozen definition at its holder (<a href="#p3-9">3.9</a> (i))</td><td>1 to 10</td><td>1 to 10</td></tr>
+<tr><td>2, each space</td><td>nine blocks and the spaces together; 68 entries</td><td>36 entries, 31 tallied: DEFINED 20, admission MISSING 5, MISSING 1, DEFINED TWICE 2, HIDDEN CHOICE 1, PROSE ONLY 2</td><td>38 entries, 34 tallied: DEFINED 25, DEFINED TWICE 1, PROSE ONLY 5, MISSING 2, OUT OF SCOPE 1</td></tr>
+<tr><td>3, constants</td><td>90 · 34 · 51 · 5 (7 pointers)</td><td>76 · 38 · 36 · 2 (19)</td><td>75 · 35 · 38 · 2 (15)</td></tr>
+</tbody></table></div>
+<p class="note">All three: 241 · 107 · 125 · 9, with 41 pointer rows. Lines 0.9 and 0.10 of the Geometry's ten lines are one-body forms; as framework statements they are retired here (<a href="#s7-7">7.7</a>), and their general statements are the clock step and the bridge between any two places (<a href="#p3-3">3.3</a>).</p>
+<div class="approved" id="tdim">
+<p class="tag">Approved by the author, carried word for word</p>
+<p class="eq">Geometry = M³ + M¹ + K_Q + K_S + K_C + K_F + K_I + K_G + K_E</p>
+<p>"+" says the Geometry has both terms, each as its own space. It claims no product of spaces, no shared metric and no coupling.</p>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Term</th><th>Its space</th><th>Dimensions of the space</th><th>Values at each point</th></tr></thead>
+<tbody>
+<tr><td>M³</td><td>ℝ³</td><td>3</td><td></td></tr>
+<tr><td>M¹</td><td>ℝ</td><td>1</td><td></td></tr>
+<tr><td>K_Q</td><td>the interval [0, L_Q]</td><td>1</td><td>2 real</td></tr>
+<tr><td>K_S</td><td>SU(2) ≃ S³</td><td>3</td><td>1 complex</td></tr>
+<tr><td>K_C</td><td>a marked circle</td><td>1</td><td>1 real</td></tr>
+<tr><td>K_F</td><td>the interval [0, L_F]</td><td>1</td><td>1 real</td></tr>
+<tr><td>K_I</td><td>a circle</td><td>1</td><td>1 real</td></tr>
+<tr><td>K_G</td><td>a receiver circle</td><td>1</td><td>1 real</td></tr>
+<tr><td>K_E</td><td>a receiver circle</td><td>1</td><td>1 real</td></tr>
+<tr id="tdim-last"><td>Count</td><td></td><td>13 (4 outside, 9 inside)</td><td>7 real and 1 complex</td></tr>
+</tbody></table></div>
+<p class="qa">The author (2 December 2026), on the line: "Yes, that's good." The author (2 December 2026), on the table: "That's a really good table. Let's put the dimension info there, and include your exact columns."</p>
+<p class="note">The last row's first cell is the approved text and is kept as it is; it tallies dimensions, not an amount of energy (listed for the author, <a href="#s7-7">7.7</a>). Because "+" claims no product of spaces, 13 is the terms' dimensions added up, not the dimension of one space.</p>
+</div>
+<p class="qa">The author (2 December 2026), on the form of a compact line: "I' dlike it to read more like equation."</p>
+</div>
+
+<div class="blk" id="p3-3"><h3><span class="k">3.3</span>The Geometry</h3>
+<ol class="arg">
+<li><b>Where and when.</b> Events x = (t, <b>x</b>) ∈ ℝ × ℝⁿ (n = 3 the case the author allows); an observer on a platform at a place reads dτ = f dt on its clock and dℓ² = h(dx, dx) on its rulers (dℓ<sub>d</sub> = B<sub>d</sub>dx<sub>d</sub> the diagonal case; SA-4); an energy E read at a place comes to f·E in the units of A, the observer at infinite distance (A3.2). Between any two places P and Q the clock rates and the amounts read stand in the ratio exp(−W/C²), W the integral of f · dr between them (<code>bridge_between_two_places</code>, DERIVED from A3.1, A3.2 and the clock step C²∇f = f·w, <code>clockStep_from_conservation</code>); f(a) = f(b) exactly when the integral of f · dr along a path from a to b is zero (<code>same_clock_iff_fdr_integral_zero</code>). An observer in motion reads the clock rate f/γ and every amount at γ times the platform's reading (<code>moving_observer_reads</code>).</li>
+<li><b>What.</b> For every attribute a and event x, a fibre K<sub>a,x</sub> = π<sub>a</sub>⁻¹(x) with Dπ<sub>a</sub>(v) = 0 for every internal tangent v (no internal length is a distance in M3,1), and a wave φ<sub>a,x</sub> : K<sub>a,x</sub> → V<sub>a</sub> under that space's Form 𝔉<sub>a,x</sub>, whose action is an argument (c2 <code>InternalForm</code>, a frozen definition at <code>object-geometry</code>; the quadratic class one instance).</li>
+<li><b>Between collapses</b> (GEO-X-20, every space). Each mode turns in phase: b<sub>j</sub>(u) = b<sub>j</sub>(u*) e<sup>−iω<sub>j</sub>(u−u*)</sup>; so every |b<sub>j</sub>|², and every modal total Σ<sub>j</sub> q<sub>j</sub>|b<sub>j</sub>|², is the same at every u (K8).</li>
+<li><b>The odds' factors</b> (GEO-X-19). p<sub>i</sub>, the wave's share at option i; w<sub>i</sub> = √det h<sub>i</sub>, the physical volume per unit of grid volume on the rulers at option i (<code>wf-born-rule</code> C2); vol<sub>i</sub> = V · p<sub>i</sub> · w<sub>i</sub>. Every curvature enters: the curvature a particle's own wave gives its space and the curvature other bodies make both enter through h. For every arrangement, h is read by the integral of f · dr, the arrangement modelled as point amounts whose setup changes at each step (THEORY_COMMON 2a; owed in the general case: D8, <a href="#s7-5">7.5</a>).</li>
+<li><b>The overlap as a quantity</b> (D-13, the Geometry's by the author's "sure."). Its type is the comparison's: 𝒪<sub>ab</sub> = ∫<sub>D</sub> ⟨C<sub>a</sub>[s<sub>a</sub>](y), C<sub>b</sub>[s<sub>b</sub>](y)⟩<sub>y</sub> dν(y) (GEO.compare, GEO-E08, a DEFINITION); its data are still to define (<a href="#p3-9">3.9</a> (vi)).</li>
+<li><b>As one object</b> (c5 <code>Geometry</code>, a frozen definition at <code>object-geometry</code>): 𝒢 = (A, (𝕜<sub>a</sub>, K<sub>a</sub>, V<sub>a</sub>)<sub>a∈A</sub>, (𝔉<sub>a,x</sub>)<sub>a∈A, x∈M</sub>, (Ext, 𝕜<sub>ext</sub>, ψ, ρ), C, f, h), with M = ℝ × ℝⁿ, A a finite set of attributes, f : M → ℂ, h the rulers; nothing else: no metric on M, no entry of the structure that takes two attributes, no pairing of two terms, and no curvature as an entry of the structure.</li>
+</ol>
+</div>
+
+<div class="blk" id="p3-4"><h3><span class="k">3.4</span>Granularity</h3>
+<ol class="arg">
+<li><b>The waves of a space:</b> 𝒲<sub>a</sub> = {(b<sub>j</sub>)<sub>j∈𝒥<sub>a</sub></sub> : E<sub>a</sub> = Σ<sub>j</sub> ω<sub>aj</sub>|b<sub>j</sub>|² &lt; ∞}; the packet action and energy Q = Σ<sub>j</sub>|b<sub>j</sub>|², E = Σ<sub>j</sub>ω<sub>j</sub>|b<sub>j</sub>|².</li>
+<li><b>What it admits:</b> 𝒜<sub>a</sub> = {w ∈ 𝒲<sub>a</sub> | G<sub>a</sub>(w)} ⊆ 𝒲<sub>a</sub>; on the proposed compact line G<sub>a</sub>(w) is e<sup>2πiJ<sub>a</sub>(w)/s</sup> = 1 on the trip domain T<sub>a</sub>. On five internal spaces G<sub>a</sub> is MISSING (<a href="#p3-9">3.9</a> (iii)).</li>
+<li><b>The values allowed:</b> one trip multiplies the wave by e<sup>iA/s</sup>, A = 2πJ; the wave exists ⟺ e<sup>2πiJ/s</sup> = 1 ⟺ J = n·s, n ∈ ℤ (the standing-wave axiom's equation, AXIOM; <code>wave_exists_iff_wholeTurn</code>, <code>wholeTurn_iff</code>). The floor: Q = n·s with n ≥ 1 gives s ≤ Q (<code>action_floor</code>).</li>
+<li><b>What an option is, and the filter</b> (GRN-OPT; frozen definitions at <code>object-granularity</code>, D-2, D-5, D-6): an option of a collapse is one label o of the collapse's event, with what the collapse would leave there and the wave's part there; passes(o) holds exactly when every whole the option leaves is admitted on every block at every frame of its own history, under the domain test (D-SPACE or D-JOINT, an argument).</li>
+<li><b>The minimum step</b> (GRN-20, MS (26)): for every place step x and time step t, with s, c &gt; 0, Q = n·s (n ≥ 1), a pairing of successive configurations of modulus at most η, 0 &lt; E ≤ E<sub>cap</sub> and η ≤ η<sub>max</sub> &lt; 1: (1 − η<sub>max</sub>)·s·c / E<sub>cap</sub> ≤ ‖x‖ + c|t| (<code>ms26</code>, on CB-INSIDE, MS A3 and A4, UNTRACED). Its pure-time case (GRN-25, MS (32)): (1 − η)·Q/E ≤ |t| (<code>pure_time</code>).</li>
+<li><b>The top frequency</b> (GRN-U with K-X.13): the statement that makes a physical wave a finite sum of modes; NOT FIXED, to define.</li>
+</ol>
+</div>
+
+<div class="blk" id="p3-5"><h3><span class="k">3.5</span>The Collapse</h3>
+<ol class="arg">
+<li><b>Carrier and event.</b> z ∈ Π<sub>i ∈ {M3,1, Q, C, F, S, I, G, E}</sub> (Frame → W<sub>i</sub>): one history per block, every frame, past and future. An event has one T and one label o for every block and frame.</li>
+<li><b>Options and odds.</b> B<sub>o</sub> = b<sub>o</sub> if passes(o), else 0. (a) odds(o) = h(‖B<sub>o</sub>‖²/Σ<sub>o′</sub>‖B<sub>o′</sub>‖²), h(p) = p on ChanceMerge, ChanceNonneg and ChanceCertain (UNTRACED); (b) odds(i) = p<sub>i</sub>w<sub>i</sub>/Σ<sub>j</sub>p<sub>j</sub>w<sub>j</sub>. With every option passing, (a) = (b) at every option exactly when REGION-ACTION holds (<code>c3_odds_eq_f1_odds_iff</code>): one odds, on its premises (COL-7, X-7).</li>
+<li><b>Occurs, draws one label.</b> Σ<sub>o</sub> odds(o) = 1; Choice = {o : odds(o) &gt; 0}; odds(o) &gt; 0 ⟺ passes(o) ∧ b<sub>o</sub> ≠ 0. Which o is drawn is how the Collapse works: out of scope (registry 2.1).</li>
+<li><b>Keeps every conserved total</b> (A3 on each outcome): wtotal q c = wtotal q b, wtotal q b = Σ<sub>j</sub> q<sub>j</sub>|b<sub>j</sub>|².</li>
+<li><b>At once</b> (COL-9, DEFINED): on a closed account, Y<sub>A</sub>(X<sup>h</sup>, T<sub>h</sub>) − Y<sub>A</sub>(X<sup>h−1</sup>, T<sub>h−1</sub>) = 0: a jump d is met by −d at the same T. Which T that is across separated bodies (COL-10, TM-3): <a href="#p3-10">3.10</a>.</li>
+<li><b>Separately.</b> component<sub>i</sub> reads only z<sub>i</sub> (with T and o); per-dimension and per-space maps reach the same candidates (K5). Results that use this line depend on which basis the spaces have (A2's footnote).</li>
+<li><b>The tick</b> (TM-5, COL-20): a collapse happens only at a tick; its size is Granularity's (<code>object-granularity</code> 3.5 (v)).</li>
+<li><b>The pairing of an old and a new configuration</b> (X-20, NOT FIXED): on file, on one space's modes, A<sub>a</sub>(−, +) = Σ<sub>j</sub> conj(b⁻<sub>aj</sub>) b⁺<sub>aj</sub> / √(Q⁻<sub>a</sub>Q⁺<sub>a</sub>) (II-C (1)); which old configuration is identified with which new one is not on file.</li>
+<li><b>Motion to the next frame</b> (COL-17, PROSE ONLY, pointing to registry 2.3): the Collapse at T sets the centre for t + 1; <code>shiftHistory</code> is a definition; the statement is <code>momentum</code>'s M-1 to M-6, to come.</li>
+<li><b>Stability</b> (COL-22) and <b>its domain</b> (COL-3, X-6): held here by the candidates; stability's clause is owed (D6, <a href="#s7-5">7.5</a>).</li>
+</ol>
+<p class="qa">The author (30 November 2026): "collapse can only choose between options that granularity provides"</p>
+</div>
+
+<div class="blk" id="p3-6"><h3><span class="k">3.6</span>Beside the three</h3>
+<ol class="arg">
+<li><b>A3</b> (axiom, the author's; <code>A3_AND_P0_v0.6.md</code>). A3.1: every form of energy is added in once, every potential energy included, and the complete amount 𝓜 is the same at every moment. A3.2: a reading belongs to the observer who makes it; an energy E read at a place comes to f·E in the units of A. A3.3: each observer's law of gravity holds the amount as that observer reads it, 𝓜/f on a platform and 𝓜γ/f in motion. A3.4: momentum is conserved at every moment, and every change acts at once. Momentum, linear and angular, is derived from the Collapse and Granularity, never added as a law (its item 4; central result 11).</li>
+<li><b>SWA</b> (the standing-wave axiom). J = n·s; which waves and which cycles make trips, D-SPACE or D-JOINT (TRIP-DOMAIN), is not settled by the axiom; ADMISSIBLE: a standing wave that can exist, the axiom's <code>WaveExists</code>.</li>
+<li><b>AN</b> (the anchors). AN-1: s* = ħ = h/(2π), one unit for every space, with h = 6.626 070 15 × 10⁻³⁴ J s exactly (the SI's defining value); AN-2: C, the unit of every speed, 299 792 458 m s⁻¹ exactly (the SI's defining value).</li>
+<li><b>REG</b> (the registry of what just is). 2.1: the Collapse itself; it moves content and never removes it; it obeys conservation; how it works is out of scope. 2.2: it acts as finely as Granularity allows, no finer than an internal space; its mathematics, NEAREST: of all the next configurations Granularity allows, it takes one at the least distance ‖x‖ + c|t|. 2.3: it happens at all times, and carries motion to the next frame.</li>
+<li><b>SEC</b> (the secondary axioms). REGION-ACTION: action(b<sub>i</sub>) = c·vol<sub>i</sub> with one c &gt; 0 for every option i; UNTRACED. It holds with c = 1/V exactly when the volume half holds, vol<sub>i</sub> = V∫<sub>B<sub>i</sub></sub>|ψ|² dν (<code>option_regions_iff_volume_half</code>, frozen at <code>object-granularity</code>), so all of its physics stays in the volume half.</li>
+</ol>
+<p class="qa">The author (30 November 2026): "it happens in all times as well. This is how motion is carried to the next frame (t+1)."</p>
+</div>
+
+<div class="blk" id="p3-7"><h3><span class="k">3.7</span>How they work together: the chain K1 to K10</h3>
+<p>Verdicts by the proof gate: GENERAL, INSTANCE, SPECIFIC (a SPECIFIC result leaves the page with a stub to its general statement, <a href="#s5">Section 5</a>).</p>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Link</th><th>Statement</th><th>Home</th><th>Carried by</th><th>Premises at their labels</th></tr></thead>
+<tbody>
+<tr><td>K1 waves → values</td><td class="m">𝒜<sub>a</sub> ⊆ 𝒲<sub>a</sub>; a wave exists ⟺ e<sup>2πiJ/s</sup> = 1 ⟺ J ∈ sℤ</td><td>𝒲<sub>a</sub>: the Geometry's Forms, GRN; the equation: SWA; 𝒜<sub>a</sub>: GRN</td><td><code>wave_exists_iff_wholeTurn</code>, <code>wholeTurn_iff</code> (verdicts as <code>attr-standing-waves</code> gives them)</td><td>AXIOM; the link theorem from the Forms to the whole values, to write; G<sub>a</sub> on five spaces MISSING; the tensor PROSE ONLY (GRN-7)</td></tr>
+<tr><td>K2 filter → options</td><td class="m">¬passes(o) ⟹ odds(o) = 0; odds(o) &gt; 0 ⟺ passes(o) ∧ b<sub>o</sub> ≠ 0; the passing odds add to 1</td><td>GRN-OPT; COL-7, COL-8</td><td><code>rejected_odds_zero</code>, <code>zero_odds_of_merge</code>, <code>positive_odds_iff</code>, <code>surviving_odds_sum_one</code> (GENERAL)</td><td>the three chance premises UNTRACED; <code>passes</code> defined at its holder (D-5, D-6, frozen); its tie to the compact line's 𝒜<sub>a</sub>, TRIP-WHOLE (formal reading UNTRACED)</td></tr>
+<tr><td>K3 factors → one odds</td><td class="m">odds(o) = p̃<sub>o</sub>w<sub>o</sub> / Σ<sub>passes</sub> p̃w exactly when REGION-ACTION holds; w<sub>i</sub> = √det h<sub>i</sub>; more curvature, higher odds</td><td>COL-7, X-7; GEO-X-19</td><td><code>filtered_odds</code>, <code>odds_eq_share_of_physical_volume</code>, <code>iso_on_local_rulers</code>, <code>odds_gt_flat_iff</code> (GENERAL); <code>c3_odds_eq_f1_odds_iff</code> (INSTANCE of C3); <code>wf-born-rule</code> C1, C2, C3, C6</td><td>REGION-ACTION UNTRACED (home SEC); P-AA-ISO, P-WAVE-KEPT UNTRACED; settled, the odds follow the curvature (THEORY_COMMON 2a); h for every arrangement: the bridge, by the integral of f · dr</td></tr>
+<tr><td>K4 draw, force</td><td class="m">Choice = {o : odds(o) &gt; 0}; which o: out of scope; the force is the offset centre(p̃, w, x) − Σp̃x/Σp̃ = Cov<sub>p̃</sub>(x, w)/E<sub>p̃</sub>[w]</td><td>COL-8; COL-24</td><td><code>filtered_centre</code>, <code>filtered_mean</code> (GENERAL); F-2 for every wave (to come)</td><td>the step from the offset to an acceleration not yet understood (P-TICK2, P-SPREAD-TICK, P-LOCAL-READ UNTRACED)</td></tr>
+<tr><td>K5 each space alone</td><td>one T and one label for every block and frame; a change of one dimension of one space leaves every other as it was; per-dimension, per-space and joint maps reach exactly the candidates</td><td>COL R4, COL-5</td><td><code>dimension_replace_only</code>, <code>some_map_iff_candidate</code>, <code>some_block_map_iff_candidate</code> (GENERAL)</td><td>SEPARATE UNTRACED; a HIDDEN CHOICE in <code>Event</code>'s type; basis dependence (A2's footnote); registry 2.2's second clause (<a href="#p3-9">3.9</a> (vii))</td></tr>
+<tr><td>K6 keeping</td><td class="m">∀ q, Conserved q → ∀ b c, Occurs b c → wtotal q c = wtotal q b; so every roll that occurs keeps every conserved total</td><td>A3; COL-14</td><td><code>collapse_keeps_of_conservation</code>, <code>faces_agree_of_conservation</code> (GENERAL in n, on <code>Roll</code>, retired as physics by RC-6); <code>weightedTotal_phaseMap</code> (GENERAL, finite modes)</td><td>A3 AXIOM; COLLAPSE-FORM UNTRACED; the outcome's form waits on N5</td></tr>
+<tr><td>K7 at once</td><td>the account is kept in a time ⟺ the jumps at each of its moments add to zero; one moment for each jump and its compensation, unique up to relabeling (<a href="#p3-10">3.10</a>)</td><td>COL-9 (DEFINED); COL-10, TM-3</td><td>TC-1 to TC-4 (GENERAL, frozen, held here); <code>at_once_from_energy</code>, <code>delayed_law_breaks_energy</code>, <code>delayed_law_breaks_momentum</code> (GENERAL, reviewed)</td><td>A3.1 to A3.4; EXIST-T; ISO, CONN, SYM (HYPOTHESES); Document 5's H1, HOLD-P (HYPOTHESES)</td></tr>
+<tr><td>K8 between collapses</td><td class="m">b<sub>j</sub>(u) = b<sub>j</sub>(u*)e<sup>−iω<sub>j</sub>(u−u*)</sup> on every space: every |b<sub>j</sub>|² and modal total kept; no energy between spaces on file</td><td>GEO-X-20</td><td><code>weightedTotal_phaseMap</code>, <code>all_totals_iff_shares</code> (GENERAL, finite modes); <code>free_evolution_conserves</code>, <code>persistence</code>, <code>flavour_energy_const</code> (one space each); FE-1 (to state)</td><td>each Form's selection UNTRACED; a finite sum of modes or not: GRN-U</td></tr>
+<tr><td>K9 successive configurations</td><td>the minimum step (MS (26)), its pure-time case (MS (32)); NEAREST, the least passing step</td><td>GRN-20, GRN-25; registry 2.2</td><td><code>ms26</code>, <code>pure_time</code>, <code>least_step</code></td><td>CB-INSIDE (MS A5), MS A3, A4 UNTRACED; NEAREST AXIOM; general relativity's universal form of the step (GR2′) is not used, and the burden is on it</td></tr>
+<tr><td>K10 next frame</td><td>the Collapse at T sets the centre for t + 1</td><td>COL-17, registry 2.3</td><td><code>shiftHistory</code> (a definition); <code>momentum</code> M-1 to M-6 (to come)</td><td>COL-17 PROSE ONLY</td></tr>
+</tbody></table></div>
+<p class="note">Keeping needs the axiom (C4): for every number of options, a whole outcome drawn from a wave on two of them changes a total (<code>mixed_every_whole_outcome_changes</code>, a general counterexample on <code>Roll</code>), so the other premises of the Collapse do not give keeping, and A3 does (K6).</p>
+</div>
+
+<div class="blk" id="p3-8"><h3><span class="k">3.8</span>No fields, no operators: each job's home</h3>
+<p>No item of 3.1 is a field or an operator. Each job that standard physics gives one (IMPORT, comparison side) has a home here; where its mathematics stops, the row says so.</p>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>The job in standard physics</th><th>Its home here</th><th>The link, and its state</th></tr></thead>
+<tbody>
+<tr><td>gravity acting at a place</td><td>the clocks and rulers of M3,1 (GEO); the offset of the odds' centre (COL, F1)</td><td>K3, K4; the bridge by the integral of f · dr; F-2 for every wave, to come</td></tr>
+<tr><td>the electric and other forces</td><td>the offset of the odds' centre (COL, F1), on each space's local factor</td><td>K4; the electric local factor and its sign are not yet derived</td></tr>
+<tr><td>carrying a change from place to place</td><td>none: every change acts at once (A3.4)</td><td>K7, 3.10</td></tr>
+<tr><td>holding energy and momentum between bodies</td><td>no home holds such an entry; that only the bodies and light hold energy and momentum is Document 5's HYPOTHESIS (H1, HOLD-P), never settled</td><td>E1</td></tr>
+<tr><td>a particle as an excitation</td><td>a whole: a standing wave on its spaces that passes the whole-turn test (GEO, SWA, GRN)</td><td>K1</td></tr>
+<tr><td>allowed values (eigenvalues)</td><td>J = n·s (SWA) with Granularity's filter (GRN)</td><td>K1, K2</td></tr>
+<tr><td>chance and average</td><td>the Collapse's odds; their centre</td><td>K2, K3, K4</td></tr>
+<tr><td>after a measurement (projection)</td><td>a collapse; what is there after (COL, as a type); keeping (A3)</td><td>K6; the outcome's form waits on N5</td></tr>
+<tr><td>change in time</td><td>free evolution (GEO); motion to the next frame (COL-17)</td><td>K8, K10</td></tr>
+<tr><td>number of quanta</td><td>the whole value Q = n·s* (GRN, SWA, AN-1)</td><td>K1; the placements of N units wait on N5</td></tr>
+</tbody></table></div>
+<p class="qa">The author (2 December 2026): "In our system, operators and fields don't exist. So, these documents need to explain how our objects provide the same constructs. As an example, the gravitational field doesn't exist, it falls naturally from the overlaps."</p>
+</div>
+
+<div class="blk" id="p3-9"><h3><span class="k">3.9</span>Still to define, each with its holder</h3>
+<ol class="arg">
+<li><b>(i) The Geometry as one object</b> (GEO-0; held by <code>object-geometry</code>, c5). Defined: c5 <code>Geometry</code> (3.3 item 6) is a frozen definition (6 December 2026, 04:01 PST), written on this document's four demands: it gathers the base, the fibres with their Forms and the frame's readings; it claims no product, shared metric or coupling, and leaves the pairing of two spaces open; "3,1" is a tally of one time and n distance coordinates with the readings f and h, and beyond the class of arrangements that do not change in time the signature is NOT FIXED; it is general, f and h given for every arrangement of every number of bodies. Left: its place in a Lean root (a later re-freeze).</li>
+<li><b>(ii) The pairing between two spaces</b> (GEO-X-17, MISSING; held by <code>object-geometry</code> 3.6). For a ≠ b, a comparison of GEO.compare's type, 𝒪<sub>ab</sub>, with its data stated (NOT FIXED) and the response calculated from it; a value of zero on every admitted pair, or a value not zero (a tilt). It would be decided by full-wave registrations on one identified preparation (GEO-X-9). The angle between two spaces is not yet defined, and no document says otherwise.<br><span class="qa">The author (2 December 2026): "We don't need to make the decision."</span></li>
+<li><b>(iii) The admission on five internal spaces</b> (GRN-50, 55, 60, 65, 70; held by Granularity, through the five space documents' selectors). For a ∈ {C, F, I, G, E}, G<sub>a</sub> with 𝒜<sub>a</sub> = {w ∈ 𝒲<sub>a</sub> : G<sub>a</sub>(w)} is MISSING. The infimum of positive action over 𝒲<sub>a</sub> is zero on each, so no floor follows without G<sub>a</sub>. On the proposed line G<sub>a</sub>(w) is e<sup>2πiJ<sub>a</sub>(w)/s</sup> = 1 on T<sub>a</sub>: it needs J<sub>a</sub>, the turn on a (GEO-X-15, PROSE ONLY for these five), and T<sub>a</sub> (TRIP-DOMAIN; which domain is physical is not yet understood). The unit is answered on file (AN-1).</li>
+<li><b>(iv) The moment shared by separated bodies</b> (COL-10, TM-3; derived by this document's D4, DERIVE-T, checked and corrected; its cards frozen here). <a href="#p3-10">3.10</a> gives what is shown; what remains is listed in <a href="#s7-2">7.2</a> (NU-1 to NU-9, and CONN in general).</li>
+<li><b>(v) An option as a place</b> (GRN-OPT; held by <code>object-granularity</code>, its DERIVE-OPT, checked and corrected; its definitions and statements frozen 6 December 2026, 06:38 PST). An option is a label of the collapse's event with what the collapse would leave there and the wave's part there (D-2); <code>passes</code> comes from the admitted sets (D-5, D-6). A region of places holds the options whose place lies in it; the two definitions on file are one set exactly when each region holds at most one option, and on a region holding several the region's odds are the sum of the options' filtered odds (<code>region_filtered_odds</code>). REGION-ACTION with c = 1/V holds exactly when the volume half holds (<code>option_regions_iff_volume_half</code>): its physics stays there, UNTRACED. D-1's tie to the compact line's admitted set is TRIP-WHOLE (the registry's; formal reading UNTRACED).</li>
+<li><b>(vi) The overlap as a quantity</b> (D-13, the Geometry's; Part II). No file writes its integral; its type is GEO-X-10's, and ‘No choice for these quantities or law turning the integral into a force follows from writing the expression’ (GEO-E08). To define: its data for two waves on M3,1 and on each internal space, so that F1's overlap and K3's factor are values of it. The data on an internal space are held by <code>geometry-where-when-what</code> 3.5 (its a3 and card c2, <code>overlap_factorizes</code>, drafted and checked).</li>
+<li><b>(vii) Registry 2.2's second clause</b>, "no finer than an internal space" (held by the registry). Stated at <code>object-granularity</code> (DERIVE-OPT 4.1): every verdict of Granularity's filter reads only whole blocks; on TRIP-WHOLE (the registry's, its formal reading UNTRACED) the clause holds; it is not derived from the standing-wave axiom with c2 and c5, since a trip domain that lets each part's waves make their own trips meets all three and reads verdicts on parts of one space.</li>
+</ol>
+</div>
+
+<div class="blk" id="p3-10"><h3><span class="k">3.10</span>The moment at which the Collapse acts on separated bodies (DERIVE-T, checked and corrected)</h3>
+<p>The class: every arrangement of N parts grouped into bodies of any form, N places, N clocks, every observer on a platform and every observer in motion, every time, every offset, every finite set of jumps, every set of sites. No measured value enters. How the Collapse works stays out of scope: nothing below says which events it pairs, or how.</p>
+<p><b>Objects (DEFINITION).</b> A <i>time</i> is a real function T on events that increases along every worldline; its moments are its level sets. A's time T<sub>A</sub>: the time of the observers on platforms, each clock reading dτ = f dT<sub>A</sub>. Offsets: T<sub>A</sub> + k, k a function of the place alone. A <i>jump</i> i is a change d<sub>i</sub> of an entry of the closed account at an event e<sub>i</sub>, in one observer's units. The Collapse's pairing ∼ joins each jump with its compensations (from COL-9; not X-20, not GEO-X-17); T<sub>C</sub> names a time whose moments put every class of ∼ at one moment, where one exists. The light time D<sub>ab</sub>(T) from a to b, read in T, obeys D<sub>ab</sub>(T + k) = D<sub>ab</sub>(T) + k<sub>b</sub> − k<sub>a</sub>.</p>
+<ol class="arg">
+<li><b>(i) A rate fixes no offset</b> (DT-1; TC-1 <code>rate_fixes_no_offset</code>). For every space of places, every time T and every k of the place alone: along every platform worldline T has rate r ⟺ T + k has rate r; along every path the rate of T + k is the rate of T plus the rate q of k, and a clock of nonzero rate has one rate in both ⟺ q = 0. So dτ = f dT and every ratio exp(−W/C²) of the bridge hold in T<sub>A</sub> and in every T<sub>A</sub> + k; with N clocks at N places, N − 1 relative offsets stay free, in the open set where each difference k(x<sub>a</sub>) − k(x<sub>b</sub>) stays below the light time between the two places, in each direction (otherwise T + k is not a time).</li>
+<li><b>(ii) Each family's own moments</b> (DT-2). A family of observers with velocity u relative to the platforms has at each place its own moments dT<sub>A</sub> = u·dl/(C²f) (special relativity at a place, IMPORT reduced on file); it shares a time read exactly by every member's clock ⟺ the form e(dT<sub>A</sub> − u·dl/(C²f)) is exact, e = γf, and that time runs at e of A's time at every fixed place (<code>faller_split</code>, <code>free_amount_constant</code>, <code>moving_observer_reads</code>). For the family with e = 1 (let go at rest at infinite distance), |u| = C√(1 − f²), and each member's moments tilt against the platforms' at every place where the integral of f · dr along a path from infinite distance is not zero, and only there, whether or not the family shares a time. There is no difference between inside and outside L. For N bodies of any form, whether a free family with e = 1 shares a time is not shown (NU-3).</li>
+<li><b>(iii) What conservation asks of a moment</b> (DT-3; TC-2 <code>account_kept_iff_each_moment_balances</code>). For every finite set J of jumps with values in any additive group and every time with moments m<sub>i</sub>: account(s) = Σ<sub>m<sub>i</sub> ≤ s</sub> d<sub>i</sub> is the same at every moment ⟺ ∀ s, Σ<sub>m<sub>i</sub> = s</sub> d<sub>i</sub> = 0. So, where every set of jumps whose values add to zero is a union of classes of ∼ (ISO), a jump and its compensation at separated places are at one moment of every time that keeps the account; without ISO they can sit at two moments of such a time (<code>compensation_apart_without_iso</code>, a general counterexample). Among the times T<sub>A</sub> + k, the offsets that keep it form a set with no interior point (DT-3a). It uses A3.1 and A3.4 (the account the same at every moment), A3.2 (one observer's units) and EXIST-T (they hold in at least one time).</li>
+<li><b>(iv) When the moment is unique</b> (DT-4; TC-3 <code>moments_fixed_by_pairing</code>). For every two times that each put every class of ∼ at one moment and are one-to-one along each part's events: if ∼ reaches every part from every event (CONN), they have the same moments, and T′ = φ∘T. Without CONN they agree wherever the class of one event meets the other's worldline (<code>moments_agree_where_pairing_reaches</code>), and where ∼ joins events only within groups of parts, every offset constant on each group keeps every hypothesis and moves the moments between groups (<code>offsets_free_between_unreached_groups</code>, a general counterexample): there no conservation statement fixes them.</li>
+<li><b>(v) What does not name the moment</b> (DT-5, DT-6, DT-7). The conservation laws, A3.2, the bridge and the families' times do not name it: in every arrangement in which nothing changes, every time keeps every account; where things change, they keep exactly the times whose moments the pairing gives, and which events the Collapse pairs is out of scope. "A's time carried inward" has three readings on file: dτ = f dT at each place (a class, with N − 1 free offsets); the time of the family let go at rest at infinite distance (one member of that class); the observers in free motion (one member only once the family is named: the family that falls freely from rest at infinite distance and the family that rises freely and comes to rest there both have e = 1, and their moments tilt opposite ways wherever the integral of f · dr from infinite distance is not zero). On SYM, T<sub>C</sub> is in the first class with its offsets not fixed; whether it is the second, the hint names and the observation of (viii) decides. No observer at infinite distance is needed: every statement holds with any observer R as the reference, and clocks at N places run at one rate exactly where the integral of f · dr along a path between them is zero, or at infinity.</li>
+<li><b>(vi) Document 5 with its moment read as T<sub>C</sub></b> (DT-8). Its three theorems are general in N, and they hold in T<sub>C</sub> wherever their hypotheses hold in T<sub>C</sub> (H1 and HOLD-P among them, HYPOTHESES). Theorems B and B′ need their window τ &gt; 0, the least light time read in T<sub>C</sub>: for T<sub>C</sub> = T<sub>A</sub> + k, k<sub>a</sub> − k<sub>b</sub> &lt; D<sub>ab</sub>(T<sub>A</sub>) for every two parts (CB-T, whose non-strict form is derived and whose strict form is a HYPOTHESIS); where it fails for a pair, the window is empty and the theorem says nothing there. At N places with N clock rates, every entry in one observer's units: Theorem B (<code>delayed_law_breaks_energy</code>) holds, the clock term cancelling under the premise under test read for the clocks; Theorem B′ (<code>delayed_law_breaks_momentum</code>) holds where the conversion of l's momenta does not change along the paths of l's parts on its window; Theorem A (<code>at_once_from_energy</code>) holds where the clock term does not change at the change, and is not yet understood elsewhere (NU-5).</li>
+<li><b>(vii) What each observer reads</b> (DT-9). Of one change at one moment of T<sub>C</sub>, a jump d at e<sub>a</sub> and its compensation at e<sub>b</sub>: the observer on a platform at a reads d/f<sub>a</sub> on its own clock, the one at b reads −d/f<sub>b</sub>, an observer in motion at a reads γ<sub>a</sub>d/f<sub>a</sub>; converted into one observer's units each gives d and −d. No reading is merged with another; each converts. An observer away from the sites registers each event when light from it reaches that observer: on its clock the two registrations are apart by its clock's reading over the difference of the two light times read in T<sub>C</sub>, zero only where those two light times are equal. The change is at once; what is registered comes with the light.</li>
+<li><b>(viii) The observations that decide</b> (DT-10; TC-4 <code>onset_lags_decide</code>, <code>swapped_pairs_not_enough</code>, <code>swapped_pairs_enough_at_most_two_sites</code>). For N sites, a change at site i and an onset at site j, each read on its own site's clock: (a) the lags are m<sub>ij</sub> = φ<sub>j</sub> − φ<sub>i</sub> for one φ ⟺ m<sub>ij</sub> + m<sub>jk</sub> = m<sub>ik</sub> for every three sites; (b) this holds with every clock offset c exactly when it holds without; (c) an onset at one moment of T<sub>A</sub> + k with its change gives lags of that form; (d) every law whose onset at j waits at least D<sub>ij</sub>, with D<sub>ij</sub> + D<sub>ji</sub> &gt; 0 for one pair, gives lags not of that form; (a′) with three distinct sites, the least number at which a loop is not a swapped pair, there are lags with every swapped pair summing to zero that are no single moment, and at two sites the swapped pairs suffice; (e) the lead of the light from the change over the onset, both read at j on j's clock, is the light time from i to j read in T<sub>C</sub> when the onset is at once, and zero when it waits for the light; (f) m<sub>ij</sub> − m<sub>ji</sub> = 2[(c<sub>j</sub> − k<sub>j</sub>) − (c<sub>i</sub> − k<sub>i</sub>)]: with the clocks set by a family's convention, it is zero for every two sites measured exactly when T<sub>C</sub>'s moments are that family's at those sites; (g) observers in relative motion find the same loop sums, zero for an onset at once, and their lag differences differ by twice the difference of their offsets, which (ii) computes from the integral of f · dr and the relative velocity. None of these observations is made.</li>
+</ol>
+<p class="qa">The author (25 November 2026): "(3) follows naturally from (1) and (2). If that is correct, then the answer to all three of them is yes." The author (5 December 2026): "1. Yes, because it seems like this is what I previously said." What the mathematics gives of his condition: <a href="#s7-6">7.6</a>, ALARM 1.</p>
+</div>
+</section>
+
+<section id="s4">
+<h2 class="art-h"><span class="sn">4</span>The Lean proof chain</h2>
+<p class="art-lb"><b>Load bearing.</b> Each point's proofs, in short: inputs (what Lean takes as given), output (what is proved), pseudo code. Four cards belong to this document (TC-1 to TC-4, <a href="#p4-10">4.10</a>); every other link calls a result held by its home. The Lean text of the four cards: <a href="#appxC">Appendix C</a>.</p>
+
+<div class="blk" id="p4-1"><h3><span class="k">4.1</span>One home</h3>
+<p>No Lean. The carrier is a program: <code>check.py</code> of the specification's "For Codex" item 1 (read the three object files; list every Layer 2 entry and Layer 3 row with its file, line and state; take a state beginning "held by" or "a pointer" as a pointer; check that every pointer's home exists and is not itself a pointer; list the pairs of tallied items whose words overlap). To write (<a href="#s7-5">7.5</a>).</p></div>
+
+<div class="blk" id="p4-2"><h3><span class="k">4.2</span>Three layers</h3>
+<p>No Lean. The tallies are a program's (the same <code>check.py</code> recomputes each block's tally against the file's own line).</p></div>
+
+<div class="blk" id="p4-3"><h3><span class="k">4.3</span>The Geometry</h3>
+<p>Called: <code>bridge_between_two_places</code>, <code>clockStep_from_conservation</code>, <code>same_clock_iff_fdr_integral_zero</code>, <code>moving_observer_reads</code> (clocks and rulers); <code>weightedTotal_phaseMap</code>, <code>all_totals_iff_shares</code> (between collapses); <code>odds_eq_share_of_physical_volume</code>, <code>iso_on_local_rulers</code> (the factors). Definitions at the holder: c2 <code>InternalForm</code>, c5 <code>Geometry</code> (frozen).</p></div>
+
+<div class="blk" id="p4-4"><h3><span class="k">4.4</span>Granularity</h3>
+<p>Called: <code>wave_exists_iff_wholeTurn</code>, <code>wholeTurn_iff</code> (the values allowed); <code>ms26</code>, <code>pure_time</code>, <code>least_step</code> (the step). Definitions at the holder: D-1 to D-10 of DERIVE-OPT (frozen).</p></div>
+
+<div class="blk" id="p4-5"><h3><span class="k">4.5</span>The Collapse</h3>
+<p>Called: <code>zero_odds_of_merge</code>, <code>rejected_odds_zero</code>, <code>positive_odds_iff</code>, <code>surviving_odds_sum_one</code>; <code>filtered_odds</code>, <code>c3_odds_eq_f1_odds_iff</code>, <code>filtered_centre</code>; <code>dimension_replace_only</code>, <code>some_map_iff_candidate</code>, <code>some_block_map_iff_candidate</code>; <code>collapse_keeps_of_conservation</code>. Definition: <code>shiftHistory</code>.</p></div>
+
+<div class="blk" id="p4-6"><h3><span class="k">4.6</span>Beside the three</h3>
+<p>No proof: A3 is an axiom, the standing-wave equation an axiom, the anchors observations used as anchors, the registry's entries what just is, REGION-ACTION a named premise. Called where they are used: <code>complete_amount</code> (A3.1), <code>option_regions_iff_volume_half</code> (REGION-ACTION against the volume half; frozen at <code>object-granularity</code>).</p></div>
+
+<div class="blk" id="p4-7"><h3><span class="k">4.7</span>The chain, as one logic flow</h3>
+<ol class="pc">
+<li>K1: call <code>wave_exists_iff_wholeTurn</code>, <code>wholeTurn_iff</code> <span class="cm">-- 𝒜ₐ ⊆ 𝒲ₐ; J ∈ sℤ</span></li>
+<li>K2: call <code>zero_odds_of_merge</code>, <code>positive_odds_iff</code>, <code>surviving_odds_sum_one</code> <span class="cm">-- on ChanceMerge, ChanceNonneg, ChanceCertain</span></li>
+<li>K3: call <code>filtered_odds</code> on REGION-ACTION; call <code>odds_eq_share_of_physical_volume</code>, <code>odds_gt_flat_iff</code>; gap: <code>wf-born-rule</code> C2 for every arrangement</li>
+<li>K4: Choice from step 2; call <code>filtered_centre</code>, <code>filtered_mean</code> <span class="cm">-- the offset; F-2 for every wave: gap</span></li>
+<li>K5: call <code>dimension_replace_only</code>, <code>some_map_iff_candidate</code>, <code>some_block_map_iff_candidate</code></li>
+<li>K6: include A3 as axiom; call <code>collapse_keeps_of_conservation</code> <span class="cm">-- on Roll; the outcome's form: N5</span></li>
+<li>K7: call TC-2, then TC-3 on ISO and CONN; call TC-1; call TC-4 <span class="cm">-- 3.10</span></li>
+<li>K8: call <code>weightedTotal_phaseMap</code>, <code>all_totals_iff_shares</code>; gap: FE-1 for any index set</li>
+<li>K9: call <code>ms26</code>, <code>pure_time</code>; include NEAREST (AXIOM)</li>
+<li>K10: definition <code>shiftHistory</code>; gap: <code>momentum</code> M-1 to M-6</li>
+</ol></div>
+
+<div class="blk" id="p4-8"><h3><span class="k">4.8</span>No fields, no operators</h3>
+<p>No Lean of its own: each row of 3.8 points to the link that carries it.</p></div>
+
+<div class="blk" id="p4-9"><h3><span class="k">4.9</span>Still to define: the card owed elsewhere that K8 waits on</h3>
+<div class="card" id="cardFE1"><h3>FE-1 · <code>phase_evolution_keeps_summable_totals</code></h3>
+<p class="gl">Held by <code>object-geometry</code>, its card c1 (i) <code>modal_totals_kept</code>, which the name cites; cited here, not a card of this document. State: to state (not yet in the frozen register).</p>
+<dl class="io">
+<dt>Inputs</dt><dd>an index set J; b : J → ℂ; q : J → ℝ with j ↦ q<sub>j</sub>|b<sub>j</sub>|² summable; θ : J → ℝ</dd>
+<dt>Output</dt><dd>j ↦ q<sub>j</sub>|b<sub>j</sub>e<sup>iθ<sub>j</sub></sup>|² is summable, with the same sum</dd>
+<dt>Pseudo code</dt><dd><ol class="how"><li>|e<sup>iθ</sup>| = 1 (Mathlib)</li><li>termwise equality</li><li><code>tsum_congr</code></li></ol></dd>
+<dt>Test</dt><dd><code>weightedTotal_phaseMap</code> by J = Fin n; θ<sub>j</sub> = −ω<sub>j</sub>(u − u*) gives GEO-X-20 on every space. Needed while the top frequency is not fixed (GRN-U), so that a wave may be an infinite sum of modes.</dd>
+</dl></div></div>
+
+<div class="blk" id="p4-10"><h3><span class="k">4.10</span>The moment: this document's four cards (frozen 6 December 2026, 06:38 PST)</h3>
+<div class="card" id="cardTC1"><h3>TC-1 · <code>rate_fixes_no_offset</code></h3>
+<dl class="io">
+<dt>Inputs</dt><dd>a real normed space E of places; a time T : ℝ → E → ℝ; an offset k : E → ℝ</dd>
+<dt>Output</dt><dd>along every platform worldline, T has rate r ⟺ T + k has rate r; along every path y, the rate of T + k is r + q, q the rate of k along y; for a clock rate τ′ ≠ 0 (with r ≠ 0 and r + q ≠ 0), τ′/r = τ′/(r + q) ⟺ q = 0</dd>
+<dt>Pseudo code</dt><dd><ol class="how"><li>k is constant along a platform worldline: its derivative is zero</li><li>the derivative of a composite (chain) for the path</li><li>the algebra of fractions for the ratio</li></ol></dd>
+<dt>Test</dt><dd>the frozen statement compiles in the scratch with the three standard axioms only.</dd>
+</dl></div>
+<div class="card" id="cardTC2"><h3>TC-2 · <code>account_kept_iff_each_moment_balances</code> (with <code>account</code>); companion <code>compensation_apart_without_iso</code></h3>
+<dl class="io">
+<dt>Inputs</dt><dd>a finite set J of jumps; values d : J → V in any additive group V; moments m : J → ℝ</dd>
+<dt>Output</dt><dd>(∀ s s′, account(s) = account(s′)) ⟺ ∀ s, Σ<sub>i∈J, m<sub>i</sub>=s</sub> d<sub>i</sub> = 0. Companion: for every group, every value d and every two distinct moments, four distinct jumps d, −d, d, −d in two classes, placed so that each jump and its own compensation sit at two moments, keep the account at every moment</dd>
+<dt>Pseudo code</dt><dd><ol class="how"><li>before every jump the account is zero</li><li>the account at s is the account just before s plus the jumps at s (<code>account_split</code>, <code>account_below</code>, <code>account_before</code>)</li><li>the converse sums the zero fibres (<code>Finset.sum_fiberwise_of_maps_to</code>)</li></ol></dd>
+<dt>Test</dt><dd>COL-9's pair is the instance J = {a jump, its compensation}.</dd>
+</dl></div>
+<div class="card" id="cardTC3"><h3>TC-3 · <code>moments_fixed_by_pairing</code>; companions <code>moments_agree_where_pairing_reaches</code>, <code>offsets_free_between_unreached_groups</code></h3>
+<dl class="io">
+<dt>Inputs</dt><dd>events 𝔈, parts ι, part : 𝔈 → ι; a pairing R (an equivalence on events); two times T, T′ that are constant on each class of R and one-to-one along each part's events; CONN: every class meets every part</dd>
+<dt>Output</dt><dd>T and T′ have the same moments, and T′ = φ∘T for some φ. Companions: without CONN, the two agree wherever the class of e meets e′'s worldline; where R joins events only within groups, every offset constant on each group keeps every hypothesis and moves moments between groups</dd>
+<dt>Pseudo code</dt><dd><ol class="how"><li>if T(e) = T(e′), take e″ on e′'s worldline with e″ ∼ e (CONN)</li><li>T(e″) = T(e) = T(e′), so e″ = e′ (one-to-one)</li><li>so e ∼ e′ and T′(e) = T′(e′); the converse the same way; φ read off the common moments</li></ol></dd>
+<dt>Test</dt><dd>a member of the class compiled in the scratch: events ι × ℝ, the pairing of one moment.</dd>
+</dl></div>
+<div class="card" id="cardTC4"><h3>TC-4 · <code>onset_lags_decide</code>; <code>swapped_pairs_not_enough</code>; <code>swapped_pairs_enough_at_most_two_sites</code></h3>
+<dl class="io">
+<dt>Inputs</dt><dd>any type of sites ι; lags m : ι → ι → ℝ; clock offsets c; change and onset readings a, b; light times L, D</dd>
+<dt>Output</dt><dd>(∃ φ, m<sub>ij</sub> = φ<sub>j</sub> − φ<sub>i</sub>) ⟺ ∀ i j k, m<sub>ij</sub> + m<sub>jk</sub> = m<sub>ik</sub>; that form holds with every offset c exactly when it holds without; at once in T + k gives that form; every law that waits at least D with D<sub>ij</sub> + D<sub>ji</sub> &gt; 0 for one pair does not; the one-site lead is the light time read in T + k, and the swapped leads add to the two light times. With three distinct sites, some lags with every swapped pair summing to zero have no single φ; with at most two sites, the swapped pairs suffice</dd>
+<dt>Pseudo code</dt><dd><ol class="how"><li>one direction: substitute φ and simplify; the other: fix a site i₀ and take φ<sub>j</sub> := m<sub>i₀j</sub> (an empty type of sites is immediate)</li><li>offsets: replace φ by φ + c, or by φ − c</li><li>a delayed law: the two lags of a swapped pair would add to zero, while D<sub>ij</sub> + D<sub>ji</sub> &gt; 0 makes their sum positive</li><li>the counterexample: m = 1 from i₁ to i₂, −1 back, 0 elsewhere; the loop i₁ → i₂ → i₃ → i₁ adds to 1</li></ol></dd>
+<dt>Test</dt><dd>COLLAPSE-DEF Appendix C's two-site comparison (a lag sum of two light times for a delayed onset, against zero for one moment) is the instance of (c) and (d) with two sites where the integral of f · dr between them is zero.</dd>
+</dl></div>
+<p class="note">Gate (G1 to G10, from DERIVE-T section 12): each card names its claim (DT-1, DT-3, DT-4, DT-10); none is on file elsewhere; each is GENERAL; none singles out a place; each answers its point as the general statement and its cases are instances; none is weaker than what it replaces; each is needed; reported as N; each a physics proof in the minimum set; reviewed by CHECK-DERIVE-T. The standing audit of the minimum chain (6 December 2026) applies before any of them is written in a Lean root.</p>
+</div>
+</section>
+
+<section id="s5">
+<h2 class="art-h"><span class="sn">5</span>The Lean proofs: links, status, gaps</h2>
+<p class="art-lb"><b>Load bearing.</b> A link goes only to a public file at its release tag, or to the working copy in this index repository. A statement that is not public says so. "ROOT-L" is the patterns root, built on the author's computer, not yet public.</p>
+<div class="wrap"><table class="art-t" id="t5">
+<thead><tr><th>5.k</th><th>Lean</th><th>Where</th><th>Status</th><th>Gap, and the plan to close it</th></tr></thead>
+<tbody>
+<tr><td>5.1, 5.2</td><td>none (a program, <code>check.py</code>)</td><td>to write</td><td><span class="pill ow">TO COME</span></td><td>For Codex (software): the homes, pointers and tallies of the three object files (<a href="#s7-5">7.5</a>)</td></tr>
+<tr><td>5.3</td><td><code>bridge_between_two_places</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Scale.lean#L432">General/Scale.lean, line 432</a></td><td><span class="pill fixed">PROVED</span> reviewed</td><td>none</td></tr>
+<tr><td>5.3</td><td><code>clockStep_from_conservation</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Clock.lean#L330">General/Clock.lean, line 330</a></td><td><span class="pill fixed">PROVED</span> public</td><td>none</td></tr>
+<tr><td>5.3</td><td><code>same_clock_iff_fdr_integral_zero</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/FieldEquations/SameClock.lean#L72">FieldEquations/SameClock.lean, line 72</a></td><td><span class="pill fixed">PROVED</span> reviewed</td><td>none</td></tr>
+<tr><td>5.3, 5.10</td><td><code>clock_one_iff_fdr_integral_to_infinity_zero</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/FieldEquations/SameClock.lean#L126">FieldEquations/SameClock.lean, line 126</a></td><td><span class="pill fixed">PROVED</span> public</td><td>none</td></tr>
+<tr><td>5.3, 5.10</td><td><code>moving_observer_reads</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Motion.lean#L592">General/Motion.lean, line 592</a></td><td><span class="pill fixed">PROVED</span> review pending</td><td>its review (the general relativity series)</td></tr>
+<tr><td>5.3, 5.9</td><td>c2 <code>InternalForm</code>; c5 <code>Geometry</code></td><td><a href="../object-geometry/derive/FreezeGeoDefs.lean">FreezeGeoDefs.lean</a> (working copy; lines 185, 608)</td><td><span class="pill df">DEFINITION</span> frozen 6 December 2026, 04:01 PST</td><td>to the Lean root with <code>DecayOver.lean</code> (a later re-freeze); held by <code>object-geometry</code></td></tr>
+<tr><td>5.3, 5.7</td><td><code>odds_eq_share_of_physical_volume</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L119">Odds/CurvedOdds.lean, line 119</a></td><td><span class="pill fixed">PROVED</span> review pending</td><td>one independent review (the project manager's queue)</td></tr>
+<tr><td>5.3, 5.7</td><td><code>iso_on_local_rulers</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L132">Odds/CurvedOdds.lean, line 132</a></td><td><span class="pill fixed">PROVED</span> review pending; an INSTANCE of <code>wf-born-rule</code>'s <code>vol_split</code> in three distance coordinates</td><td>as above</td></tr>
+<tr><td>5.3, 5.7</td><td><code>weightedTotal_phaseMap</code>, <code>all_totals_iff_shares</code></td><td>TotalsKept.lean, lines 165, 173 (ROOT-L; not public)</td><td><span class="pill rp">PROVED, NOT PUBLIC</span> GENERAL for finite modes</td><td>FE-1 for any index set (<code>object-geometry</code> c1, to state); publication with the patterns root</td></tr>
+<tr><td>5.7</td><td><code>free_evolution_conserves</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Electric.lean#L456">Patterns/Analysis/Electric.lean, line 456</a></td><td><span class="pill fixed">PROVED</span> public; one space (the electric Form)</td><td>an instance through the Form's modal coordinates, shown at <code>object-geometry</code></td></tr>
+<tr><td>5.7</td><td><code>flavour_energy_const</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/Patterns/Analysis/Variation.lean#L1313">Patterns/Analysis/Variation.lean, line 1313</a></td><td><span class="pill fixed">PROVED</span> public; one space (flavour)</td><td>as above</td></tr>
+<tr><td>5.7</td><td><code>persistence</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/quarks/Quarks/Up/Colour.lean#L296">quarks/Quarks/Up/Colour.lean, line 296</a></td><td><span class="pill fixed">PROVED</span> public; one space (colour)</td><td>as above</td></tr>
+<tr><td>5.4, 5.7</td><td><code>wave_exists_iff_wholeTurn</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/TripsWholeTurn.lean#L219">TripsWholeTurn.lean, line 219</a></td><td><span class="pill fixed">PROVED</span> public</td><td>its premises are stated at <code>attr-standing-waves</code>; the link theorem from the Forms to the whole values, to write</td></tr>
+<tr><td>5.4, 5.7</td><td><code>wholeTurn_iff</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/collapse/collapse-from-observation/CollapseFromObservation/Admission.lean#L53">Admission.lean, line 53</a></td><td><span class="pill fixed">PROVED</span> public</td><td>none</td></tr>
+<tr><td>5.4, 5.9</td><td>D-1 to D-10 (<code>admitted</code>, <code>Options</code>, <code>Passes</code>, <code>passes</code>, <code>wholePlace</code>, <code>regionOf</code>, …); <code>region_filtered_odds</code>; <code>action_of_restriction</code>, <code>option_regions_iff_volume_half</code></td><td><a href="../../freeze_cores/Round3_OptCore.lean">Round3_OptCore.lean</a> (the frozen statements; lines 134 to 181, 216, 277, 375)</td><td><span class="pill fz">FROZEN</span> 6 December 2026, 06:38 PST, held by <code>object-granularity</code></td><td>the Lean writer, then one review; the volume half UNTRACED</td></tr>
+<tr><td>5.4, 5.7</td><td><code>ms26</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Pairing.lean#L204">minimum-scale/MinimumScale/Pairing.lean, line 204</a></td><td><span class="pill fixed">PROVED</span> public in its earlier form, with the spectral condition ‖k<sub>j</sub>‖ ≤ ω<sub>j</sub>/c as a hypothesis; in ROOT-L (line 237) the same bound with that hypothesis restated as CB-INSIDE</td><td>its premises CB-INSIDE, MS A3, A4 (UNTRACED), held by Granularity (GRN-20)</td></tr>
+<tr><td>5.4, 5.7</td><td><code>pure_time</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/v1.2.0/minimum-scale/MinimumScale/Pairing.lean#L232">minimum-scale/MinimumScale/Pairing.lean, line 232</a></td><td><span class="pill fixed">PROVED</span> public</td><td>MS A4 (UNTRACED)</td></tr>
+<tr><td>5.4, 5.7</td><td><code>least_step</code></td><td>minimum-scale/MinimumScale/LeastStep.lean, line 407 (ROOT-L; not public)</td><td><span class="pill rp">PROVED, NOT PUBLIC</span></td><td>publication with the patterns root</td></tr>
+<tr><td>5.5, 5.7</td><td><code>zero_odds_of_merge</code>, <code>rejected_odds_zero</code>, <code>positive_odds_iff</code>, <code>surviving_odds_sum_one</code></td><td>DefinedOptions.lean, lines 169, 212, 216, 221 (ROOT-L; not public)</td><td><span class="pill rp">PROVED, NOT PUBLIC</span> GENERAL</td><td>the three chance premises (UNTRACED); <code>wf-born-rule</code>'s scratch bears on them (<code>chanceCertain_of_sumOne</code>, <code>chanceMerge_of_sumOne</code>), held there</td></tr>
+<tr><td>5.5, 5.7</td><td><code>filtered_odds</code>, <code>c3_odds_eq_f1_odds_iff</code>, <code>filtered_centre</code></td><td>OddsJoin.lean, lines 234, 149, 267 (ROOT-L; not public)</td><td><span class="pill rp">PROVED, NOT PUBLIC</span> review pending; <code>c3_odds_eq_f1_odds_iff</code> an INSTANCE of <code>wf-born-rule</code> C3</td><td>one independent review; REGION-ACTION (UNTRACED)</td></tr>
+<tr><td>5.7</td><td><code>filtered_mean</code></td><td>Momentum.lean, line 161 (ROOT-L; not public)</td><td><span class="pill rp">PROVED, NOT PUBLIC</span></td><td>no independent review yet</td></tr>
+<tr><td>5.5, 5.7</td><td><code>dimension_replace_only</code></td><td>Ownership.lean, line 366 (ROOT-L; not public)</td><td><span class="pill rp">PROVED, NOT PUBLIC</span> GENERAL</td><td>SEPARATE (UNTRACED); the basis question of A2's footnote</td></tr>
+<tr><td>5.5, 5.7</td><td><code>some_map_iff_candidate</code>, <code>some_block_map_iff_candidate</code></td><td>Decay.lean, lines 199, 207 (ROOT-L; not public)</td><td><span class="pill rp">PROVED, NOT PUBLIC</span> GENERAL</td><td>a HIDDEN CHOICE in <code>Event</code>'s type (<code>object-collapse</code>)</td></tr>
+<tr><td>5.5, 5.7</td><td><code>collapse_keeps_of_conservation</code>, <code>faces_agree_of_conservation</code></td><td>ConservationAxiom.lean, lines 90, 101 (ROOT-L; not public)</td><td><span class="pill rp">PROVED, NOT PUBLIC</span> GENERAL in n, on <code>Roll</code></td><td><code>Roll</code> is retired as physics (RC-6); the outcome's form waits on N5 (set aside by the author's word)</td></tr>
+<tr><td>5.7</td><td><code>mixed_every_whole_outcome_changes</code>, <code>dice_keeps_on_whole</code></td><td>CollapseAxiom.lean, lines 427, 418 (ROOT-L; not public)</td><td><span class="pill rp">PROVED, NOT PUBLIC</span> GENERAL (a general counterexample, and its converse class)</td><td>as above</td></tr>
+<tr><td>5.5, 5.7</td><td><code>shiftHistory</code></td><td>DefinedOptions.lean, line 85 (ROOT-L; not public)</td><td><span class="pill df">DEFINITION</span></td><td>what the Collapse at T sets at t + 1: <code>momentum</code> M-1 to M-6</td></tr>
+<tr><td>5.6</td><td><code>complete_amount</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Source.lean#L130">General/Source.lean, line 130</a></td><td><span class="pill fixed">PROVED</span> public</td><td>none</td></tr>
+<tr><td>5.7</td><td><code>odds_gt_flat_iff</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L198">Odds/CurvedOdds.lean, line 198</a></td><td><span class="pill fixed">PROVED</span> review pending; GENERAL</td><td>one independent review</td></tr>
+<tr><td>5.7</td><td><code>centre_eq_odds_mean</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L300">Odds/CurvedOdds.lean, line 300</a></td><td><span class="pill fixed">PROVED</span> review pending</td><td>as above</td></tr>
+<tr><td>5.7</td><td><code>offset_eq</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L306">Odds/CurvedOdds.lean, line 306</a></td><td><span class="pill fixed">PROVED</span> review pending</td><td>as above</td></tr>
+<tr><td>5.7</td><td><code>wf-born-rule</code> C1 <code>odds_strictMono_general</code>, C2 <code>odds_from_local_rulers</code>, C3 <code>odds_join_iff_filtered</code></td><td><a href="../wf-born-rule/derive/scripts/lean/OddsGeneralScratch.lean">OddsGeneralScratch.lean</a> (working copy; lines 53, 99, 171)</td><td><span class="pill dr">SCRATCH</span> GENERAL; held by <code>wf-born-rule</code></td><td>freeze, then the Lean writer; C2 for every arrangement needs h by the integral of f · dr (D8)</td></tr>
+<tr><td>5.7</td><td>F-2 <code>odds_centre_offset_every_wave</code></td><td>at its holder, <code>force-gravity-overlap</code></td><td><span class="pill ow">TO COME</span></td><td>its derivation (DERIVE-OFFSET), check, freeze and Lean, held there</td></tr>
+<tr><td>5.7, 5.10</td><td><code>at_once_from_energy</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L484">General/AtOnce.lean, line 484</a></td><td><span class="pill fixed">PROVED</span> reviewed (REV-11)</td><td>at N clock rates where the change changes the clock term: NU-5</td></tr>
+<tr><td>5.7, 5.10</td><td><code>delayed_law_breaks_energy</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L595">General/AtOnce.lean, line 595</a></td><td><span class="pill fixed">PROVED</span> reviewed (REV-11)</td><td>its hypothesis H1 is never written as settled</td></tr>
+<tr><td>5.7, 5.10</td><td><code>delayed_law_breaks_momentum</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnce.lean#L1623">General/AtOnce.lean, line 1623</a></td><td><span class="pill fixed">PROVED</span> reviewed (REV-11)</td><td>the conversion of a momentum into one observer's units: NU-4</td></tr>
+<tr><td>5.10</td><td><code>momentum_every_time_local_balance</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnceCycles.lean#L783">General/AtOnceCycles.lean, line 783</a></td><td><span class="pill fixed">PROVED</span> public</td><td>none</td></tr>
+<tr><td>5.10</td><td><code>local_balance_no_exchange</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnceCycles.lean#L855">General/AtOnceCycles.lean, line 855</a></td><td><span class="pill fixed">PROVED</span> public</td><td>none</td></tr>
+<tr><td>5.10</td><td><code>periodic_every_time_no_exchange</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/AtOnceCycles.lean#L983">General/AtOnceCycles.lean, line 983</a></td><td><span class="pill fixed">PROVED</span> public</td><td>none</td></tr>
+<tr><td>5.10</td><td><code>faller_split</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Scale.lean#L239">General/Scale.lean, line 239</a></td><td><span class="pill fixed">PROVED</span> public</td><td>none</td></tr>
+<tr><td>5.10</td><td><code>free_amount_constant</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/General/Scale.lean#L332">General/Scale.lean, line 332</a></td><td><span class="pill fixed">PROVED</span> public</td><td>none</td></tr>
+<tr><td>5.10</td><td>TC-1 <code>rate_fixes_no_offset</code>; TC-2 <code>account_kept_iff_each_moment_balances</code> with <code>account</code>; TC-3 <code>moments_fixed_by_pairing</code>; TC-4 <code>onset_lags_decide</code>, <code>swapped_pairs_not_enough</code></td><td><a href="../../freeze_cores/Round3_TimeCore.lean">Round3_TimeCore.lean</a> (the frozen statements; lines 55, 80, 97, 125, 144); the proofs in <a href="derive/scripts_T/DeriveT.lean">DeriveT.lean</a> (the derivation's scratch; lines 45, 144, 200, 263, 319)</td><td><span class="pill fz">FROZEN</span> 6 December 2026, 06:38 PST; proved in the scratch: exit 0, the three standard axioms only</td><td>the Lean writer proves the frozen statements in a Lean root (Codex, pure mathematics), then one review; one physics derivation each</td></tr>
+<tr><td>5.10</td><td><code>compensation_apart_without_iso</code>, <code>moments_agree_where_pairing_reaches</code>, <code>offsets_free_between_unreached_groups</code>, <code>swapped_pairs_enough_at_most_two_sites</code></td><td><a href="../../freeze_cores/Round3_TimeCore.lean">Round3_TimeCore.lean</a> (lines 166, 183, 196, 211); proofs in <a href="derive/scripts_T/DeriveT.lean">DeriveT.lean</a> (lines 360, 386, 410, 431)</td><td><span class="pill fz">FROZEN</span> 06:38 PST; proved in the scratch, as above</td><td>as above</td></tr>
+<tr><td>5.10</td><td><code>forces_at_one_moment_add_to_zero</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/Damage.lean#L187">HiddenStaticConstant/Damage.lean, line 187</a></td><td><span class="pill sp">SPECIFIC</span> two bodies; leaves this page</td><td>stub to Document 5's general theorems (<code>AtOnce.lean</code>, above)</td></tr>
+<tr><td>5.10</td><td><code>delayed_force_changes_momentum</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/HiddenStaticConstant/Damage.lean#L238">HiddenStaticConstant/Damage.lean, line 238</a></td><td><span class="pill sp">SPECIFIC</span> one arrangement of two bodies; leaves this page</td><td>stub to <code>delayed_law_breaks_momentum</code></td></tr>
+<tr><td>5.7</td><td><code>no_overlap_no_force</code>, <code>favours_higher_weight</code></td><td>Forces/Shared/CollapseOffset.lean, lines 86, 98 (ROOT-L; not public)</td><td><span class="pill sp">SPECIFIC</span>; leave this page</td><td>stub to F-2 (<code>force-gravity-overlap</code>, to come)</td></tr>
+<tr><td>5.7</td><td><code>dice_does_not_imply_keeps</code></td><td>CollapseAxiom.lean, line 457 (ROOT-L; not public)</td><td><span class="pill sp">SPECIFIC</span> two options, one input; leaves this page</td><td>stub to <code>mixed_every_whole_outcome_changes</code></td></tr>
+<tr><td>5.7</td><td><code>odds_greater_in_curved_space</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L698">Odds/CurvedOdds.lean, line 698</a></td><td><span class="pill sp">SPECIFIC</span> (it bundles a part for one body and a part named by a place); leaves this page</td><td>stub to its general parts, <code>odds_eq_share_of_physical_volume</code>, <code>odds_gt_flat_iff</code>, and <code>wf-born-rule</code> C1, C2</td></tr>
+<tr><td>5.7</td><td><code>held_volume_factor</code></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/gr-site-v2.26.0/general-relativity/Proofs/Odds/CurvedOdds.lean#L139">Odds/CurvedOdds.lean, line 139</a></td><td><span class="pill fixed">PROVED</span> review pending; an INSTANCE of <code>wf-born-rule</code> C2 on rulers of SA-4's form</td><td>none here</td></tr>
+<tr><td>5.7</td><td><code>momentum</code> M-1 to M-6</td><td>at their holder, <code>momentum</code></td><td><span class="pill ow">TO COME</span>; M-6 cannot be frozen yet</td><td>the derivations of that document's list (a), then freeze and Lean</td></tr>
+<tr><td>5.9</td><td>FE-1 <code>phase_evolution_keeps_summable_totals</code> (<code>object-geometry</code> c1 (i) <code>modal_totals_kept</code>)</td><td>at its holder</td><td><span class="pill ow">TO COME</span> to state</td><td>freeze at the holder, then Codex (pure mathematics)</td></tr>
+<tr><td>5.8, 5.9</td><td>none</td><td></td><td></td><td>GEO-X-17 MISSING; G<sub>a</sub> on five spaces MISSING; the overlap's data (<a href="#p3-9">3.9</a>)</td></tr>
+</tbody></table></div>
+<p class="note">"PROVED, NOT PUBLIC": built in the patterns root, not yet in a public repository. The SPECIFIC statements above are named so that a reader who meets them elsewhere finds their general statement; the proof gate takes them out of the documents and, in a later release, out of the public repository. The checks behind the states: <code>plan/FROZEN.json</code> (the frozen rows and their hashes); the derivation's compile log (<code>derive/scripts_T/DeriveT_fix_compile.log</code>: exit 0); <a href="reviews/CHECK-DERIVE-T.md">CHECK-DERIVE-T</a>.</p>
+</section>
+
+<section id="s6">
+<h2 class="art-h"><span class="sn">6</span>Definitions</h2>
+<p class="art-lb"><b>Load bearing.</b> Each term as this page uses it, with where it is defined.</p>
+<div class="wrap"><table class="art-t" id="t6">
+<thead><tr><th>Term</th><th>Definition</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>item</td><td>a Layer 1 to 3 entry of the three object files, or an entry of a file beside them that an object file names</td><td>3.1 (DEFINITION)</td></tr>
+<tr><td>home</td><td>the one file among GEO, GRN, COL, A3, SWA, AN, REG, SEC that holds an item: holder(x)</td><td>3.1; the table of homes, sections 2 and 7</td></tr>
+<tr><td>pointer</td><td>an entry that names an item held elsewhere: it keeps the name and the home; its state is the home's; what the home lacks stays beside it, marked as kept</td><td>3.1</td></tr>
+<tr><td>states of a Layer 3 row</td><td>FIXED (a value is set, with the anchor that sets it); NOT FIXED (no value yet, with the data that would fix it); FREE BY RESULT (a result shows that no value is forced)</td><td>the object files' Layer 3</td></tr>
+<tr><td>states of a Layer 2 entry</td><td>DEFINED; DEFINED TWICE (two definitions on file); MISSING (none); admission MISSING (G<sub>a</sub> missing); PROSE ONLY (words, no mathematics); HIDDEN CHOICE (a choice made by a definition without being named); OUT OF SCOPE (how the Collapse works)</td><td>the object files' Layer 2; the check of 4 December</td></tr>
+<tr><td>compact line</td><td>one line of an object in the form of an equation; "+" in the Geometry's line: each term its own space, no product, no shared metric, no coupling</td><td>3.2 (the author's approved line)</td></tr>
+<tr><td>option</td><td>one label o of a collapse's event, with what the collapse would leave there and the collapsing wave's part there (D-2)</td><td><code>object-granularity</code>, DERIVE-OPT (frozen)</td></tr>
+<tr><td>the filter <code>passes</code></td><td>passes(o): every whole the option leaves is, at every frame of its own history, admitted on every block, under the domain test (D-5, D-6)</td><td>as above</td></tr>
+<tr><td>odds</td><td>odds(o) = h(‖B<sub>o</sub>‖²/Σ‖B<sub>o′</sub>‖²), h(p) = p on the three chance premises; equal to p̃<sub>o</sub>w<sub>o</sub>/Σ<sub>passes</sub>p̃w exactly when REGION-ACTION holds</td><td>COL-7, X-7; 3.5</td></tr>
+<tr><td>Choice</td><td>{o : odds(o) &gt; 0}, the faces the die can land on</td><td>COL-8</td></tr>
+<tr><td>centre; the force</td><td>centre(p, w, x) = Σ<sub>i</sub> odds(i)·x<sub>i</sub>; the force is its offset from Σp̃x/Σp̃ (F1)</td><td><code>centre_eq_odds_mean</code>; COL-24</td></tr>
+<tr><td>event (of the Collapse)</td><td>one T and one label o for every block and frame, with what is there after as a type</td><td>COL line 2; 3.5</td></tr>
+<tr><td>an observer on a platform</td><td>an observer whose place does not change, reading dτ = f dt and the rulers h there</td><td>SA-4</td></tr>
+<tr><td>an observer in motion</td><td>an observer moving at u relative to the platform it passes; reads the clock rate f/γ and every amount at γ times the platform's reading</td><td><code>moving_observer_reads</code></td></tr>
+<tr><td>A</td><td>the observer at infinite distance, whose units every reading can be converted into (A3.2); no result here needs it as the reference (3.10 (v))</td><td>A3.2</td></tr>
+<tr><td>a time</td><td>a real function T on events that increases along every worldline; its moments are its level sets</td><td>DERIVE-T section 2</td></tr>
+<tr><td>A's time T<sub>A</sub>; an offset</td><td>T<sub>A</sub>: the time of the observers on platforms, each clock reading dτ = f dT<sub>A</sub>; an offset: T<sub>A</sub> + k, k a function of the place alone</td><td>DERIVE-T section 2</td></tr>
+<tr><td>a family</td><td>a velocity u at every place of a region, relative to the observers on platforms, with γ²(1 − |u|²/C²) = 1 and e = γf</td><td>DERIVE-T section 2</td></tr>
+<tr><td>a jump</td><td>a change d<sub>i</sub> of an entry of the closed account at an event e<sub>i</sub>, in one observer's units</td><td>DERIVE-T section 2</td></tr>
+<tr><td>the pairing ∼</td><td>the equivalence on events that joins each jump with its compensations (from COL-9); not X-20 (an old and a new configuration on one space) and not GEO-X-17 (two spaces); which events it joins is how the Collapse works, out of scope</td><td>DERIVE-T section 2</td></tr>
+<tr><td>T<sub>C</sub></td><td>a time whose moments put every class of ∼ at one moment, where one exists</td><td>DERIVE-T section 2</td></tr>
+<tr><td>at once</td><td>at one moment of T<sub>C</sub>: a jump d is met by −d at the same moment, wherever the two are</td><td>COL-9; 3.10</td></tr>
+<tr><td>the light time D<sub>ab</sub>(T)</td><td>the T-difference between an event at a and the event at which light from it reaches b; D<sub>ab</sub>(T + k) = D<sub>ab</sub>(T) + k<sub>b</sub> − k<sub>a</sub></td><td>DERIVE-T section 2</td></tr>
+<tr><td>lag m<sub>ij</sub>; lead</td><td>m<sub>ij</sub>: the onset at site j after a change at site i, each read on its own site's clock and taken into one time through the clock's rate; the lead: the light from the change over the onset, both read at j on j's clock</td><td>DT-10</td></tr>
+<tr><td>ISO</td><td>every set of jumps whose values add to zero is a union of classes of ∼ (HYPOTHESIS, UNTRACED as physics)</td><td>DERIVE-T section 3</td></tr>
+<tr><td>CONN</td><td>∼ reaches every part from every event (HYPOTHESIS, UNTRACED)</td><td>DERIVE-T section 3</td></tr>
+<tr><td>SYM</td><td>in an arrangement every part of which is still apart from the changes, ∼ is the same at every moment of T<sub>A</sub> up to the shift of T<sub>A</sub> (HYPOTHESIS, UNTRACED)</td><td>DERIVE-T section 3</td></tr>
+<tr><td>EXIST-T</td><td>A3.1 and A3.4 hold in at least one time, their "every moment" (AXIOM as read; which time: not named)</td><td>DERIVE-T section 3</td></tr>
+<tr><td>H1, HOLD-P</td><td>the bodies and light hold all the energy and all the momentum (HYPOTHESIS; never written as settled)</td><td>Document 5; GR_PROMPT section 2</td></tr>
+<tr><td>𝔇</td><td>a change of one body acts on the others only after the time light takes (general relativity's premise, comparison side; never a premise here)</td><td>Document 5; DERIVE-T section 3</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="s7">
+<h2 class="art-h"><span class="sn">7</span>Everything else</h2>
+<p class="art-lb"><b>The working material.</b> The derivation in outline with its carriers, what is not yet understood, the premise table, the law list, what is owed and by whom, the alarms, and what changed from the older forms.</p>
+
+<div class="blk" id="s7-1"><h3><span class="k">7.1</span>The derivation in outline, with its carriers</h3>
+<ol class="steps">
+<li><b>The homes (3.1).</b> From the table of homes (<code>WHO_HOLDS_WHAT_v0.1.md</code>, sections 2 and 7: twenty-one items, then a twenty-second) and its check (<code>CHECK-OBJ.md</code> section 6: stability, the grain's size and the Collapse's domain, settled from words on file). Each holder is the author's division; a home changes no result.</li>
+<li><b>The layers (3.2).</b> From the three v0.3 candidates' Layer 1 and the program's tallies (<code>FIX_LOG_2.md</code> section 3); the approved line and table copied word for word from the Geometry's Layer 1.</li>
+<li><b>Each object's items (3.3 to 3.6).</b> From each candidate's Layer 1 ("the object in ten lines", "responsible for"), the frozen definitions at the holders (<code>object-geometry</code> c2, c5; <code>object-granularity</code> D-1 to D-10), A3 as <code>GR_PROMPT.md</code> section 4 states it, the standing-wave axiom, the anchors and the registry.</li>
+<li><b>The chain (3.7).</b> Each link from the Lean that carries it (Section 5), at the gate's verdict; this document proves no link except K7's moment.</li>
+<li><b>Each job's home (3.8).</b> The jobs from <code>FIELDS.md</code> and <code>OPERATORS.md</code> (v0.1, citing the v0.4 library: IMPORT until traced, W3), each sent to the link that carries it here.</li>
+<li><b>Still to define (3.9).</b> From each holder's file at its state today.</li>
+<li><b>The moment (3.10).</b> From <a href="derive/DERIVE-T.md">DERIVE-T</a> as corrected: ten results DT-1 to DT-10, checked by <a href="reviews/CHECK-DERIVE-T.md">CHECK-DERIVE-T</a> (23 statements judged: 8 AGREE, 14 AGREE AFTER CORRECTION, 1 DOES NOT AGREE; 27 corrections, applied); its nine Lean statements compiled with the three standard axioms only and frozen with this document as their holder.</li>
+</ol>
+<p class="note">No worked example and no toy calculation is carried. No number of bodies is chosen; the numbers on the page are exact values fixed by definition (h, C), tallies of the files, labels, and numbers the mathematics produces (three, the least number of sites at which a loop is not a swapped pair).</p>
+</div>
+
+<div class="blk" id="s7-2"><h3><span class="k">7.2</span>What is not yet understood</h3>
+<p>Each exact statement, with its holder. Nothing is offered to close any of them.</p>
+<ul class="plain">
+<li><b>NU-1 (the value of TM-3).</b> Which offsets k (N − 1 for N places) the moments of T<sub>C</sub> have against any family's moments: not named by A3.1 to A3.4, A3.2, the bridge or the families' times. The observation of 3.10 (viii) (f) measures them. Holder: <code>object-collapse</code> COL-10, TM-3.</li>
+<li><b>NU-2.</b> The rate of T<sub>C</sub> at a fixed place where the arrangement changes in time: without SYM, whether dτ = f dT<sub>C</sub> holds on platforms is not given.</li>
+<li><b>NU-3.</b> For N bodies of any form, whether some family with e = 1 has a time read by every member; for arrangements that change in time, the families' times with e changing at γ∂<sub>T</sub>f. Related on file: a conditional local existence of a family in free motion with a shared time (the past-zero work, round two, claim C), whose e = 1 is not shown.</li>
+<li><b>NU-4.</b> How a momentum read at a place enters one observer's units (A3.2 is stated for energy).</li>
+<li><b>NU-5.</b> What <code>at_once_from_energy</code> gives where the change changes ∂<sub>T</sub>f at the parts' places just after T.</li>
+<li><b>NU-6.</b> The size of the onset at a separated site j for a change at a site i, in the general case (N bodies of any form, any clock rates), which the instruments of 3.10 (viii) must resolve: not computed on file.</li>
+<li><b>NU-7.</b> Which family's moments, if any, are T<sub>C</sub>'s: the falling family, the rising family, the platforms', or another; 3.10 (viii) (f) decides at the sites measured.</li>
+<li><b>NU-8.</b> Whether the free family of the past-zero work (round two, claim C) has e = 1 and meets the criterion of <code>faller_split</code> with the rulers of DT-2.</li>
+<li><b>NU-9.</b> A general statement for two times (the pair result of the older at-once work, part 8, in general): not written.</li>
+<li><b>CONN in general.</b> That the pairing reaches every part from every event is supported by registry 2.3, COL-13 (every particle overlaps every other within the causal boundary) and further results on file, and is not shown for every arrangement.</li>
+<li><b>REGION-ACTION.</b> Its derivation, and which volume enters it: not yet understood; at its holder it is equivalent to the volume half (UNTRACED). Holder: SEC; the derivation work at <code>object-granularity</code> and <code>wf-born-rule</code>.</li>
+<li><b>The three chance premises</b> (ChanceMerge, ChanceNonneg, ChanceCertain): UNTRACED. Holder: COL-7; work at <code>wf-born-rule</code>.</li>
+<li><b>From the offset to an acceleration.</b> P-TICK2, P-SPREAD-TICK and P-LOCAL-READ, UNTRACED. Holder: <code>force-gravity-overlap</code> (F-4); P-TICK2 at <code>object-collapse</code> (D7).</li>
+<li><b>The link from the Geometry's Forms to the whole values</b> (G2's link theorem): to write.</li>
+<li><b>The top frequency</b> (GRN-U with K-X.13): whether a physical wave is a finite sum of modes. Holder: GRN.</li>
+<li><b>X-20</b>: which old configuration is identified with which new one. Holder: COL.</li>
+<li><b>COL-17</b>: what the Collapse at T sets at t + 1. Holder: COL, with <code>momentum</code>.</li>
+<li><b>3.9 (ii), (iii), (vi)</b>: the pairing between two spaces; G<sub>a</sub> on five spaces; the overlap's data. Holders as named there.</li>
+</ul>
+<p class="note">Narrowed by the independent check of the derivation, and told there (no watering down; each stands at its place in DERIVE-T with what was claimed, what stands and why): the offsets are free in an open set, not at every value (correction 1); a jump and its compensation share a moment on ISO (2); the free observers' time names one family only once the family is named (7); the older pair result is not an instance of Theorem T (13, 14); Theorem B′'s condition takes in the change along the path (17); the extension of E4 needs separated jump and compensation, ISO and EXIST-T, and Theorem T1's domain (20); (f) decides at the sites measured (24). This page carries each at the corrected strength and says nothing weaker.</p>
+</div>
+
+<div class="blk" id="s7-3"><h3><span class="k">7.3</span>The premise table</h3>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Premise</th><th>Label</th><th>Used in</th></tr></thead>
+<tbody>
+<tr><td>A3.1 to A3.4 (conservation; readings belong to the observer; each observer's law; momentum at every moment and every change at once)</td><td>AXIOM, the author's (his words a HINT for its standing; used as a DEFINITION, as the Lean labels do)</td><td>K6, K7, 3.10</td></tr>
+<tr><td>EXIST-T</td><td>AXIOM as read (A3's wording); which time: not named</td><td>3.10 (iii); E4</td></tr>
+<tr><td>The standing-wave axiom's equation, J = n·s</td><td>AXIOM</td><td>K1</td></tr>
+<tr><td>TRIP-DOMAIN (D-SPACE or D-JOINT)</td><td>NOT FIXED; not yet understood</td><td>K1, 3.9 (iii)</td></tr>
+<tr><td>s* = ħ (AN-1); C (AN-2)</td><td>OBSERVED, used as anchors; exact values by the SI's definitions</td><td>3.6</td></tr>
+<tr><td>Registry 2.1 (the Collapse occurs, obeys conservation); 2.3 (at all times; motion to the next frame)</td><td>just is (the registry); occurrence OBSERVED in kind</td><td>K4, K10; 3.10</td></tr>
+<tr><td>NEAREST (registry 2.2's mathematics)</td><td>AXIOM</td><td>K9</td></tr>
+<tr><td>TRIP-WHOLE (registry 2.2's clause on Granularity's test)</td><td>just is (the registry's); formal reading UNTRACED</td><td>K2, 3.9 (v), (vii)</td></tr>
+<tr><td>REGION-ACTION</td><td>UNTRACED (home SEC)</td><td>K3</td></tr>
+<tr><td>ChanceMerge, ChanceNonneg, ChanceCertain</td><td>UNTRACED</td><td>K2, K3</td></tr>
+<tr><td>P-AA-ISO, P-WAVE-KEPT</td><td>UNTRACED</td><td>K3</td></tr>
+<tr><td>P-TICK2, P-SPREAD-TICK, P-LOCAL-READ</td><td>UNTRACED</td><td>K4 (offset to acceleration)</td></tr>
+<tr><td>SEPARATE; the type of <code>Event</code></td><td>UNTRACED; HIDDEN CHOICE</td><td>K5</td></tr>
+<tr><td>COLLAPSE-FORM; the outcome type <code>Roll</code></td><td>UNTRACED; <code>Roll</code> retired as physics (RC-6)</td><td>K6</td></tr>
+<tr><td>CB-INSIDE (MS A5), MS A3, MS A4</td><td>UNTRACED</td><td>K9</td></tr>
+<tr><td>Each Form's selection</td><td>UNTRACED</td><td>K8</td></tr>
+<tr><td>The bridge; the clock step</td><td>DERIVED (from A3.1, A3.2)</td><td>3.3, 3.10</td></tr>
+<tr><td><code>faller_split</code>, <code>free_amount_constant</code></td><td>DERIVED (the first mathematics on special relativity at a place; the second from A3.1, A3.2)</td><td>3.10 (ii), (v)</td></tr>
+<tr><td>Special relativity at a place (the split; the energy factor)</td><td>IMPORT, reduced on file to its anchors</td><td>3.10 (ii), (vii)</td></tr>
+<tr><td>A4 (dp/dT = F, dε/dT = F·v; Document 5's)</td><td>IMPORT</td><td>3.10 (vi)</td></tr>
+<tr><td>The work step in its moving form (M-2's)</td><td>UNTRACED for an arrangement that changes in time</td><td>3.10 (vi), Theorems A and B′ only</td></tr>
+<tr><td>H1, HOLD-P</td><td>HYPOTHESIS (never written as settled)</td><td>3.10 (vi); E1, E4</td></tr>
+<tr><td>ISO, CONN, SYM</td><td>HYPOTHESIS (UNTRACED)</td><td>3.10 (iii) to (v)</td></tr>
+<tr><td>CB-T (every light path is crossed forward by the moments of T<sub>C</sub>)</td><td>DERIVED in its non-strict form; the strict form a HYPOTHESIS</td><td>3.10 (vi), (viii) (e)</td></tr>
+<tr><td>𝔇 (a change acts on the others only after the time light takes); RS</td><td>IMPORT, general relativity's premises, comparison side; never premises here</td><td>E1, E4</td></tr>
+<tr><td>The free observers' shared time as the moment (T-NAME)</td><td>HINT (his conditional yes of 25 November; his yes of 5 December); never a premise of a result</td><td>3.10 (v) only, as the hint's reading</td></tr>
+<tr><td>The division into homes</td><td>HINT (his words settle only the division); the table a DEFINITION</td><td>3.1</td></tr>
+</tbody></table></div>
+<p class="note">No formula of general relativity is a premise. The first paper appears nowhere.</p>
+</div>
+
+<div class="blk" id="s7-4"><h3><span class="k">7.4</span>The law list</h3>
+<div class="wrap"><table class="art-t">
+<thead><tr><th>Law</th><th>Label</th><th>What rests on it</th><th>How it passes</th></tr></thead>
+<tbody>
+<tr><td>A3.1 to A3.4</td><td>the author's axiom</td><td>K6, K7, 3.10</td><td>stated as the objects' axiom</td></tr>
+<tr><td>J = n·s</td><td>AXIOM</td><td>K1</td><td>the standing-wave axiom</td></tr>
+<tr><td>NEAREST</td><td>AXIOM (registry 2.2)</td><td>K9</td><td>the registry</td></tr>
+<tr><td>The bridge; the clock step</td><td>DERIVED</td><td>3.3, 3.10</td><td>derived from A3.1, A3.2</td></tr>
+<tr><td>"Every jump is met by −d at one T" (COL-9)</td><td>DERIVED here as DT-3, on ISO</td><td>K7</td><td>derived (TC-2 with ISO)</td></tr>
+<tr><td>Special relativity at a place</td><td>IMPORT, reduced</td><td>3.10 (ii), (vii)</td><td>listed for the author</td></tr>
+<tr><td>A4</td><td>IMPORT</td><td>3.10 (vi)</td><td>listed for the author (Document 5's own row)</td></tr>
+<tr><td>The moving work step (M-2)</td><td>UNTRACED for change in time</td><td>3.10 (vi), Theorems A and B′ only</td><td>listed for the author</td></tr>
+<tr><td>REGION-ACTION; the three chance premises</td><td>UNTRACED</td><td>K2, K3</td><td>listed for the author; held by SEC and COL-7</td></tr>
+<tr><td>𝔇; RS</td><td>IMPORT, comparison side</td><td>the premises under test</td><td>never premises here</td></tr>
+</tbody></table></div>
+<p class="note">Unreviewed laws and imports the results rest on: special relativity at a place (IMPORT, reduced), A4 (IMPORT), the moving work step (UNTRACED), REGION-ACTION and the three chance premises (UNTRACED), and the HYPOTHESES H1, HOLD-P, ISO, CONN, SYM, the strict form of CB-T and EXIST-T, each named where used. TC-1, TC-2 and TC-4, and the homes of 3.1, rest on none of them.</p>
+</div>
+
+<div class="blk" id="s7-5"><h3><span class="k">7.5</span>What is owed, and who holds it</h3>
+<p><b>Holder tasks</b> (the doubles left in the candidates; each reads both texts and points the file that is not the home to the home, keeping what the home lacks):</p>
+<ul class="plain owed">
+<li>H1 Ω: the Geometry's S-a is the home; Granularity's K-S.8 points. H2 λ<sub>G</sub>: the Geometry's G-d is the home; Granularity's K-G.5 points, keeping its sentence that general relativity's premise λ<sub>G</sub> = 0 carries the burden where the home lacks it. H3 I against I<sub>s</sub> (S-b, K-S.9). H4 each space's speed over radius or length against the Geometry's two constants per space. H5 a class's spectral cutoff against GRN K-X.13; H6 the time floor on a space against GRN-25. H7 the standing-wave axiom written out at GEO-X-6 and GRN-3: both point to SWA. H8 AN-3 tallied twice in the Geometry; it is held by <code>lib-anchors</code>, and both rows point there. H9 CB-INSIDE's inequality written out in the Collapse's premise table: may a premise table point to its premise's home? Both texts stay until decided. H10 the one unit written out beside references; H11 a row split by two bars (wording). H12 stability, held at COL-22 in the candidates while another default (B15) stands open. H13 M-10, the zero pairing of the photon's outcomes: which quantity it is follows from the Geometry's overlap and the Collapse's pairing, both homes on file.</li>
+</ul>
+<p><b>Definitions and derivations:</b></p>
+<ul class="plain owed">
+<li>D1 the Geometry as one object: done at its holder (c5, frozen; 3.9 (i)).</li>
+<li>D2 how the pairing between two spaces would be decided: held by <code>object-geometry</code> 3.6.</li>
+<li>D3 G<sub>a</sub> on the five spaces, J<sub>a</sub> and T<sub>a</sub> named open: Granularity, through the five space documents.</li>
+<li>D4 the moment: done (DERIVE-T, checked and corrected; 3.10); the Lean of its four cards, frozen, to place.</li>
+<li>D5 a proposal of the Collapse's compact line from II-C's symbols, in the form the author asked of the Geometry's line, to join question A10.</li>
+<li>D6 the stability clause: stable exactly when the chance of a collapse into another admissible state is zero, with the one odds over the options Granularity passes.</li>
+<li>D7 P-TICK2 (its result to <code>object-collapse</code>) and the tick's scale against the pure-time step (to <code>object-granularity</code> 3.5 (v), the tick's size).</li>
+<li>D8 GEO-X-19 and M3-g brought to every arrangement: w<sub>i</sub> = √det h<sub>i</sub> (<code>wf-born-rule</code> C2), h by the integral of f · dr (THEORY_COMMON 2a).</li>
+</ul>
+<p><b>Writing and software:</b> W1 Sections 1, 2, 6 from on-file text: this page. W2 the readme of the system, as working material for this section (the author: "We also might need the equaivalent of a readme.txt file for the metephor."): to write. W3 <code>FIELDS.md</code>, <code>OPERATORS.md</code> and <code>BRIDGE_INDEX.md</code> brought to the v0.6 library and the candidates: to write. W4 stubs where the object files' exports cite SPECIFIC Lean: named in Section 5 here; the exports themselves change at their holders. For Codex: <code>check.py</code> (3.1, 3.2); FE-1's Lean (at <code>object-geometry</code>); the four frozen cards of 3.10 (pure mathematics).</p>
+<p><b>With the author already, not new:</b> B9 (the older Bridge pages of 27 and 28 November: does each become a short page that says it has moved and links to the document that replaces it, or does it stay as published history?); A10 (Granularity's compact line, as 3.2 gives it; D5 adds the Collapse's). Bearing on this document: A9, B7, B10.</p>
+<p><b>Set aside by the author's word:</b> how the Collapse works (1 December 2026); the outcome's form and all that rests on it, keeping on his model included; the decision on the pairing between two spaces (2 December 2026); the 26-dimension Geometry, an earlier version, hints only; the first paper.</p>
+<p class="qa">The author (1 December 2026): "mark anything related to N5 as not solvable until de have fully defined N5" The author (2 December 2026): "1. We'll treat the 26D version as an earlier version which might provide hints."</p>
+</div>
+
+<div class="blk" id="s7-6"><h3><span class="k">7.6</span>Alarms and findings (from DERIVE-T, as its check left them)</h3>
+<p><b>ALARM 1 (a result reads against a hint).</b> The author (25 November 2026): "(3) follows naturally from (1) and (2). If that is correct, then the answer to all three of them is yes." Questions (1) and (2), with A3.1 and A3.4, give that "at once" must name one time (Theorem T1 on HOLD-P; DT-3 for the Collapse's jumps); they do not give which (Theorem T3; DT-5). So the condition of his yes is met for "one named time exists" and not for "that time is the one the frames with no force share". The premises of the result, with labels: Theorem T3 rests on A4 (IMPORT), an identity, a HYPOTHESIS on the potential and H1 (HYPOTHESIS); DT-5 (i) is mathematics; DT-5 (iv) rests on DT-1 (mathematics) and DT-2 (special relativity at a place, IMPORT reduced). His later word names the free observers' shared time and stands as the hint; the observation of 3.10 (viii) (f) decides. "The free observers' shared time" names one family only once the family is named. His words keep their meaning; no reading is chosen for him; the result keeps its premises.</p>
+<p class="qa">The author (5 December 2026): "1. Yes, because it seems like this is what I previously said."</p>
+<p><b>ALARM 2 (a premise that needs a body or observer held at rest).</b> Two places on file name the moment by something at rest: the older at-once work, which takes its quantities at the time of the frame in which one of the bodies is still (UNTRACED), and a session note that names the moments by the far observer at rest with the closed system's momentum, which no conservation statement carries. The derivation uses neither: T<sub>C</sub> is fixed by the pairing, TC-1 to TC-4 name no body or observer at rest, and every family's readings convert by the integral of f · dr and γ.</p>
+<p class="qa">The author (28 November 2026): "We can just show that the point is moot and that neither the math or physics require a body or frame at rest."</p>
+<p><b>Findings.</b> F-1: the session log limited the difference between the free family's time and the platforms' time to a region named by L; their moments tilt against each other at every place where the integral of f · dr from infinite distance is not zero, and only there; no place is singled out, and there is no difference between inside and outside L. F-2: the specification's "dτ = f dT at each place" is wider than the reading the author answered: a class with N − 1 free offsets that contains it. F-3: the family that falls along the force from rest at infinite distance has a shared time only where |∇F| is the same along every clock surface; for N bodies of any form that time is, in general, not defined.</p>
+</div>
+
+<div class="blk" id="s7-7"><h3><span class="k">7.7</span>What changed from the older forms</h3>
+<ul class="plain">
+<li><b>Carried word for word (approved):</b> the compact line and its "+" sentence; the table of dimensions with its columns and its last row (3.2).</li>
+<li><b>Listed for the author, not changed:</b> the last row's first cell of the approved table, which the word list reads as a retired word; it tallies dimensions, not an amount of energy.</li>
+<li><b>Rebuilt:</b> Sections 2 to 6 from the specification's 3.1 to 3.4, and 3.10 from the derivation.</li>
+<li><b>Retired from the page:</b> the lists "Given to two objects or to none" (closed); the one-body forms of the Geometry's lines 0.9 and 0.10 and the rows M3-f and M-3 as framework statements (one body: SPECIFIC; a region named by L appears nowhere, and there is no difference between inside and outside L); <code>Roll</code> as physics (RC-6); frames and rulers said to be held at a place (an observer on a platform instead); the retired word for an amount of energy (Lean names keep theirs).</li>
+<li><b>The Lean against the gate:</b> as Section 5; also <code>dice_keeps_on_whole</code> GENERAL, <code>held_volume_factor</code> an INSTANCE of C2, the headline <code>odds_greater_in_curved_space</code> SPECIFIC.</li>
+<li><b>Since the specification was written:</b> D4 is done (3.10), and its four cards are frozen with this document as holder, so "Proves here" is no longer empty; c5 <code>Geometry</code> (3.9 (i)) and the definitions of an option and of <code>passes</code> (3.9 (v), (vii)) are frozen at their holders.</li>
+</ul>
+</div>
+
+<div class="blk" id="s7-8"><h3><span class="k">7.8</span>For the author</h3>
+<p>Told, not asked. (1) The two alarms of 7.6, with their premises. (2) Nine Lean statements are frozen with this document as their holder, all general; three are general counterexamples: <code>compensation_apart_without_iso</code> (without ISO, a jump and its compensation can sit at two moments of a time that keeps the account), <code>offsets_free_between_unreached_groups</code> (without CONN, the moments between groups are free), <code>swapped_pairs_not_enough</code> (at three or more sites, swapped pairs alone do not decide one moment). (3) The first cell of the last row of the approved table of dimensions is kept as you approved it, and listed (7.7). (4) The questions B9 and A10 are already with you; nothing new is asked.</p>
+</div>
+</section>
+
+<section id="appxA">
+<h2 class="art-h"><span class="sn">A</span>Objections, each with the place that answers it</h2>
+<p class="art-lb">Every reviewer gets this list. An objection is answered by the general statement that covers it, never by a proof of its own case.</p>
+<ol class="steps">
+<li>"Holding the odds means the Collapse holds how it works." 3.1 and K4: the odds are a quantity with one home; which option is drawn stays out of scope (registry 2.1), and no statement here says how.</li>
+<li>"One home per item hides disagreements between the files." 3.1: a home changes no result, label or state; the doubles that remain are listed (H1 to H13, 7.5), and the title says "every item tabled", not "every item".</li>
+<li>"Without a product of spaces there is no one object." 3.3 item 6 and 3.9 (i): c5 gathers every space into one object without a product, a shared metric or a coupling; K5: per-dimension, per-space and joint maps reach the same candidates.</li>
+<li>"Without fields, gravity cannot act between bodies." 3.8 and E1: gravity acts through the clocks and rulers of M3,1 (the Geometry) and the offset of the odds' centre (the Collapse); every change acts at once (A3.4).</li>
+<li>"Keeping the totals is assumed." K6 and the note of 3.7: keeping follows from A3 as axiom, and the other premises of the Collapse do not give it (<code>mixed_every_whole_outcome_changes</code>, a general counterexample).</li>
+<li>"The odds are the textbook postulate of the squared wave, taken as given." K3: the odds are shares of physical volume on REGION-ACTION and the three chance premises, each named UNTRACED; nothing here postulates the squared wave.</li>
+<li>"At once at separated places has no observer-free meaning, so the moment cannot be defined." 3.10 (iii), (iv): the pairing is a relation between events, the same for every observer; 3.10 (viii) measures it free of every synchronization (on ISO, as 3.10 (iii) says).</li>
+<li>"The moment is a privileged frame, or needs a body or frame held at rest." 3.10 (iv), (v) and ALARM 2 (7.6): the moment is fixed by the pairing; nothing is held at rest; which family's moments match it is an observation.</li>
+<li>"dτ = f dT defines the moment." 3.10 (i): it fixes rates, not offsets.</li>
+<li>"Conservation of momentum picks the frame of the calculation and its moments." 3.10 (v) and ALARM 2: one far observer reads zero momentum; that names an observer, not the moments.</li>
+<li>"Document 5 holds for two bodies only." 3.10 (vi): every number of parts; the two-body Lean is SPECIFIC and named only with its stub (Section 5).</li>
+<li>"Document 5 assumes one flat space and one clock; at N clock rates it fails." 3.10 (vi): Theorem B holds with the clock term, under the premise under test itself; Theorems B′ and A are stated exactly, with what is not yet understood (NU-5).</li>
+<li>"The swapped-site comparison depends on synchronizing the clocks." 3.10 (viii) (b): the sums are free of every offset; (e): the one-site lead needs no synchronization.</li>
+<li>"A zero swapped-pair sum shows one moment for every site." 3.10 (viii) (a′): not at three or more sites; the triangle test does.</li>
+<li>"The free observers' time differs from the platforms' time only near one special radius." 3.10 (ii) and F-1: their moments tilt against each other at every place where the integral of f · dr from infinite distance is not zero, and only there.</li>
+<li>"Special relativity, used at a place, proves that no moment across places has a meaning." E4, bridge (1): the local tilt is kept; the step from it to "no moment across places has a meaning" is RS, which 3.10 (iii), (iv) and Theorem T1 bound.</li>
+<li>"Where nothing changes the two descriptions agree, so general relativity's premise is confirmed." 3.10 (v): there nothing singles out a moment in either description; agreement is never a result.</li>
+<li>"A registration by light at one detector shows that the change itself waits for the light." 3.10 (vii): what is registered comes with the light; the deciding datum is the onset at a separated site against the light from the same change, read on one clock (3.10 (viii) (e)).</li>
+<li>"The hint (the free observers' time) is the derived moment." ALARM 1: the mathematics derives that one time is named; the name stays a hint until 3.10 (viii) (f) is observed.</li>
+<li>"The gravitational waves and the gamma rays of GW170817 were registered together, so changes are not at once." 3.10 (vii): what an instrument registers comes with the light from the source; the deciding datum is an onset at a separated site clocked against the light from the same change, which that observation does not clock; the onset's size is NU-6.</li>
+<li>"RS follows from special relativity's two postulates, so E4 fights a straw figure." E4 states RS in the form general relativity uses it (every assignment equally valid, no observation singles one out); the extension bears on exactly that premise.</li>
+<li>"The pairing is X-20, which is NOT FIXED, so the moment rests on nothing." Section 6: the pairing ∼ is defined from COL-9 and is not X-20; CONN is a HYPOTHESIS, and what holds without it is proved (3.10 (iv)).</li>
+<li>"An onset before the light reverses cause and effect for some observers." 3.10 (iv), (vii): the pair of events is the same for every observer and its order is read on T<sub>C</sub>'s moments; that each family's own moments order separated events differently is the premise under test (E4), not a step here.</li>
+<li>"Each clock in motion has the rate f/γ, so the time is T<sub>A</sub> and the offsets are fixed." 3.10 (i): f/γ is the rate against the platform clocks passed, in the platforms' own moments; it names one member of the class, not the Collapse's moments.</li>
+</ol>
+</section>
+
+<section id="appxB">
+<h2 class="art-h"><span class="sn">B</span>What is shown, and what is not yet shown</h2>
+<h3>Shown, with the carrier</h3>
+<ul class="plain">
+<li>Every item tabled has one home, and the division is the author's (3.1; the table of homes and its check).</li>
+<li>The approved compact line and its table, word for word (3.2).</li>
+<li>K1: a wave exists exactly when its turn is whole (<code>wave_exists_iff_wholeTurn</code>, <code>wholeTurn_iff</code>, public).</li>
+<li>K2: a rejected option has odds zero; positive odds exactly for passing, occupied options; the passing odds add to one (ROOT-L; on the three chance premises).</li>
+<li>K3: one odds, the share of physical volume over the passing options, exactly when REGION-ACTION holds; it rises with the local factor (ROOT-L and public; on REGION-ACTION).</li>
+<li>K4: the offset of the odds' centre as a covariance over a mean (ROOT-L).</li>
+<li>K5: each dimension and each space changes on its own; every map reaches exactly the candidates (ROOT-L).</li>
+<li>K6: every roll that occurs keeps every conserved total, from A3 (ROOT-L, on <code>Roll</code>); keeping does not follow without the axiom (a general counterexample).</li>
+<li>K7 and 3.10: the account is kept in a time exactly when the jumps at each moment add to zero (TC-2); on ISO a jump and its compensation share a moment of every such time, and on ISO and CONN the time is unique up to relabeling (TC-3); a rate fixes no offset (TC-1); the onset lags decide, free of every synchronization, and three sites are the least at which swapped pairs do not (TC-4); Document 5's theorems at N clock rates as 3.10 (vi) states them. All frozen; proved in the derivation's scratch.</li>
+<li>K8: phase turning keeps every mode's share and every modal total, for finitely many modes (ROOT-L).</li>
+<li>K9: the minimum step and its pure-time case (public; ROOT-L), on their UNTRACED premises.</li>
+</ul>
+<h3>Not yet shown</h3>
+<ul class="plain">
+<li>The offset as the force for every wave (F-2), and the step from an offset to an acceleration.</li>
+<li>K8 for an infinite sum of modes (FE-1), and whether a wave is a finite sum (GRN-U).</li>
+<li>K10: what the Collapse at T sets at t + 1 (<code>momentum</code> M-1 to M-6).</li>
+<li>REGION-ACTION, the three chance premises, P-AA-ISO, P-WAVE-KEPT, SEPARATE, COLLAPSE-FORM, CB-INSIDE, MS A3 and A4: each UNTRACED.</li>
+<li>The admission on five internal spaces; the pairing between two spaces; the overlap's data; the link from the Forms to the whole values.</li>
+<li>NU-1 to NU-9 and CONN in general (7.2): in particular whose clocks show the moment, which the onset observations decide; none is made.</li>
+<li>The outcome's form (N5), set aside by the author's word.</li>
+</ul>
+</section>
+
+<section id="appxC">
+<h2 class="art-h"><span class="sn">C</span>The function cards in full</h2>
+<p class="art-lb">The Lean text of this document's four cards, as frozen in <a href="../../freeze_cores/Round3_TimeCore.lean">Round3_TimeCore.lean</a> (each statement filled in by the build program from that file, character for character; the hash from <code>plan/FROZEN.json</code>, the hash a returned proof is checked against). Their proofs: <a href="derive/scripts_T/DeriveT.lean">DeriveT.lean</a>.</p>
+<div class="card" id="lean-account"><h3><code>DeriveT.account</code> (definition)</h3>
+<pre class="src"><code>noncomputable def account {ι V : Type*} [AddCommGroup V] (J : Finset ι) (d : ι → V) (m : ι → ℝ)
+    (s : ℝ) : V :=
+  ∑ i ∈ J.filter (fun i =&gt; m i ≤ s), d i</code></pre></div>
+<div class="card" id="lean-tc1"><h3>TC-1 · <code>DeriveT.rate_fixes_no_offset</code></h3>
+<p class="cp">sha256 960aac3c7ccb25dae95b1a7ad7393bc60e525b39eba28fb14d1ad4f659c4b25e</p>
+<pre class="src"><code>theorem rate_fixes_no_offset {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (T : ℝ → E → ℝ) (k : E → ℝ) :
+    (∀ (x : E) (s r : ℝ), HasDerivAt (fun t =&gt; T t x) r s ↔
+      HasDerivAt (fun t =&gt; T t x + k x) r s) ∧
+    (∀ (y : ℝ → E) (s r q τ' : ℝ), HasDerivAt (fun t =&gt; T t (y t)) r s →
+      HasDerivAt (fun t =&gt; k (y t)) q s →
+      HasDerivAt (fun t =&gt; T t (y t) + k (y t)) (r + q) s ∧
+      (τ' ≠ 0 → r ≠ 0 → r + q ≠ 0 → (τ' / r = τ' / (r + q) ↔ q = 0)))</code></pre></div>
+<div class="card" id="lean-tc2"><h3>TC-2 · <code>DeriveT.account_kept_iff_each_moment_balances</code></h3>
+<p class="cp">sha256 b5519c081334228b6cc11833447c013042bdefcced22a7eea89983f48fd2cece</p>
+<pre class="src"><code>theorem account_kept_iff_each_moment_balances {ι V : Type*} [AddCommGroup V] (J : Finset ι)
+    (d : ι → V) (m : ι → ℝ) :
+    (∀ s s' : ℝ, account J d m s = account J d m s') ↔
+      ∀ s : ℝ, ∑ i ∈ J.filter (fun i =&gt; m i = s), d i = 0</code></pre></div>
+<div class="card" id="lean-tc2c"><h3>TC-2's companion · <code>CheckDeriveT.compensation_apart_without_iso</code> (a general counterexample)</h3>
+<p class="cp">sha256 6974a19f841f23bcbaddc2f7738493489f9b8e1e7453d592db6ec7eda327f62f</p>
+<pre class="src"><code>theorem compensation_apart_without_iso {ι V : Type*} [DecidableEq ι] [AddCommGroup V]
+    (i₁ i₂ i₃ i₄ : ι) (h12 : i₁ ≠ i₂) (h13 : i₁ ≠ i₃) (h14 : i₁ ≠ i₄) (h23 : i₂ ≠ i₃)
+    (h24 : i₂ ≠ i₄) (h34 : i₃ ≠ i₄) (d : V) (s s' : ℝ) (hss : s ≠ s') :
+    (∀ t t' : ℝ, account ({i₁, i₂, i₃, i₄} : Finset ι)
+        (fun i =&gt; if i = i₁ ∨ i = i₃ then d else -d)
+        (fun i =&gt; if i = i₁ ∨ i = i₄ then s else s') t =
+      account ({i₁, i₂, i₃, i₄} : Finset ι)
+        (fun i =&gt; if i = i₁ ∨ i = i₃ then d else -d)
+        (fun i =&gt; if i = i₁ ∨ i = i₄ then s else s') t') ∧
+    (fun i =&gt; if i = i₁ ∨ i = i₄ then s else s') i₁ ≠
+      (fun i =&gt; if i = i₁ ∨ i = i₄ then s else s') i₂</code></pre></div>
+<div class="card" id="lean-tc3"><h3>TC-3 · <code>DeriveT.moments_fixed_by_pairing</code></h3>
+<p class="cp">sha256 af681129142efd4e0dc50c98dca54f222c2276b2e01e956097ef82216f36951f</p>
+<pre class="src"><code>theorem moments_fixed_by_pairing {𝔈 ι : Type*} (part : 𝔈 → ι) (R : Setoid 𝔈) (T T' : 𝔈 → ℝ)
+    (hT : ∀ e e', R e e' → T e = T e') (hT' : ∀ e e', R e e' → T' e = T' e')
+    (hinj : ∀ e e', part e = part e' → T e = T e' → e = e')
+    (hinj' : ∀ e e', part e = part e' → T' e = T' e' → e = e')
+    (hconn : ∀ (e : 𝔈) (b : ι), ∃ e', part e' = b ∧ R e e') :
+    (∀ e e', T e = T e' ↔ T' e = T' e') ∧ ∃ φ : ℝ → ℝ, ∀ e, T' e = φ (T e)</code></pre></div>
+<div class="card" id="lean-tc3a"><h3>TC-3's companion · <code>CheckDeriveT.moments_agree_where_pairing_reaches</code></h3>
+<p class="cp">sha256 1806168846090d3ba334dd1a0dde019b052fca372fb0b3919747c3a9db1ee03d</p>
+<pre class="src"><code>theorem moments_agree_where_pairing_reaches {𝔈 ι : Type*} (part : 𝔈 → ι) (R : Setoid 𝔈)
+    (T T' : 𝔈 → ℝ)
+    (hT : ∀ e e', R e e' → T e = T e') (hT' : ∀ e e', R e e' → T' e = T' e')
+    (hinj : ∀ e e', part e = part e' → T e = T e' → e = e')
+    (hinj' : ∀ e e', part e = part e' → T' e = T' e' → e = e')
+    (e e' : 𝔈) (hreach : ∃ e'', part e'' = part e' ∧ R e e'') :
+    T e = T e' ↔ T' e = T' e'</code></pre></div>
+<div class="card" id="lean-tc3b"><h3>TC-3's companion · <code>CheckDeriveT.offsets_free_between_unreached_groups</code> (a general counterexample)</h3>
+<p class="cp">sha256 8e61452db47df394d8dac1299723f1dbd4c06c5fea9db67a853ce9decc66986c</p>
+<pre class="src"><code>theorem offsets_free_between_unreached_groups {𝔈 ι κ : Type*} (part : 𝔈 → ι) (g : ι → κ)
+    (R : Setoid 𝔈) (T : 𝔈 → ℝ)
+    (hR : ∀ e e', R e e' → g (part e) = g (part e'))
+    (hT : ∀ e e', R e e' → T e = T e')
+    (hinj : ∀ e e', part e = part e' → T e = T e' → e = e')
+    (c : κ → ℝ) :
+    (∀ e e', R e e' → T e + c (g (part e)) = T e' + c (g (part e'))) ∧
+    (∀ e e', part e = part e' → T e + c (g (part e)) = T e' + c (g (part e')) → e = e') ∧
+    (∀ e e', T e = T e' → c (g (part e)) ≠ c (g (part e')) →
+      T e + c (g (part e)) ≠ T e' + c (g (part e')))</code></pre></div>
+<div class="card" id="lean-tc4"><h3>TC-4 · <code>DeriveT.onset_lags_decide</code></h3>
+<p class="cp">sha256 a67da0f76ac78bb27a6313d4a1d0b2369ff1f66b60d6556434b05b4af67c1e4f</p>
+<pre class="src"><code>theorem onset_lags_decide {ι : Type*} (m : ι → ι → ℝ) :
+    ((∃ φ : ι → ℝ, ∀ i j, m i j = φ j - φ i) ↔ ∀ i j k, m i j + m j k = m i k) ∧
+    (∀ c : ι → ℝ, (∃ φ : ι → ℝ, ∀ i j, m i j = φ j - φ i) ↔
+      ∃ φ : ι → ℝ, ∀ i j, m i j + c j - c i = φ j - φ i) ∧
+    (∀ a b : ι → ι → ℝ, ∀ k c : ι → ℝ, (∀ i j, b i j + k j = a i j + k i) →
+      ∀ i j, (b i j + c j) - (a i j + c i) = (c j - k j) - (c i - k i)) ∧
+    (∀ a b D : ι → ι → ℝ, ∀ c : ι → ℝ,
+      (∀ i j, m i j = (b i j + c j) - (a i j + c i)) →
+      (∀ i j, D i j ≤ b i j - a i j) →
+      (∃ i j, 0 &lt; D i j + D j i) → ¬ ∃ φ : ι → ℝ, ∀ i j, m i j = φ j - φ i) ∧
+    (∀ a b L : ι → ι → ℝ, ∀ k : ι → ℝ, (∀ i j, b i j + k j = a i j + k i) →
+      (∀ i j, a i j + L i j - b i j = L i j + k j - k i) ∧
+      ∀ i j, (a i j + L i j - b i j) + (a j i + L j i - b j i) = L i j + L j i)</code></pre></div>
+<div class="card" id="lean-tc4a"><h3>TC-4 · <code>DeriveT.swapped_pairs_not_enough</code> (a general counterexample)</h3>
+<p class="cp">sha256 b157258df154f2018bac1e2b06704e7896b07d332aae9bf0b55006ffe1715b40</p>
+<pre class="src"><code>theorem swapped_pairs_not_enough {ι : Type*} [DecidableEq ι] (i₁ i₂ i₃ : ι)
+    (h12 : i₁ ≠ i₂) (h23 : i₂ ≠ i₃) (h13 : i₁ ≠ i₃) :
+    ∃ m : ι → ι → ℝ, (∀ i j, m i j + m j i = 0) ∧ ¬ ∃ φ : ι → ℝ, ∀ i j, m i j = φ j - φ i</code></pre></div>
+<div class="card" id="lean-tc4b"><h3>TC-4's companion · <code>CheckDeriveT.swapped_pairs_enough_at_most_two_sites</code></h3>
+<p class="cp">sha256 83c733a0c115d90a2ff8ed7dc35d0723dfdfe1fbb0dbbb82db910b840080f97c</p>
+<pre class="src"><code>theorem swapped_pairs_enough_at_most_two_sites {ι : Type*} (m : ι → ι → ℝ)
+    (htwo : ∀ i j k : ι, i = j ∨ j = k ∨ i = k)
+    (hswap : ∀ i j, m i j + m j i = 0) :
+    ∃ φ : ι → ℝ, ∀ i j, m i j = φ j - φ i</code></pre></div>
+</section>
+
+<footer>
+<p>Working page of the index repository, built 6 December 2026 (build wave 2) from <a href="SPEC.md">its specification</a>, <a href="derive/DERIVE-T.md">DERIVE-T</a> with <a href="reviews/CHECK-DERIVE-T.md">its independent check</a>, the frozen statements of <a href="../../freeze_cores/Round3_TimeCore.lean">Round3_TimeCore.lean</a>, and the holders' files named at each point. It derives nothing new. The build's report: <a href="reviews/BUILD-objects-framework_HANDBACK.md">BUILD-objects-framework_HANDBACK.md</a>; the proofs it waits on: <a href="OPEN_PROOFS.json">OPEN_PROOFS.json</a>.</p>
+</footer>
+</main>
+</body>
+</html>

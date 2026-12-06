@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velocity</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-bar{fill:var(--plane-line);opacity:.75}
+.sv-odds{fill:none;stroke:var(--accent);stroke-width:1.6}
+.sv-curve{fill:none;stroke:var(--accent);stroke-width:2.2}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-b{font-weight:700}
+.sv-c0{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 4}
+.sv-c1{stroke:var(--accent);stroke-width:2}
+.sv-arrow{stroke:var(--minus);stroke-width:2.4}
+.sv-head{fill:var(--minus)}
+.sv-contour{fill:none;stroke:var(--plane-line);stroke-width:1.1}
+.sv-body{fill:var(--ink2)}
+.sv-wave{fill:var(--accent);opacity:.16}
+.sv-wave-c{fill:var(--ink2)}
+.sv-dot{fill:var(--minus)}
+.sv-bell{fill:none;stroke:var(--accent);stroke-width:2}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box2.sv-open{fill:var(--open-bg);stroke:var(--open);stroke-dasharray:6 4}
+.sv-box3{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-link.sv-dash{stroke:var(--open);stroke-dasharray:6 5}
+.sv-hist{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.sv-hist.sv-new{stroke:var(--accent);stroke-width:2.4}
+.sv-hist.sv-gone{stroke:var(--minus);stroke-width:1.4;stroke-dasharray:4 4;opacity:.75}
+.sv-zone{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;stroke-dasharray:6 4}
+.sv-flash{fill:var(--accent);opacity:0}
+.sv-dial{fill:none;stroke:var(--plane-line);stroke-width:10;stroke-linecap:round}
+.sv-needle{stroke:var(--minus);stroke-width:3;stroke-linecap:round}
+.sv-im{fill:none;stroke:var(--open);stroke-width:2.2;stroke-dasharray:7 5}
+@keyframes cvflash{0%,30%{opacity:0}40%{opacity:.55}70%{opacity:.25}100%{opacity:0}}
+@keyframes cvswap{0%,35%{opacity:.18}55%,100%{opacity:1}}
+@keyframes cvshow{0%,35%{opacity:1}55%,100%{opacity:0}}
+@keyframes cvneedle{0%{transform:rotate(-80deg)}50%{transform:rotate(78deg)}100%{transform:rotate(-80deg)}}
+.cv-flash{animation:cvflash 4s ease-in-out infinite}
+.cv-old{animation:cvswap 6s ease-in-out infinite alternate}
+.cv-newh{animation:cvshow 6s ease-in-out infinite alternate}
+.cv-needle{transform-box:view-box;transform-origin:220px 190px;animation:cvneedle 7s ease-in-out infinite}
+.thought{background:var(--surface);border:2px dashed var(--open);border-radius:6px;padding:12px 18px;margin:14px 0}
+.thought .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:31%}
+#s5-table th:nth-child(3){width:24%}
+#s5-table th:nth-child(4){width:20%}
+#s5-table code{font-size:12px}
+.quote{font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<section id="s7">
+<h2>7 · Everything else</h2>
+
+<h3 id="s7-1">7.1 The derivation in outline, with its carriers</h3>
+<ol>
+<li>The event acts on whole histories at one event time (COL-11; <code>Event</code>, <code>shiftHistory</code>; registry entry 2.3), inside 𝒟<sub>P</sub> (<code>object-collapse</code> 3.7). DEFINITION.</li>
+<li>Velocity is the derivative in t of a body's centre along a history (3.2). DEFINITION; the carried velocity is the drawn history's own (momentum's DERIVE-MOM 3.5 (d)).</li>
+<li>Granularity's filter and the renormalised odds move the mean of every quantity of the history by −k(Q<sub>R</sub> − Q<sub>0</sub>); with Q = v<sub>a</sub>(·, t), 3.3 (momentum's M-2 and M-5 cores, verified; DERIVE-MOM 3.2 and 3.5, checked by CHECK-MOM).</li>
+<li>From one collapse to the next: the telescoping identity and, with CENTRED, the expected change per event; the constraint −a as the target (3.4; a1, DT-16; to derive).</li>
+<li>The unit C and the speed ceiling on SR-1 (3.5; SpeedUnit and SR-1, public, no independent review).</li>
+<li>The readings of observers in any motion and between places (3.6; <code>moving_observer_reads</code>, the bridge).</li>
+<li>The passage of Z, called from Document 11 (3.7; reviewed REV-14, REV-15).</li>
+</ol>
+
+<h3 id="s7-2">7.2 Common specific cases, each solved by the general result</h3>
+<p>The author (3 December 2026): “We can create a list of common, specific cases.” Each case below gets no proof of its own.</p>
+<ul class="plain">
+<li><b>A free body between collapses:</b> its drawn history goes on with its own velocity (3.2); whether its expected centre of energy moves uniformly between events is momentum's 3.5 (e), not yet understood.</li>
+<li><b>A body let go on a platform:</b> it accelerates (OBSERVED); 3.4 (iii) states the condition on the odds that would give Document 6's −a.</li>
+<li><b>Bodies whose odds overlap:</b> each body's expected velocity moves by −k(v<sub>R</sub> − v̄) at every moment of the event (3.3).</li>
+<li><b>A body from rest at one place to another:</b> |v<sub>Q</sub>|² = C²(1 − Γ⁻²), below C for every finite W (3.5, the instance of the bridge).</li>
+<li><b>An observer in motion:</b> its clock rate is f/γ, its readings γ times the platform's (3.6).</li>
+<li><b>A body through Z:</b> its energy in A's units is the same through Z on HC and HP; its momentum against A's scales past Z is imaginary, and real in the free observers' account (3.7).</li>
+<li><b>Light:</b> every observer on the way reads a quantum at the sender's own reading times f(sender)/f(own), and the factors of the links multiply (the derivation of each observer's own boundary, OWN_BOUNDARY, item 6); that light moves at C is not derived here (3.5).</li>
+</ul>
+
+<h3 id="s7-3">7.3 The author's example of 13 November</h3>
+<div class="thought">
+<p class="lab">THOUGHT EXPERIMENT: the roadmap (not load bearing)</p>
+<p>The author's worked history of 13 November 2026, quoted with both its numbers and its sentence. Before the collapse, three moments of one body's history, (0,0,−1,−1), (0,0,0,0), (0,0,1,1) (two distance coordinates, then the third and the time); after it, (0,0,−.56,−1), (0,0,0.5,0), (0,0,0.52,1): moves of +0.44, +0.5 and −0.48 at the three moments. The author (13 November 2026): “Also, not that the collapse at t=0 effected all collapses in the past and future. I deliberately didn't move all +.5. The collapse happens at once and if it moved t=0 by 0.5 it would probably move everything in the past and future  by something close to 0.5.” And: “You can do the exact calculations, but I think you can understand my logic.”</p>
+<p>Its steps point to the general statements: the collapse at one time acts on every moment (3.1); the drawn history goes on (3.2); the move differs from moment to moment, so the carried velocity changes by the move's rate (3.4 (i)). The numbers and the sentence read differently (unequal moves; “something close to 0.5”), and an earlier yes of the author's to an equal rigid move is kept beside them: neither is chosen. Nothing in 3.1 to 3.7 uses what is particular to this example. It is taken with the toy calculations (gate report, 7.11) and listed for the author.</p>
+</div>
+
+<h3 id="s7-4">7.4 Worked examples</h3>
+<p>None. The author (3 December 2026): “My expectation is we will ONLY include specific toy calculations of worked examples once the thoery is completed.”</p>
+
+<h3 id="s7-5">7.5 What is not yet understood</h3>
+<ol>
+<li id="nyu-1">Which histories are options at an event, and their odds before it (the Collapse object's M-12, NOT FIXED; COL-17, prose only); CENTRED is a formal reading. Holder: a1.</li>
+<li id="nyu-2">Between events: whether the expected centre of energy moves uniformly (momentum's 3.5 (e)), and the wave in M3,1 between collapses (the missing-items list, a27; B24 is on file for one free body). Holder: <code>momentum</code> and <code>object-geometry</code>.</li>
+<li id="nyu-3">Whose time t is across separated bodies (COL-10, MISSING; TM-3, NOT FIXED); the observation named on file: clocked onsets at separated sites. Holder: <code>object-collapse</code>.</li>
+<li id="nyu-4">The least length per least time step on each internal space, and its ratio (the older Units page). Held by <code>units-distance-velocity</code> a3; <code>collapse-minimum-step</code> is to cite it.</li>
+<li id="nyu-5">The spatial phase bound |k<sub>j</sub>| ≤ ω<sub>j</sub>/C, which a causal boundary alone does not give (Minimum-Collapse-Step 6.3), and the tie of <code>readInside_motion</code> to the boundary's definition, which now exists (Document 10). Holder: <code>collapse-minimum-step</code>.</li>
+<li id="nyu-6">That light moves at C: SR-1 derives the one speed that composition keeps (SR-L17), not that light moves at it.</li>
+<li id="nyu-7">The step from one collapse to the next to an acceleration (3.4 (iii); the Collapse object's M-6; <code>force-gravity-overlap</code>'s F-4). Holder: a1 with DT-16.</li>
+</ol>
+
+<h3 id="s7-6">7.6 The premise table</h3>
+<table><tr><th>Premise</th><th>Label</th><th>Where used</th><th>Granularity or the Collapse</th></tr>
+<tr><td>The Collapse happens at all times and carries motion to the next moment (registry entry 2.3)</td><td>registry (just is)</td><td>3.1, 3.2</td><td>the Collapse itself</td></tr>
+<tr><td>ALL-TIMES, HIST-OPTIONS: the event's options are whole histories, the filter acts on them</td><td>HINT; formal reading UNTRACED</td><td>3.1 to 3.4</td><td>the Collapse (its options are Granularity's, GRN-OPT)</td></tr>
+<tr><td>PAP1-21: the accepted output is a centre shift</td><td>UNTRACED</td><td>3.1</td><td>the Collapse</td></tr>
+<tr><td>𝒟<sub>P</sub>, the domain</td><td>DEFINITION; edge d2</td><td>3.1</td><td>the Collapse (COL-3), with the Geometry's f · dr</td></tr>
+<tr><td>FILTER-ODDS-G: P<sub>1</sub> = P<sub>0</sub>g/ΣP<sub>0</sub>g on history options, any pass share</td><td>UNTRACED</td><td>3.3, 3.4</td><td>Granularity (the pass share) and the Collapse (the odds)</td></tr>
+<tr><td>REGION-ACTION and the three chance premises, under the filtered odds on file</td><td>UNTRACED</td><td>3.3 (through FILTER-ODDS)</td><td>the Collapse's odds, with the Geometry's volume</td></tr>
+<tr><td>ODDS-ANY</td><td>the class</td><td>3.3</td><td>the Collapse's odds (any member)</td></tr>
+<tr><td>CENTRED</td><td>HINT; formal reading UNTRACED</td><td>3.4 (ii)</td><td>the Collapse (what it sets for the next event, M-12)</td></tr>
+<tr><td>ONE-T</td><td>HYPOTHESIS</td><td>3.2 to 3.4</td><td>the Collapse (the at-once moment, COL-10 with TM-3)</td></tr>
+<tr><td>HIST-DIFF: histories differentiable in t</td><td>HYPOTHESIS (mathematics)</td><td>3.2 to 3.4</td><td>Granularity bears on it: every quantity is resolved only to the grain, and the steps of the Collapse have a least length (registry entry 2.2); whether a velocity is a derivative or a ratio over the least step is not on file</td></tr>
+<tr><td>A3.2: a reading belongs to the observer who makes it</td><td>axiom</td><td>3.2, 3.6</td><td>neither (the Geometry's clock rate)</td></tr>
+<tr><td>A3-M: Π = Σ𝓔v/C²</td><td>UNTRACED (gap D-2)</td><td>3.2 (instance), SR-1</td><td>momentum is derived from the Collapse and Granularity (<code>momentum</code>); this definition is not yet traced to them</td></tr>
+<tr><td>SR-1's A3-E, A3-P at one place</td><td>axiom A3</td><td>3.5</td><td>the Collapse obeys conservation (registry entry 2.1)</td></tr>
+<tr><td>The anchor: every uniformly moving frame is valid</td><td>HINT; split UNTRACED</td><td>3.5</td><td>not on file</td></tr>
+<tr><td>S-H, S-I</td><td>unconfirmed readings of registry entry 1.0</td><td>3.5</td><td>the Geometry (M3,1)</td></tr>
+<tr><td>REG; O-MERGE, O-MOTION</td><td>regularity; OBSERVED</td><td>3.5</td><td>observations</td></tr>
+<tr><td>κ = 1/C²: C the unit of every speed</td><td>registry entry 3.2 (just is)</td><td>3.5</td><td>an anchor</td></tr>
+<tr><td>Special relativity at a place inside <code>moving_observer_reads</code> and in BRIDGE_PROOF C1</td><td>IMPORT CS-P11, reduced by SR-1</td><td>3.6; the instances of 3.5</td><td>not on file</td></tr>
+<tr><td>The work step</td><td>DERIVED from A3.1, A3.2 (every part still); at every moment STUB-AT-ONCE</td><td>3.5, 3.6 (instances)</td><td>the Geometry's f · dr</td></tr>
+<tr><td>The reading of the bridge's rulers</td><td>premise 4 (HINT) or own units (DEFINITION)</td><td>3.6</td><td>the Geometry</td></tr>
+<tr><td>HC, HP, HZ</td><td>HYPOTHESIS (NU-8)</td><td>3.7</td><td>not on file</td></tr>
+<tr><td>A3.4: momentum the same at every moment; every change at once</td><td>axiom</td><td>3.7 (T3.1)</td><td>the Collapse (it acts at once; Document 5)</td></tr>
+<tr><td>A body let go on a platform accelerates</td><td>OBSERVED</td><td>3.4 (iii)</td><td>the observation that constrains the Collapse's odds</td></tr>
+<tr><td>Which history is drawn</td><td>out of scope (registry entry 2.1)</td><td>never</td><td>the Collapse's own workings</td></tr>
+</table>
+
+<h3 id="s7-7">7.7 The law list</h3>
+<table><tr><th>Law</th><th>Label</th><th>What rests on it here</th><th>Verdict</th></tr>
+<tr><td>FILTER-ODDS-G</td><td>UNTRACED</td><td>3.3, 3.4</td><td>a named hypothesis of every statement that uses it; for the author's list</td></tr>
+<tr><td>HIST-OPTIONS' formal reading (ALL-TIMES); CENTRED; PAP1-21; A3-M</td><td>UNTRACED</td><td>3.1 to 3.4; SR-1</td><td>named hypotheses; for the author's list</td></tr>
+<tr><td>ONE-T, HIST-DIFF</td><td>HYPOTHESIS</td><td>3.2 to 3.4</td><td>named where used</td></tr>
+<tr><td>The anchor of SR-1; S-H, S-I</td><td>HINT (its split UNTRACED); unconfirmed readings</td><td>3.5</td><td>named premises of SR-1</td></tr>
+<tr><td>IP3 (the imported clock) and Hq = E</td><td>IMPORT; UNTRACED</td><td>nothing: retired from 3.5 by SR-1</td><td>retired here</td></tr>
+<tr><td>CS-P11, special relativity at a place</td><td>IMPORT, reduced</td><td>3.6 (inside <code>moving_observer_reads</code>); the instances of 3.5</td><td>a2 says whether SR-L8 and SR-L9 replace it</td></tr>
+<tr><td>HC, HP</td><td>HYPOTHESIS (NU-8)</td><td>3.7 only</td><td>named; not derived past Z</td></tr>
+<tr><td>Light moves at C</td><td>IMPORT</td><td>nothing: the comparison side only</td><td>not used</td></tr>
+<tr><td>A4, dp/dT = F; a force as the slope of an energy</td><td>IMPORT</td><td>nothing</td><td>not used anywhere</td></tr>
+</table>
+<p>Registry entries 2.1 to 2.3 and axiom A3 are the theory's axioms, not laws to review. Unreviewed laws or imports a result here rests on: CS-P11 (IMPORT, reduced) in 3.6 and in the instances of 3.5; every other premise is an axiom, a registry entry, an observation, or a named UNTRACED hypothesis.</p>
+
+<h3 id="s7-8">7.8 Listed for the author (no new question)</h3>
+<ol>
+<li>Whether the wave's motion in M3,1 between collapses is derived or anchored is already asked (the list of questions, A4); it bears on 3.2's “between events”.</li>
+<li>“What small is” is already asked (A7); it bears on item 4 of 7.5.</li>
+<li>The numbers of the author's example of 13 November and his sentence “something close to 0.5” read differently; an earlier yes to an equal rigid move is kept beside “I deliberately didn't move all +.5”; neither is chosen (3.4, 7.3).</li>
+<li>COLLAPSE-DOMAIN's alarm (the overlap gives a domain with no edge) and the later word of 5 December, “within the causal boundary (this includes in the past and future)”: the later word leads; the edge is d2.</li>
+<li>The “because” of 18 November: the mathematics gives the conservation and the imaginary direction against A's rulers, not the “because” (3.7, T3.5).</li>
+<li>The law list of 7.7, its unreviewed laws and imports.</li>
+<li>A hint of the author's on this document, on file and not yet used. The author (4 December 2026): “One final hint. It talks about how velocity is encoded, and how collapse happens over the entire causal boundary. This opens up to a strange idea that we're not looking back in time, (let's revisit how light moves, and how long it would take light to move from point A to point B in our frame of reference).” No calculation is made here.</li>
+</ol>
+
+<h3 id="s7-9">7.9 Observations</h3>
+<p>No observation is read in on this page, and no measured number is used. The observations that could decide E1 and E2 are named there, not made.</p>
+
+<h3 id="s7-10">7.10 Secondary documents</h3>
+<ul class="plain">
+<li>S1 The older Units page (now <code>units-distance-velocity</code>'s): its countermodels show that the collapse at all times does not, on its own, fix the internal speeds (<code>all_times_countermodels</code>).</li>
+<li>S2 Minimum-Collapse-Step: time as a distance, d = ‖x‖ + C|Δt|.</li>
+<li>S3 The author's example of 13 November (the box of 7.3).</li>
+<li>S4 B24, one free body between collapses: one narrowest moment, growing both ways. The author (5 December 2026): “The wave function spreads out in the past and future.”</li>
+<li>S5 COLLAPSE-DOMAIN and OVERLAP-EDGE (the domain and its edge).</li>
+<li>S6 “What Comes After Forever?” (an older page; HINT).</li>
+</ul>
+
+<h3 id="s7-11">7.11 Gate report (G8)</h3>
+<p>New proofs, general: N = 1 to 3 (V-1; V-2 and V-3 only if not substitutions). Specific: S = 0. Worked examples: W = 0. Toy calculations and thought experiments: T = 1 (the box of 7.3, listed for the author). No statement here uses an approximation or singles out a place; there is no difference between inside and outside L.</p>
+</section>
+</main></body></html>

@@ -1,0 +1,10 @@
+objects-framework/tools
+
+What this folder is: the programs that build and check the working page ..\objects-framework.html ("The framework: which object owns what, and how they work together"). Each is run as python -I -B -X utf8 <program> from this folder. Adapted on 6 December 2026 from GR-Dec 3\doc3\tools (copied unchanged into from_doc3\) by way of the build of geometry-where-when-what; neither source is changed.
+
+build.py: joins ..\parts\ (p00 to p12, written by the builder) into ..\objects-framework.html, and fills Appendix C: each frozen Lean statement character for character from theory_repo\freeze_cores\Round3_TimeCore.lean, each hash from theory_repo\plan\FROZEN.json (sha256_full).
+check.py: the checks (a) to (k) of the built page (public Lean links at their tags and lines; placeholders; ids and in-page links; message numbers; the words never to write; worked examples and toy calculations; the author's quotations against his archives; local Lean names at the lines the page prints; Appendix C against the frozen core and the register; OPEN_PROOFS.json's fields). Output also ..\reviews\BUILD-objects-framework_work\CHECKS_check.txt. PROBLEMS 0 is the pass.
+render.py: screenshots in light and dark with headless Edge into ..\reviews\BUILD-objects-framework_work\renders\ (Picture 3 also with its motion held still).
+pagetext.py: not a program; the visible text of a page with the elements around each character, imported by check.py and render.py (doc3's, unchanged).
+
+THE REQUIREMENTS OF THE PROOFS, in this folder: they carry no result. Every result on the page is carried by mathematics in the general sense, and so is every step that leads to it: N bodies of any form, N places, N clocks, no approximation, no place singled out; there is no difference between inside and outside L. A particular case is never proved on its own; it is an instance of a general result. The page carries no worked example and no toy calculation. The full text: ..\..\..\..\The_Requirements_of_the_Proofs.html, and the readme.txt at the top of GR-Dec 3.

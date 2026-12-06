@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velocity</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-bar{fill:var(--plane-line);opacity:.75}
+.sv-odds{fill:none;stroke:var(--accent);stroke-width:1.6}
+.sv-curve{fill:none;stroke:var(--accent);stroke-width:2.2}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-b{font-weight:700}
+.sv-c0{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 4}
+.sv-c1{stroke:var(--accent);stroke-width:2}
+.sv-arrow{stroke:var(--minus);stroke-width:2.4}
+.sv-head{fill:var(--minus)}
+.sv-contour{fill:none;stroke:var(--plane-line);stroke-width:1.1}
+.sv-body{fill:var(--ink2)}
+.sv-wave{fill:var(--accent);opacity:.16}
+.sv-wave-c{fill:var(--ink2)}
+.sv-dot{fill:var(--minus)}
+.sv-bell{fill:none;stroke:var(--accent);stroke-width:2}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box2.sv-open{fill:var(--open-bg);stroke:var(--open);stroke-dasharray:6 4}
+.sv-box3{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-link.sv-dash{stroke:var(--open);stroke-dasharray:6 5}
+.sv-hist{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.sv-hist.sv-new{stroke:var(--accent);stroke-width:2.4}
+.sv-hist.sv-gone{stroke:var(--minus);stroke-width:1.4;stroke-dasharray:4 4;opacity:.75}
+.sv-zone{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;stroke-dasharray:6 4}
+.sv-flash{fill:var(--accent);opacity:0}
+.sv-dial{fill:none;stroke:var(--plane-line);stroke-width:10;stroke-linecap:round}
+.sv-needle{stroke:var(--minus);stroke-width:3;stroke-linecap:round}
+.sv-im{fill:none;stroke:var(--open);stroke-width:2.2;stroke-dasharray:7 5}
+@keyframes cvflash{0%,30%{opacity:0}40%{opacity:.55}70%{opacity:.25}100%{opacity:0}}
+@keyframes cvswap{0%,35%{opacity:.18}55%,100%{opacity:1}}
+@keyframes cvshow{0%,35%{opacity:1}55%,100%{opacity:0}}
+@keyframes cvneedle{0%{transform:rotate(-80deg)}50%{transform:rotate(78deg)}100%{transform:rotate(-80deg)}}
+.cv-flash{animation:cvflash 4s ease-in-out infinite}
+.cv-old{animation:cvswap 6s ease-in-out infinite alternate}
+.cv-newh{animation:cvshow 6s ease-in-out infinite alternate}
+.cv-needle{transform-box:view-box;transform-origin:220px 190px;animation:cvneedle 7s ease-in-out infinite}
+.thought{background:var(--surface);border:2px dashed var(--open);border-radius:6px;padding:12px 18px;margin:14px 0}
+.thought .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:31%}
+#s5-table th:nth-child(3){width:24%}
+#s5-table th:nth-child(4){width:20%}
+#s5-table code{font-size:12px}
+.quote{font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Part IV · The three objects: Geometry, Granularity and Collapse · id <code>collapse-velocity</code></p>
+<h1>Velocity</h1>
+<p class="sub" id="worktitle">Working title, the strongest statement its carriers hold: Velocity: the Collapse Acts on Every Body's Whole History at Once, Past and Future, Inside the Causal Boundary of the Frame of the Calculation; the Drawn History Carries Each Body's Velocity; Granularity's Filter Moves Every Body's Expected Velocity at Every Moment by Exactly −k(v<sub>R</sub> − v̄); and Every Speed Is Read in the Unit C, Below C for Every Body with Rest Energy</p>
+<p class="hint">The index line is the author's. The author (4 December 2026): “Velocity is encoded when collapse happens over every space and time inside the causual boundary.”</p>
+<div class="state" id="state"><b>State:</b> working page, first pass, built Sunday 6 December 2026 from what is on file that day. It derives nothing new and proves nothing new: every result below is cited from its carrier, at the carrier's strength, and every step not yet on file is named with its holder. No independent review and no round of editing yet. The title above the working title is the author's; the working title says what the carriers hold today. Its conditions (the hypotheses of each point, and finite energy for "below C") are in the claim below.</div>
+
+<div class="claim" id="claim">
+<p class="lab">The claim in words (not load bearing)</p>
+<p class="words">The Collapse does not act on a body at one instant. One collapse event, at one time, selects one outcome for every space and every moment of each body's history, past and future, inside the causal boundary of the frame in which the calculation is done. A body's velocity is a quantity of that history, and the history that is drawn carries it to every later moment. Granularity's filter, which removes the options it does not pass, moves every body's expected velocity at every moment of an event by an exact amount, with no force entering; it leaves it unchanged exactly when the removed histories carry, on average, the velocity of all.</p>
+<p class="words">Every speed is one number between stopped and C, and a body with rest energy has a finite energy only below C, in every frame of the anchor. Every velocity is one observer's reading: an observer in motion runs at f/γ. What the step from one collapse to the next does to the carried velocity is stated exactly as a target, with what it needs of the odds; that step, and the acceleration it must give, are not yet understood.</p>
+<p class="lab">The claim in mathematics (load bearing)</p>
+<p><b>(C1) At once, at every moment.</b> A Collapse event at one event time T acts on each body's whole history, on every block (M3,1 and the seven internal spaces, each on its own) and at every moment f of the history, past and future, with one label o for every block and moment:</p>
+<span class="eq">shiftHistory D θ T o z = (i, f) ↦ centreShift(D(i, T, o, f), θ(i, T, o, f), z(i, f)),</span>
+<p>the move D and the phase θ free to depend on the moment f (<code class="np">shiftHistory</code>, DEFINITION; registry entry 2.3, which just is). For every t and every d &gt; 0 the slice at t + d of a history the event accepts is that centre shift (<code class="np">accepted_successor</code>). The domain is 𝒟<sub>P</sub> = {(t, x) : x inside the causal boundary of P at P's moment t}, every t, P the frame of the calculation, held by <a class="wc" href="../object-collapse/SPEC.md"><code>object-collapse</code> 3.7</a> (<a href="#p3-1">3.1</a>).</p>
+<p><b>(C2) Velocity is a quantity of the history.</b> Body a's velocity in history o at the moment t is v<sub>a</sub>(o, t) = ∂<sub>t</sub>x<sub>a</sub>(o, t), x<sub>a</sub> its centre on M3,1's block, t and x in one named observer's units (DEFINITION). On whole-history options the drawn history o* goes on, and the velocity it carries at every later moment is its own, v<sub>a</sub>(o*, t): the meaning of a whole-history option, not a derivation of the draw (<a href="#p3-2">3.2</a>).</p>
+<p><b>(C3) One event.</b> For every event with removed share 0 &lt; ρ &lt; 1, k = ρ/(1 − ρ), every body a and every moment t,</p>
+<span class="eq">E<sub>1</sub>v<sub>a</sub>(t) − E<sub>0</sub>v<sub>a</sub>(t) = −k (v<sub>a,R</sub>(t) − v̄<sub>a</sub>(t)),   one k at every t;   for any pass share g: Cov<sub>0</sub>(v<sub>a</sub>(t), g) / E<sub>0</sub>[g],</span>
+<p>so the expected velocity of a body is unchanged at t exactly when its removed histories' mean velocity at t is its mean over all. No force enters. On the hypotheses HIST-OPTIONS, FILTER-ODDS-G, HIST-DIFF and ONE-T, by substitution into <a class="wc" href="../../freeze_cores/proved/MomCore_codex.lean"><code>mean_after_zero_one_reweight</code></a> <span class="pill vr">VERIFIED, NOT REVIEWED</span> and <code class="np">filtered_mean</code> <span class="pill np">PROVED, NOT PUBLIC</span> (<a href="#p3-3">3.3</a>).</p>
+<p><b>(C4) From one collapse to the next: the target.</b> With δ<sub>a,n</sub>(t) = x<sub>a</sub>(o*<sub>n</sub>, t) − x<sub>a</sub>(o*<sub>n−1</sub>, t), the move of the drawn history at event n, the carried velocity after N events is v<sub>a</sub>(o*<sub>N</sub>, t) = v<sub>a</sub>(o*<sub>0</sub>, t) + Σ<sub>n</sub> ∂<sub>t</sub>δ<sub>a,n</sub>(t): a move the same at every moment keeps it, a move with a rate along the history changes it (mathematics; Lean <a class="tcl" href="#card-V-1"><code>carried_velocity_successive_events</code></a> <span class="pill tc">TO COME</span> (i)). With CENTRED, the expected change at event n is −k<sub>n</sub>(v<sub>a,R,n</sub>(t) − v<sub>a</sub>(o*<sub>n−1</sub>, t)) (V-1 (ii), to come). What the odds must be for the expected carried velocity to change by −a per unit of the body's own time, the acceleration Document 6 derives, a = C²∇ln f, is not yet understood (a1, DT-16; <a href="#p3-4">3.4</a>).</p>
+<p><b>(C5) Speed in the unit C.</b> Every signed reading is V = b·C with one number b = V/C (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L29"><code>speed_coordinate</code></a>); b = 0 exactly when the frame taking the reading reads V = 0, and C reads 1 (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L38"><code>zero_in_frame</code></a>). On the premises of SR-1 (<a href="#p3-5">3.5</a>), with κ = 1/C², the moving clock runs at q = 1/γ (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L380"><code>moving_clock</code></a>) and H = γE<sub>0</sub> (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L488"><code>energy_function</code></a>); so for every body with rest energy E<sub>0</sub> &gt; 0 its energy H is a finite real number exactly when |V/C| &lt; 1 (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L177"><code>finite_energy_domain</code></a>), C is the least upper bound of the speeds with finite energy (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L199"><code>finite_speed_supremum</code></a>), and H has no bound as |V/C| → 1 (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L213"><code>energy_tendsto_at_edge</code></a>). The join is a substitution; whether it needs a Lean statement of its own is a2's (<a class="tcl" href="#card-V-2"><code>speed_below_C_from_conservation</code></a> <span class="pill tc">TO COME</span>).</p>
+<p><b>(C6) Whose velocity.</b> An observer moving at u relative to the observer on a platform at its place (clock rate f &gt; 0 there, |u| &lt; C) has the clock rate f/γ, reads every amount at γ times the platform's reading, and reads its rulers along u by γ and across u unchanged (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>moving_observer_reads</code></a>). A body let go at rest at P reaches Q, on a path where the work step holds and with the energy factor of its speed there (derived in SR-1), at |v<sub>Q</sub>|² = C²(1 − Γ⁻²), Γ = exp(−W/C²), W the integral of f · dr from P to Q (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L584"><code>bridge_between_two_places_at_rest</code></a>). Where the integral of f · dr between two observers is zero, f/γ is 1/γ (<a href="#p3-6">3.6</a>).</p>
+<p><b>(C7) At and past the causal boundary.</b> Each observer's causal boundary is its own (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L678"><code>own_length_surface_of_every_observer</code></a>). A body B reaches Z, the set where the clock rate is zero, at a finite time of its own while A's time along its path has no bound; so the conservation of momentum at A's moments says nothing of the passage. With the named hypotheses HC and HP, B's energy in A's units is the same through Z; past Z, against A's scales, B moves along the direction in which A's ruler is imaginary, the momentum an observer on a platform would read is imaginary, and in the account of the observers in free motion every reading is real (<a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_11_As_Time_Along_a_Body_Has_No_Bound_Where_the_Clock_Rate_Is_Zero_and_Runs_the_Other_Way_Past_It_in_Every_Continued_Account_of_an_Observer_in_Free_Motion.html#p3-5">Document 11, 3.5</a>; <a href="#p3-7">3.7</a>).</p>
+<p class="small">Class of every statement: N bodies of any arrangement; histories on every block, the velocity read on M3,1's block; any number of events; any joint odds before each event (no product), with the local factor made by every curvature, each body's own included; any pass share; any observer, on a platform or in any motion; any number of distance coordinates (three is the allowed case); every place and moment in one named observer's units. No number of bodies, no chosen particle, no approximation, no place singled out; there is no difference between inside and outside L. How the collapse works is out of scope: which history is drawn never enters, and statements at an event are in expectation over the draw, by the odds the draw uses.</p>
+</div>
+
+<dl class="dep" id="header">
+<dt>Requires</dt>
+<dd><a class="wc" href="../object-collapse/SPEC.md"><code>object-collapse</code></a> (C1; COL-3, COL-11, COL-17; registry entries 2.1 to 2.3); <a class="wc" href="../object-granularity/SPEC.md"><code>object-granularity</code></a> (the filter; the options; NEAREST, registry entry 2.2); <a class="wc" href="../momentum/SPEC.md"><code>momentum</code></a> (cards M-2 and M-5; the history options; the filtered odds); <a class="wc" href="../wf-born-rule/SPEC.md"><code>wf-born-rule</code></a> (the one odds, settled: THEORY_COMMON 2a); <a class="wc" href="../gr-definition/SPEC.md"><code>gr-definition</code></a> and <a class="wc" href="../gr-field-equations/SPEC.md"><code>gr-field-equations</code></a>, that is <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html">Document 6, "The Conservation Laws Give the Field Equations"</a> (axiom A3; the bridge f · dr, <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r63-i">3.3 (i)</a>; the acceleration −a, <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-ii">3.5 (ii)</a>); <a class="wc" href="../gr-doc5-at-once/SPEC.md"><code>gr-doc5-at-once</code></a> (<a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_5_Conservation_Requires_That_Changes_Are_Instantaneous.html">Document 5</a>: every change acts at once); <a class="wc" href="../gr-doc10-causal-boundary/SPEC.md"><code>gr-doc10-causal-boundary</code></a> (<a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_10_One_Causal_Boundary_for_Every_Observer_Holds_Exactly_Where_the_Integral_of_f_dr_Between_Them_Is_Zero.html">Document 10</a>: each observer's own boundary); <a class="wc" href="../gr-doc11-beyond/SPEC.md"><code>gr-doc11-beyond</code></a> (<a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_11_As_Time_Along_a_Body_Has_No_Bound_Where_the_Clock_Rate_Is_Zero_and_Runs_the_Other_Way_Past_It_in_Every_Continued_Account_of_an_Observer_in_Free_Motion.html">Document 11</a>: the passage); <a class="wc" href="../units-distance-velocity/SPEC.md"><code>units-distance-velocity</code></a> (C as the unit); <code>collapse-minimum-step</code> (the least step; no specification yet).</dd>
+<dt>Already proved (called)</dt>
+<dd><code class="np">shiftHistory</code> <span class="pill df">DEFINITION</span>, <code class="np">accepted_successor</code> <span class="pill np">PROVED, NOT PUBLIC</span>, <a class="wc" href="../../freeze_cores/proved/MomCore_codex.lean"><code>mean_after_zero_one_reweight</code></a> <span class="pill vr">VERIFIED, NOT REVIEWED</span>, <a class="wc" href="../../freeze_cores/proved/MomCore_codex.lean"><code>deriv_mean_after_zero_one_reweight</code></a> <span class="pill vr">VERIFIED, NOT REVIEWED</span>, <code class="np">filtered_mean</code> <span class="pill np">PROVED, NOT PUBLIC</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L29"><code>speed_coordinate</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L38"><code>zero_in_frame</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L177"><code>finite_energy_domain</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L199"><code>finite_speed_supremum</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L213"><code>energy_tendsto_at_edge</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, SR-1's <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L273"><code>coeff_eq_gam</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L380"><code>moving_clock</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L488"><code>energy_function</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L323"><code>compose_inside</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>moving_observer_reads</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L678"><code>own_length_surface_of_every_observer</code></a> <span class="pill fixed">PROVED</span>, and Document 11's <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L274"><code>time_without_bound_before</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L724"><code>energy_factor_constant_straightest</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L582"><code>signed_crossings</code></a> <span class="pill fixed">PROVED</span>. Momentum's physics statements <code>filtered_centre_every_body</code> (M-2) and <code>momentum_of_filter_every_moment</code> (M-5) are momentum's, to come; their cores above are verified.</dd>
+<dt>Proves here</dt>
+<dd><a class="tcl" href="#card-V-1"><code>carried_velocity_successive_events</code></a> <span class="pill tc">TO COME</span> (V-1); <a class="tcl" href="#card-V-2"><code>speed_below_C_from_conservation</code></a> <span class="pill tc">TO COME</span> (V-2) and <a class="tcl" href="#card-V-3"><code>velocity_read_by_observer</code></a> <span class="pill tc">TO COME</span> (V-3) only if a2 finds they are not substitutions. None is written yet (<a href="#s5">Section 5</a>).</dd>
+<dt>Exports</dt>
+<dd>The carried velocity (V-1) to <a class="wc" href="../force-gravity-overlap/SPEC.md"><code>force-gravity-overlap</code></a> (its card F-4, its b2, which is DT-16) and to <code>momentum</code> (its 3.7, items 2 and 3); the speed ceiling on SR-1 (V-2) to <code>units-distance-velocity</code>, in place of the imported clock. The domain over past, present and future is exported by its holder, <code>object-collapse</code> 3.7, to <code>gr-doc10-causal-boundary</code>.</dd>
+</dl>
+
+<nav class="toc" id="contents"><b>Contents</b>
+<ol>
+<li><a href="#against">Exactly where this goes against established physics</a></li>
+<li><a href="#s1">1 · Introduction, with pictures</a></li>
+<li><a href="#s2">2 · The points, in prose</a></li>
+<li><a href="#s3">3 · The mathematics of each point</a></li>
+<li><a href="#s4">4 · The Lean proof chain</a></li>
+<li><a href="#s5">5 · The Lean proofs, links and status</a></li>
+<li><a href="#s6">6 · Definitions</a></li>
+<li><a href="#s7">7 · Everything else</a></li>
+<li><a href="#appxA">Appendix A · Objections, each with where it is answered</a></li>
+<li><a href="#appxB">Appendix B · What is shown and what is not yet shown</a></li>
+<li><a href="#appxC">Appendix C · The Lean statements cited</a></li>
+<li><a href="#appxD">Appendix D · The function cards in full</a></li>
+</ol>
+</nav>
+
+<h2 id="against">Exactly where this goes against established physics</h2>
+<p>Each entry states a premise of established physics as that physics holds it, labelled as a premise; what this document says, bridge first (where the established result is a case of the mathematics) and then the extension; the mathematics that carries it; why the burden is on the premise; and the observation that could decide. Agreement with general relativity is never a result here, and being standard proves nothing. No velocity result here uses the merge of the observers' values into one causal boundary: each observer's own boundary is used.</p>
+
+<div class="e" id="E1">
+<h3>E1 · Inertia: a velocity changes only through a force</h3>
+<dl>
+<dt>1. The premise of established physics</dt>
+<dd><span class="label">IMPORT</span> A body's velocity changes only where a force acts: dp/dT = F taken as a law (axiom A4 of the older files, an IMPORT), and in general relativity a free body follows a straightest path of the metric, taken as a postulate. Behind both stands a history as a continuous path, with steps as small as one likes.</dd>
+<dt>2. This document says</dt>
+<dd><i>Bridge:</i> at a Collapse event whose removed histories carry, on average, every body's mean velocity, Granularity's filter leaves every expected velocity unchanged at every moment, and on whole-history options the drawn history goes on with its own velocity: there the established law holds at the event. <i>Extension:</i> where the removed histories' mean velocity differs from the mean over all, each body's expected velocity moves at every moment by exactly −k(v<sub>R</sub> − v̄), with no force and no law of mechanics; the carried velocity changes from one collapse to the next by the rate of the drawn history's move (the target of 3.4); and the least step of the Collapse (registry entry 2.2) bounds the steps from below.</dd>
+<dt>3. Our mathematics</dt>
+<dd><a href="#p3-3">3.3</a>, by substitution into <a class="wc" href="../../freeze_cores/proved/MomCore_codex.lean"><code>mean_after_zero_one_reweight</code></a> <span class="pill vr">VERIFIED, NOT REVIEWED</span> (and <code class="np">filtered_mean</code> for any pass share); <a href="#p3-2">3.2</a>; the target <a href="#p3-4">3.4</a> (<a class="tcl" href="#card-V-1"><code>carried_velocity_successive_events</code></a> <span class="pill tc">TO COME</span>).</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>The premise takes as given that a velocity changes only through a force, and it has no place for the event at which the Collapse draws among the options Granularity passes. Here the change at an event is computed from the Collapse and Granularity alone, with every premise named and labelled, and the established law holds at an event exactly on the condition v<sub>R</sub> = v̄. A premise that leaves the event out carries the burden of showing that condition at every event.</dd>
+<dt>5. What would decide</dt>
+<dd>The observation the <code>momentum</code> document names (its E1): N bodies whose odds overlap, for example trapped ions of several species with known trap widths, the velocities of their centres read before and after many overlap events, each spread read independently. Not made; none read in.</dd>
+</dl>
+</div>
+
+<div class="e" id="E2">
+<h3>E2 · One moving clock and one invariant speed, the same at every place</h3>
+<dl>
+<dt>1. The premise of established physics</dt>
+<dd><span class="label">IMPORT</span> Special relativity's local clause in general relativity: in a small freely falling laboratory special relativity holds, so a moving clock runs at 1/γ and no body reaches C, the same at every place; taken as a postulate.</dd>
+<dt>2. This document says</dt>
+<dd><i>Bridge:</i> the moving clock, the factor γ, the composition of velocities and H = γE<sub>0</sub> are derived at one place from axiom A3 with the author's anchor that every uniformly moving frame is valid (SR-1); where the integral of f · dr between the observers is zero, the clock rate f/γ is 1/γ. <i>Extension:</i> f/γ for every observer in any motion at any place, and the speed a body let go at rest reaches from the integral of f · dr alone, below C for every finite value of that integral.</dd>
+<dt>3. Our mathematics</dt>
+<dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L380"><code>moving_clock</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L488"><code>energy_function</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span> with <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L177"><code>finite_energy_domain</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span> (<a href="#p3-5">3.5</a>); <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>moving_observer_reads</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span> and <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L584"><code>bridge_between_two_places_at_rest</code></a> <span class="pill fixed">PROVED</span> (<a href="#p3-6">3.6</a>).</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>The local clause is assumed; here its content for meetings at one place follows from the conservation laws with the anchor, each premise named. Read alone it carries one clock factor for every place, while the clock rates of observers at different places differ by f, which the bridge computes from the integral of f · dr. A premise that sets that difference aside carries the burden.</dd>
+<dt>5. What would decide</dt>
+<dd>A body with rest energy whose speed and clock-rate ratio are tracked independently on platforms at two heights, after the independently measured clock factor of each place is removed (the observation of the older Units page, widened). Proposed, not made.</dd>
+</dl>
+</div>
+
+<div class="e" id="E3">
+<h3>E3 · One description laid over both sides of a causal boundary</h3>
+<dl>
+<dt>1. The premise of established physics</dt>
+<dd><span class="label">IMPORT</span> General relativity describes a body passing a causal boundary by one description continued over both sides, with its motion and momentum read in it throughout.</dd>
+<dt>2. This document says</dt>
+<dd>Called from Document 11: the passage is at no finite moment of A's time; the description that holds through Z is that of the observers in free motion, on the named hypotheses HC and HP; A's continued description keeps the conservation laws only with the reversed sign of its T3.4; and against A's scales past Z the direction of motion and the momentum an observer on a platform would read are imaginary, while in the free observers' account every reading is real.</dd>
+<dt>3. Our mathematics</dt>
+<dd><a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_11_As_Time_Along_a_Body_Has_No_Bound_Where_the_Clock_Rate_Is_Zero_and_Runs_the_Other_Way_Past_It_in_Every_Continued_Account_of_an_Observer_in_Free_Motion.html#p3-5">Document 11, 3.5</a>: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L724"><code>energy_factor_constant_straightest</code></a> <span class="pill fixed">PROVED</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L582"><code>signed_crossings</code></a> <span class="pill fixed">PROVED</span>; <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_11_As_Time_Along_a_Body_Has_No_Bound_Where_the_Clock_Rate_Is_Zero_and_Runs_the_Other_Way_Past_It_in_Every_Continued_Account_of_an_Observer_in_Free_Motion.html#p3-2">3.2</a>: <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L274"><code>time_without_bound_before</code></a> <span class="pill fixed">PROVED</span> (<a href="#p3-7">3.7</a>).</dd>
+<dt>4. Why the burden is on the premise</dt>
+<dd>"One description laid over both sides" is, here, the named pair HC and HP, which the conservation laws do not derive past Z (Document 11, <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_11_As_Time_Along_a_Body_Has_No_Bound_Where_the_Clock_Rate_Is_Zero_and_Runs_the_Other_Way_Past_It_in_Every_Continued_Account_of_an_Observer_in_Free_Motion.html#nu-8">NU-8</a>). The premise carries it unnamed, and A's own variables past Z have an imaginary clock share and ruler along the motion and a time that runs the other way.</dd>
+<dt>5. What would decide</dt>
+<dd>The observation Document 11 names in <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_11_As_Time_Along_a_Body_Has_No_Bound_Where_the_Clock_Rate_Is_Zero_and_Runs_the_Other_Way_Past_It_in_Every_Continued_Account_of_an_Observer_in_Free_Motion.html#against">its block on established physics</a>: a registration, by an observer on a platform, of a quantum or a body whose origin past Z is established independently would tell against HC or HV as used there. This document adds none.</dd>
+</dl>
+</div>
+
+<section id="s1">
+<h2>1 · Introduction, with pictures</h2>
+<p>How does a body keep moving? In textbook physics a body keeps its velocity until a force changes it, and nothing more is said. In this theory every body is a wave, and the Collapse draws one outcome among the options that Granularity passes. If the Collapse acted at a single instant, nothing in the outcome would say where the body is going next. The author's answer is that the Collapse acts at every moment at once. The author (30 November 2026): “When we collapse at t, we also collapse at t+1, t-1, etc. This allows collapse to know where to use as a center of mass for t+1. Otherwise, there's no way to encode motion in the geometry.”</p>
+<figure class="fig" id="fig1">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="f1-t f1-d">
+<title id="f1-t">One collapse event acts on every moment of every history at once</title>
+<desc id="f1-d">Three body histories drawn against one time axis, inside a dashed region marking the causal boundary of the frame of the calculation over past, present and future. A horizontal line marks the event time T. The whole region lights at once, and every history is replaced along its whole length, past and future, by the drawn history.</desc>
+<rect class="sv-zone" x="96" y="18" width="590" height="262" rx="26"/>
+<line class="sv-axis" x1="40" y1="282" x2="40" y2="16"/>
+<path class="sv-head" d="M40 10 L35 20 L45 20 Z" style="fill:var(--ink2)"/>
+<text class="sv-txt sv-mut" x="30" y="150" transform="rotate(-90 30 150)" text-anchor="middle">moment t of the history</text>
+<text class="sv-txt sv-mut" x="52" y="276">past</text>
+<text class="sv-txt sv-mut" x="52" y="30">future</text>
+<line class="sv-c0" x1="96" y1="150" x2="686" y2="150"/>
+<text class="sv-txt" x="676" y="146" text-anchor="end" dy="-6">event time T</text>
+<rect class="sv-flash anim cv-flash" x="96" y="18" width="590" height="262" rx="26"/>
+<g class="anim cv-old">
+<path class="sv-hist" d="M160 280 L230 18"/>
+<path class="sv-hist" d="M360 280 L330 18"/>
+<path class="sv-hist" d="M540 280 Q560 150 610 18"/>
+</g>
+<g class="anim cv-newh">
+<path class="sv-hist sv-new" d="M172 280 L252 18"/>
+<path class="sv-hist sv-new" d="M368 280 L350 18"/>
+<path class="sv-hist sv-new" d="M548 280 Q574 150 628 18"/>
+</g>
+<text class="sv-txt sv-acc sv-b" x="684" y="296" text-anchor="end">inside P's causal boundary: past, present and future</text>
+<text class="sv-txt sv-mut" x="100" y="296">body histories (a chosen case)</text>
+</svg>
+<figcaption>Figure 1 (P1). One event at one time T selects one outcome for every moment of every history, past and future, inside the causal boundary of P, the frame of the calculation: the region lights at once, and each grey history is replaced along its whole length by the drawn one (blue). The move may differ from moment to moment. Three bodies are drawn; the statement is for N. The picture carries no claim (<a href="#p3-1">3.1</a>).</figcaption>
+</figure>
+
+<p>So the options of one event are whole histories: each says where the body is at every moment. A velocity is then a quantity of the history, its rate of change of place, and the history that is drawn carries its own velocity to every later moment. Nothing about how the draw is made enters. The author (1 December 2026): “How collapse works is out of scope of this document”.</p>
+<p>What can be computed exactly is what Granularity's filter does to the odds. The filter removes the options it does not pass; the odds of the rest are renormalised. For any quantity of the history this moves the expected value by an exact amount, the same identity for a place, a velocity or a momentum: minus the removed share over the kept share, times the gap between the removed histories' mean and the mean over all.</p>
+<figure class="fig" id="fig2">
+<svg viewBox="0 0 720 320" role="img" aria-labelledby="f2-t f2-d">
+<title id="f2-t">The filter moves the expected velocity by minus k times the gap</title>
+<desc id="f2-d">Seven whole-history options of one body, each a straight line whose slope is its velocity. Granularity's filter removes two of them, drawn dashed. The mean history over all options and the mean history over the kept options are drawn thick; the slope of the mean moves away from the removed histories' mean slope by k times the gap, with k equal to the removed share over the kept share.</desc>
+<line class="sv-axis" x1="50" y1="262" x2="680" y2="262"/>
+<line class="sv-axis" x1="50" y1="262" x2="50" y2="30"/>
+<text class="sv-txt sv-mut" x="680" y="280" text-anchor="end">place x on M3,1</text>
+<text class="sv-txt sv-mut" x="40" y="146" transform="rotate(-90 40 146)" text-anchor="middle">moment t</text>
+<path class="sv-hist" d="M180 260 L240 40"/>
+<path class="sv-hist" d="M230 260 L330 40"/>
+<path class="sv-hist" d="M280 260 L420 40"/>
+<path class="sv-hist" d="M320 260 L500 40"/>
+<path class="sv-hist" d="M250 260 L300 40"/>
+<g class="anim cv-old">
+<path class="sv-hist sv-gone" d="M360 260 L560 40"/>
+<path class="sv-hist sv-gone" d="M400 260 L620 40"/>
+<path class="sv-c0" d="M288.571 260 L424.286 40" style="stroke-width:3"/>
+</g>
+<g class="anim cv-newh">
+<path class="sv-c1" d="M252 260 L358 40" style="stroke-width:3.4"/>
+</g>
+<text class="sv-txt sv-b" x="590" y="70" style="fill:var(--minus)">removed by the filter</text>
+<text class="sv-txt sv-mut" x="430" y="30">mean over all: slope v̄</text>
+<text class="sv-txt sv-acc sv-b" x="60" y="22">mean over the kept: slope v̄ − k(v_R − v̄)</text>
+<text class="sv-txt" x="360" y="304" text-anchor="middle">one event; the whole-history options of one body, with equal odds (a chosen case); k = ρ/(1 − ρ)</text>
+</svg>
+<figcaption>Figure 2 (P2). The options of one event are whole histories; the slope of each is its velocity. The filter removes some (dashed), the odds of the rest are renormalised, and the expected history moves: its slope changes by −k(v<sub>R</sub> − v̄), k the removed share over the kept share, at every moment at once. The two mean histories are drawn exactly for the case shown; the picture carries no claim (<a href="#p3-3">3.3</a>).</figcaption>
+</figure>
+
+<p>From one collapse to the next, the drawn history moves. A move that is the same at every moment shifts the place and keeps the velocity; a move that grows along the history changes the velocity. Which one the Collapse gives, and whether it gives the acceleration of a body let go on a platform that Document 6 derives from the conservation laws, is the open step of this document, stated exactly in 3.4.</p>
+<figure class="fig" id="fig3">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="f3-t f3-d">
+<title id="f3-t">Two kinds of move of the drawn history between successive collapses</title>
+<desc id="f3-d">Left: the drawn history moved by the same amount at every moment; the new history is parallel to the old one, so the place shifts and the velocity is kept. Middle: a move that grows along the history; the new history has a different slope, so the velocity changes. Right: the three points of the author's example of 13 November before and after the collapse, drawn to scale, with moves that differ from moment to moment.</desc>
+<g>
+<line class="sv-axis" x1="30" y1="250" x2="230" y2="250"/><line class="sv-axis" x1="30" y1="250" x2="30" y2="50"/>
+<path class="sv-hist" d="M60 240 L140 60"/>
+<path class="sv-hist sv-new" d="M100 240 L180 60"/>
+<line class="sv-arrow" x1="64" y1="232" x2="92" y2="232"/><path class="sv-head" d="M98 232 L90 228 L90 236 Z"/>
+<line class="sv-arrow" x1="144" y1="70" x2="172" y2="70"/><path class="sv-head" d="M178 70 L170 66 L170 74 Z"/>
+<text class="sv-txt sv-b" x="130" y="272" text-anchor="middle">the same move at every moment</text>
+<text class="sv-txt sv-mut" x="130" y="290" text-anchor="middle">place shifted, velocity kept</text>
+</g>
+<g>
+<line class="sv-axis" x1="260" y1="250" x2="460" y2="250"/><line class="sv-axis" x1="260" y1="250" x2="260" y2="50"/>
+<path class="sv-hist" d="M290 240 L370 60"/>
+<path class="sv-hist sv-new" d="M298 240 L432 60"/>
+<line class="sv-arrow" x1="374" y1="70" x2="420" y2="70"/><path class="sv-head" d="M426 70 L418 66 L418 74 Z"/>
+<text class="sv-txt sv-b" x="360" y="272" text-anchor="middle">a move that grows along the history</text>
+<text class="sv-txt sv-mut" x="360" y="290" text-anchor="middle">velocity changed by the move's rate</text>
+</g>
+<g>
+<line class="sv-axis" x1="490" y1="250" x2="700" y2="250"/><line class="sv-axis" x1="490" y1="250" x2="490" y2="50"/>
+<line class="sv-c0" x1="590" y1="60" x2="590" y2="245"/>
+<path class="sv-hist" d="M515 220 L590 150 L665 80"/>
+<circle class="sv-body" cx="515" cy="220" r="4"/><circle class="sv-body" cx="590" cy="150" r="4"/><circle class="sv-body" cx="665" cy="80" r="4"/>
+<path class="sv-hist sv-new" d="M548 220 L627.5 150 L629 80"/>
+<circle class="sv-dot" cx="548" cy="220" r="4.5" style="fill:var(--accent)"/><circle class="sv-dot" cx="627.5" cy="150" r="4.5" style="fill:var(--accent)"/><circle class="sv-dot" cx="629" cy="80" r="4.5" style="fill:var(--accent)"/>
+<text class="sv-txt sv-b" x="595" y="272" text-anchor="middle">the author's example</text>
+<text class="sv-txt sv-mut" x="595" y="290" text-anchor="middle">roadmap only, not load bearing</text>
+</g>
+</svg>
+<figcaption>Figure 3 (P3). Between two successive collapses the drawn history moves by δ(t). Left: δ the same at every moment shifts the place and keeps the velocity. Middle: δ with a rate along the history changes the velocity by that rate (the target of <a href="#p3-4">3.4</a>). Right: the three points of the author's example, before (grey) and after (blue) the collapse, drawn to scale from the box in <a href="#s7-3">7.3</a>; the moves differ from moment to moment. The author (13 November 2026): “I deliberately didn't move all +.5.” Which form the moves take is not yet understood. The picture carries no claim.</figcaption>
+</figure>
+
+<p>Every speed is read in one unit. The author (30 November 2026): “C can be the units that all speed is expressed as. It defines speed as a measure between "stopped" and "the fastest possible speed".” On the premises of SR-1 a body with rest energy has a finite energy only below C.</p>
+<figure class="fig" id="fig4">
+<svg viewBox="0 0 720 300" role="img" aria-labelledby="f4-t f4-d">
+<title id="f4-t">Every speed is one number between stopped and C</title>
+<desc id="f4-d">Left: a dial from 0, stopped, to 1, the speed C; the needle sweeps toward 1 and never reaches it. Right: the energy of a body with rest energy, H over its rest energy, against b equal to V over C; it starts at 1 and rises without bound as b approaches 1, with a dashed line at b equal to 1.</desc>
+<path class="sv-dial" d="M100 190 A120 120 0 0 1 340 190"/>
+<line class="sv-needle anim cv-needle" x1="220" y1="190" x2="220" y2="84"/>
+<circle class="sv-body" cx="220" cy="190" r="6"/>
+<text class="sv-txt sv-b" x="96" y="214" text-anchor="middle">0</text>
+<text class="sv-txt sv-mut" x="96" y="232" text-anchor="middle">stopped</text>
+<text class="sv-txt sv-b" x="344" y="214" text-anchor="middle">1</text>
+<text class="sv-txt sv-mut" x="344" y="232" text-anchor="middle">C</text>
+<text class="sv-txt sv-b" x="220" y="252" text-anchor="middle">b = V/C, read in the frame that takes it</text>
+<line class="sv-axis" x1="380" y1="262" x2="690" y2="262"/>
+<line class="sv-axis" x1="380" y1="262" x2="380" y2="30"/>
+<line class="sv-c0" x1="680" y1="262" x2="680" y2="30"/>
+<path class="sv-curve" d="M380 260 L440 258.87 L500 254.99 L560 246.25 L590 237.98 L620 223.33 L635 210.59 L650 188.82 L659 165.37 L665 138.86 L671 88.76 L674 38.61"/>
+<text class="sv-txt sv-mut" x="380" y="280" text-anchor="middle">0</text>
+<text class="sv-txt sv-mut" x="680" y="280" text-anchor="middle">1</text>
+<text class="sv-txt sv-mut" x="530" y="294" text-anchor="middle">b = V/C</text>
+<text class="sv-txt sv-mut" x="372" y="264" text-anchor="end">1</text>
+<text class="sv-txt sv-acc sv-b" x="392" y="22">H/E₀ = γ, without bound as |b| → 1</text>
+</svg>
+<figcaption>Figure 4 (P4). Left: every speed is one number b between stopped (0) and C (1); stopped is read in the frame that takes the reading, and no frame is singled out. Right: the energy H of a body with rest energy E<sub>0</sub> &gt; 0, on SR-1's premises, rises without bound as |b| → 1, so it is a finite number only below C. The curve is drawn at the points shown; the picture carries no claim (<a href="#p3-5">3.5</a>). It is held here for both documents; <code>units-distance-velocity</code> cites it.</figcaption>
+</figure>
+
+<p>Every velocity is one observer's reading. An observer in motion runs at f/γ of A's units; a body let go at rest at one place reaches another at the speed that the integral of f · dr between them sets. And at Z, where the clock rate is zero, A's time along a body's path has no bound; past it, against A's rulers, the direction of motion is imaginary, while the observers in free motion read everything real. The author (18 November 2026): “What we find is that momentum is conserved because it starts moving in an imaginary direction.” (The mathematics gives the conservation and the imaginary direction, not the “because”: 3.7.)</p>
+<figure class="fig" id="fig5">
+<svg viewBox="0 0 720 330" role="img" aria-labelledby="f5-t f5-d">
+<title id="f5-t">A's time along a body's path has no bound at Z</title>
+<desc id="f5-d">The horizontal axis is the body's own time; a dashed vertical line marks Z, where the clock rate is zero. A's time along the body's path rises without bound as the body reaches Z at a finite time of its own. Past Z, a dashed curve shows A's continued time coming down from no bound. A band below notes that past Z, against A's rulers, the length along the motion is imaginary, while every reading of the observers in free motion is real.</desc>
+<line class="sv-axis" x1="60" y1="262" x2="680" y2="262"/>
+<line class="sv-axis" x1="60" y1="262" x2="60" y2="24"/>
+<line class="sv-c0" x1="400" y1="262" x2="400" y2="24"/>
+<path class="sv-curve" d="M60 250 L200 228.8 L300 201 L350 173.3 L380 136.7 L390 108.9 L395 81.2 L398 44.6"/>
+<path class="sv-im" d="M402 55.3 L405 92 L410 119.7 L430 163.6 L480 202.9 L560 230.6 L640 246.8"/>
+<text class="sv-txt sv-mut" x="680" y="280" text-anchor="end">B's own time (finite at Z)</text>
+<text class="sv-txt sv-mut" x="50" y="146" transform="rotate(-90 50 146)" text-anchor="middle">A's time along B's path</text>
+<text class="sv-txt sv-b" x="408" y="20">Z: clock rate zero</text>
+<text class="sv-txt sv-acc" x="380" y="230" text-anchor="end">rises without bound</text>
+<text class="sv-txt" x="430" y="140" style="fill:var(--open)">A's continued time comes down</text>
+<rect class="sv-box2 sv-open" x="410" y="290" width="290" height="30" rx="5"/>
+<text class="sv-txt" x="555" y="309" text-anchor="middle">past Z: A's ruler along the motion imaginary</text>
+<rect class="sv-box" x="70" y="290" width="320" height="30" rx="5"/>
+<text class="sv-txt" x="230" y="309" text-anchor="middle">observers in free motion: every reading real</text>
+</svg>
+<figcaption>Figure 5 (P5). B reaches Z at a finite time of its own, while A's time along B's path has no bound there (Document 11, T1.3); with the hypotheses HC, HP and HZ, A's continued time comes down from no bound past Z, and against A's rulers the length along the motion is imaginary, while the observers in free motion read every quantity real (T3.3). Each observer's causal boundary is its own. The curves show the form only; the picture carries no claim (<a href="#p3-7">3.7</a>).</figcaption>
+</figure>
+
+</section>
+
+<section id="s2">
+<h2>2 · The points, in prose</h2>
+<p class="small">Not load bearing. Point 2.k is carried by 3.k. The author's words are HINTs: they say where to look and carry nothing.</p>
+<div class="blk" id="p2-1"><h3>2.1 At once, at every moment</h3>
+<p>One collapse event, at one time, selects one outcome for every space and every moment of the history, past and future, inside the causal boundary of the frame in which the calculation is done. The author (30 November 2026): “When we collapse at t, we also collapse at t+1, t-1, etc. This allows collapse to know where to use as a center of mass for t+1. Otherwise, there's no way to encode motion in the geometry.” The author (3 December 2026), on the domain: “The causal boudary of the frame of reference we're doing the calculations in.”</p></div>
+<div class="blk" id="p2-2"><h3>2.2 Velocity is a quantity of the history</h3>
+<p>A body's velocity at a moment is the rate of change of its centre along the history, in one named observer's units; the drawn history carries it to every later moment.</p></div>
+<div class="blk" id="p2-3"><h3>2.3 One event</h3>
+<p>Granularity's filter moves every body's expected velocity at every moment by the removed share over the kept share times the gap between the removed histories' mean velocity and the mean over all; it is unchanged exactly when that gap is zero. No force enters.</p></div>
+<div class="blk" id="p2-4"><h3>2.4 From one collapse to the next</h3>
+<p>The move a collapse gives the drawn history changes the carried velocity by exactly that move's rate along the history: a move the same at every moment shifts the place and keeps the velocity; a move that changes along the history changes the velocity. The author (13 November 2026): “I deliberately didn't move all +.5.” A body let go on a platform accelerates: the constraint. The author (1 December 2026): “Treat the force as a constraint.” What the odds must be for the Collapse to give that acceleration is not yet understood.</p></div>
+<div class="blk" id="p2-5"><h3>2.5 Speed in the unit C</h3>
+<p>Every speed is one number between stopped and C. The author (30 November 2026): “C can be the units that all speed is expressed as. It defines speed as a measure between "stopped" and "the fastest possible speed".” A body with rest energy and finite energy is below C in every frame of the anchor.</p></div>
+<div class="blk" id="p2-6"><h3>2.6 Whose velocity</h3>
+<p>Every velocity is one observer's reading: an observer moving relative to the platform at its place runs at f/γ, and a body let go at rest at one place reaches another at the speed that the integral of f · dr between them sets.</p></div>
+<div class="blk" id="p2-7"><h3>2.7 At and past the causal boundary</h3>
+<p>Each observer's causal boundary is its own. A body reaches Z, where the clock rate is zero, while A's time along its path has no bound; past it, against A's rulers, its direction of motion is imaginary, and in the account of the observers in free motion every reading is real. The author (18 November 2026): “What we find is that momentum is conserved because it starts moving in an imaginary direction.” The author (4 December 2026): “We can also show how momentum is conserved while object B moves thru the causal boundary of frame of reference A. This happens when T=infinite at frame A.”</p></div>
+</section>
+
+<section id="s3">
+<h2>3 · The mathematics of each point</h2>
+<p class="small">Load bearing. Labels: DERIVED (shown step by step, in Lean where a Lean statement is linked, otherwise in the derivation named), OBSERVED (a raw observation), HINT (the author's words; they carry nothing), IMPORT (taken from established physics as it stands, named where used), UNTRACED (its origin is not traced; nothing rests on it alone), DEFINITION, HYPOTHESIS (a named hypothesis of the statement that uses it), and mathematics. Class of every statement: as in the claim box; there is no difference between inside and outside L. 3.3 and 3.4 use no conservation premise and no law of mechanics (axioms A3.4, A4, C4 and registry entry 2.1 are never their premises: that would assume what is derived); 3.5 rests on SR-1, which uses A3.1 and A3.4 at a meeting at one place. Status words: <span class="pill fixed">PROVED</span> with its independent review; <span class="pill rp">PROVED, REVIEW PENDING</span> (public, no independent review yet); <span class="pill np">PROVED, NOT PUBLIC</span> (a local Lean root); <span class="pill vr">VERIFIED, NOT REVIEWED</span> (an index-repository working copy, compiled against its frozen statement); <span class="pill df">DEFINITION</span>; <span class="pill tc">TO COME</span> (this page's own card, not yet written).</p>
+
+<div class="blk" id="p3-1">
+<h3>3.1 At once, at every moment (G) · DEFINITION, on file</h3>
+<p>A Collapse event's component on block i acts on the whole history Frame → W<sub>i</sub> at one event time T, with “one common label” selecting “the outcome at all history times” (the Collapse object, COL-11; <code class="np">Event</code>, whose entry <code>component</code> takes the event time, the label and the whole history of its block). Its form on file, the centre shift applied once per block to its entire history:</p>
+<span class="eq">shiftHistory D θ T o z = (i, f) ↦ centreShift(D(i, T, o, f), θ(i, T, o, f), z(i, f)),</span>
+<p>with the move D and the phase θ free to depend on the moment f (<code class="np">shiftHistory</code> <span class="pill df">DEFINITION</span>; the form is PAP1-21, UNTRACED). Registry entry 2.3, which just is: “It happens at all times, and carries motion to the next frame”; its formal reading as whole-history options (ALL-TIMES) is UNTRACED. For every t and every d &gt; 0, the slice at t + d of a history accepted by the event at t is the centre shift of the history's own slice there: t &lt; t + d, the successor relation holds, and</p>
+<span class="eq">output(t + d) on block i = centreShift(D(i, t, o, t + d), θ(i, t, o, t + d), z(i, t + d))   (<code class="np">accepted_successor</code> <span class="pill np">PROVED, NOT PUBLIC</span>, general in t and d &gt; 0).</span>
+<p><b>The domain.</b> 𝒟<sub>P</sub> = {(t, x) : x inside the causal boundary of P at P's moment t}, every t, P the frame of the calculation: past, present and future. It is held, with its written form, by <a class="wc" href="../object-collapse/SPEC.md"><code>object-collapse</code> 3.7</a>, with “inside” as <code>gr-doc10-causal-boundary</code> states it, one condition on a finite value of the integral of f · dr between P and x (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L678"><code>own_length_surface_of_every_observer</code></a> <span class="pill fixed">PROVED</span>), the registration edge beside it. The complete definition of its edge waits on the cosmology work (list (d), d2). The author (1 December 2026): “I think the cosmology work will be required in order for us to get the complete definition.”</p>
+<p><b>Inside the domain, two sets.</b> COLLAPSE-DOMAIN (its derivation checked) separates the waves a collapse overlaps from what P registers; its alarm, that the overlap of principle C2 gives a domain with no edge, meets the later word. The author (5 December 2026): “every particle has an overlap with every other particle within the causal boundary (this includes in the past and future).” The later word leads; the edge is d2 (<a href="#s7-8">7.8</a>, item 4).</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>ALL-TIMES: the event's options are whole histories, one label for every moment</td><td>registry entry 2.3 (just is); its formal reading UNTRACED</td><td>the event acts on every moment at once; 3.2 to 3.4 apply</td><td>options at one moment only (momentum's 3.2); nothing in the outcome carries motion</td></tr>
+<tr><td>PAP1-21: the accepted output is a centre shift of the history</td><td>UNTRACED</td><td>the slice at t + d is the centre shift by D(i, t, o, t + d)</td><td>the output is a value of the type <code>Event</code> only; its values are out of scope</td></tr>
+<tr><td>𝒟<sub>P</sub>, the domain</td><td>DEFINITION, held by <code>object-collapse</code> 3.7; its edge d2</td><td>the event reaches every place inside P's causal boundary, past, present and future</td><td>no equation restricts the domain (COL-3, prose only)</td></tr>
+<tr><td>Which history is drawn</td><td>out of scope (registry entry 2.1)</td><td>never used</td><td>never used</td></tr>
+</table>
+</div>
+
+<div class="blk" id="p3-2">
+<h3>3.2 Velocity is a quantity of the history (G) · DEFINITION</h3>
+<p>On HIST-DIFF (each history's places are differentiable in t), body a's velocity in history o at the moment t is</p>
+<span class="eq">v<sub>a</sub>(o, t) = ∂<sub>t</sub> x<sub>a</sub>(o, t),</span>
+<p>x<sub>a</sub> body a's centre on M3,1's block in history o, t and x in one named observer's units (ONE-T; axiom A3.2). The carried velocity is the drawn history's own, v<sub>a</sub>(o*, t), at every later moment: that is what a whole-history option means (momentum's derivation, 3.5 (d)), not a derivation of the draw. Momentum, where it is used: Π = Σ<sub>a</sub> 𝓔<sub>a</sub>v<sub>a</sub>/C² (A3-M, UNTRACED, gap D-2); the identities of 3.3 hold for every quantity of the history, so they do not rest on which definition of momentum is taken.</p>
+<p><b>Instance (by substitution; no proof of its own).</b> Uniform histories x<sub>a</sub>(o, t) = y<sub>a</sub>(o) + u<sub>a</sub>(o)t: v<sub>a</sub>(o, t) = u<sub>a</sub>(o) at every moment.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>HIST-DIFF</td><td>HYPOTHESIS (the mathematics needs it)</td><td>a velocity at every moment of every history</td><td>no velocity of a history at t</td></tr>
+<tr><td>ONE-T: one t labels the moments of every body's history</td><td>HYPOTHESIS; whose time t is across separated bodies: COL-10 MISSING, TM-3 NOT FIXED</td><td>velocities of separated bodies read at one t</td><td>each body's velocity on its own time only</td></tr>
+<tr><td>A3.2: a reading belongs to the observer who makes it</td><td>axiom</td><td>every velocity in one named observer's units</td><td>readings of different observers mixed</td></tr>
+<tr><td>A3-M: Π = Σ𝓔v/C²</td><td>UNTRACED (gap D-2)</td><td>the momentum of a history as an instance of 3.3</td><td>3.3 still holds for the velocity; only the momentum instance needs it</td></tr>
+</table>
+</div>
+
+<div class="blk" id="p3-3">
+<h3>3.3 One event (G) · on file, by substitution</h3>
+<p>For every event with removed share 0 &lt; ρ &lt; 1 (R the removed histories, ρ = Σ<sub>o∈R</sub>P<sub>0</sub>(o)), k = ρ/(1 − ρ), every body a and every moment t:</p>
+<span class="eq">E<sub>1</sub>v<sub>a</sub>(t) − E<sub>0</sub>v<sub>a</sub>(t) = −k (v<sub>a,R</sub>(t) − v̄<sub>a</sub>(t)),   v<sub>a,R</sub>(t) = ρ⁻¹ Σ<sub>o∈R</sub> P<sub>0</sub>(o) v<sub>a</sub>(o, t),   v̄<sub>a</sub>(t) = E<sub>0</sub>v<sub>a</sub>(t),</span>
+<p>with one k at every t; and for any pass share g with E<sub>0</sub>[g] &gt; 0,</p>
+<span class="eq">E<sub>1</sub>v<sub>a</sub>(t) − E<sub>0</sub>v<sub>a</sub>(t) = Cov<sub>0</sub>(v<sub>a</sub>(t), g) / E<sub>0</sub>[g].</span>
+<p>So the expected velocity of a body is unchanged at t exactly when its removed histories' mean velocity at t is its mean over all (k &gt; 0). No force enters. <b>Carriers:</b> momentum's card M-2, whose core <a class="wc" href="../../freeze_cores/proved/MomCore_codex.lean"><code>mean_after_zero_one_reweight</code></a> <span class="pill vr">VERIFIED, NOT REVIEWED</span> holds for every quantity X in every real vector space, with X = v<sub>a</sub>(·, t) and P = P<sub>0</sub>, the odds after the event being P<sub>0</sub>g/ΣP<sub>0</sub>g (FILTER-ODDS-G); for any pass share, <code class="np">filtered_mean</code> <span class="pill np">PROVED, NOT PUBLIC</span> with the same X. Equally, momentum's card M-5, whose core <a class="wc" href="../../freeze_cores/proved/MomCore_codex.lean"><code>deriv_mean_after_zero_one_reweight</code></a> <span class="pill vr">VERIFIED, NOT REVIEWED</span>, with the amounts E equal to 1 on body a and 0 on the others, gives the same as the derivative of body a's expected place (HIST-DIFF). Derivation: <code>momentum</code>'s DERIVE-MOM, 3.2 and 3.5 (a) to (c), checked by CHECK-MOM; cited, not redone.</p>
+<p><b>What it does not give.</b> On history options the momentum's condition does not give the moment's, already for two bodies (CHECK-MOM C5, C7); cited, not redone.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>HIST-OPTIONS: the options are whole histories and the filter acts on them</td><td>HINT (the author, 30 November and 13 November 2026), with registry entry 2.3; formal reading UNTRACED</td><td>one k at every moment; the velocity is moved at every moment at once</td><td>the statement holds only for quantities of options at one moment</td></tr>
+<tr><td>FILTER-ODDS-G: the odds after the event are P<sub>0</sub>g/ΣP<sub>0</sub>g on history options, for any pass share</td><td>UNTRACED (CHECK-MOM C1)</td><td>3.3 as written</td><td>on file only for a pass share of 0 or 1 on options at one moment (<code>filtered_odds</code>, on REGION-ACTION and the three chance premises, UNTRACED)</td></tr>
+<tr><td>ODDS-ANY: P<sub>0</sub> any joint odds</td><td>the class (the one odds of THEORY_COMMON 2a is a member)</td><td>no product of the bodies' odds is needed</td><td>—</td></tr>
+<tr><td>0 &lt; ρ &lt; 1</td><td>the domain</td><td>k finite and positive</td><td>ρ = 0: nothing removed, no change; ρ = 1: no option is kept</td></tr>
+<tr><td>HIST-DIFF, ONE-T</td><td>HYPOTHESIS</td><td>as in 3.2</td><td>as in 3.2</td></tr>
+</table>
+</div>
+
+<div class="blk" id="p3-4">
+<h3>3.4 From one collapse to the next (G) · the target, to derive (card V-1; DT-16)</h3>
+<p>Events n = 1, …, N, any N, on whole-history options; o*<sub>n</sub> the history drawn at event n (given: the draw is out of scope); the move of the drawn history at event n</p>
+<span class="eq">δ<sub>a,n</sub>(t) := x<sub>a</sub>(o*<sub>n</sub>, t) − x<sub>a</sub>(o*<sub>n−1</sub>, t)   (DEFINITION; the histories of event n read as histories of the same bodies, ONE-T).</span>
+<p><b>(i)</b> The sum of the moves telescopes, and the derivative of a finite sum is the sum of the derivatives (HIST-DIFF):</p>
+<span class="eq">v<sub>a</sub>(o*<sub>N</sub>, t) = v<sub>a</sub>(o*<sub>0</sub>, t) + Σ<sub>n=1</sub><sup>N</sup> ∂<sub>t</sub>δ<sub>a,n</sub>(t).</span>
+<p>A move the same at every moment of an interval keeps the carried velocity there (a drift: the place moves, offset/τ for events τ apart); a move with a nonzero rate along the history changes it. Lean: <a class="tcl" href="#card-V-1"><code>carried_velocity_successive_events</code></a> <span class="pill tc">TO COME</span> (i), a statement that can be frozen now.</p>
+<p><b>(ii)</b> With CENTRED, that the expected history of event n's options before the filter is the history drawn at event n − 1, E<sub>P<sub>n</sub></sub>x<sub>a</sub>(·, t) = x<sub>a</sub>(o*<sub>n−1</sub>, t) (a formal reading, UNTRACED, of the author's words of 13 November 2026, a HINT; the author (13 November 2026): “If the current position is at the origin (x,y,z) and the wave collapses at 3,3,3 then the next draw is centered around 3,3,3.”), the expected change of the carried velocity at event n is 3.3's</p>
+<span class="eq">E[v<sub>a</sub>(o*<sub>n</sub>, t)] − v<sub>a</sub>(o*<sub>n−1</sub>, t) = −k<sub>n</sub> (v<sub>a,R,n</sub>(t) − v<sub>a</sub>(o*<sub>n−1</sub>, t)),</span>
+<p>and over N events, in expectation over the draws, the sum of these, each event's odds given the draws before. Lean: V-1 (ii), after the first step of a1.</p>
+<p><b>(iii) The constraint.</b> A body let go at rest relative to a platform accelerates (OBSERVED). Document 6 derives its acceleration from axiom A3: −a, a = C²∇ln f (<a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#r65-ii">Document 6, 3.5 (ii)</a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>force_on_every_carrier</code></a> <span class="pill fixed">PROVED</span>). The task a1 states what (ii) needs of each event's odds for the expected carried velocity to change by −a per unit of the body's own time, with the factor w of physical volume made by every curvature, each body's own included (THEORY_COMMON 2a; <code>force-gravity-overlap</code> F-2, the offset Cov<sub>p</sub>(x, w)/E<sub>p</sub>[w]), and whether the odds on file give it. If only moves the same at every moment come out, that is an alarm against Document 6's −a and the observation, to be reported with its premises. Its start on file: <code>ODDS_CurvedOdds.md</code>, D.5, item 4 (a). Lean: V-1 (iii), after a1.</p>
+<p>Every statement of (i) holds for any successor assignment (what the collapse at T sets for the next event's options: the Collapse object's M-12, NOT FIXED; COL-17, prose only), and (ii) for every one that meets CENTRED.</p>
+<p><b>Instances (by substitution, once V-1 stands; no proof of their own).</b> <code>force-gravity-overlap</code>'s reading (a) of its b2, acc = offset/τ², is the instance with events τ apart and a move linear in t; its reading (b), and an earlier yes of the author's to an equal rigid move, are the instance of a move the same at every moment. The author's worked history of 13 November stands in the thought-experiment box of <a href="#s7-3">7.3</a>, with both its numbers and its sentence; neither is chosen.</p>
+<p class="nyu"><b>Not yet understood.</b> What the collapse at T sets for the options of the next event and their odds (M-12); the step from an offset to an acceleration (the Collapse object's M-6; <code>force-gravity-overlap</code> F-4, its b2, which is this DT-16); whose time t is across separated bodies (COL-10, TM-3). Holder: a1, DERIVE-VEL (this document), one derivation with DT-16.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>CENTRED</td><td>HINT (13 November 2026); formal reading UNTRACED</td><td>(ii): the expected change at event n is −k<sub>n</sub>(v<sub>a,R,n</sub> − v<sub>a</sub>(o*<sub>n−1</sub>))</td><td>(ii) carries the extra term E<sub>P<sub>n</sub></sub>v<sub>a</sub>(t) − v<sub>a</sub>(o*<sub>n−1</sub>, t); (i) is unchanged</td></tr>
+<tr><td>The successor assignment</td><td>NOT FIXED (M-12; COL-17 prose only)</td><td>—</td><td>(i) holds for every one</td></tr>
+<tr><td>ONE-T</td><td>HYPOTHESIS</td><td>δ compares the same body at the same t across events</td><td>δ is not defined across events</td></tr>
+<tr><td>FILTER-ODDS-G, HIST-DIFF</td><td>UNTRACED; HYPOTHESIS</td><td>as in 3.3</td><td>as in 3.3</td></tr>
+<tr><td>The constraint −a</td><td>OBSERVED (a body let go on a platform accelerates); DERIVED in Document 6 from A3</td><td>a1's target for (iii)</td><td>(i) and (ii) stand; (iii) has no target</td></tr>
+</table>
+</div>
+
+<div class="blk" id="p3-5">
+<h3>3.5 Speed in the unit C (G) · on file, called</h3>
+<p><b>The unit.</b> Registry entry 3.2 (the author's anchor): C is the unit of every speed. For C &gt; 0 every signed reading is V = b·C with one number b = V/C (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L29"><code>speed_coordinate</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>); b(0) = 0, b(C) = 1, and in every frame the reading's b is zero exactly when that frame reads V = 0 (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L38"><code>zero_in_frame</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>): stopped is read in the frame taking the reading, and no frame is singled out.</p>
+<p><b>Below C.</b> SR-1 (<code>Proofs/SR/FromConservation.lean</code>), on its premises A3-E and A3-P (axiom A3, items 1 and 4, at a meeting at one place), A3-M (UNTRACED, gap D-2), the author's anchor that every uniformly moving frame is valid (words he approved; its three clauses UNTRACED as a split), S-H and S-I (readings of registry entry 1.0, unconfirmed, gap D-1), REG (regularity, with an everyday observation), O-MERGE and O-MOTION (OBSERVED), and κ = 1/C² (registry entry 3.2):</p>
+<ul class="plain">
+<li>the coefficient A = 1/√(1 − κv²) (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L273"><code>coeff_eq_gam</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, SR-L5); κ &lt; 0 excluded (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L308"><code>no_negative_kappa_line</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, SR-L6), κ = 0 excluded with O-MOTION (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L468"><code>galilean_excluded</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, SR-L11);</li>
+<li>composition stays inside, and the factor composes (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L323"><code>compose_inside</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L341"><code>gam_compose</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, SR-L7);</li>
+<li>the moving clock reads t/A (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L380"><code>moving_clock</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, SR-L8), so its rate is q = 1/γ with q² = 1 − V²/C²;</li>
+<li>H = γE<sub>0</sub> (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L488"><code>energy_function</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, SR-L12), so Hq = E<sub>0</sub>.</li>
+</ul>
+<p>With these two, the relation <code>ClockEnergy C V E₀ H q</code> holds (<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L172"><code>ClockEnergy</code></a>: its clock clause and Hq = E<sub>0</sub>), so for every E<sub>0</sub> &gt; 0:</p>
+<span class="eq">(∃ H q, ClockEnergy C V E<sub>0</sub> H q) ⟺ |V/C| &lt; 1;   C = sup{v ≥ 0 : ∃ H q, ClockEnergy C v E<sub>0</sub> H q};   H → ∞ as |V/C| → 1,</span>
+<p>(<a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L177"><code>finite_energy_domain</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L199"><code>finite_speed_supremum</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L213"><code>energy_tendsto_at_edge</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>), on SR-1's premises in place of the imported clock IP3 (IMPORT) and Hq = E (UNTRACED), which <code>ClockEnergy</code> names. The join is a substitution, stated here in words; whether it needs a Lean statement of its own (<a class="tcl" href="#card-V-2"><code>speed_below_C_from_conservation</code></a> <span class="pill tc">TO COME</span>) is a2's (gate test G2).</p>
+<p><b>Instances (by substitution; no proof of their own).</b> A body let go at rest at P, on a path where the work step holds (an arrangement every part of which is still), with SR-1's energy factor of its speed as a hypothesis, reaches Q with |v<sub>Q</sub>|² = C²(1 − Γ⁻²), Γ = exp(−W/C²) (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L584"><code>bridge_between_two_places_at_rest</code></a> <span class="pill fixed">PROVED</span>; BRIDGE_PROOF C1): below C for every finite W. A body with γf = e, read by the observer on a platform at its place with special relativity at one place, has v² = C²(1 − f²/e²) (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/CausalBoundary/SpeedCeiling.lean#L77"><code>read_speed</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>), below C² exactly when f² &gt; 0 (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/CausalBoundary/SpeedCeiling.lean#L88"><code>speed_below_iff</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>).</p>
+<p class="nyu"><b>Not yet understood.</b> That light moves at C: SR-1 derives the one speed that composition leaves unchanged (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L697"><code>invariant_speed_only</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>, SR-L17), not that light moves at it.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>A3-E, A3-P at a meeting at one place</td><td>axiom A3, items 1 and 4</td><td>SR-L10 to SR-L12: H = γE<sub>0</sub></td><td>no energy function is fixed</td></tr>
+<tr><td>The anchor: every uniformly moving frame is valid</td><td>HINT (the author's anchor); its split into three clauses UNTRACED</td><td>SR-L1 to SR-L9: the change of frame, A, the moving clock</td><td>in one frame the laws give no second frame (SR-L23)</td></tr>
+<tr><td>A3-M</td><td>UNTRACED (gap D-2)</td><td>SR-L10's balance of momentum</td><td>SR-L12 is not reached</td></tr>
+<tr><td>S-H, S-I</td><td>unconfirmed readings of registry entry 1.0 (gap D-1)</td><td>linearity and the even and odd parts (SR-L1 to SR-L3)</td><td>no linear change of frame</td></tr>
+<tr><td>O-MERGE, O-MOTION; REG</td><td>OBSERVED; regularity with an everyday observation</td><td>SR-L10, SR-L11; the interval of velocities</td><td>κ = 0 is not excluded</td></tr>
+<tr><td>κ = 1/C²</td><td>registry entry 3.2</td><td>speeds read in the unit C</td><td>κ is one positive constant, unit open</td></tr>
+</table>
+</div>
+
+<div class="blk" id="p3-6">
+<h3>3.6 Whose velocity (G) · on file, called; the join to come</h3>
+<p>For every space of places, every place with clock rate f &gt; 0 in A's units and amount m with f·m = 𝓜, and every velocity u relative to the observer on a platform there with |u|² &lt; C² (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>moving_observer_reads</code></a> <span class="pill rp">PROVED, REVIEW PENDING</span>):</p>
+<span class="eq">γ ≥ 1, γ²(1 − |u|²/C²) = 1;   clock rate f/γ, 0 &lt; f/γ ≤ f, f/γ = f ⟺ u = 0;   every m<sub>P</sub> with (f/γ)m<sub>P</sub> = 𝓜 is γm;   h u = γ²u, h w = w for w ⟂ u;</span>
+<p>and, for an observer let go at rest along a path with the clock step on it, γ = Γ = exp(−W/C²) and f/γ = f²/f<sub>0</sub>(start). Its special relativity at a place is IMPORT CS-P11, reduced; a2 says whether SR-L8 and SR-L9 replace it there. The grid of the place reads v = ΓV on the carrier's rulers and clock (BRIDGE_PROOF C6; <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a> <span class="pill fixed">PROVED</span>, (iii)). A's reading of a body's velocity is the platform's reading converted by the clock rate (A3.2) and the bridge's rulers; for an arrangement that is not round, by the author's method, the integral of f · dr taken step by step with the arrangement as point amounts (THEORY_COMMON 2a; <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_6_The_Conservation_Laws_Give_the_Field_Equations.html#nu1">Document 6, NU-1</a>). The join in one statement, <a class="tcl" href="#card-V-3"><code>velocity_read_by_observer</code></a> <span class="pill tc">TO COME</span>, is a2's: if it is a substitution, no new proof.</p>
+<p><b>Instance (by substitution; no proof of its own).</b> Where the integral of f · dr between two observers is zero, Γ = 1 (the bridge, (v)), f/γ is 1/γ, and the readings compose by SR-L7 exactly (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L323"><code>compose_inside</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L341"><code>gam_compose</code></a>).</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>Special relativity at a place inside <code>moving_observer_reads</code></td><td>IMPORT CS-P11, reduced by SR-1 to its anchors</td><td>f/γ and the rulers of the observer in motion</td><td>only the observer on a platform's readings</td></tr>
+<tr><td>The work step on the path</td><td>DERIVED from A3.1 and A3.2 for an arrangement every part of which is still; at every moment: STUB-AT-ONCE</td><td>γ = Γ for a body let go at rest</td><td>the observer's γ is a datum, not the integral of f · dr</td></tr>
+<tr><td>The reading of the bridge's rulers</td><td>premise 4 (HINT) or own units (DEFINITION)</td><td>the statement is the same under either reading</td><td>—</td></tr>
+<tr><td>A3.2</td><td>axiom</td><td>every reading converted into A's units</td><td>no comparison between observers</td></tr>
+</table>
+</div>
+
+<div class="blk" id="p3-7">
+<h3>3.7 At and past the causal boundary (G) · on file, called (Document 11; no new proof)</h3>
+<p><b>Each observer's own boundary.</b> Each observer's own length for the amount of energy inside a surface of equal clock rate equals that surface's area radius at one finite value of the integral of f · dr between the observer and the surface: the same surface for observers joined by a path along which the integral is zero, no place in common for observers between whom it is not zero (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L678"><code>own_length_surface_of_every_observer</code></a> <span class="pill fixed">PROVED</span>; <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_10_One_Causal_Boundary_for_Every_Observer_Holds_Exactly_Where_the_Integral_of_f_dr_Between_Them_Is_Zero.html">Document 10</a>). The author (3 December 2026): “The causal boudary of the frame of reference we're doing the calculations in.”</p>
+<p><b>The passage of Z</b> (Document 11, derivation <code>BEYOND_GENERAL</code>, section 5; Z the set where the clock rate f is zero, where the integral of f · dr from an observer on a platform has no bound):</p>
+<ul class="plain">
+<li><b>T1.3.</b> A's time along B's path runs at dt<sub>A</sub>/dτ<sub>B</sub> = e<sub>B</sub>/f², e<sub>B</sub> = γ<sub>B</sub>f the same along B's free path; it is finite at every arrival where f is bounded above zero, and has no bound as B reaches Z at a finite time of its own (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L274"><code>time_without_bound_before</code></a> <span class="pill fixed">PROVED</span>; <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_11_As_Time_Along_a_Body_Has_No_Bound_Where_the_Clock_Rate_Is_Zero_and_Runs_the_Other_Way_Past_It_in_Every_Continued_Account_of_an_Observer_in_Free_Motion.html#p3-2">Document 11, 3.2</a>).</li>
+<li><b>T3.1.</b> So the passage is at no finite moment of A, and A3.4, the total momentum the same at every moment of A, says nothing of the passage itself.</li>
+<li><b>T3.2</b> (with HC and HP). e<sub>B</sub> is the same along B's straightest path of C's description through Z (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L724"><code>energy_factor_constant_straightest</code></a> <span class="pill fixed">PROVED</span>): B's energy in A's units is one real number before, at and after the passage.</li>
+<li><b>T3.3</b> (with HC). Past Z, against A's scales, the clock rate share and the length along the motion are imaginary, B moves along the direction in which A's ruler is imaginary, and the energy and the momentum an observer on a platform would read are imaginary; in the account of the observers in free motion every reading is real.</li>
+<li><b>T3.4</b> (with HC, HP and HZ). A's continued description keeps the total exactly when the inner place is taken with the reversed sign, the sign of dt<sub>A</sub>/dτ<sub>B</sub> there (<a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L582"><code>signed_crossings</code></a> <span class="pill fixed">PROVED</span>, with <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L129"><code>rate_sign</code></a>; <a class="d6" href="https://chrisbergstrombeamish.github.io/general-relativity/Relativity/Textbook-Solution-Does-Not-Conserve-Energy/Document_11_As_Time_Along_a_Body_Has_No_Bound_Where_the_Clock_Rate_Is_Zero_and_Runs_the_Other_Way_Past_It_in_Every_Continued_Account_of_an_Observer_in_Free_Motion.html#p3-5">Document 11, 3.5</a>).</li>
+<li><b>T3.5.</b> The author's sentence (18 November 2026, Section 2.7): the mathematics gives the conservation and the imaginary direction against A's rulers, not the word “because”; listed for the author.</li>
+</ul>
+<p>Momentum enters 3.7 only through axiom A3.4 and the symmetry of a description that does not depend on T (mathematics), as Document 11 uses them; momentum's own derivation from the Collapse and Granularity is the <code>momentum</code> document's.</p>
+<table class="hyp"><tr><th>Hypothesis</th><th>Label</th><th>With it</th><th>Without it</th></tr>
+<tr><td>HC: C's description continues through Z, independent of T</td><td>HYPOTHESIS (Document 11, NU-8; not derived past Z)</td><td>T3.2 to T3.4</td><td>nothing past Z is derived; A's time along B's path is defined only up to Z</td></tr>
+<tr><td>HP: free bodies and light follow the straightest paths of that description</td><td>HYPOTHESIS (NU-8)</td><td>e<sub>B</sub> the same through Z (T3.2)</td><td>as above</td></tr>
+<tr><td>HZ: A's time a function along the path past Z</td><td>HYPOTHESIS</td><td>the sum with signs (T3.4)</td><td>T3.4 is not stated</td></tr>
+<tr><td>A3.4</td><td>axiom</td><td>T3.1</td><td>—</td></tr>
+</table>
+</div>
+</section>
+
+<section id="s4">
+<h2>4 · The Lean proof chain</h2>
+<p class="small">Each point's Lean, in short: the called statements (green edge) and this document's own cards (amber edge, to come). Inputs are what Lean takes as hypotheses; outputs are what it proves. The full cards, with their gate lines, are in <a href="#appxD">Appendix D</a>; the statements on file, character for character, in <a href="#appxC">Appendix C</a>.</p>
+
+<div class="fn-card called" id="c4-1"><h4>4.1 At once, at every moment: called</h4><dl>
+<dt>Definitions</dt><dd><code class="np">Event</code> (a component per block, from the event time, the label and the block's whole history); <code class="np">shiftHistory</code> (the centre shift on every moment of every block, one label).</dd>
+<dt><code class="np">accepted_successor</code></dt><dd><i>Inputs:</i> t, d &gt; 0, a label o, a history z accepted by the event at t. <i>Output:</i> t &lt; t + d; the successor relation; the slice at t + d on block i is centreShift(D(i, t, o, t + d), θ(i, t, o, t + d), z(i, t + d)). <i>Pseudo code:</i> the acceptance's step and its equation of histories, read at t + d.</dd>
+</dl></div>
+
+<div class="fn-card called" id="c4-2"><h4>4.2 Velocity as a quantity of the history: a definition</h4><dl>
+<dt>No card</dt><dd>v<sub>a</sub>(o, t) is <code>deriv (x a o) t</code>; it enters V-1's inputs with HIST-DIFF (each <code>x a o</code> differentiable).</dd>
+</dl></div>
+
+<div class="fn-card called" id="c4-3"><h4>4.3 One event: called, by substitution (no new card)</h4><dl>
+<dt><a class="wc" href="../../freeze_cores/proved/MomCore_codex.lean"><code>mean_after_zero_one_reweight</code></a> (momentum's M-2 core)</dt><dd><i>Inputs:</i> odds P with ΣP = 1, a pass share g equal to 0 on R and 1 off R, 0 &lt; Σ<sub>R</sub>P &lt; 1, any quantity X in a real vector space. <i>Output:</i> Σ(Pg/ΣPg)X − ΣPX = −(ρ/(1 − ρ))(ρ⁻¹Σ<sub>R</sub>PX − ΣPX). <i>Here:</i> X := v<sub>a</sub>(·, t).</dd>
+<dt><code class="np">filtered_mean</code></dt><dd>Any pass share: the mean after minus the mean before is Cov(X, g)/E[g]. <i>Here:</i> X := v<sub>a</sub>(·, t).</dd>
+<dt><a class="wc" href="../../freeze_cores/proved/MomCore_codex.lean"><code>deriv_mean_after_zero_one_reweight</code></a> (momentum's M-5 core)</dt><dd>The same for the amount-scaled derivative of the means; with the amounts 1 on body a and 0 on the others, the derivative of body a's expected place.</dd>
+<dt>Physics statements</dt><dd>momentum's <code>filtered_centre_every_body</code> (M-2) and <code>momentum_of_filter_every_moment</code> (M-5), to come there; 3.3 is their substitution X := v<sub>a</sub>(·, t).</dd>
+</dl></div>
+
+<div class="fn-card" id="card-V-1"><h4>4.4 V-1 <a class="tcl" href="#card-V-1"><code>carried_velocity_successive_events</code></a> <span class="pill tc">TO COME</span></h4><dl>
+<dt>Inputs</dt><dd>N; for each event n a finite set Ω<sub>n</sub> of whole histories, odds P<sub>n</sub> ≥ 0 with ΣP<sub>n</sub> = 1, a pass share g<sub>n</sub>, the drawn history o*<sub>n</sub> (given); places x : bodies → Ω<sub>n</sub> → ℝ → V, each differentiable (HIST-DIFF). For (ii): CENTRED and FILTER-ODDS-G with 0 &lt; ρ<sub>n</sub> &lt; 1.</dd>
+<dt>Output</dt><dd>(i) v<sub>a</sub>(o*<sub>N</sub>, t) = v<sub>a</sub>(o*<sub>0</sub>, t) + Σ<sub>n</sub>∂<sub>t</sub>δ<sub>a,n</sub>(t), and equal velocities on an interval where every δ is the same at every moment; (ii) the expected change at each event and summed; (iii) the condition on the odds that gives −a (stated by a1).</dd>
+<dt>Pseudo code</dt><dd>1 telescoping sum; 2 the derivative of a finite sum; 3 call the M-5 core (or M-2 at each t); 4 substitute CENTRED; (iii) a gap until a1.</dd>
+<dt>Test</dt><dd>uniform histories; a constant move gives equal velocities; moves linear in t, events τ apart, give offset/τ per event.</dd>
+<dt>Who writes</dt><dd>(i) and (ii) are pure mathematics once frozen; (iii) goes against textbook physics (motion carried by the Collapse) and is written with its independent check. Full card: <a href="#appxD-V1">Appendix D</a>.</dd>
+</dl></div>
+
+<div class="fn-card called" id="c4-5"><h4>4.5 Speed in the unit C: called; V-2 only if not a substitution</h4><dl>
+<dt>Called</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L29"><code>speed_coordinate</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L38"><code>zero_in_frame</code></a>; SR-1's <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L273"><code>coeff_eq_gam</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L308"><code>no_negative_kappa_line</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L468"><code>galilean_excluded</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L323"><code>compose_inside</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L380"><code>moving_clock</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L488"><code>energy_function</code></a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L177"><code>finite_energy_domain</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L199"><code>finite_speed_supremum</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L213"><code>energy_tendsto_at_edge</code></a>.</dd>
+<dt id="card-V-2">V-2 <a class="tcl" href="#card-V-2"><code>speed_below_C_from_conservation</code></a> <span class="pill tc">TO COME</span></dt><dd><i>Inputs:</i> SR-1's hypotheses as 3.5 lists them; E<sub>0</sub> &gt; 0. <i>Output:</i> finite H ⟺ |V/C| &lt; 1; C the least upper bound; H without bound at the edge. <i>Pseudo code:</i> 1 SR-L8 gives q = 1/γ in the form of <code>ClockEnergy</code>'s clock; 2 SR-L12 gives Hq = E<sub>0</sub>; 3 call the three theorems. <i>Test:</i> V = 0 gives H = E<sub>0</sub>. After a2; a substitution if the two Lean roots can share one statement (G2). Full card: <a href="#appxD-V2">Appendix D</a>.</dd>
+</dl></div>
+
+<div class="fn-card called" id="c4-6"><h4>4.6 Whose velocity: called; V-3 only if not a substitution</h4><dl>
+<dt>Called</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>moving_observer_reads</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L341"><code>gam_compose</code></a>.</dd>
+<dt id="card-V-3">V-3 <a class="tcl" href="#card-V-3"><code>velocity_read_by_observer</code></a> <span class="pill tc">TO COME</span></dt><dd><i>Inputs:</i> f &gt; 0 at the body's place in A's units; the bridge between places; u with |u| &lt; C; the body's velocity on the platform's instruments. <i>Output:</i> the body's velocity as A, as any observer on a platform and as any observer in motion reads it. <i>Pseudo code:</i> 1 <code>moving_observer_reads</code>; 2 the bridge's (iii) with BRIDGE_PROOF C6; 3 SR-L7. <i>Test:</i> a zero integral of f · dr gives SR-L7 alone. After a2; if a substitution, no new proof (G2). Full card: <a href="#appxD-V3">Appendix D</a>.</dd>
+</dl></div>
+
+<div class="fn-card called" id="c4-7"><h4>4.7 At and past the causal boundary: called (no new card)</h4><dl>
+<dt>Called</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L678"><code>own_length_surface_of_every_observer</code></a>; Document 11's <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L274"><code>time_without_bound_before</code></a> (T1.3), <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L724"><code>energy_factor_constant_straightest</code></a> (T3.2), <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L582"><code>signed_crossings</code></a> with <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L129"><code>rate_sign</code></a> (T3.4).</dd>
+</dl></div>
+</section>
+
+<section id="s5">
+<h2>5 · The Lean proofs, links and status</h2>
+<p class="small">Every Lean declaration this page cites (31 in all), with where it stands and its status. Public links go to the public repositories (lean-proofs, general-relativity; particle-reconstruction-lean-proofs); a declaration of the local patterns root is printed as code and marked not public; the verified cores are working copies in the index repository.</p>
+<table id="s5-table"><tr><th>Point</th><th>Declaration</th><th>Where</th><th>Status</th><th>Note</th></tr>
+<tr><td>3.1</td><td><code class="np">Event</code></td><td><code>collapse/collapse-from-observation/CollapseFromObservation/Ownership.lean</code>, line 348 (patterns root, local only, not public)</td><td><span class="pill df">DEFINITION</span></td><td>patterns root, local only</td></tr>
+<tr><td>3.1</td><td><code class="np">shiftHistory</code></td><td><code>collapse/collapse-from-observation/CollapseFromObservation/DefinedOptions.lean</code>, line 85 (patterns root, local only, not public)</td><td><span class="pill df">DEFINITION</span></td><td>patterns root, local only</td></tr>
+<tr><td>3.1</td><td><code class="np">accepted_successor</code></td><td><code>particle-patterns/ParticlePatterns/Handedness.lean</code>, line 145 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>patterns root; no independent review (a6)</td></tr>
+<tr><td>3.1</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L678"><code>own_length_surface_of_every_observer</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L678"><code>Proofs/General/CausalBoundary.lean</code>, line 678</a> (lean-proofs)</td><td><span class="pill fixed">PROVED</span></td><td>REV-9, REV-10, its corrections applied</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../freeze_cores/proved/MomCore_codex.lean"><code>mean_after_zero_one_reweight</code></a></td><td><a class="wc" href="../../freeze_cores/proved/MomCore_codex.lean"><code>freeze_cores/proved/MomCore_codex.lean</code></a>, line 18 (index repository, working copy)</td><td><span class="pill vr">VERIFIED, NOT REVIEWED</span></td><td>momentum&#x27;s M-2 core; plan/FROZEN.json: verified 4 December 2026, 18:03 PST</td></tr>
+<tr><td>3.3</td><td><a class="wc" href="../../freeze_cores/proved/MomCore_codex.lean"><code>deriv_mean_after_zero_one_reweight</code></a></td><td><a class="wc" href="../../freeze_cores/proved/MomCore_codex.lean"><code>freeze_cores/proved/MomCore_codex.lean</code></a>, line 579 (index repository, working copy)</td><td><span class="pill vr">VERIFIED, NOT REVIEWED</span></td><td>momentum&#x27;s M-5 core; plan/FROZEN.json: verified 4 December 2026, 18:03 PST</td></tr>
+<tr><td>3.3</td><td><code class="np">filtered_mean</code></td><td><code>collapse/collapse-from-observation/CollapseFromObservation/Momentum.lean</code>, line 161 (patterns root, local only, not public)</td><td><span class="pill np">PROVED, NOT PUBLIC</span></td><td>patterns root, certified module; no independent review (a6)</td></tr>
+<tr><td>3.4</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>force_on_every_carrier</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>Proofs/General/FieldEquations.lean</code>, line 1655</a> (lean-proofs)</td><td><span class="pill fixed">PROVED</span></td><td>REV-13, its corrections applied</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L29"><code>speed_coordinate</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L29"><code>internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean</code>, line 29</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>SpeedUnit; public, no independent review on file; the gate not yet applied</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L38"><code>zero_in_frame</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L38"><code>internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean</code>, line 38</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>SpeedUnit; public, no independent review on file; the gate not yet applied</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L172"><code>ClockEnergy</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L172"><code>internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean</code>, line 172</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill df">DEFINITION</span></td><td>SpeedUnit; its clock clause is the imported clock IP3</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L177"><code>finite_energy_domain</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L177"><code>internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean</code>, line 177</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>SpeedUnit; public, no independent review on file; the gate not yet applied</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L199"><code>finite_speed_supremum</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L199"><code>internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean</code>, line 199</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>SpeedUnit; public, no independent review on file; the gate not yet applied</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L213"><code>energy_tendsto_at_edge</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L213"><code>internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean</code>, line 213</a> (particle-reconstruction-lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>SpeedUnit; public, no independent review on file; the gate not yet applied</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L273"><code>coeff_eq_gam</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L273"><code>Proofs/SR/FromConservation.lean</code>, line 273</a> (lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>SR-1, SR-L5; public, no independent review on file</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L308"><code>no_negative_kappa_line</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L308"><code>Proofs/SR/FromConservation.lean</code>, line 308</a> (lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>SR-1, SR-L6; public, no independent review on file</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L468"><code>galilean_excluded</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L468"><code>Proofs/SR/FromConservation.lean</code>, line 468</a> (lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>SR-1, SR-L11; public, no independent review on file</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L323"><code>compose_inside</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L323"><code>Proofs/SR/FromConservation.lean</code>, line 323</a> (lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>SR-1, SR-L7; public, no independent review on file</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L341"><code>gam_compose</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L341"><code>Proofs/SR/FromConservation.lean</code>, line 341</a> (lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>SR-1, SR-L7; public, no independent review on file</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L380"><code>moving_clock</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L380"><code>Proofs/SR/FromConservation.lean</code>, line 380</a> (lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>SR-1, SR-L8; public, no independent review on file</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L488"><code>energy_function</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L488"><code>Proofs/SR/FromConservation.lean</code>, line 488</a> (lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>SR-1, SR-L12; public, no independent review on file</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L697"><code>invariant_speed_only</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L697"><code>Proofs/SR/FromConservation.lean</code>, line 697</a> (lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>SR-1, SR-L17; public, no independent review on file</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L584"><code>bridge_between_two_places_at_rest</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L584"><code>Proofs/General/Scale.lean</code>, line 584</a> (lean-proofs)</td><td><span class="pill fixed">PROVED</span></td><td>REV-9, REV-10, its corrections applied</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/CausalBoundary/SpeedCeiling.lean#L77"><code>read_speed</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/CausalBoundary/SpeedCeiling.lean#L77"><code>Proofs/CausalBoundary/SpeedCeiling.lean</code>, line 77</a> (lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>CB-3; no independent review on file</td></tr>
+<tr><td>3.5</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/CausalBoundary/SpeedCeiling.lean#L88"><code>speed_below_iff</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/CausalBoundary/SpeedCeiling.lean#L88"><code>Proofs/CausalBoundary/SpeedCeiling.lean</code>, line 88</a> (lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>CB-4; no independent review on file</td></tr>
+<tr><td>3.6</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>moving_observer_reads</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>Proofs/General/Motion.lean</code>, line 592</a> (lean-proofs)</td><td><span class="pill rp">PROVED, REVIEW PENDING</span></td><td>GR_PROMPT.md: proved, review pending (a6)</td></tr>
+<tr><td>3.6</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>Proofs/General/Scale.lean</code>, line 432</a> (lean-proofs)</td><td><span class="pill fixed">PROVED</span></td><td>REV-9, REV-10, its corrections applied</td></tr>
+<tr><td>3.7</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L274"><code>time_without_bound_before</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L274"><code>Proofs/General/Beyond.lean</code>, line 274</a> (lean-proofs)</td><td><span class="pill fixed">PROVED</span></td><td>REV-14, its corrections applied</td></tr>
+<tr><td>3.7</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L724"><code>energy_factor_constant_straightest</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L724"><code>Proofs/General/Beyond.lean</code>, line 724</a> (lean-proofs)</td><td><span class="pill fixed">PROVED</span></td><td>REV-15, its corrections applied</td></tr>
+<tr><td>3.7</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L582"><code>signed_crossings</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L582"><code>Proofs/General/Beyond.lean</code>, line 582</a> (lean-proofs)</td><td><span class="pill fixed">PROVED</span></td><td>REV-14, its corrections applied</td></tr>
+<tr><td>3.7</td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L129"><code>rate_sign</code></a></td><td><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L129"><code>Proofs/General/Beyond.lean</code>, line 129</a> (lean-proofs)</td><td><span class="pill fixed">PROVED</span></td><td>REV-14, its corrections applied</td></tr>
+</table>
+<h3>This document's own statements, to come</h3>
+<table><tr><th>Card</th><th>Statement</th><th>Status</th></tr>
+<tr><td>V-1</td><td><a class="tcl" href="#card-V-1"><code>carried_velocity_successive_events</code></a></td><td><span class="pill tc">TO COME</span></td></tr>
+<tr><td>V-2</td><td><a class="tcl" href="#card-V-2"><code>speed_below_C_from_conservation</code></a></td><td><span class="pill tc">TO COME</span></td></tr>
+<tr><td>V-3</td><td><a class="tcl" href="#card-V-3"><code>velocity_read_by_observer</code></a></td><td><span class="pill tc">TO COME</span></td></tr>
+</table>
+<h3 id="s5-gaps">The gaps, and the plan to close each</h3>
+<ol>
+<li id="gap-1"><b>V-1 (i)</b>, the telescoping identity of the carried velocity: the statement can be frozen now; the Lean writer of the patterns root writes it after that root's current writer, beside momentum's M-5.</li>
+<li id="gap-2"><b>V-1 (ii)</b>, the expected change at each event: frozen after the first step of a1 (the form of CENTRED); it rests on FILTER-ODDS-G on history options, UNTRACED, which is carried as a named hypothesis.</li>
+<li id="gap-3"><b>V-1 (iii)</b>, the constraint −a: a1, DERIVE-VEL (one derivation with DT-16, which <code>force-gravity-overlap</code> calls as its b2), then its independent check CHECK-VEL; Lean after both.</li>
+<li id="gap-4"><b>V-2 and V-3</b>: a2, DERIVE-VEL-READ, decides whether each is a substitution (then no new proof) and whether SR-1 replaces the imported special relativity at a place (CS-P11) inside <code>moving_observer_reads</code>; Lean only for what is not a substitution.</li>
+<li id="gap-5"><b>Reviews owed on called Lean</b> (a6): <code>moving_observer_reads</code>; <code>filtered_mean</code> (shared with <code>momentum</code>'s a4); <code>accepted_successor</code>. SR-1 (<code>FromConservation.lean</code>), <code>SpeedCeiling.lean</code> and <code>SpeedUnit.lean</code> have no independent review on file; the patterns root's declarations here are not public. Plan: one independent review each, in the batch of open proofs.</li>
+<li id="gap-6"><b>Momentum's physics statements</b> M-2 and M-5 (<code>filtered_centre_every_body</code>, <code>momentum_of_filter_every_moment</code>): built by momentum's Lean writer; their cores are verified. 3.3 cites the cores by substitution meanwhile.</li>
+<li id="gap-7"><b>Not cited, listed for the Part I edition</b> (a7): CB-5 <code>speed_at_boundary</code> and CB-6 <code>boundary_one_statement</code> of <code>SpeedCeiling.lean</code>. They place the boundary where the clock rate reaches zero, which the standing words exclude (each observer's boundary is its own surface), and their comments use two retired words.</li>
+</ol>
+<p class="small">Physics derivations (one short physics proof beside each Lean proof, not load bearing): none is written yet for V-1 to V-3; the called Lean of Part I has its pages in the physics-proofs repository where its README says so.</p>
+</section>
+
+<section id="s6">
+<h2>6 · Definitions</h2>
+<dl class="dep">
+<dt id="d-history">History</dt><dd>A map from the moments of the history (past and future) to each block's states, one block for M3,1 and one for each of the seven internal spaces: <code>History W Frame = (i : S) → Frame → W i</code>.</dd>
+<dt id="d-option">History option</dt><dd>One whole history among the finite set Ω of options of one event; one label o selects it at every block and every moment (COL-11; registry entry 2.3; HIST-OPTIONS).</dd>
+<dt id="d-drawn">Drawn history o*</dt><dd>The option the Collapse draws at an event. Which one is drawn is out of scope (registry entry 2.1): it is given, never computed.</dd>
+<dt id="d-va">v<sub>a</sub>(o, t)</dt><dd>Body a's velocity in history o at the moment t: ∂<sub>t</sub>x<sub>a</sub>(o, t), x<sub>a</sub> its centre on M3,1's block, in one named observer's units.</dd>
+<dt id="d-carried">Carried velocity</dt><dd>The drawn history's own velocity at every later moment, v<sub>a</sub>(o*, t).</dd>
+<dt id="d-delta">Move δ<sub>a,n</sub>(t)</dt><dd>x<sub>a</sub>(o*<sub>n</sub>, t) − x<sub>a</sub>(o*<sub>n−1</sub>, t): the move of the drawn history at event n, at the moment t.</dd>
+<dt id="d-rho">ρ, R, k</dt><dd>R the options the filter removes; ρ = Σ<sub>o∈R</sub>P<sub>0</sub>(o) their share under the odds before the event; k = ρ/(1 − ρ), the removed share over the kept share (0 &lt; ρ &lt; 1).</dd>
+<dt id="d-means">E<sub>0</sub>, E<sub>1</sub>, v<sub>a,R</sub>, v̄<sub>a</sub></dt><dd>Means under the odds before (P<sub>0</sub>) and after (P<sub>0</sub>g/ΣP<sub>0</sub>g) the event; v<sub>a,R</sub>(t) the mean of v<sub>a</sub>(·, t) over the removed options, v̄<sub>a</sub>(t) its mean over all.</dd>
+<dt id="d-centred">CENTRED</dt><dd>The expected history of event n's options before the filter is the history drawn at event n − 1: E<sub>P<sub>n</sub></sub>x<sub>a</sub>(·, t) = x<sub>a</sub>(o*<sub>n−1</sub>, t) (a formal reading, UNTRACED, of the author's words of 13 November 2026).</dd>
+<dt id="d-domain">𝒟<sub>P</sub></dt><dd>{(t, x) : x inside the causal boundary of P at P's moment t}, every t, P the frame of the calculation; held by <code>object-collapse</code> 3.7.</dd>
+<dt id="d-b">b = V/C</dt><dd>The number of a signed speed reading V in the unit C (registry entry 3.2); 0 is stopped in the frame taking the reading, 1 is C.</dd>
+<dt id="d-f">f, f/γ</dt><dd>f the clock rate at a place in A's units (A the observer at infinite distance); f/γ the clock rate of an observer moving at u relative to the observer on a platform there, γ = 1/√(1 − |u|²/C²).</dd>
+<dt id="d-Gamma">Γ, W</dt><dd>W the integral of f · dr from P to Q; Γ = exp(−W/C²) = f<sub>P</sub>/f<sub>Q</sub>, the factor of the bridge between P and Q.</dd>
+<dt id="d-Z">Z</dt><dd>The set where the clock rate f is zero: where the integral of f · dr from an observer on a platform has no bound, the same set for every observer on a platform (Document 6, 3.6 (a)). Each observer's causal boundary is its own surface (Document 10); Z is named here as the place of the passage of 3.7.</dd>
+<dt id="d-HC">HC, HP, HZ</dt><dd>The named hypotheses of Document 11 past Z: the description of the observers in free motion continues through Z, independent of T (HC); free bodies and light follow its straightest paths (HP); A's time is a function along the path past Z (HZ). None is derived past Z.</dd>
+</dl>
+</section>
+
+<section id="s7">
+<h2>7 · Everything else</h2>
+
+<h3 id="s7-1">7.1 The derivation in outline, with its carriers</h3>
+<ol>
+<li>The event acts on whole histories at one event time (COL-11; <code>Event</code>, <code>shiftHistory</code>; registry entry 2.3), inside 𝒟<sub>P</sub> (<code>object-collapse</code> 3.7). DEFINITION.</li>
+<li>Velocity is the derivative in t of a body's centre along a history (3.2). DEFINITION; the carried velocity is the drawn history's own (momentum's DERIVE-MOM 3.5 (d)).</li>
+<li>Granularity's filter and the renormalised odds move the mean of every quantity of the history by −k(Q<sub>R</sub> − Q<sub>0</sub>); with Q = v<sub>a</sub>(·, t), 3.3 (momentum's M-2 and M-5 cores, verified; DERIVE-MOM 3.2 and 3.5, checked by CHECK-MOM).</li>
+<li>From one collapse to the next: the telescoping identity and, with CENTRED, the expected change per event; the constraint −a as the target (3.4; a1, DT-16; to derive).</li>
+<li>The unit C and the speed ceiling on SR-1 (3.5; SpeedUnit and SR-1, public, no independent review).</li>
+<li>The readings of observers in any motion and between places (3.6; <code>moving_observer_reads</code>, the bridge).</li>
+<li>The passage of Z, called from Document 11 (3.7; reviewed REV-14, REV-15).</li>
+</ol>
+
+<h3 id="s7-2">7.2 Common specific cases, each solved by the general result</h3>
+<p>The author (3 December 2026): “We can create a list of common, specific cases.” Each case below gets no proof of its own.</p>
+<ul class="plain">
+<li><b>A free body between collapses:</b> its drawn history goes on with its own velocity (3.2); whether its expected centre of energy moves uniformly between events is momentum's 3.5 (e), not yet understood.</li>
+<li><b>A body let go on a platform:</b> it accelerates (OBSERVED); 3.4 (iii) states the condition on the odds that would give Document 6's −a.</li>
+<li><b>Bodies whose odds overlap:</b> each body's expected velocity moves by −k(v<sub>R</sub> − v̄) at every moment of the event (3.3).</li>
+<li><b>A body from rest at one place to another:</b> |v<sub>Q</sub>|² = C²(1 − Γ⁻²), below C for every finite W (3.5, the instance of the bridge).</li>
+<li><b>An observer in motion:</b> its clock rate is f/γ, its readings γ times the platform's (3.6).</li>
+<li><b>A body through Z:</b> its energy in A's units is the same through Z on HC and HP; its momentum against A's scales past Z is imaginary, and real in the free observers' account (3.7).</li>
+<li><b>Light:</b> every observer on the way reads a quantum at the sender's own reading times f(sender)/f(own), and the factors of the links multiply (the derivation of each observer's own boundary, OWN_BOUNDARY, item 6); that light moves at C is not derived here (3.5).</li>
+</ul>
+
+<h3 id="s7-3">7.3 The author's example of 13 November</h3>
+<div class="thought">
+<p class="lab">THOUGHT EXPERIMENT: the roadmap (not load bearing)</p>
+<p>The author's worked history of 13 November 2026, quoted with both its numbers and its sentence. Before the collapse, three moments of one body's history, (0,0,−1,−1), (0,0,0,0), (0,0,1,1) (two distance coordinates, then the third and the time); after it, (0,0,−.56,−1), (0,0,0.5,0), (0,0,0.52,1): moves of +0.44, +0.5 and −0.48 at the three moments. The author (13 November 2026): “Also, not that the collapse at t=0 effected all collapses in the past and future. I deliberately didn't move all +.5. The collapse happens at once and if it moved t=0 by 0.5 it would probably move everything in the past and future  by something close to 0.5.” And: “You can do the exact calculations, but I think you can understand my logic.”</p>
+<p>Its steps point to the general statements: the collapse at one time acts on every moment (3.1); the drawn history goes on (3.2); the move differs from moment to moment, so the carried velocity changes by the move's rate (3.4 (i)). The numbers and the sentence read differently (unequal moves; “something close to 0.5”), and an earlier yes of the author's to an equal rigid move is kept beside them: neither is chosen. Nothing in 3.1 to 3.7 uses what is particular to this example. It is taken with the toy calculations (gate report, 7.11) and listed for the author.</p>
+</div>
+
+<h3 id="s7-4">7.4 Worked examples</h3>
+<p>None. The author (3 December 2026): “My expectation is we will ONLY include specific toy calculations of worked examples once the thoery is completed.”</p>
+
+<h3 id="s7-5">7.5 What is not yet understood</h3>
+<ol>
+<li id="nyu-1">Which histories are options at an event, and their odds before it (the Collapse object's M-12, NOT FIXED; COL-17, prose only); CENTRED is a formal reading. Holder: a1.</li>
+<li id="nyu-2">Between events: whether the expected centre of energy moves uniformly (momentum's 3.5 (e)), and the wave in M3,1 between collapses (the missing-items list, a27; B24 is on file for one free body). Holder: <code>momentum</code> and <code>object-geometry</code>.</li>
+<li id="nyu-3">Whose time t is across separated bodies (COL-10, MISSING; TM-3, NOT FIXED); the observation named on file: clocked onsets at separated sites. Holder: <code>object-collapse</code>.</li>
+<li id="nyu-4">The least length per least time step on each internal space, and its ratio (the older Units page). Held by <code>units-distance-velocity</code> a3; <code>collapse-minimum-step</code> is to cite it.</li>
+<li id="nyu-5">The spatial phase bound |k<sub>j</sub>| ≤ ω<sub>j</sub>/C, which a causal boundary alone does not give (Minimum-Collapse-Step 6.3), and the tie of <code>readInside_motion</code> to the boundary's definition, which now exists (Document 10). Holder: <code>collapse-minimum-step</code>.</li>
+<li id="nyu-6">That light moves at C: SR-1 derives the one speed that composition keeps (SR-L17), not that light moves at it.</li>
+<li id="nyu-7">The step from one collapse to the next to an acceleration (3.4 (iii); the Collapse object's M-6; <code>force-gravity-overlap</code>'s F-4). Holder: a1 with DT-16.</li>
+</ol>
+
+<h3 id="s7-6">7.6 The premise table</h3>
+<table><tr><th>Premise</th><th>Label</th><th>Where used</th><th>Granularity or the Collapse</th></tr>
+<tr><td>The Collapse happens at all times and carries motion to the next moment (registry entry 2.3)</td><td>registry (just is)</td><td>3.1, 3.2</td><td>the Collapse itself</td></tr>
+<tr><td>ALL-TIMES, HIST-OPTIONS: the event's options are whole histories, the filter acts on them</td><td>HINT; formal reading UNTRACED</td><td>3.1 to 3.4</td><td>the Collapse (its options are Granularity's, GRN-OPT)</td></tr>
+<tr><td>PAP1-21: the accepted output is a centre shift</td><td>UNTRACED</td><td>3.1</td><td>the Collapse</td></tr>
+<tr><td>𝒟<sub>P</sub>, the domain</td><td>DEFINITION; edge d2</td><td>3.1</td><td>the Collapse (COL-3), with the Geometry's f · dr</td></tr>
+<tr><td>FILTER-ODDS-G: P<sub>1</sub> = P<sub>0</sub>g/ΣP<sub>0</sub>g on history options, any pass share</td><td>UNTRACED</td><td>3.3, 3.4</td><td>Granularity (the pass share) and the Collapse (the odds)</td></tr>
+<tr><td>REGION-ACTION and the three chance premises, under the filtered odds on file</td><td>UNTRACED</td><td>3.3 (through FILTER-ODDS)</td><td>the Collapse's odds, with the Geometry's volume</td></tr>
+<tr><td>ODDS-ANY</td><td>the class</td><td>3.3</td><td>the Collapse's odds (any member)</td></tr>
+<tr><td>CENTRED</td><td>HINT; formal reading UNTRACED</td><td>3.4 (ii)</td><td>the Collapse (what it sets for the next event, M-12)</td></tr>
+<tr><td>ONE-T</td><td>HYPOTHESIS</td><td>3.2 to 3.4</td><td>the Collapse (the at-once moment, COL-10 with TM-3)</td></tr>
+<tr><td>HIST-DIFF: histories differentiable in t</td><td>HYPOTHESIS (mathematics)</td><td>3.2 to 3.4</td><td>Granularity bears on it: every quantity is resolved only to the grain, and the steps of the Collapse have a least length (registry entry 2.2); whether a velocity is a derivative or a ratio over the least step is not on file</td></tr>
+<tr><td>A3.2: a reading belongs to the observer who makes it</td><td>axiom</td><td>3.2, 3.6</td><td>neither (the Geometry's clock rate)</td></tr>
+<tr><td>A3-M: Π = Σ𝓔v/C²</td><td>UNTRACED (gap D-2)</td><td>3.2 (instance), SR-1</td><td>momentum is derived from the Collapse and Granularity (<code>momentum</code>); this definition is not yet traced to them</td></tr>
+<tr><td>SR-1's A3-E, A3-P at one place</td><td>axiom A3</td><td>3.5</td><td>the Collapse obeys conservation (registry entry 2.1)</td></tr>
+<tr><td>The anchor: every uniformly moving frame is valid</td><td>HINT; split UNTRACED</td><td>3.5</td><td>not on file</td></tr>
+<tr><td>S-H, S-I</td><td>unconfirmed readings of registry entry 1.0</td><td>3.5</td><td>the Geometry (M3,1)</td></tr>
+<tr><td>REG; O-MERGE, O-MOTION</td><td>regularity; OBSERVED</td><td>3.5</td><td>observations</td></tr>
+<tr><td>κ = 1/C²: C the unit of every speed</td><td>registry entry 3.2 (just is)</td><td>3.5</td><td>an anchor</td></tr>
+<tr><td>Special relativity at a place inside <code>moving_observer_reads</code> and in BRIDGE_PROOF C1</td><td>IMPORT CS-P11, reduced by SR-1</td><td>3.6; the instances of 3.5</td><td>not on file</td></tr>
+<tr><td>The work step</td><td>DERIVED from A3.1, A3.2 (every part still); at every moment STUB-AT-ONCE</td><td>3.5, 3.6 (instances)</td><td>the Geometry's f · dr</td></tr>
+<tr><td>The reading of the bridge's rulers</td><td>premise 4 (HINT) or own units (DEFINITION)</td><td>3.6</td><td>the Geometry</td></tr>
+<tr><td>HC, HP, HZ</td><td>HYPOTHESIS (NU-8)</td><td>3.7</td><td>not on file</td></tr>
+<tr><td>A3.4: momentum the same at every moment; every change at once</td><td>axiom</td><td>3.7 (T3.1)</td><td>the Collapse (it acts at once; Document 5)</td></tr>
+<tr><td>A body let go on a platform accelerates</td><td>OBSERVED</td><td>3.4 (iii)</td><td>the observation that constrains the Collapse's odds</td></tr>
+<tr><td>Which history is drawn</td><td>out of scope (registry entry 2.1)</td><td>never</td><td>the Collapse's own workings</td></tr>
+</table>
+
+<h3 id="s7-7">7.7 The law list</h3>
+<table><tr><th>Law</th><th>Label</th><th>What rests on it here</th><th>Verdict</th></tr>
+<tr><td>FILTER-ODDS-G</td><td>UNTRACED</td><td>3.3, 3.4</td><td>a named hypothesis of every statement that uses it; for the author's list</td></tr>
+<tr><td>HIST-OPTIONS' formal reading (ALL-TIMES); CENTRED; PAP1-21; A3-M</td><td>UNTRACED</td><td>3.1 to 3.4; SR-1</td><td>named hypotheses; for the author's list</td></tr>
+<tr><td>ONE-T, HIST-DIFF</td><td>HYPOTHESIS</td><td>3.2 to 3.4</td><td>named where used</td></tr>
+<tr><td>The anchor of SR-1; S-H, S-I</td><td>HINT (its split UNTRACED); unconfirmed readings</td><td>3.5</td><td>named premises of SR-1</td></tr>
+<tr><td>IP3 (the imported clock) and Hq = E</td><td>IMPORT; UNTRACED</td><td>nothing: retired from 3.5 by SR-1</td><td>retired here</td></tr>
+<tr><td>CS-P11, special relativity at a place</td><td>IMPORT, reduced</td><td>3.6 (inside <code>moving_observer_reads</code>); the instances of 3.5</td><td>a2 says whether SR-L8 and SR-L9 replace it</td></tr>
+<tr><td>HC, HP</td><td>HYPOTHESIS (NU-8)</td><td>3.7 only</td><td>named; not derived past Z</td></tr>
+<tr><td>Light moves at C</td><td>IMPORT</td><td>nothing: the comparison side only</td><td>not used</td></tr>
+<tr><td>A4, dp/dT = F; a force as the slope of an energy</td><td>IMPORT</td><td>nothing</td><td>not used anywhere</td></tr>
+</table>
+<p>Registry entries 2.1 to 2.3 and axiom A3 are the theory's axioms, not laws to review. Unreviewed laws or imports a result here rests on: CS-P11 (IMPORT, reduced) in 3.6 and in the instances of 3.5; every other premise is an axiom, a registry entry, an observation, or a named UNTRACED hypothesis.</p>
+
+<h3 id="s7-8">7.8 Listed for the author (no new question)</h3>
+<ol>
+<li>Whether the wave's motion in M3,1 between collapses is derived or anchored is already asked (the list of questions, A4); it bears on 3.2's “between events”.</li>
+<li>“What small is” is already asked (A7); it bears on item 4 of 7.5.</li>
+<li>The numbers of the author's example of 13 November and his sentence “something close to 0.5” read differently; an earlier yes to an equal rigid move is kept beside “I deliberately didn't move all +.5”; neither is chosen (3.4, 7.3).</li>
+<li>COLLAPSE-DOMAIN's alarm (the overlap gives a domain with no edge) and the later word of 5 December, “within the causal boundary (this includes in the past and future)”: the later word leads; the edge is d2.</li>
+<li>The “because” of 18 November: the mathematics gives the conservation and the imaginary direction against A's rulers, not the “because” (3.7, T3.5).</li>
+<li>The law list of 7.7, its unreviewed laws and imports.</li>
+<li>A hint of the author's on this document, on file and not yet used. The author (4 December 2026): “One final hint. It talks about how velocity is encoded, and how collapse happens over the entire causal boundary. This opens up to a strange idea that we're not looking back in time, (let's revisit how light moves, and how long it would take light to move from point A to point B in our frame of reference).” No calculation is made here.</li>
+</ol>
+
+<h3 id="s7-9">7.9 Observations</h3>
+<p>No observation is read in on this page, and no measured number is used. The observations that could decide E1 and E2 are named there, not made.</p>
+
+<h3 id="s7-10">7.10 Secondary documents</h3>
+<ul class="plain">
+<li>S1 The older Units page (now <code>units-distance-velocity</code>'s): its countermodels show that the collapse at all times does not, on its own, fix the internal speeds (<code>all_times_countermodels</code>).</li>
+<li>S2 Minimum-Collapse-Step: time as a distance, d = ‖x‖ + C|Δt|.</li>
+<li>S3 The author's example of 13 November (the box of 7.3).</li>
+<li>S4 B24, one free body between collapses: one narrowest moment, growing both ways. The author (5 December 2026): “The wave function spreads out in the past and future.”</li>
+<li>S5 COLLAPSE-DOMAIN and OVERLAP-EDGE (the domain and its edge).</li>
+<li>S6 “What Comes After Forever?” (an older page; HINT).</li>
+</ul>
+
+<h3 id="s7-11">7.11 Gate report (G8)</h3>
+<p>New proofs, general: N = 1 to 3 (V-1; V-2 and V-3 only if not substitutions). Specific: S = 0. Worked examples: W = 0. Toy calculations and thought experiments: T = 1 (the box of 7.3, listed for the author). No statement here uses an approximation or singles out a place; there is no difference between inside and outside L.</p>
+</section>
+
+<section id="appxA">
+<h2>Appendix A · Objections, each with where it is answered</h2>
+<p class="small">The objections a reader trained on textbook physics would raise, in the objector's words, each with the place on this page that answers it. None is a new proof: each is an instance of a general statement above.</p>
+<ol>
+<li><p class="obj">“A velocity can only change through a force; a change at a collapse breaks inertia.”</p><p>The premise is E1's, labelled IMPORT. At an event the change is −k(v<sub>R</sub> − v̄), from the filter and the odds alone (3.3); the established law is the case v<sub>R</sub> = v̄. The burden is on a premise that leaves the event out (E1, part 4).</p></li>
+<li><p class="obj">“The draw is random, so nothing definite follows about velocity.”</p><p>Which history is drawn is out of scope and never enters. 3.3 is a statement in expectation over the draw, by the odds the draw uses; 3.2 says what a drawn history carries, by the meaning of a whole-history option.</p></li>
+<li><p class="obj">“Acting on the past and the future sends signals backward in time.”</p><p>Nothing on this page sends or receives a signal. 3.1 defines the event's domain, inside P's causal boundary over past, present and future; what P registers is a separate set (COLLAPSE-DOMAIN, 3.1), and every change acts at once (Document 5).</p></li>
+<li><p class="obj">“The ceiling at C is put in by hand.”</p><p>C is the unit of speed (registry entry 3.2, an anchor). That a body with rest energy has a finite energy only below C follows from SR-1's derivation of the moving clock and of H = γE<sub>0</sub> from A3 with the anchor, with κ &lt; 0 and κ = 0 excluded (3.5).</p></li>
+<li><p class="obj">“This is only special relativity again.”</p><p>Special relativity at one place is the bridge (E2); the extension is f/γ for every observer in any motion at any place and the speed a body reaches from rest from the integral of f · dr alone (3.6, 3.5).</p></li>
+<li><p class="obj">“Imaginary momentum is unphysical.”</p><p>It is imaginary only against A's scales past Z; in the account of the observers in free motion every reading is real, and the energy in A's units is the same through Z (3.7, T3.2, T3.3).</p></li>
+<li><p class="obj">“Only a move of the whole history by one amount is consistent with conservation.”</p><p>3.4 (i) holds for every successor assignment; a move the same at every moment and a move with a rate along the history are both instances. The author's example has unequal moves; neither form is chosen (7.3).</p></li>
+<li><p class="obj">“The worked history of 13 November shows the acceleration.”</p><p>It stands in a box as a roadmap, not load bearing (7.3); no step of 3.1 to 3.7 uses it, and the acceleration is the open target of 3.4 (iii).</p></li>
+<li><p class="obj">“Momentum is conserved because the laws do not change from place to place; nothing more is needed.”</p><p>The momentum's change at an event is computed from the Collapse and Granularity in the <code>momentum</code> document, with the conditions under which it is zero; 3.3 is its velocity form. Axiom A3.4 enters this page only in 3.7, as Document 11 uses it.</p></li>
+</ol>
+</section>
+
+<section id="appxB">
+<h2>Appendix B · What is shown and what is not yet shown</h2>
+<table><tr><th>Statement</th><th>State</th><th>Where</th></tr>
+<tr><td>The event acts on every moment and every block at once, one label; the accepted slice at t + d is a centre shift</td><td>DEFINITION on file; <code>accepted_successor</code> proved (not public)</td><td>3.1</td></tr>
+<tr><td>The domain 𝒟<sub>P</sub>, past, present and future</td><td>written form held by <code>object-collapse</code> 3.7; its edge not yet defined (d2)</td><td>3.1</td></tr>
+<tr><td>Velocity of a history; the carried velocity</td><td>DEFINITION</td><td>3.2</td></tr>
+<tr><td>E<sub>1</sub>v<sub>a</sub>(t) − E<sub>0</sub>v<sub>a</sub>(t) = −k(v<sub>a,R</sub>(t) − v̄<sub>a</sub>(t)) at every moment</td><td>shown, by substitution into verified cores, on FILTER-ODDS-G (UNTRACED) and HIST-OPTIONS</td><td>3.3</td></tr>
+<tr><td>The carried velocity after N events, the telescoping identity</td><td>mathematics; its Lean to come (V-1 (i))</td><td>3.4 (i)</td></tr>
+<tr><td>The expected change per event with CENTRED</td><td>to derive (V-1 (ii))</td><td>3.4 (ii)</td></tr>
+<tr><td>The condition on the odds that gives −a</td><td>not yet shown (a1, DT-16)</td><td>3.4 (iii)</td></tr>
+<tr><td>Every speed b = V/C; finite energy exactly below C; C the least upper bound; no bound at the edge</td><td>shown on SR-1's premises (public, no independent review); the join a substitution (V-2: a2)</td><td>3.5</td></tr>
+<tr><td>That light moves at C</td><td>not shown</td><td>3.5, 7.5</td></tr>
+<tr><td>f/γ and the readings of an observer in any motion; the speed from the integral of f · dr</td><td>shown (<code>moving_observer_reads</code>, review pending; the bridge, reviewed); the join in one statement to come or a substitution (V-3: a2)</td><td>3.6</td></tr>
+<tr><td>The passage of Z: A's time without bound; energy the same through Z; imaginary against A's scales, real for the free observers; the sum with signs</td><td>shown (Document 11, reviewed), on HC, HP, HZ</td><td>3.7</td></tr>
+<tr><td>The “because” of 18 November</td><td>not given by the mathematics</td><td>3.7</td></tr>
+</table>
+</section>
+
+<section id="appxC">
+<h2>Appendix C · The Lean statements cited</h2>
+<p class="small">Each statement copied from its file by the build, character for character, from its keyword to the “:=” that opens its proof (a definition whole). Docstrings are not printed: they are narrative and carry nothing.</p>
+<h3 id="cg-31">Point 3.1 · At once, at every moment</h3>
+<div class="card" id="c-Event"><h4><code>Event</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · patterns root, local only · <code>collapse/collapse-from-observation/CollapseFromObservation/Ownership.lean</code>, line 348 (patterns root, local only, not public)</p><pre class="src">structure Event {S : Type*} (W : S → Type*) (O Frame : Type*) where
+  supported : ℝ → History W Frame → O → Prop
+  component : (i : S) → ℝ → O → (Frame → W i) → Frame → W i</pre></div>
+<div class="card" id="c-shiftHistory"><h4><code>shiftHistory</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · patterns root, local only · <code>collapse/collapse-from-observation/CollapseFromObservation/DefinedOptions.lean</code>, line 85 (patterns root, local only, not public)</p><pre class="src">noncomputable def shiftHistory [∀ i, AddCommGroup (Y i)]
+    (D : (i : Block) → ℝ → O → F → Y i) (θ : (i : Block) → ℝ → O → F → Y i → ℝ)
+    (T : ℝ) (o : O) (z : History (fun i =&gt; Y i → ℂ) F) :
+    History (fun i =&gt; Y i → ℂ) F :=
+  fun i f =&gt; centreShift (D i T o f) (θ i T o f) (z i f)</pre></div>
+<div class="card" id="c-accepted_successor"><h4><code>accepted_successor</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root; no independent review (a6) · <code>particle-patterns/ParticlePatterns/Handedness.lean</code>, line 145 (patterns root, local only, not public)</p><pre class="src">theorem accepted_successor (t d : ℝ) (hd : 0 &lt; d) (o : O)
+    (z : History (fun i =&gt; Y i → ℂ) ℝ)
+    (accept : Accepted r opened ends ev t z g test boundary assemble D θ o) (i : Block) :
+    t &lt; t + d ∧ boundary.successor z (ev.output t z o) ∧
+      assemble (ev.output t z o) i (t + d) =
+        centreShift (D i t o (t + d)) (θ i t o (t + d)) (z i (t + d))</pre></div>
+<div class="card" id="c-own_length_surface_of_every_observer"><h4><code>own_length_surface_of_every_observer</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-9, REV-10, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L678"><code>Proofs/General/CausalBoundary.lean</code>, line 678</a> (lean-proofs)</p><pre class="src">theorem own_length_surface_of_every_observer {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (S : Setting) (f : ℝ × E → ℝ) (T Min R : ℝ) (hR : 0 &lt; R) :
+    -- (i) the lengths of the amount inside, read by `P` and by the observers on the surface
+    (∀ p x : E, 0 &lt; f (T, p) → 0 &lt; f (T, x) →
+      lengthOf S (Min / f (T, p)) =
+        lengthOf S (Min / f (T, x)) * Real.exp (-(Real.log (f (T, p)) - Real.log (f (T, x))))) ∧
+    -- (i) with the clock step on a path from the surface (`x a`) to the observer (`x b`)
+    (∀ (g : ℝ × E → E →L[ℝ] ℝ) (x x&#x27; : ℝ → E) (a b : ℝ),
+      (∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s) →
+      (∀ s ∈ Set.uIcc a b,
+        HasFDerivAt (fun y =&gt; f (T, y)) ((1 / S.c ^ 2) • g (T, x s)) (x s)) →
+      (∀ s ∈ Set.uIcc a b, 0 &lt; f (T, x s)) →
+      ContinuousOn (fun s =&gt; g (T, x s) (x&#x27; s) / (S.c ^ 2 * f (T, x s))) (Set.uIcc a b) →
+      Real.log (f (T, x b)) - Real.log (f (T, x a)) =
+          ∫ s in a..b, g (T, x s) (x&#x27; s) / (S.c ^ 2 * f (T, x s)) ∧
+        lengthOf S (Min / f (T, x b)) = lengthOf S (Min / f (T, x a)) *
+          Real.exp (-∫ s in a..b, g (T, x s) (x&#x27; s) / (S.c ^ 2 * f (T, x s)))) ∧
+    -- (ii) the law each observer writes, on the surface
+    (∀ (x : E) (abar : ℝ), 0 &lt; f (T, x) → abar * R ^ 2 = S.G * Min / f (T, x) →
+      lengthOf S (Min / f (T, x)) / R = 2 * abar * R / S.c ^ 2) ∧
+    -- (iii) one condition on a finite value of the integral between the observer and the surface
+    (0 &lt; Min → ∀ p x : E, 0 &lt; f (T, p) → 0 &lt; f (T, x) →
+      (R ≤ lengthOf S (Min / f (T, p)) ↔
+        Real.log (f (T, p)) - Real.log (f (T, x)) ≤ Real.log (lengthOf S (Min / f (T, x)) / R))) ∧
+    -- (iv) the same clock rate, the same condition; different clock rates, no shared surface
+    (∀ p q : E, f (T, p) = f (T, q) →
+      (R ≤ lengthOf S (Min / f (T, p)) ↔ R ≤ lengthOf S (Min / f (T, q)))) ∧
+    (Min ≠ 0 → ∀ p q : E, R = lengthOf S (Min / f (T, p)) → R = lengthOf S (Min / f (T, q)) →
+      f (T, p) = f (T, q)) ∧
+    -- (v) the deeper observer&#x27;s set holds the other&#x27;s
+    (0 ≤ Min → ∀ p q : E, 0 &lt; f (T, q) → f (T, q) ≤ f (T, p) →
+      R ≤ lengthOf S (Min / f (T, p)) → R ≤ lengthOf S (Min / f (T, q))) ∧
+    -- (vi) the observer at infinite distance; and one observer&#x27;s unit laid over the radius
+    (∀ a : E, f (T, a) = 1 → (R ≤ lengthOf S (Min / f (T, a)) ↔ R ≤ 2 * S.G * Min / S.c ^ 2)) ∧
+    (∀ p : E, 0 &lt; f (T, p) →
+      (R / f (T, p) ≤ lengthOf S (Min / f (T, p)) ↔ R ≤ 2 * S.G * Min / S.c ^ 2))</pre></div>
+<h3 id="cg-33">Point 3.3 · One event</h3>
+<div class="card" id="c-mean_after_zero_one_reweight"><h4><code>mean_after_zero_one_reweight</code></h4><p class="gl">theorem · <span class="pill vr">VERIFIED, NOT REVIEWED</span> · momentum&#x27;s M-2 core; plan/FROZEN.json: verified 4 December 2026, 18:03 PST · <a class="wc" href="../../freeze_cores/proved/MomCore_codex.lean"><code>freeze_cores/proved/MomCore_codex.lean</code></a>, line 18 (index repository, working copy)</p><pre class="src">theorem mean_after_zero_one_reweight (P g : Ω → ℝ) (R : Finset Ω) (X : Ω → V)
+    (norm : ∑ o, P o = 1) (hR : ∀ o ∈ R, g o = 0) (hK : ∀ o ∉ R, g o = 1)
+    (hρ0 : 0 &lt; ∑ o ∈ R, P o) (hρ1 : ∑ o ∈ R, P o &lt; 1) :
+    ∑ o, (P o * g o / ∑ b, P b * g b) • X o - ∑ o, P o • X o =
+      -((∑ o ∈ R, P o) / (1 - ∑ o ∈ R, P o)) •
+        ((∑ o ∈ R, P o)⁻¹ • ∑ o ∈ R, P o • X o - ∑ o, P o • X o)</pre></div>
+<div class="card" id="c-deriv_mean_after_zero_one_reweight"><h4><code>deriv_mean_after_zero_one_reweight</code></h4><p class="gl">theorem · <span class="pill vr">VERIFIED, NOT REVIEWED</span> · momentum&#x27;s M-5 core; plan/FROZEN.json: verified 4 December 2026, 18:03 PST · <a class="wc" href="../../freeze_cores/proved/MomCore_codex.lean"><code>freeze_cores/proved/MomCore_codex.lean</code></a>, line 579 (index repository, working copy)</p><pre class="src">theorem deriv_mean_after_zero_one_reweight {ι : Type*} [Fintype ι] (P g : Ω → ℝ) (R : Finset Ω)
+    (x : ι → Ω → ℝ → V) (E : ι → ℝ) (t : ℝ)
+    (norm : ∑ o, P o = 1) (hR : ∀ o ∈ R, g o = 0) (hK : ∀ o ∉ R, g o = 1)
+    (hρ0 : 0 &lt; ∑ o ∈ R, P o) (hρ1 : ∑ o ∈ R, P o &lt; 1)
+    (hdiff : ∀ a o, DifferentiableAt ℝ (x a o) t) :
+    ∑ a, E a • deriv (fun s =&gt; ∑ o, (P o * g o / ∑ b, P b * g b) • x a o s) t
+      - ∑ a, E a • deriv (fun s =&gt; ∑ o, P o • x a o s) t =
+      -((∑ o ∈ R, P o) / (1 - ∑ o ∈ R, P o)) •
+        deriv (fun s =&gt; ∑ a, E a • ((∑ o ∈ R, P o)⁻¹ • ∑ o ∈ R, P o • x a o s -
+          ∑ o, P o • x a o s)) t</pre></div>
+<div class="card" id="c-filtered_mean"><h4><code>filtered_mean</code></h4><p class="gl">theorem · <span class="pill np">PROVED, NOT PUBLIC</span> · patterns root, certified module; no independent review (a6) · <code>collapse/collapse-from-observation/CollapseFromObservation/Momentum.lean</code>, line 161 (patterns root, local only, not public)</p><pre class="src">theorem filtered_mean {α : Type*} [Fintype α] {P₀ P₁ g : α → ℝ} (X : α → V)
+    (live : 0 &lt; ∑ a, P₀ a * g a)
+    (filt : ∀ a, P₁ a = P₀ a * g a / ∑ b, P₀ b * g b) :
+    mean P₁ X - mean P₀ X = (∑ a, P₀ a * g a)⁻¹ • cov P₀ X g</pre></div>
+<h3 id="cg-34">Point 3.4 · From one collapse to the next: the target</h3>
+<div class="card" id="c-force_on_every_carrier"><h4><code>force_on_every_carrier</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-13, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/FieldEquations.lean#L1655"><code>Proofs/General/FieldEquations.lean</code>, line 1655</a> (lean-proofs)</p><pre class="src">theorem force_on_every_carrier (C : ℝ) (hC : C ≠ 0) (a : E) (H : E → ℝ) (F : E → E)
+    (hHeven : ∀ v, H (-v) = H v) :
+    -- (i) the energy along a free path fixes the force along the motion
+    (∀ (v : E) (Hp : ℝ → ℝ) (τ₀ : ℝ), Hp τ₀ = H v →
+      HasDerivAt Hp (-(H v / C ^ 2) * inner ℝ a v) τ₀ →
+      HasDerivAt Hp (inner ℝ v (F v)) τ₀ →
+      inner ℝ (F v) v = -(H v / C ^ 2) * inner ℝ a v ∧
+      inner ℝ (F v + (H v / C ^ 2) • a) v = 0) ∧
+    -- (ii) the held box whose contents move fixes the even part
+    (∀ (μw : ℝ) (v : E),
+      (μw + H v / C ^ 2) • a + (-(μw • a)) + (1 / 2 : ℝ) • (F v + F (-v)) = 0 →
+      F v + F (-v) = -(2 * (H v / C ^ 2)) • a) ∧
+    -- (iii) a body at rest on a platform
+    ((μw : ℝ) → (μw + H 0 / C ^ 2) • a + (-(μw • a)) + (1 / 2 : ℝ) • (F 0 + F (-0)) = 0 →
+      F 0 = -(H 0 / C ^ 2) • a) ∧
+    -- (iv) the conservation laws as used leave the part odd in the velocity open
+    (∀ k : ℝ, ∀ v : E,
+      let G : E → E := fun w =&gt; (k * inner ℝ a w * (H w / C ^ 3)) •
+        (a - (inner ℝ a w / inner ℝ w w) • w)
+      inner ℝ (-(H v / C ^ 2) • a + G v) v = -(H v / C ^ 2) * inner ℝ a v ∧
+      (-(H v / C ^ 2) • a + G v) + (-(H (-v) / C ^ 2) • a + G (-v)) =
+        -(2 * (H v / C ^ 2)) • a ∧
+      G (-v) = -G v ∧
+      (k ≠ 0 → H v ≠ 0 → inner ℝ a v ≠ 0 → a - (inner ℝ a v / inner ℝ v v) • v ≠ 0 →
+        G v ≠ 0)) ∧
+    -- (v) with R, the force for every velocity
+    ((∀ v, F (-v) = F v) → (∀ v, F v + F (-v) = -(2 * (H v / C ^ 2)) • a) →
+      ∀ v, F v = -(H v / C ^ 2) • a)</pre></div>
+<h3 id="cg-35">Point 3.5 · Speed in the unit C</h3>
+<div class="card" id="c-speed_coordinate"><h4><code>speed_coordinate</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · SpeedUnit; public, no independent review on file; the gate not yet applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L29"><code>internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean</code>, line 29</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem speed_coordinate {C : ℝ} (hC : 0 &lt; C) (V : ℝ) :
+    V = beta V C * C ∧ ∀ b : ℝ, V = b * C ↔ b = beta V C</pre></div>
+<div class="card" id="c-zero_in_frame"><h4><code>zero_in_frame</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · SpeedUnit; public, no independent review on file; the gate not yet applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L38"><code>internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean</code>, line 38</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem zero_in_frame {Frame : Type*} (read : Frame → ℝ) {C : ℝ} (hC : 0 &lt; C) :
+    beta 0 C = 0 ∧ beta C C = 1 ∧ ∀ f, beta (read f) C = 0 ↔ read f = 0</pre></div>
+<div class="card" id="c-ClockEnergy"><h4><code>ClockEnergy</code></h4><p class="gl">definition · <span class="pill df">DEFINITION</span> · SpeedUnit; its clock clause is the imported clock IP3 · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L172"><code>internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean</code>, line 172</a> (particle-reconstruction-lean-proofs)</p><pre class="src">def ClockEnergy (C V E H q : ℝ) : Prop :=
+  0 &lt; C ∧ 0 ≤ q ∧ Pilot.Leaf.P5.H_ip3_clock q V C ∧ H * q = E</pre></div>
+<div class="card" id="c-finite_energy_domain"><h4><code>finite_energy_domain</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · SpeedUnit; public, no independent review on file; the gate not yet applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L177"><code>internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean</code>, line 177</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem finite_energy_domain {C E : ℝ} (hC : 0 &lt; C) (hE : 0 &lt; E) (V : ℝ) :
+    (∃ H q, ClockEnergy C V E H q) ↔ |beta V C| &lt; 1</pre></div>
+<div class="card" id="c-finite_speed_supremum"><h4><code>finite_speed_supremum</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · SpeedUnit; public, no independent review on file; the gate not yet applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L199"><code>internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean</code>, line 199</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem finite_speed_supremum {C E : ℝ} (hC : 0 &lt; C) (hE : 0 &lt; E) :
+    IsLUB {v : ℝ | 0 ≤ v ∧ ∃ H q, ClockEnergy C v E H q} C</pre></div>
+<div class="card" id="c-energy_tendsto_at_edge"><h4><code>energy_tendsto_at_edge</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · SpeedUnit; public, no independent review on file; the gate not yet applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L213"><code>internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean</code>, line 213</a> (particle-reconstruction-lean-proofs)</p><pre class="src">theorem energy_tendsto_at_edge {ι : Type*} {l : Filter ι} {V H q : ι → ℝ} {C E : ℝ}
+    (hE : 0 &lt; E) (hbranch : ∀ᶠ x in l, ClockEnergy C (V x) E (H x) (q x))
+    (hedge : Tendsto (fun x =&gt; |beta (V x) C|) l (𝓝 1)) : Tendsto H l atTop</pre></div>
+<div class="card" id="c-coeff_eq_gam"><h4><code>coeff_eq_gam</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · SR-1, SR-L5; public, no independent review on file · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L273"><code>Proofs/SR/FromConservation.lean</code>, line 273</a> (lean-proofs)</p><pre class="src">theorem coeff_eq_gam (A κ v : ℝ) (hA : 0 &lt; A) (hsq : A ^ 2 * (1 - κ * v ^ 2) = 1) :
+    0 &lt; 1 - κ * v ^ 2 ∧ A = gam κ v</pre></div>
+<div class="card" id="c-no_negative_kappa_line"><h4><code>no_negative_kappa_line</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · SR-1, SR-L6; public, no independent review on file · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L308"><code>Proofs/SR/FromConservation.lean</code>, line 308</a> (lean-proofs)</p><pre class="src">theorem no_negative_kappa_line (κ : ℝ) (hκ : κ &lt; 0) :
+    ¬ (∀ v₁ v₂ : ℝ, 0 &lt; 1 + κ * v₁ * v₂)</pre></div>
+<div class="card" id="c-galilean_excluded"><h4><code>galilean_excluded</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · SR-1, SR-L11; public, no independent review on file · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L468"><code>Proofs/SR/FromConservation.lean</code>, line 468</a> (lean-proofs)</p><pre class="src">theorem galilean_excluded (χ : ℝ) (hχ : χ ≠ 0) (H : ℝ → ℝ) (Hb : ℝ → ℝ → ℝ)
+    (hE : ∀ u v : ℝ, H (u + v) + H (v - u) = Hb u v)
+    (hP : ∀ u v : ℝ, χ * H (u + v) * (u + v) + χ * H (v - u) * (v - u) = χ * Hb u v * v)
+    (hmotion : ∃ w : ℝ, H w ≠ H 0) : False</pre></div>
+<div class="card" id="c-compose_inside"><h4><code>compose_inside</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · SR-1, SR-L7; public, no independent review on file · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L323"><code>Proofs/SR/FromConservation.lean</code>, line 323</a> (lean-proofs)</p><pre class="src">theorem compose_inside (κ v₁ v₂ : ℝ) (hκ : 0 ≤ κ) (h₁ : κ * v₁ ^ 2 &lt; 1) (h₂ : κ * v₂ ^ 2 &lt; 1) :
+    0 &lt; 1 + κ * v₁ * v₂ ∧ κ * ((v₁ + v₂) / (1 + κ * v₁ * v₂)) ^ 2 &lt; 1</pre></div>
+<div class="card" id="c-gam_compose"><h4><code>gam_compose</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · SR-1, SR-L7; public, no independent review on file · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L341"><code>Proofs/SR/FromConservation.lean</code>, line 341</a> (lean-proofs)</p><pre class="src">theorem gam_compose (κ u v : ℝ) (hκ : 0 ≤ κ) (hu : κ * u ^ 2 &lt; 1) (hv : κ * v ^ 2 &lt; 1) :
+    gam κ ((u + v) / (1 + κ * u * v)) = gam κ u * gam κ v * (1 + κ * u * v)</pre></div>
+<div class="card" id="c-moving_clock"><h4><code>moving_clock</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · SR-1, SR-L8; public, no independent review on file · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L380"><code>Proofs/SR/FromConservation.lean</code>, line 380</a> (lean-proofs)</p><pre class="src">theorem moving_clock (A κ v t : ℝ) (hsq : A ^ 2 * (1 - κ * v ^ 2) = 1) :
+    A * (t - κ * v * (v * t)) = t / A</pre></div>
+<div class="card" id="c-energy_function"><h4><code>energy_function</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · SR-1, SR-L12; public, no independent review on file · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L488"><code>Proofs/SR/FromConservation.lean</code>, line 488</a> (lean-proofs)</p><pre class="src">theorem energy_function (κ : ℝ) (hκ : 0 &lt; κ) (H : ℝ → ℝ)
+    (hFE : ∀ u v : ℝ, κ * u ^ 2 &lt; 1 → κ * v ^ 2 &lt; 1 → u ≠ 0 →
+      H ((u + v) / (1 + κ * u * v)) * (1 - κ * u * v) =
+        H ((v - u) / (1 - κ * u * v)) * (1 + κ * u * v)) :
+    ∀ w : ℝ, κ * w ^ 2 &lt; 1 → H w = H 0 * gam κ w</pre></div>
+<div class="card" id="c-invariant_speed_only"><h4><code>invariant_speed_only</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · SR-1, SR-L17; public, no independent review on file · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L697"><code>Proofs/SR/FromConservation.lean</code>, line 697</a> (lean-proofs)</p><pre class="src">theorem invariant_speed_only (κ w v : ℝ) (hv : v ≠ 0) (hne : 1 + κ * w * v ≠ 0)
+    (h : (w + v) / (1 + κ * w * v) = w) : κ * w ^ 2 = 1</pre></div>
+<div class="card" id="c-bridge_between_two_places_at_rest"><h4><code>bridge_between_two_places_at_rest</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-9, REV-10, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L584"><code>Proofs/General/Scale.lean</code>, line 584</a> (lean-proofs)</p><pre class="src">theorem bridge_between_two_places_at_rest (S : Setting) (f m : E → ℝ) (g : E → E →L[ℝ] ℝ)
+    (x x&#x27; : ℝ → E) (a b : ℝ)
+    (hx : ∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s)
+    (hstep : ∀ s ∈ Set.uIcc a b, HasFDerivAt f ((1 / S.c ^ 2) • g (x s)) (x s))
+    (hpos : ∀ s ∈ Set.uIcc a b, 0 &lt; f (x s))
+    (hk : ContinuousOn (fun s =&gt; g (x s) (x&#x27; s) / (S.c ^ 2 * f (x s))) (Set.uIcc a b))
+    (hmP : f (x a) * m (x a) = S.M) (hmQ : f (x b) * m (x b) = S.M) :
+    bridgeFactor f (x a) (x b) = Real.exp (-fdrIntegral S.c f g x x&#x27; a b) ∧
+      f (x b) / f (x a) = (bridgeFactor f (x a) (x b))⁻¹ ∧
+      m (x b) / m (x a) = bridgeFactor f (x a) (x b) ∧
+      (∀ R : E, bridgeFactor f (x a) R = bridgeFactor f (x a) (x b) * bridgeFactor f (x b) R) ∧
+      (fdrIntegral S.c f g x x&#x27; a b = 0 ↔ f (x b) = f (x a)) ∧
+      (fdrIntegral S.c f g x x&#x27; a b = 0 ↔ m (x b) = m (x a)) ∧
+      ∀ (γ : ℝ → ℝ) (vQ : E), γ a = 1 →
+        (∀ s ∈ Set.uIcc a b,
+          HasDerivAt γ (-(γ s * (g (x s) (x&#x27; s) / (S.c ^ 2 * f (x s))))) s) →
+        γ b ^ 2 * (1 - ‖vQ‖ ^ 2 / S.c ^ 2) = 1 →
+        γ b = bridgeFactor f (x a) (x b) ∧
+          ‖vQ‖ ^ 2 = S.c ^ 2 * (1 - (bridgeFactor f (x a) (x b))⁻¹ ^ 2) ∧
+          fallerH S.c vQ vQ = bridgeFactor f (x a) (x b) ^ 2 • vQ ∧
+          (∀ w : E, inner ℝ vQ w = 0 → fallerH S.c vQ w = w) ∧
+          (fdrIntegral S.c f g x x&#x27; a b = 0 ↔ vQ = 0) ∧
+          ((∀ ξ : E, fallerH S.c vQ ξ = ξ) ↔ fdrIntegral S.c f g x x&#x27; a b = 0) ∧
+          fdrIntegral S.c f g x x&#x27; a b ≤ 0</pre></div>
+<div class="card" id="c-read_speed"><h4><code>read_speed</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · CB-3; no independent review on file · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/CausalBoundary/SpeedCeiling.lean#L77"><code>Proofs/CausalBoundary/SpeedCeiling.lean</code>, line 77</a> (lean-proofs)</p><pre class="src">theorem read_speed (c f e γ v : ℝ) (hc : 0 &lt; c) (hf : f ≠ 0) (he : e ≠ 0)
+    (hcount : γ * f = e) (hSR : γ ^ 2 * (1 - v ^ 2 / c ^ 2) = 1) :
+    v ^ 2 = c ^ 2 * (1 - f ^ 2 / e ^ 2)</pre></div>
+<div class="card" id="c-speed_below_iff"><h4><code>speed_below_iff</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · CB-4; no independent review on file · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/CausalBoundary/SpeedCeiling.lean#L88"><code>Proofs/CausalBoundary/SpeedCeiling.lean</code>, line 88</a> (lean-proofs)</p><pre class="src">theorem speed_below_iff (c e F : ℝ) (hc : 0 &lt; c) (he : e ≠ 0) :
+    c ^ 2 * (1 - F / e ^ 2) &lt; c ^ 2 ↔ 0 &lt; F</pre></div>
+<h3 id="cg-36">Point 3.6 · Whose velocity</h3>
+<div class="card" id="c-moving_observer_reads"><h4><code>moving_observer_reads</code></h4><p class="gl">theorem · <span class="pill rp">PROVED, REVIEW PENDING</span> · GR_PROMPT.md: proved, review pending (a6) · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>Proofs/General/Motion.lean</code>, line 592</a> (lean-proofs)</p><pre class="src">theorem moving_observer_reads (S : Setting) (fx mx : ℝ) (hfx : 0 &lt; fx) (hmx : fx * mx = S.M)
+    (u : E) (hu : ‖u‖ ^ 2 &lt; S.c ^ 2) :
+    1 ≤ energyFactor S.c u ∧ energyFactor S.c u ^ 2 * fallerF S.c u = 1 ∧
+      (∀ τ : ℝ, energyFactor S.c u * (τ - 1 / S.c ^ 2 * ‖u‖ * (‖u‖ * τ)) =
+        τ / energyFactor S.c u) ∧
+      0 &lt; fx / energyFactor S.c u ∧ fx / energyFactor S.c u ≤ fx ∧
+      (∀ mP : ℝ, fx / energyFactor S.c u * mP = S.M →
+        mP = energyFactor S.c u * mx ∧ lengthOf S mP = energyFactor S.c u * lengthOf S mx) ∧
+      (∀ (τ : ℝ) (ξ : E), -(S.c ^ 2 * τ ^ 2) + ‖ξ + τ • u‖ ^ 2 =
+        -(S.c ^ 2 * fallerF S.c u * (τ - inner ℝ u ξ / (S.c ^ 2 * fallerF S.c u)) ^ 2) +
+          inner ℝ ξ (fallerH S.c u ξ)) ∧
+      fallerF S.c (-u) = fallerF S.c u ∧ (∀ ξ : E, fallerH S.c (-u) ξ = fallerH S.c u ξ) ∧
+      fallerH S.c u u = energyFactor S.c u ^ 2 • u ∧
+      (∀ w : E, inner ℝ u w = 0 → fallerH S.c u w = w) ∧
+      (u = 0 ↔ fx / energyFactor S.c u = fx) ∧
+      ∀ (f₀ : E → ℝ) (g : E → E →L[ℝ] ℝ) (y y&#x27; : ℝ → E) (a b : ℝ) (I : Set ℝ)
+        (γ₀ : ℝ → ℝ) (M : ℝ → ℝ → ℝ),
+        (∀ s ∈ Set.uIcc a b, HasDerivAt y (y&#x27; s) s) →
+        (∀ s ∈ Set.uIcc a b, HasFDerivAt f₀ ((1 / S.c ^ 2) • g (y s)) (y s)) →
+        (∀ s ∈ Set.uIcc a b, 0 &lt; f₀ (y s)) →
+        ContinuousOn (fun s =&gt; g (y s) (y&#x27; s) / (S.c ^ 2 * f₀ (y s))) (Set.uIcc a b) →
+        (∀ s ∈ Set.uIcc a b, I ∈ 𝓝 s) →
+        f₀ (y b) = fx → γ₀ a = 1 →
+        (∀ t ∈ I, ∀ μ : ℝ, M t μ = M a μ) →
+        (∀ t ∈ I, HasDerivAt (M t) (γ₀ t * f₀ (y t)) 0) →
+        γ₀ b ^ 2 * (1 - ‖u‖ ^ 2 / S.c ^ 2) = 1 →
+        energyFactor S.c u = bridgeFactor f₀ (y a) (y b) ∧
+          energyFactor S.c u = Real.exp (-fdrIntegral S.c f₀ g y y&#x27; a b) ∧
+          fx / energyFactor S.c u = fx ^ 2 / f₀ (y a)</pre></div>
+<div class="card" id="c-bridge_between_two_places"><h4><code>bridge_between_two_places</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-9, REV-10, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>Proofs/General/Scale.lean</code>, line 432</a> (lean-proofs)</p><pre class="src">theorem bridge_between_two_places (S : Setting) (f m : E → ℝ) (g : E → E →L[ℝ] ℝ)
+    (x x&#x27; : ℝ → E) (a b : ℝ)
+    (hx : ∀ s ∈ Set.uIcc a b, HasDerivAt x (x&#x27; s) s)
+    (hstep : ∀ s ∈ Set.uIcc a b, HasFDerivAt f ((1 / S.c ^ 2) • g (x s)) (x s))
+    (hpos : ∀ s ∈ Set.uIcc a b, 0 &lt; f (x s))
+    (hk : ContinuousOn (fun s =&gt; g (x s) (x&#x27; s) / (S.c ^ 2 * f (x s))) (Set.uIcc a b))
+    (hmP : f (x a) * m (x a) = S.M) (hmQ : f (x b) * m (x b) = S.M) :
+    bridgeFactor f (x a) (x b) = Real.exp (-fdrIntegral S.c f g x x&#x27; a b) ∧
+      f (x b) / f (x a) = (bridgeFactor f (x a) (x b))⁻¹ ∧
+      m (x b) / m (x a) = bridgeFactor f (x a) (x b) ∧
+      (∀ R : E, bridgeFactor f (x a) R = bridgeFactor f (x a) (x b) * bridgeFactor f (x b) R) ∧
+      (fdrIntegral S.c f g x x&#x27; a b = 0 ↔ f (x b) = f (x a)) ∧
+      (fdrIntegral S.c f g x x&#x27; a b = 0 ↔ m (x b) = m (x a)) ∧
+      ∀ (γ : ℝ → ℝ) (vQ : E),
+        (∀ s ∈ Set.uIcc a b,
+          HasDerivAt γ (-(γ s * (g (x s) (x&#x27; s) / (S.c ^ 2 * f (x s))))) s) →
+        γ b ^ 2 * (1 - ‖vQ‖ ^ 2 / S.c ^ 2) = 1 →
+        γ b = γ a * bridgeFactor f (x a) (x b) ∧
+          ‖vQ‖ ^ 2 = S.c ^ 2 * (1 - (γ a * bridgeFactor f (x a) (x b))⁻¹ ^ 2) ∧
+          fallerH S.c vQ vQ = (γ a * bridgeFactor f (x a) (x b)) ^ 2 • vQ ∧
+          (∀ w : E, inner ℝ vQ w = 0 → fallerH S.c vQ w = w) ∧
+          (vQ = 0 ↔ (γ a * bridgeFactor f (x a) (x b)) ^ 2 = 1) ∧
+          ((∀ ξ : E, fallerH S.c vQ ξ = ξ) ↔ vQ = 0)</pre></div>
+<h3 id="cg-37">Point 3.7 · At and past the causal boundary</h3>
+<div class="card" id="c-time_without_bound_before"><h4><code>time_without_bound_before</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-14, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L274"><code>Proofs/General/Beyond.lean</code>, line 274</a> (lean-proofs)</p><pre class="src">theorem time_without_bound_before (e K τ₀ τs : ℝ) (he : 0 &lt; e) (hK : 0 &lt; K)
+    (h0 : τ₀ &lt; τs) (φ : ℝ → ℝ) (hφc : ContinuousOn φ (Set.Ico τ₀ τs))
+    (hφ : ∀ τ ∈ Set.Ico τ₀ τs, 0 &lt; φ τ ∧ φ τ ≤ K * (τs - τ)) :
+    Tendsto (fun τ =&gt; ∫ s in τ₀..τ, e / φ s) (𝓝[&lt;] τs) atTop</pre></div>
+<div class="card" id="c-energy_factor_constant_straightest"><h4><code>energy_factor_constant_straightest</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-15, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L724"><code>Proofs/General/Beyond.lean</code>, line 724</a> (lean-proofs)</p><pre class="src">theorem energy_factor_constant_straightest {U : Set X4} {g : X4 → Mat} (H : IsC3MetricOn U g)
+    (hstat : ∀ y ∈ U, ∀ α β, pd 0 (fun z =&gt; g z α β) y = 0)
+    (γ u a : ℝ → X4) (s₀ s₁ : ℝ) (hγU : ∀ s ∈ Set.Icc s₀ s₁, γ s ∈ U)
+    (hγ : ∀ s ∈ Set.Icc s₀ s₁, HasDerivAt γ (u s) s)
+    (hu : ∀ s ∈ Set.Icc s₀ s₁, HasDerivAt u (a s) s)
+    (hgeo : ∀ s ∈ Set.Icc s₀ s₁, ∀ k,
+      a s k = -∑ α, ∑ β, christoffel g (γ s) k α β * u s α * u s β) :
+    ∀ s ∈ Set.Icc s₀ s₁, ∑ ν, g (γ s) 0 ν * u s ν = ∑ ν, g (γ s₀) 0 ν * u s₀ ν</pre></div>
+<div class="card" id="c-signed_crossings"><h4><code>signed_crossings</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-14, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L582"><code>Proofs/General/Beyond.lean</code>, line 582</a> (lean-proofs)</p><pre class="src">theorem signed_crossings {P : Type*} [Fintype P] [DecidableEq P] (Q s e N : P → ℝ)
+    (par : P → Option P) (r : P) (hr : par r = none) (hroot : ∀ p, par p = none → p = r)
+    (hstart : ∀ p q, par p = some q → s p = e q)
+    (hkir : ∀ q, (∃ p, par p = some q) → ∑ p ∈ Finset.univ.filter (fun p =&gt; par p = some q), Q p = Q q)
+    (y : ℝ) (hN : ∀ p, N p = (if s p &lt; y then 1 else 0) - (if e p &lt; y then 1 else 0)) :
+    ∑ p, Q p * N p =
+      Q r * (if s r &lt; y then 1 else 0) -
+        ∑ p ∈ Finset.univ.filter (fun q =&gt; ¬ ∃ p, par p = some q), Q p * (if e p &lt; y then 1 else 0)</pre></div>
+<div class="card" id="c-rate_sign"><h4><code>rate_sign</code></h4><p class="gl">theorem · <span class="pill fixed">PROVED</span> · REV-14, its corrections applied · <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L129"><code>Proofs/General/Beyond.lean</code>, line 129</a> (lean-proofs)</p><pre class="src">theorem rate_sign (e F : ℝ) (he : 0 &lt; e) :
+    (0 &lt; F → 0 &lt; e / F) ∧ (F &lt; 0 → e / F &lt; 0)</pre></div>
+</section>
+
+<section id="appxD">
+<h2>Appendix D · The function cards in full</h2>
+<div class="fn-card" id="appxD-V1"><h4>V-1 <code>carried_velocity_successive_events</code> (patterns root, beside momentum's M-5)</h4><dl>
+<dt>Claim (G1)</dt><dd>3.4 (i), (ii) and, after a1, (iii).</dd>
+<dt>Inputs</dt><dd>N : ℕ; for each n, Ω<sub>n</sub> finite, P<sub>n</sub> ≥ 0 with ΣP<sub>n</sub> = 1, g<sub>n</sub>, the drawn o*<sub>n</sub> (given; the draw is out of scope); x : ι → Ω<sub>n</sub> → ℝ → V, each differentiable (HIST-DIFF); for (ii), CENTRED and FILTER-ODDS-G with 0 &lt; ρ<sub>n</sub> &lt; 1.</dd>
+<dt>Output</dt><dd>(i) the derivative identity of 3.4 (i), and equal velocities on an interval where every δ is the same at every moment; (ii) 3.4 (ii) at each event and summed.</dd>
+<dt>Pseudo code</dt><dd>1 the telescoping sum (<code>Finset.sum_range_succ</code>); 2 the derivative of finite sums (<code>HasDerivAt.sum</code>); 3 call M-5's core <code>deriv_mean_after_zero_one_reweight</code> (or M-2 at each t); 4 substitute CENTRED; (iii) a gap: the odds' form, stated by a1.</dd>
+<dt>Test</dt><dd>uniform histories; a constant move gives equal velocities; moves linear in t, events τ apart, give offset/τ per event.</dd>
+<dt>Gate</dt><dd>G2: nothing on file gives (i) or (ii) (the search of the SPEC, written there); G3: any N, any histories, any t, any successor assignment; G4: no place; G6: contains the two readings of <code>force-gravity-overlap</code>'s b2 as instances; G7: carries 3.4 and the export to F-4. Freeze: (i) now; (ii) after a1's first step; (iii) after a1.</dd>
+</dl></div>
+<div class="fn-card" id="appxD-V2"><h4>V-2 <code>speed_below_C_from_conservation</code> (the placement is the project manager's: SR-1 is in the gemini root, SpeedUnit in the patterns root; one copy)</h4><dl>
+<dt>Claim (G1)</dt><dd>3.5, in place of the imported clock.</dd>
+<dt>Inputs</dt><dd>SR-1's hypotheses as 3.5 lists them; E<sub>0</sub> &gt; 0.</dd>
+<dt>Output</dt><dd>finite H ⟺ |V/C| &lt; 1; C the least upper bound; H without bound at the edge.</dd>
+<dt>Pseudo code</dt><dd>1 SR-L8 gives q = 1/γ in the form of <code>ClockEnergy</code>'s clock; 2 SR-L12 gives Hq = E<sub>0</sub>; 3 call <code>finite_energy_domain</code>, <code>finite_speed_supremum</code>, <code>energy_tendsto_at_edge</code>.</dd>
+<dt>Test</dt><dd>V = 0 gives H = E<sub>0</sub>.</dd>
+<dt>Gate</dt><dd>G2: written only if the two roots cannot share one statement by substitution (a2).</dd>
+</dl></div>
+<div class="fn-card" id="appxD-V3"><h4>V-3 <code>velocity_read_by_observer</code> (gemini root, beside <code>moving_observer_reads</code>)</h4><dl>
+<dt>Claim (G1)</dt><dd>3.6.</dd>
+<dt>Inputs</dt><dd>f &gt; 0 at the body's place in A's units; the bridge between places; u with |u| &lt; C; the body's velocity on the platform's instruments.</dd>
+<dt>Output</dt><dd>the body's velocity as A, as any observer on a platform and as any observer in motion reads it.</dd>
+<dt>Pseudo code</dt><dd>1 <code>moving_observer_reads</code>; 2 <code>bridge_between_two_places</code> (iii) with BRIDGE_PROOF C6; 3 SR-L7.</dd>
+<dt>Test</dt><dd>a zero integral of f · dr gives SR-L7 alone.</dd>
+<dt>Gate</dt><dd>G2: if a2 finds it a substitution, no new proof.</dd>
+</dl></div>
+</section>
+<p class="small" id="foot">Working page of the index repository, built by <code>tools/build.py</code> from <code>parts/</code>; its specification is <a class="wc" href="SPEC.md">SPEC.md</a>. In progress: no independent review yet.</p>
+</main>
+</body>
+</html>

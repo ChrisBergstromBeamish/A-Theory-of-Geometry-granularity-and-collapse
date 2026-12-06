@@ -1,6 +1,6 @@
 # FIX-DERIVE-FREE-FAMILY · hand-back: the one round of fixes after CHECK-DERIVE-FREE-FAMILY
 
-**State: DONE.** STATE_TIMES_PENDING
+**State: DONE.** Sunday 6 December 2026, from 06:46 PST (by `date`): the check read 06:46; the derivation copied to `DERIVE-FREE-FAMILY.before_fix.md` and its 24 old texts confirmed once each 06:47; edits 06:47 to 06:55; Lean compiled 06:52; scripts rerun 06:48 to 07:22; the derivation's state line set to **CHECKED AND FIXED** 07:23; this hand-back finished about 07:25 PST. **All 20 corrections applied in the checker's words; none not applied.** Lean unchanged and compiled again (exit 0, three standard axioms); the derivation's script 21 of 21 True and the checker's 42 checks 42 True, every output identical to the stored one. One narrowing of words (FF-A, with its echoes), told in section 3; nothing derived is weakened. PHYSICS_RULES items 7 to 14, PROOF_GATE.md and the standing additions of `specs\SERIES_WAVE_1_MESSAGES.md` read; no sub-agent spawned.
 
 ---
 
@@ -39,9 +39,20 @@ The file before the fix: `derive\DERIVE-FREE-FAMILY.before_fix.md` (sha256 `5990
 
 ## 2. Lean and scripts
 
-LEAN_SCRIPTS_PENDING
+| What | Result |
+|---|---|
+| Scratch Lean `LEAN\patterns_codex2\derive_free_family\DeriveFreeFamily.lean` | unchanged (sha256 `1612a452f1957843b09561e505c802ddfc366a313c503838c1190b0f032f54ac`, the check's verbatim copy); `lake env lean derive_free_family/DeriveFreeFamily.lean` from `LEAN\patterns_codex2`: exit 0, no error, no warning; `#print axioms` for FF-0 to FF-4: `propext`, `Classical.choice`, `Quot.sound` only (`compile_rerun.log`) |
+| The checker's witness copy `check_free_family\CheckFreeFamilyWitness.lean` | compiled again, not changed (sha256 `2f25a7c1…9fa75`): exit 0, five axiom lines, each the three standard axioms (`compile_witness_rerun.log`) |
+| The derivation's script `scripts_free_family\ff_checks.py` (sha256 `b571fa69…843e7f`, unchanged) | 21 of 21 True; output identical to `ff_checks_output.txt` (that file carries one more line, "exit 0") |
+| The checker's `cdff_checks.py` (A to H) | 28 of 28 True, and its summary line; identical to `cdff_checks_output.txt` (that file carries the timing lines of the checker's run besides) |
+| The checker's `cdff_checks_part2.py` (I, P, R) | 14 of 14 True, and its summary line; identical to `cdff_checks_part2_output.txt` (timing lines aside) |
+| `verify_new_texts.py` (this fix) | 32 of 32 True: every new text of section 6 and the objections 18 to 23 once each |
+| `check_words.py` on the fixed derivation | 0 in our own sentences, 0 in Lean names, 1 in the author's quoted words (msg_611's own word, as before) |
+| `check_numbers.py` on the fixed derivation | APPROX 0, CHOICE 8, VALUE 38 (before the fix, run now: CHOICE 6, VALUE 37). The new ones, each read: CHOICE "two places" (Fix 13: the two places of the jump and the compensation of DT-3a, every such pair) and "one still arrangement" (Fix 20: the arrangement a run leaves, every such arrangement); VALUE "e = 1" (Fix 18's row: the instance with A as reference). None is a chosen case that carries a result. |
 
-## 3. The narrowings, each in one sentence with its carrier (rule 9: told)
+The derivation's scripts and Lean needed no change: the check gives none, and its witnesses stay in its own file (section 4).
+
+## 3. The narrowings, each in one sentence with its carrier (PHYSICS_RULES item 9: told)
 
 1. **FF-A (Fixes 1, 2, 3, 16, 17).** "Every family that shares a time has one e" and "observers let go at rest at places of different clock rate never share a time" now hold for families whose velocity at each place does not change in A's time, which is exactly FF-0's hypothesis (e and β functions of the place); outside that class the observers let go at rest at one moment at every place share the unit-lapse time with e = f at release, different wherever df ≠ 0 (carrier: CHECK-DERIVE-FREE-FAMILY A2 to A5), and on SYM only one-e families can carry T_C's moments (A6), so FF-B to FF-H, section 7 and section 9's extension are unchanged and the Lean FF-0 is unchanged.
 2. **(C-iv) and section 9 item 2 (Fixes 11, 12).** "No energy factor at all" and "no e at all" become "no one energy factor" and "no one e", because what FF-4 (i) carries is that no constant e serves near the zero, while the pointwise reading γ_rel·f_A = f_A/√F exists wherever F > 0 (carrier: FF-4 (i); the check's P4, P7).
@@ -53,12 +64,12 @@ Fixes 4 to 9 are precisions (the criterion's offset in A's time; the form on S; 
 
 ## 4. Seen, not changed
 
-- FF-1's docstring of `betaRate` says "the velocity field": the check gives it to the freeze ("say 'of the velocity along `y`'"), not as a correction; the Lean is unchanged.
+- FF-1's docstring of `betaRate`: the check gives its wording to the freeze ("say 'of the velocity along `y`'"), not as a correction of the derivation; the Lean is unchanged.
 - FF-4 (ii): keep or drop at the freeze (G7), as the check says; unchanged.
 - The checker's witness copy (`patterns_codex2\check_free_family\CheckFreeFamilyWitness.lean`, one witness per card) was compiled again but not copied into the derivation's scratch Lean: the check's section 6 gives no Lean correction, and the derivation's cards are unchanged (sha256 the same as the check's verbatim copy). The freeze may take the witnesses.
 - The check's section 7 ("What is not yet understood": a free family with more than one e carrying T_C's moments where SYM does not hold; M-2's `hwork` or HP-t's rate in an arrangement whose rulers change in time; the size of L_ij − L_ji for a decider's changes in the general case) is not a correction; the derivation's NS-1 to NS-6 are not extended by it.
 - Section 13's "Weaker or narrower than a source: none." still reads so: no result on file is weakened; the narrowing of FF-A's own words is told here (section 3) and in the state line.
-- Section 0's "Brief" paragraph still records DERIVE-ONSET as UNCHECKED "read at 05:24 PST": a record of what was read then, left as written. The "Checks of this file" paragraph (section 13's last) is the state as first written; the counts after the fix are in the state line.
+- Section 0's "Brief" paragraph still records DERIVE-ONSET as UNCHECKED "read at 05:24 PST": what was read then, left as written. The "Checks of this file" paragraph (section 13's last) is the state as first written; the checkers' results after the fix are in the state line.
 - `check_numbers.py` on the file before the fix now gives VALUE 37, where the first writing's line says 34; the difference is not in the derivation's text (the file before the fix is byte for byte the one the check read); it was not looked into further.
 - Section 0's "What this file is" says "every family of observers": not corrected by the check; the class of each result is now stated at FF-A and in section 2.
 

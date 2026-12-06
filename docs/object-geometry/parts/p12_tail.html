@@ -1,0 +1,70 @@
+
+<footer>
+<p>Working page of the index repository, built 6 December 2026 (build wave 2) from <a href="SPEC.md">its specification</a>, the frozen definitions of <a href="derive/FREEZE-GEO-DEFS.md">FREEZE-GEO-DEFS</a> with <a href="reviews/CHECK-FREEZE-GEO-DEFS.md">their check</a>, and <a href="../general-batch-4/reviews/CHECK-DRAFT-GENERAL-BATCH-4.md">the check of Codex's draft</a> of c1, c3, c4 and c6. It derives nothing new. The build's report: <a href="reviews/BUILD-object-geometry_HANDBACK.md">BUILD-object-geometry_HANDBACK.md</a>; the open proofs it waits on: <a href="OPEN_PROOFS.json">OPEN_PROOFS.json</a>.</p>
+</footer>
+</main>
+<script>
+(function(){
+  // Picture 2: the drawing's own profile of W along the line; it computes nothing a statement uses.
+  var s = document.getElementById('p2s');
+  if (!s) return;
+  var PX = 90, PY = 250, BX = 420, BY = 236, K = 0.9, BAR = 60, BASE = 250;
+  var angP = 0, angQ = 0, rateQ = 1, last = null;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function place(){
+    var t = +s.value / 100;
+    var qx = PX + 0.82 * t * (BX - PX), qy = PY + 0.82 * t * (BY - PY);
+    var w = -K * t * t;                    // W/C^2 at Q against P: the drawing's profile
+    var fq = Math.exp(w), gam = Math.exp(-w);
+    rateQ = fq;
+    document.getElementById('p2q').setAttribute('cx', qx.toFixed(1));
+    document.getElementById('p2q').setAttribute('cy', qy.toFixed(1));
+    document.getElementById('p2ql').setAttribute('x', (qx + 6).toFixed(1));
+    document.getElementById('p2ql').setAttribute('y', (qy + 22).toFixed(1));
+    var mx = (PX + qx) / 2;
+    document.getElementById('p2path').setAttribute('d', 'M' + PX + ' ' + PY + ' Q ' + mx.toFixed(1) + ' ' + (Math.min(PY, qy) - 40).toFixed(1) + ' ' + qx.toFixed(1) + ' ' + qy.toFixed(1));
+    document.getElementById('p2path2').setAttribute('d', 'M' + PX + ' ' + PY + ' Q ' + mx.toFixed(1) + ' ' + (Math.max(PY, qy) + 32).toFixed(1) + ' ' + qx.toFixed(1) + ' ' + qy.toFixed(1));
+    var cx = Math.max(230, Math.min(470, qx));
+    document.getElementById('p2cq').setAttribute('cx', cx.toFixed(1));
+    document.getElementById('p2cql').setAttribute('x', (cx - 32).toFixed(1));
+    document.getElementById('p2tie').setAttribute('d', 'M90 154 L90 245 M' + cx.toFixed(1) + ' 154 L' + qx.toFixed(1) + ' ' + (qy - 5).toFixed(1));
+    var b2 = document.getElementById('p2b2'), b3 = document.getElementById('p2b3');
+    b2.setAttribute('height', (BAR * fq).toFixed(1)); b2.setAttribute('y', (BASE - BAR * fq).toFixed(1));
+    b3.setAttribute('height', (BAR * gam).toFixed(1)); b3.setAttribute('y', (BASE - BAR * gam).toFixed(1));
+    document.getElementById('p2b1').setAttribute('height', String(BAR)); document.getElementById('p2b1').setAttribute('y', String(BASE - BAR));
+    hands();
+  }
+  function hand(id, cx, cy, a){
+    var x = cx + 28 * Math.sin(a), y = cy - 28 * Math.cos(a);
+    document.getElementById(id).setAttribute('d', 'M' + cx + ' ' + cy + ' L' + x.toFixed(1) + ' ' + y.toFixed(1));
+  }
+  function hands(){
+    var cq = +document.getElementById('p2cq').getAttribute('cx');
+    hand('p2hp', 90, 120, angP); hand('p2hq', cq, 120, angQ);
+  }
+  function tick(ts){
+    if (last !== null){ var dt = (ts - last) / 1000; angP += 1.6 * dt; angQ += 1.6 * rateQ * dt; hands(); }
+    last = ts; window.requestAnimationFrame(tick);
+  }
+  s.addEventListener('input', place);
+  place();
+  if (!still) window.requestAnimationFrame(tick);
+})();
+(function(){
+  // Picture 4: energy bars scale with the clock rate f; action bars stay. Drawing only.
+  var s = document.getElementById('p4s');
+  if (!s) return;
+  var H = [90, 120, 90], BASE = 200;
+  function draw(){
+    var f = +s.value / 100;
+    for (var i = 0; i < 3; i++){
+      var r = document.getElementById('p4e' + (i + 1));
+      r.setAttribute('height', (H[i] * f).toFixed(1)); r.setAttribute('y', (BASE - H[i] * f).toFixed(1));
+    }
+  }
+  s.addEventListener('input', draw);
+  draw();
+})();
+</script>
+</body>
+</html>

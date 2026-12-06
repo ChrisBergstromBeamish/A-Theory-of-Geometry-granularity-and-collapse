@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Velocity</title>
+<style>
+:root{
+  --bg:#fbfaf7; --surface:#ffffff; --ink:#1d1d1b; --ink2:#4a4a46; --muted:#6f6d67;
+  --line:#e3e0d8; --accent:#2f5d8a; --accent-soft:#e8eff6; --plane:#eef1f4; --plane-line:#b9c3cd;
+  --fixed:#2e6b3f; --fixed-bg:#e6f2e9; --open:#8a5a12; --open-bg:#f7eedf; --minus:#b0412e;
+  --rp:#5b4a8a; --rp-bg:#eeeaf7; --fz:#1f6a70; --fz-bg:#e2f2f3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+    --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+    --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+    --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161614; --surface:#1f1f1c; --ink:#ecebe6; --ink2:#c4c2bb; --muted:#9a988f;
+  --line:#34332f; --accent:#8db6dd; --accent-soft:#22303d; --plane:#232a31; --plane-line:#56636f;
+  --fixed:#8fd0a0; --fixed-bg:#1d3324; --open:#e6b86a; --open-bg:#3a2e1a; --minus:#ee9481;
+  --rp:#c3b5f0; --rp-bg:#2b2540; --fz:#8fd6dc; --fz-bg:#18333a;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+main{max-width:860px;margin:0 auto;padding:40px 16px 64px}
+a{color:var(--accent)}
+.kicker{font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+.sub{color:var(--ink2);margin:0 0 18px;font-style:italic}
+.state{font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);background:var(--open-bg);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:10px 14px;margin:0 0 22px}
+h2{font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:44px 0 12px}
+h3{font:600 17px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:26px 0 8px;color:var(--ink)}
+h4{font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;margin:18px 0 6px;color:var(--ink)}
+p{margin:0 0 14px}
+code{font:14px/1.4 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+code.np{border:1px dashed var(--plane-line)}
+.claim{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:18px 22px;margin:0 0 18px}
+.claim .lab,.blk .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.claim .words{font-size:18px}
+.math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif}
+.eq{display:block;background:var(--plane);border-radius:6px;padding:10px 14px;margin:8px 0 12px;font-family:"Cambria Math","STIX Two Math",Georgia,serif;overflow-x:auto}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:14px 0 18px}
+.carried{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.nyu{background:var(--open-bg);border-left:4px solid var(--open);padding:8px 12px;border-radius:4px;font-size:15.5px;margin:10px 0}
+.hint{border-left:3px solid var(--plane-line);padding:2px 0 2px 12px;color:var(--ink2);margin:0 0 12px}
+.dep dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--accent);margin-top:8px}
+.dep dd{margin:2px 0 6px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 16px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+th{background:var(--plane);font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+.pill{display:inline-block;font:700 10.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+.pill.fixed{background:var(--fixed-bg);color:var(--fixed);border:1px solid var(--fixed)}
+.pill.rp{background:var(--rp-bg);color:var(--rp);border:1px solid var(--rp)}
+.pill.np{background:var(--rp-bg);color:var(--rp);border:1px dashed var(--rp)}
+.pill.vr{background:var(--fz-bg);color:var(--fz);border:1px solid var(--fz)}
+.pill.fz{background:var(--fz-bg);color:var(--fz);border:1px dashed var(--fz)}
+.pill.tc{background:var(--open-bg);color:var(--open);border:1px dashed var(--open)}
+.pill.df{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.pill.ml{background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line)}
+.label{font:700 11px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;border-radius:3px;padding:0 5px;background:var(--plane);color:var(--ink2);border:1px solid var(--plane-line);white-space:nowrap}
+.e{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--minus);border-radius:6px;padding:12px 18px;margin:12px 0}
+.e h3{margin-top:4px}
+.e dt{font:700 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:8px}
+.e dd{margin:2px 0 4px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}
+.card h4{margin:2px 0 4px}
+.card .gl{font-size:13.5px;color:var(--ink2);margin:0 0 6px}
+pre.src{font:13px/1.45 Consolas,"Cascadia Mono",Menlo,monospace;background:var(--plane);padding:10px 12px;border-radius:4px;overflow-x:auto;white-space:pre;margin:0}
+.fn-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--open);border-radius:6px;padding:12px 16px;margin:12px 0}
+.fn-card.called{border-left-color:var(--fixed)}
+.fn-card dl{margin:4px 0 0}
+.fn-card dt{font:700 12.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink2);margin-top:6px}
+.fn-card dd{margin:0 0 2px 0;font-size:15.5px}
+nav.toc{font:14.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 16px;margin:18px 0}
+nav.toc ol{margin:4px 0;padding-left:22px}
+ul.plain{padding-left:20px}
+.fig{margin:18px 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.sv-axis{stroke:var(--ink2);stroke-width:1.4}
+.sv-bar{fill:var(--plane-line);opacity:.75}
+.sv-odds{fill:none;stroke:var(--accent);stroke-width:1.6}
+.sv-curve{fill:none;stroke:var(--accent);stroke-width:2.2}
+.sv-txt{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
+.sv-txt.sv-acc{fill:var(--accent)}
+.sv-txt.sv-mut{fill:var(--muted)}
+.sv-txt.sv-b{font-weight:700}
+.sv-c0{stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 4}
+.sv-c1{stroke:var(--accent);stroke-width:2}
+.sv-arrow{stroke:var(--minus);stroke-width:2.4}
+.sv-head{fill:var(--minus)}
+.sv-contour{fill:none;stroke:var(--plane-line);stroke-width:1.1}
+.sv-body{fill:var(--ink2)}
+.sv-wave{fill:var(--accent);opacity:.16}
+.sv-wave-c{fill:var(--ink2)}
+.sv-dot{fill:var(--minus)}
+.sv-bell{fill:none;stroke:var(--accent);stroke-width:2}
+.sv-box{fill:var(--fixed-bg);stroke:var(--fixed);stroke-width:1.2}
+.sv-box2{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.sv-box2.sv-open{fill:var(--open-bg);stroke:var(--open);stroke-dasharray:6 4}
+.sv-box3{fill:var(--surface);stroke:var(--ink);stroke-width:1.8}
+.sv-link{stroke:var(--ink2);stroke-width:1.6;fill:none}
+.sv-link.sv-dash{stroke:var(--open);stroke-dasharray:6 5}
+.sv-hist{fill:none;stroke:var(--ink2);stroke-width:1.6}
+.sv-hist.sv-new{stroke:var(--accent);stroke-width:2.4}
+.sv-hist.sv-gone{stroke:var(--minus);stroke-width:1.4;stroke-dasharray:4 4;opacity:.75}
+.sv-zone{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1;stroke-dasharray:6 4}
+.sv-flash{fill:var(--accent);opacity:0}
+.sv-dial{fill:none;stroke:var(--plane-line);stroke-width:10;stroke-linecap:round}
+.sv-needle{stroke:var(--minus);stroke-width:3;stroke-linecap:round}
+.sv-im{fill:none;stroke:var(--open);stroke-width:2.2;stroke-dasharray:7 5}
+@keyframes cvflash{0%,30%{opacity:0}40%{opacity:.55}70%{opacity:.25}100%{opacity:0}}
+@keyframes cvswap{0%,35%{opacity:.18}55%,100%{opacity:1}}
+@keyframes cvshow{0%,35%{opacity:1}55%,100%{opacity:0}}
+@keyframes cvneedle{0%{transform:rotate(-80deg)}50%{transform:rotate(78deg)}100%{transform:rotate(-80deg)}}
+.cv-flash{animation:cvflash 4s ease-in-out infinite}
+.cv-old{animation:cvswap 6s ease-in-out infinite alternate}
+.cv-newh{animation:cvshow 6s ease-in-out infinite alternate}
+.cv-needle{transform-box:view-box;transform-origin:220px 190px;animation:cvneedle 7s ease-in-out infinite}
+.thought{background:var(--surface);border:2px dashed var(--open);border-radius:6px;padding:12px 18px;margin:14px 0}
+.thought .lab{font:700 12px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--open);margin:0 0 6px}
+@media (prefers-reduced-motion: reduce){.anim{animation:none!important}}
+.small{font-size:14.5px;color:var(--ink2)}
+#s5-table{font-size:13px;table-layout:fixed}
+#s5-table th:nth-child(1){width:6%}
+#s5-table th:nth-child(2){width:31%}
+#s5-table th:nth-child(3){width:24%}
+#s5-table th:nth-child(4){width:20%}
+#s5-table code{font-size:12px}
+.quote{font-style:italic}
+</style>
+</head>
+<body>
+<main>
+<section id="s4">
+<h2>4 · The Lean proof chain</h2>
+<p class="small">Each point's Lean, in short: the called statements (green edge) and this document's own cards (amber edge, to come). Inputs are what Lean takes as hypotheses; outputs are what it proves. The full cards, with their gate lines, are in <a href="#appxD">Appendix D</a>; the statements on file, character for character, in <a href="#appxC">Appendix C</a>.</p>
+
+<div class="fn-card called" id="c4-1"><h4>4.1 At once, at every moment: called</h4><dl>
+<dt>Definitions</dt><dd><code class="np">Event</code> (a component per block, from the event time, the label and the block's whole history); <code class="np">shiftHistory</code> (the centre shift on every moment of every block, one label).</dd>
+<dt><code class="np">accepted_successor</code></dt><dd><i>Inputs:</i> t, d &gt; 0, a label o, a history z accepted by the event at t. <i>Output:</i> t &lt; t + d; the successor relation; the slice at t + d on block i is centreShift(D(i, t, o, t + d), θ(i, t, o, t + d), z(i, t + d)). <i>Pseudo code:</i> the acceptance's step and its equation of histories, read at t + d.</dd>
+</dl></div>
+
+<div class="fn-card called" id="c4-2"><h4>4.2 Velocity as a quantity of the history: a definition</h4><dl>
+<dt>No card</dt><dd>v<sub>a</sub>(o, t) is <code>deriv (x a o) t</code>; it enters V-1's inputs with HIST-DIFF (each <code>x a o</code> differentiable).</dd>
+</dl></div>
+
+<div class="fn-card called" id="c4-3"><h4>4.3 One event: called, by substitution (no new card)</h4><dl>
+<dt><a class="wc" href="../../freeze_cores/proved/MomCore_codex.lean"><code>mean_after_zero_one_reweight</code></a> (momentum's M-2 core)</dt><dd><i>Inputs:</i> odds P with ΣP = 1, a pass share g equal to 0 on R and 1 off R, 0 &lt; Σ<sub>R</sub>P &lt; 1, any quantity X in a real vector space. <i>Output:</i> Σ(Pg/ΣPg)X − ΣPX = −(ρ/(1 − ρ))(ρ⁻¹Σ<sub>R</sub>PX − ΣPX). <i>Here:</i> X := v<sub>a</sub>(·, t).</dd>
+<dt><code class="np">filtered_mean</code></dt><dd>Any pass share: the mean after minus the mean before is Cov(X, g)/E[g]. <i>Here:</i> X := v<sub>a</sub>(·, t).</dd>
+<dt><a class="wc" href="../../freeze_cores/proved/MomCore_codex.lean"><code>deriv_mean_after_zero_one_reweight</code></a> (momentum's M-5 core)</dt><dd>The same for the amount-scaled derivative of the means; with the amounts 1 on body a and 0 on the others, the derivative of body a's expected place.</dd>
+<dt>Physics statements</dt><dd>momentum's <code>filtered_centre_every_body</code> (M-2) and <code>momentum_of_filter_every_moment</code> (M-5), to come there; 3.3 is their substitution X := v<sub>a</sub>(·, t).</dd>
+</dl></div>
+
+<div class="fn-card" id="card-V-1"><h4>4.4 V-1 <a class="tcl" href="#card-V-1"><code>carried_velocity_successive_events</code></a> <span class="pill tc">TO COME</span></h4><dl>
+<dt>Inputs</dt><dd>N; for each event n a finite set Ω<sub>n</sub> of whole histories, odds P<sub>n</sub> ≥ 0 with ΣP<sub>n</sub> = 1, a pass share g<sub>n</sub>, the drawn history o*<sub>n</sub> (given); places x : bodies → Ω<sub>n</sub> → ℝ → V, each differentiable (HIST-DIFF). For (ii): CENTRED and FILTER-ODDS-G with 0 &lt; ρ<sub>n</sub> &lt; 1.</dd>
+<dt>Output</dt><dd>(i) v<sub>a</sub>(o*<sub>N</sub>, t) = v<sub>a</sub>(o*<sub>0</sub>, t) + Σ<sub>n</sub>∂<sub>t</sub>δ<sub>a,n</sub>(t), and equal velocities on an interval where every δ is the same at every moment; (ii) the expected change at each event and summed; (iii) the condition on the odds that gives −a (stated by a1).</dd>
+<dt>Pseudo code</dt><dd>1 telescoping sum; 2 the derivative of a finite sum; 3 call the M-5 core (or M-2 at each t); 4 substitute CENTRED; (iii) a gap until a1.</dd>
+<dt>Test</dt><dd>uniform histories; a constant move gives equal velocities; moves linear in t, events τ apart, give offset/τ per event.</dd>
+<dt>Who writes</dt><dd>(i) and (ii) are pure mathematics once frozen; (iii) goes against textbook physics (motion carried by the Collapse) and is written with its independent check. Full card: <a href="#appxD-V1">Appendix D</a>.</dd>
+</dl></div>
+
+<div class="fn-card called" id="c4-5"><h4>4.5 Speed in the unit C: called; V-2 only if not a substitution</h4><dl>
+<dt>Called</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L29"><code>speed_coordinate</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L38"><code>zero_in_frame</code></a>; SR-1's <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L273"><code>coeff_eq_gam</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L308"><code>no_negative_kappa_line</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L468"><code>galilean_excluded</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L323"><code>compose_inside</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L380"><code>moving_clock</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L488"><code>energy_function</code></a>; <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L177"><code>finite_energy_domain</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L199"><code>finite_speed_supremum</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/particle-reconstruction-lean-proofs/blob/main/internal-wave-speed/InternalWaveSpeed/SpeedUnit.lean#L213"><code>energy_tendsto_at_edge</code></a>.</dd>
+<dt id="card-V-2">V-2 <a class="tcl" href="#card-V-2"><code>speed_below_C_from_conservation</code></a> <span class="pill tc">TO COME</span></dt><dd><i>Inputs:</i> SR-1's hypotheses as 3.5 lists them; E<sub>0</sub> &gt; 0. <i>Output:</i> finite H ⟺ |V/C| &lt; 1; C the least upper bound; H without bound at the edge. <i>Pseudo code:</i> 1 SR-L8 gives q = 1/γ in the form of <code>ClockEnergy</code>'s clock; 2 SR-L12 gives Hq = E<sub>0</sub>; 3 call the three theorems. <i>Test:</i> V = 0 gives H = E<sub>0</sub>. After a2; a substitution if the two Lean roots can share one statement (G2). Full card: <a href="#appxD-V2">Appendix D</a>.</dd>
+</dl></div>
+
+<div class="fn-card called" id="c4-6"><h4>4.6 Whose velocity: called; V-3 only if not a substitution</h4><dl>
+<dt>Called</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Motion.lean#L592"><code>moving_observer_reads</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Scale.lean#L432"><code>bridge_between_two_places</code></a>, <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/SR/FromConservation.lean#L341"><code>gam_compose</code></a>.</dd>
+<dt id="card-V-3">V-3 <a class="tcl" href="#card-V-3"><code>velocity_read_by_observer</code></a> <span class="pill tc">TO COME</span></dt><dd><i>Inputs:</i> f &gt; 0 at the body's place in A's units; the bridge between places; u with |u| &lt; C; the body's velocity on the platform's instruments. <i>Output:</i> the body's velocity as A, as any observer on a platform and as any observer in motion reads it. <i>Pseudo code:</i> 1 <code>moving_observer_reads</code>; 2 the bridge's (iii) with BRIDGE_PROOF C6; 3 SR-L7. <i>Test:</i> a zero integral of f · dr gives SR-L7 alone. After a2; if a substitution, no new proof (G2). Full card: <a href="#appxD-V3">Appendix D</a>.</dd>
+</dl></div>
+
+<div class="fn-card called" id="c4-7"><h4>4.7 At and past the causal boundary: called (no new card)</h4><dl>
+<dt>Called</dt><dd><a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/CausalBoundary.lean#L678"><code>own_length_surface_of_every_observer</code></a>; Document 11's <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L274"><code>time_without_bound_before</code></a> (T1.3), <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L724"><code>energy_factor_constant_straightest</code></a> (T3.2), <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L582"><code>signed_crossings</code></a> with <a class="ll" href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/General/Beyond.lean#L129"><code>rate_sign</code></a> (T3.4).</dd>
+</dl></div>
+</section>
+</main></body></html>
