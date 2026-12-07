@@ -2,9 +2,9 @@
 
 Working files, not releases. Published documents link from the index (README). Each row: the document's specification (SPEC), its derivations with the state each one's own state line gives (UNCHECKED; CHECKED AND FIXED; DONE), and the checks on file.
 
-**In all:** 90 documents; 25 published; 90 with a SPEC; 30 derivations (10 checked and fixed, 5 unchecked, the rest done or other); 61 checks.
+**In all:** 90 documents; 25 published; 90 with a SPEC; 33 derivations (10 checked and fixed, 6 unchecked, the rest done or other); 64 checks.
 
-Made 6 December 2026, 15:23 PST, from the working files.
+Made 6 December 2026, 17:13 PST, from the working files.
 
 
 ## Part 0: Housekeeping, and how to read these documents
@@ -36,7 +36,7 @@ Made 6 December 2026, 15:23 PST, from the working files.
 | Document | Published | SPEC | Derivations | Checks |
 |---|---|---|---|---|
 | **The curvature, derived from the mathematical definition of curvature on M3,1. To be writt…** (`wf-curvature`) |  | [SPEC](docs/wf-curvature/SPEC.md) |  |  |
-| **The probability as the square of the wave function, from the Collapse and M3,1. To be wri…** (`wf-born-rule`) |  | [SPEC](docs/wf-born-rule/SPEC.md) |  | 1 |
+| **The probability as the square of the wave function, from the Collapse and M3,1. To be wri…** (`wf-born-rule`) |  | [SPEC](docs/wf-born-rule/SPEC.md) | [PATHS-ODDS](docs/wf-born-rule/derive/DERIVE-PATHS-ODDS.md) (done) | 2 |
 | **How gravity flows naturally from the overlap. To be written.** (`force-gravity-overlap`) |  | [SPEC](docs/force-gravity-overlap/SPEC.md) |  |  |
 | **How the electrostatic force flows naturally from the overlap. To be written.** (`force-electrostatic-overlap`) |  | [SPEC](docs/force-electrostatic-overlap/SPEC.md) | [LOCAL-FACTOR](docs/force-electrostatic-overlap/derive/DERIVE-LOCAL-FACTOR.md) (checked and fixed); [ROUTE-A](docs/force-electrostatic-overlap/derive/DERIVE-ROUTE-A.md) (checked and fixed) | 2 |
 | **The where, when, what Geometry, only as far as the two documents below need it. To be wri…** (`geometry-where-when-what`) |  | [SPEC](docs/geometry-where-when-what/SPEC.md) | [APART](docs/geometry-where-when-what/derive/DERIVE-APART.md) (done); [OVERLAP](docs/geometry-where-when-what/derive/DERIVE-OVERLAP.md) (checked and fixed) | 2 |
@@ -64,7 +64,7 @@ Made 6 December 2026, 15:23 PST, from the working files.
 | **Magnetism: what turns when a spinning charge passes moving charges. To be rebuilt in the…** (`attr-magnetism`) | yes | [SPEC](docs/attr-magnetism/SPEC.md) |  | 1 |
 | **Mixing, oscillation, and the difference between a reaction and its mirror-reversed partne…** (`attr-mixing`) | yes | [SPEC](docs/attr-mixing/SPEC.md) |  |  |
 | **What tells a particle from its antiparticle: baryon number, isospin and signed flavour. T…** (`attr-antiparticle`) | yes | [SPEC](docs/attr-antiparticle/SPEC.md) |  |  |
-| **What the amount of energy of a particle is made of: its attributes, with the photon as th…** (`attr-amount-of-energy`) | yes | [SPEC](docs/attr-amount-of-energy/SPEC.md) | [ENERGY-C3](docs/attr-amount-of-energy/derive/DERIVE-ENERGY-C3.md) (done) | 2 |
+| **What the amount of energy of a particle is made of: its attributes, with the photon as th…** (`attr-amount-of-energy`) | yes | [SPEC](docs/attr-amount-of-energy/SPEC.md) | [ENERGY-C3](docs/attr-amount-of-energy/derive/DERIVE-ENERGY-C3.md) (done); [NONNEG-STORES](docs/attr-amount-of-energy/derive/DERIVE-NONNEG-STORES.md) (unchecked) | 3 |
 
 ## Part IV: The three objects: Geometry, Granularity and Collapse
 
@@ -73,7 +73,7 @@ Made 6 December 2026, 15:23 PST, from the working files.
 | **The framework: which object owns what, and how they work together. To be written.** (`objects-framework`) |  | [SPEC](docs/objects-framework/SPEC.md) | [T](docs/objects-framework/derive/DERIVE-T.md) (unchecked) | 1 |
 | **The complete Geometry. To be written.** (`object-geometry`) |  | [SPEC](docs/object-geometry/SPEC.md) |  | 1 |
 | **The complete Granularity. To be written.** (`object-granularity`) |  | [SPEC](docs/object-granularity/SPEC.md) | [GRAIN-PREMISE](docs/object-granularity/derive/DERIVE-GRAIN-PREMISE.md) (done); [ISPEED](docs/object-granularity/derive/DERIVE-ISPEED.md) (done); [OPT](docs/object-granularity/derive/DERIVE-OPT.md) (see file); [STEP-OBS](docs/object-granularity/derive/DERIVE-STEP-OBS.md) (unchecked); [TICK](docs/object-granularity/derive/DERIVE-TICK.md) (done) | 5 |
-| **The complete Collapse. To be written.** (`object-collapse`) |  | [SPEC](docs/object-collapse/SPEC.md) | [C2-FDR](docs/object-collapse/derive/DERIVE-C2-FDR.md) (done); [C2](docs/object-collapse/derive/DERIVE-C2.md) (done) | 2 |
+| **The complete Collapse. To be written.** (`object-collapse`) |  | [SPEC](docs/object-collapse/SPEC.md) | [C2-FDR](docs/object-collapse/derive/DERIVE-C2-FDR.md) (done); [C2](docs/object-collapse/derive/DERIVE-C2.md) (done); [KEPT-READINGS](docs/object-collapse/derive/DERIVE-KEPT-READINGS.md) (done) | 3 |
 | **Decay. The Collapse happens over every internal space, through the permissible outcomes t…** (`collapse-decay`) | yes | [SPEC](docs/collapse-decay/SPEC.md) |  | 1 |
 | **Fusion. Fusion can happen during a collision, when the internal dimensions of two particl…** (`collapse-fusion`) |  | [SPEC](docs/collapse-fusion/SPEC.md) | [FUSION-A1](docs/collapse-fusion/derive/DERIVE-FUSION-A1.md) (done) | 2 |
 | **Velocity. Velocity is encoded when the Collapse happens over every space and time inside…** (`collapse-velocity`) |  | [SPEC](docs/collapse-velocity/SPEC.md) |  |  |
@@ -157,6 +157,7 @@ Made 6 December 2026, 15:23 PST, from the working files.
 | Folder | SPEC | Derivations | Checks |
 |---|---|---|---|
 | `collapse-domain` |  |  | 1 |
+| `collapse-odds-paths` | [SPEC](docs/collapse-odds-paths/SPEC.md) |  |  |
 | `cosmo-closure` |  |  | 2 |
 | `cosmo-earliest-registered` | [SPEC](docs/cosmo-earliest-registered/SPEC.md) |  |  |
 | `cosmo-registered-edge` | [SPEC](docs/cosmo-registered-edge/SPEC.md) |  |  |

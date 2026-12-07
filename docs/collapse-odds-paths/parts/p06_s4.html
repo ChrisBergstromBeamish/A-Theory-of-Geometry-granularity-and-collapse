@@ -1,0 +1,100 @@
+
+<section id="s4">
+<h2 class="art-h"><span class="sn">4</span>The Lean proof chain</h2>
+<p class="art-lb">Load bearing · one entry for each point: the function card, short (inputs, output, pseudo code); the statements on file are in Appendix C, the statements to come in Appendix D</p>
+<p class="lbl">Inputs are what the Lean takes as hypotheses; the output is what it proves. Every line of pseudo code calls a named function or names a gap. A card marked "one line" gets no Lean of its own: an existing theorem gives it by substitution. The cards of the statements to come are kept with their proofs (Appendix D), so the pseudo code goes into the theorem's docstring word for word.</p>
+
+<div class="card" id="s4-1"><h3>4.1 · The odds add to one, only on what Granularity passes (3.1)</h3>
+<dl class="io">
+<dt>Inputs</dt><dd>ChanceMerge h; ChanceCertain h; ChanceNonneg h; 0 &lt; A_pass; an option o.</dd>
+<dt>Output</dt><dd>¬passes o → odds passes b h o = 0; Σ_o odds passes b h o = 1; 0 &lt; odds passes b h o ↔ passes o ∧ b o ≠ 0.</dd>
+<dt>Lean</dt><dd>{{N:zero_odds_of_merge}}, {{N:normalization_of_merge}}, {{N:positive_odds_iff}} (held by <code>object-collapse</code>).</dd>
+</dl>
+</div>
+
+<div class="card" id="s4-2"><h3>4.2 · One common factor (3.2): CF-1, CF-1v and PO-1, each one line; PO-2 to write</h3>
+<dl class="io">
+<dt>Inputs</dt><dd>CF-1: the three chance premises; 0 &lt; A_pass; passes o. CF-1v: those of {{N:filtered_odds}} (RegionAction c b vol; V &gt; 0; vol = V p w; 0 &lt; Σ p̃ w). PO-1: P ≥ 0; 0 &lt; Σ_{i∈K} P i; Σ_{i∈K} Q i = 1. PO-2: 0 &lt; Σ_{i∈K} P i; 1 &lt; K.card.</dd>
+<dt>Output</dt><dd>CF-1: odds passes b h o · A_pass = odds ⊤ b h o · A. CF-1v: for passing i, odds passes b h i · Σ_j p̃_j w_j = (p_i w_i / Σ_j p_j w_j) · Σ_j p_j w_j. PO-1 {{T:rescale_iff_ratio_kept}}: (∀ i ∈ K, Q i = P i / Σ_{j∈K} P j) ↔ ∀ x y ∈ K, Q x · P y = Q y · P x. PO-2 {{T:sum_one_leaves_kept_odds_free}}: ∃ Q ≥ 0, zero off K, adding to one on K, with Q i ≠ P i / Σ_{j∈K} P j at some i ∈ K.</dd>
+</dl>
+<ol class="pc">
+<li>CF-1: call {{N:odds_eq_share}} with the filter; the definition of {{N:filteredBin}} at a passing o; call {{N:odds_of_all}}; clear the denominators</li>
+<li>CF-1v: call {{N:filtered_odds}}; unfold <code>volumeOdds</code></li>
+<li>PO-1: call {{L:div_sum_eq_div_sum_iff}} on the subtype K; cross-multiply</li>
+<li>PO-2: by cases on whether P/S_K is one at a single option; build Q as an indicator (pure mathematics; the derivation, 4.1)</li>
+</ol>
+</div>
+
+<div class="card" id="s4-3"><h3>4.3 · "Double" (3.3): PO-3 to write</h3>
+<dl class="io">
+<dt>Inputs</dt><dd>1 ≤ m; m &lt; Fintype.card ι.</dd>
+<dt>Output</dt><dd>{{T:subset_sums_const_iff}}: (every two m-element sets carry the same sum of P) ↔ ∀ x y, P x = P y.</dd>
+</dl>
+<ol class="pc">
+<li>(⟸) substitute: every m-set sums to m · P x</li>
+<li>(⟹) for x ≠ y choose T of m − 1 elements outside {x, y} (exists: m − 1 ≤ card − 2); compare T ∪ {x} with T ∪ {y}</li>
+</ol>
+</div>
+
+<div class="card" id="s4-4"><h3>4.4 · The paths (3.4): PO-4, PO-5 one line; PO-6 and PO-7 to write</h3>
+<dl class="io">
+<dt>Inputs</dt><dd>PO-4 and PO-5: amounts q, q^R ≥ 0 with positive totals; PO-5: R the union of the removed fibres. PO-6: an end map e; amounts <code>amt o S</code> ≥ 0 read from the fibre of o (AMOUNT-LOCAL is the form); open sets V ⊆ U; o₁ ≠ o₂; o₂'s fibre unchanged; amounts at o₂ before and at o₁ after positive; o₁'s amount changed. PO-7: b : Ω → ℂ, turns x : Ω → ℝ, a positive total on the options whose turn is whole.</dd>
+<dt>Output</dt><dd>PO-4 {{T:removal_rescale_iff}}: RESCALE(K) ↔ ∃ λ &gt; 0, q^R = λ q on K and 0 off K. PO-5 {{T:whole_option_removal_rescale}}: RESCALE(K) with λ = 1. PO-6 {{T:partial_removal_no_rescale}}: no K gives RESCALE. PO-7 {{T:trip_odds_limit}}: the shares of ‖b_o T(x_o, N)‖² tend to P(o)/S_Π on Π and to zero off Π.</dd>
+</dl>
+<ol class="pc">
+<li>PO-4: PO-1 with P = q/Z, Q = q^R/Z_R</li>
+<li>PO-5: <code>Finset.filter</code> of each kept fibre is unchanged, so q^R = q on K and 0 off K; PO-4 with λ = 1 (the algebra of {{N:filtered_odds}})</li>
+<li>PO-6: suppose K; o₂'s odds after are positive, so o₂ ∈ K and λ = 1; o₁'s odds after are positive, so o₁ ∈ K and its amount is unchanged, against the hypothesis</li>
+<li>PO-7: call {{L:tripAvg_of_int}} on Π, {{L:norm_tripSum_le}} off Π; the total is N² S_Π Z + M_N with 0 ≤ M_N ≤ M; divide; the limit of a quotient (Mathlib's <code>Tendsto</code> lemmas)</li>
+</ol>
+</div>
+
+<div class="card" id="s4-5"><h3>4.5 · Equally (3.5): Theorem S1, one line</h3>
+<dl class="io">
+<dt>Inputs</dt><dd>Two families of positive amounts m, m′ on routes that end at distinct options.</dd>
+<dt>Output</dt><dd>The shares of m and of m′ agree at every option ↔ m′/m is one number on every route with m &gt; 0.</dd>
+<dt>Lean</dt><dd>{{L:div_sum_eq_div_sum_iff}} by substitution.</dd>
+</dl>
+</div>
+
+<div class="card" id="s4-6"><h3>4.6 · Curved space (3.6): PO-8 one line; the carriers on file</h3>
+<dl class="io">
+<dt>Inputs</dt><dd>PO-8: p, m ≥ 0, clock rates f &gt; 0. D4: two families a, a′ of physical volumes with a_i &gt; 0 and positive totals.</dd>
+<dt>Output</dt><dd>PO-8 {{T:clock_shares_agree_iff}}: the own-clock shares p m/Σ p m and the shares on A's clock p (m/f)/Σ p (m/f) agree at every option ↔ 1/f is one number wherever p m &gt; 0. D4: {{L:share_lt_share_iff}}.</dd>
+</dl>
+<ol class="pc">
+<li>PO-8: {{L:div_sum_eq_div_sum_iff}} with the two families p m/f and p m</li>
+<li>D1: {{L:vol_split}}, then 3.4's B1 on the shares of physical volume</li>
+<li>D3: {{L:volumeOdds_const_mul}} (A's choice drops out); {{L:bridge_between_two_places}} (the ratio of the clock rates)</li>
+<li>D4: {{L:share_lt_share_iff}}; with w = 1 before, {{L:odds_gt_flat_iff}}</li>
+</ol>
+</div>
+
+<div class="card" id="s4-7"><h3>4.7 · What the odds rest on (3.7)</h3>
+<dl class="io">
+<dt>Inputs</dt><dd>SUM-ONE over every family of shares (on entry 2.1 on every cut, set aside, or on FAMILY-RICH with entry 2.1 per event); ChanceNonneg.</dd>
+<dt>Output</dt><dd>h = id, ChanceMerge, ChanceCertain ({{L:chance_eq_share_of_sumOne}}); SUM-ONE ↔ ChanceMerge ∧ ChanceCertain ({{L:sumOneWaves_iff}}).</dd>
+<dt>Gap</dt><dd>The per-event clause of CHANCE-LOCAL: no Lean; a property of the Collapse, not yet understood (3.7).</dd>
+</dl>
+</div>
+
+<div class="card" id="s4-8"><h3>4.8 · A collapse and every overlapping wave (3.8)</h3>
+<dl class="io">
+<dt>Inputs</dt><dd>p ≥ 0 with some p_i &gt; 0; w, w′ &gt; 0.</dd>
+<dt>Output</dt><dd>(∀ i, volumeOdds p w′ i = volumeOdds p w i) ↔ ∀ i j, 0 &lt; p i → 0 &lt; p j → w′ i · w j = w′ j · w i ({{N:collapse_changes_overlapped_odds}}).</dd>
+</dl>
+<ol class="pc">
+<li>call {{N:share_eq_share_iff}} with the families p w′ and p w: one common c &gt; 0 at every occupied option</li>
+<li>the pairwise form: c = w′_{i₀}/w_{i₀} at an occupied i₀</li>
+<li>with w = 1/f: {{L:held_volume_factor}}; with the bridge, {{L:bridge_between_two_places}}</li>
+</ol>
+</div>
+
+<div class="card" id="s4-9"><h3>4.9 · On hold: PO-H, the common factor on whole histories</h3>
+<dl class="io">
+<dt>Inputs</dt><dd>Options as whole histories; the chance premises; a pass share of zero or one on histories; which kind of removal Granularity's test is on a history, named as a hypothesis.</dd>
+<dt>Output</dt><dd>{{T:filtered_odds_histories}}: P₁ = P₀ g / Σ P₀ g on histories.</dd>
+<dt>Gap</dt><dd>What a history's part is, and whether the filter keeps the parts left. The derivation on file does not carry the history form; this card waits (register row R031).</dd>
+</dl>
+</div>
+</section>
