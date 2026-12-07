@@ -2,9 +2,9 @@
 
 Working files, not releases. Published documents link from the index (README). Each row: the document's specification (SPEC), its derivations with the state each one's own state line gives (UNCHECKED; CHECKED AND FIXED; DONE), and the checks on file.
 
-**In all:** 91 documents; 25 published; 91 with a SPEC; 37 derivations (10 checked and fixed, 8 unchecked, the rest done or other); 67 checks.
+**In all:** 91 documents; 25 published; 91 with a SPEC; 46 derivations (12 checked and fixed, 7 unchecked, the rest done or other); 70 checks.
 
-Made 6 December 2026, 19:14 PST, from the working files.
+Made 6 December 2026, 20:48 PST, from the working files.
 
 
 ## Part 0: Housekeeping, and how to read these documents
@@ -21,10 +21,10 @@ Made 6 December 2026, 19:14 PST, from the working files.
 | Document | Published | SPEC | Derivations | Checks |
 |---|---|---|---|---|
 | **The definition of conservation used by Einstein, why it fails, and what we use instead.** (`gr-definition`) | yes | [SPEC](docs/gr-definition/SPEC.md) |  |  |
-| **The field equations, derived from conservation (f · dr).** (`gr-field-equations`) | yes | [SPEC](docs/gr-field-equations/SPEC.md) |  |  |
+| **The field equations, derived from conservation (f · dr).** (`gr-field-equations`) | yes | [SPEC](docs/gr-field-equations/SPEC.md) | [CLOCK-EXIST](docs/gr-field-equations/derive/DERIVE-CLOCK-EXIST.md) (done) |  |
 | **Einstein's field equations beside ours, with Einstein's definition of conservation and hi…** (`gr-compared-einsteins-definition`) | yes | [SPEC](docs/gr-compared-einsteins-definition/SPEC.md) |  |  |
 | **Einstein's field equations beside ours, with the conservation laws' definition of conserv…** (`gr-compared-our-definition`) |  | [SPEC](docs/gr-compared-our-definition/SPEC.md) |  |  |
-| **Document 5: Conservation Requires That Changes Are Instantaneous** (`gr-doc5-at-once`) | yes | [SPEC](docs/gr-doc5-at-once/SPEC.md) | [FREE-FAMILY](docs/gr-doc5-at-once/derive/DERIVE-FREE-FAMILY.md) (checked and fixed); [MOMENTUM-UNITS](docs/gr-doc5-at-once/derive/DERIVE-MOMENTUM-UNITS.md) (checked and fixed); [ONSET](docs/gr-doc5-at-once/derive/DERIVE-ONSET.md) (checked and fixed); [THEOREM-A-N](docs/gr-doc5-at-once/derive/DERIVE-THEOREM-A-N.md) (checked and fixed); [THEOREM-T-FAMILIES](docs/gr-doc5-at-once/derive/DERIVE-THEOREM-T-FAMILIES.md) (checked and fixed) | 5 |
+| **Document 5: Conservation Requires That Changes Are Instantaneous** (`gr-doc5-at-once`) | yes | [SPEC](docs/gr-doc5-at-once/SPEC.md) | [FREE-FAMILY](docs/gr-doc5-at-once/derive/DERIVE-FREE-FAMILY.md) (checked and fixed); [MOMENTUM-UNITS](docs/gr-doc5-at-once/derive/DERIVE-MOMENTUM-UNITS.md) (checked and fixed); [ONSET](docs/gr-doc5-at-once/derive/DERIVE-ONSET.md) (checked and fixed); [SPAN](docs/gr-doc5-at-once/derive/DERIVE-SPAN.md) (done); [THEOREM-A-N](docs/gr-doc5-at-once/derive/DERIVE-THEOREM-A-N.md) (checked and fixed); [THEOREM-T-FAMILIES](docs/gr-doc5-at-once/derive/DERIVE-THEOREM-T-FAMILIES.md) (checked and fixed) | 5 |
 | **Document 9: The Conservation Laws Give the Clock Rate, the Rulers and the Light Paths of…** (`gr-doc9-round-star`) | yes | [SPEC](docs/gr-doc9-round-star/SPEC.md) |  |  |
 | **Document 10: One Causal Boundary for Every Observer Holds Exactly Where the Integral of f…** (`gr-doc10-causal-boundary`) | yes | [SPEC](docs/gr-doc10-causal-boundary/SPEC.md) | [JOIN](docs/gr-doc10-causal-boundary/derive/DERIVE-JOIN.md) (unchecked); [OWN-SURFACE-GENERAL](docs/gr-doc10-causal-boundary/derive/DERIVE-OWN-SURFACE-GENERAL.md) (checked and fixed) | 2 |
 | **Document 11: A's Time Along a Body Has No Bound Where the Clock Rate Is Zero and Runs the…** (`gr-doc11-beyond`) | yes | [SPEC](docs/gr-doc11-beyond/SPEC.md) | [MEETING-CLASS](docs/gr-doc11-beyond/derive/DERIVE-MEETING-CLASS.md) (?); [RAINBOW-EDGE](docs/gr-doc11-beyond/derive/DERIVE-RAINBOW-EDGE.md) (unchecked) | 2 |
@@ -54,11 +54,11 @@ Made 6 December 2026, 19:14 PST, from the working files.
 | **The electric charge space (K_Q). To be written.** (`space-charge`) |  | [SPEC](docs/space-charge/SPEC.md) |  |  |
 | **The unit of electric charge. To be rebuilt in the new form. (An earlier page: on the rela…** (`unit-electric-charge`) | yes | [SPEC](docs/unit-electric-charge/SPEC.md) |  |  |
 | **The spin space (K_S). To be written.** (`space-spin`) |  | [SPEC](docs/space-spin/SPEC.md) |  | 3 |
-| **The colour space (K_C). To be written.** (`space-colour`) |  | [SPEC](docs/space-colour/SPEC.md) | [COLOUR-C6](docs/space-colour/derive/DERIVE-COLOUR-C6.md) (?) | 1 |
+| **The colour space (K_C). To be written.** (`space-colour`) |  | [SPEC](docs/space-colour/SPEC.md) | [COLOUR-C6](docs/space-colour/derive/DERIVE-COLOUR-C6.md) (?); [COLOUR-OC-COMPUTE](docs/space-colour/derive/DERIVE-COLOUR-OC-COMPUTE.md) (done) | 1 |
 | **The flavour space (K_F). To be written.** (`space-flavour`) |  | [SPEC](docs/space-flavour/SPEC.md) |  |  |
 | **The inertia space (K_I). To be written.** (`space-inertia`) |  | [SPEC](docs/space-inertia/SPEC.md) | [INERTIA-A1](docs/space-inertia/derive/DERIVE-INERTIA-A1.md) (done) | 1 |
 | **The gravitational-coupling space (K_G). To be written.** (`space-gravitational-coupling`) |  | [SPEC](docs/space-gravitational-coupling/SPEC.md) |  |  |
-| **The charge-coupling space (K_E). To be written.** (`space-charge-coupling`) |  | [SPEC](docs/space-charge-coupling/SPEC.md) |  |  |
+| **The charge-coupling space (K_E). To be written.** (`space-charge-coupling`) |  | [SPEC](docs/space-charge-coupling/SPEC.md) | [RECEIVER-ROWS](docs/space-charge-coupling/derive/DERIVE-RECEIVER-ROWS.md) (done); [REGISTERED-SECTOR](docs/space-charge-coupling/derive/DERIVE-REGISTERED-SECTOR.md) (done) |  |
 | **Exclusion and the complete state of two electrons. To be rebuilt in the new form. (An ear…** (`attr-exclusion`) | yes | [SPEC](docs/attr-exclusion/SPEC.md) |  | 1 |
 | **Handedness in the weak interaction. To be rebuilt in the new form. (An earlier page: on t…** (`attr-handedness`) | yes | [SPEC](docs/attr-handedness/SPEC.md) | [HAND-C4](docs/attr-handedness/derive/DERIVE-HAND-C4.md) (?) | 1 |
 | **Magnetism: what turns when a spinning charge passes moving charges. To be rebuilt in the…** (`attr-magnetism`) | yes | [SPEC](docs/attr-magnetism/SPEC.md) |  | 1 |
@@ -70,10 +70,10 @@ Made 6 December 2026, 19:14 PST, from the working files.
 
 | Document | Published | SPEC | Derivations | Checks |
 |---|---|---|---|---|
-| **The framework: which object owns what, and how they work together. To be written.** (`objects-framework`) |  | [SPEC](docs/objects-framework/SPEC.md) | [SHARED-TICK-2](docs/objects-framework/derive/DERIVE-SHARED-TICK-2.md) (unchecked); [SHARED-TICK](docs/objects-framework/derive/DERIVE-SHARED-TICK.md) (unchecked); [T](docs/objects-framework/derive/DERIVE-T.md) (unchecked) | 2 |
+| **The framework: which object owns what, and how they work together. To be written.** (`objects-framework`) |  | [SPEC](docs/objects-framework/SPEC.md) | [SHARED-TICK-2](docs/objects-framework/derive/DERIVE-SHARED-TICK-2.md) (checked and fixed); [SHARED-TICK](docs/objects-framework/derive/DERIVE-SHARED-TICK.md) (unchecked); [T](docs/objects-framework/derive/DERIVE-T.md) (unchecked) | 3 |
 | **The complete Geometry. To be written.** (`object-geometry`) |  | [SPEC](docs/object-geometry/SPEC.md) |  | 1 |
-| **The complete Granularity. To be written.** (`object-granularity`) |  | [SPEC](docs/object-granularity/SPEC.md) | [EPSILON-FLOOR](docs/object-granularity/derive/DERIVE-EPSILON-FLOOR.md) (done); [GRAIN-PREMISE](docs/object-granularity/derive/DERIVE-GRAIN-PREMISE.md) (done); [ISPEED](docs/object-granularity/derive/DERIVE-ISPEED.md) (done); [OPT](docs/object-granularity/derive/DERIVE-OPT.md) (see file); [STEP-OBS](docs/object-granularity/derive/DERIVE-STEP-OBS.md) (unchecked); [TICK](docs/object-granularity/derive/DERIVE-TICK.md) (done) | 6 |
-| **The complete Collapse. To be written.** (`object-collapse`) |  | [SPEC](docs/object-collapse/SPEC.md) | [C2-FDR](docs/object-collapse/derive/DERIVE-C2-FDR.md) (done); [C2](docs/object-collapse/derive/DERIVE-C2.md) (done); [KEPT-READINGS](docs/object-collapse/derive/DERIVE-KEPT-READINGS.md) (done) | 3 |
+| **The complete Granularity. To be written.** (`object-granularity`) |  | [SPEC](docs/object-granularity/SPEC.md) | [EPSILON-FLOOR](docs/object-granularity/derive/DERIVE-EPSILON-FLOOR.md) (done); [FOUR-DISTANCE](docs/object-granularity/derive/DERIVE-FOUR-DISTANCE.md) (checked and fixed); [GRAIN-PREMISE](docs/object-granularity/derive/DERIVE-GRAIN-PREMISE.md) (done); [ISPEED](docs/object-granularity/derive/DERIVE-ISPEED.md) (done); [OPT](docs/object-granularity/derive/DERIVE-OPT.md) (see file); [STEP-OBS](docs/object-granularity/derive/DERIVE-STEP-OBS.md) (unchecked); [TICK](docs/object-granularity/derive/DERIVE-TICK.md) (done); [WINDOW-T](docs/object-granularity/derive/DERIVE-WINDOW-T.md) (done) | 7 |
+| **The complete Collapse. To be written.** (`object-collapse`) |  | [SPEC](docs/object-collapse/SPEC.md) | [C2-FDR](docs/object-collapse/derive/DERIVE-C2-FDR.md) (done); [C2](docs/object-collapse/derive/DERIVE-C2.md) (done); [KEPT-READINGS](docs/object-collapse/derive/DERIVE-KEPT-READINGS.md) (done); [STEP-EVERY-WAVE](docs/object-collapse/derive/DERIVE-STEP-EVERY-WAVE.md) (done) | 4 |
 | **The odds of the Collapse, from a particle taking all possible paths: when Granularity rem…** (`collapse-odds-paths`) |  | [SPEC](docs/collapse-odds-paths/SPEC.md) |  |  |
 | **Decay. The Collapse happens over every internal space, through the permissible outcomes t…** (`collapse-decay`) | yes | [SPEC](docs/collapse-decay/SPEC.md) | [OUTGOING-WHOLES](docs/collapse-decay/derive/DERIVE-OUTGOING-WHOLES.md) (done) | 2 |
 | **Fusion. Fusion can happen during a collision, when the internal dimensions of two particl…** (`collapse-fusion`) |  | [SPEC](docs/collapse-fusion/SPEC.md) | [FUSION-A1](docs/collapse-fusion/derive/DERIVE-FUSION-A1.md) (done) | 2 |
@@ -98,7 +98,7 @@ Made 6 December 2026, 19:14 PST, from the working files.
 |---|---|---|---|---|
 | **An overview of how we build a particle. To be written.** (`build-particle-overview`) |  | [SPEC](docs/build-particle-overview/SPEC.md) |  | 1 |
 | **The up quark. To be written.** (`quark-up`) |  | [SPEC](docs/quark-up/SPEC.md) |  | 1 |
-| **The down quark. To be written.** (`quark-down`) |  | [SPEC](docs/quark-down/SPEC.md) |  |  |
+| **The down quark. To be written.** (`quark-down`) |  | [SPEC](docs/quark-down/SPEC.md) | [ROUTE-B-COUNTER](docs/quark-down/derive/DERIVE-ROUTE-B-COUNTER.md) (done) |  |
 | **The strange quark. To be written.** (`quark-strange`) |  | [SPEC](docs/quark-strange/SPEC.md) |  |  |
 | **The charm quark. To be written.** (`quark-charm`) |  | [SPEC](docs/quark-charm/SPEC.md) |  |  |
 | **The bottom quark. To be written.** (`quark-bottom`) |  | [SPEC](docs/quark-bottom/SPEC.md) |  |  |

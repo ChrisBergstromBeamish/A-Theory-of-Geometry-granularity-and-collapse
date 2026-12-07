@@ -1,0 +1,86 @@
+**State: DONE, Sun 6 December 2026, 19:13 to 19:34 PST (by `date`), on the 2026 Laptop.** LEAN-WRITER-5L-2, the one Lean writer of `LEAN\patterns` for ROOT-L part 2 of `plan\STAGE1_WRITING_PLAN.md` (template T4; series T2; model LEAN-W3; PRE_PROOF_GATE's last section, msg_1463). THEORY_COMMON read (and its read-first list: PREMISE_RULE, PROOF_GATE, IRON MAN protocol, WORDS, COMMON_RULES' Words, the article template; GR_PROMPT.md read). **54 of 54 statements done: 53 PLACE placed, 1 WRITE proved from its card. None blocked.** 4 new modules (the plan's 4), built, kernel-checked, hash-confirmed. FROZEN.json not edited (section 6 has the rows). Work: `reviews\LEAN-WRITER-5L-2_work\`; state file `reviews\LEAN-WRITER-5L-2_STATE.md`; scratch `LEAN\patterns_codex2\lean_writer_5l_2\`.
+
+# LEAN-WRITER-5L-2 · hand-back
+
+## 0. In brief
+
+- **Statements:** 54 of 54, each the frozen text character for character: `tools\freeze_hash.py`'s own functions recompute `sha256_full` and `sha256` (v1) equal to the row's on the placed root files, 54 of 54 (`check_hashes.py --root`, `check_hashes_root.json`). R260 (definitions) by its own method: the nine blocks joined, and each block's own hash, equal. Besides (a check part 1 did not need): 26 theorem rows list in FROZEN.json the definitions their statements name (`bx`, `bu`, `retime`, `boostStep`, `cfgOf`, `translate`, `OneSupport`, `OwnHistories`, `DisjointSupports`); every one of those blocks recomputes equal on the placed file too.
+- **Build:** one `lake build` naming the 4 new modules only, `--log-level=error`: exit 0, 16 s (`build_run.txt`). Before it, `lake build --no-build` on every import: "All targets up-to-date (18487 jobs)". No other build in the root; no module built before the one build.
+- **Kernel checker:** `lake env leanchecker <Module>` on each of the 4: exit 0, no message (`leanchecker_run.txt`).
+- **Axioms:** the 49 public theorem rows (`Axioms.lean` in the scratch folder, importing the built modules; `axioms_output.txt`): `[propext, Classical.choice, Quot.sound]`, 49 of 49, no `sorryAx`. The 4 private rows print inside their module: the same three (`axioms_private_rows.txt`).
+- **Forbidden tokens:** no `sorry`, `admit`, axiom declaration, `native_decide`, `unsafe`, `implemented_by`, `set_option` in any new file; no message number in any docstring.
+- **Pseudo code (msg_1463):** the one WRITE theorem (R190) carries its card's pseudo code word for word in its docstring (cut from the card file by `compose_lib.card_pseudo`), above the statement; the proof follows steps 2 to 4; steps 5 and 6 (the instances) are checked as `example`s. The 53 PLACE rows have no card file (the plan: "Placements have no card file"); their docstrings keep the source's text under a header line with the row, its hash, its class and premises (as part 1).
+- **Other checks:** `project\tools\check_words.py` on the 4 files: 0 in our own sentences, except 4 hits on `Measure.count` (Mathlib's counting measure, in Lean code, not prose); `check_L.py` (`check_L.md`): REGION 0.
+- **Tokens:** about 200,000 of context at the end (an estimate; the harness's own count is not visible to me).
+
+## 1. The files (all new; no existing file of the root changed)
+
+| Module (root path) | Rows | Lines | sha256 (first 16) | Namespace |
+|---|---|---|---|---|
+| `Patterns/Stage1/GeometryWhereWhenWhat.lean` | R260 (9 definitions), R116, R231, R230, R134, R135 | 201 | `9984b8c8b139fa2b` | `Stage1.GeometryWhereWhenWhat` |
+| `Patterns/Finite/SeparateReadings.lean` | R652 | 62 | `3701196ec758b3a8` | `Patterns.Finite.SeparateReadings` |
+| `Patterns/Stage1/CollapseMinimumStep.lean` | 46 statements (R171 ×2, R639 ×2, R211 ×4, R640 ×2, R143 ×2, and 34 single rows) | 1931 | `8826cf3135a2653d` | `Stage1.CollapseMinimumStep` |
+| `minimum-scale/MinimumScale/PairingShift.lean` | R190 (WRITE) | 72 | `6d34c4904889f311` | `MinimumScale.MS.PairingShift` |
+
+Full sha256: GeometryWhereWhenWhat `9984b8c8b139fa2b7d72b9cd96534c43997ae92899b51091d58d51c82454b7f7`; SeparateReadings `3701196ec758b3a88b282a95fe724350960eadff226cbc2aa1e71697ddc02e93`; CollapseMinimumStep `8826cf3135a2653d77f273166ed75b51471a23227a410937686211eb350412f4`; PairingShift `6d34c4904889f3114032bf4d60b88f8f2253931e380efd58ec5179037118f408`.
+
+- **Lakefile and roots: no change.** Each module lies under a library's `srcDir` with that library's root as its prefix (`Patterns`, `MinimumScale`), so `lake build <Module>` finds it (part 1's precedent). No root import file was edited; no history copy was needed (no existing file was changed).
+- **Composed by script, scratch first** (part 1's method and form): `compose_modules.py` with `compose_lib.py` (part 1's, this part's rows and header) and `leandecls.py` (copied from part 1's work folder) writes every module into the scratch folder; each was elaborated there with `lake -d LEAN/patterns env lean` (exit 0, 0 errors, no `sorry`; logs in `lean_writer_5l_2\logs\`), then copied to the root and checked equal byte for byte (`cmp`). R190's proof was written in `lean_writer_5l_2\proof_src\` and joined by the composer to the frozen statement taken from FROZEN.json itself.
+
+## 2. Per statement (all done; hash equal: yes for all 54)
+
+`file_placed` (path:line) for each is in `rows.json`; section 6 repeats the rows.
+
+| # | Row | Kind | Name | Source (proof on file) |
+|---|---|---|---|---|
+| 52 | R260 | PLACE | WITHIN-OWN: `OneSupport`, `OwnHistories`, `DisjointSupports`, `centre`, `DistinctCentres`, `FarCentres`, `ownBoundary`, `WithinOwn`, `WithinOwnW` | DeriveApart.lean (frozen file Round3_ApartCore.lean, same text) |
+| 53 | R116 | PLACE | `centre_smul` | check_freeze_round3_b/fix_DeriveApart.lean (= fix_derive_apart/DeriveApart.lean byte for byte) |
+| 54 to 57 | R231, R230, R134, R135 | PLACE | `oneSupport_factor`, `oneSupport_equiv`, `disjoint_factor`, `disjoint_own_either` | fix_derive_apart/DeriveApart.lean |
+| 58 | R652 | PLACE | `separate_readings_match` | fix_drafts_4/GeneralBatch1.lean |
+| 59 | R171 | PLACE | `least_under_comparison` (private) | CheckStepObs_fix.lean:488 (its lines 1 to 782 are StepObs.lean byte for byte; copied from StepObs.lean) |
+| 60 to 77 | R639 ×2, R211 ×4, R197, R177, R180, R206, R207, R205, R203, R143 ×2, R144, R142 | PLACE | `space_floor_needs_inside`, `_class`, `bounded_form_no_floor`, `form_floor_iff`, `form_energy_bound` (private), `form_cap_iff`, `route_hypotheses_not_nearest`, `nearest_consistent`, `not_nearest_iff`, `two_lengths_of_interior`, `_of_unbounded`, `_of_flat`, `translate_pairing`, `pass_translate` (private), `between_of_cos`, `between_iff_of_cos`, `between_not_nearest` | fix_gc/DeriveGC_fix_copy.lean |
+| 66, 78 to 85, 92, 103 | R640 ×2, R199, R193, R164, R198, R162, R200, R155, R209, R641 | PLACE | `shares_of_actions` (private), `share_one_motion_iff`, `reader_freq_pos`, `every_reader_nonneg_iff_inside`, `share_every_motion_iff`, `db_preserved`, `share_quotient_form`, `boundary_group_db`, `whole_kept_per_read_velocity`, `db_iff_rest_momentum_zero`, `least_step_motion_on_db` | fix_share_m/ShareM_fix.lean |
+| 86 to 91, 93 to 102, 104 | R194, R195, R196, R208, R172, R149, R147, R152, R150, R163, R151, R161, R154, R153, R188, R171, R210 | PLACE | `retime_pairing`, `retime_readInside`, `retime_time_floor`, `units_change_step`, `least_step_units`, `boost_inverse`, `boost_d_le`, `boost_pure_time`, `boost_light_along`, `doppler_factor`, `boost_phase`, `d_ge_sqrt_interval`, `boost_to_pure_time`, `boost_to_pure_space`, `pairing_boost`, `least_step_motion`, `zero_interval_passing` | fix_derive_step_obs/StepObs.lean |
+| 105 | R190 | WRITE | `pairing_shift_across_occupied` | card `proof_cards/R190_pairing_shift_across_occupied.md`, steps 2 to 4 |
+
+The four private rows are placed as the plan says ("private step of its caller"), with `private` on its own line before `theorem`, so that `freeze_hash.py` finds the statement (part 1's form); Lean names them `_private.…`.
+
+## 3. Names, modules and proofs that differ from the plan, a source or a card
+
+- **Theorem and definition names:** every row's name is the frozen name. No rename.
+- **Namespaces** (one per module, part 1's rule): `Stage1.GeometryWhereWhenWhat` (sources `DeriveApart` and `CheckApart`); `Patterns.Finite.SeparateReadings` (source `Patterns.Finite`); `Stage1.CollapseMinimumStep` (sources `MinimumScale.MS.GCScratch`, `MinimumScale.MS.StepObs`, `…StepObs.ShareM`, `…StepObs.ShareM.Check`), with `open MinimumScale.MS` for the names the sources reached as their parent namespace; `MinimumScale.MS.PairingShift` for R190 (frozen in the scratch namespace `MinimumScale.MS.LeastStep`; the card says "beside Packet.pairing (Pairing.lean)"; the module-named namespace follows part 1's R262 `MinimumScale.MS.Return`). Each section keeps its source section's `variable` lines, and `open Polynomial in` / `open Classical in` where the source has them (before `partial_fractions_zero` and R209 `whole_kept_per_read_velocity`).
+- **One import of a source not taken:** DERIVE-GC's `import MinimumScale.InsideSource`. Nothing placed uses it (its statements serve the source's instances, not rows). It matters: `MinimumScale.InsideSource` is OUT OF DATE in the root's build (`lake build --no-build` said "target is out-of-date and needs to be rebuilt"; its olean is of 2 December 18:23, and its import `InternalWaveSpeed.SpeedUnit` was rebuilt on 2 December 22:24). Keeping the import would have made my build rebuild an existing module. Without it every import was up to date. The note lake wrote during that check (`.lake/build/lib/lean/MinimumScale/InsideSource.trace.nobuild`, new) was removed. **For the PM:** the next build of anything that imports `MinimumScale.InsideSource` rebuilds it.
+- **Two local copies of DERIVE-GC not copied again:** `pure_time_band` and `family_attains_band` (the GC file's copies of DERIVE-TICK's). The root holds both as public theorems of `Patterns.Round2.ObjectGranularity` (LEAN-WRITER-2's; FROZEN.json rows 57 and 58, state `placed`), with the same statements (sha256_full equal, checked). They are imported and opened (`open Round2.ObjectGranularity (pure_time_band family_attains_band)`), as part 1 did for R217; the proofs that call them (`pure_time_top`, private here, and R211 `bounded_form_no_floor`) are unchanged in their text.
+- **No proof changed.** Every placed statement and proof is the source's text; the only additions are the row header in each row's docstring, `private` where the plan says so, and the module headers.
+- **R190 against its card:** steps 1 to 4 followed (step 1 is the import `MinimumScale.Pairing`; step 3's `share_eq_zero_of_b` is placed with the statement as a private step, DERIVE-GC's copy unchanged; step 4's `hj` is applied to the case hypothesis, `hj hb`, since `hy` gives an implication). Steps 5 and 6 (the two instances) are checked as `example`s, no new theorem: `parallel_pairing_shift`'s class (every wave vector along `n`, a displacement across `n`) and `two_lengths_of_flat`'s `hshift` (every occupied wave vector across `u`, a displacement `r • u`) each meet `hy`, in one line each, as the card's test case says.
+- **New public definitions (named by statements):** R260's nine; `residual` (R652); `scaleSpace`, `cfgOf`, `translate`, `OfForm`, `retime`, `bx`, `bu`, `boostStep` (CollapseMinimumStep). Other modules of the root have unrelated `centre` (`FreezeGeoDefs.DraftCopy.WhereWhenWhat`, `Forces.…CollapseOffset`, `DeltaSpin`) and `residual` (`Quarks…Wholes`) in other namespaces: no clash. Note: R212's byte copy (part 1) carries a narrower `centre` (no factor, no map of places) for its DraftCopy theorems; R260's `centre` is the form with the factor `u` and the map `ψ`.
+- **Five frozen rows outside this plan used as private steps, unchanged** (FROZEN.json, state `frozen`, holder collapse-minimum-step; in no part of the plan): `boost_d_ge` (row index 118), `read_step_motion` (123), `boostStep_back` (125), `parallel_pairing_shift` (132), `share_split_identity` (134). If the PM wants any public, it is a placement of its own.
+- **Private steps (not rows), per module:** GeometryWhereWhenWhat: `disjoint_own`, `oneSupport_symm`. CollapseMinimumStep: `share_eq_zero_of_b`, `measurable_phase`, `pure_time_top`, `no_space_floor_without_inside`, `cfgOf_zero`, `cfgOf_step`, `continuous_pairing`, `pairing_zero`, `duoPacket` (a definition), `duoPacket_facts`, `form_top_floor`, `retime_Q`, `retime_E`, `inner_n_bx`, `beta_lt_one`, `one_le_gamma`, `boost_d_ge`, `bx_along`, `d_boostStep`, `read_step_motion`, `boostStep_back`, `parallel_pairing_shift`, `exists_unit_across`, `share_split_identity`, `partial_fractions_zero`, `partial_fractions_grouped`, `ker_inner_ne_top`. PairingShift: `share_eq_zero_of_b` (another private copy; the root also holds it privately in `Round2.ObjectGranularity` and `Stage1.ObjectGranularity`).
+
+## 4. Against the card (msg_1463)
+
+R190's card pseudo code stands word for word in the theorem's docstring; the proof's comments name its steps. Nothing in the card failed; the two details are in section 3 (step 4's `hj hb`; steps 5 and 6 as `example`s).
+
+## 5. Members of the new general theorem's class (T4)
+
+- `pairing_shift_across_occupied` (GENERAL: every packet over any mode measure, every `x`, `y`, `t` with `hy`): `y = 0` meets `hy` for every packet (`⟪k, 0⟫ = 0`); the two `example`s show that the classes of `parallel_pairing_shift` and of `two_lengths_of_flat` meet it. Gate: PRE-PROOF-GATE-W2 GO (LIKELY); CHECK-FREEZE-5: GENERAL. New proofs added by this part: general N = 1 (R190), specific S = 0, worked examples W = 0, toy calculations T = 0.
+
+## 6. Rows for the project manager (FROZEN.json: state `frozen` → `proved`)
+
+FROZEN.json was not edited. All 54 rows are `frozen` now; each can be set to `proved` with its `file_placed` and a `placed` note. The machine-readable list is `reviews\LEAN-WRITER-5L-2_work\rows.json` (fields `frozen_index`, `position`, `register_row`, `name`, `kind`, `state_now`, `state_proposed`, `file_placed`, `declaration`, `module_planned`, `module_differs`, `hash_sha256_full_equal`, `hash_sha256_v1_equal`, `definitions_equal`, `card_file`, `placed`). FROZEN.json row indices (0-based, `rows`), plan order: 91, 298, 80, 81, 82, 86, 326, 233, 290, 291, 234, 235, 237, 236, 293, 143, 144, 145, 147, 148, 149, 150, 232, 151, 152, 153, 135, 136, 137, 138, 139, 140, 141, 142, 109, 110, 112, 113, 114, 116, 294, 117, 119, 120, 121, 122, 129, 130, 131, 124, 126, 292, 133, 365. `file_placed` for R260 points at `def OneSupport`; for the four private rows at the `theorem` line under `private`. `module_differs` is false for all 54.
+
+## 7. For the project manager to decide
+
+1. **The out-of-date module** `MinimumScale.InsideSource` (section 3): a rebuild of it, or a note for the next writer whose module imports it (part 3 or 4 may).
+2. **Instances of R190 inside placed proofs:** `two_lengths_of_flat` (R205) proves its `hshift` inline, and `zero_interval_passing` (R210) calls the private `parallel_pairing_shift`; both are instances of the new general `pairing_shift_across_occupied` (the card's steps 5 and 6). They are placed as on file (the brief: placements from their proving files). Re-pointing them to the general theorem would change two placed proofs (not their statements), and would need `CollapseMinimumStep` to import `MinimumScale.PairingShift`.
+3. **The five frozen rows used privately** (section 3): public placements, or leave them as private steps.
+
+## 8. Rules
+
+- **No statement changed:** every statement is the frozen text, by hash; every definition block a row lists is the frozen text, by hash. No proof changed.
+- **Rule 9:** nothing weakened; no hypothesis added or dropped.
+- **Rule 7:** no law and no premise added. The placed theorems keep their source docstrings (premises labelled there) under a header line giving the row's class and premises as FROZEN.json states them ("as the card lists" where the row gives none).
+- **Rule 8:** the placed boosts (`bx`, `bu`, `boost_*`, `pairing_boost`, `least_step_motion`, DERIVE-SHARE-M) carry the change between observers in relative motion at a place as their derivations label it (DERIVE-STEP-OBS: `moving_observer_reads`' split, special relativity at a place, IMPORT CS-P11 reduced by SR-L18 and SR-L19; DERIVE-SHARE-M: MOM-SPLIT IMPORT reduced, A3-M UNTRACED), as definitions and hypotheses, never as proved steps; nothing here assumes one clock rate for every observer.
+- **Rule 10:** no rule offered. **Rule 11:** no number computed.
+- **Rule 12 (PROOF_GATE):** the only public theorems added are the rows' (four of them private by the plan); every other declaration is a private step, except the definitions a statement names. No `L` as a region (check_L: REGION 0).
+- **Never list:** no whole-root `lake build`; no existing module or theorem edited; nothing written in `patterns_codex`, `gemini`, a card, a page, the register or FROZEN.json; nothing written in `patterns_codex2` outside `lean_writer_5l_2\`; the reviewer's scratch folder not touched; nothing pushed; no sub-agent; no Codex; no Downloads folder; no recursive search from the home folder or a drive root. Read: the brief's files in full where short; the plan's part 2 section; the source files' relevant parts.
