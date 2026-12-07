@@ -2,9 +2,9 @@
 
 Working files, not releases. Published documents link from the index (README). Each row: the document's specification (SPEC), its derivations with the state each one's own state line gives (UNCHECKED; CHECKED AND FIXED; DONE), and the checks on file.
 
-**In all:** 90 documents; 25 published; 90 with a SPEC; 37 derivations (10 checked and fixed, 8 unchecked, the rest done or other); 67 checks.
+**In all:** 91 documents; 25 published; 91 with a SPEC; 37 derivations (10 checked and fixed, 8 unchecked, the rest done or other); 67 checks.
 
-Made 6 December 2026, 19:05 PST, from the working files.
+Made 6 December 2026, 19:14 PST, from the working files.
 
 
 ## Part 0: Housekeeping, and how to read these documents
@@ -74,6 +74,7 @@ Made 6 December 2026, 19:05 PST, from the working files.
 | **The complete Geometry. To be written.** (`object-geometry`) |  | [SPEC](docs/object-geometry/SPEC.md) |  | 1 |
 | **The complete Granularity. To be written.** (`object-granularity`) |  | [SPEC](docs/object-granularity/SPEC.md) | [EPSILON-FLOOR](docs/object-granularity/derive/DERIVE-EPSILON-FLOOR.md) (done); [GRAIN-PREMISE](docs/object-granularity/derive/DERIVE-GRAIN-PREMISE.md) (done); [ISPEED](docs/object-granularity/derive/DERIVE-ISPEED.md) (done); [OPT](docs/object-granularity/derive/DERIVE-OPT.md) (see file); [STEP-OBS](docs/object-granularity/derive/DERIVE-STEP-OBS.md) (unchecked); [TICK](docs/object-granularity/derive/DERIVE-TICK.md) (done) | 6 |
 | **The complete Collapse. To be written.** (`object-collapse`) |  | [SPEC](docs/object-collapse/SPEC.md) | [C2-FDR](docs/object-collapse/derive/DERIVE-C2-FDR.md) (done); [C2](docs/object-collapse/derive/DERIVE-C2.md) (done); [KEPT-READINGS](docs/object-collapse/derive/DERIVE-KEPT-READINGS.md) (done) | 3 |
+| **The odds of the Collapse, from a particle taking all possible paths: when Granularity rem…** (`collapse-odds-paths`) |  | [SPEC](docs/collapse-odds-paths/SPEC.md) |  |  |
 | **Decay. The Collapse happens over every internal space, through the permissible outcomes t…** (`collapse-decay`) | yes | [SPEC](docs/collapse-decay/SPEC.md) | [OUTGOING-WHOLES](docs/collapse-decay/derive/DERIVE-OUTGOING-WHOLES.md) (done) | 2 |
 | **Fusion. Fusion can happen during a collision, when the internal dimensions of two particl…** (`collapse-fusion`) |  | [SPEC](docs/collapse-fusion/SPEC.md) | [FUSION-A1](docs/collapse-fusion/derive/DERIVE-FUSION-A1.md) (done) | 2 |
 | **Velocity. Velocity is encoded when the Collapse happens over every space and time inside…** (`collapse-velocity`) |  | [SPEC](docs/collapse-velocity/SPEC.md) |  |  |
@@ -157,7 +158,6 @@ Made 6 December 2026, 19:05 PST, from the working files.
 | Folder | SPEC | Derivations | Checks |
 |---|---|---|---|
 | `collapse-domain` |  |  | 1 |
-| `collapse-odds-paths` | [SPEC](docs/collapse-odds-paths/SPEC.md) |  |  |
 | `cosmo-closure` |  |  | 2 |
 | `cosmo-earliest-registered` | [SPEC](docs/cosmo-earliest-registered/SPEC.md) |  |  |
 | `cosmo-registered-edge` | [SPEC](docs/cosmo-registered-edge/SPEC.md) |  |  |

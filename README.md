@@ -75,66 +75,67 @@ The internal spaces used to describe the fundamental attributes of quarks, one d
 27. **The complete Geometry.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/object-geometry/object-geometry.html).
 28. **The complete Granularity.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/object-granularity/object-granularity.html).
 29. **The complete Collapse.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/object-collapse/object-collapse.html).
-30. **Decay.** The Collapse happens over every internal space, through the permissible outcomes that Granularity gives. This causes decay. *To be written.* (An earlier page: [on the relativity site](https://chrisbergstrombeamish.github.io/general-relativity/Decay/).)
-31. **Fusion.** Fusion can happen during a collision, when the internal dimensions of two particles overlap. It is a result of the Collapse and Granularity. *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/collapse-fusion/collapse-fusion.html).
-32. **Velocity.** Velocity is encoded when the Collapse happens over every space and time inside the causal boundary. *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/collapse-velocity/collapse-velocity.html).
-33. **The minimum collapse step in an accessible region.** *To be rebuilt in the new form.* (An earlier page: [on the relativity site](https://chrisbergstrombeamish.github.io/general-relativity/Bridge/Minimum-Collapse-Step/).) *Rebuilt, first pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/collapse-minimum-step/collapse-minimum-step.html).
-34. **The grain.** The universe is granular, and the mathematics breaks if it is done over a continuous universe: every quantity is resolved only to the grain, the least separation in space and time. *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/granularity-the-grain/granularity-the-grain.html).
-35. **How the Geometry obeys the constraints from baryon numbers.** *To be rebuilt in the new form.* (An earlier page: [on the relativity site](https://chrisbergstrombeamish.github.io/general-relativity/Bridge/Baryon-Number-Constraints/).) *Rebuilt, first pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/geometry-baryon-constraints/geometry-baryon-constraints.html).
-36. **The fundamental units of distance and velocity.** *To be rebuilt in the new form.* (An earlier page: [on the relativity site](https://chrisbergstrombeamish.github.io/general-relativity/Relativity/The-Fundamental-Units-of-Distance-and-Velocity/).) *Rebuilt, first pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/units-distance-velocity/units-distance-velocity.html).
+30. **The odds of the Collapse**, from a particle taking all possible paths: when Granularity removes whole options, the odds of every option left rise by one common factor. *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/collapse-odds-paths/collapse-odds-paths.html).
+31. **Decay.** The Collapse happens over every internal space, through the permissible outcomes that Granularity gives. This causes decay. *To be written.* (An earlier page: [on the relativity site](https://chrisbergstrombeamish.github.io/general-relativity/Decay/).)
+32. **Fusion.** Fusion can happen during a collision, when the internal dimensions of two particles overlap. It is a result of the Collapse and Granularity. *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/collapse-fusion/collapse-fusion.html).
+33. **Velocity.** Velocity is encoded when the Collapse happens over every space and time inside the causal boundary. *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/collapse-velocity/collapse-velocity.html).
+34. **The minimum collapse step in an accessible region.** *To be rebuilt in the new form.* (An earlier page: [on the relativity site](https://chrisbergstrombeamish.github.io/general-relativity/Bridge/Minimum-Collapse-Step/).) *Rebuilt, first pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/collapse-minimum-step/collapse-minimum-step.html).
+35. **The grain.** The universe is granular, and the mathematics breaks if it is done over a continuous universe: every quantity is resolved only to the grain, the least separation in space and time. *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/granularity-the-grain/granularity-the-grain.html).
+36. **How the Geometry obeys the constraints from baryon numbers.** *To be rebuilt in the new form.* (An earlier page: [on the relativity site](https://chrisbergstrombeamish.github.io/general-relativity/Bridge/Baryon-Number-Constraints/).) *Rebuilt, first pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/geometry-baryon-constraints/geometry-baryon-constraints.html).
+37. **The fundamental units of distance and velocity.** *To be rebuilt in the new form.* (An earlier page: [on the relativity site](https://chrisbergstrombeamish.github.io/general-relativity/Relativity/The-Fundamental-Units-of-Distance-and-Velocity/).) *Rebuilt, first pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/units-distance-velocity/units-distance-velocity.html).
 
 ## Part V: Full unification of general relativity and the quantum forces
 
-37. **The complete quantum theory of gravity.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/unify-gravity/unify-gravity.html).
-38. **The complete quantum theory of electrostatics.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/unify-electrostatics/unify-electrostatics.html).
-39. **The complete quantum theory of the strong nuclear force.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/unify-strong/unify-strong.html).
-40. **The complete quantum theory of the weak nuclear force.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/unify-weak/unify-weak.html).
+38. **The complete quantum theory of gravity.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/unify-gravity/unify-gravity.html).
+39. **The complete quantum theory of electrostatics.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/unify-electrostatics/unify-electrostatics.html).
+40. **The complete quantum theory of the strong nuclear force.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/unify-strong/unify-strong.html).
+41. **The complete quantum theory of the weak nuclear force.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/unify-weak/unify-weak.html).
 
 ## Part VI: Particle reconstruction: quarks
 
-41. **An overview of how we build a particle.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/build-particle-overview/build-particle-overview.html).
-42. **The up quark.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/quark-up/quark-up.html).
-43. **The down quark.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/quark-down/quark-down.html).
-44. **The strange quark.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/quark-strange/quark-strange.html).
-45. **The charm quark.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/quark-charm/quark-charm.html).
-46. **The bottom quark.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/quark-bottom/quark-bottom.html).
-47. **The top quark.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/quark-top/quark-top.html).
+42. **An overview of how we build a particle.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/build-particle-overview/build-particle-overview.html).
+43. **The up quark.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/quark-up/quark-up.html).
+44. **The down quark.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/quark-down/quark-down.html).
+45. **The strange quark.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/quark-strange/quark-strange.html).
+46. **The charm quark.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/quark-charm/quark-charm.html).
+47. **The bottom quark.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/quark-bottom/quark-bottom.html).
+48. **The top quark.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/quark-top/quark-top.html).
 
 ## Part VII: Particle reconstruction: the Standard Model
 
 The patterns:
 
-48. **The pattern we observed in each space.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/pattern-overview/pattern-overview.html).
-49. **The pattern in the electric charge space (K_Q).** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/pattern-charge/pattern-charge.html).
-50. **The pattern in the spin space (K_S).** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/pattern-spin/pattern-spin.html).
-51. **The pattern in the colour space (K_C).** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/pattern-colour/pattern-colour.html).
-52. **The pattern in the flavour space (K_F).** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/pattern-flavour/pattern-flavour.html).
-53. **The pattern in the inertia space (K_I).** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/pattern-inertia/pattern-inertia.html).
-54. **The pattern in the gravitational-coupling space (K_G).** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/pattern-gravitational-coupling/pattern-gravitational-coupling.html).
-55. **The pattern in the charge-coupling space (K_E).** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/pattern-charge-coupling/pattern-charge-coupling.html).
+49. **The pattern we observed in each space.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/pattern-overview/pattern-overview.html).
+50. **The pattern in the electric charge space (K_Q).** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/pattern-charge/pattern-charge.html).
+51. **The pattern in the spin space (K_S).** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/pattern-spin/pattern-spin.html).
+52. **The pattern in the colour space (K_C).** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/pattern-colour/pattern-colour.html).
+53. **The pattern in the flavour space (K_F).** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/pattern-flavour/pattern-flavour.html).
+54. **The pattern in the inertia space (K_I).** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/pattern-inertia/pattern-inertia.html).
+55. **The pattern in the gravitational-coupling space (K_G).** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/pattern-gravitational-coupling/pattern-gravitational-coupling.html).
+56. **The pattern in the charge-coupling space (K_E).** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/pattern-charge-coupling/pattern-charge-coupling.html).
 
 The elementary particles of the Standard Model other than the quarks of Part VI:
 
-56. **The electron.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-electron/particle-electron.html).
-57. **The photon.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-photon/particle-photon.html).
-58. **The muon.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-muon/particle-muon.html).
-59. **The tau.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-tau/particle-tau.html).
-60. **The electron neutrino.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-electron-neutrino/particle-electron-neutrino.html).
-61. **The muon neutrino.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-muon-neutrino/particle-muon-neutrino.html).
-62. **The tau neutrino.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-tau-neutrino/particle-tau-neutrino.html).
-63. **The gluon.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-gluon/particle-gluon.html).
-64. **The W boson.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-w/particle-w.html).
-65. **The Z boson.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-z/particle-z.html).
-66. **The Higgs boson.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-higgs/particle-higgs.html).
+57. **The electron.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-electron/particle-electron.html).
+58. **The photon.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-photon/particle-photon.html).
+59. **The muon.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-muon/particle-muon.html).
+60. **The tau.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-tau/particle-tau.html).
+61. **The electron neutrino.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-electron-neutrino/particle-electron-neutrino.html).
+62. **The muon neutrino.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-muon-neutrino/particle-muon-neutrino.html).
+63. **The tau neutrino.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-tau-neutrino/particle-tau-neutrino.html).
+64. **The gluon.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-gluon/particle-gluon.html).
+65. **The W boson.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-w/particle-w.html).
+66. **The Z boson.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-z/particle-z.html).
+67. **The Higgs boson.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/particle-higgs/particle-higgs.html).
 
 ## Part VIII: Particle reconstruction: beyond the Standard Model
 
-67. **The pattern, and how it explains the particles we have observed.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/bsm-pattern/bsm-pattern.html).
-68. **New particles:** the constraints we can apply to possible new particles. *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/bsm-new-particles/bsm-new-particles.html).
+68. **The pattern, and how it explains the particles we have observed.** *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/bsm-pattern/bsm-pattern.html).
+69. **New particles:** the constraints we can apply to possible new particles. *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/bsm-new-particles/bsm-new-particles.html).
 
 ## Part IX: Cosmology
 
-69 onward. *The list of documents is to be decided.* *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/cosmology-list/cosmology-list.html).
+70 onward. *The list of documents is to be decided.* *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/cosmology-list/cosmology-list.html).
 
 ## Part X: Gaps and verification
 
