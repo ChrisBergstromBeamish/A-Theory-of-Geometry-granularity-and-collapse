@@ -1,4 +1,6 @@
-# DERIVE-FORM-KEPT: checks of FK-0 to FK-6 (not load bearing; the derivation carries the results).
+# DERIVE-FORM-KEPT: checks of FK-0 to FK-5 (not load bearing; the derivation carries the results). [Fix C7]
+# [Fix C7] (CHECK-FORM-KEPT correction 7): header "FK-0 to FK-6" -> "FK-0 to FK-5"; the label of A5 "FK-5" -> "FK-2 (its
+#         reading form)"; the A4 tilt line checks one direction of its "exactly when" (the other: CHECK-FORM-KEPT A4 (a)).
 # Part A: exact (sympy: symbolic where small, otherwise exact rational points; every n from 2 to 5
 #         where a statement is for every n).
 # Part B: an illustration on one path (mpmath, 40 digits, classical Runge-Kutta); the residuals are
@@ -141,7 +143,8 @@ for i in range(3):
     for j in range(3):
         gT[i + 1, j + 1] = h[i, j] - C**2 * f**2 * om[i] * om[j]
 QT = gT.diff(tau)
-check("    with a tilt omega: Q = 0 exactly when f, omega and h do not change along the path (the time-time, time-place and place-place entries):",
+# [Fix C7] this line checks one direction of its "exactly when" (f', omega', h' zero gives Q zero); the other: CHECK-FORM-KEPT A4 (a)
+check("    with a tilt omega: Q = 0 exactly when f, omega and h do not change along the path (the time-time, time-place and place-place entries; this line checks one direction, the other: CHECK-FORM-KEPT A4 (a)):",
       sp.simplify(QT.subs({f.diff(tau): 0}).subs({om[i].diff(tau): 0 for i in range(3)}).subs({h[i, j].diff(tau): 0 for i in range(3) for j in range(3)})) == sp.zeros(4, 4))
 # the platform's own frame read in A's units, F = D = diag(1/(C f), B^-1): its comparison is compatible (A2 with F = D)
 say("    the platforms' own frames F = D: F^T g_A F = eta at every tau (so A2 applies to them):")
@@ -151,8 +154,8 @@ gAB = sp.diag(-C**2 * f**2, hB)
 Dm = sp.diag(1 / (C * f), b.inv())
 check("      D^T g_A D = eta:", sp.simplify(Dm.T * gAB * Dm - eta_n(4)) == sp.zeros(4, 4))
 
-# ---------------- A5: FK-5, the conversion of a reading between platforms (MU-1' (ii)) ----------------
-say("A5  FK-5: the reading (E/C, p) at x converted for the observer on the platform at x' (MU-1' (ii)): T = diag(f/f', B'^-T B^T)")
+# ---------------- A5: FK-2 (its reading form), the conversion of a reading between platforms (MU-1' (ii)) [Fix C7] ----------------
+say("A5  FK-2 (its reading form): the reading (E/C, p) at x converted for the observer on the platform at x' (MU-1' (ii)): T = diag(f/f', B'^-T B^T)")
 def conv(f1, f2, B1, B2):
     return sp.diag(f1 / f2, B2.inv().T * B1.T)
 def cayley(S):

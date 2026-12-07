@@ -107,3 +107,13 @@ Its premises (no IMPORT, no unreviewed law): FILTER-ODDS in its 0/1 form (derive
 *Added by SERIES-ALIGN-19, 6 December 2026: your answer on axiom change 5, word for word:* The author (msg_1435, 6 December 2026): "This is for a collision of two particles. In nature, two particles often collide, which means this is OK." The sentence "Linear and angular by one condition" now stands in the candidate A3 with that class beside it and the N-body form cited (B2). Central result 11's sentence is not part of change 5 and is not changed.
 
 **C2. Under one imported premise, the other bodies' curvature would not enter the odds of the Collapse.** Your words of 1 and 4 December put the curvature in the odds (settled: the higher the curvature, the more likely the collapse). The check of the odds derivation (`docs/wf-born-rule/reviews/CHECK-ODDS.md`) agrees with all of its mathematics and finds that under MEASURE-KEPT (an IMPORT) the other bodies' curvature would drop out of the odds. This decides nothing: your question A4, already on this list, settles which reading holds. The same check also found that only the ratios of the local factors enter the odds, so the observer at infinite distance drops out (a strengthening).
+
+## Part D. To surface after the next round of proofs (added 7 December 2026, 05:31 PST by date read)
+
+**D1. A "Not yet understood" section in GR_PROMPT.md.** I asked whether to add one, naming H-P, the import of special relativity at a place, R and what carries momentum (TRIAGE-REST, sections 6 and 7: GR_PROMPT lists `law_from_point_amount` and `free_path` as following from A3, without the premises Document 6 names beside them). Your answer (msg_1507, 7 December 2026), word for word: "We're answering this question right now with the document about "matter". We've already discussed this question in other places. So, no we can't do this until we mention our current understangs of what carries momentum. Let's just flag 6 as a questions to surface after our next round of proofs." When it is surfaced, the proposed section must state the current understanding of what carries momentum, not only name it as a gap. What is on file to gather then:
+- your msg_1095 and msg_1096: momentum, linear and angular, derived from the Collapse and Granularity;
+- `docs/momentum/derive/MOMENTUM_GENERAL.md` and its check;
+- your msg_1503: momentum as an attribute of the "what", described by the internal spaces;
+- the document "What is matter?";
+- CHECK-TURNING-BODY (Gravity Probe B and the premise "only the parts' own momenta").
+GR_PROMPT is unchanged.

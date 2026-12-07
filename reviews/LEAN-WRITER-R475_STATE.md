@@ -1,4 +1,4 @@
-**State: STARTED, Sun 6 December 2026 21:55 PST (by `date`), on the 2026 Laptop.** LEAN-WRITER-R475, the one Lean writer of `LEAN\patterns` for R475 `roundLaplacian_eq_hopf_operator` (FROZEN.json index 341; card `proof_cards/R475_LAPLACE-BELTRAMI.md`). THEORY_COMMON read (read-first list: in progress). Next: the read-first list, then the lemma plan in scratch.
+**State: DONE, PROVED, Sun 6 December 2026 22:59 PST (by `date`), on the 2026 Laptop.** LEAN-WRITER-R475, the one Lean writer of `LEAN\patterns` for R475 `roundLaplacian_eq_hopf_operator` (FROZEN.json index 341; card `proof_cards/R475_LAPLACE-BELTRAMI.md`). THEORY_COMMON read. The new module `Patterns/Spaces/Spin/HopfCoordinates.lean` is in the root: hashes equal, `lake build` of that module exit 0, `leanchecker` exit 0, axioms the three standard ones. Hand-back: `reviews\LEAN-WRITER-R475_HANDBACK.md`. Nothing left to do in this run.
 
 # LEAN-WRITER-R475 · state file
 
@@ -34,4 +34,5 @@ Generic setting: `E` a complex normed space (with its real structure and `IsScal
 
 - 21:55 state file written.
 - 22:36 the generic chart, the chain rule, `hopfLaplacian_comp` and the orthonormal frame of E4 elaborate (0 errors, no sorry).
-- 22:48 both conjuncts and the frozen theorem elaborate in scratch (`H1.lean`; backups `H1_backup1..4.lean`); axioms the three standard ones.
+- 22:48 both conjuncts and the frozen theorem elaborate in scratch (`H1.lean`; backups `H1_backup1..8.lean`); axioms the three standard ones.
+- 22:56 module composed (`compose.py`), 0 errors and 0 warnings in scratch, hashes equal (`check_hash.py`), copied to the root (no-clobber, `cmp` equal); `lake build Patterns.Spaces.Spin.HopfCoordinates` exit 0 (21 s); `leanchecker` exit 0; axioms checked from the built module; rows.json and the hand-back written.
