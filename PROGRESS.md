@@ -4,7 +4,7 @@ Working files, not releases. Published documents link from the index (README). E
 
 **In all:** 90 documents; 25 published; 90 with a SPEC; 33 derivations (10 checked and fixed, 6 unchecked, the rest done or other); 64 checks.
 
-Made 6 December 2026, 17:13 PST, from the working files.
+Made 6 December 2026, 17:15 PST, from the working files.
 
 
 ## Part 0: Housekeeping, and how to read these documents

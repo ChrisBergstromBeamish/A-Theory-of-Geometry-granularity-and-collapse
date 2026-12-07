@@ -1,0 +1,126 @@
+# PLAN-TOOLS-FIX: the plan programs read every status from the files
+
+**State:** DONE, Saturday 5 December 2026, 23:17 PST (by `date`; work from 22:20). Read: `reviews\PLAN-REGISTER-SYNC.md` (whole), `plan\03_BUILD_PLAN_AND_MASTER.md`, `specs\THEORY_COMMON.md` §2, `specs\THEORY_STEP_BRIEFS.md` (the step table, T0, T3), the programs `make_catalog.py`, `catalog_layers.py`, `catalog_extract.py`, `catalog_lib.py`, `make_lists.py`, `make_proofs.py`, `make_index.py`; the object files v0.1 and the v0.3 candidates (their State columns), `ANCHORS_v0.2.md` and `library\ANCHORS_candidate2.json` (AN-4), the four lists of every SPEC on file. The coordinator's four items sent during the work are in section 6. Changed: `tools\*.py` (five programs changed, two added) and the files those programs write. No SPEC, review, library file, `register.json` or `README.md` changed. Nothing published; no git command. No physics judged: every status below is read from a file, and says which.
+
+## 1. In brief
+
+- **X-h is closed by the library's own line.** `make_catalog.py` now reads each object constant's status from the State cell of its row in the file the plan names as the source (`plan\DOCUMENTS.json`, `path_prefixes` GEO, GRN, COL → `OBJECT_*_v0.1.md`, THEORY_COMMON §2). For X-h it reads `ROOT-L\reports\unified\axioms_premises\OBJECT_GEOMETRY_v0.1.md`, line 624: "DEFINED (one unit; AXIOM; AN-1), counted FIXED". No open mark: X-h is no one's blocker and not in `object-geometry`'s open items. Every blocker line in `BUILD_ORDER.md` now prints the line it was read from.
+- **Why it was NOT FIXED before:** the catalog took an object item as open if any open mark stood anywhere in the row's words (`catalog_layers.item_open`, the marks of `catalog_extract.marks_of` over the whole row), and it read the v0.3 candidate, whose X-h row ends in its history "Before this round: NOT FIXED".
+- **AN-4 is closed by its own line** (coordinator's item): `TR\library\ANCHORS_candidate2.json`, AN-4 `summary.state`: "FIXED (CODATA 2022) [C1]"; its row in the source, `ANCHORS_v0.2.md` line 88, names the observation that fixes it. Before, AN-4 was open because its words quote another row's state ("the Geometry's row X-j: NOT FIXED on file").
+- **A SPEC's own list (d) now removes the items it sets aside**, by id, in every SPEC. X-c is set aside by `space-colour` d4, `space-flavour` d1/d5, `space-spin` d4, `space-inertia` d5, `space-gravitational-coupling` and `space-charge-coupling` (their d-items), each with its words; not by `space-charge` (its (d) does not name X-c, so X-c stays its blocker). Each d1 of five space SPECs also sets aside its Collapse event row (COL C-4, F-4, S-4, G-4, E-5).
+- **A SPEC's list (b) is read by the count it declares**, in the author's lettering only, through one table of question codes. 57 SPECs read in the real run: 52 by their count, 5 listed as not readable, nothing guessed.
+- **Stages come from the files** (`docs\{id}\SPEC.md`, `derive\`, `reviews\CHECK-*`, `codex_draft\`, `reviews\CHECK-DRAFT-*`, LEAN handbacks, REV-LEAN, …) and are written by program into `DOCUMENTS.json` (`status`, `status_steps`, `build_status`), `LISTS.md` and a program-owned section of `02_MAP.md`.
+- **The hand corrections, as the programs now make them:** X-h and X-c come out exactly as the sync set them. But `space-colour` and `space-flavour` are **BLOCKED**, not READY: their SPECs, now read in full for the first time, cite 12 and 13 other library items that are open in their own files (section 4). This follows from BUILD_ORDER's rule (any cited open item blocks) applied to the newly read SPECs, not from a change of mine. The rule itself is for the controller (section 7, item 3).
+- **The four Targets goals** (`object-collapse` d2, N5) are now "set aside" in `PROOFS.json` and leave "solvable now" in `LISTS.md`, by a rule in `make_proofs.py`.
+- **The index:** `make_index.py --check` "README.md matches the register"; the scratch index is identical to `T\README.md`. `README.md` was not written.
+
+## 2. The program changes
+
+| File | Lines (now) | What changed |
+|---|---|---|
+| `tools\plan_status.py` (new, 458 lines) | 55-135 | `source_path`: the plan's own source paths (DOCUMENTS.json `path_prefixes`, expanded). `library_states`: the State cell of every constants row of the three v0.1 files (284 rows), with file and line; a row split by a "\|" inside a formula (7 rows, e.g. K-Q.8 "E_q ≥ ω₁\|m\|s_q") is read at its first cell that begins as a state does, and is listed. `anchor_status_line`: an anchor's own `state` or `summary.state`. |
+| | 137-277 | The one table of question codes: `_q04` (04, with state and line), `_q02a` (02a §(c), with the survey codes it prints), `_crosswalk` (02_MAP.md line 7), `describe_survey`, `resolve_plan_wait`, `codes_04_in` (a code written as "survey A3", "the survey's E7" or "A4 … (A)" is never read as the author's; C codes are alarms, never waits). |
+| | 279-404 | `spec_lists`: lists (b) and (d) of any T0 SPEC. (b): the declared count ("(n)", "Total: n", "none"; "none new" counts as 0 only where no code is named); the waits are the SPEC's bN and the author's codes it names, read in the head, then the first sentence, then the whole line, until their number equals the count ("A4 (b1 below)" is one item). Not reliable, and said why: two (b) lines (a SPEC of two documents), "none new" with codes and no count, or no reading that gives the count. `set_aside_in`: an item id named as a whole token in list (d), with the object checked where a prefix (GEO, COL, …) stands before it. |
+| | 406-458 | `STAGES` and `stage`: the steps of THEORY_STEP_BRIEFS' table from the files present; `doc_map_folders` (work outside `docs\`, by `tools\catalog_doc_map.json`). |
+| `tools\make_status.py` (new, 160 lines) | 52-160 | Writes `status`, `status_steps`, `build_status` into every entry of `DOCUMENTS.json`, `_status` and `_how_to_read.status`; nothing else in that file. Writes the section between the markers `<!-- STATUS BY PROGRAM … -->` and `<!-- END STATUS BY PROGRAM -->` of `02_MAP.md` (added at its end); nothing else in that file. `--out` for scratch. |
+| `tools\make_catalog.py` | 1-24 | Usage (`--out`) and the status rules in the docstring. |
+| | 151-190 | `anchor_rows`: each anchor carries its `status_line`. |
+| | 198-246 | `object_status_lines`: every object constant (the candidate's row and the anchors file's copy, `CONST:GEO:…`) carries the v0.1 status line; lists the rows where it differs from the candidate's own State cell. |
+| | 248-305 | `follow_pointers`: a pointer row ("held by X … (a pointer; not counted here)") is open exactly when its holder is; the holder is looked up only in the file the pointer names, else the object's own file, else where exactly one row has the id; 48 followed, 6 not followed and listed (X-n: TRIP-DOMAIN has a row in two files; K-X.8: the registry; K-X.9: NEAREST, each with its copy). |
+| | 504-537 | `--out`; `PROOFS.json` read from the scratch folder when there; the status lines attached after the anchors are read. |
+| `tools\catalog_layers.py` | 48-82 | `item_open`: a row with a status line is open exactly when that line carries an open mark; a pointer row follows its holder. Other rows (the Layer 2 items, GEO-X-5 …) are read as before. |
+| | 84-146 | `list_b`: rewritten on `plan_status.spec_lists` (count first; codes only in the author's lettering; not readable → listed, no item guessed). |
+| | 149-152, 196-203 | The plan's waits carry their codes resolved through the table. |
+| | 313-367 | Blockers: an open item the entry's own SPEC sets aside in (d) is listed as set aside, not a blocker; status NOT READ where no blocker is found but the SPEC's (b) cannot be read (none in the real run). |
+| | 380-430 | Each entry: `status_line` on items, `spec_reading`, `set_aside_by_its_spec`, `not_read`; counts. |
+| | 449-620 | `BUILD_ORDER.md`: the rules stated under "How it is made"; each blocker's status line; set-aside lines; a NOT READ section when any; the plan's waits with their codes resolved. |
+| `tools\make_proofs.py` | 24-35, 588-597 | Usage, `--out`. |
+| | 1150-1181 | Rule 11b: a statement still owed (to state, or frozen) that a SPEC's list (d) names in backticks is "set aside" (T0's (d) is the author's word; T3's states include "set aside"), with the (d) item in `set_aside` and in `state_basis`; a proved or reviewed statement keeps its state. |
+| | 1247 | `counts.set_aside_by_a_spec_list_d`. |
+| `tools\make_lists.py` | 1-21 | Usage, what changed. |
+| | 85-99, 139-168 | Titles from `register.json` where the plan has no entry; `--out`; the code table. |
+| | 223-226, 258-276 | "How to read"; a SPEC whose lists are not in one section is still a SPEC; "Where it stands" (stage and build status) for every id. |
+| | 288-292 | "[join] can_start" only for joined entries; the sync's entries say "[plan] not part of the join". |
+| | 318-336 | "[SPEC, read by program]" under (b); [02a] lines with their place in 04; [join] waits with their survey codes resolved. |
+| `tools\make_index.py` | 3-9, 119-135, 140-142 | `--out <file>`: a scratch index; `README.md` untouched. |
+
+`make_proofs.py` had been rewritten with CRLF endings by one of my edits; it was put back to LF (1303 lines) before the runs.
+
+## 3. The scratch tests
+
+**Method.** The inputs moved during the work (SPECs were being written and aligned; more than ten changed during one five-minute run at 22:46). So the theory repository's inputs were copied whole at 22:51:59 into a snapshot, and on it ran (a) the unchanged programs (a copy of `tools\` taken before any edit, sha256 in `tools_before\SHA256_before.txt`) and (b) the changed programs, both reading the same `PROOFS.json`. (a) against the current files shows what the newly read SPECs and register change; (b) against (a) shows what my changes do; (b) against the current files is the brief's diff.
+
+**`BUILD_ORDER` (b) against (a), same inputs.** Status: one change, `attr-amount-of-energy` BLOCKED → READY (the old reader took A11, A5, A7, A9, B3 from "decided on file … do not bear on this document" as waits). Blockers removed: X-h from every entry that had it (space-charge, space-spin, space-colour, space-flavour, space-inertia, space-gravitational-coupling, space-charge-coupling, pattern-spin, pattern-overview); X-c from the six space SPECs that set it aside, and C-4, F-4, S-4, G-4, E-5 by their d1; codes misread as waits from 20 more entries (attr-standing-waves A9, B3; attr-antiparticle; attr-magnetism; attr-exclusion; attr-handedness; quark-attributes; unit-electric-charge; quark-up and the five other quarks A11, B3; pattern-overview A5, A7; pattern-charge-coupling A9; geometry-baryon-constraints; units-distance-velocity A7; unify-weak A1; particle-electron; particle-muon); duplicates (`b1` beside the `A2` it names) from unify-strong, force-carrying-excitation, object-geometry. Own open items: AN-4 leaves `lib-anchors`; the pointer copies leave the object entries (CONST:COL:M-3 …), while `OBJ:GEOMETRY:1-l` (held by COL-10 with TM-3, both open) joins. Nothing else differs.
+
+**`BUILD_ORDER` (b) against the current hand-corrected file.** 37 entries READY → BLOCKED and `granularity-the-grain` added (READY). The same 37 change with the unchanged programs (which block `attr-amount-of-energy` too): every one comes from SPECs and register lines written since the catalog's last run on 4 December (21:39), whose citations of open items the catalog had never read. The hand edits: X-h gone everywhere, as the sync did (`BUILD_ORDER.md` holds no "X-h"); X-c no longer a blocker of colour and flavour, as the sync did, now by their own d4 and d5, printed as "*Set aside by its SPEC*" with the words. Their READY does not survive: see section 4.
+
+**`DOCUMENTS.json`.** Only `status`, `status_steps`, `build_status` of the 84 entries, `_status` (new) and `_how_to_read.status` differ; every other field of every entry is byte-equal (checked by program).
+
+**`02_MAP.md`.** 106 lines added at the end (the program's section), none changed. `check_words.py`: 2 own-sentence hits before and after (the same two lines, 155 and 216); Lean-name hits 6 → 7 (the id `wf-born-rule` in the new table). `check_author_quotes.py`: 82 → 83, the one new "passage" a pairing shift across the new section's one quotation ("Can it start?"), no new quotation.
+
+**`LISTS.md`.** (b) against (a): the "Where it stands" line for every id; "[SPEC, read by program]" for every SPEC; "[plan] not part of the join" for the 13 sync entries (was `[join] can_start: "not given"`); the register title and "no entry in plan/DOCUMENTS.json" for the 7 ids with no plan entry (was an empty title); codes resolved on [02a] and [join] lines. Against the current file, also every section of the newly read SPECs and the new `PROOFS.json` counts.
+
+**`PROOFS.json`.** Current 3874 rows; new 4766 (762 from the public clone since 4 December, 130 cards of the new SPECs). On rows both hold, the only state change is the four goals, frozen → set aside (section 6).
+
+**The index.** `make_index.py --out` on the snapshot and on the real tree: identical to `T\README.md`.
+
+## 4. What the real run changed (23:11:01 to 23:16:26 PST)
+
+Backups first, beside each file: `plan\BUILD_ORDER.md.before_tools`, `BUILD_ORDER.json.before_tools`, `LISTS.md.before_tools`, `PROOFS.json.before_tools`, `DOCUMENTS.json.before_tools`, `02_MAP.md.before_tools`; the catalog's outputs copied to the scratch folder (`catalog_before_tools\`). Then `make_proofs.py`, `make_catalog.py`, `make_status.py`, `make_lists.py`. The SPECs read are those on file at 23:11: 42 SPECs were changed between the snapshot (22:51:59) and the run, so the real figures differ from the snapshot's (READY 36 there, 33 here). The programs are the ones tested; the checks below were made again on the real output.
+
+- **`plan\BUILD_ORDER.md` and `.json`:** 90 entries; READY 33, BLOCKED 57, NOT READ 0; 2 cycles: `wf-born-rule`, `geometry-where-when-what`, `space-colour`, `objects-framework`, `object-geometry`, `object-granularity`, `object-collapse`, `unify-strong`, `lib-anchors`; and `space-spin`, `pattern-spin`. READY → BLOCKED (40): geometry-where-when-what, space-colour, object-geometry, unify-strong, lib-anchors, force-carrying-excitation, attr-antiparticle, attr-magnetism, pattern-spin, quark-attributes, unit-electric-charge, space-flavour, attr-exclusion, attr-handedness, pattern-overview, pattern-flavour, attr-mixing, collapse-decay, collapse-fusion, units-distance-velocity, collapse-velocity, geometry-baryon-constraints, unify-electrostatics, unify-weak, the five quarks after the up, pattern-colour, pattern-inertia, pattern-gravitational-coupling, pattern-charge-coupling, particle-electron, particle-photon, particle-muon, particle-tau, particle-gluon, bsm-pattern, bsm-new-particles. Added: granularity-the-grain (READY). The hand-correction notes are gone; what they said is now the program's output, except colour and flavour's READY:
+  - `space-colour`: BLOCKED, 12 blockers its SPEC cites: COL C-1, COL-35; GEO C-a, C-b, C-e, C-f (each "NOT FIXED", read at `OBJECT_GEOMETRY_v0.1.md` lines 520 to 525), GEO-C-5, GEO-X-17, GEO-X-5; GRN-50, K-C.1, K-C.7. Set aside by its SPEC: X-c (d4), COL C-4 (d1).
+  - `space-flavour`: BLOCKED, 13 blockers its SPEC cites (COL-36, F-1, F-5; GEO F-a, F-c, GEO-F-6, GEO-X-15, GEO-X-17; GRN-55, K-1.3, K-F.1, K-F.3, K-F.7), and through `object-geometry`, `build-particle-overview`, `quark-up`. Set aside: X-c (d5), COL F-4 (d1).
+- **`plan\PROOFS.json`:** 4766 rows (to state 168, frozen 214, proved 3759, reviewed 621, set aside 4).
+- **`plan\DOCUMENTS.json`:** statuses by program for all 84 entries. Counts: SPEC written 46, Codex draft checked 9, derivation corrected after its check 2 (`wf-born-rule`, `momentum`), Lean reviewed 1 (`space-charge`), draft written 2 (`hk-setup`, `hk-testing`), work outside `docs\` 4, not started 20. Of the 17 hand statuses, 12 are reproduced ("SPEC written") and 5 are now further on by their files: `attr-exclusion`, `attr-magnetism`, `collapse-decay`, `collapse-fusion` ("Codex draft checked") and `momentum`. `_status` lists the 7 register ids with no entry (Documents 5, 9 to 12 as "work outside docs\", `collapse-minimum-step` and `granularity-the-grain` not started) and the 8 folders with no id (`collapse-domain`, `cosmo-closure`, `overlap-edge`: derivation checked; `general-batch-1`, `-2`: Codex draft checked; `general-batch-3`, `past-zero`: Codex draft; `general-batch-4`: no file of a step yet).
+- **`plan\02_MAP.md`:** its new section 4, "Where each document stands now, from the files": every index id and `momentum`, with stage and build status. Sections 1 to 3 unchanged. No Desktop reading copy made (left to the controller, as the sync did).
+- **`plan\LISTS.md`:** remade (3112 lines, 52 SPECs with lists).
+- **`catalog\`:** all of its outputs remade (`COUNTS.json` carries the status-line counts, the 17 rows where v0.1 and the candidate differ, the 7 split rows, the pointers followed and not).
+- `register.json`, `README.md`: not written (`--check` passes).
+
+**Picked up from the files without a hand edit** (the coordinator's question): 43 entries that had no status now have one, among them the SPECs that arrived during the work: `lib-anchors`, `bsm-new-particles`, `space-spin`, `space-inertia`, `space-gravitational-coupling`, `space-charge-coupling`, `object-geometry`, `object-granularity`, `object-collapse`, `particle-photon`, `particle-muon`, `particle-tau`, `particle-gluon`, `particle-higgs`; with `wf-curvature`, `force-gravity-overlap`, `quark-attributes`, `objects-framework`, the three `unify-*`, the five later quarks, `pattern-overview`, `pattern-spin`, `pattern-flavour`, `pattern-inertia`, `pattern-gravitational-coupling`, `pattern-charge-coupling`, `particle-electron`, `bsm-pattern` (SPEC written); `attr-standing-waves`, `build-particle-overview`, `quark-up`, `pattern-charge`, `pattern-colour` (Codex draft checked); `space-charge` (Lean reviewed); `wf-born-rule` (derivation corrected); `hk-setup`, `hk-testing` (draft written).
+
+## 5. The inconsistencies of PLAN-REGISTER-SYNC section 5
+
+Fixed in the programs:
+- **1** (index ids with no plan entry print empty titles): `LISTS.md` prints the register's title and stage; `02_MAP.md` §4 lists them; `DOCUMENTS.json` `_status` names them. No entry is added (that is the controller's).
+- **3** (plan ids with no folder): each now shows "not started" from the files, in all three plan files.
+- **8** (BUILD_ORDER older than the register and the SPECs): remade; 90 entries; every SPEC read. `space-charge`'s X-c is decided by its SPEC: its (d) does not name X-c, so X-c stays its blocker.
+- **9** (`PROOFS.json` of 4 December): remade by `make_proofs.py`, then `LISTS.md`.
+- **10** (`[join] can_start: "not given"`): the sync's 13 entries now say "[plan] not part of the join".
+- **11** (SPECs with no `status`): every entry's status is written by program from the files.
+- **13** (SPECs still being written): nothing is mapped by hand any more; a rerun of the four programs picks up what has arrived.
+- **14** (pointer rows read as open): status lines from the v0.1 State cell; pointer rows follow their holder (48), or are listed (6).
+- **15** (colour and flavour, two readings of one wait): `DOCUMENTS.json` carries `build_status` from BUILD_ORDER beside the join's `can_start`, and every plan wait's codes are resolved: "A4 and A3 (A)" = survey A's A4 and A3 = 02a questions 16 and 15 = 04 B8 (open).
+
+In part: **5** (geometry-where-when-what's other joined questions): `LISTS.md` now shows its SPEC's (b) as read ("declares 1; waits on A2") above the joined lines; 02a's "Blocks" are the join's and were not changed. **12** (counts describe the 70 joined entries): `_status.counts by status` covers all 84; the join's `counts` and `_state` are kept as its record.
+
+Listed, not mechanical:
+- **2** Folders with no id: listed with their stages; placing them is the controller's (B1).
+- **4** `momentum`: BUILD_ORDER orders the register's ids only, so the 8 SPECs that require it cannot place it. Ordering an id the index does not hold is a decision under B0 and B1.
+- **6** 03 B2 line 86's old ids, and **7** B1 partly settled in 04 and 02_MAP: hand-written plan prose.
+- **14, second half:** row text still comes from the v0.3 candidates, statuses from v0.1. Switching the whole read is the source decision (B2). The two differ in 17 State cells (COUNTS.json): X-h, K-1.7, K-M3.3, K-Q.6, K-Q.9, K-S.12, K-C.4, K-F.4, K-I.4, K-G.3, K-E.3, K-X.1, K-X.2, K-X.9, TM-9, X-10, and K-Q.8 (a split row).
+- **15, the SPECs' side:** the flavour SPEC's "For the author" reads "A3 (answered 4 December); A4" as the author's A3 and A4, while the join's "A4 and A3 (A)" are survey A's (= B8). A SPEC text; no SPEC changed.
+
+## 6. The coordinator's items
+
+1. **AN-4** (from `lib-anchors`' SPEC, "For the controlling session" 4): closed by its own status line, `library\ANCHORS_candidate2.json`, AN-4 `summary.state` "FIXED (CODATA 2022) [C1]" (the author's "yes", msg_1225, as the candidate records it). It is no longer among `lib-anchors`' open items. **For the controller:** the same number, as the Geometry's constant X-j "G (number)", reads "NOT FIXED on file" in the source `OBJECT_GEOMETRY_v0.1.md` line 626, and the anchors candidate's own copy (`CONST:GEO:X-j`) says FIXED. The programs read each item's own line, so AN-4 is closed and X-j open. Which file holds G is the library edition's question.
+2. **New SPECs:** picked up by the stages without a hand edit (section 4, the list).
+3. **The question codes "A3/A4"** (from `space-inertia`'s SPEC): one table now resolves every code, with its file and line (`tools\plan_status.py`). Statuses that rested on them: in `BUILD_ORDER`, none before or after (the plan's waits are printed beside the status and never enter it). B8 (04 line 79) is open; no SPEC waits on it (each space SPEC's (b) declares 0 and carries "B8's default") and none sets it aside. The statuses the code reading changed: `attr-amount-of-energy` BLOCKED → READY on the same inputs, and the blockers of 20 more entries lost codes their SPECs name only as decided, answered or not bearing (section 3); in `DOCUMENTS.json` the seven `space-*` keep the join's "in part" as its record and gain `build_status`: all seven BLOCKED, each by library items its SPEC cites, none by B8.
+4. **The four Targets goals** (from `object-collapse`'s SPEC, "For the controller" 6): classified in `make_proofs.py` (a goal of a Targets module = "frozen") and listed by `make_lists.py` (frozen = "solvable now"). Rule 11b now makes a statement a SPEC's (d) names "set aside". Moved, frozen → set aside, by `object-collapse` d2: `CollapseFromObservation.Targets.AlwaysCollapseFamily_goal`, `PhaseRetained_goal`, `WholesAreParts_goal`, `FibreData_goal`. In `LISTS.md` they leave `object-collapse`'s (a) (the frozen line and the gate-audit line) for its (d); `FibreData_goal` also leaves `wf-born-rule`'s (a) for its (d), since the author's word on N5 is general ("mark anything related to N5 as not solvable until de have fully defined N5").
+
+## 7. For the controller
+
+1. **Colour and flavour are BLOCKED once their SPECs are read in full** (section 4). The hand corrections' two points stand (X-h closed; X-c set aside); 12 and 13 other cited open items remain.
+2. **Five SPECs whose list (b) the program cannot read**, listed in BUILD_ORDER.json (`spec_reading`) and LISTS.md, none deciding a status today (each has other blockers): `attr-antiparticle`, `attr-handedness`, `attr-magnetism` ("none new" with codes and no count); `unify-electrostatics`, `unify-weak` (two (b) lines, two documents). A count in the bold head, as most SPECs write it, makes them readable.
+3. **BUILD_ORDER's rule** blocks a document by any open library item it cites, even one its SPEC states as not yet understood and carries both readings of. Whether such a citation blocks is a rule for the controller to set; the program was not changed on it.
+4. **The large cycle** (9 entries, from the new SPECs' own "requires" sentences) stands as reported; the program never breaks a cycle.
+5. Six pointer rows are not followed (TRIP-DOMAIN is a row in two files; "the registry, entry 2.2"; NEAREST): each is counted closed here, as its own line says, and listed in COUNTS.json.
+
+## 8. Premises and laws
+
+No physics result is stated, changed or derived. Unreviewed laws and imports this report rests on: none.
+
+## 9. Scratch files
+
+In `HOME\AppData\Local\Temp\claude\57642094fb47eb23\382fe6f3-3adf-49c6-9722-3586205af9e3\scratchpad\toolsfix\`: `tools_before\` (the unchanged programs, with `SHA256_before.txt`, patched only to read the snapshot and write to scratch), `snap\theory_repo\` (the inputs at 22:51:59), `snap_old\` (the unchanged programs' outputs), `snap_new3\` (the changed programs' outputs), `cmp_snap_old_new3.txt`, `cmp_current_new3.txt`, `cmp_real_before_after.txt`, `cmp_docs_real.txt`, `diff_*` (the program diffs and the LISTS, BUILD_ORDER and 02_MAP diffs), `real_run\` (the real run's logs and its scratch index), `catalog_before_tools\` (the catalog as it was), and the small helper scripts (`compare_bo.py`, `compare_docs.py`, `patch_*.py`).
