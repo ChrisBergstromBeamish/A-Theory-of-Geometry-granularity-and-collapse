@@ -1,20 +1,25 @@
 # Proof card R554 `exc_third_centre`
 
-Written Sun Dec  6 16:43:05 PST 2026 by PRE-PROOF-GATE-W2 (the gate of `specs/PRE_PROOF_GATE.md`; the card stays with the proof: its pseudo code goes word for word into the theorem's docstring, and the proof follows its steps). Key EXC-THIRD-CENTRE; source B #43.
+Written Sun Dec  6 16:43:05 PST 2026 by PRE-PROOF-GATE-W2 (the gate of `specs/PRE_PROOF_GATE.md`; the card stays with the proof: its pseudo code goes word for word into the theorem's docstring, and the proof follows its steps). Key EXC-THIRD-CENTRE; source B #43. **Updated in place** by HOLD-DERIVE-A (Sun 6 Dec 2026; derivation `docs/attr-exclusion/derive/DERIVE-EXC-THIRD-CENTRE.md`, TC-1 to TC-3); what changed is listed at the end.
 
 - **Name:** `exc_third_centre`
-- **Root and file:** patterns root; the attr-exclusion module
+- **Root and file:** patterns root; the attr-exclusion module. Scratch, proved: `LEAN\patterns_codex2\hold_derive_a\ExcThirdCentre.lean` (sha256 `6b2f7312f7c5a54b452b1499a19da2bf790a256896d872f644576dca94d9f1a7`; `lake env lean` exit 0, no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`)
 - **Inputs (hypotheses, labelled):**
-  - j (every spin)
-  - GAP: the second orbital family about a third centre, as the derivation defines it
-- **Output (Lean-like):** rotation-invariant pair waves occur with both full-exchange signs (for every j)
-- **Anchor:** mathematics
+  - `G` every group (the turns); `ρE : Representation ℂ G E`, `ρW : Representation ℂ G W` (W the one-pattern space): mathematics
+  - `ιa ιb : E →ₗ[ℂ] W` with `ιa ∘ₗ ρE g = ρW g ∘ₗ ιa`, `ιb ∘ₗ ρE g = ρW g ∘ₗ ιb` for every g (two equivariant copies of E in W; in the third-centre class: the copies of one total J in two orbital families, TC-3): the class's definition
+  - `πa πb : W →ₗ[ℂ] E` with `πa ∘ₗ ιa = id`, `πa ∘ₗ ιb = 0`, `πb ∘ₗ ιb = id` (the two copies are independent): the class's definition
+  - `u : E ⊗[ℂ] E`, `u ≠ 0`, `map (ρE g) (ρE g) u = u` for every g, `comm u = ε • u` (in the class: the invariant of V_J ⊗ V_J, ε = (−1)^{2J}, C3 (d) `invariant_pair_sign`): mathematics on the representation data
+  - the physical reading of W ⊗ W as the pair's wave and of the swap as the full exchange: EX-P05 (UNTRACED); of the joint turn of place and spin: M1 (UNTRACED); both named in the derivation, not hypotheses of the Lean statement
+- **Output (Lean-like):** `∀ s, s = 1 ∨ s = -1 → (map ιa ιb u + s • map ιb ιa u ≠ 0) ∧ (∀ g, map (ρW g) (ρW g) (map ιa ιb u + s • map ιb ιa u) = map ιa ιb u + s • map ιb ιa u) ∧ comm (map ιa ιb u + s • map ιb ιa u) = (s * ε) • (map ιa ιb u + s • map ιb ιa u)`: invariant pair waves of both full-exchange signs.
+- **Anchor:** mathematics. (The exchange sign per kind, OBSERVED as the sign of the change, `docs/attr-exclusion/sources/SOURCE-EXCHANGE-SIGN.md`, is what selects a sector where TC-1 leaves both open; it is not a hypothesis of TC-1.)
 - **Pseudo code:**
-  1. GAP: the statement (the class of the two orbital families and the rotation action)
-  2. construct, for each sign, one rotation-invariant pair wave from the two families (the general class, not one member)
-  3. compute the full exchange on each: one +1, one -1
-- **Mathlib lemmas:** none named until stated
-- **Test case:** Possible: to be decided once stated. Worked: both signs exhibited for every j
-- **Gate verdict:** HOLD (POSSIBLE). Waits on: the statement (derivation T1): the class of a second orbital family about a third centre
-- **Claim carried:** attr-exclusion C3, its boundary (the isolated-pair hypothesis)
-- **Changes:** first card (no earlier card on file for this row).
+  1. invariance: `map (ρW g) (ρW g) ∘ map ιa ιb = map (ιa ∘ ρE g) (ιb ∘ ρE g) = map ιa ιb ∘ map (ρE g) (ρE g)` (`TensorProduct.map_map`, `hιa`, `hιb`); then `hu`. The same for `map ιb ιa`.
+  2. swap: `comm (map ιa ιb u) = map ιb ιa (comm u) = ε • map ιb ιa u` (`TensorProduct.map_comm`, `hε`); the same with a and b exchanged; `s * s = 1`.
+  3. nonzero: `map πa πb (map ιa ιb u) = u` (`map_map`, `hpa`, `hpb`, `map_id`), `map πa πb (map ιb ιa u) = 0` (`map_map`, `hpab`, `map_zero_left`); so `map πa πb w = u ≠ 0`.
+- **Mathlib lemmas:** found: `TensorProduct.map_map`, `TensorProduct.map_comm`, `TensorProduct.map_zero_left`, `TensorProduct.map_id`, `Representation`. Gap: none.
+- **Test case:** Possible: yes (proved in scratch). Worked: `third_centre_checks.py` part 4 builds w₊, w₋ explicitly on six instances (2j, ℓ_a, ℓ_b, 2J), exact: nonzero, invariant, swap signs (−1)^{2J} and −(−1)^{2J}; the page's toy T2 (j = ½, s and p families: 1 positive, 4 negative) is recomputed by part 1.
+- **The class's condition (TC-3, mathematics, not in this card's Lean):** in W = (⊕_a V_{ℓ_a}) ⊗ V_j, both sectors hold invariant pair waves exactly when two families have |ℓ_a − ℓ_b| ≤ 2j; otherwise every invariant has the sign (−1)^{2j}. The "only if" half rests on the representation theory of SU(2) (complete reducibility, the decomposition of V_ℓ ⊗ V_j, Schur), which Mathlib lacks (the gap R551, R572 name): BLOCKED as Lean, not needed by the claim once the pages state the sufficient condition (derivation section 7).
+- **Gate verdict:** W2: HOLD (POSSIBLE), waiting on the statement. Now: the statement and the class are written; check 6 has its card; check 7: **LIKELY** (proved in scratch). For the next gate run. **re-gate: GO (CHECK-HOLD-A)** (`reviews/CHECK-HOLD-A.md` section 9: "The claim wording to use is TC-3 with R554-1"; corrections applied by FIX-HOLD-A in the derivation; no change to this card's statement).
+- **Claim carried:** attr-exclusion C3, its boundary (the isolated-pair hypothesis), in its corrected form (derivation section 7: "a second orbital family whose degree differs from the first by at most 2j").
+- **Changes (HOLD-DERIVE-A):** the GAP input replaced by the class's definition and the TC-1 hypotheses; the output made exact (both signs s ε); the pseudo code's step 1 GAP replaced by three steps that the scratch proof follows; Mathlib named; chance POSSIBLE → LIKELY; the statement of the register corrected to its true form (the condition |ℓ_a − ℓ_b| ≤ 2j); the first draft's fourth projection identity (`πb ∘ ιa = 0`) dropped, since the proof does not use it.
+- **Changes (FIX-HOLD-A, Sun 6 Dec 2026 from 21:55 PST, by `date`):** CHECK-HOLD-A places none of its corrections in this card; the statement is unchanged; the gate line marked "re-gate: GO (CHECK-HOLD-A)". The statement compiled again from the checker's text: `LEAN\patterns_codex2\fix_hold_a\FixR554.lean` (the checker's `check_hold_a\CheckExcThirdCentre.lean`, only the namespace and one header line changed), `lake env lean` from `LEAN\patterns`, 21:57:44 to 21:57:53 PST: exit 0, no `sorry`; `exc_third_centre` on `propext`, `Classical.choice`, `Quot.sound` only. Copy before the fix: `R554_exc_third_centre.before_fix.md`. Not changed (not named by the check; listed in the derivation's section 12): the "Claim carried" line (the condition's wording of §7 as first written; R554-1 now reads "of which two have degrees that differ by at most 2j"); the Anchor line (what selects a sector; the derivation's §8 after R554-5 says it is not yet understood, the kind's sign being the candidate on file).

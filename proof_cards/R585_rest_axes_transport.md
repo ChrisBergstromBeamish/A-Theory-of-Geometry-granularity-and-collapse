@@ -1,24 +1,34 @@
 # Proof card R585 `rest_axes_transport`
 
-Written Sun Dec  6 16:43:05 PST 2026 by PRE-PROOF-GATE-W2 (the gate of `specs/PRE_PROOF_GATE.md`; the card stays with the proof: its pseudo code goes word for word into the theorem's docstring, and the proof follows its steps). Key M3-REST-AXES; source B #49.
+Written Sun Dec  6 16:43:05 PST 2026 by PRE-PROOF-GATE-W2 (the gate of `specs/PRE_PROOF_GATE.md`; the card stays with the proof: its pseudo code goes word for word into the theorem's docstring, and the proof follows its steps). Key M3-REST-AXES; source B #49. **Updated in place** by HOLD-DERIVE-A (Sun 6 Dec 2026; derivation `docs/attr-magnetism/derive/DERIVE-REST-AXES.md`, TA-0 to TA-5); what changed is listed at the end.
 
-- **Name:** `rest_axes_transport`
-- **Root and file:** patterns root; the attr-magnetism module
-- **Inputs (hypotheses, labelled):**
-  - C > 0; U a C^1 four-velocity path (U.U fixed)
-  - e_i an orthonormal triad with U.e_i = 0
-  - Omega_ij (every matrix)
-  - GAP: the clock rates that differ over the laboratory (a2)
-- **Output (Lean-like):** (i) de_i/dtau = (a.e_i/C^2) U + Omega_ij e_j keeps the triad's relations iff Omega is skew; (ii) the projected-generator transport keeps s.U = 0 and s.s = 1; the planar bend's rates are instances
-- **Anchor:** mathematics
+- **Name:** `rest_axes_transport` (TA-1, TA-2, with TA-3 as `spin_transport_kept`); a second statement `turn_law` (TA-5)
+- **Root and file:** patterns root; the attr-magnetism module. Scratch: `LEAN\patterns_codex2\hold_derive_a\RestAxes.lean` (sha256 `d776f84efc49f4348a6abec73829e6414af36b0fe39e5a40f85eab753cabf430`; `lake env lean` exit 0): `hasDerivAt_bil` (TA-0) PROVED, axioms `propext`, `Classical.choice`, `Quot.sound`; `rest_axes_transport` and `spin_transport_kept` stated, elaborate, proofs `sorry`. **Now PROVED in scratch by the checker, no `sorry`** [Fix §3.9]: `LEAN\patterns_codex2\check_hold_a\CheckRestAxes.lean` (sha256 `7caa040cafe7be6b66db45d10d020f9d5a73e0a07fd73abcf580d8ff75b92ea3`; CHECK-HOLD-A 3.9: the card's statements, identical by diff, proved "following the card's pseudo code steps 2 to 5", with the checker's lemmas `bil_eq`, `app_eq`, `bil_add_left` and the five like it, `bil_sum_left`, `bil_sum_right`, `bil_symm`, `bil_compat`, `skew_sym_zero`, `flow_zero`); compiled again by FIX-HOLD-A as `LEAN\patterns_codex2\fix_hold_a\FixR585.lean` (the checker's text and proofs exactly; only the namespace and one header line changed; sha256 `806aacf29584c7699b96cf2a4bf33be73495d0d04f9230424dae731907c031da`), `lake env lean` from `LEAN\patterns`, Sun 6 Dec 2026 21:58:03 to 21:58:11 PST: exit 0, no `sorry`, no error, nine linter warnings (as in the checker's log); `rest_axes_transport`, `spin_transport_kept`, `bil_compat`, `flow_zero` on `propext`, `Classical.choice`, `Quot.sound` only. For the Lean writer: "these proofs may be taken as they stand (scratch; the writer builds, the checker did not)" (CHECK-HOLD-A 3.9).
+- **Inputs (hypotheses, labelled):** everything in components, every `n`, every number `m` of carried axes
+  - `C ≠ 0`; an open preconnected `I ⊆ ℝ` (every open interval): mathematics
+  - `g g' Γ : ℝ → Fin n → Fin n → ℝ`, `HasDerivAt g (g' τ) τ`, `g τ` symmetric: the form of the clocks and rulers along the path, read in any one observer's units (in a platform observer's own units η, row 50 (ii) on its premises; in A's units D⁻ᵀηD⁻¹, DERIVE-HAND-C4 (6c), with the clock rate f of A3.2): this is the a2 clause, "clock rates that differ over the laboratory" on COMPAT-P (UNTRACED) [Fix R585-1]
+  - COMPAT `g' τ a b = Σ_c (Γ τ c a * g τ c b + g τ a c * Γ τ c b)` (g′ = Γᵀ g + g Γ): a hypothesis of the class, carried
+  - `U A : ℝ → Fin n → ℝ`, `HasDerivAt U (A τ − Γ τ U τ) τ` (DU = A), `g(U, U) = −C²` (τ the own time; TA-4: in A's time dτ/dt = f/γ, `moving_observer_reads`)
+  - `e : Fin m → ℝ → Fin n → ℝ`, `Ω : ℝ → Fin m → Fin m → ℝ`, the transport `HasDerivAt (e i) ((g(A, e i)/C²) • U + Σ_j Ω i j • e j − Γ e i) τ`; the relations at one `τ₀ ∈ I`
+  - (TA-3) `F` skew for `g` (`g(X, F Y) = −g(F X, Y)`), `κ` (κ = k q/M_I; P8, UNTRACED, under test), `s` with the projected-generator transport, `g(s, U) = 0`, `g(s, s) = 1` at `τ₀`
+  - (TA-5) a frame `Λ(τ)` with `Λᵀ g Λ = η`, `Λ (C,0,…,0) = U`, `HasDerivAt Λ (Λ' τ) τ`
+- **Output (Lean-like):**
+  - TA-1, TA-2: `(∀ τ ∈ I, ∀ i j, Ω τ i j = −Ω τ j i) ↔ ∀ τ ∈ I, (∀ i, g(U, e i) = 0) ∧ ∀ i j, g(e i, e j) = if i = j then 1 else 0`
+  - TA-3: `∀ τ ∈ I, g(s, U) = 0 ∧ g(s, s) = 1`
+  - TA-5: with `s = Λ (0, σ)`: `σ' = W σ`, `W = −(Λ⁻¹ (Λ' + Γ Λ))_ss + κ (Λ⁻¹ F Λ)_ss`, both blocks skew
+  - instances: the flat laboratory g = η, Γ = 0 (card (i), (ii) as on file); the planar transverse bend, dφ_s/dφ = 1 + γ(k − 1) (pure B) and 1 − γ + kγβ² (pure E) (card (iii)), by substitution into TA-5
+- **Anchor:** mathematics; the claim carries P8 and T1 (UNTRACED), named; FORM rests on row 50 (S-I UNTRACED, gap D-1).
 - **Pseudo code:**
-  1. differentiate e_i.e_j and U.e_i along tau (HasDerivAt.inner); substitute the transport
-  2. the relations are kept iff Omega_ij + Omega_ji = 0 (algebra)
-  3. (ii) differentiate s.U and s.s; substitute the projected transport
-  4. call row 50's conjunct (iv) (change_of_frame_every_direction, DeriveHandC4Statement.lean:61) for the composition of changes along different lines
-  5. GAP: the a2 clause (clock rates that differ over the laboratory)
-- **Mathlib lemmas:** found (standard): HasDerivAt.inner. Gap: none for (i), (ii)
-- **Test case:** Possible: yes for (i), (ii). Worked: on a planar transverse bend the rates 1 + gamma(k - 1) and 1 - gamma + k gamma beta^2 come out by substitution (SPEC's toy: k = 0, beta = 0.6 gives -0.25, not load bearing)
-- **Gate verdict:** HOLD (LIKELY). Waits on: the a2 clause (clock rates that differ over the laboratory): its statement and derivation. Ready now: (i), (ii) on every path may be written now (SPEC M3: 'Freeze: yes')
-- **Claim carried:** attr-magnetism C4 (the axes that move with a packet; every k meets the frame relations)
-- **Changes:** first card (no earlier card on file for this row).
+  1. TA-0: `hasDerivAt_bil` (PROVED): d/dτ g(X, Y) = g(X', Y) + g'(X, Y) + g(X, Y'); with COMPAT and X' = DX − ΓX: = g(DX, Y) + g(X, DY) (algebra on finite sums: `Finset.sum_comm`, `Finset.mul_sum`, `ring`).
+  2. h_i = g(U, e_i): h_i' = Σ_j Ω_ij h_j (TA-0, `hUU`).
+  3. ⇒: `fun τ => Σ_i h_i τ ^ 2` has derivative 2 Σ h_i Ω_ij h_j = 0 for skew Ω; `IsOpen.is_const_of_deriv_eq_zero`; zero at τ₀; so h ≡ 0. G_ij = g(e_i, e_j) − δ_ij: G' = Ω G − G Ω; `Σ G_ij ^ 2` has derivative 2 tr(G (Ω G − G Ω)) = 0 (`Matrix.trace_mul_comm`); so G ≡ 0.
+  4. ⇐: the relations are constant on the open I; `HasDerivAt.unique` against `hasDerivAt_const` (`HasDerivAt.congr_of_eventuallyEq`); the derivative of G is Ω + Ωᵀ; so Ω is skew.
+  5. TA-3: d/dτ g(s, U) = κ [g(F s, U) − g(U, F s)] = 0 (`hUU`, `hsym`); constant; then d/dτ g(s, s) = 2 g(U, s)[…]/C² + 2κ g(F s, s) = 0; constant.
+  6. TA-5: D s = (DΛ)(0, σ) + Λ(0, σ'); apply Λ⁻¹; the space components (algebra).
+  7. the planar instance: substitution into TA-5 (`rest_axes_checks.py` A3 is its exact check).
+- **Mathlib lemmas:** found: `hasDerivAt_pi`, `HasDerivAt.sum`, `HasDerivAt.mul` (used in the proved TA-0), `IsOpen.is_const_of_deriv_eq_zero`, `HasDerivAt.unique`, `hasDerivAt_const`, `HasDerivAt.congr_of_eventuallyEq`, `Matrix.trace_mul_comm`. Gap: none.
+- **Test case:** Possible: yes. Worked: `rest_axes_checks.py`: A1 the product property under COMPAT (exact); A2 the change along every line and its turn rate (γ²/(γ + 1))(V × dV)/C² (exact); A3 the planar rates (exact); B1 to B4 on one path where g and Γ both vary (40 digits): skew Ω keeps the relations (4.6 × 10⁻¹³), a non-skew Ω breaks them (0.133); g(s, U), g(s, s) − 1 stay at 10⁻¹⁴; TA-5 agrees with the transported spin (3.4 × 10⁻¹⁴). The SPEC's toy (k = 0, β = 0.6 gives −0.25) is unchanged and not load bearing.
+- **Gate verdict:** W2: HOLD (LIKELY), waiting on the a2 clause. Now: the a2 clause has its statement and derivation (TA-1 to TA-4 for every g and every compatible Γ; the flat clauses (i), (ii) are its instance); check 1's HOLD has no question left (COMPAT is carried as a hypothesis; T1, P8 named); check 7: **LIKELY**. For the next gate run. **re-gate: GO (CHECK-HOLD-A)** for `rest_axes_transport`, `spin_transport_kept`; `turn_law`: GO once its Lean statement is written into the card (`reviews/CHECK-HOLD-A.md` section 9: "Check 1 PASS because COMPAT is a hypothesis carried in the statement; the page's a2 reading names COMPAT-P (R585-1). 7 LIKELY: both statements are now proved in scratch by the checker (section 3.9); the Lean writer can place them."), with R585-1 in the input line (applied by FIX-HOLD-A).
+- **Claim carried:** attr-magnetism C4 (the axes that move with a packet; every k meets the frame relations), with the a2 clause.
+- **Changes (HOLD-DERIVE-A):** the GAP input "the clock rates that differ over the laboratory (a2)" replaced by the form g(τ) and the compatible comparison Γ(τ) (and TA-4 for the clock); pseudo step 5 GAP removed; pseudo step 4 ("call row 50's conjunct (iv)") replaced: not needed by TA-1 to TA-3, and TA-5's turn of the carried axes is the rate form of row 50 (iv), derived directly; the planar bend made an instance of TA-5; `turn_law` added as a second statement; COMPAT written with its sign, g′ = Γᵀ g + g Γ; the components form (every n, every m, every open interval) chosen so that no number is fixed.
+- **Changes (FIX-HOLD-A, Sun 6 Dec 2026 from 21:55 PST, by `date`):** CHECK-HOLD-A's R585-1 applied in its words in the input line ("on COMPAT-P (UNTRACED)"); its section 3.9 recorded in the Root line: `rest_axes_transport` and `spin_transport_kept` PROVED in scratch by the checker, its text and proofs taken exactly and compiled again (`fix_hold_a\FixR585.lean`: exit 0, no `sorry`, standard axioms only); the gate line marked "re-gate: GO (CHECK-HOLD-A)" with the check's words on `turn_law`. Copy before the fix: `R585_rest_axes_transport.before_fix.md`. Not changed (not named by the check; listed in the derivation's section 10): the input line on U (TA-4 without "review pending"); the Gate verdict's reading of the a2 clause before the re-gate; pseudo code step 3 and the Mathlib line (`Matrix.trace_mul_comm`, where the checker's proof uses `flow_zero`); no Lean statement of `turn_law` (the check gives none).

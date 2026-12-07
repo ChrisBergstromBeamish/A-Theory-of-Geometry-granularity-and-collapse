@@ -1,22 +1,31 @@
 # Proof card R581 `mirror_lift`
 
-Written Sun Dec  6 16:43:05 PST 2026 by PRE-PROOF-GATE-W2 (the gate of `specs/PRE_PROOF_GATE.md`; the card stays with the proof: its pseudo code goes word for word into the theorem's docstring, and the proof follows its steps). Key MIRROR-LIFT; source B #47.
+Written Sun Dec  6 16:43:05 PST 2026 by PRE-PROOF-GATE-W2 (the gate of `specs/PRE_PROOF_GATE.md`; the card stays with the proof: its pseudo code goes word for word into the theorem's docstring, and the proof follows its steps). Key MIRROR-LIFT; source B #47. **Updated in place** by HOLD-DERIVE-A (Sun 6 Dec 2026; derivation `docs/attr-handedness/derive/DERIVE-MIRROR-LIFT.md`, ML-1 to ML-5); what changed is listed at the end.
 
-- **Name:** `mirror_lift`
-- **Root and file:** patterns root; the attr-handedness module
+- **Name:** `mirror_lift` (the conjunction of ML-1 to ML-5; in scratch as the theorems `mirror_lift_group`, `sq_eq_one_iff_of_det_one`, `winding_kept`, `bloch_su2`, `rot_det`, `bloch_phase`, `mirror_reading`, `mirror_reading_O3`)
+- **Root and file:** patterns root; the attr-handedness module. Scratch, proved: `LEAN\patterns_codex2\hold_derive_a\MirrorLift.lean` (sha256 `d592f2fce8f1e34454db332887e4516d1ced8a4392f0bb139d85335dd8b76434`; `lake env lean` exit 0, no `sorry`; axioms: `mirror_lift_group` [propext], `winding_kept` none, the rest [propext, Classical.choice, Quot.sound])
 - **Inputs (hypotheses, labelled):**
-  - a group G (the spin space's turns) acting on itself by left rotations
-  - phi : G -> G with phi(g U) = g phi(U) for every g, U (the lift commutes with left rotations)
-  - P13: the physical mirror is this lift (UNTRACED, named hypothesis)
-- **Output (Lean-like):** phi U = U * phi 1 for every U (so the lift is U -> U w and keeps the winding); the physical mirror's lift gives S' = (det R) R S
-- **Anchor:** mathematics; the claim carries P13 (UNTRACED)
+  - `G` every group; `φ : G → G` (a lift of a mirror to the points); P13 (a) `∀ g U, φ (g * U) = g * φ U`: UNTRACED, carried as the hypothesis
+  - P13 (b) `∀ U, φ (φ U) = U` (inversion acts on the points): UNTRACED, carried (ML-2's iff)
+  - `w : Matrix (Fin 2) (Fin 2) ℂ`, `w.det = 1` (every element of the turns; ML-3)
+  - `Φ : G → X`, `t w : G`, `c`, `Φ (U * t) = c (Φ U)`, `t * w = w * t` (a winding law; ML-4)
+  - the doublet `u : Fin 2 → ℂ`, `Q`, the readings `S = (Q/2) • bloch u` (P4: UNTRACED); `α β : ℂ`, `normSq α + normSq β = 1` (g₀ = `su2 α β` ∈ SU(2)); `ε = ±1`; a phase `s`, `normSq s = 1` (the lift in the right circle acting on the doublet; `s = ±1` for the involutive lifts); for every `R` with `Rᵀ * R = 1`: `hcov : rot α β = R.det • R` (COVER: mathematics, true, not in Mathlib; carried)
+- **Output (Lean-like):**
+  - ML-1, ML-2: `((∀ g U, φ (g * U) = g * φ U) ↔ ∀ U, φ U = U * φ 1) ∧ ((∀ g U, φ (g * U) = g * φ U) → ((∀ U, φ (φ U) = U) ↔ φ 1 * φ 1 = 1))`
+  - ML-3: `w * w = 1 ↔ w = 1 ∨ w = -1`
+  - ML-4: `∀ U, Φ (U * t * w) = c (Φ (U * w))`
+  - ML-5: `bloch (su2 α β *ᵥ u) = rot α β *ᵥ bloch u`; `(rot α β).det = (normSq α + normSq β) ^ 3`; `bloch (s • v) = bloch v`; `(Q/2) • bloch (s • (su2 α β *ᵥ u)) = (ε • rot α β).det • ((ε • rot α β) *ᵥ ((Q/2) • bloch u))`; and for every `R` with `Rᵀ R = 1` and `hcov`: `(Q/2) • bloch (s • (su2 α β *ᵥ u)) = R.det • (R *ᵥ ((Q/2) • bloch u))`, the hypothesis `hP13` of `handed_reading`
+- **Anchor:** mathematics; the claim carries P13 (a) to (c) and P4 (UNTRACED), named.
 - **Pseudo code:**
-  1. GAP: the definitions from the derivation (turn, lift, winding, the readings S)
-  2. phi U = phi (U * 1) = U * phi 1 (the hypothesis at g = U, U = 1; mul_one)
-  3. U -> U w is homotopic to the identity within the lifts: the winding is kept (as the derivation defines the winding)
-  4. S' = (det R) R S: algebra on the spin space's definitions
-- **Mathlib lemmas:** none needed beyond group algebra
-- **Test case:** Possible: yes once stated. Worked: recomputed by the earlier page's check (register); the identity lift gives S' = S
-- **Gate verdict:** HOLD (LIKELY). Waits on: the derivation T1 (the statement's definitions; the earlier page is a HINT until rebuilt)
-- **Claim carried:** attr-handedness C2 (both projections in the kept winding; P13's content)
-- **Changes:** first card (no earlier card on file for this row).
+  1. ML-1: `φ U = φ (U * 1) = U * φ 1` (the hypothesis at g = U, U = 1; `mul_one`); conversely `mul_assoc`.
+  2. ML-2: `φ (φ U) = U * φ 1 * φ 1`; at U = 1 gives `φ 1 * φ 1 = 1`; conversely `mul_assoc`, `mul_one`.
+  3. ML-3: the entries of `w * w = 1` with `Matrix.det_fin_two`: `b (a + d) = 0`, `c (a + d) = 0`; `a + d = 0` gives `2 = 0` (`linear_combination`); so `b = c = 0`, `a * a = 1` (`mul_self_eq_one_iff`), `d = a`.
+  4. ML-4: `U * t * w = U * w * t` (`mul_assoc`, the commuting hypothesis), then the winding law.
+  5. ML-5: `bloch_su2` by the entries and `ring`; `rot_det` by `Matrix.det_fin_three` and `ring`; `bloch_phase` from `star s * s = 1` (`Complex.normSq_eq_conj_mul_self`) and `Complex.normSq_mul`; then `Matrix.det_smul`, `Matrix.smul_mulVec`, `Matrix.mulVec_smul`, `smul_smul`, ε = ±1; the O(3) form: `det R * det R = 1` from `Rᵀ R = 1` (`Matrix.det_mul`, `Matrix.det_transpose`), `R = (det R) • rot α β` from `hcov`.
+  6. the claim: `handed_reading` (ii) with `hP13` := ML-5 gives h′ = (det R) h; both eigenvalues ±1 of N lie in the doublet (`handed_reading` (i)), whose winding every lift in the right circle keeps (ML-4).
+- **Mathlib lemmas:** found: `Matrix.det_fin_two`, `Matrix.det_fin_three`, `Matrix.det_smul`, `Matrix.det_mul`, `Matrix.det_transpose`, `Matrix.smul_mulVec`, `Matrix.mulVec_smul`, `mul_self_eq_one_iff`, `Complex.normSq_eq_conj_mul_self`, `Complex.normSq_mul`. Gap: COVER (every R ∈ O(3) has g₀ ∈ SU(2) with R(g₀) = (det R) R; Mathlib holds no cover of SO(3) by SU(2); Mathlib does hold the generation of every orthogonal map by reflections (`LinearIsometryEquiv.reflections_generate_dim`), from which COVER follows (R581-2) [Fix R581-3]), carried as `hcov`; to prove it: Mathlib's `LinearIsometryEquiv.reflections_generate_dim` writes R as a product of k ≤ 3 reflections; (det R) R = (−1)^k R is the product of the k half-turns R(i nₘ·σ) = 2nₘnₘᵀ − 1, and R is multiplicative, so g₀ = Πₘ i nₘ·σ ∈ SU(2) (checked exactly, CHECK-HOLD-A 2.4); the bridge from RᵀR = 1 to a linear isometry of `EuclideanSpace ℝ (Fin 3)` is the remaining step; size S to M [Fix R581-2].
+- **Test case:** Possible: yes (proved in scratch). Worked: `mirror_lift_checks.py` (sympy, exact): the solutions of w² = 1, det w = 1 are ±1; the half-turn reverses the winding; bloch(g u) = R(g) bloch(u); R(diag(e^{−iθ/2}, e^{iθ/2})) is the turn by θ about the third axis; S′ = (det R) R S and h′ = (det R) h.
+- **Gate verdict:** W2: HOLD (LIKELY), waiting on the derivation. Now: the four definitions and the statement are written; check 6 has its card; check 7: **LIKELY** (proved in scratch, COVER carried as a named hypothesis). For the next gate run. **re-gate: GO (CHECK-HOLD-A)** (`reviews/CHECK-HOLD-A.md` section 9: "All PASS; 7 LIKELY with `hcov` carried openly (route to remove it: R581-2)"), with R581-2, R581-3 in the Gap line (applied by FIX-HOLD-A).
+- **Claim carried:** attr-handedness C2 (both projections in the kept winding; P13's content).
+- **Changes (HOLD-DERIVE-A):** the GAP step 1 replaced by the definitions (derivation section 2); the step "U -> U w is homotopic to the identity within the lifts: the winding is kept" removed: every U ↦ U w is homotopic to the identity, the half-turn included, and the half-turn reverses the winding as the documents define it (the right character); the step is now ML-2 to ML-4. The output's clause "so the lift is U -> U w and keeps the winding" corrected to "the involutive lifts (P13 (b)) are w = ±1, and every lift in the right circle keeps the winding". The output's S′ = (det R) R S now proved for every lift in the right circle (every phase s), not only for the identity lift. Inputs labelled P13 (a) to (c) separately. Mathlib named; COVER named as the one gap.
+- **Changes (FIX-HOLD-A, Sun 6 Dec 2026 from 21:55 PST, by `date`):** CHECK-HOLD-A's R581-2 and R581-3 applied in its words in the Gap line (the route through `LinearIsometryEquiv.reflections_generate_dim` in place of "the four cases of the largest diagonal entry, size M"; the clause that Mathlib holds the generation by reflections); the gate line marked "re-gate: GO (CHECK-HOLD-A)". The statements are unchanged and were compiled again from the checker's text: `LEAN\patterns_codex2\fix_hold_a\FixR581.lean` (the checker's `check_hold_a\CheckMirrorLift.lean`, only the namespace and one header line changed), `lake env lean` from `LEAN\patterns`, 21:57:54 to 21:58:02 PST: exit 0, no `sorry`; axioms as on this card's Root line. Copy before the fix: `R581_mirror_lift.before_fix.md`. Not changed (not named by the check; listed in the derivation's section 10): pseudo code step 6, which cites the lift and not the turn by g₀ (R581-1 completes the derivation's step to the claim).

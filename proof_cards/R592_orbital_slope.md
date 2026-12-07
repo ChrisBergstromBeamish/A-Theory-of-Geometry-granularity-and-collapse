@@ -1,19 +1,25 @@
 # Proof card R592 `orbital_slope`
 
-Written Sun Dec  6 16:43:05 PST 2026 by PRE-PROOF-GATE-W2 (the gate of `specs/PRE_PROOF_GATE.md`; the card stays with the proof: its pseudo code goes word for word into the theorem's docstring, and the proof follows its steps). Key ORBITAL-SLOPE; source B #52.
+Written Sun Dec  6 16:43:05 PST 2026 by PRE-PROOF-GATE-W2 (the gate of `specs/PRE_PROOF_GATE.md`; the card stays with the proof: its pseudo code goes word for word into the theorem's docstring, and the proof follows its steps). Key ORBITAL-SLOPE; source B #52. **Updated in place** by HOLD-DERIVE-A (Sun 6 Dec 2026; derivation `docs/attr-magnetism/derive/DERIVE-ORBITAL-SLOPE.md`, OS-0, OS-1); what changed is listed at the end.
 
-- **Name:** `orbital_slope`
-- **Root and file:** patterns root; the attr-magnetism module
+- **Name:** `orbital_slope` (OS-1)
+- **Root and file:** patterns root; the attr-magnetism module. Scratch, proved: `LEAN\patterns_codex2\hold_derive_a\OrbitalSlope.lean` (sha256 `224c4440b7af3b9168d8cad034c704f5b508d1d9bbaee1cbfc1e3bfd4e850195`; `lake env lean` exit 0, no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`)
 - **Inputs (hypotheses, labelled):**
-  - a charge circling in a uniform setting (every speed below C)
-  - GAP: the statement from the derivation
-- **Output (Lean-like):** the orbital slope at every speed (to be stated by T1)
-- **Anchor:** mathematics
+  - `C > 0`, `E* > 0` (the rest amount of energy, M_I = E*/C²; IP3, UNTRACED), `q` (q = κ_Q J_Q, DEFINITION), `W0` (every setting-independent entry: J_Q Ω and the binding; BIND, UNTRACED)
+  - `X O p B δ : Fin 3 → ℝ`: every place, every origin, every canonical momentum, every setting, every direction of change of the setting (three distance coordinates: the allowed specific case; the cross product)
+  - the uniform setting `J_Q a = (q/2) • (B ×₃ (X − O))` (UNIF, DEFINITION of the class) and IP3's kinetic entry: the amount of energy `H(B) = √(E*² + C² π·π) + W0`, `π = p − (q/2) • (B ×₃ (X − O))` (P7 and IP3, UNTRACED; the Legendre step: ACTION, IMPORT under the standing words, derivation section 4)
+  - `E = √(E*² + C² π·π)`, `V = (C²/E) • π` (definitions, carried as equations `hEdef`, `hVdef`)
+- **Output (Lean-like):** `HasDerivAt (fun t => √(E*² + C² π(B + tδ)·π(B + tδ)) + W0) (−(q/2) * (δ ⬝ᵥ ((X − O) ×₃ V))) 0 ∧ V ⬝ᵥ V < C² ∧ π = (E/C²) • V ∧ E * √(1 − V ⬝ᵥ V / C²) = E*`; so −∇_B H = (q/2)(X − O) × V = (q C²/(2E))(X − O) × π = (q/(2γ M_I)) L_O at every setting and every speed below C, with E = γE* = H − W0, the centre's own amount (rest and motion) as the laboratory reads it, without the setting-independent entries J_QΩ and U_b [Fix R592-1].
+- **Anchor:** mathematics; the claim carries P7, IP3 and BIND (UNTRACED), named.
 - **Pseudo code:**
-  1. GAP: the derivation at every speed
-  2. then: the circular motion's angular reading and the energy's derivative in the setting (algebra)
-- **Mathlib lemmas:** none named until stated
-- **Test case:** Possible: to be decided once stated. Worked: the low-speed limit returns g_L = 1 as an instance
-- **Gate verdict:** HOLD (POSSIBLE). Waits on: the derivation T1 at every speed (no statement on file)
-- **Claim carried:** attr-magnetism C3's orbital instance
-- **Changes:** first card (no earlier card on file for this row).
+  1. `π (B + t δ) = π − t w`, `w = (q/2) • (δ ×₃ (X − O))` (`crossProduct` is bilinear: `map_add`, `map_smul`).
+  2. `(π − t w)·(π − t w) = π·π − t (2 π·w) + t² (w·w)`; `HasDerivAt` of this polynomial at 0 (`hasDerivAt_id`, `hasDerivAt_pow`, `mul_const`, `const_sub`, `add`); times C², plus E*²; `HasDerivAt.sqrt` (the value at 0 is E² > 0).
+  3. `δ·((X − O) × π) = π·(δ × (X − O))` (`triple_product_permutation`, twice); `V = (C²/E) π`; `field_simp`.
+  4. `V·V = C⁴ π·π/E² < C²` (`div_lt_iff₀`, E² = E*² + C² π·π, `nlinarith`); `π = (E/C²) V` (`smul_smul`, `field_simp`); `1 − V·V/C² = E*²/E²`, `Real.sqrt_div'`, `Real.sqrt_sq`.
+- **Mathlib lemmas:** found: `crossProduct`, `triple_product_permutation`, `HasDerivAt.sqrt`, `hasDerivAt_id`, `hasDerivAt_pow`, `HasDerivAt.const_mul`, `HasDerivAt.const_add`, `HasDerivAt.add_const`, `Real.sqrt_pos`, `Real.sq_sqrt`, `Real.sqrt_sq`, `Real.sqrt_div'`, `div_lt_iff₀`. Gap: none.
+- **OS-0 (no card):** for every setting map a(X, B) and every kinetic entry h, −∂H/∂B_k = J_Q V·∂a/∂B_k: the derivative of a composition (`HasFDerivAt.comp`), ONE-LINE (G2); it carries settings that are not uniform and laboratories where the clock rates differ.
+- **Test case:** Possible: yes (proved in scratch). Worked: `orbital_slope_checks.py`: A1 to A7 exact (the gradient at every B; E = γE*; the factor 1 against E/C², 1/γ against E*/C²; the Legendre step for every V; the limit 1 as V → 0, which is the page's low-speed g_L = 1); B1 50 digits (2.0 × 10⁻⁵¹); B2 a closed orbit's mean moment the same for two origins.
+- **Gate verdict:** W2: HOLD (POSSIBLE), waiting on the derivation at every speed. Now: the statement at every speed is written and proved in scratch; check 6 has its card; check 7: **LIKELY**. For the next gate run. **re-gate: GO (CHECK-HOLD-A)** (`reviews/CHECK-HOLD-A.md` section 9: "All PASS; 7 LIKELY (proved in scratch, compiled again by me)"), with R592-1 in the output (applied by FIX-HOLD-A).
+- **Claim carried:** attr-magnetism C3's orbital case; the page's low-speed slope μ_L = (q/2M_I)L, g_L = 1 is its limit V → 0 and leaves as an approximation (G3).
+- **Changes (HOLD-DERIVE-A):** the GAP input replaced by the class (uniform setting, IP3's kinetic entry, every speed, every setting, every origin); the output written exactly; pseudo code from the scratch proof; chance POSSIBLE → LIKELY; the test's "the low-speed limit returns g_L = 1 as an instance" corrected: it is the limit of the exact factor, not an instance by substitution (at V = 0 exactly, L = 0 too).
+- **Changes (FIX-HOLD-A, Sun 6 Dec 2026 from 21:55 PST, by `date`):** CHECK-HOLD-A's R592-1 applied in its words in the output (the naming of E, which did not stand in the output before, added after "every speed below C"); the gate line marked "re-gate: GO (CHECK-HOLD-A)". The Lean statement is unchanged and was compiled again from the checker's text: `LEAN\patterns_codex2\fix_hold_a\FixR592.lean` (the checker's `check_hold_a\CheckOrbitalSlope.lean`, only the namespace and one header line changed), `lake env lean` from `LEAN\patterns`, 22:06:15 to 22:06:23 PST: exit 0, no `sorry`; `orbital_slope` on `propext`, `Classical.choice`, `Quot.sound` only. Copy before the fix: `R592_orbital_slope.before_fix.md`. Not changed (not named by the check): the Test case ("the factor 1 against E/C², 1/γ against E*/C²"), true with E = γE*.

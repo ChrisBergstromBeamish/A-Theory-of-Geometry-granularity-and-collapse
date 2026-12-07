@@ -23,9 +23,10 @@ def files_for(msg):
     out = []
     for root in (NEW, OLD):
         for name in os.listdir(root):
-            if re.match(r"msg_(\d+_)*%s(_|\.)" % msg, name) or re.match(r"msg_%s_" % msg, name) \
-                    or re.match(r"msg_\d+_%s_" % msg, name):
-                out.append(os.path.join(root, name))
+            if re.match(r"msg_%s_" % msg, name) or re.match(r"msg_\d+_%s_" % msg, name):
+                p = os.path.join(root, name)
+                if p not in out:
+                    out.append(p)
     return out
 
 
@@ -60,6 +61,8 @@ QUOTES = [
     ("325", "Let's add this."),
     ("325", "What does differ between observers in one frame is their own smallest transition"),
     ("325", "That is Granularity, not the scale."),
+    ("1489", "I suppose both are true. It is (a), but (b) is also true."),
+    ("1478", "It's not a step of B becaue B didn't do it, A did it."),
 ]
 
 ok_all = True

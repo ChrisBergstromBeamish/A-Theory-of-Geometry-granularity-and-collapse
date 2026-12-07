@@ -1,0 +1,28 @@
+V0 [EXACT] PASS: the four files DERIVE-STEP-EVERY-WAVE section 15 names have the SHA-256 it prints
+V1a [EXACT] PASS: |p1 e^{ia} + p2 e^{ib}|^2 = (p1 - p2)^2 + 2 p1 p2 (1 + cos(a - b)) for every real p1, p2, a, b (also compiled in Lean: two_mode_identity)
+V1b [EXACT] PASS: p1, p2 >= 0: the first term (p1 - p2)^2 and the second 2 p1 p2 (1 + cos) are each >= 0, so the overlap is 0 exactly when p1 = p2 > 0 and a - b = pi (mod 2 pi), and |overlap| >= |p1 - p2| at every step with any phases
+V1c [EXACT] PASS: the phase difference is the linear form with gradient (dw, -dk) on M3,1: onto R (zero set = parallel hyperplanes) exactly when the two four-wavevectors differ; empty when they are equal (|A| = 1)
+V2 [DIG60] PASS: Z1 with ARBITRARY phases (no FLAT-STEP): |A| >= 2s - 1 on 3000 random families, s > 1/2 on one phase; least slack 3.3756e-6 (the general proof is the triangle inequality; compiled for any measurable phases in Lean: atom_bound_any_phases)
+V3 [EXACT] PASS: a Gaussian law of frequencies N(m_w, s_w^2) puts the share erfc(m_w/(sqrt(2) s_w))/2 > 0 below zero: such a law is not a packet of the class (nonneg_omega), for every finite m_w and every s_w > 0
+V4 [EXACT] PASS: a 3D Gaussian law of wave vectors (spread s) at one frequency W puts the share erfc(u/sqrt 2) + sqrt(2/pi) u e^{-u^2/2} > 0 above |k| = W/C, u = W/(C s): CB-INSIDE fails, for every W, C, s
+V5a [EXACT/DIG40] PASS: Sn(u) = sqrt(pi/2) h(u), h(u) = u e^{-u^2/2} (exact); G(u) = e^{-u^2/2} int_0^u e^{v^2/2} dv (both solve y' = 1 - u y, y(0) = 0; exact); so Rc(u) = int_0^inf k e^{-k^2/2} cos(ku) dk = 1 - h(u) I(u), I(u) = int_0^u e^{v^2/2} dv (40 digits at five points: largest deviation 1.43e-41)
+V5b [DIG30] PASS: A(r, t) = sqrt(2/pi)/(2 i r) [Rc(a) - Rc(b) + i sqrt(pi/2)(h(b) - h(a))], a = t - r, b = t + r, against direct quadrature at six steps (largest deviation 4.13e-31)
+V5c [EXACT] PASS: on the curve h(a) = h(b) = H: Rc(a) - Rc(b) = H (I(b) - I(a)) (exact algebra on V5a), with H = h(b) > 0 (b = t + r > 0) and I strictly increasing, b > a: so Rc(a) - Rc(b) > 0 and A != 0 at every r > 0, every t (a proof, every spread s > 0 and every C > 0 by scaling); on the deriver's a-grid (steps of 1/200) the least gap is 0.0100082, and sqrt(2/pi) times it, 0.00798541, is the deriver's E12c value (its R carries the factor sqrt(2/pi)); display only
+V5d [EXACT/DIG30] PASS: r = 0: Re A(0, t) = (1 - t^2) e^{-t^2/2} (exact), zero only at t = +-1, where int_0^inf k^2 e^{-k^2/2} sin k dk = 1 (= -Rc'(1) = 0 * I(1) + 1; 30 digits: 1.0), so Im A(0, +-1) = -+ sqrt(2/pi) != 0: no zero at r = 0
+V6a [COR] PASS: the cell-winding detector finds zeros where they exist (two shells |k| = 1, 2, shares 1/2, w = sqrt(1 + k^2)): 11 winding cells on r in [0, 8], t in [0, 20]
+V6b [COR] PASS: the bell inside the boundary (isotropic Gaussian wave vectors, spread s, w = sqrt(W^2 + C^2 k^2), W > 0): no winding cell, so no zero found where |A| >= 1e-11 (double precision; not load bearing; not computed at full precision; 302 s):
+      m = W/(C s) = 0.03: r <= 410, t <= 400 (units 1/s, 1/(C s)), steps 0.4 x 0.4, 18563 nodes: winding cells 0, cells skipped (a corner with |A| < 1e-11) 73017 of 1025000
+      m = W/(C s) = 0.1: r <= 310, t <= 300 (units 1/s, 1/(C s)), steps 0.25 x 0.25, 13980 nodes: winding cells 0, cells skipped (a corner with |A| < 1e-11) 460429 of 1488000
+      m = W/(C s) = 0.3: r <= 160, t <= 150 (units 1/s, 1/(C s)), steps 0.2 x 0.2, 7104 nodes: winding cells 0, cells skipped (a corner with |A| < 1e-11) 229013 of 600000
+      m = W/(C s) = 0.5: r <= 110, t <= 100 (units 1/s, 1/(C s)), steps 0.2 x 0.2, 4812 nodes: winding cells 0, cells skipped (a corner with |A| < 1e-11) 111084 of 275000
+      m = W/(C s) = 1: r <= 65, t <= 60 (units 1/s, 1/(C s)), steps 0.1 x 0.1, 2864 nodes: winding cells 0, cells skipped (a corner with |A| < 1e-11) 155615 of 390000
+      m = W/(C s) = 2: r <= 45, t <= 40 (units 1/s, 1/(C s)), steps 0.1 x 0.1, 1948 nodes: winding cells 0, cells skipped (a corner with |A| < 1e-11) 77329 of 180000
+      m = W/(C s) = 5: r <= 35, t <= 30 (units 1/s, 1/(C s)), steps 0.05 x 0.1, 1489 nodes: winding cells 0, cells skipped (a corner with |A| < 1e-11) 110389 of 210000
+V7 [DIG60] PASS: Z3: 400 random finite laws (2 to 5 four-wavevectors, differences independent, every share <= 1/2): a step X with A(X) = 0 constructed every time (own grouping into at most three sides, never above 1/2; largest |A| 6.59e-59)
+V8 [DIG50] PASS: Z4: for p2 z^2 + p1 z + p0 on the 1/40 grid (861 share vectors), a root of modulus one by numerical roots at 50 digits exactly when p0 = p2 >= 1/4 or p1 = 1/2 (861 agree); 162 vectors with every share below 1/2 and no zero, e.g. (1/20, 19/40, 19/40)
+V9 [EXACT] PASS: Z5: 1 + e^{ix} + e^{iy} = 0 needs |1 + e^{ix}| = 1, so x in [2*pi/3, 4*pi/3] and e^{iy} = e^{-ix}: only {x, y} = {2pi/3, 4pi/3} mod 2pi; with frequencies 0, W, rho W a zero needs Wt and rho W t both in 2pi(Z +- 1/3), so rho is rational
+V10 [DIG60] PASS: Theorem K: 300 random share measures (0 to 6 atoms, largest <= 1/2, plus an atomless part): phases with zero sum constructed every time (largest |sum| 1.05e-61); a single atom above 1/2 has none (V2)
+V11 [EXACT] PASS: E9: |b1|^2 + |b2|^2 = Q and w1|b1|^2 + w2|b2|^2 = E fix both shares exactly when w1 != w2 (determinant w2 - w1): {q1: (E - Q*w2)/(w1 - w2), q2: (-E + Q*w1)/(w1 - w2)}
+V12 [EXACT] PASS: E10: k x - w t is the same number for every reader at the place, under the change of readings (L) with C (one axis shown; the transverse components are unchanged)
+TOTAL: 19 PASS, 0 FAIL
+exit 0

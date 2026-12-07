@@ -1,0 +1,26 @@
+# Proof card R585 `form_kept_iff`
+
+Written Sun 6 Dec 2026 (by `date`, about 22:50 PST) by DERIVE-FORM-KEPT (derivation `docs/attr-magnetism/derive/DERIVE-FORM-KEPT.md`, FK-0 and FK-1), in the form of `specs/PRE_PROOF_GATE.md` (the card stays with the proof: its pseudo code goes word for word into the theorem's docstring, and the proof follows its steps). It carries the new label of COMPAT-P in R585's a2 reading (`DERIVE-REST-AXES.md`; `reviews/CHECK-HOLD-A.md` R585-1). Not yet checked (T2 owed); not frozen.
+
+- **Name:** `form_kept_iff` (with its steps `form_rate_identity`, `form_rate_frame`, `kept_iff`, `eq_zero_of_congr_zero`, in the same file)
+- **Root and file:** patterns root; the attr-magnetism module, beside `rest_axes_transport` (it needs Mathlib only). Scratch: `LEAN\patterns_codex2\derive_form_kept\FormKept.lean` (sha256 `a13735cf92bca7883ecf9c71a3de8c15959388731ce0b33aa5105ddbe2a30851`), `lake env lean` from `LEAN\patterns`, Sun 6 Dec 2026 22:41:14 to 22:41:21 PST: exit 0, no `sorry`, no warning; axioms `propext`, `Classical.choice`, `Quot.sound` only. PROVED in scratch (the deriver's; the Lean writer builds).
+- **Inputs (hypotheses, labelled):** every finite index type `n` (every number of coordinates), all real `n × n` matrices
+  - `g g' Γ E E' M η : Matrix n n ℝ`: the form of the clocks and rulers at an event of a path, read in some observer's units, and its rate; a comparison; a frame and its rate; the frame's law; the form of own units (mathematics: no physics in the statement)
+  - `hM : E' + Γ * E = E * M` (the law DE = EM): DEFINITION of M
+  - `hrel : Eᵀ * g * E = η` (E is an observer's own frame at the event): the reading of FORM (DERIVED on row 50 (ii) on its premises: (L) AXIOM, S-I and A3-M UNTRACED, msg_609 HINT), carried as a hypothesis
+  - `hinv : IsUnit E.det`: mathematics (a frame)
+  - `hrate : E'ᵀ * g * E + Eᵀ * g' * E + Eᵀ * g * E' = 0` (the relations do not change along the path: E is an own frame at every event): FORM along the path, carried as a hypothesis; the derivative of τ ↦ E(τ)ᵀ g(τ) E(τ) is the left side by the derivative of a product (`hasDerivAt_bil`, RestAxes.lean, in components)
+- **Output (Lean-like):** `defect g g' Γ = 0 ↔ Mᵀ * η + η * M = 0`, with `defect g g' Γ := g' − Γᵀ * g − g * Γ`
+  - in words: the comparison keeps the form exactly when, relative to it, an observer's own frame changes by a change between observers
+  - instances by substitution (no proof of their own): M = 0, the comparison through the own units of any family (`own_frames_compatible`); Q = 0 gives the frames' relations kept (`compatible_keeps_frames`); Γ = 0, the comparison through one observer's units, has defect g′ (`direct_defect`)
+- **Anchor:** mathematics; the reading anchors at FORM, that is (L) (AXIOM of the core, msg_1007) with row 50 (ii) on its named premises.
+- **Pseudo code:**
+  1. `form_rate_identity`: E'ᵀgE + Eᵀg'E + EᵀgE' = (E' + ΓE)ᵀgE + Eᵀg(E' + ΓE) + Eᵀ(g' − Γᵀg − gΓ)E (unfold `defect`; `Matrix.transpose_add`, `Matrix.transpose_mul`, distributivity, `Matrix.mul_assoc`; `abel`).
+  2. `form_rate_frame`: rewrite with `hM`: = Mᵀ(EᵀgE) + (EᵀgE)M + EᵀQE (`Matrix.transpose_mul`, `Matrix.mul_assoc`).
+  3. `kept_iff`: with `hrel`, the rate is zero exactly when Mᵀη + ηM = −(EᵀQE) (`add_eq_zero_iff_eq_neg`).
+  4. `eq_zero_of_congr_zero`: EᵀQE = 0 and E invertible give Q = 0 (multiply by (Eᵀ)⁻¹ and E⁻¹: `Matrix.nonsing_inv_mul`, `Matrix.mul_nonsing_inv`, `Matrix.det_transpose`).
+  5. `form_kept_iff`: from `hrate` and step 3, Mᵀη + ηM = −(EᵀQE); ⇒: Q = 0 makes the right side 0; ⇐: the left side 0 gives EᵀQE = 0 (`neg_eq_zero`), then step 4.
+- **Mathlib lemmas:** found and used: `Matrix.transpose_add`, `Matrix.transpose_mul`, `Matrix.add_mul`, `Matrix.mul_add`, `Matrix.sub_mul`, `Matrix.mul_sub`, `Matrix.mul_assoc`, `Matrix.nonsing_inv_mul`, `Matrix.mul_nonsing_inv`, `Matrix.det_transpose`, `add_eq_zero_iff_eq_neg`, `neg_eq_zero`. Gap: none.
+- **Test case:** Possible: yes (done in scratch). Worked: `docs/attr-magnetism/derive/scripts/form_kept_checks.py` A1 (the identity, symbolic, n = 2, 3, 4), A2 and A2b (FK-1 and its converse, exact, n = 2 to 5), A3 (the compatible part), A8 (EᵀQE = 0 forces Q = 0), and Part B (one path: a skew generator relative to Γ = 0 in one observer's units breaks the relations by 0.403; the generator FK-0 gives keeps them to 10⁻¹³; rounded for display).
+- **Gate (proposed for the next run):** 1 PASS (mathematics; FORM enters only as `hrel`, `hrate`); 2 PASS (every n, every matrix); 3 PASS (claim: attr-magnetism C4 with the a2 clause, COMPAT-P's label; without it COMPAT-P stays UNTRACED); 4 PASS (searched: the catalog, `--kind lean_theorem --kind lean_definition`, and Part I's Lean: `compat` in BianchiGeneral.lean is about the Christoffel symbols of one metric; CHECK-HOLD-A's `bil_compat` assumes compatibility); 5 anchor named; 6 this card; 7 LIKELY (proved in scratch); 8 PASS (it is the general statement of which CHECK-HOLD-A's A2c, A2d and B3 are instances). Verdict: GO. G8: N = 1, S = 0, W = 0, T = 0.
+- **Claim carried:** attr-magnetism C4 (the axes that move with a packet; every k meets the frame relations), the a2 clause's comparison (COMPAT-P: DERIVED for every comparison through own units).
