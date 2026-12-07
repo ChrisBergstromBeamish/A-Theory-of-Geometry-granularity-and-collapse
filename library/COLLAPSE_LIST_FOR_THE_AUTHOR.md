@@ -1,26 +1,34 @@
 # The Collapse: every property on its ledger, for the author
 
-**20 questions are waiting for your word** (each one below can be read alone; you have not answered the list yet, so nothing in it is settled). **Wave 8, the last wave (bsm-pattern, bsm-new-particles, cosmology-list, gr-compared-our-definition, the housekeeping pages and the library): new questions 0, changed 7, each marked at its heading.** The Collapse's ledger holds 68 rows: 5 already just are (registry entries), 17 rows sit under the 20 questions (C08 and C11 among them, which also stand in their own groups: the registry clause and the derived odds; 6 of the questions are the candidates waves 3 and 4 gathered from the other two ledgers and the register, asked here with the Collapse's as the plan said), 3 are your words on file, as hints or a definition, 29 are not yet understood (a derivation or an observation is owed, not a word), and 16 are derived with a carrier.
+**13 questions are waiting for your word; 7 were answered on 6 December 2026** (questions 1, 2, 3, 4, 5, 7 and 13: msg_1452 to msg_1461), each marked ANSWERED at its heading with your words, word for word, and what it now rests on. The Collapse's ledger (version 7) holds 68 rows: NOT YET UNDERSTOOD 35, DERIVED 16, JUST IS candidate 8, JUST IS 5, HINT 2, OBSERVED 1, DEFINITION 1. Your answers made SEPARATE registry entry 2.5, anchored ROLLS-OCCUR on the 1925 experiments (now OBSERVED for energy and momentum per event), and sent three questions to derivations, each now checked (the odds after Granularity's removal; the readings a collapse keeps; no store negative); question 7 rests on your word with the sample calculation on the new page collapse-odds-paths. Questions 6, 12, 15 and 19 gained a sentence from those results, each marked at its heading.
 
-Written by WAVE-PASS-5 (13:45 PST), updated by WAVE-PASS-6 (14:24 PST), WAVE-PASS-7 (15:03 PST) and WAVE-PASS-8, Sun Dec  6 15:47:44 PST 2026 (by `date`), from `TR\library\LEDGER_COLLAPSE.json` (version 6, after wave 8), the other two ledgers and `TR\plan\OPEN_PROOFS_REGISTER.json`; the list as it stood after wave 7 is `COLLAPSE_LIST_FOR_THE_AUTHOR.before_wave8.md` (and `COLLAPSE_LEDGER_FOR_THE_AUTHOR.before_wave8.html` on the Desktop), after wave 6 `.before_wave7`. The plan's item 5 (`specs\FULL_SEQUENCE_PLAN.md`): the Collapse's ledger goes to you as one list. Each property says what is needed of the Collapse, never how it works: its workings stay out of scope (registry 2.1; msg_955). Nothing here is offered for you to impose; a registry entry is your decision. Each number of documents and register rows is the ledgers' own (by script); within each group the order is by documents plus register rows served, most first. Marks: 'new in wave 8' (a row that wave 8 added: C66, C67, C68), 'changed in wave 8' (a question whose text gained a wave 8 sentence or whose documents or register rows grew; a row widened by addition or serving more documents). Wave 8 adds no question; the group of your words now holds a definition too (C66, the largest own amount of a quantum, your word of 3 December 2026).
+*As the list read after wave 8:* **20 questions are waiting for your word** (each one below can be read alone; you have not answered the list yet, so nothing in it is settled). **Wave 8, the last wave (bsm-pattern, bsm-new-particles, cosmology-list, gr-compared-our-definition, the housekeeping pages and the library): new questions 0, changed 7, each marked at its heading.** The Collapse's ledger holds 68 rows: 5 already just are (registry entries), 17 rows sit under the 20 questions (C08 and C11 among them, which also stand in their own groups: the registry clause and the derived odds; 6 of the questions are the candidates waves 3 and 4 gathered from the other two ledgers and the register, asked here with the Collapse's as the plan said), 3 are your words on file, as hints or a definition, 29 are not yet understood (a derivation or an observation is owed, not a word), and 16 are derived with a carrier.
+
+Written by WAVE-PASS-5 (13:45 PST), updated by WAVE-PASS-6 (14:24 PST), WAVE-PASS-7 (15:03 PST) and WAVE-PASS-8, Sun Dec  6 15:47:44 PST 2026 (by `date`), from `TR\library\LEDGER_COLLAPSE.json` (version 6, after wave 8), the other two ledgers and `TR\plan\OPEN_PROOFS_REGISTER.json`; the list as it stood after wave 7 is `COLLAPSE_LIST_FOR_THE_AUTHOR.before_wave8.md` (and `COLLAPSE_LEDGER_FOR_THE_AUTHOR.before_wave8.html` on the Desktop), after wave 6 `.before_wave7`. The plan's item 5 (`specs\FULL_SEQUENCE_PLAN.md`): the Collapse's ledger goes to you as one list. Each property says what is needed of the Collapse, never how it works: its workings stay out of scope (registry 2.1; msg_955). Nothing here is offered for you to impose; a registry entry is your decision. Each number of documents and register rows is the ledgers' own (by script); within each group the order is by documents plus register rows served, most first. Marks: 'new in wave 8' (a row that wave 8 added: C66, C67, C68), 'changed in wave 8' (a question whose text gained a wave 8 sentence or whose documents or register rows grew; a row widened by addition or serving more documents). Wave 8 adds no question; the group of your words now holds a definition too (C66, the largest own amount of a quantum, your word of 3 December 2026). Updated after your answers by ANSWERS-PASS-1, Sun Dec  6 17:40:04 PST 2026 (by `date`), from the ledgers version 7 and the register after the answers; the list as it stood after wave 8 is `COLLAPSE_LIST_FOR_THE_AUTHOR.before_answers1.md` (and `COLLAPSE_LEDGER_FOR_THE_AUTHOR.before_answers1.html` on the Desktop).
 
 ## Start here: the five questions that serve the most
 
-The numbers after wave 8 reorder the five: 1. ChanceMerge: the chance of merged shares is the sum of their chances; 2. SEPARATE: the Collapse acts on each internal space separately; 3. Which reading a collapse keeps on each internal space (and, on flavour, which signed readings it changes); 4. ROLLS-OCCUR: a roll occurs at the wave that collapses; 5. NONNEG-BIND: no entry of a body is negative (after wave 7 they were: 1. ChanceMerge: the chance of merged shares is the sum of their chances; 2. SEPARATE: the Collapse acts on each internal space separately; 3. ROLLS-OCCUR: a roll occurs at the wave that collapses; 4. Which reading a collapse keeps on each internal space (and, on flavour, which signed readings it changes); 5. NONNEG-BIND: no entry of a body is negative). Which reading a collapse keeps on each internal space (and, on flavour, which signed readings it changes) is now 3 (was 4); ROLLS-OCCUR is now 4 (was 3). Which reading a collapse keeps on each internal space (and, on flavour, which signed readings it changes) and ROLLS-OCCUR tie at 27 documents plus register rows; the first stands ahead on more register rows (6 against 4), the tie-break the list has always used. The same five questions stand; only places 3 and 4 change, back to their order after wave 6. The list keeps one way of numbering for every question.
+You answered all five start-here questions on 6 December 2026, and questions 7 and 13 with them (msg_1452 to msg_1461); each is marked ANSWERED at its heading, with your words and what it now rests on, and none of the seven is asked again. Of the 13 questions still open, these five serve the most (documents plus register rows, by the ledgers version 7; on a tie, more register rows first, as the list has always ordered them). After wave 8 the five were: 1. ChanceMerge; 2. SEPARATE; 3. which reading a collapse keeps; 4. ROLLS-OCCUR; 5. NONNEG-BIND.
 
-1. **ChanceMerge: the chance of merged shares is the sum of their chances** (25 documents, 8 register rows, after wave 7: 23 documents, 8 register rows; question 1 below).
+1. **How a collapse groups its outcome into outgoing wholes** (12 documents, 4 register rows, after wave 8: 12 documents, 3 register rows; question 6 below).
 
-2. **SEPARATE: the Collapse acts on each internal space separately** (25 documents, 3 register rows, unchanged in wave 8; question 2 below).
+2. **ISO, SYM and CONN: the Collapse's pairing across separated bodies** (8 documents, 4 register rows, unchanged; question 8 below).
 
-3. **Which reading a collapse keeps on each internal space (and, on flavour, which signed readings it changes)** (21 documents, 6 register rows, after wave 7: 19 documents, 4 register rows; question 3 below).
+3. **The registration floor ε** (3 documents, 6 register rows, unchanged; question 9 below).
 
-4. **ROLLS-OCCUR: a roll occurs at the wave that collapses** (23 documents, 4 register rows, after wave 7: 22 documents, 4 register rows; question 4 below).
+4. **What the Collapse compares, and when it registers a change (A3's comparison, A4, A8)** (4 documents, 5 register rows, unchanged; question 10 below).
 
-5. **NONNEG-BIND: no entry of a body is negative** (13 documents, 4 register rows, after wave 7: 12 documents, 4 register rows; question 5 below).
+5. **ATTACH and PERSISTENCE: every incoming piece ends attached to the outcome** (3 documents, 4 register rows, unchanged; question 11 below).
 
-## 1. Questions: candidates for 'just is' (20)
+Tied with the fifth at 7: question 15 (Spectator identity); it stands sixth on fewer register rows (3 against 4).
 
-### Question 1. ChanceMerge: the chance of merged shares is the sum of their chances [changed in wave 8]
+The order of every open question, most served first: 1 (question 6, 16); 2 (question 8, 12); 3 (question 9, 9); 4 (question 10, 9); 5 (question 11, 7); 6 (question 15, 7); 7 (question 12, 6); 8 (question 14, 4); 9 (question 16, 3); 10 (question 17, 2); 11 (question 18, 2); 12 (question 19, 2); 13 (question 20, 2).
+
+## 1. Questions: candidates for 'just is' (20: 7 answered on 6 December 2026, 13 open)
+
+### Question 1. ChanceMerge: the chance of merged shares is the sum of their chances [changed in wave 8] [ANSWERED 6 December 2026]
+
+**ANSWERED (6 December 2026, msg_1452).** To entry 2.1 applied to every way of cutting a wave into parts, you wrote: "Yeah, I don't think we need to answer it. My but feeling here is that we should wait." And on the odds: "My gut feeling here is that this naturally follows from "An particle takes all possible paths". If 1/2 the paths are removed, then there's a 2x chance we'll see the particle in the remaining paths." **What it rests on now.** Derived along your route (DERIVE-PATHS-ODDS with its independent check; the new page collapse-odds-paths): your doubling holds for every removal of whole options, whatever size and phase each path carries, and Granularity's verdict removes whole options, so it holds for Granularity's filter; it is 2 exactly when the removed options held half the odds (central insight 74). Whether the paths are taken equally decides only the size of the factor when options are removed by their number. ChanceMerge itself, with the odds read as the shares themselves (h = id), waits on what you said to wait on: entry 2.1 on every cut, or a new untraced premise, FAMILY-RICH (every family of shares adding to one is the options of some event); ChanceCertain needs only one event that keeps exactly one occupied option (insight 75). Nothing more is asked here now.
 
 **Held on:** Collapse ledger C11 (a premise of its derived odds).
 
@@ -34,7 +42,9 @@ The numbers after wave 8 reorder the five: 1. ChanceMerge: the chance of merged 
 
 **The question.** Is this something that just is (a registry entry, like 2.1, the odds add to one), or should we look for its derivation from the Geometry, Granularity or the Collapse?
 
-### Question 2. SEPARATE: the Collapse acts on each internal space separately
+### Question 2. SEPARATE: the Collapse acts on each internal space separately [ANSWERED 6 December 2026]
+
+**ANSWERED (6 December 2026, msg_1454).** "It just is. We can say "It was to. Otherwise, life could not exist"." **What it rests on now.** Registry entry 2.5 (`THINGS_THAT_JUST_ARE.md` v0.8); your reason is kept as a hint. Every per-space test that used SEPARATE now rests on your entry. One thing it does not give: the spectator identity (question 15), which with entry 2.2 holds on a space exactly when the options passed there are its input alone (insight 80). Which split 'its own block' is read in, if the Geometry pairs spaces, is not yet understood (the registry's note).
 
 **Held on:** Collapse ledger C08 (its second clause).
 
@@ -48,7 +58,9 @@ The numbers after wave 8 reorder the five: 1. ChanceMerge: the chance of merged 
 
 **The question.** Is this something that just is (a registry entry, like 2.1, the odds add to one), or should we look for its derivation from the Geometry, Granularity or the Collapse?
 
-### Question 3. Which reading a collapse keeps on each internal space (and, on flavour, which signed readings it changes) [changed in wave 8]
+### Question 3. Which reading a collapse keeps on each internal space (and, on flavour, which signed readings it changes) [changed in wave 8] [ANSWERED 6 December 2026]
+
+**ANSWERED (6 December 2026, msg_1455): derive it, with your guiding principle as a hint.** You wrote: "I don't think one reading is enough. If there are three degrees of freedom, I think we need three reading (I think). We also collape the past and the future so we can encode velocity." And: "Our guiding principle here is that this part of the universe was designed very elegantly so that life can exist and have free will to make choices. We want to stay grounded in physics and math, but this is what the math seems to be telling us." **What it rests on now.** DERIVE-KEPT-READINGS with its independent check: on a space with D degrees of freedom the attribute is D whole readings, one per independent closed turn, and no fewer tell its standing waves apart (three on the spin space, one label on each one-dimensional space): your three readings, derived (insight 77). A collapse keeps the totals your axiom A3 lists, every reading on a spectator space, and free motion keeps 2D - 1 of the 2D numbers; an outcome that carries motion holds twice the readings of a moment, your past and future (insight 78). On flavour, A3's totals allow a neutral tag to turn exactly at zero charge and zero baryon number and forbid it for every charged whole and every neutral baryon, so the old alarm is now about which reading the tag is (insight 79). Nothing rests on life or choice: both requirements are met by what the mathematics gives. What it still waits on: each space's basis of turns (its selector: mathematics), the axiom read on every closed turn, the spectator identity (question 15), the tags' identification (an observation), which space carries lepton number and lepton flavour, ATTACH (question 11), no drive between collapses (question 19) and event numbers (question 12).
 
 **Held on:** Collapse ledger C20 with C41 (insight 24).
 
@@ -62,7 +74,9 @@ The numbers after wave 8 reorder the five: 1. ChanceMerge: the chance of merged 
 
 **The question.** Is this something that just is (a registry entry, like 2.1, the odds add to one), or should we look for its derivation from the Geometry, Granularity or the Collapse?
 
-### Question 4. ROLLS-OCCUR: a roll occurs at the wave that collapses [changed in wave 8]
+### Question 4. ROLLS-OCCUR: a roll occurs at the wave that collapses [changed in wave 8] [ANSWERED 6 December 2026]
+
+**ANSWERED (6 December 2026, msg_1457).** "agreed. anchor it on the 1925 experiments, read at source" **What it rests on now.** OBSERVED (`docs\object-collapse\sources\SOURCE-ROLLS-OCCUR.md`: eleven sources read at source, every printed digit; a first pass, not yet checked independently): in single Compton events energy and momentum are kept in that one event, at that event, to the experiments' resolution (within 1.5 x 10^-8 s for each of 89 events in 1950; the angle relation the kept totals fix); charge per event is observed as one channel's bound (the electron does not decay to a photon and a neutrino, mean lifetime above 6.6 x 10^28 years); the signed baryon number and lepton number per event are not tested by these sources (insight 82). Every row that rested on ROLLS-OCCUR as an untraced premise now rests on this anchor. Where the roll sits below the experiments' window, and that the collapse occurs, stay with registry 2.1.
 
 **Held on:** Collapse ledger C03; register row ROLLS-OCCUR.
 
@@ -76,7 +90,9 @@ The numbers after wave 8 reorder the five: 1. ChanceMerge: the chance of merged 
 
 **The question.** Is this something that just is (a registry entry, like 2.1, the odds add to one), or should we look for its derivation from the Geometry, Granularity or the Collapse?
 
-### Question 5. NONNEG-BIND: no entry of a body is negative [changed in wave 8]
+### Question 5. NONNEG-BIND: no entry of a body is negative [changed in wave 8] [ANSWERED 6 December 2026]
+
+**ANSWERED (6 December 2026, msg_1458): derive it, as suggested.** "Agreed. Let's do what you suggest." **What it rests on now.** DERIVE-NONNEG-STORES with its independent check: no entry of a body's stores is negative, exactly on the Forms (a store's energy is a sum of squares with a positive coefficient), every binding is a term between parts (a body alone has none), and the antiparticle reading that would flip the signs is excluded by the antiproton, positron, antineutron and pion comparisons (insight 81). So 'no store is negative' and 'every binding is negative' hold together; the photon's empty co-moving stores and a gluon's positive rest energy (one whole carrying a colour wave) follow wherever a whole's own cross-space terms vanish. What it still waits on: the sign of a whole's own term joining two spaces where the pairing has a cross block, the sign reading on a space carrying a very small share (the allocation), and each Form's selection. It is no longer a 'just is' candidate.
 
 **Held on:** Geometry ledger Y49 and register R505, beside Collapse C31 (asked with this list).
 
@@ -90,13 +106,15 @@ The numbers after wave 8 reorder the five: 1. ChanceMerge: the chance of merged 
 
 **The question.** Is this something that just is (a registry entry, like 2.1, the odds add to one), or should we look for its derivation from the Geometry, Granularity or the Collapse?
 
-### Question 6. How a collapse groups its outcome into outgoing wholes [changed in wave 8]
+### Question 6. How a collapse groups its outcome into outgoing wholes [changed in wave 8] [changed after your answers]
+
+**After your answers (6 December 2026).** The derivation for question 5 adds a use: the ownership of a whole's energy terms is unique once this division (which waves form one whole) is given, so register R442 OWNERSHIP now waits on it too.
 
 **Held on:** Collapse ledger C54; register OUTGOING-WHOLES.
 
 **What it says.** When a collapse leaves several pieces, each outgoing mode belongs to exactly one outgoing whole, and that whole's reading is the sum over its modes (DAUGHTER-PARTITION, COLLAPSE-FORM); and which waves leaving an event make their own trips.
 
-**What waits on it.** 12 documents (geometry-baryon-constraints, unit-electric-charge, pattern-charge, particle-muon, particle-tau, particle-tau-neutrino, particle-gluon, particle-w, particle-z, particle-higgs, bsm-pattern, bsm-new-particles) and 3 register rows (R661 OUTGOING-WHOLES, R053 TRIP-DOMAIN, R829 EXOTIC-LINE).
+**What waits on it.** 12 documents (geometry-baryon-constraints, unit-electric-charge, pattern-charge, particle-muon, particle-tau, particle-tau-neutrino, particle-gluon, particle-w, particle-z, particle-higgs, bsm-pattern, bsm-new-particles) and 4 register rows (R661 OUTGOING-WHOLES, R053 TRIP-DOMAIN, R829 EXOTIC-LINE, and after your answers R442 OWNERSHIP).
 
 **Why no derivation was found on file.** UNTRACED at collapse-decay; its trip part goes with TRIP-DOMAIN, which you said the science can tell us. It is asked beside ATTACH (below), which is about the incoming pieces.
 
@@ -104,7 +122,9 @@ The numbers after wave 8 reorder the five: 1. ChanceMerge: the chance of merged 
 
 **The question.** Is this something that just is (a registry entry, like 2.1, the odds add to one), or should we look for its derivation from the Geometry, Granularity or the Collapse?
 
-### Question 7. C2: every wave nonzero everywhere [changed in wave 8]
+### Question 7. C2: every wave nonzero everywhere [changed in wave 8] [ANSWERED 6 December 2026]
+
+**ANSWERED (6 December 2026, msg_1460 and msg_1461).** "yes, at least in the causal universe. There might be some points where it crosses zero, but that's just natural with a wave. So, yes, it's non zero everywhere in the causal universe.  This is what makes it so that there are no two truly independent events in the causal universe." And: "You can just do the calculation. You don't even need to derive anything." **What it rests on now.** Your word, in its scope: everywhere in the causal universe, crossing zero only at points. The sample calculation you asked for is on the new page collapse-odds-paths: W1, a free two-route packet on M3,1 computed exactly, is zero only on planes of one time slice (points of the x-t plane); W2, the worked example you approved by name, shows one collapse changing another particle's odds at once by 9.91108807792030 x 10^-52, tiny and not zero (insight 83). With your word, OCCUPY holds wherever an option is a region with interior (this pass's reading, a candidate); it now waits on what an option is as a place (register OPT-PLACE).
 
 **Held on:** Collapse ledger C26.
 
@@ -174,13 +194,15 @@ The numbers after wave 8 reorder the five: 1. ChanceMerge: the chance of merged 
 
 **The question.** Is this something that just is (a registry entry, like 2.1, the odds add to one), or should we look for its derivation from the Geometry, Granularity or the Collapse?
 
-### Question 12. Event numbers from the squared comparison
+### Question 12. Event numbers from the squared comparison [changed after your answers]
+
+**After your answers (6 December 2026).** The derivation for question 3 adds a use: where a fringe is observed at full visibility, the shares carried in flight are fixed too, on this premise (event numbers follow the share); register R608 NEUTRAL-TURN rests on it there.
 
 **Held on:** Collapse ledger C40.
 
 **What it says.** Registered event numbers follow the squared comparison |A_bs|² (space-flavour's MX-P03, MX-P04).
 
-**What waits on it.** 4 documents (space-flavour, pattern-flavour, particle-electron-neutrino, particle-muon-neutrino) and 1 register rows (R803 MX-SQUARED).
+**What waits on it.** 4 documents (space-flavour, pattern-flavour, particle-electron-neutrino, particle-muon-neutrino) and 2 register rows (R803 MX-SQUARED, and after your answers R608 NEUTRAL-TURN).
 
 **Why no derivation was found on file.** It would come through the Collapse's odds (the wave-function page), but that step is not written for these rows. Wave 6: the flavour pattern page lists it again, as a candidate for your word or as derivable through the wave-function page's C1 and C2 (the odds, ledger C11).
 
@@ -188,7 +210,9 @@ The numbers after wave 8 reorder the five: 1. ChanceMerge: the chance of merged 
 
 **The question.** Is this something that just is (a registry entry, like 2.1, the odds add to one), or should we look for its derivation from the Geometry, Granularity or the Collapse?
 
-### Question 13. CHANCE-LOCAL: the odds of an option read only what is at that option
+### Question 13. CHANCE-LOCAL: the odds of an option read only what is at that option [ANSWERED 6 December 2026]
+
+**ANSWERED (6 December 2026, msg_1452): derived along your route** (your words are under question 1). **What it rests on now.** Your doubling is exactly its filter clause, read with the odds as the shares themselves, and for Granularity's filter it follows from its per-event clause (insights 74, 75). What is left is the per-event clause: at every event the odds of an option are one function of its share of the summed amounts. By your word of 6 December (msg_1447: "It's a property of collapse, and we haven't audited collapse yet") it waits on the Collapse's audit. The share it reads is of the summed part, not of the paths one by one (the dark fringe).
 
 **Held on:** Collapse ledger C12; register R028.
 
@@ -216,13 +240,15 @@ The numbers after wave 8 reorder the five: 1. ChanceMerge: the chance of merged 
 
 **The question.** Is this something that just is (a registry entry, like 2.1, the odds add to one), or should we look for its derivation from the Geometry, Granularity or the Collapse?
 
-### Question 15. Spectator identity
+### Question 15. Spectator identity [changed after your answers]
+
+**After your answers (6 December 2026).** Registry 2.5 (SEPARATE, your answer to question 2) does not give it: a part that reads only its own block need not be the identity (a fixed phase is enough to break it). With registry 2.2 it holds on a space exactly when the options passed on that space are its input alone (insight 80). Three register rows now rest on it: R487 KEPT-READING (every reading kept on a spectator space), R831 OPL-0105 (flavour kept in a channel that leaves the flavour space a spectator) and R872 LEPTON-KEPT.
 
 **Held on:** Collapse ledger C21.
 
 **What it says.** A collapse that acts on other internal spaces leaves a space's wave unchanged (on flavour and on the gravitational coupling, A_F = 1, A_G = 1), and the only instantaneous continuation of a gravitational-coupling wave across a collapse has overlap one; the up quark's CE event leaves the up shares unchanged.
 
-**What waits on it.** 4 documents (space-flavour, space-gravitational-coupling, quark-up, pattern-charge-coupling) and 0 register rows (none yet).
+**What waits on it.** 4 documents (space-flavour, space-gravitational-coupling, quark-up, pattern-charge-coupling) and 3 register rows (after your answers: R487 KEPT-READING, R831 OPL-0105, R872 LEPTON-KEPT).
 
 **Why no derivation was found on file.** The library fixes it as COL G-2 and COL G-3 with no trace to the three objects; it may follow from SEPARATE (the question above). Wave 6: on the charge coupling it is derived on the selected Form (the uncoupled occupied receiver has overlap A_E = 1 on both signs, COL-39, with the Collapse's constant E-2 fixed), but that Form's premises EQP1 to EQP6 are UNTRACED, so the question stands for the Form and for the other spaces.
 
@@ -272,7 +298,9 @@ The numbers after wave 8 reorder the five: 1. ChanceMerge: the chance of merged 
 
 **The question.** Is this something that just is (a registry entry, like 2.1, the odds add to one), or should we look for its derivation from the Geometry, Granularity or the Collapse?
 
-### Question 19. No drive between collapses
+### Question 19. No drive between collapses [changed after your answers]
+
+**After your answers (6 December 2026).** The derivation for question 3 gives a constraint here, not a derivation: where a fringe is observed at full visibility, the collapses over the flight carry one state on every drawn history for the prepared input.
 
 **Held on:** Collapse ledger C04.
 
@@ -304,7 +332,7 @@ The numbers after wave 8 reorder the five: 1. ChanceMerge: the chance of merged 
 
 **C01 It occurs; how it works is out of scope.** [changed in wave 8: widened by addition] The Collapse occurs; which outcome is drawn, and how, is out of scope and never enters a page. Status: JUST IS (registry 2.1). Serves 36 documents and 0 register rows.
 
-**C08 No finer than an internal space; on each space separately.** The Collapse acts no finer than an internal space, and on each internal space separately (SEPARATE); results that use this depend on the basis of the spaces (A2's footnote). Status: JUST IS (registry 2.2, its second clause) for 'no finer'; JUST IS candidate or DERIVABLE for SEPARATE. Serves 25 documents and 3 register rows.
+**C08 No finer than an internal space; on each space separately.** The Collapse acts no finer than an internal space, and on each internal space separately (SEPARATE); results that use this depend on the basis of the spaces (A2's footnote). Status: JUST IS (registry 2.2, its second clause) for 'no finer'; JUST IS candidate or DERIVABLE for SEPARATE. Serves 25 documents and 3 register rows. [changed after your answers] Both clauses now just are: 'no finer' is registry 2.2 and SEPARATE registry 2.5 (your msg_1454, 6 December 2026).
 
 **C05 It acts at all times, on the whole history.** [changed in wave 8: more documents] The Collapse happens at all times and carries motion to the next frame; one event acts on the whole history of a whole, past, present and future, at one event time, with one common label selecting the outcome at every history time. Status: JUST IS (registry 2.3) with a DEFINITION on file. Serves 16 documents and 4 register rows.
 

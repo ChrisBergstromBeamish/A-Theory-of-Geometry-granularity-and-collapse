@@ -2,9 +2,9 @@
 
 Working files, not releases. Published documents link from the index (README). Each row: the document's specification (SPEC), its derivations with the state each one's own state line gives (UNCHECKED; CHECKED AND FIXED; DONE), and the checks on file.
 
-**In all:** 90 documents; 25 published; 90 with a SPEC; 33 derivations (10 checked and fixed, 6 unchecked, the rest done or other); 64 checks.
+**In all:** 90 documents; 25 published; 90 with a SPEC; 36 derivations (10 checked and fixed, 7 unchecked, the rest done or other); 66 checks.
 
-Made 6 December 2026, 17:15 PST, from the working files.
+Made 6 December 2026, 18:41 PST, from the working files.
 
 
 ## Part 0: Housekeeping, and how to read these documents
@@ -70,11 +70,11 @@ Made 6 December 2026, 17:15 PST, from the working files.
 
 | Document | Published | SPEC | Derivations | Checks |
 |---|---|---|---|---|
-| **The framework: which object owns what, and how they work together. To be written.** (`objects-framework`) |  | [SPEC](docs/objects-framework/SPEC.md) | [T](docs/objects-framework/derive/DERIVE-T.md) (unchecked) | 1 |
+| **The framework: which object owns what, and how they work together. To be written.** (`objects-framework`) |  | [SPEC](docs/objects-framework/SPEC.md) | [SHARED-TICK](docs/objects-framework/derive/DERIVE-SHARED-TICK.md) (unchecked); [T](docs/objects-framework/derive/DERIVE-T.md) (unchecked) | 2 |
 | **The complete Geometry. To be written.** (`object-geometry`) |  | [SPEC](docs/object-geometry/SPEC.md) |  | 1 |
-| **The complete Granularity. To be written.** (`object-granularity`) |  | [SPEC](docs/object-granularity/SPEC.md) | [GRAIN-PREMISE](docs/object-granularity/derive/DERIVE-GRAIN-PREMISE.md) (done); [ISPEED](docs/object-granularity/derive/DERIVE-ISPEED.md) (done); [OPT](docs/object-granularity/derive/DERIVE-OPT.md) (see file); [STEP-OBS](docs/object-granularity/derive/DERIVE-STEP-OBS.md) (unchecked); [TICK](docs/object-granularity/derive/DERIVE-TICK.md) (done) | 5 |
+| **The complete Granularity. To be written.** (`object-granularity`) |  | [SPEC](docs/object-granularity/SPEC.md) | [EPSILON-FLOOR](docs/object-granularity/derive/DERIVE-EPSILON-FLOOR.md) (done); [GRAIN-PREMISE](docs/object-granularity/derive/DERIVE-GRAIN-PREMISE.md) (done); [ISPEED](docs/object-granularity/derive/DERIVE-ISPEED.md) (done); [OPT](docs/object-granularity/derive/DERIVE-OPT.md) (see file); [STEP-OBS](docs/object-granularity/derive/DERIVE-STEP-OBS.md) (unchecked); [TICK](docs/object-granularity/derive/DERIVE-TICK.md) (done) | 5 |
 | **The complete Collapse. To be written.** (`object-collapse`) |  | [SPEC](docs/object-collapse/SPEC.md) | [C2-FDR](docs/object-collapse/derive/DERIVE-C2-FDR.md) (done); [C2](docs/object-collapse/derive/DERIVE-C2.md) (done); [KEPT-READINGS](docs/object-collapse/derive/DERIVE-KEPT-READINGS.md) (done) | 3 |
-| **Decay. The Collapse happens over every internal space, through the permissible outcomes t…** (`collapse-decay`) | yes | [SPEC](docs/collapse-decay/SPEC.md) |  | 1 |
+| **Decay. The Collapse happens over every internal space, through the permissible outcomes t…** (`collapse-decay`) | yes | [SPEC](docs/collapse-decay/SPEC.md) | [OUTGOING-WHOLES](docs/collapse-decay/derive/DERIVE-OUTGOING-WHOLES.md) (done) | 2 |
 | **Fusion. Fusion can happen during a collision, when the internal dimensions of two particl…** (`collapse-fusion`) |  | [SPEC](docs/collapse-fusion/SPEC.md) | [FUSION-A1](docs/collapse-fusion/derive/DERIVE-FUSION-A1.md) (done) | 2 |
 | **Velocity. Velocity is encoded when the Collapse happens over every space and time inside…** (`collapse-velocity`) |  | [SPEC](docs/collapse-velocity/SPEC.md) |  |  |
 | **The minimum collapse step in an accessible region. To be rebuilt in the new form. (An ear…** (`collapse-minimum-step`) | yes | [SPEC](docs/collapse-minimum-step/SPEC.md) | [GC](docs/collapse-minimum-step/derive/DERIVE-GC.md) (unchecked); [SHARE-M](docs/collapse-minimum-step/derive/DERIVE-SHARE-M.md) (done) | 2 |
