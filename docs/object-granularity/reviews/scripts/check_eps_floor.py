@@ -72,13 +72,13 @@ p0 = (1 + e) / 2
 p1 = (1 - e) / 2
 Aw = p0 + p1 * sp.exp(-sp.I * sp.pi * x / T)
 mod2 = sp.simplify(sp.expand_complex(Aw * sp.conjugate(Aw)))
-check("D2a weighted pair: |A(0,t)|^2 = p0^2 + p1^2 + 2 p0 p1 cos(pi t/T)",
+check("D2a unequal-share pair: |A(0,t)|^2 = p0^2 + p1^2 + 2 p0 p1 cos(pi t/T)",
       zero(mod2 - (p0 ** 2 + p1 ** 2 + 2 * p0 * p1 * sp.cos(sp.pi * x / T))))
-check("D2b weighted pair: |A(0,T)| = eta exactly (A(0,T) = p0 - p1 = eta)", zero(Aw.subs(x, T) - e))
-check("D2c weighted pair: |A(0,t)|^2 is decreasing on [0,T] (derivative = -2 p0 p1 (pi/T) sin(pi t/T) <= 0),"
+check("D2b unequal-share pair: |A(0,T)| = eta exactly (A(0,T) = p0 - p1 = eta)", zero(Aw.subs(x, T) - e))
+check("D2c unequal-share pair: |A(0,t)|^2 is decreasing on [0,T] (derivative = -2 p0 p1 (pi/T) sin(pi t/T) <= 0),"
       " so T is its least passing delay", zero(sp.diff(mod2, x) + 2 * p0 * p1 * (sp.pi / T) * sp.sin(sp.pi * x / T)))
 E_w = hb * p1 * sp.pi / T
-check("D2d weighted pair: Q = hbar, E = (pi/2)(1-eta) hbar/T", zero(E_w - sp.pi * (1 - e) * hb / (2 * T)))
+check("D2d unequal-share pair: Q = hbar, E = (pi/2)(1-eta) hbar/T", zero(E_w - sp.pi * (1 - e) * hb / (2 * T)))
 # D3 (pi/2)(1-eta) <= arccos(eta) on [0,1]: arccos is concave on [0,1] (second derivative -eta/(1-eta^2)^(3/2) <= 0),
 # and (pi/2)(1-eta) is its chord from (0, pi/2) to (1, 0).
 check("D3a arccos'' = -eta/(1-eta^2)^(3/2)", zero(sp.diff(sp.acos(e), e, 2) + e / (1 - e ** 2) ** sp.Rational(3, 2)))

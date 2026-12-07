@@ -2,7 +2,7 @@
 
 **State:** DONE. Sunday 6 December 2026, 18:18 PST (by `date`). Written by the agent CHECK-SOURCE-EXCHANGE-SIGN, which did not write the reading. Checked: `SOURCE-EXCHANGE-SIGN.md` and `SOURCE-EXCHANGE-SIGN.json` beside it. The author's word it serves (msg_1467): "I really feel like we just need to see, and accept what the observations are. These observations are anchors, and constraints on the physics and math." This file is the only file written outside the check's own download folders; no other file edited. No sub-agents.
 
-**How each source was opened.** Every source was fetched again by this check into its own folder under `sources/downloads_check/` (untrusted; nothing there was run). Quotations were checked on the text layer and, where glyphs matter, on pages rendered with the Windows built-in PDF renderer (scratchpad scripts `render_pdf.ps1`, `crop.ps1`; text by `pdftotext`; context by `ctx.py`). Bibliographic data were checked at Crossref for all seven DOIs.
+**How each source was opened.** Every source was fetched again by this check into its own folder under `sources/fetched_check/` (untrusted; nothing there was run). Quotations were checked on the text layer and, where glyphs matter, on pages rendered with the Windows built-in PDF renderer (scratchpad scripts `render_pdf.ps1`, `crop.ps1`; text by `pdftotext`; context by `ctx.py`). Bibliographic data were checked at Crossref for all seven DOIs.
 
 | # | Source | Opened here | Same bytes as the reading's copy |
 |---|---|---|---|
@@ -140,5 +140,5 @@ What stands as the reading states it: EX-P11's detector part is IMPORT, one mode
 ## 6. Files
 
 - This file.
-- Downloads of this check (untrusted, never run): `sources/downloads_check/hom1987/hom1987_painterlab.pdf`; `liang2010/0907.3887v1.pdf`; `lopes2015/1501.03065v2.pdf`; `kaufman2014/1312.7182v2.pdf`; `bocquillon2013/1301.7093v1.pdf`; `preiss2019/1811.12939v2.pdf`; `liu1998/liu1998_landing.html`.
+- Downloads of this check (untrusted, never run): `sources/fetched_check/hom1987/hom1987_painterlab.pdf`; `liang2010/0907.3887v1.pdf`; `lopes2015/1501.03065v2.pdf`; `kaufman2014/1312.7182v2.pdf`; `bocquillon2013/1301.7093v1.pdf`; `preiss2019/1811.12939v2.pdf`; `liu1998/liu1998_landing.html`.
 - Scratchpad (not durable): `check_arith.py`, `ctx.py`, `render_pdf.ps1`, `crop.ps1`, rendered pages under `render/`, text layers under `txt/`.

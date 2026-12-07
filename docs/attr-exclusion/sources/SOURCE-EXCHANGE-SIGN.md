@@ -1,6 +1,6 @@
 # SOURCE-EXCHANGE-SIGN · the exchange sign, read at the source of its observations
 
-**State:** DONE. Sunday 6 December 2026, 17:59 PST (by `date`). Written by the agent SOURCE-EXCHANGE-SIGN on the author's msg_1467, word for word: "I really feel like we just need to see, and accept what the observations are. These observations are anchors, and constraints on the physics and math." Report only: no page, SPEC, register or Lean file edited; this file and `SOURCE-EXCHANGE-SIGN.json` beside it are the only files written, with the downloaded sources, each in its own folder under `sources/downloads/`. No sub-agents. Rules 7 to 14 of `PHYSICS_RULES.md` read first.
+**State:** DONE. Sunday 6 December 2026, 17:59 PST (by `date`). Written by the agent SOURCE-EXCHANGE-SIGN on the author's msg_1467, word for word: "I really feel like we just need to see, and accept what the observations are. These observations are anchors, and constraints on the physics and math." Report only: no page, SPEC, register or Lean file edited; this file and `SOURCE-EXCHANGE-SIGN.json` beside it are the only files written, with the downloaded sources, each in its own folder under `sources/fetched/`. No sub-agents. Rules 7 to 14 of `PHYSICS_RULES.md` read first.
 
 **The premise in the page's own words** (`attr-exclusion.html`, 3.9): "every reading that meets EX-P11 (UNTRACED: the balanced mixer (L ± R)/√2 and an unresolved quadratic detector, read(η) = ‖(c·(−c)) a⊗b + η c·c b⊗a‖², c = 1/√2)". Claim box C9: "p<sub>LR</sub> = (1 − η|⟨a, b⟩|²)/2, η = ±1; at |⟨a, b⟩| = 1 the share is 1 for η = −1 and 0 for η = +1". The general form the author approved (msg_1465; `reviews/GENERAL-FORMS-R545-R549.md`, R549), for every lossless two-port mixer with share T:
 
@@ -22,7 +22,7 @@ Below, every observation is labelled OBSERVED with its source; the reduction eac
 | S6 | Liu, Odom, Yamamoto and Tarucha, Nature 391 (1998) 263 | **no** (publisher's abstract only; full text not reached) | electrons | not read | "suppression in electron current noise after collision" (abstract) | noise falls (abstract words only; no number read) |
 | S7 | Preiss et al., PRL 122 (2019) 143602 | **yes** (arXiv:1811.12939v2, the authors' full text) | lithium-6 atoms | **no two-port mixer** (free expansion; momentum correlations) | pair correlation against relative momentum | [Fix 15] oscillations consistent with a minimum at d = 0, from a cosine fitted away from d = 0 (contrast 79(2)%); the points at d ≈ 0 are not observable in this detector |
 
-**Reading notes (rule 11 and quotation).** S1 is a scan: every quotation and number of S1 was read from the rendered page images. The arXiv text layers of S2 to S5 and S7 drop some glyphs (π, τ, µ, ±, ≈, ≡, √, ⟩); the lines of S4 and S5 quoted below and the S7 figure caption were checked on rendered pages; a glyph restored from context without a rendered check is marked [r]. Digits are intact in every text layer. The published versions of S2 to S5 and S7 were not compared with the arXiv versions (the publishers' pages refused the fetch); where they differ, the published digits govern. Paths: `sources/downloads/<folder>/`, listed in section 13.
+**Reading notes (rule 11 and quotation).** S1 is a scan: every quotation and number of S1 was read from the rendered page images. The arXiv text layers of S2 to S5 and S7 drop some glyphs (π, τ, µ, ±, ≈, ≡, √, ⟩); the lines of S4 and S5 quoted below and the S7 figure caption were checked on rendered pages; a glyph restored from context without a rendered check is marked [r]. Digits are intact in every text layer. The published versions of S2 to S5 and S7 were not compared with the arXiv versions (the publishers' pages refused the fetch); where they differ, the published digits govern. Paths: `sources/fetched/<folder>/`, listed in section 13.
 
 ---
 
@@ -267,7 +267,7 @@ How the bounds are made (DERIVED, not load bearing): the fractional fall at a tw
 ## 13. Files
 
 - This file; `SOURCE-EXCHANGE-SIGN.json` beside it (one object per source).
-- Downloads (untrusted, each in its own folder, never run): `sources/downloads/hom1987/hom1987.pdf`; `sources/downloads/arxiv0907.3887/arXiv_0907.3887.pdf`; `sources/downloads/lopes2015/arXiv_1501.03065.pdf`; `sources/downloads/kaufman2014/arXiv_1312.7182.pdf`; `sources/downloads/bocquillon2013/arXiv_1301.7093.pdf`; `sources/downloads/liu1998/liu1998_landing.html`; `sources/downloads/preiss2019/arXiv_1811.12939.pdf`.
+- Downloads (untrusted, each in its own folder, never run): `sources/fetched/hom1987/hom1987.pdf`; `sources/fetched/arxiv0907.3887/arXiv_0907.3887.pdf`; `sources/fetched/lopes2015/arXiv_1501.03065.pdf`; `sources/fetched/kaufman2014/arXiv_1312.7182.pdf`; `sources/fetched/bocquillon2013/arXiv_1301.7093.pdf`; `sources/fetched/liu1998/liu1998_landing.html`; `sources/fetched/preiss2019/arXiv_1811.12939.pdf`.
 
 ---
 

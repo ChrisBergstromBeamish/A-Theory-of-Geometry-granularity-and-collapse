@@ -10,6 +10,7 @@ Written 6 December 2026, 18:14 PST onward (by `date`), by DERIVE-OUTGOING-WHOLES
   2. `∀ p q, ¬ r p q → apart p q` (different classes are apart);
   3. `∀ {D} (owner : P → D), (∀ p q, owner p ≠ owner q → apart p q) → ∀ p q, r p q → owner p = owner q` (every grouping whose groups are pairwise apart is a union of classes);
   4. `(∃ p q, ¬ r p q) ↔ ∃ Q : Finset P, Q.Nonempty ∧ Qᶜ.Nonempty ∧ ∀ p ∈ Q, ∀ q ∉ Q, apart p q` (two or more outgoing wholes exactly when some nonempty proper set is apart from the rest).
+  - [Fix 1] (iii′) A partition has its blocks pairwise apart exactly when it is a coarsening of the classes (Bell(k_o) of them). (iv′) The sets Q apart from the rest are exactly the nonempty proper unions of classes (2^{k_o} − 2 of them). (CHECK-OUTGOING-WHOLES K1.3+, K1.4+; no new Lean proof needed beyond OW-1's own steps.)
 - **Anchor:** mathematics. Its reading as the outgoing wholes of a collapse rests on P13 OUTGOING-WHOLES-DEF (DEFINITION; the author's "far enough away", msg_1470, HINT). With it, D-6 (`decay_totals_of_conservation`, on A3 with ROLLS-OCCUR at the parent's wave, OBSERVED for energy and momentum) gives the sum over the wholes with `owner := Quotient.mk (EqvGen.setoid _)`: card OW-2, ONE-LINE.
 - **Pseudo code:**
   1. include: `EqvGen.is_equivalence` gives (1).
