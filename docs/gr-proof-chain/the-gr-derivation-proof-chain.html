@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The GR Derivation Proof chain</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #1f2328; --muted: #5b6470; --rule: #d9d6cf;
+    --card: #ffffff; --accent: #1d5c8f; --pending: #8a6d1f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15181c; --fg: #e6e3dc; --muted: #a3aab3; --rule: #343a42;
+      --card: #1c2026; --accent: #7fb6e6; --pending: #d9b65c;
+    }
+  }
+  html { background: var(--bg); }
+  body {
+    margin: 0 auto; max-width: 46rem; padding: 2.5rem 1.25rem 4rem;
+    color: var(--fg); background: var(--bg);
+    font: 17px/1.6 Georgia, "Times New Roman", serif;
+  }
+  h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 .4rem; }
+  h2 { font-size: 1.35rem; margin: 2.4rem 0 .6rem; padding-bottom: .3rem; border-bottom: 1px solid var(--rule); }
+  .sub { color: var(--muted); margin: 0 0 1.8rem; }
+  .draft { font: 13px/1.4 system-ui, sans-serif; color: var(--pending); border: 1px solid var(--pending);
+           border-radius: 6px; padding: .5rem .75rem; margin-bottom: 1.8rem; }
+  .tocome { font: 14px/1.5 system-ui, sans-serif; color: var(--pending); font-style: italic; }
+  li { margin: .4rem 0; }
+  code { font: 14px/1.4 Consolas, monospace; }
+  h3 { font-size: 1.1rem; margin: 1.8rem 0 .4rem; }
+  pre { background: var(--card); border: 1px solid var(--rule); border-radius: 6px;
+        padding: .75rem 1rem; overflow-x: auto; }
+  pre code { font: 13px/1.45 Consolas, monospace; }
+  .eq { text-align: center; margin: .7rem 0; }
+  blockquote.page { margin: .6rem 0 .9rem; padding: .2rem .9rem; border-left: 3px solid var(--accent); }
+  blockquote.page p { margin: .4rem 0; }
+  .lean { font: 14px/1.5 system-ui, sans-serif; color: var(--muted); margin: .3rem 0; }
+  table.ratios { border-collapse: collapse; margin: .9rem 0; width: 100%; }
+  table.ratios th, table.ratios td { border-bottom: 1px solid var(--rule); padding: .35rem .5rem; text-align: left; vertical-align: top; }
+  table.ratios th { font: 14px/1.4 system-ui, sans-serif; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<p class="draft">Stub, 9 December 2026: the proof chain of the general-relativity derivation. Each section says what is still to be written. Rebuilt the same day around the one integral and its four consequences (the author's “yes”, msg_1817); the earlier chain is kept at the end of the page.</p>
+
+<h1>The GR Derivation Proof chain</h1>
+<p class="sub">One integral, the integral of <b>f</b> · d<b>r</b> between two places, and its four consequences: Curvature, Mass, Scale and Clocks, each with its Lean proof.</p>
+
+<h2 id="one-integral">The one integral and its four consequences</h2>
+<p class="sub">Checked by Lean on 9 December 2026: no errors, no <code>sorry</code>, and only Lean's three standard axioms (propext, Classical.choice, Quot.sound). Mathlib only; nothing from the older library. The file: <code>GR-Dec 3\proof_chain\<a href="OneIntegral.lean">OneIntegral.lean</a></code>, namespace <code>OneIntegral</code>, with Lean's output beside it in <code>OneIntegral_lean_check_2026-12-09.txt</code>.</p>
+
+<p>The quoted sentences are the section “From the Work Integral to Curved Space” of the page “Requirements of a Theory of General Relativity”, word for word; together they are its four paragraphs in full. P is the place whose clock runs slower, <i>W</i> = ∫<sub>P</sub><sup>Q</sup> <b>f</b> · d<b>r</b> along any path, and Γ(P, Q) = <i>f</i><sub>Q</sub>/<i>f</i><sub>P</sub> is the factor between the two places (BRIDGE_PROOF writes the same number with P and Q named the other way round).</p>
+
+<table class="ratios">
+<tr><th>Consequence</th><th>Ratio</th><th>Lean</th></tr>
+<tr><td>Curvature</td><td><i>f</i><sub>Q</sub>/<i>f</i><sub>P</sub></td><td><code>clock_rate_between_two_places</code>, <code>clock_rate_from_work_integral</code></td></tr>
+<tr><td>Mass</td><td><i>m</i><sub>P</sub>/<i>m</i><sub>Q</sub></td><td><code>amount_ratio</code></td></tr>
+<tr><td>Scale</td><td>γ<sub>P</sub>; and ℓ<sub>P</sub>/ℓ along the fall</td><td><code>fall_energy_factor</code>, <code>carrier_reads_rulers</code></td></tr>
+<tr><td>Clocks</td><td>dτ<sub>Q</sub>/dτ<sub>P</sub></td><td><code>clock_ratio</code></td></tr>
+</table>
+<p class="eq">Each ratio = 1 + <i>z</i> = exp(<i>W</i>/<i>C</i>²): all four at once in <code>four_ratios_one_number</code>.</p>
+
+<h3>Step 0. The one integral</h3>
+<p class="eq"><i>C</i>² ∇ ln <i>f</i> = <b>f</b> &nbsp;⟹&nbsp; ln(<i>f</i><sub>Q</sub>/<i>f</i><sub>P</sub>) = (1/<i>C</i>²) ∫<sub>P</sub><sup>Q</sup> <b>f</b> · d<b>r</b>, the same along every path; 1 + <i>z</i> = <i>f</i><sub>Q</sub>/<i>f</i><sub>P</sub>.</p>
+<p class="eq">For a chain of places P<sub>0</sub>, P<sub>1</sub>, …, P<sub>N</sub>: Γ(P<sub>0</sub>, P<sub>N</sub>) = Γ(P<sub>0</sub>, P<sub>1</sub>) · Γ(P<sub>1</sub>, P<sub>2</sub>) ⋯ Γ(P<sub>N−1</sub>, P<sub>N</sub>).</p>
+<blockquote class="page">
+<p>Here <b>f</b> is the force per unit amount that holds a body still, taken step by step where each step is, and <i>f</i> is the clock rate. The clock step, <i>C</i>² ∇ ln <i>f</i> = <b>f</b>, follows from the conservation laws. Integrating it between any two places P and Q, P the one whose clock runs slower, gives ln(<i>f</i><sub>Q</sub>/<i>f</i><sub>P</sub>) = (1/<i>C</i>²) ∫<sub>P</sub><sup>Q</sup> <b>f</b> · d<b>r</b>, the same along every path, because the left side depends only on the two ends. Light climbing from P to Q is redshifted by 1 + <i>z</i> = <i>f</i><sub>Q</sub>/<i>f</i><sub>P</sub>, the one number the next three paragraphs use.</p>
+</blockquote>
+<p><b>Proof.</b> A probe of rest amount μ has the entry μ<i>C</i>²<i>f</i> in A's units (A3.2). Along any path that entry changes by exactly the work the observer there reads, converted by <i>f</i> (A3.1): d(μ<i>C</i>²<i>f</i>) = <i>f</i> μ <b>f</b> · d<b>r</b>. Dividing by μ<i>C</i>²<i>f</i> gives the clock step, d ln <i>f</i> = (1/<i>C</i>²) <b>f</b> · d<b>r</b>. Adding the steps from P to Q gives ln <i>f</i><sub>Q</sub> − ln <i>f</i><sub>P</sub> = (1/<i>C</i>²) ∫<sub>P</sub><sup>Q</sup> <b>f</b> · d<b>r</b>. The left side depends only on the two ends, so every path gives the same value. For a chain of places, the factors of the links multiply to the factor between the ends, every place in between drops out, and the integrals of the links add: the transitive argument, for every N.</p>
+<p class="lean"><b>Lean:</b> <code>clock_rate_between_two_places</code> (copied from Part 1 with the same statement and proof) and <code>factors_multiply</code>. Axioms: propext, Classical.choice, Quot.sound.<br><b>Given:</b> A3.1 and A3.2, the probe's balance (DEFINITION, axioms); <i>f</i> &gt; 0 (DEFINITION, A1). For the chain, each link's factor is this step on that link (DERIVED).</p>
+
+<h3>Step 1. Curvature</h3>
+<p class="eq"><i>f</i>(<i>r</i>) = exp(−(1/<i>C</i>²) ∫<sub><i>r</i></sub><sup>∞</sup> <b>f</b> · d<b>r</b>); &nbsp; between any two places, Γ(P, Q) = exp(<i>W</i>/<i>C</i>²).</p>
+<blockquote class="page">
+<p><b>Curvature:</b> The curvature between two places is the integral of <b>f</b> · d<b>r</b>. This means the curvature as a function of <i>r</i> in any place is just <i>f</i>(<i>r</i>).</p>
+<p>With Q at infinite distance, where the clock rate is 1: <i>f</i>(<i>r</i>) = exp(−(1/<i>C</i>²) ∫<sub><i>r</i></sub><sup>∞</sup> <b>f</b> · d<b>r</b>).</p>
+</blockquote>
+<p><b>Proof.</b> Step 0 with Q at infinite distance, where the clock rate is 1 (A's units): ln(1/<i>f</i>(<i>r</i>)) = (1/<i>C</i>²) ∫<sub><i>r</i></sub><sup>∞</sup> <b>f</b> · d<b>r</b>. In the author's meaning the curvature between two places is the factor Γ(P, Q) = exp(<i>W</i>/<i>C</i>²) of step 0, and the curvature as a function of <i>r</i> in any place is <i>f</i>(<i>r</i>). The one integral proves both at every place of every arrangement of N bodies, at every moment, moving parts included, along every path. The components of the curvature on M3,1 that contain the time direction follow from <i>f</i> along every path: along every straightest path <i>x</i>(<i>s</i>) of the rulers from P, the ratio <i>f</i>(<i>x</i>(<i>s</i>))/<i>f</i><sub>P</sub> has the second derivative R(e<sub>0</sub>, <i>x</i>′, e<sub>0</sub>, <i>x</i>′) · <i>f</i>(<i>x</i>(<i>s</i>))/<i>f</i><sub>P</sub> (BRIDGE_PROOF, statement (xi), derived in its Part G; it is not part of <code><a href="OneIntegral.lean">OneIntegral.lean</a></code>).</p>
+<p class="lean"><b>Lean:</b> <code>clock_rate_from_work_integral</code> (copied from Part 1 with the same statement and proof), the clock rate at every place; <code>clock_rate_between_two_places</code>, the factor between two places. Axioms: propext, Classical.choice, Quot.sound.<br><b>Given:</b> A3.1 and A3.2 (DEFINITION, axioms); <i>f</i> &gt; 0 (DEFINITION, A1); <i>f</i> → 1 at infinite distance (DEFINITION, A's units); the integral converges (mathematics).</p>
+
+<h3>Step 2. Mass</h3>
+<p class="eq"><i>f</i> · <i>m</i> = 𝓜 at every place &nbsp;⟹&nbsp; <i>m</i><sub>P</sub>/<i>m</i><sub>Q</sub> = <i>f</i><sub>Q</sub>/<i>f</i><sub>P</sub> = 1 + <i>z</i>.</p>
+<blockquote class="page">
+<p><b>Mass:</b> Where clocks run slower, each observer's law of gravity holds a larger amount, by exactly the redshift factor: <i>m</i><sub>P</sub>/<i>m</i><sub>Q</sub> = 1 + <i>z</i>. Proof: the conservation laws (A3, item 3) give <i>f</i> · <i>m</i> = 𝓜 at every place, with the same 𝓜 everywhere, so <i>m</i><sub>P</sub>/<i>m</i><sub>Q</sub> = <i>f</i><sub>Q</sub>/<i>f</i><sub>P</sub> = 1 + <i>z</i>.</p>
+</blockquote>
+<p><b>Proof.</b> A3, item 3 gives <i>m</i> = 𝓜/<i>f</i> at each place, with the same 𝓜 everywhere. So <i>m</i><sub>P</sub>/<i>m</i><sub>Q</sub> = (𝓜/<i>f</i><sub>P</sub>)/(𝓜/<i>f</i><sub>Q</sub>) = <i>f</i><sub>Q</sub>/<i>f</i><sub>P</sub>, which step 0 gives as exp(<i>W</i>/<i>C</i>²) = 1 + <i>z</i>; at any two places and at every moment.</p>
+<p class="lean"><b>Lean:</b> <code>amount_ratio</code>. Axioms: propext, Classical.choice, Quot.sound.<br><b>Given:</b> A3, item 3, at P and at Q (DEFINITION, axiom); <i>f</i> &gt; 0 (DEFINITION, A1).</p>
+
+<h3>Step 3. Scale</h3>
+<p class="eq">γ · <i>f</i> unchanged on the way, γ<sub>Q</sub> = 1 &nbsp;⟹&nbsp; γ<sub>P</sub> = <i>f</i><sub>Q</sub>/<i>f</i><sub>P</sub> = 1 + <i>z</i>.</p>
+<p class="eq">⟪V, V⟫ = <i>C</i>²(1 − 1/γ²), &nbsp;σ(u, w) = ⟪u, w⟫ − ⟪V, u⟫⟪V, w⟫/<i>C</i>² &nbsp;⟹&nbsp; σ(V, V) = ⟪V, V⟫/γ², and σ(u, ·) = ⟪u, ·⟫ for every u with ⟪V, u⟫ = 0.</p>
+<blockquote class="page">
+<p><b>Scale:</b> An observer let go at rest at Q and falling freely to P brings Q's scale with it: a step along its fall that P's own rulers read as ℓ<sub>P</sub>, its rulers read as ℓ<sub>P</sub>/(1 + <i>z</i>), and across its fall the two read the same. Proof: its energy in the units of the observer at infinite distance, γ · <i>f</i> times its own, does not change on the way; it starts at rest at Q with γ = 1, so at P, γ · <i>f</i><sub>P</sub> = <i>f</i><sub>Q</sub>, that is γ = 1 + <i>z</i>. Special relativity at P then gives its reading of P's rulers the factor 1/γ along the motion and none across it.</p>
+</blockquote>
+<p><b>Proof.</b> (a) γ · <i>f</i>, the observer's energy in A's units per unit of its own, does not change on the way (DERIVED: BRIDGE_PROOF D1, from A3.1 and A3.2). It is let go at rest at Q, so γ = 1 there, γ<sub>P</sub> <i>f</i><sub>P</sub> = <i>f</i><sub>Q</sub>, and γ<sub>P</sub> = <i>f</i><sub>Q</sub>/<i>f</i><sub>P</sub> = 1 + <i>z</i>. (b) Special relativity at P (IMPORT: special relativity at a place) gives the observer's velocity V on P's instruments ⟪V, V⟫ = <i>C</i>²(1 − 1/γ²), and its reading of the steps of P's platform σ(u, w) = ⟪u, w⟫ − ⟪V, u⟫⟪V, w⟫/<i>C</i>², where ⟪ , ⟫ is P's own rulers. Then σ(V, V) = ⟪V, V⟫(1 − ⟪V, V⟫/<i>C</i>²) = ⟪V, V⟫/γ²: a step along the fall that P's rulers read as ℓ<sub>P</sub>, its rulers read as ℓ<sub>P</sub>/γ = ℓ<sub>P</sub>/(1 + <i>z</i>). A step u across the fall has ⟪V, u⟫ = 0, so σ(u, ·) = ⟪u, ·⟫: the two read the same (BRIDGE_PROOF C5, C7). This holds for every rulers at P. The step from γ to the rulers needs no fall: every observer passing P with γ = 1 + <i>z</i>, in any direction and at any moment, carries Q's energy factor, γ <i>f</i><sub>P</sub> = <i>f</i><sub>Q</sub> (BRIDGE_PROOF C2, statement (viii)).</p>
+<p class="lean"><b>Lean:</b> <code>fall_energy_factor</code> (a) and <code>carrier_reads_rulers</code> (b). Axioms: propext, Classical.choice, Quot.sound.<br><b>Given:</b> γ · <i>f</i> unchanged on the way (DERIVED, BRIDGE_PROOF D1); let go at rest at Q (DEFINITION); the speed and the reading σ (IMPORT: special relativity at a place); <i>f</i> &gt; 0 (DEFINITION, A1).</p>
+
+<h3>Step 4. Clocks</h3>
+<p class="eq">dτ = <i>f</i> d<i>T</i> &nbsp;⟹&nbsp; dτ<sub>Q</sub>/dτ<sub>P</sub> = <i>f</i><sub>Q</sub>/<i>f</i><sub>P</sub> = 1 + <i>z</i>.</p>
+<blockquote class="page">
+<p><b>Clocks:</b> Where clocks run slower, every interval lasts longer by exactly the redshift factor when timed by the faster clock: dτ<sub>Q</sub>/dτ<sub>P</sub> = <i>f</i><sub>Q</sub>/<i>f</i><sub>P</sub> = 1 + <i>z</i>. Proof: <i>f</i> is the clock rate, the share of the time <i>T</i> of the observer at infinite distance that a clock at rest at a place keeps, dτ = <i>f</i> d<i>T</i>; two clocks at the same moment therefore tick in the ratio of their rates, and that ratio is the number of the first paragraph.</p>
+</blockquote>
+<p><b>Proof.</b> At one moment both clocks share the same d<i>T</i> of the observer at infinite distance, so dτ<sub>Q</sub>/dτ<sub>P</sub> = <i>f</i><sub>Q</sub> d<i>T</i>/(<i>f</i><sub>P</sub> d<i>T</i>) = <i>f</i><sub>Q</sub>/<i>f</i><sub>P</sub>, which step 0 gives as exp(<i>W</i>/<i>C</i>²) = 1 + <i>z</i>. This holds at every moment, also while the arrangement changes in time.</p>
+<p class="lean"><b>Lean:</b> <code>clock_ratio</code>. Axioms: propext, Classical.choice, Quot.sound.<br><b>Given:</b> <i>f</i> is the clock rate, dτ = <i>f</i> d<i>T</i> (DEFINITION).</p>
+
+<h3>All four at once</h3>
+<p>For any path from P to Q, with <i>W</i> = ∫<sub>P</sub><sup>Q</sup> <b>f</b> · d<b>r</b> along it: <i>f</i><sub>Q</sub>/<i>f</i><sub>P</sub> = <i>m</i><sub>P</sub>/<i>m</i><sub>Q</sub> = dτ<sub>Q</sub>/dτ<sub>P</sub> = γ<sub>P</sub> = exp(<i>W</i>/<i>C</i>²) = 1 + <i>z</i>; along the fall, the falling observer's rulers read a step ℓ<sub>P</sub> of P's as ℓ<sub>P</sub>/exp(<i>W</i>/<i>C</i>²), and across it the two read the same.</p>
+<p class="lean"><b>Lean:</b> <code>four_ratios_one_number</code>. Axioms: propext, Classical.choice, Quot.sound.<br><b>Given:</b> the hypotheses of steps 0, 2, 3 and 4, each with its label as above.</p>
+<p>Every statement in this section holds for any space of places, any two places, any path between them, any number N of places in a chain, any arrangement of N bodies and every rulers at P. No place is singled out, and no step uses an approximation. New Lean proofs: general 6, specific 0; two more copied from Part 1; worked examples 0; toy calculations 0.</p>
+
+<h2 id="attaches">Where the rest attaches</h2>
+<ul>
+  <li><b>Part 1</b> (<code><a href="PART1_CURVATURE.md">PART1_CURVATURE.md</a></code>, <code><a href="Part1Curvature.lean">Part1Curvature.lean</a></code>). S1 is the one integral: its two theorems are steps 0 and 1 above, copied into <code><a href="OneIntegral.lean">OneIntegral.lean</a></code> with the same statements and proofs. S4 is proved: <code>curvature_balances_kinetic_amount</code>, the curvature balances the kinetic energy's amount at every moment, for any number of bodies (axioms: propext, Classical.choice, Quot.sound); its amount part is constraint 1 below. S2 is HOLD in Lean, carried openly as the hypothesis <code>hcurv</code> of S4: Mathlib lacks the divergence theorem on curved rulers and the Riemann tensor of a metric.</li>
+  <li><b>The premises and the four constraints</b>, below, are kept as they were, with <code><a href="FourConstraints.lean">FourConstraints.lean</a></code>.</li>
+  <li><b>The earlier chain</b> of five links is kept, unchanged, at the end of this page until the author says to remove it.</li>
+</ul>
+
+<h2>The premises</h2>
+<ul>
+  <li><b>P1, conservation (A3.1).</b> The amount inside a closed surface, 𝓜 = (1/C²)·Σ of every kind of energy, each once: rest energy, energy of motion, every potential energy. Nothing crosses the surface, so 𝓜 is the same at every moment.</li>
+  <li><b>P2, the observed law at infinite distance (OBSERVED, with A3.3).</b> r²·g → G𝓜.</li>
+  <li><b>P3, H1 and H2.</b> Only bodies and light hold energy; the potential energy depends only on where everything is at that moment.</li>
+  <li><b>H-P (the author's hint).</b> The curvature inside a region is set by the amount inside it. Used in link 3 only.</li>
+</ul>
+<p class="tocome">To be written: each premise with its source and its label.</p>
+
+<h2 id="four-constraints">The four constraints, each with its Lean proof</h2>
+<p class="sub">Checked by Lean on 9 December 2026: no errors, no <code>sorry</code>, and only Lean's three standard axioms (propext, Classical.choice, Quot.sound). Mathlib only; nothing from the older library. The file: <code>GR-Dec 3\proof_chain\<a href="FourConstraints.lean">FourConstraints.lean</a></code>.</p>
+<h3>Constraint 1: the falling shell</h3>
+<p><b>On the page:</b> ΔM<sub>curvature</sub> = −ΔK<sub>G</sub>/C², at every moment.</p>
+<pre><code>theorem constraint1 (C m : ℝ) (K Mc : ℝ → ℝ) :
+    (∀ T, m + K T / C ^ 2 + Mc T = m + K 0 / C ^ 2 + Mc 0) ↔
+      ∀ T, Mc T - Mc 0 = -(K T - K 0) / C ^ 2 := by
+  constructor
+  · intro h T
+    have h1 := h T
+    have h2 : -(K T - K 0) / C ^ 2 = K 0 / C ^ 2 - K T / C ^ 2 := by ring
+    rw [h2]
+    linarith
+  · intro h T
+    have h1 := h T
+    have h2 : -(K T - K 0) / C ^ 2 = K 0 / C ^ 2 - K T / C ^ 2 := by ring
+    rw [h2] at h1
+    linarith</code></pre>
+<p><b>What it proves:</b> The amount inside (the rest amounts m, the kinetic energy's amount K/C² and the curvature's amount) is the same at every moment exactly when the curvature's amount changes by −ΔK/C². Any number of bodies: m and K are their totals.</p>
+<p><b>What it takes as given:</b> That the amount inside holds every entry once (A3.1), and that the curvature's amount is one of them (H-P).</p>
+<h3>Constraint 2: the electrons flying apart</h3>
+<p><b>On the page:</b> M<sub>potential</sub> = U/C²: every kind of energy enters the source the same way.</p>
+<pre><code>theorem constraint2 {ι : Type*} [Fintype ι] [DecidableEq ι] (c : ι → ℝ) :
+    (∀ E E' : ι → ℝ, ∑ i, E i = ∑ i, E' i → ∑ i, c i * E i = ∑ i, c i * E' i) ↔
+      ∀ i j, c i = c j := by
+  constructor
+  · intro h i j
+    have h1 := h (fun k =&gt; if k = i then 1 else 0) (fun k =&gt; if k = j then 1 else 0) (by simp)
+    simpa using h1
+  · intro h E E' hE
+    rcases isEmpty_or_nonempty ι with hι | ⟨⟨i₀⟩⟩
+    · simp
+    · have hc : ∀ k, c k = c i₀ := fun k =&gt; h k i₀
+      simp only [hc]
+      rw [← Finset.mul_sum, ← Finset.mul_sum, hE]
+
+theorem constraint2_weight_one {ι : Type*} [Fintype ι] [DecidableEq ι] (c : ι → ℝ) (kin : ι)
+    (hkin : c kin = 1)
+    (h : ∀ E E' : ι → ℝ, ∑ i, E i = ∑ i, E' i → ∑ i, c i * E i = ∑ i, c i * E' i) :
+    ∀ i, c i = 1 :=
+  fun i =&gt; ((constraint2 c).1 h i kin).trans hkin</code></pre>
+<p><b>What it proves:</b> Give each kind of energy a weight c<sub>i</sub> in the source: rest, kinetic, every potential energy, light, any number of kinds. The source is the same however one total is divided among the kinds exactly when every weight is equal. With the kinetic energy's weight 1, every potential energy enters as U/C².</p>
+<p><b>What it takes as given:</b> That converting one form into another cannot change the source (the page's words), from conservation and a force outside that does not change.</p>
+<h3>Constraint 3: the two carrier pigeons</h3>
+<p><b>On the page:</b> τ<sub>SR</sub> = τ<sub>GR</sub>.</p>
+<pre><code>theorem constraint3 (K : ℝ → ℝ) (T₀ δ : ℝ) (hδ : 0 &lt; δ)
+    (hrest : ∀ t, t ≤ T₀ → K t = 0) (hfall : ∀ t, T₀ &lt; t → t &lt; T₀ + δ → K t ≠ 0) (τ₁ τ₂ : ℝ) :
+    (∀ T, K (T - τ₁) - K (T - τ₂) = 0) ↔ τ₁ = τ₂ := by
+  constructor
+  · intro h
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with hlt | hlt
+    · have hs0 : 0 &lt; min δ (τ₂ - τ₁) := lt_min hδ (by linarith)
+      have hsδ : min δ (τ₂ - τ₁) ≤ δ := min_le_left _ _
+      have hsτ : min δ (τ₂ - τ₁) ≤ τ₂ - τ₁ := min_le_right _ _
+      have h1 := h (T₀ + τ₁ + min δ (τ₂ - τ₁) / 2)
+      have hA : K (T₀ + τ₁ + min δ (τ₂ - τ₁) / 2 - τ₁) ≠ 0 :=
+        hfall _ (by linarith) (by linarith)
+      have hB : K (T₀ + τ₁ + min δ (τ₂ - τ₁) / 2 - τ₂) = 0 := hrest _ (by linarith)
+      rw [hB, sub_zero] at h1
+      exact hA h1
+    · have hs0 : 0 &lt; min δ (τ₁ - τ₂) := lt_min hδ (by linarith)
+      have hsδ : min δ (τ₁ - τ₂) ≤ δ := min_le_left _ _
+      have hsτ : min δ (τ₁ - τ₂) ≤ τ₁ - τ₂ := min_le_right _ _
+      have h1 := h (T₀ + τ₂ + min δ (τ₁ - τ₂) / 2)
+      have hA : K (T₀ + τ₂ + min δ (τ₁ - τ₂) / 2 - τ₂) ≠ 0 :=
+        hfall _ (by linarith) (by linarith)
+      have hB : K (T₀ + τ₂ + min δ (τ₁ - τ₂) / 2 - τ₁) = 0 := hrest _ (by linarith)
+      rw [hB, zero_sub, neg_eq_zero] at h1
+      exact hA h1
+  · rintro rfl T
+    simp</code></pre>
+<p><b>What it proves:</b> Take the kinetic energy of a fall from rest: zero up to T₀, not zero just after. The two delayed contributions cancel at every moment exactly when the delays are equal. One fall is enough, so this holds for every admissible course of energy conversion that contains one.</p>
+<p><b>What it takes as given:</b> That the two contributions must cancel at every moment. Not in Lean: that the delays are zero; the page says this constraint “does not independently determine the propagation speed”.</p>
+<h3>Constraint 4: the two-particle experiment</h3>
+<p><b>On the page:</b> F<sub>R</sub>(T) = −k/R(T)²: the force is set by where the particles are at that moment.</p>
+<pre><code>theorem constraint4 {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (U : V → ℝ) (p g F : V) (hg : ∀ v, fderiv ℝ U p v = ⟪g, v⟫_ℝ) :
+    (∀ v : V, ⟪F, v⟫_ℝ + fderiv ℝ U p v = 0) ↔ F = -g := by
+  constructor
+  · intro h
+    have h1 := h (F + g)
+    rw [hg, ← inner_add_left, inner_self_eq_zero] at h1
+    exact eq_neg_of_add_eq_zero_left h1
+  · rintro rfl v
+    rw [hg, inner_neg_left, neg_add_cancel]</code></pre>
+<p><b>What it proves:</b> p is the arrangement of all the particles at the moment T, any number of particles; U is the complete potential energy, with gradient g at p; F is what acts at T, which may depend on anything, earlier places included, but not on the present velocities. The amount of energy is conserved at T, dK/dT + dU/dT = F·v + dU(v) = 0, for every velocity the particles can have, exactly when F = −g: the force set by the arrangement at that moment. So a force taken from earlier places that differs from −g breaks conservation for some velocity.</p>
+<p><b>What it takes as given:</b> That the force does not depend on the present velocities (V0), and conservation whatever the velocities, with dK/dT = F·v (A4, an import). Forces that depend on the velocities are outside this proof.</p>
+
+<h2>Where general relativity's premises stop holding</h2>
+<ul>
+  <li><b>C1 and C2.</b> Einstein's own test, ∇T = 0, is met by every metric with the source his equations give it (<code>gr_test_passes_every_metric</code>), so it cannot check either constraint.</li>
+  <li><b>C3 and C4.</b> His gravity arrives after the light-time, and his law of conservation gives the clocks and rulers an energy of their own (t<sup>λ</sup><sub>σ</sub>, 1915): the denial of H1. The observation that decides: whether an instrument registers a distant change at its moment, or only after the light-time (<code>instrument_registers_at_once</code>).</li>
+  <li><b>The amount in the Schwarzschild calculation.</b> The Schwarzschild calculation keeps one amount 𝓜 at every radius without converting it to the local reading <i>m</i> = 𝓜/<i>f</i> (step 2). The published Lean result <a href="https://github.com/ChrisBergstromBeamish/lean-proofs/blob/main/general-relativity/Proofs/HiddenStaticConstant/CountFromConservation.lean#L85"><code>not_updated_count_fails</code></a> shows it is off by 𝓜(1 − <i>f</i>₂/<i>f</i>₁), zero only when the clock rates are equal. The burden is on that premise.</li>
+</ul>
+<p class="tocome">To be written: each premise of his, quoted, with the observation that decides.</p>
+
+<h2>Not yet shown</h2>
+<p class="sub">Links 3, 4 and 5 are those of the earlier chain at the end of this page.</p>
+<ul>
+  <li><b>Link 3 during the fall.</b> Law (T) is proved at every moment at which every part is still; when parts move, beyond the first term in each amount, it is not yet understood. The amount identity itself needs only P1.</li>
+  <li><b>Link 4</b> gives equal delays only. That each delay is zero is not yet derived. Document 5's Theorem A covers what acts through the potential energy, when what acts does not depend on the present velocities (V0); Theorems B and B2 cover delays of the light-time in what the potential energy gives. The arrival of the kinetic energy's amount is neither.</li>
+  <li><b>Link 5.</b> Theorem B's condition is a change that nothing earlier fixes and that sends out no light, such as a particle decay. The hand-moved particles are worked in one delayed law; the theorem is the proof.</li>
+  <li><b>Part 1, S2, in Lean.</b> That the curvature built from the clock rate holds the whole amount at every moment is mathematics on file (<code><a href="PART1_CURVATURE.md">PART1_CURVATURE.md</a></code>, S2). In Lean it is HOLD, carried openly as the hypothesis <code>hcurv</code>: Mathlib lacks the divergence theorem on curved rulers and the Riemann tensor of a metric.</li>
+  <li><b>Part 1: the curvature's terms while parts move.</b> Whether the terms of the time–time curvature that carry the change in time and the joining term add to zero over all places while parts move is not yet understood (<code><a href="PART1_CURVATURE.md">PART1_CURVATURE.md</a></code>, item 1). The balance for the curvature built from the clock rate is shown.</li>
+  <li><b>Part 1: A3.2's conversion for parts that move.</b> How A3.2's conversion of each reading into A's units is shared among the entries of parts that move is not yet understood (<code><a href="PART1_CURVATURE.md">PART1_CURVATURE.md</a></code>, item 3).</li>
+</ul>
+<p class="tocome">To be written: where each derivation stops, and what would close it.</p>
+
+<h2 id="earlier-chain">Earlier chain, kept until the author says to remove it</h2>
+<p class="sub">The page's earlier subtitle: “The minimum proof chain for the four constraints: three premises and five links.”</p>
+<h3>The five links</h3>
+<ol>
+  <li><b>P1 + P2:</b> the force at infinite distance never changes, because 𝓜 never changes.</li>
+  <li><b>C2.</b> If U were not an entry of 𝓜, turning U into kinetic energy would change 𝓜 and so the force at infinite distance. Link 1 forbids it: the source includes U/C².</li>
+  <li><b>C1.</b> With only gravity converting energy, P1 gives ΔK<sub>G</sub> + ΔU<sub>G</sub> = 0, so gravity's entry changes by −ΔK<sub>G</sub>/C². That entry is the curvature by law (T): the curvature inside any region adds up to 4πG times the amount inside (<code>law_from_point_amount</code>, PROVED, from H-P).</li>
+  <li><b>C3.</b> Link 1 with the two parts arriving separately: M<sub>seen</sub> − M<sub>rest</sub> = [K(T − τ<sub>SR</sub>) − K(T − τ<sub>GR</sub>)]/C². In a fall K keeps growing, so this is zero at every moment only if τ<sub>SR</sub> = τ<sub>GR</sub>.</li>
+  <li><b>C4.</b> P1 + P3 + work and energy (A4): a cycle that brings the particles back to the same distance must take out exactly what it put in, so the force is −dU/dR at the true distance R now. With the delayed distance, the surplus is (k/Y)·2ε²/(1 − ε²). Against every delayed law: Theorem B (<code>delayed_law_breaks_energy</code>, PROVED).</li>
+</ol>
+<p class="tocome">To be written: each link's derivation in full, with its Lean proof. Links 1, 2 and 4 are one line of algebra and have no Lean statement of their own yet. The Lean of the chain is the four proofs above.</p>
+
+</body>
+</html>
