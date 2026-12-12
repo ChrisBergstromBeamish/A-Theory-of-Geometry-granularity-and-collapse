@@ -145,7 +145,7 @@ The elementary particles of the Standard Model other than the quarks of Part VI:
 
 ## Part IX: Cosmology
 
-76. **Dark matter: a particle with no “what”.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/dark-matter/dark-matter.html).
+76. **Dark matter: curvature with no “what”.** *Working draft:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/dark-matter/dark-matter.html).
 
 77 onward. *The list of documents is to be decided.* *First pass, in progress:* [read it](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/cosmology-list/cosmology-list.html).
 
