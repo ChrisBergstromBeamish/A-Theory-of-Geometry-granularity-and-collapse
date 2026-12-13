@@ -15,6 +15,8 @@ This is the index of one theory, built from three objects: the Geometry, Granula
 
 ## Part I: General relativity derived by conservation
 
+**Start here:** [Gravity from the conservation of energy: our approach](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/gr/index.html) (a summary in one page) · [What does each theory mean by conservation?](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/gr/Conservation-Bridge-Companion.html) (the main index of Part I) · [Two solutions](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/gr/Two-solutions.html) (Document 11's continuations and two places, worked in numbers)
+
 1. **[Start here: The Thought Experiments used to Derive General Relativity from Conservation Laws](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/gr-start-here/requirements-of-a-theory-of-general-relativity.html)**
 2. **[The GR Derivation Proof chain](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/gr-proof-chain/the-gr-derivation-proof-chain.html)**
 3. **[The GR Derivation showing the Universe is fundamentally Discontinuous](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/gr-discontinuous-universe/the-gr-derivation-showing-the-universe-is-fundamentally-discontinuous.html)** *Stub: to be written.*
