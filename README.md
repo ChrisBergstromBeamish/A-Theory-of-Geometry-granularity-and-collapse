@@ -19,7 +19,6 @@ This is the index of one theory, built from three objects: the Geometry, Granula
 
 1. **[Start here: The Thought Experiments used to Derive General Relativity from Conservation Laws](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/gr-start-here/requirements-of-a-theory-of-general-relativity.html)**
 2. **[The GR Derivation Proof chain](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/gr-proof-chain/the-gr-derivation-proof-chain.html)**
-3. **[The GR Derivation showing the Universe is fundamentally Discontinuous](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/gr-discontinuous-universe/the-gr-derivation-showing-the-universe-is-fundamentally-discontinuous.html)** *Stub: to be written.*
 4. **[The thought experiment with the particle moving away from the black hole](https://chrisbergstrombeamish.github.io/A-Theory-of-Geometry-granularity-and-collapse/docs/gr-particle-thought-experiment/the-thought-experiment-with-the-particle-moving-away-from-the-black-hole.html)** *Stub: to be written.*
 5. **The definition of conservation used by Einstein, why it fails, and what we use instead.**
    - [The main page: the conservation laws are right; the test Einstein used cannot catch a failure](https://chrisbergstrombeamish.github.io/general-relativity/GR-conservation-law-definition/)
