@@ -6,7 +6,7 @@ A premise is carried by its formal file, never by its sentence (the author, msg_
 
 | No. | The premise, in the author's words | Its four parts |
 |---|---|---|
-| P2 | **A particle takes all possible paths.** (msg_2142: "Let's start by providing the initial premises (the geometry, a particle takes all possible paths). I think that's it.") | The formal file `engine_no_textbook/trial1/premise2/premise.json`: the mathematics under each sentence (`PREMISE_2_MATH_UNDER_EACH_SENTENCE_v0.6.md`), the definitions Lean accepted (`lean/AllPossiblePaths.lean`), the observed lines with their sources, and what is model and not observed, of which the author says (msg_2149): "We can make a note that this is not scientifally proven even if we have a clear lean proof chain." |
+| P2 | **A particle takes all possible paths.** (msg_2142: "Let's start by providing the initial premises (the geometry, a particle takes all possible paths). I think that's it.") | The formal file `engine_no_textbook/trial1/premise2/premise.json`: the mathematics under each sentence (`PREMISE_2_MATH_UNDER_EACH_SENTENCE_v0.7.md`), the definitions Lean accepted (`lean/AllPossiblePaths.lean`), the observed lines with their sources, and what is model and not observed, of which the author says (msg_2149): "We can make a note that this is not scientifally proven even if we have a clear lean proof chain." |
 
 ## The wording of axiom A2 approved by the author on 18 December 2026
 

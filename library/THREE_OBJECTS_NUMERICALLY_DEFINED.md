@@ -1031,6 +1031,7 @@ The object in mathematics, as on file.
 
 - What: η, the bound |A(a)| ≤ η < 1 on a packet's pairing (A4), and η_max, its bound over the observer's class, η ≤ η_max < 1 (A7) (OR GRN-20; U-3 (b), l.517).
 - Inventory id: F-GRN-15
+- Check on file: `fixing\CHECK_eta_max_literal_reading.md` (18 December 2026, by a Claude helper; not yet checked by a second reader). Its verdict: the two versions agree. On the author's literal reading the interference term is 2·Re(e^{iφ}A), zero at every relative phase φ exactly when A = 0, so η_max = 0 for every packet; the Collapse's condition C2 (the wave is nonzero at every place of the observable universe) excludes disjoint occupied supports, which that reading does not use. Not settled by it: whether a packet that C2 admits has any step that passes on the literal reading (the question of registry entry 2.6). The state of this entry is left as it is until the check has a second reader.
 - Kind: numbers
 - Where it enters: (MS 25), (MS 26), (MS 32) (OR GRN-20, l.87 to l.96); `ruler_floor`, d ≥ √(2(1 − η_max))/Λ (OR GRN-21, l.104); OR K-M3.5 (l.268); the Collapse file's X-17 (a pointer to it); ROOTS row 2.7.
 - State: FILES DISAGREE
@@ -1581,9 +1582,9 @@ The author's standing words on the Collapse: "Collapse obeys conservation." (msg
 - Value: λ_μ = 10000000000000/21969803 s⁻¹ (AC2, candidate2 C11, "fraction"), exact as the inverse of 2.1969803 μs; its evaluation 455170.2170474628288656024817336778122225 s⁻¹ (AC2, l.6932, l.10806 to l.10809, 40 digits shown); OC displays λ_μ = 455170.22(46) s⁻¹ (l.336).
 - Uncertainty: δλ = δτ/τ² = 0.4557958382714757267073926242370453603474 s⁻¹ (AC2, l.6933, l.10810); OC displays "(46)" (l.336). From the mean's printed "(22)" in "2.1969803(22) μs".
 - Unit: s⁻¹
-- Fixed by: OBS-075, THROUGH A MODEL: not stated on file which model; the file's label is "MuLan, an evaluated value, IMPORT". OC l.336, TM-10: "FIXED, by an IMPORT anchor | mean 2.1969803(22) μs (MuLan, an evaluated value, IMPORT); λ_μ = 455170.22(46) s⁻¹ with δλ = δτ/τ² (II-C, C-decay); DY's numerical anchor". One combination from one observation: OC l.340, "for the muon only the product r_μ p_μ is fixed while neither factor is (TM-10, TM-11)".
+- Fixed by: OBS-075, THROUGH A MODEL: the exponential fit of the paper's Eq. (13), N(t) = N e^{−t/τ_μ} + C (read at full text on 18 December 2026; the paper prints the mean life and no decay rate, so λ_μ is the files' own inverse); the file's label is "MuLan, an evaluated value, IMPORT". OC l.336, TM-10: "FIXED, by an IMPORT anchor | mean 2.1969803(22) μs (MuLan, an evaluated value, IMPORT); λ_μ = 455170.22(46) s⁻¹ with δλ = δτ/τ² (II-C, C-decay); DY's numerical anchor". One combination from one observation: OC l.340, "for the muon only the product r_μ p_μ is fixed while neither factor is (TM-10, TM-11)".
 - The files say: OC l.275: "Stopped positive muon: mean 2.1969803(22) μs (MuLan, evaluated, IMPORT), inverse 455170.22(46) s⁻¹, the one combination λ_μ = r_μ p_μ." and "Label: first passage mathematics; (3) conditional on DY T3 (UNTRACED)". OC l.650, premise table: "MuLan's evaluated mean | IMPORT | TM-10". AC2, flag F5.2 (l.9928): "MuLan's value agrees at its source; **[C11]**: its entry is added after AN-11 for the anchors file."
-- Note: The reading of 1/τ_μ as r_μ p_μ rests on II-C (3), S(u) = e^{−rpu}, "conditional on DY T3 (UNTRACED)" (OC l.275); which form the survival function has is COL-017, NOT FIXED. The inventory also lists the PDG 2026 mean life of the μ, OBS-076, "(2.1969811+-0.0000022)E-6" s; no Collapse file read here uses it for λ_μ.
+- Note: The reading of 1/τ_μ as r_μ p_μ rests on II-C (3), S(u) = e^{−rpu}, "conditional on DY T3 (UNTRACED)" (OC l.275); which form the survival function has is COL-017, NOT FIXED. The inventory also lists the PDG 2026 mean life of the μ, OBS-076, "(2.1969811+-0.0000022)E-6" s; no Collapse file read here uses it for λ_μ. Its digits are those of the MuLan paper's own average of every entry of its Table V, MuLan's included ("2 196 981.1 ± 2.2 ps"), so it is not a reading held apart from OBS-075. A reading that does not use MuLan's data is named in that table (Barczyk and others, FAST, 2008) and has not been read.
 
 ### COL-016: r_μ and p_μ separately
 
@@ -1977,9 +1978,10 @@ Each observation keeps the number it has in the inventory `fixing/OBSERVATIONS_O
 - Unit: μs
 - Source: MuLan, arXiv 1211.0960; Phys. Rev. D 87, 052003
 - Quote: "mean 2.1969803(22) μs (MuLan, an evaluated value, IMPORT)"; at the source: "2196980.3(2.2) ps"
-- Read: abstract only
-- Kind: THROUGH A MODEL: not stated on file which
-- Where on disk: LISTED ONLY: abstract read by `GR-Dec 3\theory_repo\library\CHECK-ANCHORS.md`:54; held at `OBJECT_COLLAPSE_v0.1.md`:336; no copy of the paper on disk.
+- Read: full text
+- Kind: THROUGH A MODEL: a fit of N(t) = N e^{−t/τ_μ} + C (the paper's Eq. (13), run R06) and of its Eqs. (14) to (17) (run R07) to the time histogram of the registered positron coincidences, after the paper's corrections, and an average of the two runs
+- Where on disk: `fixing\readings\READING_mulan_2013.md` (read 18 December 2026 from the TeX source of arXiv 1211.0960 v1, all of it; the fetched files and their sha256 are named there). Before that the value was known only from the abstract (`GR-Dec 3\theory_repo\library\CHECK-ANCHORS.md`:54).
+- At the source: "τ_μ(MuLan) = 2 196 980.3 ± 2.1 (stat) ± 0.7 (syst) ps" (Eq. (22)); Table V: "2.196 9803 ± 0.000 0022" μs for R06+R07. The registered readings are positron coincidence times; the time histogram is plotted (Fig. 16a) and its bin contents are not printed. The paper prints no decay rate. The fitted form has no term for a fraction that never decays and none for a rate that changes with the time since the stop; the paper reports a scan of the fit's start time with "No evidence" of a dependence and prints no numbers for it. Other experiments' values in its Table V, not read: Barczyk and others (FAST) 2008, 2.197 083 ± 0.000 035 μs; Bardin 1984, 2.197 078 ± 0.000 073 μs; Giovanetti 1984, 2.196 95 ± 0.000 06 μs; Balandin 1974, 2.197 11 ± 0.000 08 μs; Duclos 1973, 2.197 3 ± 0.000 3 μs.
 - Note: The inventory's second column: "NOT STATED (label: "MuLan, an evaluated value, IMPORT")". The inventory gives the display "λ_μ = 455170.22(46) s⁻¹" and the full evaluations 455170.2170474628288656024817336778122225 s⁻¹ and δλ 0.4557958382714757267073926242370453603474 s⁻¹.
 
 ### OBS-076: the mean life of the μ (PDG 2026)
