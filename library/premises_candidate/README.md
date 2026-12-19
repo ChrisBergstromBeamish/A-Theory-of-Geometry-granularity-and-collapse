@@ -1,0 +1,68 @@
+# The premises in formal form (candidate)
+
+Version 0.1, 18 December 2026. Working files, in progress. Written by Claude.
+
+## What this folder is
+
+Each model premise (axiom) of the theory, written in four parts:
+
+1. **The premise in the author's words**, with the message it comes from.
+2. **The mathematics under each sentence.** One document per premise. Each sentence stands word for word, and its mathematics stands directly below it. Every item of mathematics carries one label: DEFINITION, MATHEMATICS (proved in the document), OBSERVED, MODEL PREMISE, NOT FIXED or NOT STATED ON FILE. Where the mathematics and the sentence say different things, a line marked DIFFERENCE says so. The definitions are also written in Lean, and Lean accepts them.
+3. **The observed lines.** Exactly what was observed, the source, a quotation from the source, and how the source was read (full text, or abstract only).
+4. **What is model.** The parts that no observation carries, named one by one, with the author's note: "not scientifically proven even if we have a clear lean proof chain".
+
+The author's words that set this form (18 December 2026):
+
+- msg_2149: "We should do this with all model premises (axioms). Let's stop hand waving and get the most complete definition we can."
+- msg_2150: "I feel like we need to formalize all our model premises and axioms with the same, extremely mathematically rigorous definition that we're doing for the "a particle takes all possible paths" axiom. without the mathematical rigor, the agents will drift, and/or have gaps because they can't fully derive the items in the lean proof chain."
+- msg_2152: "prose can never be load bearing. We need the formal math beneath each sentence in prose. Then, as Codex to check the math to make sure it agrees with your prose. Finally, ask Codex to tell us if the math agrees/disagrees with textbook physics. I think some of it will disagree, and we need to update out textbook physics accordingly."
+
+The list of premises is `PREMISES_v0.1_candidate.md` in this folder. The engine's register of roots reads it.
+
+## The working order for one premise
+
+1. Write the document with the mathematics under each sentence.
+2. Write the definitions in Lean; Lean must accept them (no `sorry`, no added axiom).
+3. Codex checks the mathematics against the sentences (`codex_check_vX/MESSAGE_check_math.md`, `REPLY_check_math.md`).
+4. Codex says where the mathematics agrees with textbook physics, where it holds only in a special case, where the textbook is silent and where the two part (`MESSAGE_textbook.md`, `REPLY_textbook.md`).
+5. Claude checks Codex's findings one by one (`SECOND_CHECK_...md`, `CHECK_OF_CODEX_FINDINGS_...md`).
+6. Corrections are applied by program from a file of pairs (`PAIRS_vA_to_vB.json`: old text, new text; each old text must be found exactly once). The earlier version stays beside the new one.
+7. The formal file `premise.json` is written (schema `premise/1`): the four parts, with the hash of the mathematics document and the Lean result.
+8. The engine's check C25 reads the formal file and refuses a premise whose words are not the author's, whose mathematics is missing or changed, whose Lean is not accepted, that has no observed line, or whose model parts are not named. Warning W11 marks an observed line whose source was read by its abstract only.
+9. Places where the mathematics parts from textbook physics go to a list of candidates. Nothing goes into the textbook mapping documents before the author's word.
+
+## State, 18 December 2026
+
+| Premise | Folder | Mathematics | Lean | Formal file | Codex | Still to do |
+|---|---|---|---|---|---|---|
+| **P2.** "A particle takes all possible paths." | `P2_all_possible_paths/` | version 0.6 | accepted (`lean/AllPossiblePaths.lean`) | `premise.json`; passes C25 with one warning (one of six observed lines read by abstract only) | versions 0.1, 0.3, 0.4 and 0.5 checked; 0.6 changes one heading and is not yet sent | the Lean file follows versions 0.1 to 0.4 of the mathematics (the later corrections change no definition); the textbook boundaries wait on the author |
+| **The standing-wave axiom.** "Only standing waves exist." | `standing_wave_axiom/` | version 0.3 | accepted (`lean/TripsWholeTurn.lean`, a copy of the collapse library's file) | `premise.json`; no faults | versions 0.1 and 0.2 checked; 0.3 not yet sent; the textbook reply has no second check yet | name the axiom in a chain's list of formal premises |
+| **P1. The Geometry** (axioms A1 and A2). | `P1_geometry/` | version 0.3 | not yet written | not yet written | versions 0.1 and 0.2 checked; the check of 0.3 is running | Lean definitions; the formal file; the observed lines, which the fixing work supplies (`../fixing/README.md`) |
+
+Next, in this order: the Collapse (A5), conservation (A3), then the other axiom rows of the register.
+
+## What is not yet fixed or not yet understood in the mathematics
+
+- **P2:** the factor a path takes at each turn (the turn factors τ) is not fixed. The step back in t: the author's test for "stable" selects waves only if the step back does not undo the step forward; this rests on the author's answer of msg_2154 and on one choice of the writer's, marked in the document.
+- **Standing-wave axiom:** which joint trips are closed paths (item N9a). This decides between "each turn closes alone" and "all turns close together".
+- **The Geometry:** which invariant metric the internal space G/H carries (a family of 56 numbers; the site fixes one of them, α = 12/73, in Article 4.1); the three lengths R_S, R_C, R_E; what the wave's values are; how many copies flavour uses and their mixing table; no mathematics is on file for inertia ("the response of the whole"). Eleven items are marked NOT STATED ON FILE.
+
+## What each kind of file is
+
+| File | What it is |
+|---|---|
+| `..._MATH_UNDER_EACH_SENTENCE_vX.md` | the mathematics under each sentence; the highest version is the current one |
+| `PAIRS_vA_to_vB.json` | the corrections that turned version A into version B |
+| `premise.json` | the formal file of the premise |
+| `lean/*.lean`, `lean/*.LEAN_RESULT.json` | the Lean definitions, and what Lean answered |
+| `READING_*.md` | what a source says, read at the source (full text), with quotations |
+| `codex_check_vX/` | the messages sent to Codex for version X, and its replies, as they came |
+| `SECOND_CHECK_*.md`, `CHECK_OF_CODEX_FINDINGS_*.md` | Claude's check of each of Codex's findings |
+| `LEDGER_geometry_on_file_2026-12-18.md` | every statement about the Geometry found on file, with its source, before the Geometry document was written |
+| `CANDIDATES_from_premise2_textbook_check_2026-12-18.md` | where the mathematics of P2 parts from textbook physics; candidates only |
+
+## Notes for a reader of the copies on GitHub
+
+- Left out: the fetched texts of the papers (they are other people's), the compiled Lean, and the usage files of the Codex runs.
+- Local paths are replaced by short labels (`TR`, `GR`, `LEAN`, `HOME`). The hash in a formal file is the hash of the working file; where a document names a local path, the hash of the copy differs.
+- Codex's replies are kept as they came. They use the three refused words of this work's word list in Codex's own account of textbook physics and of standard mathematics. Nothing of ours is written with those words. Where a document of ours quotes a source that holds one, the quotation is marked with its source.

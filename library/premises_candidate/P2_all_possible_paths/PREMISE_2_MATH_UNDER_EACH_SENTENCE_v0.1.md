@@ -1,0 +1,219 @@
+# Premise 2, "a particle takes all possible paths": the mathematics under each sentence
+
+Version 0.1, 18 December 2026. Written by Claude (the lead). Not yet checked by a second reader.
+
+**What this file is.** Each numbered sentence S is prose, copied word for word from the lead's message to the author. Under it stands its mathematics M. Only the mathematics carries anything. Where the mathematics says less, more, or something other than the sentence, a line "DIFFERENCE" says so.
+
+**Labels on each piece of mathematics.**
+- DEFINITION: it names an object. Nothing is claimed.
+- MATHEMATICS: a statement with its proof. It holds for every case of the setting.
+- OBSERVED: what an instrument registered, with its source and how the source was read.
+- MODEL PREMISE: a statement taken as a starting point of the model. It is not observed. A proof chain shows only what follows from it.
+- NOT FIXED: a number the model has and nothing on file fixes.
+
+---
+
+## 0. The setting (general; every set is finite)
+
+- **Ω**, a finite nonempty set: the points.
+- **ι**, a finite set: the coordinates.
+- For each i ∈ ι a function **δ_i : Ω × Ω → ℝ**, the signed step in coordinate i from ω to ω′, written δ_i(ω′, ω), with δ_i(ω, ω) = 0 and δ_i(ω, ω′) = −δ_i(ω′, ω). (For a coordinate that is a real number c_i, δ_i(ω′, ω) = c_i(ω′) − c_i(ω).)
+- **U : Ω × Ω → ℂ**, the step table: U(ω′, ω) is what one step from ω to ω′ adds. U is also read as the Ω × Ω matrix with entry U(ω′, ω) in row ω′ and column ω, so (U V)(b, a) = Σ_m U(b, m) V(m, a).
+- **ℏ** > 0, a real constant.
+
+Three instances of the setting, used below. The mathematics is written for the general setting, for every number of points, steps and coordinates.
+
+- **Level 1 (the tested formula).** A finite set X of places and the times t_0 < t_1 < … < t_M. Ω = X × {0, 1, …, M}. Tables K_k : X × X → ℂ for k = 1, …, M. U((x′, k′), (x, k)) = K_{k+1}(x′, x) when k′ = k + 1, and 0 otherwise. Coordinates: the place coordinates of X, and t with δ_t((x′, k′), (x, k)) = t_{k′} − t_k.
+- **Level 2 (x, y, z, t).** Ω is a finite set of events. ι = {x, y, z, t}.
+- **Level 3 (all coordinates).** Ω is a finite set of pairs (event, internal point). ι holds the four coordinates of the event and the internal coordinates.
+
+---
+
+## 1. The five lines
+
+### S1. "A path is a chain of points, ordered by its own step number."
+
+**M1 (DEFINITION).** For n ∈ {0, 1, 2, …}, a path of n steps is a map γ : {0, 1, …, n} → Ω. Path_n is the set of all of them, so |Path_n| = |Ω|^(n+1). γ(0) is its start and γ(n) its end. The step k of γ, for 1 ≤ k ≤ n, is the ordered pair (γ(k−1), γ(k)). The number k is the path's own index. It is not one of the coordinates in ι.
+
+### S2. "A step may go either way in every coordinate, t included."
+
+**M2a (DEFINITIONS).** Step k of γ goes up in i when δ_i(γ(k), γ(k−1)) > 0, and down in i when it is < 0.
+- U is **forward only in i** when: for all ω, ω′, U(ω′, ω) ≠ 0 implies δ_i(ω′, ω) > 0.
+- U **goes both ways in i** when there are ω, ω′ with U(ω′, ω) ≠ 0 and δ_i(ω′, ω) > 0, and there are ω, ω′ with U(ω′, ω) ≠ 0 and δ_i(ω′, ω) < 0.
+
+**M2b (MODEL PREMISE).** For every i ∈ ι, U goes both ways in i. In particular for i = t.
+
+**M2c (MATHEMATICS).** In Level 1, U is forward only in t. Proof: U((x′, k′), (x, k)) ≠ 0 only when k′ = k + 1, and then δ_t = t_{k+1} − t_k > 0. ∎ So Level 1 does not meet M2b for i = t. M2b for i = t is the part of the premise that goes beyond the tested formula.
+
+### S3. "What a path adds is the product of its steps, as in the tested formula."
+
+**M3a (DEFINITION).** φ_U[γ] = ∏_{k=1}^{n} U(γ(k), γ(k−1)) for γ ∈ Path_n. For n = 0 the product is empty and φ_U[γ] = 1.
+
+**M3b (DEFINITION, all possible paths).** For a, b ∈ Ω and n ≥ 0:
+G_n(b, a) = Σ { φ_U[γ] : γ ∈ Path_n, γ(0) = a, γ(n) = b }.
+The sum has one term for every path of n steps from a to b. None is left out.
+
+**M3c (MATHEMATICS, the sum over all paths is step-by-step composition).** G_n(b, a) = (Uⁿ)(b, a) for all n ≥ 0 and all a, b.
+Proof. n = 0: the only path of 0 steps from a to b exists when a = b, and then φ = 1; (U⁰)(b, a) is 1 when a = b and 0 otherwise. Step: a path of n + 1 steps from a to b is exactly a path of n steps from a to some m ∈ Ω followed by the step (m, b), and φ of the long path is U(b, m) times φ of the short one. So G_{n+1}(b, a) = Σ_m U(b, m) G_n(m, a) = Σ_m U(b, m)(Uⁿ)(m, a) = (U^(n+1))(b, a). ∎
+
+**M3d (DEFINITION, the odds).** For a start a with Z_n(a) = Σ_b |G_n(b, a)|² > 0: P_n(b | a) = |G_n(b, a)|² / Z_n(a).
+
+**M3e (MATHEMATICS, only single paths and pairs of paths).** For every finite family (z_j), j ∈ J, of complex numbers and every total order < on J:
+|Σ_j z_j|² = Σ_j |z_j|² + 2 Σ_{j<l} Re(z_j · conj(z_l)).
+If z_j = A·e^{iθ_j} with one A ≥ 0 for all j: |Σ_j z_j|² = A² [ |J| + 2 Σ_{j<l} cos(θ_j − θ_l) ].
+Proof. |Σ_j z_j|² = Σ_j Σ_l z_j conj(z_l). The terms with j = l give Σ|z_j|². The terms with j ≠ l come in pairs (j, l), (l, j) whose sum is 2 Re(z_j conj(z_l)). With equal sizes, Re(z_j conj(z_l)) = A² cos(θ_j − θ_l). ∎
+
+**M3f (OBSERVED, the tested formula).** Wen and others, Sci. Adv. 12(35), eaeh1011 (2026), read in full text (figures and supplement not read). In Level 1 with one direction of space, 17 places, M = 5 steps, single photons of 795 nm:
+- its equation (5): ϕ_j = ∏_{k=1}^{M} K(x_k, t_k; x_{k−1}, t_{k−1}), which is M3a in Level 1;
+- its postulate I, equation (2): P = |Σ_j ϕ_j|², which is M3d up to the common factor Z;
+- its postulate II, equations (3) and (4): |ϕ_1| = |ϕ_2| = … and ϕ_j = A·e^{iS_j/ℏ}, with A one real constant for all paths and S_j the action of path j.
+What was registered: camera readings. The size and phase of each single step K come from those readings through a pointer method. Each ϕ_j is a product calculated from measured steps. The five-step distribution was measured directly and "Figure 3 demonstrates excellent agreement" between it and |Σ_j ϕ_j|². Printed numbers: single steps, fidelity 98.5%, error (8.17 ± 3.50)%; postulate I, 4.45% and 94.4% (the Introduction prints 94.9%); postulate II, 17.4% scatter of the sizes (18.0% in a simulation of the measured noise) and fidelity 94.7%.
+
+### S4. "A turn is a step that goes against the step before it, in some coordinate."
+
+**M4 (DEFINITION).** Let γ ∈ Path_n and i ∈ ι. List the steps of γ whose signed step in i is not zero, in order: k_1 < k_2 < … < k_r, with signs s_j = sign δ_i(γ(k_j), γ(k_j − 1)) ∈ {+1, −1}. γ **turns in i** at k_{j+1} when s_{j+1} ≠ s_j. turns_i(γ) is the number of j ∈ {1, …, r − 1} with s_{j+1} ≠ s_j.
+
+**DIFFERENCE.** The sentence says "the step before it". The mathematics compares a step with the last earlier step that moved in that coordinate. The two agree when every step moves in the coordinate. They differ when a path rests in a coordinate between two opposite steps: the mathematics counts that as a turn and the sentence, read literally, does not.
+
+### S5. "A turn adds its own factor, a size and a phase. That is the number you say we can fix from the Schrödinger wave."
+
+**M5a (DEFINITION, with the turn factors).** Given τ_i ∈ ℂ for i ∈ ι, written τ_i = ρ_i·e^{iθ_i} with size ρ_i ≥ 0 and phase θ_i:
+φ_{U,τ}[γ] = φ_U[γ] · ∏_{i∈ι} τ_i^{turns_i(γ)}, and G_n^τ(b, a) = Σ { φ_{U,τ}[γ] : γ ∈ Path_n, γ(0) = a, γ(n) = b }.
+With τ_i = 1 for every i, φ_{U,τ} = φ_U.
+
+**M5b (NOT FIXED).** The numbers τ_i. In the tested formula (M3f) there is no separate turn factor: it is M5a with τ_i = 1 for the place coordinates, and what a turn in a place coordinate adds is inside the measured tables K. For i = t nothing on file fixes τ_t. See M11c: in the form written there, the Schrödinger wave does not fix τ_t.
+
+**DIFFERENCE.** The sentence says the number can be fixed from the Schrödinger wave. The mathematics supports that for the place coordinates (through K, M3f). For t it does not, in the form M11c.
+
+### S6. "A path then has to carry its direction, so the wave has a forward part and a backward part."
+
+**M6 (MATHEMATICS, for one coordinate i with factor τ; the other coordinates' factors taken as 1).** Let D = {+, −, ∅} and for d ∈ D, s ∈ {+1, 0, −1} let upd(d, s) = d when s = 0, + when s = +1, − when s = −1. Define the table W on (Ω × D) × (Ω × D):
+W((ω′, d′), (ω, d)) = U(ω′, ω) · [d′ = upd(d, s)] · τ^{[d ≠ ∅ and s ≠ 0 and upd(d, s) ≠ d]}, where s = sign δ_i(ω′, ω) and [·] is 1 when the condition holds and 0 otherwise.
+Then for all n ≥ 0 and a, b: G_n^τ(b, a) = Σ_{d′ ∈ D} (Wⁿ)((b, d′), (a, ∅)).
+Proof. By M3c applied to the points Ω × D and the table W, (Wⁿ)((b, d′), (a, ∅)) is the sum over paths of n steps in Ω × D from (a, ∅) to (b, d′). W is zero unless the D-part of each point is upd of the D-part before it, so such a path is fixed by its Ω-part γ, its D-part after step k being the sign of the last step up to k that moved in i (∅ if none). Its product is ∏U times one factor τ for each step that moved in i against the last earlier step that moved in i, which is τ^{turns_i(γ)} by M4. Summing over d′ gives every γ from a to b once. ∎
+So the sum with a turn factor is a step-by-step composition on Ω × D: the wave is a function on Ω × D, with a part for d = + (moving up in i), a part for d = − (moving down in i), and a part for d = ∅ (no move in i yet).
+
+**DIFFERENCE.** The sentence names two parts. The mathematics has three; the third (∅) is the wave before its first move in that coordinate. For several coordinates with factors τ_i the same holds with D replaced by the product of one copy of {+, −, ∅} for each coordinate.
+
+### S7. ""As long as it produces a valid standing wave" is what the sum leaves, not an extra condition on paths. This is steps 4 and 5 of your own article 1.0: paths that do not close in step cancel over the cycles, and only standing waves survive."
+
+**M7a (DEFINITIONS).** A closed path at ω is a λ ∈ Path_m with m ≥ 1 and λ(0) = λ(m) = ω. Its factor is z = φ_U[λ]. λ **closes in step** when z = 1. λ repeated r times is the path λ^r ∈ Path_{rm} with λ^r(qm + p) = λ(p) for 0 ≤ q < r, 0 ≤ p ≤ m.
+
+**M7b (MATHEMATICS).** φ_U[λ^r] = z^r. Proof: the product over the rm steps is the product over r blocks, each equal to z. ∎
+
+**M7c (MATHEMATICS, the cancelling over the cycles).** Let z ∈ ℂ with |z| = 1 and R ≥ 1, and S_R(z) = Σ_{r=0}^{R−1} z^r.
+- If z = 1: S_R(z) = R.
+- If z ≠ 1: S_R(z) = (1 − z^R)/(1 − z), so |S_R(z)| ≤ 2/|1 − z| for every R, and |S_R(z)/R| ≤ 2/(R·|1 − z|).
+Proof: the finite geometric sum; |1 − z^R| ≤ 2. ∎
+
+**M7d (DEFINITION, standing for a trip).** Let C be a square complex matrix on a finite set (what one whole trip adds, for example C = U^m). A vector ψ is **standing for C** when Cψ = ψ.
+
+**M7e (MATHEMATICS, what the sum over every number of trips leaves).** Let C be unitary. Let P be the orthogonal projection onto {ψ : Cψ = ψ}. If C has an eigenvalue other than 1, let g = min{ |1 − μ| : μ an eigenvalue of C, μ ≠ 1 } > 0. Then for every R ≥ 1:
+(1/R) Σ_{r=0}^{R−1} C^r = P + E_R with ‖E_R‖ ≤ 2/(R·g), where ‖E‖ is the largest value of ‖Eψ‖ over the vectors ψ with ‖ψ‖ = 1; if 1 is the only eigenvalue, E_R = 0.
+Proof. C = Σ_μ μ·P_μ over its eigenvalues with orthogonal projections P_μ, P_1 = P (taken as 0 if 1 is not an eigenvalue). Then (1/R)Σ_r C^r = Σ_μ (S_R(μ)/R) P_μ = P + Σ_{μ≠1} (S_R(μ)/R) P_μ, and by M7c each coefficient has size at most 2/(R·g). ∎
+
+**DIFFERENCE.** (1) The sentence says the paths "cancel". The mathematics says their share of the total goes to zero as 2/(R·|1 − z|): the sum over R rounds stays bounded while the in-step sum grows as R. For a fixed R nothing is exactly zero. (2) M7e needs C unitary (no loss on a trip). (3) "Only standing waves survive" is M7e's P: the part left is exactly the part with Cψ = ψ.
+
+### S8. "A collapse is one point of x, y, z, t. In 16 D it is one point of all 16."
+
+**M8 (DEFINITION).** A collapse is an element o ∈ Ω. The wave from o after n steps is ψ_n^o(b) = G_n^τ(b, o).
+**M8a (MATHEMATICS).** ψ_0^o(b) = 1 if b = o and 0 otherwise. Proof: M3a with n = 0. ∎ So at step 0 the wave is at the one point o. In Level 2, o is one event (x, y, z, t). In Level 3, o is one event with one internal point, so one value of every coordinate in ι.
+
+---
+
+## 2. The sentences under "What the mathematics says"
+
+Setting for this part: X a finite set, V an X × X complex matrix with
+(i) V unitary, V†V = 1, and (ii) V symmetric, Vᵀ = V.
+V is one step forward in t, as in Level 1 with every K_k = V. C = Re V and S = Im V are the entrywise real and imaginary parts, so V = C + iS with C, S real symmetric.
+
+**M9.0 (MATHEMATICS).** V⁻¹ = conj(V) (entrywise conjugate); C² + S² = 1 and CS = SC. Proof: V⁻¹ = V† = conj(Vᵀ) = conj(V) = C − iS. Then 1 = V V⁻¹ = (C + iS)(C − iS) = C² + S² + i(SC − CS); the real and imaginary parts give both claims. ∎
+(In the continuum of t: V = e^{−iHε/ℏ} with H real symmetric and ε the time step satisfies (i) and (ii).)
+
+### S9. "With no turning back in t, the wave's step over a time t is e^(−iHt/ħ), a pure rotation. With both directions in t at equal size it is cos(Ht/ħ), which is real: a standing wave in t. So option A can never give a standing wave in t."
+
+**M9a (MATHEMATICS).** For every integer n ≥ 0: ½(Vⁿ + (V⁻¹)ⁿ) = Re(Vⁿ), a real matrix. Proof: (V⁻¹)ⁿ = conj(V)ⁿ = conj(Vⁿ) by M9.0. ∎ (With V = e^{−iHε/ℏ}: Vⁿ = e^{−iH·nε/ℏ} and Re(Vⁿ) = cos(H·nε/ℏ).)
+
+**M9b (DEFINITION, standing in t about step 0).** A family (Φ_n), n ∈ ℤ, of vectors in ℂ^X is standing in t about step 0 when Φ_{−n} = Φ_n for all n.
+
+**M9c (MATHEMATICS).** For ψ_0 ∈ ℂ^X: the forward-only family Φ_n = Vⁿψ_0 (n ∈ ℤ) is standing in t about step 0 if and only if V²ψ_0 = ψ_0. The two-way family Φ_n = ½(Vⁿ + V⁻ⁿ)ψ_0 is standing in t about step 0 for every ψ_0, and is real for every n when ψ_0 is real.
+Proof. Vⁿψ_0 = V⁻ⁿψ_0 for all n iff V²ⁿψ_0 = ψ_0 for all n iff V²ψ_0 = ψ_0. The two-way family is unchanged by n → −n; it is Re(Vⁿ)ψ_0 by M9a. ∎
+
+**DIFFERENCE.** The sentence says option A "can never" give a standing wave in t. The mathematics says: it does so exactly for the waves with V²ψ_0 = ψ_0, and for no others. The sentence is too strong by that exception. Also, "both directions at equal size" in the sentence is here the sum of two paths from step 0, one going only forward and one going only backward, each with factor ½. Paths that turn at any step are M11c.
+
+### S10. "By mathematics: the Schrödinger wave at one time fixes the wave at the next from every place. That is the sum over all paths, with the turn-backs in it. By observation: on the August experiment's grid, 1,417,284 of the 1,419,857 paths turn back in x at least once, and the camera agrees with the sum over all of them."
+
+**M10a (DEFINITION, the Schrödinger wave in finite form).** In Level 1, a family ψ_0, …, ψ_M of vectors in ℂ^X with ψ_k = K_k ψ_{k−1}, that is ψ_k(b) = Σ_{m ∈ X} K_k(b, m) ψ_{k−1}(m). The sum is over every m ∈ X.
+
+**M10b (MATHEMATICS).** ψ_M(b) = Σ_a G_M((b, M), (a, 0)) ψ_0(a), the sum over all paths of M steps (M3c in Level 1). ∎
+
+**M10c (MATHEMATICS, the turn-backs are in it and cannot be left out in general).** Let X ⊂ ℝ and let G_2^{no turn}(b, a) be the sum of K_2(b, m)K_1(m, a) over the m with (m − a)(b − m) ≥ 0. Then
+G_2(b, a) − G_2^{no turn}(b, a) = Σ { K_2(b, m) K_1(m, a) : (m − a)(b − m) < 0 },
+the sum over the places m strictly outside the interval between a and b. The two sums agree for all a, b exactly when that sum is zero for all a, b. ∎
+*Calculated by the lead from the formula of M3f, not from the experiment's data:* for 17 equally spaced places from −48.72 μm to 48.72 μm, steps of size 1 and phase π(Δx)²/(λ·Δz) with λ = 795 nm, Δz = 15 mm, and a = b = the middle place: |G_2| = 15.563771 and |G_2^{no turn}| = 1, so the squares differ by the factor 0.004128.
+
+**M10d (MATHEMATICS, a number).** On 17 places in a row with the start at the middle one, the paths of 5 steps number 17⁵ = 1,419,857. Those with turns_x = 0 are the sequences that never go down or never go up: 2·C(13, 5) − 1 = 2,573. So 1,417,284 turn in x at least once. (Also found by listing all of them by program.)
+
+**M10e (OBSERVED).** M3f: the directly measured five-step distribution agrees with |Σ_j ϕ_j|², the sum being over all 17⁴ = 83,521 paths to each end place (17⁵ over the 17 end places).
+
+**DIFFERENCE.** (1) The experiment compared the camera with the full sum and with the sum of squared sizes. It did not compare the camera with a sum that leaves the turn-backs out; M10c's number is a calculation from the formula. (2) "Proved" in the sentence is M10b and M10c: the finite Schrödinger wave is the full sum, and a sum without turn-backs is a different function in general.
+
+### S11. "The tested formula never turns back in t and gives that wave exactly. So this part is your model premise."
+
+**M11a (MATHEMATICS).** M2c: Level 1 is forward only in t. M10b: it gives the finite Schrödinger wave exactly. ∎
+
+**M11b (MODEL PREMISE).** M2b for i = t.
+
+**M11c (MATHEMATICS, turning back in t with the back step undoing the forward step).** Points X × {−N, …, N}. Step table: U((x′, j+1), (x, j)) = ½V(x′, x), U((x′, j−1), (x, j)) = ½V⁻¹(x′, x), and 0 otherwise. Turn factor τ for t, 1 for the other coordinates. Then for all a, b ∈ X and |j| ≤ N:
+G_N^τ((b, j), (a, 0)) = 2^{−N} · T_N(j; τ) · (V^j)(b, a), where T_N(j; τ) = Σ { τ^{changes(s)} : s ∈ {+1, −1}^N, s_1 + … + s_N = j } and changes(s) is the number of k with s_{k+1} ≠ s_k. For τ = 1, T_N(j; 1) = C(N, (N + j)/2) when N + j is even, and 0 otherwise.
+Proof. A path of N steps from (a, 0) to (b, j) is a sign sequence s with sum j together with places. For a fixed s, the sum over the places is the matrix product of the N factors ½V^{s_k} in order, by M3c. V and V⁻¹ commute, so the product is 2^{−N} V^j. The turn factor of the path is τ^{changes(s)} and does not depend on the places. ∎
+So in this form, for every τ, the wave at step j of t is the forward Schrödinger wave V^j times a number that does not depend on the place. The dependence on place is the same with and without turning back in t. In this form the Schrödinger wave neither shows turning back in t nor fixes τ.
+
+**DIFFERENCE.** None with S11. But M11c bears on S5: see the DIFFERENCE there. M11c rests on three choices of the lead's, none of them the author's words: the step back in t is V⁻¹; the turn factor does not depend on the place; a step in t and a step in place are taken together as one table.
+
+### S12. "A real standing wave φ over t is a Schrödinger wave ψ plus its mirror in time: φ = ψ + ψ*. And ψ can be recovered from the standing wave and how it changes over t: ψ = ½(φ + iħH⁻¹ ∂φ/∂t), for real H."
+
+**M12a (MATHEMATICS, t a real number).** Let H be a real symmetric X × X matrix. If ψ : ℝ → ℂ^X is differentiable with iℏψ′ = Hψ, then φ = ψ + conj(ψ) is real and ℏ²φ″ = −H²φ.
+Proof. ψ″ = (−i/ℏ)Hψ′ = −(1/ℏ²)H²ψ, and the same holds for conj(ψ) because H is real. ∎
+
+**M12b (MATHEMATICS).** Let H be real symmetric and invertible. If φ : ℝ → ℝ^X is twice differentiable with ℏ²φ″ = −H²φ, then ψ = ½(φ + iℏH⁻¹φ′) satisfies iℏψ′ = Hψ and ψ + conj(ψ) = φ.
+Proof. ψ′ = ½(φ′ + iℏH⁻¹φ″) = ½(φ′ − (i/ℏ)Hφ). So iℏψ′ = ½(iℏφ′ + Hφ) = H·½(φ + iℏH⁻¹φ′) = Hψ. φ and H⁻¹φ′ are real, so ψ + conj(ψ) = φ. ∎
+
+**M12c (MATHEMATICS, t in steps).** With V, C, S as above: if ψ_{n+1} = Vψ_n for all n, then φ_n = ψ_n + conj(ψ_n) is real and φ_{n+1} + φ_{n−1} = 2Cφ_n. Conversely, if S is invertible and real vectors φ_n satisfy φ_{n+1} + φ_{n−1} = 2Cφ_n for all n, then ψ_n = ½[φ_n + i·S⁻¹(Cφ_n − φ_{n+1})] satisfies ψ_{n+1} = Vψ_n and ψ_n + conj(ψ_n) = φ_n.
+Proof. First part: ψ_{n+1} + ψ_{n−1} = (V + V⁻¹)ψ_n = 2Cψ_n by M9.0; take real parts (C is real). Converse: write ψ_n = ½(φ_n + iχ_n) with χ_n = S⁻¹(Cφ_n − φ_{n+1}), real. Vψ_n = ½[(Cφ_n − Sχ_n) + i(Sφ_n + Cχ_n)]. The real part is ½φ_{n+1} by the choice of χ_n. For the imaginary part, Sφ_n + Cχ_n = S⁻¹[S²φ_n + C²φ_n − Cφ_{n+1}] = S⁻¹[φ_n − Cφ_{n+1}] (C and S commute, C² + S² = 1), and χ_{n+1} = S⁻¹(Cφ_{n+1} − φ_{n+2}) = S⁻¹(φ_n − Cφ_{n+1}) by the recurrence. So Vψ_n = ψ_{n+1}. ∎
+
+**DIFFERENCE.** The sentence leaves out three conditions the mathematics needs: φ must satisfy ℏ²φ″ = −H²φ (not every real function of t does); H must be invertible (S invertible in steps) for the recovery; and H real symmetric means V symmetric, which leaves out step tables that are not symmetric.
+
+### S13. "The Schrödinger wave is the forward half of a real standing wave, and its phase and momentum are held in how the standing wave changes over neighbouring values of t."
+
+**M13a (MATHEMATICS).** In M12b, Re ψ = ½φ and Im ψ = ½ℏH⁻¹φ′. In M12c, Re ψ_n = ½φ_n and Im ψ_n = ½S⁻¹(Cφ_n − φ_{n+1}). So ψ at one time is fixed by φ at that time together with φ′ at that time (in steps: φ at that step and the next), and not by φ at that time alone. ∎
+
+**M13b (MATHEMATICS, the phase).** At a place x with ψ(x) ≠ 0 the phase of ψ(x) is the angle of the point (Re ψ(x), Im ψ(x)) = (½φ(x), ½ℏ(H⁻¹φ′)(x)). ∎
+
+**M13c (MATHEMATICS, the motion; X a row of equally spaced places with spacing h, and the textbook's expression for the flow of the odds between neighbouring places, j(x) = (ℏ/(m·h))·Im(conj(ψ(x))·ψ(x + h)), taken as a DEFINITION here).** With ψ = ½(φ + iχ), χ = ℏH⁻¹φ′ real: j(x) = (ℏ/(4·m·h))·(φ(x)χ(x + h) − χ(x)φ(x + h)). If φ′ = 0 at a time then χ = 0 and j = 0 at every place at that time.
+Proof. conj(ψ(x))ψ(x + h) = ¼(φ(x) − iχ(x))(φ(x + h) + iχ(x + h)), whose imaginary part is ¼(φ(x)χ(x + h) − χ(x)φ(x + h)). ∎
+
+**DIFFERENCE.** "Forward half" in the sentence is the equation φ = ψ + conj(ψ) of M12. "Held in how the standing wave changes over neighbouring values of t" is M13a. "Momentum" in the sentence is carried here only by M13c, which takes the textbook's expression for the flow as a definition; momentum has no definition of its own in this file.
+
+---
+
+## 3. Two other sentences of the lead's from the same day
+
+### S14. "In that experiment the phase is pure Geometry. The action formula they test is the path's length in wavelengths, in its small-angle form."
+
+**M14 (MATHEMATICS).** The experiment's action of one step over ℏ is π(Δx)²/(λ·c·ε) (M3f; "the discrete free-particle Lagrangian πℏ(x_k − x_{k−1})²/(λcε²)" times ε, over ℏ). Put Δz = c·ε. The straight segment from (x, z) to (x + Δx, z + Δz) has length L = √(Δz² + Δx²). Then for all real Δx and Δz > 0:
+0 ≤ (Δx)²/(2Δz) − (L − Δz) ≤ (Δx)⁴/(8Δz³).
+Proof. Put u = (Δx/Δz)² ≥ 0. √(1 + u) ≤ 1 + u/2 gives the left side. For the right side, 1 + u/2 − √(1 + u) = (u²/4)/(1 + u/2 + √(1 + u)) ≤ u²/8. Multiply by Δz. ∎
+So (2π/λ)(L − Δz) and the experiment's π(Δx)²/(λ·Δz) differ by at most (2π/λ)·(Δx)⁴/(8Δz³), and Δz is the same for every path. At the grid's largest step, Δx = 97.44 μm and Δz = 15 mm, (Δx)⁴/(8Δz³) = 3.338761039… × 10⁻¹² m, against λ = 795 nm.
+
+**DIFFERENCE.** "Is the path's length in wavelengths" holds up to that bound, not exactly; the sentence says "in its small-angle form", which is this. "Pure Geometry" is the lead's reading: the formula holds a length of the path and one length λ, and nothing else.
+
+### S15. "In three space dimensions, the sum over all paths between two places, over every duration, is exactly inverse to the distance between them."
+
+**M15a (MATHEMATICS, equal positive sizes; the continuum).** For D > 0 and r > 0: ∫_0^∞ (4πDt)^(−3/2) e^{−r²/(4Dt)} dt = 1/(4πD·r).
+Proof. Substitute s = r²/(4Dt): the integral is (1/(4π^(3/2)·D·r))·∫_0^∞ s^(−1/2) e^(−s) ds = (1/(4π^(3/2)·D·r))·√π. ∎
+In d space dimensions the same integral is Γ(d/2 − 1)/(4π^(d/2)·D)·r^(2−d) for d ≥ 3.
+
+**M15b (NOT PROVED HERE).** The same with the phase e^{imr²/(2ℏt)} in place of e^{−r²/(4Dt)}: the integral does not converge absolutely.
+
+**DIFFERENCE.** (1) "Exactly" holds for M15a, which is the continuum with equal positive sizes. On a finite grid of places the sum of all powers of a step table is not exactly inverse to the distance. (2) With phases (the tested formula) it is M15b, not proved here. (3) The sentence does not say which sizes and phases the paths have; M15a is one choice.
