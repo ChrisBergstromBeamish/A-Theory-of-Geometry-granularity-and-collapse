@@ -82,8 +82,12 @@ Each value carries a label that says how it was obtained. The census's own talli
 3. **Follow the width or the lifetime together with the rest energy.** The census holds 540 widths and 63 lifetimes beside the rest energies. In the reference file the entries COL-015 to COL-017 (the muon's decay constant, and the form of the survival function) are where a lifetime meets the theory.
 4. **Pin one edition.** Done: the 2026 edition, by the hashes above.
 
+## The program that lists them
+
+`tools/pdg_sources.py` prints the measurements behind any value of the Group: for a node (`node S004T`), for a census row (`census CEN-0011`), for an entry of the reference file (`entry COL-015`), or as a report over the whole reference file (`SOURCES_BEHIND_GROUP_VALUES_v0.1.md`). For each measurement it says whether the Group used it and whether a reading in `readings/` is a reading of it.
+
 ## What is missing
 
 - For every entry that the fixing map marks "needs a source read", the single measurements behind the Group's values, read at their sources. The map lists them.
-- No observation of spin and none of speeds and clocks has yet been read at its source (the inventory of observations lists 23 and 9, all from compilations, named only, or from memory).
+- Of the 23 observations of spin in the inventory, one has been read at its source (Phipps and Taylor 1927, on 18 December; `readings/READING_phipps_taylor_1927.md`). Of the 9 on speeds and clocks, none: all are from compilations, named only, or from memory.
 - The newest measurements of exotic states are on disk only as the Group's entries.

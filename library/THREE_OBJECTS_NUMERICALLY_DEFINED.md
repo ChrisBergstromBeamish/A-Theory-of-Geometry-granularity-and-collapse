@@ -1880,6 +1880,7 @@ Each observation keeps the number it has in the inventory `fixing/OBSERVATIONS_O
 
 - What was observed: "KATRIN (BTSP): the listing's inferred limits and squared-rest-energy values."
 - Inventory id: O-062
+- Group node: S066MAE (the electron-based antineutrino's rest energy). Found by program on 18 December 2026: it is the node of the Particle Data Group's 2026 database, in its summary tables, whose value is "<0.45" eV; the Group labels it "BEST LIMIT: best limit among available data". The measurements behind it: `fixing/SOURCES_BEHIND_GROUP_VALUES_v0.1.md`.
 - Value: "nubar MASS SQUARED (electron based)" "-0.14+0.13-0.15" eV² (value -0.1425647241003134, +0.1297105960282386, −0.1495559127151796), 16 measurements; "nubar MASS (electron based)" "<0.45" eV (90 per cent), 24 measurements. Site 4.3: "KATRIN Collaboration, Science 388 (2025) reports E β = m β c ² < 0.45 eV at 90% confidence"
 - Uncertainty: as printed: +0.13 −0.15 eV²; the bound at 90 per cent
 - Unit: eV² and eV
@@ -1920,6 +1921,7 @@ Each observation keeps the number it has in the inventory `fixing/OBSERVATIONS_O
 
 - What was observed: "rest energies and free-particle mean lives from the 2026 PDG lepton tables , pp. 1–2"
 - Inventory id: O-069
+- Group node: S003M (e MASS), S004M (mu MASS), S035M (tau MASS). Found by program on 18 December 2026: each is the one node of the Particle Data Group's 2026 database whose value is the one printed here ("0.51099895069+-0.00000000016", "105.6583755+-0.0000023", "1776.93+-0.09" MeV). The Group labels all three "OUR AVERAGE"; for the electron and the muon its list has one measurement in use, an adjustment of constants (Rev. Mod. Phys. 97, 025002, 2025); for the tau, ten. The measurements behind each: `fixing/SOURCES_BEHIND_GROUP_VALUES_v0.1.md`.
 - Value: e− "0.51099895069(16)" MeV; μ− "105.6583755(23)" MeV; τ− "1776.93(9)" MeV; the page's check script: `charged_MeV = [("e", .51099895069, 1.6e-10), ("mu", 105.6583755, 2.3e-6), ("tau", 1776.93, .09)]`
 - Uncertainty: as printed: (16), (23) and (9) in the last digits
 - Unit: MeV
@@ -1933,6 +1935,7 @@ Each observation keeps the number it has in the inventory `fixing/OBSERVATIONS_O
 
 - What was observed: "Take four inputs from the 2026 Particle Data Group physical constants and gauge and Higgs boson tables ."
 - Inventory id: O-071
+- Group node: S043M (W MASS), S044M (Z MASS), S126M (H MASS). Found by program on 18 December 2026: each is the one node of the Particle Data Group's 2026 database whose value is the one printed here ("80.3625 +-0.0077", "91.1879+-0.0020", "125.13+-0.11" GeV). The Group labels the W's value "OUR EVALUATION: not from direct measurement, but evaluated from measurements of related quantities", and the other two "OUR AVERAGE". No node was found for G_F or for α_s; they stand in the Group's review of constants. The measurements behind each: `fixing/SOURCES_BEHIND_GROUP_VALUES_v0.1.md`.
 - Value: G_F "1.1663785(6) × 10⁻⁵ GeV⁻²"; m_W "80.3625 ± 0.0077 GeV"; m_Z "91.1879 ± 0.0020 GeV"; m_H "125.13 ± 0.11 GeV"; "α s = 0.1180 ± 0.0009" at m_Z (Inputs.json: "alpha_s_mZ": 0.118)
 - Uncertainty: as printed: (6) in the last digit of G_F; ± 0.0077, ± 0.0020, ± 0.11 GeV; ± 0.0009
 - Unit: GeV⁻² for G_F; GeV for the masses; pure number for α_s
@@ -2005,6 +2008,7 @@ Each observation keeps the number it has in the inventory `fixing/OBSERVATIONS_O
 
 - What was observed: the Z invisible width and related Z readings: "The PDG summary table gives 499.3 ± 1.5 MeV for the invisible width"
 - Inventory id: O-088
+- Group node: S044W6 (the Z's width to invisible states), S044W4 (its width to a pair of charged leptons), S044AE (A(e)). Found by program on 18 December 2026: each is the one node of the Particle Data Group's 2026 database whose value is the one printed here ("499.3+-1.5" MeV, "83.984+-0.086" MeV, "0.1515+-0.0019"). The Group labels the first and the third "OUR AVERAGE" and the second "OUR FIT: from constrained or overdetermined multi-parameter fit of selected data". "500.5 ± 1.5" and "2.9963 ± 0.0074" are the 2026 value of no node; the page takes them from the Group's electroweak review. The measurements behind each: `fixing/SOURCES_BEHIND_GROUP_VALUES_v0.1.md`.
 - Value: "499.3 ± 1.5 MeV" (Inputs.json: "held_out_Z_invisible_width_MeV": [499.3, 1.5]); "Table 10.4 lists a separate extraction assuming lepton universality, 500.5 ± 1.5 MeV"; "83.984 ± 0.086 MeV assuming lepton universality" (one charged lepton); "an effective light neutrino count of 2.9963 ± 0.0074"; "The tabulated value is 0.1515 ± 0.0019" (A_e)
 - Uncertainty: as printed: ± 1.5, ± 1.5, ± 0.086 MeV; ± 0.0074; ± 0.0019
 - Unit: MeV; pure number for the neutrino number and A_e

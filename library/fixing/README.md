@@ -111,7 +111,37 @@ The fixing map names sources that must be read before an entry can move. Four we
 | Pavan 2001 (pion–proton elastic cross sections), arXiv:nucl-ex/0103006 | full text | No printed column of its tables is a registered reading; every cross section comes through simulated and calculated factors. At 193.15 MeV the solid-target results are "consistently larger" than the liquid-target ones, the cause is "unclear", and the two agree within their bands because the authors raised both normalization uncertainties to 2.5%. |
 | Wen 2026 (single photons over all paths of 5 steps) | less than full text: the supplement and the data set could not be fetched (the sites refused automated requests) | The paper never measures a whole path; a path's contribution is the product of separately measured single steps. The one comparison of a direct reading (the camera's five-step distribution) with that product is its Figure 3, for which no number is printed. The numbers are in `Fig3.xlsx` of the data set (doi 10.5061/dryad.x0k6djj14). |
 
-The reference file's entries for these observations carry the readings (OBS-075, OBS-045, OBS-095). No entry has changed state: each of these observations came through a model, and none has yet a second, separate observation read at its source to test it.
+| Phipps and Taylor 1927 (a ray of hydrogen atoms in an inhomogeneous magnet), Phys. Rev. 29, 309 | full text, through the text layer of the publisher's scan; the figures not seen | With the magnet on, the deposit shows two deflected lines, and by reflected light a central undeflected line as well, which the authors assign, "tentatively", to hydrogen that is not atomic. The paper concludes a magnetic moment of one Bohr magneton within 10 percent, through a deflection equation and a speed of the atoms taken from the temperature. It gives no value of a spin. Our inventory's row says "split into two deflected beams" and "e− J = 1/2"; neither the central line nor the absence of a spin value is in the row. |
+
+The reference file's entries for these observations carry the readings (OBS-075, OBS-045, OBS-095). No entry has changed state: each of these observations came through a model, and none has yet a second, separate observation read at its source to test it. The reading of Phipps and Taylor gives the Geometry's formal file its one observed line on spin.
+
+Every reading is named in `readings/READ_AT_SOURCE.json`, with what it is a reading of and how far it was read.
+
+## The measurements behind the Group's values: a program (18 December 2026)
+
+`tools/pdg_sources.py` prints, for a node of the Particle Data Group's database, for a census row, or for an entry of the reference file, the Group's value and every single measurement behind it: its value, its reference, its DOI, whether the Group used it, and whether a reading in `readings/` is a reading of it. Its cases are in `tools/test_pdg_sources.py` (a toy database; 16 of 16 pass).
+
+`SOURCES_BEHIND_GROUP_VALUES_v0.1.md` is its report over the whole reference file: 8 entries reach 28 values of the Group, behind which the database lists 375 measurements (a measurement that enters several entries is listed under each); the Group used 118 of them; one has been read at its source here (MuLan 2013).
+
+Two things the program brought out:
+
+- **It reaches a value only where a file names the node.** Four observations named the Group only in words. Their nodes were found by program, by the exact value each prints, and written into them on a line "Group node:" (the charged leptons' rest energies; the W, the Z and the Higgs boson; three quantities of the Z; the antineutrino limit).
+- **Its first version marked a measurement as read whenever a reading file mentioned its reference.** That marked nine measurements of the muon's mean life as read where one was. Now a measurement is marked only if `READ_AT_SOURCE.json` names it as what a reading is a reading of.
+
+## Sources fetched and not yet read (18 December 2026)
+
+Ten readers were started on the sources below. All ten stopped on a usage limit before writing a reading. What they fetched is on disk (not on GitHub: the papers are other people's), and each reader can be taken up again where it stopped.
+
+| Kind | Sources | State |
+|---|---|---|
+| Spin | Goldhaber, Grodzins and Sunyar 1958; Dennison 1927; UA1 1989 (the W); the LEP and SLD report of 2006 (the Z); ATLAS 2013 (the Higgs boson); DELCO 1978 (the tau) | copies made, text layers made; not read |
+| Spin, early experiments | Gerlach and Stern 1922; Beth 1936 | for Beth the publisher's file was fetched, not read; for Gerlach and Stern only the publisher's page |
+| Speeds and clocks | the Fermi report on GRB 090510 (2009); Botermann and others 2014 (stored lithium ions); Fizeau 1849 | fetched; Fizeau's scan has no text layer; none read |
+| Speeds and clocks, not fetched | Evenson and others 1972; Bertozzi 1964; Alväger and others 1964 | nothing on disk |
+| A second measurement of the muon's mean life | FAST 2008; MuLan 2007 | fetched from arXiv; not read |
+| The charged leptons' rest energies | BESIII 2014 and Belle II 2023 (the tau) | fetched; not read |
+| The running quark values | Antusch, Hinze and Saad 2025, versions 1 and 2 | fetched; not read |
+| Newer heavy states | LHCb, arXiv:1911.08594, 2603.28456, 2609.21921 | fetched; not read |
 
 ## What "fixed" means here
 
