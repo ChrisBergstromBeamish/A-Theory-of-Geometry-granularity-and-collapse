@@ -1,10 +1,12 @@
 # The three objects, fully numerically defined: the Geometry, Granularity and the Collapse
 
-**The one reference file.** Version 0.1, 18 December 2026. Written by Claude from the files on disk.
+**The one reference file.** Version 0.2, 18 December 2026. Written by Claude from the files on disk.
+
+**The fixing work is closed for now** (the author, 18 December 2026, msg_2170: "I think we've done a good job for the fixing. For now, I'll accept you suggestions for open questions so we can close it out and continue."). This file is where it stands. What was settled, and what is left, is in [`fixing/README.md`](fixing/README.md).
 
 **This version is not yet fully numerically defined.** It lists every number, choice and table of the three objects and says, for each, whether it is fixed, by what, and what would fix it if it is not. The file is complete when no entry is left in one of the four states NOT FIXED, NOT STATED ON FILE, FILES DISAGREE or FIXED ON FILE, NOT RE-CHECKED, and no entry rests on something that the files label IMPORT or UNTRACED. The two lines below are read by a program, which refuses the file if they do not agree with the entries.
 
-Totals: numbers 135; fixed and tested 0; fixed on file, not re-checked 8; given by the mathematics 13; set by the definition of the units 3; set by a premise 17; a definition 2; free by result 3; not fixed 59; not stated on file 15; files disagree 15
+Totals: numbers 135; fixed and tested 0; fixed on file, not re-checked 8; given by the mathematics 13; set by the definition of the units 4; set by a premise 21; a definition 2; free by result 3; not fixed 60; not stated on file 15; files disagree 9
 
 Complete: no
 
@@ -52,10 +54,10 @@ An entry is a list of labelled lines. `What` says what the number is. `State` is
 
 The observation that tests a number is never one that fixes it. An observation's entry says how its source was read (`full text`, `abstract only`, `compilation only`, `named only`, `from memory`) and whether the number is `RAW` or came `THROUGH A MODEL`, with the model named.
 
-## What version 0.1 is, and what it is not
+## What this file is, and what it is not
 
 - It is made from two inventories finished on 18 December 2026: [`fixing/TO_FIX_v0.1.md`](fixing/TO_FIX_v0.1.md) (everything left to fix) and [`fixing/OBSERVATIONS_ON_FILE_v0.1.md`](fixing/OBSERVATIONS_ON_FILE_v0.1.md) (every observation on disk). Each row of the first is one entry here, in the same order and with the same number (F-GRN-12 is GRN-012).
-- No number was fixed anew for this version, and none was tested. No entry has the state FIXED AND TESTED.
+- No number has been fixed anew. One held-out test has been made (COL-015, the muon's mean life), and it comes out apart. No entry has the state FIXED AND TESTED.
 - Every value is given at every digit its file prints. Nothing is rounded.
 - The Geometry is the site's 16 (the author, msg_2159, 18 December 2026): x, y, z, ct and 12 internal directions, 1 for electric charge, 3 for spin and 8 for colour. The object files of Granularity and of the Collapse were written on 2 December on seven internal spaces, which that decision supersedes; their rows for each internal space have not yet been rewritten on the 16. The superseded internal constants are listed in section 1.7 of the first inventory and are not entries here.
 - Nothing from general relativity fixes anything here, and neither does a textbook result that the theory does not derive.
@@ -67,6 +69,7 @@ After each step of the plan the entries change state: an entry leaves NOT FIXED 
 | Version | Date | What changed |
 |---|---|---|
 | 0.1 | 18 December 2026 | made from the two inventories; nothing fixed anew |
+| 0.2 | 18 December 2026 | (1) Twenty-four sources read at their sources; the observations behind the muon's mean life, the charged leptons' rest energies, the running quark values, the Z's quantities, the H1 cross sections and the pion–proton cross sections carry what the readings found. (2) The first held-out test, written into COL-015: the muon's mean life from a separate experiment lies 2.90 of the uncertainties together above the value on file. (3) The open questions settled for now on the author's word (msg_2170); each entry they touch has a line "Settled for now" and, where its state changed, a line "State before". Changed states: UNI-003, UNI-005 and UNI-007 from FILES DISAGREE to NOT FIXED; UNI-004 from FILES DISAGREE to SET BY THE DEFINITION OF THE UNITS; GRN-015 and INT-012 from FILES DISAGREE to SET BY A PREMISE; GRN-009 and COL-023 from NOT FIXED to SET BY A PREMISE. No number was fixed anew, and none is yet fixed and tested. |
 
 # The three objects, fully numerically defined, version 0.1: part A, the Geometry (space and time, the internal space) and the sum over paths
 
@@ -462,7 +465,11 @@ The object in mathematics, as on file.
 - Inventory id: F-INT-12
 - Kind: a choice of two
 - Where it enters: GEOM S7 to S9 (9.1 "U(1)_electric", 9.2 "U(1)_charge"); 2.5 section 04; 2.6 sections 01 to 03.
-- State: FILES DISAGREE
+- State: SET BY A PREMISE
+- State before: FILES DISAGREE
+- Value: electric charge.
+- Premise: axiom A2 as the author approved it on 18 December 2026 (msg_2160, msg_2162): "1 for electric charge".
+- Settled for now: accepted by the author on 18 December 2026 (msg_2170), on the lead's suggestion. The approved wording is taken strictly. Article 2.6 uses the same circle for hypercharge; that route is then not the Geometry's as approved. The article is not changed; rebuilding its route waits on the author's word.
 - The files say: 2.6 section 02: "For a single construction across the transition, use the abelian circle for the integer hypercharge weight y in the unbroken theory." … "It is a modelling choice about the common geometry."; 2.6 formula (1), as TO_FIX section 2.8 gives it: "y = 3Y_W, t = 2T_W³, n = 3Q, 2n = 3t + y"; TO_FIX D-16, from 2.6: "y_h = 3", "y_q = 1", "y_u = 4", "y_d = −2". Against: 2.5 section 04, an electric circle: "In the second expression we use the series convention that three winding units equal one positive elementary charge."; TO_FIX D-16, from 2.5: "YW=1/3" for the left quark doublet, right-handed "4/3 and −2/3". 2.6's own second route (section 03): "Replace the hypercharge circle by an electric angle φ and impose two extra identifications on the product of spin, colour and electric spaces." 9.1 l.324 and 326 (GEOM S7): "U(1)_electric"; 9.2 l.340 (GEOM S9): "U(1)_charge".
 
 ### INT-013: the normalization of the generators
@@ -971,7 +978,11 @@ The object in mathematics, as on file.
 - Inventory id: F-GRN-09
 - Kind: a choice
 - Where it enters: OR K-X.14 (l.454); GRN-T (l.614 onward).
-- State: NOT FIXED
+- State: SET BY A PREMISE
+- State before: NOT FIXED
+- Value: Granularity is the constraint on what is possible; it does not name how the wave changes from one moment to the next.
+- Premise: the author's word of 1 December 2026 (msg_995), to the reading "the constraint on what's possible": "This is the correct one, but make sure it's what the math tells us." The Granularity object file (R-2): "msg_995 leads; forms B and C are not rewritten."
+- Settled for now: accepted by the author on 18 December 2026 (msg_2170): msg_995 is followed. His condition stands with it: "make sure it's what the math tells us"; no file has yet shown this from the mathematics.
 - Would be fixed by: No file names an observation that would fix it. OR K-X.14 (l.454) gives it as "the author's (forms B and C against form A)".
 - The files say: OR l.649: "K-X.14 stays NOT FIXED." OR R-2 (l.773): "msg_995 leads; forms B and C are not rewritten." OR K-X.14: "Home of carrying motion to the next moment: COL-17, the Collapse file, pointing to registry 2.3 (WHW row 18, msg_871)."
 
@@ -1035,7 +1046,11 @@ The object in mathematics, as on file.
 - Check on file: `fixing\CHECK_eta_max_literal_reading.md` (18 December 2026, by a Claude helper; not yet checked by a second reader). Its verdict: the two versions agree. On the author's literal reading the interference term is 2·Re(e^{iφ}A), zero at every relative phase φ exactly when A = 0, so η_max = 0 for every packet; the Collapse's condition C2 (the wave is nonzero at every place of the observable universe) excludes disjoint occupied supports, which that reading does not use. Not settled by it: whether a packet that C2 admits has any step that passes on the literal reading (the question of registry entry 2.6). The state of this entry is left as it is until the check has a second reader.
 - Kind: numbers
 - Where it enters: (MS 25), (MS 26), (MS 32) (OR GRN-20, l.87 to l.96); `ruler_floor`, d ≥ √(2(1 − η_max))/Λ (OR GRN-21, l.104); OR K-M3.5 (l.268); the Collapse file's X-17 (a pointer to it); ROOTS row 2.7.
-- State: FILES DISAGREE
+- State: SET BY A PREMISE
+- State before: FILES DISAGREE
+- Value: η_max = 0, and so η = 0 for every packet of the class.
+- Premise: registry entry 2.7 read literally, by the author's word of 6 December 2026 (msg_1483): "I mean this quite literally. Granularity enforces a minium distance in m3. M1 is no difference." On that reading DERIVE-EPSILON-FLOOR (section 5, Fix C2) gives η_max = 0: the interference term is 2·Re(e^{iφ}A), which is zero at every relative phase φ exactly when A = 0.
+- Settled for now: accepted by the author on 18 December 2026 (msg_2170). His later word decides between the two files, and the check on file finds that it does not clash with the Collapse's condition C2. That check has one reader. Not settled by it: whether a packet that C2 admits has any step that passes.
 - The files say: OR K-M3.5 (l.268), state NOT FIXED: "η_max = 0 "for literal orthogonality" in the same pairing (MS A7); otherwise "the separation margin throughout the class" (II-gran App. D); "No physical value of an energy cap or separation margin is fixed by counting packets." (II-gran §4)", and from the Collapse file's X-17: "η_max = 0 "by derivation" only for literal disjoint canonical support, which C2 excludes". ROOTS row 2.7 (roots.json l.20694, registry entry 2.7 of `THINGS_THAT_JUST_ARE.md` l.55): "The session's note (v0.10): the author reads it literally (msg_1483): no interference at any relative phase, at other places in time as in space. On that reading DERIVE-EPSILON-FLOOR (section 5, Fix C2) gives A4 with eta_max = 0." Site 9.10 l.310 (resolved spin directions of the proton example): "Choose η = 1/√3." Site 9.3 l.417, the interactive panel's threshold at "Allowed overlap η0.50".
 - Note: OR K-M3.5 (l.268) quotes the deciding observation from II-C Appendix D: "Supply transport of the same complete wave and its measured occupied density to a common comparison space, then calculate b⁺, A, and sup_accepted\|A\| on the declared class. Test near-aligned preparations as well as phase-orthogonal ones." OR l.276: "(26) depends on η_max and E_D^cap only through (1 − η_max)/E_D^cap." OR l.96: "η < 1 cannot be dropped: at η = 1 the step (0, 0) passes (LS2 section 5)."
 
@@ -1255,7 +1270,10 @@ The object in mathematics, as on file.
 - Inventory id: F-UNI-03
 - Kind: a number
 - Where it enters: AN-3 (AN l.87); FUND-1 `three_fundamental`; OG M3-e (l.439), X-k; ROOTS 3.3 (as TO_FIX gives it); CONST §2 (l.62), §3.1 (l.93); every length in metres (OG M3-e).
-- State: FILES DISAGREE
+- State: NOT FIXED
+- State before: FILES DISAGREE
+- Would be fixed by: the registering of one vibration (the anchor AN-3). AN-3's own words: "None named, because it is not registered. A candidate: an internal speed registered on the same rulers and clock as C (SPEED-3 A-MEASURE). Question 10 is with the author."
+- Settled for now: accepted by the author on 18 December 2026 (msg_2170), on the lead's suggestion. Numbers are written in the SI's units, the metre and the second, which are defining values. The theory's own unit of length, one registered vibration (AN-3), stays not registered. This is the closure the anchors candidate already holds: "the SI second and metre stand beside AN-3, exact by definition; AN-3 stays NOT YET REGISTERED." So the two files no longer stand against each other: one names the unit in which numbers are written, the other the unit that is still to be fixed.
 - The files say: AN-3 (AN l.87): "NOT YET REGISTERED"; "the unit of length, with AN-1 and AN-2 (`three_fundamental`)". OG M3-e (l.439): "NOT FIXED | AN-3, "one registered vibration": NOT YET REGISTERED (OBS AN-3); with AN-1 and AN-2 it fixes every unit (`three_fundamental`). The SI metre through C (its value is held by AN-2, `ANCHORS_v0.2.md`) is a defining value (IMPORT)". CONST l.62 (symbol C): "The definition of the metre (section 3.1). Exact."; CONST l.93 quotes BIPM: "The metre, symbol m, is the SI unit of length." "It is defined by taking the fixed numerical value of the speed of light in vacuum c to be 299 792 458" "when expressed in the unit m s–1, where the second is defined in terms of the caesium frequency ΔνCs."; CONST l.100: "1 m = (N_C)⁻¹ · C · 1 s = (N_Cs / N_C) · C / Δν_Cs." AC2 (l.9613): "closed **[C2]**: the SI second and metre stand beside AN-3, exact by definition; AN-3 stays NOT YET REGISTERED."
 - Note: AN-3 (AN l.87), its test: "None named, because it is not registered. A candidate: an internal speed registered on the same rulers and clock as C (SPEED-3 A-MEASURE). Question 10 is with the author." OG M3-e (l.439): "A registered vibration; candidate SPEED-3 (a), a same-tag size and rate pair with the internal ruler registered on the same rulers and clock as C (OBS AN-3; DO-12). Not on file. Every length in metres rests on it." Site 4.3 l.565, as TO_FIX quotes it: "To obtain lengths in metres we must independently fix a speed, or supply a calibrated length."
 
@@ -1265,7 +1283,12 @@ The object in mathematics, as on file.
 - Inventory id: F-UNI-04
 - Kind: a number
 - Where it enters: OG 1-f (l.459); CONST §3.1 (l.95, l.99), §4 (l.172); AC2 AN-3, "beside_it".
-- State: FILES DISAGREE
+- State: SET BY THE DEFINITION OF THE UNITS
+- State before: FILES DISAGREE
+- Value: 9 192 631 770
+- Unit: Hz
+- Defined in: the SI: "ΔνCs is 9 192 631 770 Hz," "exact (a defining constant)" (`CONSTANTS.md`, as the first inventory's disagreement D-05 quotes it).
+- Settled for now: accepted by the author on 18 December 2026 (msg_2170), on the lead's suggestion. Times are written in the SI second. See UNI-003 for the unit of length and for the anchor AN-3, which stays not registered.
 - The files say: OG 1-f (l.459): "time unit (convention or number) | NOT FIXED | follows from the length unit (M3-e) and C (`three_fundamental`)". CONST §4 (l.172): ""the unperturbed ground state hyperfine transition frequency of the caesium 133 atom ΔνCs is 9 192 631 770 Hz," | exact (a defining constant) | Hz | DEFINITION: the second". CONST l.95 quotes BIPM: "The second, symbol s, is the SI unit of time. It is defined by taking the fixed numerical value of the caesium frequency ΔνCs," "the unperturbed ground-state hyperfine transition frequency of the caesium-133 atom, to be 9 192 631 770" "when expressed in the unit Hz, which is equal to s–1."; CONST l.99: "Δν_Cs = N_Cs s⁻¹,   so   1 s = N_Cs / Δν_Cs;". AC2 (l.9630): "closed **[C2]**: Δν_Cs is carried beside AN-3."; AC2 (l.9613): "the SI second and metre stand beside AN-3, exact by definition; AN-3 stays NOT YET REGISTERED."
 - Note: TO_FIX gives this row as NOT FIXED in OG's words; its disagreement D-05 ("The units of length and time (F-UNI-03, F-UNI-04)") touches it, so the state is FILES DISAGREE. The inventory's O-154 (Δν_Cs) is marked DEFINITION there and is not an observation of this part.
 
@@ -1275,7 +1298,10 @@ The object in mathematics, as on file.
 - Inventory id: F-UNI-05
 - Kind: a number
 - Where it enters: AN-4 (AN l.88); OG X-j (l.626, a pointer to AN-4); CONST §2 (l.63), §3.2, §4 (l.174, l.175); AC2 AN-4; every L = 2G𝓜/C² (OG X-j).
-- State: FILES DISAGREE
+- State: NOT FIXED
+- State before: FILES DISAGREE
+- Would be fixed by: the theory computing the raw torsion-balance readings directly. The anchors candidate: "So G is NOT FIXED until our physics computes the raw torsion-balance readings directly".
+- Settled for now: accepted by the author on 18 December 2026 (msg_2170). His later word decides between the two files. His yes of 3 December (msg_1225) carried the CODATA value; his answer of 8 December (msg_1598) is later, and by it "the value below is the comparison side's reading only and G is NOT FIXED" (the Geometry object file, row X-j). The CODATA value, "6.674 30 x 10-11 m3 kg-1 s-2" with "0.000 15 x 10-11 m3 kg-1 s-2", stands as the comparison side's reading.
 - The files say: CONST §4 (l.174, 3 December 2026): "G | "6.674 30 x 10-11 m3 kg-1 s-2" | "0.000 15 x 10-11 m3 kg-1 s-2" | m³ kg⁻¹ s⁻² | OBSERVED: laboratory readings (section 3.2), joined by CODATA's adjustment"; l.175: ""2.2 x 10-5"; "6.674 30(15) x 10-11 m3 kg-1 s-2""; l.184: "The decision (the author, 3 December 2026, msg_1225: "yes"): G is carried exactly as CODATA 2022 prints it, with its printed standard uncertainty. No digit is cut and none is padded." CONST l.136: "This step is not yet understood. Until it is, N1 holds for G only as "G is the laboratory's reading"." OG X-j (l.626): "held by AN-4 (a pointer, not counted here; errata, 5 December 2026; since 8 December 2026, msg_1598, the value below is the comparison side's reading only and G is NOT FIXED): G = 6.674 30(15) × 10⁻¹¹ m³ kg⁻¹ s⁻², as CODATA 2022 prints it, with its printed standard uncertainty". AC2 (l.453): "The author, 8 December 2026 (msg_1598, '2. yes'): a value read through a model whose premises fail the tests here stands only as the comparison side's reading and decides nothing. So G is NOT FIXED until our physics computes the raw torsion-balance readings directly; the printed digits above are kept, as that reading". AC2 C6 (l.907): "since 8 December 2026 (the author's word) G is not fixed, its value the comparison side's reading only (lib-anchors AN-11: the 23 of the 27, G among them)". AN-4 (AN l.88, 2 December): "Cavendish 1798 torsion readings: a calibrated torsion contrast, G = κ_tor Δθ/ΔS, through the reductions L7 and L8 (IMPORT)", the number it fixes "the absolute gravitational normalization", no value. AC2 (l.462), listed and not edited: "G. Fixed by torsion-balance readings (Cavendish 1798)." (`AXIOMS_GR_v0.4.html`:97). The general-relativity site's Fundamental Units page, as OBSI section 2 quotes it: "The historical readings fix three: two constants of the electric space, \(\kappa_Q\) and \(s_Q\), and \(G\)".
 - Note: the observations named: Cavendish 1798 (OBS-119, OBS-120), its experiment 17, held out (OBS-121), and CODATA 2022 (OBS-122). AN-4's flag, in its words (AN l.88): "**Flag (rule 8):** inside its reduction, one universal G sets the response of every energy. That is GR1, equal fall (`SECONDARY_AXIOMS_v0.2.md`, Part 6). The reduction also holds the shell step (L8)." AN-4's test: "No second observation on file tests G alone. Named candidates: a two-source torsion series (TWO); cG_tide (PILOT-P P7) for the receiver's own response λ_G, which G does not fix (`Unfixed.Constants.lamG`)." OBSI section 2: "Experiment 17 tests the repeatability of the same apparatus, not G against another kind of reading." (OBS:58).
 
@@ -1295,7 +1321,10 @@ The object in mathematics, as on file.
 - Inventory id: F-UNI-07
 - Kind: a number
 - Where it enters: AN-7 (AN l.91); OG Q-d (l.480); AC2 AN-7; CONST-BASELINE; MIN-1; FUND-1 F4; SPEED-1 to SPEED-3 (AN-7); OR premise table, P5 (l.827).
-- State: FILES DISAGREE
+- State: NOT FIXED
+- State before: FILES DISAGREE
+- Would be fixed by: the theory computing the raw readings behind the anchor AN-7 directly, without the relation that the files label IMPORT.
+- Settled for now: accepted by the author on 18 December 2026 (msg_2170), on the lead's suggestion. The author's answer of 7 and 8 December (msg_1592: "let's do 2."; msg_1598: "2. yes"), by which a value read through a model whose premises fail the tests here is the comparison side's reading only, is taken to reach κ_Q as it reaches G. No file says so: this is the lead's reading of his answer, for him to correct. The values on file stand as the comparison side's readings.
 - The files say: AN-7 (AN l.91): "Millikan 1913 oil drop: q = (b d/E)(1/t_g + 1/t_F), with L6. Millikan 1916 photoelectric slope: dV/dν = 2π/κ_Q, with L5."; the number it fixes: "s_Q and κ_Q; e = κ_Q s*"; label: "OBSERVED raw readings, fixed only through the reductions L5 and L6 (IMPORT) and the primitive-step identification (inventory 4.5)"; last column: "The 1916 reading fixes κ_Q, through L5. The unit is fixed by the standing-wave axiom, s* = ħ (AN-1), so e = κ_Q s*. The 1913 reading, through L6 and the primitive-step identification, then tests the unit; AN-1 holds the test's numbers." AN-11 (AN l.95), in the same file, lists as not yet fixed "the 24 of the Pilot and the rest of the 27 (κ_Q, λ_G and the Forms' constants among them)". OG Q-d (l.480): "FIXED, through IMPORT reductions | κ_Q = 2π/S_V (`Algebra.oil_voltage_inverse`, main line 59), S_V the stopping-voltage slope dV/dν. Millikan 1916 (OBS AN-1): 4.124 × 10⁻¹⁵ V s (Fig. 6), 4.131 × 10⁻¹⁵ V s (Table II), sodium printed 4.128 × 10⁻¹⁵ V s; lithium 4.141 and 4.134 × 10⁻¹⁵ V s. The source gives four digits and prints no uncertainty for the slopes ("perhaps as much as 1 per cent" for lithium). Through L5 (photoelectric relation, IMPORT) and a volt conversion with 3 × 10¹⁰ (L8; QS-14). Held out: lithium, 0.23% above sodium. An explicit decision on this uncertainty (RL-148, RL-151) is not on file." AC2 (l.697 to l.704), "not_placed": "kappa_Q_1e15_per_V_s": "1.522089463948543235689265205077278529165", "kappa_Q_half_per_cent_1e15": "0.007610447319742716178446326025386392645826", "e_1e-19_C": "44173801/27520000" = "1.605152652616279069767441860465116279070", with "CHECK-ANCHORS section 7, evaluated again; not a library value until the fix round places it". AC2 (l.9492): "resolved **[C6]** from the files: AN-7 stands; AN-11's naming of κ_Q is the line in error." The general-relativity site's Summary page, as TO_FIX section 2.18 gives it: κ_Q "Fixed" ("By Millikan's 1916 photoelectric measurement").
 - Note: the observations named: Millikan 1916's sodium slope (OBS-158); Millikan 1913 (OBS-001, OBS-002); the lithium sets, held out (OBS-159, OBS-160). AN-7 also names a further test: a primary charge reading whose reduction does not use L6 (AN l.91; the sentence there holds a refused word and is not quoted). e = κ_Q s* takes s* from UNI-001.
 
@@ -1488,6 +1517,7 @@ The author's standing words on the Collapse: "Collapse obeys conservation." (msg
 - Kind: a zero
 - Where it enters: "C5's "separate" step (TAGS)" (OC M-10, l.313).
 - State: NOT FIXED
+- Settled for now: accepted by the author on 18 December 2026 (msg_2170): left as it is. No word of the author's and no mathematics on file says whether the zero pairing is a value of the Geometry's overlap or a condition of the Collapse's separate step. It is not yet understood.
 - Would be fixed by: OC l.313, data named: "resolve both terminal actions in a single trial and compare the outgoing phase against a prepared reference"; "recombine the two components while controlling their relative phase, then resolve the terminal transfer in a separately prepared analyser" (COLLAPSE-1 Part 3). Neither reading is on file.
 - The files say: OC l.313, M-10: "NOT FIXED | disjoint supports are excluded by C2 (AUDIT_B B-6)".
 - Note: OC l.974: "M-10, the zero pairing of the photon's outcomes, stays a constant of this file until the author answers `FIX_LOG_2.md`'s question for him".
@@ -1580,6 +1610,7 @@ The author's standing words on the Collapse: "Collapse obeys conservation." (msg
 - Kind: a number
 - Where it enters: "(3) for that parent" (OC TM-10, l.336), that is S(u) = e^{−rpu} on a constant opportunity rate (II-C (3); OC l.275); "DY's numerical anchor" (l.336).
 - State: FIXED ON FILE, NOT RE-CHECKED
+- Settled for now: accepted by the author on 18 December 2026 (msg_2170), on the lead's suggestion: an entry whose held-out test has been made and comes out apart keeps its state, with the test written into it.
 - Value: λ_μ = 10000000000000/21969803 s⁻¹ (AC2, candidate2 C11, "fraction"), exact as the inverse of 2.1969803 μs; its evaluation 455170.2170474628288656024817336778122225 s⁻¹ (AC2, l.6932, l.10806 to l.10809, 40 digits shown); OC displays λ_μ = 455170.22(46) s⁻¹ (l.336).
 - Uncertainty: δλ = δτ/τ² = 0.4557958382714757267073926242370453603474 s⁻¹ (AC2, l.6933, l.10810); OC displays "(46)" (l.336). From the mean's printed "(22)" in "2.1969803(22) μs".
 - Unit: s⁻¹
@@ -1655,6 +1686,7 @@ The author's standing words on the Collapse: "Collapse obeys conservation." (msg
 - Kind: a function
 - Where it enters: C3; F1; results 6, 7, 10 (OC X-7, l.474); COL-24, the force (l.97); the exports COL.share and COL.curved-odds (l.57, l.58).
 - State: GIVEN BY THE MATHEMATICS
+- Settled for now: accepted by the author on 18 December 2026 (msg_2170): the two forms of the odds on the site's pages 9.3 and 9.4 are read as one formula (the writer's reading of the first inventory's disagreement D-17). The lead has not checked that reading.
 - Value: one odds, in form: odds(i) = p_i w_i / Σ_j p_j w_j = h(‖B_i‖²/Σ_j ‖B_j‖²), h(p) = p, at every option, with every option passing and vol_i = V · p_i · w_i, on REGION-ACTION, action (b i) = c * vol i for one c > 0 (OC l.24, l.252, l.583); w = √det h = 1/f on the held rulers, h there the metric (OC l.24, l.616).
 - Derived in: OC COL-7 (l.252): `CollapseFromObservation.OddsJoin`, `c3_odds_eq_f1_odds_iff` (OddsJoin.lean:149): with every option passing, on the three chance premises (UNTRACED), a positive surviving action, V > 0, vol_i = V · p_i · w_i (`PhysVolOfOption`, OddsJoin.lean:85) and a positive total volume, (a) and (b) agree at every option exactly when REGION-ACTION holds; on REGION-ACTION, P-AA-SAMPLE is a theorem (`sampling_of_region_action`); report `LEAN\patterns\collapse\collapse-from-observation\reports\ODDS-JOIN\REPORT.md`. REGION-ACTION is UNTRACED, a named premise in `SECONDARY_AXIOMS_v0.6.md` beside P-AA-SAMPLE, and "its derivation from the Geometry is not yet understood" (l.252).
 - The files say: OC l.474, X-7: "FIXED in form, on its premises: one odds since 2 December (V05 item 8, last note; msg_1075), by ODDS-JOIN `c3_odds_eq_f1_odds_iff` with every option passing, the physical volume of option i vol_i = V · p_i · w_i (`PhysVolOfOption`) and REGION-ACTION (UNTRACED); COL-7. Earlier: NOT FIXED (ALARM 1)" and "EP-11: "No deciding observation is named in the module"; the definition must settle DEFINITIONS_AUDIT's four points; since ODDS-JOIN, what remains is a derivation of REGION-ACTION from the Geometry (not yet understood)." The author, msg_1075 (OC l.252): "I am confident that they are correct. Also, there is a lean proof that shows it."
@@ -1677,7 +1709,11 @@ The author's standing words on the Collapse: "Collapse obeys conservation." (msg
 - Inventory id: F-COL-23
 - Kind: a choice of two
 - Where it enters: "C4's level-2 lines; result 10" (OC X-12, l.479).
-- State: NOT FIXED
+- State: SET BY A PREMISE
+- State before: NOT FIXED
+- Value: the totals are kept for the whole closed system, every kind added in once.
+- Premise: the author's wording of 9 December 2026 (msg_1692, msg_1693): "the total amount of energy of a closed system, every kind added in once, does not change; energy cannot be created or destroyed."
+- Settled for now: accepted by the author on 18 December 2026 (msg_2170), on the lead's suggestion. That wording is taken as the answer to the question of the scope: each internal space on its own, or the whole closed system. It does not name the internal spaces: this is the lead's reading of it, for him to correct.
 - Would be fixed by: OC l.479: "the per-space reading contradicts "the observation that a parent at rest decays into daughters that move apart" (AUDIT_B B-4, with the inventory's AN14, the free neutron's channel, OBSERVED)". OC names this observation against one of the two readings and keeps the state NOT FIXED.
 - The files say: OC l.479, X-12: "NOT FIXED". OC l.577: "Must settle whether A3 applies per space or to the closed system, and each space's kept reading. Rests on it: C4's level-2 lines, result 10, the per-space keeping."
 - Note: The OBS file has no row in the words "a parent at rest decays into daughters that move apart"; the "AN14" of OC l.479 is the numbering of an earlier inventory, not of the OBS file.
@@ -1701,6 +1737,7 @@ The author's standing words on the Collapse: "Collapse obeys conservation." (msg
 - Kind: a function
 - Where it enters: C4; result 6; C5 (OC X-14, l.481).
 - State: NOT FIXED
+- Settled for now: accepted by the author on 18 December 2026 (msg_2170): left as it is. By the author's word of 1 December 2026 (msg_992) it is marked "not solvable until de have fully defined N5", which he ties to the cosmology work; nothing is chosen.
 - Would be fixed by: No file names an observation that would fix it. OC l.481: "NOT FIXED (ALARM 2) | "mark anything related to N5 as not solvable until de have fully defined N5" (msg_992); no data named".
 - The files say: OC l.262 to l.267, the five forms: (a) `Roll passes b c := SharesSumOne c ∧ WholeShares c ∧ OnDice passes b c`, "Retired as physics (RC-6: "the textbook projection collapse, which the author's model rules out")"; (b) `phaseMap θ b = (j ↦ b_j e^{iθ_j})`, "it empties no occupied mode (`no_mode_emptied`). COLLAPSE-FORM, UNTRACED."; (c) `centreShift D ϑ W (y) = e^{iϑ(y)} W(y − D)`; (d) "CE's reset b′ = P_σ b/√p_σ"; (e) "A placement of N whole units among k parts: C(N + k − 1, k − 1) of them, shares n_i/N". OC l.269: "State: **DEFINED TWICE** (five forms), **ALARM 2**. By his word "not solvable until de have fully defined N5" (msg_992); the mechanism inside is out of scope (msg_955)."
 - Note: OC l.575: "**The outcome's form** (X-14; ALARM 2). The author: "not solvable until de have fully defined N5", with the cosmology work (msg_992)."
@@ -1750,6 +1787,7 @@ The author's standing words on the Collapse: "Collapse obeys conservation." (msg
 - Kind: a number; a function
 - Where it enters: τ* (S-1) and odds (c) (S-2) (OC l.367, l.368); COL-30 (l.131); COL-33 (l.165).
 - State: SET BY A PREMISE
+- Settled for now: accepted by the author on 18 December 2026 (msg_2170), on the lead's suggestion. The analyser builds, for one apparatus, which label is drawn. That is inside how the collapse works, which the author put out of scope (msg_955). So this entry is not among the numbers to fix.
 - Value: 𝒜_c = s* = ħ = h/(2π), the number held by anchor AN-1 (OC S-1, l.367; Part B, F-UNI-01); the conditional measure of the phase χ is uniform, the branch + for a phase in [0, p₊) (OC S-2, l.368; COL-33, l.165); on site 9.4 l.346, "a phase fraction z uniform on [0, 1)".
 - Premise: C-TRIG (UNTRACED) for S-1 and C-PHASE (UNTRACED) for S-2, premises of CE, the published *Collapse as a complete physical event* (`SITES\general-relativity\Bridge\Collapse\Collapse.html`; OC l.9, l.640); with V1 and C-VOL (UNTRACED) for the odds (OC l.250, l.369); s* = ħ by the standing-wave axiom, held by AN-1 (OC l.367, l.486).
 - The files say: OC l.367, S-1: "FIXED, in CE | 𝒜_c = s* (C-TRIG, UNTRACED); s* = ħ = h/(2π), the one unit, held by anchor AN-1, `ANCHORS_v0.2.md` (who holds what, row 3), which carries h (the SI defining value, exact, IMPORT), ħ at every digit with II-M's 17-digit value, and CAL's label (OBSERVED, used as the anchor, msg_874)". OC l.368, S-2: "FIXED, in CE | the conditional measure of χ is uniform (C-PHASE: "geometry alone does not determine that preparation")". Site 9.4 l.345: "With readiness and capacity, the first crossing of ∫W dτ = s★ triggers the proposal."; l.346: "Biasing the crossing by z can change the counts."

@@ -2,6 +2,41 @@
 
 Version 0.1, 18 December 2026. Brought up to date after every step. Working files, in progress. Written by Claude.
 
+## Closed for now (18 December 2026)
+
+The author, msg_2170: "I think we've done a good job for the fixing. For now, I'll accept you suggestions for open questions so we can close it out and continue."
+
+**Where the work stands.** Steps 1, 2 and 3 of the plan are done in a first version. The one reference file is at version 0.2: 135 entries, none fixed and tested. Twenty-four sources were read at their sources. Steps 4 and 5 (computing values, and the held-out tests) could not start: the fixing map found no entry ready to be fixed. Step 7, the articles, is not written.
+
+**The open questions, as settled for now.** Each is the lead's suggestion, accepted by the author for now. Where a suggestion is the lead's reading of the author's words, it says so, and it is his to correct. The entries of the reference file that each touches carry a line "Settled for now".
+
+| | The question | Settled for now | Entry |
+|---|---|---|---|
+| 1 | Is the unit of length the SI metre, or one registered vibration (the anchor AN-3)? | Numbers are written in the SI's metre and second, which are defining values. The theory's own unit, one registered vibration, stays not registered. This is the closure the anchors candidate already holds. | UNI-003, UNI-004 |
+| 2 | Does Granularity only say which waves can exist, and not how the wave changes in time? | Yes: his msg_995 is followed, to the reading "the constraint on what's possible": "This is the correct one, but make sure it's what the math tells us." His condition stands; no file has yet shown it from the mathematics. | GRN-009 |
+| 3 | Is a collapse's outcome one whole face, or a placement of whole units? | Left as it is. By his msg_992 it is "not solvable until de have fully defined N5", which he ties to the cosmology work. | COL-025 |
+| 4 | Are the conserved totals kept for each internal space on its own, or for the whole closed system? | For the whole closed system, every kind added in once: his wording of 9 December (msg_1692, msg_1693). The lead's reading of that wording; it does not name the internal spaces. | COL-023 |
+| 5 | Is the zero pairing of the photon's two outcomes a value of the Geometry's overlap, or a condition of the Collapse's separate step? | Left as it is: not yet understood. No word of his and no mathematics on file says. | COL-007 |
+| 6 | Does the analyser that builds which label is drawn fall inside "how the collapse works"? | Yes: it is out of scope (msg_955), and its entry is not among the numbers to fix. | COL-029 |
+| 7 | Is the one internal direction for electric charge strictly, when Article 2.6 uses that circle for hypercharge? | Electric charge, as A2 says in the wording he approved ("1 for electric charge"). Article 2.6 is not changed; rebuilding its route waits on his word. | INT-012 |
+| 8 | Does his answer of 7 and 8 December, which makes G not fixed, also reach the charge per action κ_Q? | Yes, for now: κ_Q is not fixed until the theory computes the raw readings directly. The lead's reading of his answer; no file says so. | UNI-007 |
+| 9 | G: two files disagree. | His later word decides (msg_1598, 8 December): G is not fixed. The CODATA value stands as the comparison side's reading. | UNI-005 |
+| 10 | η_max: two files disagree. | His later word decides (msg_1483, 6 December): η_max = 0. The check on file finds no clash with the Collapse's condition C2; that check has one reader. | GRN-015 |
+| 11 | What is an entry called when its held-out test has been made and comes out apart? | It keeps its state, with the test written into it. | COL-015 |
+| 12 | Are the two forms of the odds on the site's pages 9.3 and 9.4 one formula? | Read as one formula (the writer's reading); not checked by the lead. | COL-021 |
+| 13 | Which file is "the axioms doc" that carries the pointers? | The principles candidate (`edition1_candidate/PRINCIPLES_DRAFT_v0.7_candidate.md`). | |
+| 14 | Do Codex's replies of 18 December that use the three words this work does not use stay on GitHub? | They stay, as they came. Every brief since carries the word list, and the replies since hold none of the three. | |
+| 15 | The data behind the one comparison that premise 2 leans on (Wen and others 2026, Figure 3). | Not obtained. Premise 2's observed line says that the paper states the agreement and prints no number for it. | |
+
+**What is left, for whoever takes this up again.**
+
+1. The entries on which most others wait are not yet understood: first the equation of the wave on the internal space, which no file derives from the three objects (`FIXING_MAP_v0.1.md`, "What most entries wait on"). This is physics to build, not a value to compute.
+2. The first inventory of observations (`OBSERVATIONS_ON_FILE_v0.1.md`) has not been corrected from the readings. In nine of its rows on spin the value of a spin is the row's own step and is not in the source; `readings/` says so for each.
+3. The fixing map and the twenty-four readings have one reader each.
+4. Two sources on speeds were not obtained (Bertozzi 1964; Alväger and others 1964). Nothing on colour has been read at its source.
+5. The articles of step 7 are not written.
+6. The two programs (`tools/check_three_objects.py`, `tools/pdg_sources.py`) are not yet part of the engine's own checks.
+
 ## The goal
 
 The Geometry, Granularity and the Collapse are to be **fully numerically defined**. Every number, choice and table in them ends in one of two states:
@@ -75,22 +110,22 @@ Already held out on file for tests: Millikan 1913 drop 58; Millikan 1916, lithiu
 
 **What this means for step 3.** Only 31 of the 165 observations were read at their primary source, and 27 are raw. Every observation that the fixing map uses to fix or to test a number has to be read at its source first.
 
-## The reference file, version 0.1 (18 December 2026)
+## The reference file (version 0.1, then 0.2, both of 18 December 2026)
 
-Three writers turned the 138 rows of the first inventory into 135 entries (three rows are pointers to another row and are not entries). The check passes. None of the entries is fixed and tested yet.
+Three writers turned the 138 rows of the first inventory into 135 entries (three rows are pointers to another row and are not entries). The check passes. None of the entries is fixed and tested yet. Version 0.2 carries the readings, the first held-out test, and the open questions as settled for now.
 
-| State | Entries |
-|---|---|
-| Fixed and tested | 0 |
-| Fixed on file, not re-checked | 8 |
-| Given by the mathematics | 13 |
-| Set by the definition of the units | 3 |
-| Set by a premise | 17 |
-| A definition | 2 |
-| Free by result | 3 |
-| Not fixed | 59 |
-| Not stated on file | 15 |
-| Files disagree | 15 |
+| State | Version 0.1 | Version 0.2 |
+|---|---|---|
+| Fixed and tested | 0 | 0 |
+| Fixed on file, not re-checked | 8 | 8 |
+| Given by the mathematics | 13 | 13 |
+| Set by the definition of the units | 3 | 4 |
+| Set by a premise | 17 | 21 |
+| A definition | 2 | 2 |
+| Free by result | 3 | 3 |
+| Not fixed | 59 | 60 |
+| Not stated on file | 15 | 15 |
+| Files disagree | 15 | 9 |
 
 Nine of the entries that are given by the mathematics or set by a premise rest on something that the files themselves label IMPORT or UNTRACED: GRN-022, GRN-025, GRN-026, UNI-008, COL-006, COL-018, COL-021, COL-024 and COL-029. They are not done either.
 
