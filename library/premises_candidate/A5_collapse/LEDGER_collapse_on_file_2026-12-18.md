@@ -587,7 +587,7 @@ The next sentence holds a word this work does not use.
 > P_i = m_ip_iv_i / Z,   Z = Σ m_jp_jv_j > 0.
 > Exactly the occupied passing options have positive odds. ... Increasing v_i raises its odds strictly if another passing competitor is occupied. Thus the curvature claim needs a rule connecting curvature to v. Include each cell’s physical volume once. Agreement with calibrated channel actions requires proportionality by one common factor. Equal coordinate shares at volumes 1 and 2 give ⅓ and ⅔, while equal channel actions give halves. Zero surviving weight leaves this rule undefined.
 
-**E148.** 9.5 lines 325 to 328 and 340. [SITE PAGE]. Both. (The first sentence of 9.5 line 339 holds a word this work does not use.)
+**E148.** 9.5 lines 325 to 328 and 340. [SITE PAGE]. Both. (The fourth sentence of 9.5 line 339 holds a word this work does not use.)
 > Q_i = P_i/s on K   Q_i = 0 elsewhere.
 > Only occupied, admitted outcomes have positive probability. Zero surviving weight gives no distribution. ...
 > The precise test for this rule is Q_iP_j = Q_jP_i for all retained pairs, with Q normalized and zero outside K. Sum over j in K to get sQ_i = P_i. Substitution proves the converse. ...
@@ -737,10 +737,10 @@ Each holds one of the six words or phrases the brief bars from quotation:
 - RL-586, its first sentence (OC line 512; MEM-2 line 18).
 - OC line 4, the note's first sentence; OC line 46 (CE's own limit); OC line 121, the C1-2D C-TIME sentence and the third Lean name of its list; OC line 279, the quotations of CE and the selector handoff; OC line 652 (the paragraph after the premise table).
 - PR line 174 (its Lean names).
-- 9.4 line 314, its last sentence; 9.4 line 335, its third sentence; 9.4 line 392, its fifth sentence; 9.4 line 393 and lines 397 to 400 (the clock relation and the proposed clock equation).
-- 9.5 line 318, its third sentence; 9.5 line 339, its third sentence; 9.5 lines 345 and 347; 9.5 line 362, its last sentence.
+- 9.4 line 314, its last sentence; 9.4 line 335, its third sentence; 9.4 line 392, its fourth sentence; 9.4 line 393 and lines 397 to 400 (the clock relation and the proposed clock equation).
+- 9.5 line 318, its third sentence; 9.5 line 339, its fourth sentence; 9.5 lines 345 and 347; 9.5 line 362, its last sentence.
 - 9.8 line 320, its third sentence. 9.9 line 304, its third sentence; 9.9 line 382, its fourth sentence.
-- 9.14 line 309, its third and fifth sentences; 9.14 line 320, its third sentence.
+- 9.14 line 309, its third and fifth sentences; 9.14 line 319, its fifth sentence.
 - 9.16 line 380, its fifth sentence.
 
 ## 11. What was not read
