@@ -21,13 +21,59 @@ The result is kept in **one reference file**: [`../THREE_OBJECTS_NUMERICALLY_DEF
 
 | Step | What is done | What it writes | State |
 |---|---|---|---|
-| 1 | List everything left to fix in the three objects: every number, choice and table, each marked FIXED ON FILE (with the value and what fixed it), NOT FIXED, NOT STATED ON FILE, or FILES DISAGREE. | `TO_FIX_v0.1.md` | running |
-| 2 | List every observation on disk: what was measured, every digit, the uncertainty, the unit, the source, how the source was read, and whether it is RAW or came THROUGH A MODEL. | `OBSERVATIONS_ON_FILE_v0.1.md` | running |
+| 1 | List everything left to fix in the three objects: every number, choice and table, each marked FIXED ON FILE (with the value and what fixed it), NOT FIXED, NOT STATED ON FILE, or FILES DISAGREE. | `TO_FIX_v0.1.md` | **done**, 18 December: 138 rows, 26 disagreements between files, 18 sections on what the site's pages fix |
+| 2 | List every observation on disk: what was measured, every digit, the uncertainty, the unit, the source, how the source was read, and whether it is RAW or came THROUGH A MODEL. | `OBSERVATIONS_ON_FILE_v0.1.md` | **done**, 18 December: 165 observations |
 | 3 | The fixing map: for each thing to fix, the equation of ours that ties it to an observation, the observation that fixes it, and a second observation, held out, that tests it. | `FIXING_MAP_v0.1.md` | waits for steps 1 and 2 and for the Geometry's formal file |
 | 4 | Codex computes each value at full precision; a Claude agent checks each computation independently. | one folder per computation, with the message, the reply and the check | waits for step 3 |
 | 5 | The held-out tests: each fixed value is tested on the observation held out for it. The numbers are reported whichever way they come out. | `HELD_OUT_TESTS_v0.1.md` | waits for step 4 |
 | 6 | The reference file is filled in, and the engine gets a check that refuses a constant with no observation that fixes it or none that tests it. | `../THREE_OBJECTS_NUMERICALLY_DEFINED.md` | version 0.1 written after step 1; filled in as steps 4 and 5 return |
 | 7 | Four articles on the site, in the section on the three objects, after its sixteen pages: 17 "How the three objects are fixed: what is left to fix, and the observations"; 18 "Fixing the Geometry"; 19 "Fixing Granularity"; 20 "Fixing the Collapse". | pages on the site | 17 after steps 1 and 2; 18 to 20 after step 5 |
+
+## What steps 1 and 2 found (18 December 2026)
+
+The numbers below are the two readers' own tallies. The detail, with every quotation and its place, is in the two files.
+
+**Step 1, `TO_FIX_v0.1.md`: 138 rows.**
+
+| Group | Rows | Fixed on file | Not fixed | Not stated on file | Free by result | Files disagree | Other |
+|---|---|---|---|---|---|---|---|
+| The Geometry: space and time | 20 | 8 | 8 | 3 | | | 1 pointer |
+| The Geometry: the internal space | 29 | 11 | 11 | 5 | | 2 | |
+| The sum over paths | 16 | 2 | 8 | 5 | | | 1 takes its value from an anchor |
+| Granularity | 31 | 7 | 16 | 2 | 2 | 3 | 1 pointer |
+| The Collapse | 29 | 12 | 15 | | 1 | 1 | |
+| Units and constants | 13 | 5 | 7 | | | 1 | |
+
+"Fixed on file" means that an earlier file gives a value and says what fixed it. None of these values has yet been re-checked under the standard of this plan (the observation read at its source, and a held-out test).
+
+The reader's five most consequential findings:
+
+1. **The internal metric and its lengths are not fixed.** Nothing on file fixes which metric the internal space G/H carries (a family of 56 numbers), nor the three lengths R_S, R_C, R_E, nor the speed v. The site's pages use three different metrics. The two lengths the site prints ("R_S ≈ 17.1 μm per radian", "R_E ≈ 1.16 pm per radian") come from "a hypothetical 10 meV neutral partner". Article 4.1 fixes α = 12/73, p and q from the up-type quarks and then tests the result on the down-type quarks, which were held out: "The predicted highest-to-lowest down ratio is 1.00725. The comparison gives 1,037.78." The page prints both numbers, and its triangle test for one metric serving both kinds of quark reads: "0 of 6 pairings pass. No common side exists." (Both quotations checked against the page by the lead.)
+2. **The wave itself.** Not fixed or not stated: what kind of wave it is (four kinds on four pages), its return phase, and which closed paths it must close on.
+3. **The paths and the wave equation.** The step table and the finite set of points of premise 2 on the 16 arguments are not stated; the turn factors are not fixed; the wave equation and the link from frequency to rest energy differ from page to page.
+4. **G and the unit of length: the files disagree.** One file carries G = 6.674 30(15) × 10⁻¹¹ m³ kg⁻¹ s⁻², approved on 3 December (msg_1225); another says G is not fixed since 8 December (msg_1598). The unit of length is "NOT YET REGISTERED" in one file while another uses the SI metre.
+5. **The unit of action and η_max: the files disagree.** One file says Millikan 1916 fixes the unit of action; another says the SI value of h fixes it and Millikan tests it. η_max is not fixed in one place and equals 0 in another.
+
+**Step 2, `OBSERVATIONS_ON_FILE_v0.1.md`: 165 observations.**
+
+| | Number |
+|---|---|
+| Read from the primary source (the publication, or a transcription of its pages, is on disk) | 31 |
+| Listed only (a compilation such as a PDG 2026 node, or an abstract) | 98 |
+| Named only (the source is not on disk) | 32 |
+| From memory | 4 |
+
+| | Number |
+|---|---|
+| Raw | 27 |
+| Through a model | 81 |
+| No model stated on file | 53 |
+| A defining value of the SI (c, h, the caesium frequency) | 3 |
+| The files differ on which | 1 |
+
+Already held out on file for tests: Millikan 1913 drop 58; Millikan 1916, lithium, Table III; Cavendish, experiment 17; Pavan's CH2 sets; two rows on paths (Tonomura; Zeilinger); the Z invisible width on the site ("499.3 ± 1.5 MeV", "left out of the fit"); the down-type quark values ("enter only after the fit").
+
+**What this means for step 3.** Only 31 of the 165 observations were read at their primary source, and 27 are raw. Every observation that the fixing map uses to fix or to test a number has to be read at its source first.
 
 ## What "fixed" means here
 

@@ -13,3 +13,11 @@ A premise is carried by its formal file, never by its sentence (the author, msg_
 The author chose the Geometry of 16 arguments (msg_2159), called this wording good (msg_2160), forbade two phrases it then held (msg_2160), and approved it without those two attributes (msg_2162: "A2 is fine.  I really like it actually."). The axioms files are not changed; this paragraph is where the approved wording stands until the Geometry has its row in the table above.
 
 "A2. What: the internal directions. Electric charge, spin and colour are carried by 12 internal directions: 1 for electric charge, 3 for spin and 8 for colour. Flavour and inertia have no coordinates of their own: flavour uses independent copies and their mixing, and inertia concerns the response of the whole."
+
+## Reference: the three objects, fully numerically defined
+
+Added 18 December 2026 on the author's word (msg_2166): "We need the fully numerically defined three objects as one individual file as a reference in Github. We should have pointers to this file at the end of axoims doc."
+
+- **The one reference file:** [`library/THREE_OBJECTS_NUMERICALLY_DEFINED.md`](../THREE_OBJECTS_NUMERICALLY_DEFINED.md). The Geometry, Granularity and the Collapse, number by number: each number that is fixed, with its full value, its uncertainty, its unit, the observation that fixes it and the observation that tests it; and each number that is not yet fixed, with the observation that would fix it.
+- **How the numbers are fixed, and where that work stands:** [`library/fixing/README.md`](../fixing/README.md).
+- **The form of a premise, and the state of each:** [`README.md`](README.md) in this folder.
