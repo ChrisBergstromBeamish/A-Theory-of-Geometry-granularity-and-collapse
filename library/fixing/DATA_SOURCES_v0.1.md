@@ -89,5 +89,6 @@ Each value carries a label that says how it was obtained. The census's own talli
 ## What is missing
 
 - For every entry that the fixing map marks "needs a source read", the single measurements behind the Group's values, read at their sources. The map lists them.
-- Of the 23 observations of spin in the inventory, one has been read at its source (Phipps and Taylor 1927, on 18 December; `readings/READING_phipps_taylor_1927.md`). Of the 9 on speeds and clocks, none: all are from compilations, named only, or from memory.
+- Read at their sources on 18 December (`readings/`, listed in `readings/READ_AT_SOURCE.json`): nine sources on spin, four on speeds and clocks, and the single measurements behind five values that the files took from compilations. Two sources on speeds were not obtained (Bertozzi 1964; Alväger and others 1964). The inventory's other rows on spin and on speeds and clocks are still from compilations, named only, or from memory.
+- No observation of colour has been read at its source.
 - The newest measurements of exotic states are on disk only as the Group's entries.

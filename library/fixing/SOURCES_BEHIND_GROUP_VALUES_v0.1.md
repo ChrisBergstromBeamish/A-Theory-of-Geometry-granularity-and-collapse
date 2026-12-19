@@ -6,13 +6,13 @@ The database: the Particle Data Group's, edition 2026, `pdgall-2026.0.sqlite`, s
 
 For each entry of the reference file (`../THREE_OBJECTS_NUMERICALLY_DEFINED.md`) that names a value of the Group, directly, through an observation or through a census row: the Group's value, and every single measurement the database lists behind it, with its reference, whether the Group used it, and whether a reading file in `readings/` is a reading of that reference. A value of the Group fixes nothing and tests nothing; the single measurement does, once it has been read at its source.
 
-Entries that name a value of the Group: 8. Nodes: 28. Measurements listed: 375, of which the Group used 118. Measurements read at their source here: 1.
+Entries that name a value of the Group: 8. Nodes: 28. Measurements listed: 375, of which the Group used 118. Measurements read at their source here: 24.
 
 What the program can and cannot reach. It reaches a value of the Group only where the reference file, an observation or the observation's row in the inventory names the node (for example S004T) or a census row (CEN-nnnn). An observation that names the Group only in words ("the 2026 lepton tables") is not reached until its node is written into it, on a line "Group node:". A measurement that enters several entries is listed under each, so the numbers above add it once for each entry.
 
 Entries of the reference file that name no value of the Group (127): GEO-001, GEO-002, GEO-003, GEO-004, GEO-005, GEO-006, GEO-007, GEO-008, GEO-009, GEO-010, GEO-011, GEO-012, GEO-013, GEO-014, GEO-015, GEO-016, GEO-017, GEO-018, GEO-019, INT-001, INT-002, INT-003, INT-004, INT-005, INT-006, INT-007, INT-008, INT-009, INT-010, INT-011, INT-012, INT-013, INT-015, INT-016, INT-017, INT-020, INT-022, INT-023, INT-025, INT-026, INT-027, INT-028, PTH-001, PTH-002, PTH-003, PTH-005, PTH-006, PTH-007, PTH-008, PTH-009, PTH-010, PTH-011, PTH-012, PTH-013, PTH-014, PTH-015, PTH-016, GRN-001, GRN-002, GRN-003, GRN-004, GRN-005, GRN-006, GRN-007, GRN-008, GRN-009, GRN-010, GRN-011, GRN-012, GRN-013, GRN-014, GRN-015, GRN-016, GRN-017, GRN-018, GRN-019, GRN-020, GRN-021, GRN-022, GRN-023, GRN-024, GRN-025, GRN-026, GRN-027, GRN-028, GRN-029, GRN-030, UNI-001, UNI-002, UNI-003, UNI-004, UNI-005, UNI-006, UNI-007, UNI-009, UNI-010, UNI-011, UNI-012, UNI-013, COL-001, COL-002, COL-003, COL-004, COL-005, COL-006, COL-007, COL-008, COL-009, COL-010, COL-011, COL-012, COL-013, COL-014, COL-016, COL-017, COL-018, COL-019, COL-020, COL-021, COL-022, COL-023, COL-024, COL-025, COL-026, COL-027, COL-028, COL-029.
 
-Readings on file (`readings/READ_AT_SOURCE.json`): `READING_mulan_2013.md` (full text); `READING_h1_2012.md` (full text); `READING_pavan_2001.md` (full text); `READING_phipps_taylor_1927.md` (full text (the text layer of the publisher's scan; the figures not seen)); `READING_wen_2026_supplement.md` (less than full text).
+Readings on file (`readings/READ_AT_SOURCE.json`): `READING_mulan_2013.md` (full text); `READING_h1_2012.md` (full text); `READING_pavan_2001.md` (full text); `READING_antusch_2025.md` (full text); `READING_fast_2008.md` (full text (the arXiv preprint, version 2; the journal's typeset text not read)); `READING_chitwood_2007.md` (full text (the arXiv version 2, 'as published'; the journal's typeset page not seen)); `READING_lepton_rest_energies.md` (full text of the two papers' bodies (the arXiv versions; the figures and the author lists not read)); `READING_ua1_1989.md` (full text (the text layer of a scan; the figures through their captions only)); `READING_lep_zpole_2006.md` (less than full text (the abstract, chapters 1 and 2, sections 7.1 and 7.2, and the summary)); `READING_gerlach_stern_1922.md` (full text (the text layer of a public-domain scan of the volume; the figures not seen)); `READING_beth_1936.md` (full text (the text layer of the publisher's scan, which drops the powers of ten; the figures not seen)); `READING_phipps_taylor_1927.md` (full text (the text layer of the publisher's scan; the figures not seen)); `READING_lhcb_xicc_mass_2019.md` (full text (the arXiv TeX source; the figures' contents not readable)); `READING_lhcb_2603_28456.md` (full text (the arXiv TeX source; the figures' contents not readable)); `READING_lhcb_2609_21921.md` (full text (the arXiv TeX source; the figures' contents not readable)); `READING_delco_1978.md` (full text of the preprint SLAC-PUB-2113, from page pictures of the scan; the journal version not read (the preprint prints 1782 +2 -7 MeV where the Group lists 1783 +3 -4 MeV for the journal)); `READING_atlas_higgs_spin_2013.md` (full text (the arXiv version 1 TeX; the journal version and the figures not read)); `READING_goldhaber_1958.md` (full text (all three pages, from page pictures of the scan)); `READING_dennison_1927.md` (full text (the four leaves of the paper, from page pictures of the scan)); `READING_fermi_grb090510_2009.md` (less than full text (the arXiv version 1 and the journal's supplement in full; the published main text not read; the figures and Table 1's numbers not readable)); `READING_botermann_2014.md` (full text (the arXiv version 1 TeX; the journal's typeset version and the two figures not read)); `READING_fizeau_1849.md` (full text (pages 90 to 92 from a public-domain scan, every number checked on page pictures)); `READING_evenson_1972.md` (full text (all four pages, from page pictures of NIST's copy)); `READING_wen_2026_supplement.md` (less than full text).
 
 #### INT-014: the equation of the wave and the frequency read as a rest energy (FILES DISAGREE)
 
@@ -43,9 +43,9 @@ Readings on file (`readings/READ_AT_SOURCE.json`): `READING_mulan_2013.md` (full
 | no | 80.84 +-0.22 +-0.83 GeV | PL B276 354 | 1992 | 10.1016/0370-2693(92)90332-X | no |
 | no | 80.79 +-0.31 +-0.84 GeV | PL B241 150 | 1990 | 10.1016/0370-2693(90)91502-3 | no |
 | no | 80.0 +-3.3 +-2.4 GeV | PRL 62 1005 | 1989 | 10.1103/PhysRevLett.62.1005 | no |
-| no | 82.7 +-1.0 +-2.7 GeV | ZPHY C44 15 | 1989 | 10.1007/BF01548582 | no |
-| no | 81.8 +6.0-5.3 +-2.6 GeV | ZPHY C44 15 | 1989 | 10.1007/BF01548582 | no |
-| no | 89 +-3 +-6 GeV | ZPHY C44 15 | 1989 | 10.1007/BF01548582 | no |
+| no | 82.7 +-1.0 +-2.7 GeV | ZPHY C44 15 | 1989 | 10.1007/BF01548582 | `READING_ua1_1989.md (full text (the text layer of a scan; the figures through their captions only))` |
+| no | 81.8 +6.0-5.3 +-2.6 GeV | ZPHY C44 15 | 1989 | 10.1007/BF01548582 | `READING_ua1_1989.md (full text (the text layer of a scan; the figures through their captions only))` |
+| no | 89 +-3 +-6 GeV | ZPHY C44 15 | 1989 | 10.1007/BF01548582 | `READING_ua1_1989.md (full text (the text layer of a scan; the figures through their captions only))` |
 | no | 81. +-5. GeV | PL 122B 103 | 1983 | 10.1016/0370-2693(83)91177-2 | no |
 | no | 80 +10-6 GeV | PL 122B 476 | 1983 | 10.1016/0370-2693(83)91605-2 | no |
 
@@ -55,7 +55,7 @@ Readings on file (`readings/READ_AT_SOURCE.json`): `READING_mulan_2013.md` (full
 |---|---|---|---|---|---|
 | in its average | 91.1857 +-0.0083 +-0.0039 GeV | PRL 135 161802 | 2025 | 10.1103/ydn7-qx1d | no |
 | in its average | 91.1923 +-0.0071 GeV | SCI 376 170 | 2022 | 10.1126/science.abk1781 | no |
-| in its average | 91.1876 +-0.0021 GeV | PRPL 427 257 | 2006 | 10.1016/j.physrep.2005.12.006 | no |
+| in its average | 91.1876 +-0.0021 GeV | PRPL 427 257 | 2006 | 10.1016/j.physrep.2005.12.006 | `READING_lep_zpole_2006.md (less than full text (the abstract, chapters 1 and 2, sections 7.1 and 7.2, and the summary))` |
 | no | 91.084 +-0.107 GeV | EPJ C78 777 | 2018 | 10.1140/epjc/s10052-018-6236-8 | no |
 | no | 91.1872 +-0.0033 GeV | EPJ C33 173 | 2004 | 10.1140/epjc/s2004-01595-9 | no |
 | no | 91.272 +-0.032 +-0.033 GeV | PL B585 42 | 2004 | 10.1016/j.physletb.2004.01.074 | no |
@@ -68,7 +68,7 @@ Readings on file (`readings/READ_AT_SOURCE.json`): `READING_mulan_2013.md` (full
 | no | 91.74 +-0.28 +-0.93 GeV | PL B276 354 | 1992 | 10.1016/0370-2693(92)90332-X | no |
 | no | 90.9 +-0.3 +-0.2 GeV | PRL 63 720 | 1989 | 10.1103/PhysRevLett.63.720 | no |
 | no | 91.14 +-0.12 GeV | PRL 63 2173 | 1989 | 10.1103/PhysRevLett.63.2173 | no |
-| no | 93.1 +-1.0 +-3.0 GeV | ZPHY C44 15 | 1989 | 10.1007/BF01548582 | no |
+| no | 93.1 +-1.0 +-3.0 GeV | ZPHY C44 15 | 1989 | 10.1007/BF01548582 | `READING_ua1_1989.md (full text (the text layer of a scan; the figures through their captions only))` |
 
 **S126M, H MASS.** Reached through OBS-071 (inventory row O-071) (named). The Group's 2026 value: 125.13+-0.11 GeV [OUR AVERAGE: from weighted average of selected data].
 
@@ -146,16 +146,16 @@ Readings on file (`readings/READ_AT_SOURCE.json`): `READING_mulan_2013.md` (full
 
 | Used by the Group | Value | Reference | Year | DOI | Read at its source here |
 |---|---|---|---|---|---|
-| in its average | 1777.09 +-0.08 +-0.11 MeV | PR D108 032006 | 2023 | 10.1103/PhysRevD.108.032006 | no |
+| in its average | 1777.09 +-0.08 +-0.11 MeV | PR D108 032006 | 2023 | 10.1103/PhysRevD.108.032006 | `READING_lepton_rest_energies.md (full text of the two papers' bodies (the arXiv versions; the figures and the author lists not read))` |
 | in its average | 1776.69 +0.17-0.19 +-0.15 MeV | PPN 54 185 | 2023 | 10.1134/S1063779623010033 | no |
-| in its average | 1776.91 +-0.12 +0.10-0.13 MeV | PR D90 012001 | 2014 | 10.1103/PhysRevD.90.012001 | no |
+| in its average | 1776.91 +-0.12 +0.10-0.13 MeV | PR D90 012001 | 2014 | 10.1103/PhysRevD.90.012001 | `READING_lepton_rest_energies.md (full text of the two papers' bodies (the arXiv versions; the figures and the author lists not read))` |
 | in its average | 1776.68 +-0.12 +-0.41 MeV | PR D80 092005 | 2009 | 10.1103/PhysRevD.80.092005 | no |
 | in its average | 1776.61 +-0.13 +-0.35 MeV | PRL 99 011801 | 2007 | 10.1103/PhysRevLett.99.011801 | no |
 | in its average | 1775.1 +-1.6 +-1.0 MeV | PL B492 23 | 2000 | 10.1016/S0370-2693(00)01022-4 | no |
 | in its average | 1778.2 +-0.8 +-1.2 MeV | PR D55 2559 | 1997 | 10.1103/PhysRevD.55.2559 | no |
 | in its average | 1776.96 +0.18-0.21 +0.25-0.17 MeV | PR D53 20 | 1996 | 10.1103/PhysRevD.53.20 | no |
 | in its average | 1776.3 +-2.4 +-1.4 MeV | PL B292 221 | 1992 | 10.1016/0370-2693(92)90634-G | no |
-| in its average | 1783 +3-4 MeV | PRL 41 13 | 1978 | 10.1103/PhysRevLett.41.13 | no |
+| in its average | 1783 +3-4 MeV | PRL 41 13 | 1978 | 10.1103/PhysRevLett.41.13 | `READING_delco_1978.md (full text of the preprint SLAC-PUB-2113, from page pictures of the scan; the journal version not read (the preprint prints 1782 +2 -7 MeV where the Group lists 1783 +3 -4 MeV for the journal))` |
 | no | 1776.81 +0.25-0.23 +-0.15 MeV | JETPL 85 347 | 2007 | 10.1134/S0021364007080012 | no |
 | no | 1777.8 +-0.7 +-1.7 MeV | PR D47 3671 | 1993 | 10.1103/PhysRevD.47.R3671 | no |
 | no | 1776.9 +0.4-0.5 +-0.2 MeV | PRL 69 3021 | 1992 | 10.1103/PhysRevLett.69.3021 | no |
@@ -198,16 +198,16 @@ Readings on file (`readings/READ_AT_SOURCE.json`): `READING_mulan_2013.md` (full
 
 | Used by the Group | Value | Reference | Year | DOI | Read at its source here |
 |---|---|---|---|---|---|
-| in its average | 1777.09 +-0.08 +-0.11 MeV | PR D108 032006 | 2023 | 10.1103/PhysRevD.108.032006 | no |
+| in its average | 1777.09 +-0.08 +-0.11 MeV | PR D108 032006 | 2023 | 10.1103/PhysRevD.108.032006 | `READING_lepton_rest_energies.md (full text of the two papers' bodies (the arXiv versions; the figures and the author lists not read))` |
 | in its average | 1776.69 +0.17-0.19 +-0.15 MeV | PPN 54 185 | 2023 | 10.1134/S1063779623010033 | no |
-| in its average | 1776.91 +-0.12 +0.10-0.13 MeV | PR D90 012001 | 2014 | 10.1103/PhysRevD.90.012001 | no |
+| in its average | 1776.91 +-0.12 +0.10-0.13 MeV | PR D90 012001 | 2014 | 10.1103/PhysRevD.90.012001 | `READING_lepton_rest_energies.md (full text of the two papers' bodies (the arXiv versions; the figures and the author lists not read))` |
 | in its average | 1776.68 +-0.12 +-0.41 MeV | PR D80 092005 | 2009 | 10.1103/PhysRevD.80.092005 | no |
 | in its average | 1776.61 +-0.13 +-0.35 MeV | PRL 99 011801 | 2007 | 10.1103/PhysRevLett.99.011801 | no |
 | in its average | 1775.1 +-1.6 +-1.0 MeV | PL B492 23 | 2000 | 10.1016/S0370-2693(00)01022-4 | no |
 | in its average | 1778.2 +-0.8 +-1.2 MeV | PR D55 2559 | 1997 | 10.1103/PhysRevD.55.2559 | no |
 | in its average | 1776.96 +0.18-0.21 +0.25-0.17 MeV | PR D53 20 | 1996 | 10.1103/PhysRevD.53.20 | no |
 | in its average | 1776.3 +-2.4 +-1.4 MeV | PL B292 221 | 1992 | 10.1016/0370-2693(92)90634-G | no |
-| in its average | 1783 +3-4 MeV | PRL 41 13 | 1978 | 10.1103/PhysRevLett.41.13 | no |
+| in its average | 1783 +3-4 MeV | PRL 41 13 | 1978 | 10.1103/PhysRevLett.41.13 | `READING_delco_1978.md (full text of the preprint SLAC-PUB-2113, from page pictures of the scan; the journal version not read (the preprint prints 1782 +2 -7 MeV where the Group lists 1783 +3 -4 MeV for the journal))` |
 | no | 1776.81 +0.25-0.23 +-0.15 MeV | JETPL 85 347 | 2007 | 10.1134/S0021364007080012 | no |
 | no | 1777.8 +-0.7 +-1.7 MeV | PR D47 3671 | 1993 | 10.1103/PhysRevD.47.R3671 | no |
 | no | 1776.9 +0.4-0.5 +-0.2 MeV | PRL 69 3021 | 1992 | 10.1103/PhysRevLett.69.3021 | no |
@@ -250,16 +250,16 @@ Readings on file (`readings/READ_AT_SOURCE.json`): `READING_mulan_2013.md` (full
 
 | Used by the Group | Value | Reference | Year | DOI | Read at its source here |
 |---|---|---|---|---|---|
-| in its average | 1777.09 +-0.08 +-0.11 MeV | PR D108 032006 | 2023 | 10.1103/PhysRevD.108.032006 | no |
+| in its average | 1777.09 +-0.08 +-0.11 MeV | PR D108 032006 | 2023 | 10.1103/PhysRevD.108.032006 | `READING_lepton_rest_energies.md (full text of the two papers' bodies (the arXiv versions; the figures and the author lists not read))` |
 | in its average | 1776.69 +0.17-0.19 +-0.15 MeV | PPN 54 185 | 2023 | 10.1134/S1063779623010033 | no |
-| in its average | 1776.91 +-0.12 +0.10-0.13 MeV | PR D90 012001 | 2014 | 10.1103/PhysRevD.90.012001 | no |
+| in its average | 1776.91 +-0.12 +0.10-0.13 MeV | PR D90 012001 | 2014 | 10.1103/PhysRevD.90.012001 | `READING_lepton_rest_energies.md (full text of the two papers' bodies (the arXiv versions; the figures and the author lists not read))` |
 | in its average | 1776.68 +-0.12 +-0.41 MeV | PR D80 092005 | 2009 | 10.1103/PhysRevD.80.092005 | no |
 | in its average | 1776.61 +-0.13 +-0.35 MeV | PRL 99 011801 | 2007 | 10.1103/PhysRevLett.99.011801 | no |
 | in its average | 1775.1 +-1.6 +-1.0 MeV | PL B492 23 | 2000 | 10.1016/S0370-2693(00)01022-4 | no |
 | in its average | 1778.2 +-0.8 +-1.2 MeV | PR D55 2559 | 1997 | 10.1103/PhysRevD.55.2559 | no |
 | in its average | 1776.96 +0.18-0.21 +0.25-0.17 MeV | PR D53 20 | 1996 | 10.1103/PhysRevD.53.20 | no |
 | in its average | 1776.3 +-2.4 +-1.4 MeV | PL B292 221 | 1992 | 10.1016/0370-2693(92)90634-G | no |
-| in its average | 1783 +3-4 MeV | PRL 41 13 | 1978 | 10.1103/PhysRevLett.41.13 | no |
+| in its average | 1783 +3-4 MeV | PRL 41 13 | 1978 | 10.1103/PhysRevLett.41.13 | `READING_delco_1978.md (full text of the preprint SLAC-PUB-2113, from page pictures of the scan; the journal version not read (the preprint prints 1782 +2 -7 MeV where the Group lists 1783 +3 -4 MeV for the journal))` |
 | no | 1776.81 +0.25-0.23 +-0.15 MeV | JETPL 85 347 | 2007 | 10.1134/S0021364007080012 | no |
 | no | 1777.8 +-0.7 +-1.7 MeV | PR D47 3671 | 1993 | 10.1103/PhysRevD.47.R3671 | no |
 | no | 1776.9 +0.4-0.5 +-0.2 MeV | PRL 69 3021 | 1992 | 10.1103/PhysRevLett.69.3021 | no |
@@ -272,7 +272,7 @@ Readings on file (`readings/READ_AT_SOURCE.json`): `READING_mulan_2013.md` (full
 |---|---|---|---|---|---|
 | in its average | 506 +-2 +-12 MeV | PL B854 138705 | 2024 | 10.1016/j.physletb.2024.138705 | no |
 | in its average | 523 +-3 +-16 MeV | PL B842 137563 | 2023 | 10.1016/j.physletb.2022.137563 | no |
-| in its average | 499.0 +-1.5 MeV | PRPL 427 257 | 2006 | 10.1016/j.physrep.2005.12.006 | no |
+| in its average | 499.0 +-1.5 MeV | PRPL 427 257 | 2006 | 10.1016/j.physrep.2005.12.006 | `READING_lep_zpole_2006.md (less than full text (the abstract, chapters 1 and 2, sections 7.1 and 7.2, and the summary))` |
 | in its average | 498 +-12 +-12 MeV | PL B431 199 | 1998 | 10.1016/S0370-2693(98)00519-X | no |
 | in its average | 539 +-26 +-17 MeV | ZPHY C65 47 | 1995 | 10.1007/BF01571303 | no |
 | in its average | 450 +-34 +-34 MeV | PL B313 520 | 1993 | 10.1016/0370-2693(93)90027-F | no |
@@ -384,9 +384,9 @@ Readings on file (`readings/READ_AT_SOURCE.json`): `READING_mulan_2013.md` (full
 | no | 80.84 +-0.22 +-0.83 GeV | PL B276 354 | 1992 | 10.1016/0370-2693(92)90332-X | no |
 | no | 80.79 +-0.31 +-0.84 GeV | PL B241 150 | 1990 | 10.1016/0370-2693(90)91502-3 | no |
 | no | 80.0 +-3.3 +-2.4 GeV | PRL 62 1005 | 1989 | 10.1103/PhysRevLett.62.1005 | no |
-| no | 82.7 +-1.0 +-2.7 GeV | ZPHY C44 15 | 1989 | 10.1007/BF01548582 | no |
-| no | 81.8 +6.0-5.3 +-2.6 GeV | ZPHY C44 15 | 1989 | 10.1007/BF01548582 | no |
-| no | 89 +-3 +-6 GeV | ZPHY C44 15 | 1989 | 10.1007/BF01548582 | no |
+| no | 82.7 +-1.0 +-2.7 GeV | ZPHY C44 15 | 1989 | 10.1007/BF01548582 | `READING_ua1_1989.md (full text (the text layer of a scan; the figures through their captions only))` |
+| no | 81.8 +6.0-5.3 +-2.6 GeV | ZPHY C44 15 | 1989 | 10.1007/BF01548582 | `READING_ua1_1989.md (full text (the text layer of a scan; the figures through their captions only))` |
+| no | 89 +-3 +-6 GeV | ZPHY C44 15 | 1989 | 10.1007/BF01548582 | `READING_ua1_1989.md (full text (the text layer of a scan; the figures through their captions only))` |
 | no | 81. +-5. GeV | PL 122B 103 | 1983 | 10.1016/0370-2693(83)91177-2 | no |
 | no | 80 +10-6 GeV | PL 122B 476 | 1983 | 10.1016/0370-2693(83)91605-2 | no |
 
@@ -396,7 +396,7 @@ Readings on file (`readings/READ_AT_SOURCE.json`): `READING_mulan_2013.md` (full
 |---|---|---|---|---|---|
 | in its average | 91.1857 +-0.0083 +-0.0039 GeV | PRL 135 161802 | 2025 | 10.1103/ydn7-qx1d | no |
 | in its average | 91.1923 +-0.0071 GeV | SCI 376 170 | 2022 | 10.1126/science.abk1781 | no |
-| in its average | 91.1876 +-0.0021 GeV | PRPL 427 257 | 2006 | 10.1016/j.physrep.2005.12.006 | no |
+| in its average | 91.1876 +-0.0021 GeV | PRPL 427 257 | 2006 | 10.1016/j.physrep.2005.12.006 | `READING_lep_zpole_2006.md (less than full text (the abstract, chapters 1 and 2, sections 7.1 and 7.2, and the summary))` |
 | no | 91.084 +-0.107 GeV | EPJ C78 777 | 2018 | 10.1140/epjc/s10052-018-6236-8 | no |
 | no | 91.1872 +-0.0033 GeV | EPJ C33 173 | 2004 | 10.1140/epjc/s2004-01595-9 | no |
 | no | 91.272 +-0.032 +-0.033 GeV | PL B585 42 | 2004 | 10.1016/j.physletb.2004.01.074 | no |
@@ -409,7 +409,7 @@ Readings on file (`readings/READ_AT_SOURCE.json`): `READING_mulan_2013.md` (full
 | no | 91.74 +-0.28 +-0.93 GeV | PL B276 354 | 1992 | 10.1016/0370-2693(92)90332-X | no |
 | no | 90.9 +-0.3 +-0.2 GeV | PRL 63 720 | 1989 | 10.1103/PhysRevLett.63.720 | no |
 | no | 91.14 +-0.12 GeV | PRL 63 2173 | 1989 | 10.1103/PhysRevLett.63.2173 | no |
-| no | 93.1 +-1.0 +-3.0 GeV | ZPHY C44 15 | 1989 | 10.1007/BF01548582 | no |
+| no | 93.1 +-1.0 +-3.0 GeV | ZPHY C44 15 | 1989 | 10.1007/BF01548582 | `READING_ua1_1989.md (full text (the text layer of a scan; the figures through their captions only))` |
 
 **S126M, H MASS.** Reached through OBS-071 (inventory row O-071) (named). The Group's 2026 value: 125.13+-0.11 GeV [OUR AVERAGE: from weighted average of selected data].
 
@@ -457,7 +457,7 @@ Readings on file (`readings/READ_AT_SOURCE.json`): `READING_mulan_2013.md` (full
 |---|---|---|---|---|---|
 | in its average | 506 +-2 +-12 MeV | PL B854 138705 | 2024 | 10.1016/j.physletb.2024.138705 | no |
 | in its average | 523 +-3 +-16 MeV | PL B842 137563 | 2023 | 10.1016/j.physletb.2022.137563 | no |
-| in its average | 499.0 +-1.5 MeV | PRPL 427 257 | 2006 | 10.1016/j.physrep.2005.12.006 | no |
+| in its average | 499.0 +-1.5 MeV | PRPL 427 257 | 2006 | 10.1016/j.physrep.2005.12.006 | `READING_lep_zpole_2006.md (less than full text (the abstract, chapters 1 and 2, sections 7.1 and 7.2, and the summary))` |
 | in its average | 498 +-12 +-12 MeV | PL B431 199 | 1998 | 10.1016/S0370-2693(98)00519-X | no |
 | in its average | 539 +-26 +-17 MeV | ZPHY C65 47 | 1995 | 10.1007/BF01571303 | no |
 | in its average | 450 +-34 +-34 MeV | PL B313 520 | 1993 | 10.1016/0370-2693(93)90027-F | no |
@@ -535,8 +535,8 @@ The database lists no measurement for this node.
 | Used by the Group | Value | Reference | Year | DOI | Read at its source here |
 |---|---|---|---|---|---|
 | in its average | (2.1969803+-0.0000021+-0.0000007) E-6 s | PR D87 052003 | 2013 | 10.1103/PhysRevD.87.052003 | `READING_mulan_2013.md (full text)` |
-| in its average | (2.197083 +-0.000032 +-0.000015) E-6 s | PL B663 172 | 2008 | 10.1016/j.physletb.2008.04.006 | no |
-| in its average | (2.197013 +-0.000021 +-0.000011) E-6 s | PRL 99 032001 | 2007 | 10.1103/PhysRevLett.99.032001 | no |
+| in its average | (2.197083 +-0.000032 +-0.000015) E-6 s | PL B663 172 | 2008 | 10.1016/j.physletb.2008.04.006 | `READING_fast_2008.md (full text (the arXiv preprint, version 2; the journal's typeset text not read))` |
+| in its average | (2.197013 +-0.000021 +-0.000011) E-6 s | PRL 99 032001 | 2007 | 10.1103/PhysRevLett.99.032001 | `READING_chitwood_2007.md (full text (the arXiv version 2, 'as published'; the journal's typeset page not seen))` |
 | in its average | (2.197078+-0.000073) E-6 s | PL 137B 135 | 1984 | 10.1016/0370-2693(84)91121-3 | no |
 | in its average | (2.197025+-0.000155) E-6 s | PL 137B 135 | 1984 | 10.1016/0370-2693(84)91121-3 | no |
 | in its average | (2.19695+-0.00006) E-6 s | PR D29 343 | 1984 | 10.1103/PhysRevD.29.343 | no |

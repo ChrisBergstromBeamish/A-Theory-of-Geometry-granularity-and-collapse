@@ -386,7 +386,7 @@ The object in mathematics, as on file.
 - Fixed by: OBS-072, THROUGH A MODEL: the running Yukawa values in the modified minimal subtraction scheme at 1 TeV (OBS-072's Kind), read through the page's comparison premise (4.1 l.240): "Take ω = κX with a common positive constant κ." The fit (4.1 l.240): "Dividing by the up value gives (1, 505.6911, 140,097.5610) for the up sector. We use the rounded triple (1, 506, 140,098) as the target of an inverse problem." α makes the lowest up value one (l.287: "Set α = 12/73 to make this one."); p and q come from 506 and 140,098 (l.288); m follows (l.290). The page: "Two input ratios have fixed two continuous parameters." (l.294); "The target fixes the overall unit and two continuous shape parameters." … "No down-type value enters the fitted inverse metric." (l.461). So two numbers, p and q, come from two ratios of the three up-type values of one table.
 - The files say: 4.1 l.287: "Set α = 12/73 to make this one."; l.288: "r = (0, p, q), p = √(506² − 1), q = √(140,098² − 1)."; l.290: "m = (p + q)/3, D = diag(r) − mI₃,"; l.294: "Two input ratios have fixed two continuous parameters. Choosing the lightest rate to vanish and taking both other roots positive are design choices. The construction works for any ordered ratios above one, so agreement within the up sector has no independent predictive content."
 - Test on file: the down-type values of OBS-072, held out (4.1 l.240: "The down values enter only after the fit."): 4.1 l.306: "The predicted highest-to-lowest down ratio is 1.00725. The comparison gives 1,037.78. Fitting the unrounded up inputs still gives a down ratio below 1.008." Predictions not compared with a reading, 4.2 l.446: "The spin-3/2 partner of the lightest up mode would have frequency √(109/73) ≈ 1.222. The neutral spin-one singlet has frequency √(24/73) ≈ 0.573. Neither number was fitted."
-- Note: no file makes this metric the Geometry's (INT-003, FILES DISAGREE; TO_FIX D-08 and D-23). 4.1 l.316: "It gives no absolute internal length."
+- Note: no file makes this metric the Geometry's (INT-003, FILES DISAGREE; TO_FIX D-08 and D-23). 4.1 l.316: "It gives no absolute internal length." On the held-out test: the down-type values were kept out of the fit, and they are not a separate observation from the up-type values. Both come out of one calculation in the source, from shared inputs and the same running (OBS-072, read at full text on 18 December 2026). The page's test stands as printed; what it tests against is a second set of evolved values, not a second reading.
 
 ### INT-006: the internal wave speed v
 
@@ -658,6 +658,7 @@ The object in mathematics, as on file.
 - Uncertainty: not stated on file for the inferred parameters and the Yukawa entries; the inputs carry "1.1663785(6) × 10⁻⁵ GeV⁻²", "80.3625 ± 0.0077 GeV", "91.1879 ± 0.0020 GeV", "125.13 ± 0.11 GeV", "0.1180 ± 0.0009" (OBS-071), and the ± of OBS-072
 - Unit: GeV for v; pure number for g, g′, λ, g_s and the Yukawa matrices (4.6 l.538: "The following three charged-fermion Yukawa matrices are dimensionless.")
 - Fixed by: OBS-071, THROUGH A MODEL: the lowest-order formulas of 4.5 (4.5 l.364: "Use the quoted resonance masses directly in the lowest-order formulas."; the inventory: model not stated on file); OBS-072, THROUGH A MODEL: the modified minimal subtraction scheme at 1 TeV with "two-loop Standard Model evolution above the Z scale" (4.4 l.265). 4.5 l.366: "Electroweak inputs and the parameters they fix at tree level": four inputs, G_F, m_W, m_Z, m_H, fix four parameters, v, g, g′, λ; α_s fixes g_s (l.374). 4.6 l.542: "These values and gₛ = 1.0583, g = 0.63811 and g′ = √(3/5) × 0.467453 come from Antusch, Hinze and Saad, Table 2 in the modified minimal subtraction scheme."
+- On the held-out width: the Z's invisible width, which the site keeps out of its fit, is not a separate observation from the Z's other quantities: the LEP and SLD report computes it from the total width, the peak cross section and the leptonic width (OBS-088, read on 18 December 2026). The site's figure is the Group's average, not the report's.
 - Test on file: 4.5 l.383: "Each light species contributes 165.88 MeV. Three give 497.65 MeV and four would give 663.54 MeV. The PDG summary table gives 499.3 ± 1.5 MeV for the invisible width." and "The same formula gives 83.89 MeV for one charged lepton, compared with 83.984 ± 0.086 MeV assuming lepton universality." (OBS-088, held out: Inputs.json "held_out_Z_invisible_width_MeV": [499.3, 1.5]); 4.5 l.390: "At tree level g_V = −0.05333 and g_A = −½, giving 0.2109. The tabulated value is 0.1515 ± 0.0019." (OBS-088)
 - Note: 4.5 l.315: "This is an additional physical law." The word marks a place where something is not understood. The two values of g and of g′ on file are at different orders and scales (tree level from on-shell masses, 4.5; the modified minimal subtraction scheme at 1 TeV, 4.6); 4.5 l.374: "Relating the two calculations beyond tree level requires matching conventions and evolution between scales." 4.5 l.374 also prints "s_W² = 1 − m_W²/m_Z² = 0.22334 and e = 0.30849 at this order".
 
@@ -1583,6 +1584,7 @@ The author's standing words on the Collapse: "Collapse obeys conservation." (msg
 - Uncertainty: δλ = δτ/τ² = 0.4557958382714757267073926242370453603474 s⁻¹ (AC2, l.6933, l.10810); OC displays "(46)" (l.336). From the mean's printed "(22)" in "2.1969803(22) μs".
 - Unit: s⁻¹
 - Fixed by: OBS-075, THROUGH A MODEL: the exponential fit of the paper's Eq. (13), N(t) = N e^{−t/τ_μ} + C (read at full text on 18 December 2026; the paper prints the mean life and no decay rate, so λ_μ is the files' own inverse); the file's label is "MuLan, an evaluated value, IMPORT". OC l.336, TM-10: "FIXED, by an IMPORT anchor | mean 2.1969803(22) μs (MuLan, an evaluated value, IMPORT); λ_μ = 455170.22(46) s⁻¹ with δλ = δτ/τ² (II-C, C-decay); DY's numerical anchor". One combination from one observation: OC l.340, "for the muon only the product r_μ p_μ is fixed while neither factor is (TM-10, TM-11)".
+- Test made: on 18 December 2026 the mean life of OBS-075 (MuLan 2013: 2 196 980.3 ± 2.2 ps) was set beside two other measurements, each read at its source. (1) OBS-901, FAST 2008, another experiment at the same laboratory with another beam line, target, detector and clock: 2 197 083 ± 32 (stat) ± 15 (syst) ps. The difference is +102.7 ps; FAST's two uncertainties together are 35.34 ps (the root of 32² + 15², shown at four digits), and with MuLan's 2.2 ps added the same way, 35.41 ps; the difference is 2.90 times that. (2) OBS-902, MuLan's own run of 2004 (Chitwood and others 2007), whose data are not in the 2013 value but which shares the beam line, the detector and the form of the fit: 2 197 013 ± 21 (stat) ± 11 (syst) ps. The difference is +32.7 ps; its two uncertainties together are 23.71 ps, with MuLan's 2.2 ps added 23.81 ps; the difference is 1.37 times that. All three values come through the same model: a fit of one falling exponential with one constant mean life, and a background. So the test compares three fits of that form; it does not test the form. The state of this entry is left as it is: the held-out value of the separate experiment lies 2.90 of its own uncertainties above the value on file, and the reading of 1/τ_μ as r_μ p_μ rests on a condition the files label UNTRACED (Note).
 - The files say: OC l.275: "Stopped positive muon: mean 2.1969803(22) μs (MuLan, evaluated, IMPORT), inverse 455170.22(46) s⁻¹, the one combination λ_μ = r_μ p_μ." and "Label: first passage mathematics; (3) conditional on DY T3 (UNTRACED)". OC l.650, premise table: "MuLan's evaluated mean | IMPORT | TM-10". AC2, flag F5.2 (l.9928): "MuLan's value agrees at its source; **[C11]**: its entry is added after AN-11 for the anchors file."
 - Note: The reading of 1/τ_μ as r_μ p_μ rests on II-C (3), S(u) = e^{−rpu}, "conditional on DY T3 (UNTRACED)" (OC l.275); which form the survival function has is COL-017, NOT FIXED. The inventory also lists the PDG 2026 mean life of the μ, OBS-076, "(2.1969811+-0.0000022)E-6" s; no Collapse file read here uses it for λ_μ. Its digits are those of the MuLan paper's own average of every entry of its Table V, MuLan's included ("2 196 981.1 ± 2.2 ps"), and the Particle Data Group's database on disk (`pdgall-2026.0.sqlite`, node S004T, read on 18 December 2026) shows that OBS-076 is the Group's average of eight measurements of which the MuLan measurement of OBS-075 is the first, so it is not a reading held apart from OBS-075. The seven other measurements in that average do not use MuLan's 2013 data, among them "(2.197083 +-0.000032 +-0.000015) E-6" s (Phys. Lett. B 663, 172, 2008; Barczyk and others, FAST); none of them has been read at its source.
 
@@ -1927,8 +1929,9 @@ Each observation keeps the number it has in the inventory `fixing/OBSERVATIONS_O
 - Unit: MeV
 - Source: PDG 2026 lepton tables
 - Quote: "rest energies and free-particle mean lives from the 2026 PDG lepton tables , pp. 1–2"
-- Read: named only
-- Kind: THROUGH A MODEL: not stated on file which
+- Read: compilation only
+- Kind: THROUGH A MODEL: for the electron and the muon, the adjustment of constants of 2022 (CODATA), the one row the Group uses; for the tau, the Group's average of ten measurements
+- At the source: read on 18 December 2026 (`fixing\readings\READING_lepton_rest_energies.md`). The electron's and the muon's values go back to frequency comparisons in traps and in muonium, turned into MeV through the atomic unit and other constants; the adjustment's own report was not read. For the tau, the two measurements on which the Group's average leans most were read at full text: Belle II 2023, "1777.09 ± 0.08 ± 0.11" MeV, from the end point of a spectrum, with a correction of 0.40 ± 0.03 taken from a simulation; and BESIII 2014, "1776.91 ± 0.12" with "+0.10 −0.13" MeV, from the numbers of events at four collision energies near the threshold (0, 44, 153 and 974) set against a calculated cross section. Both come through a model. They are separate from each other in detector, method and energy calibration, and both take other values from the Group's tables as inputs. The ratios from the Group's printed digits, in exact arithmetic at twelve digits: 206.768282708 and 3477.36526191; the site prints "206.7683" and "3,477.3653".
 - Where on disk: `SITES\yang-mass-gap\docs\particle-reconstruction\Lepton-Frequencies-and-Lengths.html`; the same digits are listed in the census (INV rows O-047 to O-049)
 
 ### OBS-071: the four electroweak inputs and α_s
@@ -1955,8 +1958,9 @@ Each observation keeps the number it has in the inventory `fixing/OBSERVATIONS_O
 - Unit: pure number (X = 10⁶y; the angles in radians)
 - Source: Antusch, Hinze and Saad, arXiv:2510.01312v2, Table 2, first column
 - Quote: "Running Yukawa parameters in the modified minimal subtraction scheme at 1 TeV"
-- Read: named only
-- Kind: THROUGH A MODEL: running in the modified minimal subtraction scheme to 1 TeV: "The authors use 2024 PDG inputs, quark mixing information from UTfit and two-loop Standard Model evolution above the Z scale." (Six-Quarks)
+- Read: full text
+- Kind: THROUGH A MODEL: running in the modified minimal subtraction scheme to 1 TeV: "The authors use 2024 PDG inputs, quark mixing information from UTfit and two-loop Standard Model evolution above the Z scale." (Six-Quarks). At the source the chain is longer: the Particle Data Group's 2024 values, converted to values at the Z's rest energy by one program, then run to 1 TeV by a second, each step by sampling; the mixing values are the results of a fit (UTfit 2023).
+- At the source: read at full text on 18 December 2026 from the TeX source of arXiv:2510.01312 version 2 (`fixing\readings\READING_antusch_2025.md`). Every central value the site prints stands in the paper's Table 2 at every digit. No entry of that table is a reading of an instrument; the paper calls them "evolved values". The paper prints uncertainties for the lepton values and for the three couplings too, which our files do not carry. The up-type and the down-type values are not separate from each other: one sampled calculation gives both, from shared inputs and the same running; the paper prints no correlations between them. Where the trail leaves the paper (the reader's tracing, in the Particle Data Group's database): the up quark's value goes back to the Group's evaluation of five lattice calculations and one sum-rule calculation; the top quark's to a value whose digits are those of the Group's row for the top quark's pole value from cross-section measurements. The paper does not single out 1 TeV among its eight scales, and nothing in it gives 506 or 140,098. One place where the site and the paper write a product differently (the site's page 4.6 has "V CKM diag(...)", the paper the conjugate transpose of V CKM) is recorded in the reading and not checked by the lead.
 - Where on disk: printed on `Particle-Reconstruction.html`, `Particle-Constraints.html`, `Six-Quarks.html`, `Standard-Model-Reconstruction.html` and `Inputs.json` under `SITES\yang-mass-gap\docs\particle-reconstruction\`
 - Note: TO_FIX D-21: 4.1 l.495 cites "arXiv:2510.01312v2, Table 2, p. 13", Inputs.json "https://arxiv.org/pdf/2510.01312v2#page=14".
 
@@ -2000,9 +2004,7 @@ Each observation keeps the number it has in the inventory `fixing/OBSERVATIONS_O
 - Read: compilation only
 - Kind: THROUGH A MODEL: not stated on file which
 - Where on disk: LISTED ONLY: CEN, `LEAN\patterns\quarks\evidence\census-ed5\census.csv`.
-- Note: The inventory's second column: "NOT STATED". Named here only under COL-015's Note; it fixes nothing in this part.
-
-*Written by Claude (a writer for the lead, 18 December 2026). Quotations are the files'; every number is copied as printed.*
+- Note: The inventory's second column: "NOT STATED". Named here only under COL-015's Note; it fixes nothing in this part. The Group's database (node S004T) shows it as the average of eight measurements, MuLan 2013 among them; one of the eight is a line for the negative muon ("(2.197025+-0.000155) E-6" s, Phys. Lett. 137B, 135, 1984).
 
 ### OBS-088: the Z invisible width and related Z readings
 
@@ -2014,8 +2016,9 @@ Each observation keeps the number it has in the inventory `fixing/OBSERVATIONS_O
 - Unit: MeV; pure number for the neutrino number and A_e
 - Source: PDG 2026 summary table and electroweak review
 - Quote: "The PDG summary table gives 499.3 ± 1.5 MeV for the invisible width."
-- Read: named only
+- Read: compilation only
 - Kind: THROUGH A MODEL: "Decay widths are extracted from data using fitted line shapes and assumptions about the channels." (4.5)
+- At the source: the Group's "499.3+-1.5" MeV is its average of seven results (its database, node S044W6): the LEP and SLD report of 2006, results of ATLAS 2024 and CMS 2023, and four older LEP results. The LEP and SLD report was read on 18 December 2026 (`fixing\readings\READING_lep_zpole_2006.md`: the abstract, chapters 1 and 2, sections 7.1 and 7.2 and the summary). It prints "499.0 ± 1.5" MeV with lepton universality and "497.4 ± 2.5" MeV without (its Table 7.1), and none of the site's digits. It obtains the invisible width as a difference, in its words "Γ_inv = Γ_Z − (Γ_had + Γ_ee + Γ_μμ + Γ_ττ)", and says it "can be derived from the other parameters": so it is computed from the Z's total width, its peak cross section and its leptonic width, and is not measured apart from them. Its number of light neutrino kinds, "2.9840 ± 0.0082", is that width's ratio to the leptonic width divided by a ratio taken from the Standard Model. So the invisible width that the site holds out of its fit is not a separate observation from the other quantities of the Z. All of these come through the report's fit of a line form to about 200 cross sections and asymmetries for each experiment, which the report does not tabulate.
 - Where on disk: printed on `index.html`, `Bosons-and-the-Higgs.html` and `Inputs.json` under `SITES\yang-mass-gap\docs\particle-reconstruction\`
 
 ### OBS-095: Pavan and others 2001, π⁺p elastic cross sections
@@ -2344,3 +2347,33 @@ Each observation keeps the number it has in the inventory `fixing/OBSERVATIONS_O
 - Note: INV: RAW, "Direct (Joule's kind)."; what it fixes (INV section 2): "The sign κ > 0, not its value; it excludes the Galilean case (SR-1 3.4)."
 
 Part A, written by Claude (writer A), 18 December 2026.
+
+### OBS-901: the mean life of the positive muon, FAST 2008
+
+- What was observed: the times of positrons from muons that came to rest in an active target of scintillator pixels, each timed from its own pion's arrival; 1.073 × 10^10 registered events of December 2006.
+- Inventory id: none
+- Value: 2.197 083 μs, as printed "τ_μ = 2.197 083 (32) (15) μs, where the first error is statistical and the second is systematic"; in the paper's own clock units, "2109.200 ± 0.031 TDC ticks"
+- Uncertainty: (32) statistical and (15) systematic in the last two digits, as printed
+- Unit: μs
+- Source: Barczyk and others (FAST Collaboration), Phys. Lett. B 663, 172 (2008), arXiv:0707.3904
+- Quote: "τ_μ = 2.197 083 (32) (15) μs, where the first error is statistical and the second is systematic"
+- Read: full text
+- Kind: THROUGH A MODEL: a fit of N(t) = f(t)(A e^(−t/τ_μ) + B e^(t/τ_μ) + C) to the histogram of the registered times, f(t) the clock's measured unevenness; the number of events is a tally of registered positron times
+- Where on disk: `fixing\readings\READING_fast_2008.md` (read 18 December 2026 from the TeX source of arXiv:0707.3904 version 2, all of it; the journal's typeset text not read; the figures read through their text only)
+- Note: not in the inventory of observations. It shares with OBS-075 the laboratory and its accelerator, and the form of the fit (one falling exponential with one constant mean life, and a background); the beam line, the beam, the target, the detector, the clock and the time origin are different. The fitted form has no term for a fraction that never decays. The bin contents are not printed.
+
+### OBS-902: the mean life of the positive muon, MuLan's run of 2004
+
+- What was observed: the times of positrons from muons stopped in a disk of AK-3, registered in a ball of 170 scintillator elements and timed from the beam's switch-off; 1.8 × 10^10 registered events of the run of 2004.
+- Inventory id: none
+- Value: 2.197 013 μs, as printed "τ_μ(MuLan) = 2.197 013(21)(11) μs"; the abstract prints "2.197 013(24) μs"
+- Uncertainty: (21) statistical and (11) systematic in the last two digits, as printed; (24) together
+- Unit: μs
+- Source: Chitwood and others (MuLan Collaboration), Phys. Rev. Lett. 99, 032001 (2007), arXiv:0704.1981
+- Quote: "τ_μ(MuLan) = 2.197 013(21)(11) μs"
+- Read: full text
+- Kind: THROUGH A MODEL: a fit of N(t) = F(t)[N₀ e^(−t/τ_μ) + B], F(t) = 1 + A cos(2πt/T + δ) e^(−t/τ_TDC) a factor for the clock electronics, after a spectrum for overlapping pulses is added back (left out, it would move the mean life by 67 ppm) and with +1 ppm applied after the fit
+- Where on disk: `fixing\readings\READING_chitwood_2007.md` (read 18 December 2026 from the TeX source of arXiv:0704.1981 version 2, all of it, which its arXiv note calls the version as published; the journal's typeset page not seen)
+- Note: not in the inventory of observations. Its data are not in the 2013 value of OBS-075, which is "the weighted average of the individual R06/R07 values"; it shares with OBS-075 the collaboration, the beam line, the detector ball, the time origin and the core of the fit. So it is a separate set of readings from the same apparatus, not a separate experiment. The fitted form has no term for a fraction that never decays.
+
+*Written by Claude (a writer for the lead, 18 December 2026). Quotations are the files'; every number is copied as printed.*

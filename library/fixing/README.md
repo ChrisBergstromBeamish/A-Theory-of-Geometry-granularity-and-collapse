@@ -111,9 +111,10 @@ The fixing map names sources that must be read before an entry can move. Four we
 | Pavan 2001 (pion–proton elastic cross sections), arXiv:nucl-ex/0103006 | full text | No printed column of its tables is a registered reading; every cross section comes through simulated and calculated factors. At 193.15 MeV the solid-target results are "consistently larger" than the liquid-target ones, the cause is "unclear", and the two agree within their bands because the authors raised both normalization uncertainties to 2.5%. |
 | Wen 2026 (single photons over all paths of 5 steps) | less than full text: the supplement and the data set could not be fetched (the sites refused automated requests) | The paper never measures a whole path; a path's contribution is the product of separately measured single steps. The one comparison of a direct reading (the camera's five-step distribution) with that product is its Figure 3, for which no number is printed. The numbers are in `Fig3.xlsx` of the data set (doi 10.5061/dryad.x0k6djj14). |
 
+| Antusch, Hinze and Saad 2025 (the running quark, lepton and mixing values at 1 TeV that five of the site's pages use), arXiv:2510.01312 version 2 | full text | Every central value the site prints stands in the paper's Table 2 at every digit. No entry of the table is a reading of an instrument; the paper calls them "evolved values": the Particle Data Group's 2024 values, converted and run to 1 TeV by two programs. The up-type and down-type values come out of one calculation with shared inputs, so the down-type values, which Article 4.1 holds out of its fit, are not a separate observation from the up-type values it fits. |
 | Phipps and Taylor 1927 (a ray of hydrogen atoms in an inhomogeneous magnet), Phys. Rev. 29, 309 | full text, through the text layer of the publisher's scan; the figures not seen | With the magnet on, the deposit shows two deflected lines, and by reflected light a central undeflected line as well, which the authors assign, "tentatively", to hydrogen that is not atomic. The paper concludes a magnetic moment of one Bohr magneton within 10 percent, through a deflection equation and a speed of the atoms taken from the temperature. It gives no value of a spin. Our inventory's row says "split into two deflected beams" and "e− J = 1/2"; neither the central line nor the absence of a spin value is in the row. |
 
-The reference file's entries for these observations carry the readings (OBS-075, OBS-045, OBS-095). No entry has changed state: each of these observations came through a model, and none has yet a second, separate observation read at its source to test it. The reading of Phipps and Taylor gives the Geometry's formal file its one observed line on spin.
+The reference file's entries for these observations carry the readings (OBS-075, OBS-045, OBS-095). No entry has changed state: each of these observations came through a model, and none has yet a second, separate observation read at its source to test it. The readings of Gerlach and Stern and of Phipps and Taylor give the Geometry's formal file its two observed lines on spin, and the reading of Botermann and others its one observed line on moving clocks (the second round, below).
 
 Every reading is named in `readings/READ_AT_SOURCE.json`, with what it is a reading of and how far it was read.
 
@@ -128,20 +129,46 @@ Two things the program brought out:
 - **It reaches a value only where a file names the node.** Four observations named the Group only in words. Their nodes were found by program, by the exact value each prints, and written into them on a line "Group node:" (the charged leptons' rest energies; the W, the Z and the Higgs boson; three quantities of the Z; the antineutrino limit).
 - **Its first version marked a measurement as read whenever a reading file mentioned its reference.** That marked nine measurements of the muon's mean life as read where one was. Now a measurement is marked only if `READ_AT_SOURCE.json` names it as what a reading is a reading of.
 
-## Sources fetched and not yet read (18 December 2026)
+## The second round of readings (18 December 2026)
 
-Ten readers were started on the sources below. All ten stopped on a usage limit before writing a reading. What they fetched is on disk (not on GitHub: the papers are other people's), and each reader can be taken up again where it stopped.
+Ten readers read nineteen more sources, for the three kinds that were missing: observations of spin, observations of speeds and clocks, and the single measurements behind values the files take from compilations. Each has a reading file in `readings/`; how far each was read is in `readings/READ_AT_SOURCE.json`. The fetched papers themselves are on disk and not on GitHub: they are other people's. The lead checked a few quotations of each batch against the fetched sources; the readings are the readers' work.
 
-| Kind | Sources | State |
+**Spin.**
+
+| Source | What was registered | What the paper concludes, and what it does not say |
 |---|---|---|
-| Spin | Goldhaber, Grodzins and Sunyar 1958; Dennison 1927; UA1 1989 (the W); the LEP and SLD report of 2006 (the Z); ATLAS 2013 (the Higgs boson); DELCO 1978 (the tau) | copies made, text layers made; not read |
-| Spin, early experiments | Gerlach and Stern 1922; Beth 1936 | for Beth the publisher's file was fetched, not read; for Gerlach and Stern only the publisher's page |
-| Speeds and clocks | the Fermi report on GRB 090510 (2009); Botermann and others 2014 (stored lithium ions); Fizeau 1849 | fetched; Fizeau's scan has no text layer; none read |
-| Speeds and clocks, not fetched | Evenson and others 1972; Bertozzi 1964; Alväger and others 1964 | nothing on disk |
-| A second measurement of the muon's mean life | FAST 2008; MuLan 2007 | fetched from arXiv; not read |
-| The charged leptons' rest energies | BESIII 2014 and Belle II 2023 (the tau) | fetched; not read |
-| The running quark values | Antusch, Hinze and Saad 2025, versions 1 and 2 | fetched; not read |
-| Newer heavy states | LHCb, arXiv:1911.08594, 2603.28456, 2609.21921 | fetched; not read |
+| Gerlach and Stern 1922 (silver atoms) | Without the magnet one deposit; with it two separate deposits, "Es sind keine unabgelenkten Atome nachweisbar" (no undeflected atoms are detectable). No separation is printed as a number. | "Richtungsquantelung" (quantisation of direction). No magnetic moment, no equation, no value of a spin. |
+| Phipps and Taylor 1927 (hydrogen atoms) | Two deflected lines, and a central undeflected line as well. | A magnetic moment of one Bohr magneton within 10 percent. No value of a spin. |
+| Beth 1936 (light on a hanging wave plate) | The end points of a pendulum's swing; the swing shifts and reverses when a second plate is turned. About 120 determinations by two people, shown only as points in figures. | A torque that agrees with the wave theory "in sign and, within the limits of error, in magnitude". The paper says the predicted value "is independent of the quantum constant". No value of a spin of light. |
+| Dennison 1927 (the specific heat of hydrogen) | Nothing of its own: it uses other groups' measured specific heats, which it does not print. | A ratio of 3 to 1 between two kinds of molecule, from a fit. A spin appears only in an addendum, as "just what is to be expected ... if the nuclear spin is taken equal to that of the electron". |
+| Goldhaber, Grodzins and Sunyar 1958 | Gamma rays scattered from samarium oxide, with a magnet reversed every 3 minutes: a difference of the two rates of +0.017 ± 0.003. No neutrino was registered. | "If we assume the most plausible spin-parity assignment ... 0−, we find that the neutrino is 'left-handed'": conditional on that assignment. |
+| DELCO 1978 (the tau) | 692 events of one kind between 3.1 and 7.4 GeV, rising between 3.52 and 3.57 GeV. | "consistent with a spin 1/2 heavy lepton", from a fit of one calculated cross section. No fit results are printed for another spin. The preprint read prints a rest energy of 1782 +2 −7 MeV; the Group lists 1783 +3 −4 for the journal version, which was not read. |
+| UA1 1989 (the W) | Electrons from W decays; the average of charge times the cosine of an angle, 0.43 ± 0.07, after corrections from a simulation. | "There is agreement with the (1 + cos θ*)² behaviour expected for pure V-A coupling." The paper never states "spin 1" as a finding. Nothing measured on the Z's spin. |
+| The LEP and SLD report 2006 (the Z), read in part | About 200 cross sections and asymmetries for each experiment, not tabulated. | "The spin-1 nature of the Z is well substantiated by the observed 1+cos²θ angular distribution"; spin 1 is also an assumption of the fitted formula. No test against another spin is printed in the parts read. |
+| ATLAS 2013 (the Higgs boson) | 14977, 43 and 3615 selected events in three channels. | Four specific models of other spin or parity excluded at 97.8 to above 99.9 percent, through models of production and decay. No spin is measured. |
+
+In every one of these, the value of a spin that the inventory's rows give is not in the paper: it is the row's own step from what was registered.
+
+**Speeds and clocks.**
+
+| Source | What was registered | What came through a model |
+|---|---|---|
+| Fizeau 1849 | A wheel of 720 teeth; the first eclipse "vers 12,6 tours par seconde" (at about 12.6 turns per second); a distance of about 8633 metres; 28 observations. No single reading and no uncertainty printed. | The result, "70948 lieues de 25 au degré", by a principle stated in words only. |
+| Evenson and others 1972 | No raw reading is printed at its digits. | A frequency, 88.376 181 627(50) THz, through a chain of lasers from the caesium clock; a wavelength, 3.392 231 376(12) µm, through the krypton definition of length and a convention on that line; their product, c = 299 792 456.2(1.1) m/s. The paper times no light over a path. |
+| Botermann and others 2014 (lithium ions at 0.338 of the speed of light) | The two laser frequencies at which the ions respond, 384 225 534.98 ± 1.6 MHz and 777 210 326.98 ± 1.25 MHz. | The square root of their product over the product of the rest frequencies, minus 1: (1.5 ± 2.3) × 10⁻⁹. The rest frequencies come from two earlier experiments. The speed drops out. |
+| The Fermi report on GRB 090510 (2009), read in part | A photon of 30.53 GeV arriving 0.829 s after the trigger, within 10 to 859 ms of the lower-energy emission, from a source at redshift 0.903. | Every limit on a scale of energy, through an assumed emission time and the standard cosmology's distance. |
+| Bertozzi 1964; Alväger and others 1964 | Not obtained: each site answered with a challenge, and the reader stopped. | |
+
+**Single measurements behind values the files use.**
+
+| Source | What the reading found |
+|---|---|
+| FAST 2008 and MuLan's run of 2004 (the muon's mean life) | The first held-out test of this work (reference entry COL-015). FAST, a separate experiment: 2 197 083 ± 32 ± 15 ps, which is 102.7 ps above MuLan 2013, 2.90 times the uncertainties together. MuLan's own earlier run: 2 197 013 ± 21 ± 11 ps, 32.7 ps above, 1.37 times. All three come through a fit of the same form. |
+| Belle II 2023 and BESIII 2014 (the tau's rest energy) | 1777.09 ± 0.08 ± 0.11 MeV from the end point of a spectrum, with a correction from a simulation; 1776.91 ± 0.12 (+0.10 −0.13) MeV from the numbers of events at four energies near the threshold. Separate from each other in detector and method. The electron's and the muon's values in the Group's tables are one adjustment of constants. |
+| The LEP and SLD report 2006 (the Z's invisible width) | It prints 499.0 ± 1.5 MeV, not the 499.3 ± 1.5 that the site holds out (that is the Group's average). It computes the invisible width from the total width, the peak cross section and the leptonic width. So the width held out on the site is not a separate observation from the Z's other quantities. |
+| LHCb, arXiv:1911.08594, 2603.28456 and 2609.21921 (the doubly charmed baryons of the site's page 5.5) | Every number the page prints stands in the papers at its digits. The measured value the page tests against, 3725.9 MeV, is made by adding a measured difference of 104.3 MeV to the same 3621.55 MeV that the page's estimate starts from. So what is compared is 104.3 against the page's 103.96: a difference of 0.34 MeV, with a statistical uncertainty of 1.0. None of the page's meson values enters the measured value. |
+
+**What the two rounds show together.** Of the values that the files and the site's pages took as observations, every one read so far came through a model, and three "held-out" tests (the down-type quark values, the Z's invisible width, the doubly charmed baryon) turn out to share inputs with what they were to test. One held-out test is separate in apparatus (the muon's mean life, FAST against MuLan), and it comes out 2.90 uncertainties apart.
 
 ## What "fixed" means here
 
