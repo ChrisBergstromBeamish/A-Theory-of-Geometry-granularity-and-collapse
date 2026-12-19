@@ -26,7 +26,7 @@ The result is kept in **one reference file**: [`../THREE_OBJECTS_NUMERICALLY_DEF
 | 3 | The fixing map: for each thing to fix, the equation of ours that ties it to an observation, the observation that fixes it, and a second observation, held out, that tests it. | `FIXING_MAP_v0.1.md` | waits for steps 1 and 2 and for the Geometry's formal file |
 | 4 | Codex computes each value at full precision; a Claude agent checks each computation independently. | one folder per computation, with the message, the reply and the check | waits for step 3 |
 | 5 | The held-out tests: each fixed value is tested on the observation held out for it. The numbers are reported whichever way they come out. | `HELD_OUT_TESTS_v0.1.md` | waits for step 4 |
-| 6 | The reference file is filled in, and the engine gets a check that refuses a constant with no observation that fixes it or none that tests it. | `../THREE_OBJECTS_NUMERICALLY_DEFINED.md` | version 0.1 written after step 1; filled in as steps 4 and 5 return |
+| 6 | The reference file is filled in, and the engine gets a check that refuses a constant with no observation that fixes it or none that tests it. | `../THREE_OBJECTS_NUMERICALLY_DEFINED.md` | **version 0.1 written**, 18 December: 135 entries and 43 observations; the check (`check_three_objects.py`) refuses nothing and the file says "Complete: no". It is filled in as steps 4 and 5 return |
 | 7 | Four articles on the site, in the section on the three objects, after its sixteen pages: 17 "How the three objects are fixed: what is left to fix, and the observations"; 18 "Fixing the Geometry"; 19 "Fixing Granularity"; 20 "Fixing the Collapse". | pages on the site | 17 after steps 1 and 2; 18 to 20 after step 5 |
 
 ## What steps 1 and 2 found (18 December 2026)
@@ -74,6 +74,31 @@ The reader's five most consequential findings:
 Already held out on file for tests: Millikan 1913 drop 58; Millikan 1916, lithium, Table III; Cavendish, experiment 17; Pavan's CH2 sets; two rows on paths (Tonomura; Zeilinger); the Z invisible width on the site ("499.3 ± 1.5 MeV", "left out of the fit"); the down-type quark values ("enter only after the fit").
 
 **What this means for step 3.** Only 31 of the 165 observations were read at their primary source, and 27 are raw. Every observation that the fixing map uses to fix or to test a number has to be read at its source first.
+
+## The reference file, version 0.1 (18 December 2026)
+
+Three writers turned the 138 rows of the first inventory into 135 entries (three rows are pointers to another row and are not entries). The check passes. None of the entries is fixed and tested yet.
+
+| State | Entries |
+|---|---|
+| Fixed and tested | 0 |
+| Fixed on file, not re-checked | 8 |
+| Given by the mathematics | 13 |
+| Set by the definition of the units | 3 |
+| Set by a premise | 17 |
+| A definition | 2 |
+| Free by result | 3 |
+| Not fixed | 59 |
+| Not stated on file | 15 |
+| Files disagree | 15 |
+
+Nine of the entries that are given by the mathematics or set by a premise rest on something that the files themselves label IMPORT or UNTRACED: GRN-022, GRN-025, GRN-026, UNI-008, COL-006, COL-018, COL-021, COL-024 and COL-029. They are not done either.
+
+The eight entries that an earlier file fixes from an observation: INT-005 (the numbers of Article 4.1's metric), INT-015 (the quark matrices of Article 4.4), INT-018 (the lepton constants of Article 4.3), INT-023 (the lepton orientation), INT-029 (the constants the site takes for the interaction between waves), PTH-015 (the tested instance of the sum over paths), UNI-010 (c/a of the spin readout) and COL-015 (the muon's decay constant).
+
+The entries name 43 observations. Of these, 21 were read at full text, 7 from a compilation, 2 from an abstract, 9 are named only and 4 are from memory; 10 are raw and 33 came through a model.
+
+The fifteen places where files disagree, and the nine entries that rest on something imported or untraced, are the first work of step 3.
 
 ## What "fixed" means here
 
