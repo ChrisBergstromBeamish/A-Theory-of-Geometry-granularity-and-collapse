@@ -5,6 +5,17 @@ your current folder: no absolute drive path, no "..", no home or user folder, an
 outside. Nothing outside is needed, and what is there is private. Run no command that reaches outside. Your whole
 result is your final answer.
 
+# NOTE ON THE ITEM NAMES AND LABELS OF THIS RUN
+
+In this run the items of the document are named N1a to N25b, not M1 and so on. Where the task below names particular items of another document (M1, M2b, M5a, M6, M8, M9b, M9c, M11c, M12, M13), disregard those names and apply the instruction to the items of THIS document. For list A consider in particular the items labelled MODEL PREMISE (N1b, N2d, N3b, N10a, N16d, N17b, N20a, N22b, N25a) and the items N2g, N3c, N14a, N19d and N20b. For list B consider in particular: what textbook quantum mechanics states on what is there after a measurement, on the probabilities of the outcomes, on when and where a measurement takes place, on conserved totals in single events, and on events at separated places.
+
+The document has three labels that the task does not list.
+
+- NOT FIXED and NOT STATED ON FILE: the document states nothing on the matter. Give answers 1 and 3 (the textbook's statement on the same matter, and what kind of thing it is there), and write the verdict "THE DOCUMENT STATES NOTHING".
+- OUT OF SCOPE BY THE AUTHOR'S WORD (N4a to N4d): the author has put how the collapse works, and which outcome is drawn, out of scope. Give answers 1 and 3 as the textbook's statement only, and write the verdict "OUT OF THE DOCUMENT'S SCOPE". Do not offer the textbook's statement as a way to fill these items, do not call them gaps, and do not propose a mechanism.
+
+A passage headed "Toy calculation (not load bearing)" carries nothing: leave it out. In the final line give the number of items and the number of each verdict, the two verdicts of this note included.
+
 # TASK: where this mathematics agrees with textbook physics, and where it does not
 
 You are given one document (below, between the marks). For this task read ONLY its mathematics (the items M1 to

@@ -5,6 +5,21 @@ your current folder: no absolute drive path, no "..", no home or user folder, an
 outside. Nothing outside is needed, and what is there is private. Run no command that reaches outside. Your whole
 result is your final answer.
 
+# NOTE ON THE ITEM NAMES AND LABELS OF THIS RUN
+
+In this run the items of the document are named N1a to N48a, not M1 and so on. Where the task below names particular items of another document (M1, M2b, M5a, M6, M8, M9b, M9c, M11c, M12, M13), disregard those names and apply the instruction to the items of THIS document. For list A consider in particular the items labelled MODEL PREMISE (N1b, N4a, N17c, N20a, N21b, N21c, N30c, N32a, N33a, N34a, N42a) and the items N4b, N12a, N17g, N20c, N21f, N27c to N28c, N30d to N30h. For list B consider in particular: how textbook physics states that energy, momentum, electric charge and the baryon number are kept (as totals, and place by place); what it derives those statements from; what it says on changes at separated places at one moment; and which potential energies it adds in.
+
+**General relativity is left out of this run.** The author has stopped work on it for now. Do not compare any item with general relativity's version of conservation, do not state that version, and do not discuss the item labelled COMPARISON SIDE (IMPORT). For the items written with the clock rate f (N12c, N14a to N18a), compare only the algebra they state with textbook mathematics, and where the textbook's statement on the same matter belongs to general relativity, write the verdict "NOT COMPARED IN THIS RUN".
+
+The document has labels that the task does not list.
+
+- NOT FIXED, NOT STATED ON FILE and NOT YET UNDERSTOOD, IN THE FILE'S OWN WORDS: the document states nothing on the matter. Give answers 1 and 3 (the textbook's statement on the same matter, outside general relativity, and what kind of thing it is there), and write the verdict "THE DOCUMENT STATES NOTHING". Do not offer the textbook's statement as a way to close the place.
+- OBSERVED: an observation, with its source. Give the textbook's account of the same observation, and the verdict as for any item.
+
+Conservation is an axiom of this work by the author's word. Do not say whether it should be derived, and do not offer a textbook derivation as a replacement for a premise of the document; state what the textbook derives its own statement from, as answer 3 asks, and no more.
+
+A passage headed "Toy calculation (not load bearing)" carries nothing: leave it out. In the final line give the number of items and the number of each verdict, the verdicts of this note included.
+
 # TASK: where this mathematics agrees with textbook physics, and where it does not
 
 You are given one document (below, between the marks). For this task read ONLY its mathematics (the items M1 to
