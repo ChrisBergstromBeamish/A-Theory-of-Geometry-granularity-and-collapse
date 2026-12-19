@@ -100,6 +100,19 @@ The entries name 43 observations. Of these, 21 were read at full text, 7 from a 
 
 The fifteen places where files disagree, and the nine entries that rest on something imported or untraced, are the first work of step 3.
 
+## Sources read at full text for the map (18 December 2026)
+
+The fixing map names sources that must be read before an entry can move. Four were read; each has a reading file in `readings/` that says what an instrument registered and what came through a model.
+
+| Source | Read | What the reading found |
+|---|---|---|
+| MuLan 2013 (the positive muon's mean life), arXiv:1211.0960 | full text | The mean life 2 196 980.3 ± 2.2 ps comes through a fit of N e^(−t/τ) + C to the registered positron times. The paper prints no decay rate. The fitted form has no term for a fraction that never decays. The PDG 2026 value on file has the digits of the paper's own average of all listed measurements, MuLan's included, so it is not a separate test. A measurement that is separate (FAST 2008) is named and not yet read. |
+| H1 2012 (charged-current cross sections at two polarizations), arXiv:1206.7007 | full text | The site's two numbers, 66.5 and 33.7 pb, stand in Table 12 at those digits, with uncertainties that the site does not print. Both come through a simulation reweighted with a fit that includes the same data, and one extrapolation factor taken from the Standard Model expectation. The paper prints no numbers of events and no ratio. |
+| Pavan 2001 (pion–proton elastic cross sections), arXiv:nucl-ex/0103006 | full text | No printed column of its tables is a registered reading; every cross section comes through simulated and calculated factors. At 193.15 MeV the solid-target results are "consistently larger" than the liquid-target ones, the cause is "unclear", and the two agree within their bands because the authors raised both normalization uncertainties to 2.5%. |
+| Wen 2026 (single photons over all paths of 5 steps) | less than full text: the supplement and the data set could not be fetched (the sites refused automated requests) | The paper never measures a whole path; a path's contribution is the product of separately measured single steps. The one comparison of a direct reading (the camera's five-step distribution) with that product is its Figure 3, for which no number is printed. The numbers are in `Fig3.xlsx` of the data set (doi 10.5061/dryad.x0k6djj14). |
+
+The reference file's entries for these observations carry the readings (OBS-075, OBS-045, OBS-095). No entry has changed state: each of these observations came through a model, and none has yet a second, separate observation read at its source to test it.
+
 ## What "fixed" means here
 
 - **An observation is written as exactly what was observed**, with its source, a quotation from the source, and how the source was read (full text, or abstract only).

@@ -1867,13 +1867,14 @@ Each observation keeps the number it has in the inventory `fixing/OBSERVATIONS_O
 - What was observed: "The H1 measurement, Table 12 , gives electron–proton cross sections of 66.5 and 33.7 picobarns at polarizations −0.258 and +0.360 with the same cuts."
 - Inventory id: O-045
 - Value: 66.5 pb at −0.258; 33.7 pb at +0.360; the page's "Measured ratio ≈ 1.97"
-- Uncertainty: not stated on file
+- Uncertainty: at the source (Table 12): 66.5 ± 1.0 (stat) ± 1.8 (syst) ± 1.8 (lumi) pb at P_e = (−25.8 ± 0.7)%; 33.7 ± 1.1 (stat) ± 0.9 (syst) ± 0.9 (lumi) pb at P_e = (+36.0 ± 1.0)%. The site's page prints the two values without their uncertainties. The paper prints no correlation between the two rows and no ratio; "≈ 1.97" is the page's.
 - Unit: pb (picobarn); the polarizations are pure numbers
-- Source: H1, arXiv:1206.7007, Eq. 7 and Table 12
+- Source: H1 Collaboration, JHEP 09 (2012) 061, arXiv:1206.7007, Eq. 7 (Eq. (2.7) in the journal) and Table 12
 - Quote: "The H1 measurement, Table 12 , gives electron–proton cross sections of 66.5 and 33.7 picobarns at polarizations −0.258 and +0.360 with the same cuts."
-- Read: named only
-- Kind: THROUGH A MODEL: not stated on file which
-- Where on disk: printed on `SITES\yang-mass-gap\docs\particle-reconstruction\Standard-Model-Reconstruction.html` (section "The sign measured at HERA"); the H1 paper is not on disk
+- Read: full text
+- Kind: THROUGH A MODEL: each cross section is (N − B)/(L·A)·C·(1 + Δ_QED) with the acceptance, background, efficiency and QED corrections taken from a simulation that is reweighted with a fit (H1PDF 2012) which includes these same data, and both are extrapolated to Q² > 400 GeV², y < 0.9 with one factor (1.070) taken from the Standard Model expectation; the polarizations come from the Compton polarimeters
+- Where on disk: `fixing\readings\READING_h1_2012.md` (read 18 December 2026 from the TeX source of arXiv:1206.7007 v1, Sections 1 to 8 and Tables 1 to 12, compared with the journal's text for the parts used; the fetched files and their sha256 are named there). The site's page: `SITES\yang-mass-gap\docs\particle-reconstruction\Standard-Model-Reconstruction.html` (section "The sign measured at HERA").
+- At the source: both values are for the electron beam, Q² > 400 GeV², y < 0.9. The paper prints no numbers of events. Its Eq. 7 is an expression it gives "in the Standard Model (SM)", not a reading. Rows of Table 12 whose events are not those of these two rows: e⁺p 17.3 ± 0.6 ± 0.6 ± 0.5 pb at (−37.0 ± 0.7)% and e⁺p 36.6 ± 0.8 ± 1.2 ± 1.0 pb at (+32.5 ± 0.7)%; they share the extrapolation factor, the simulation and the fit with the two rows above.
 
 ### OBS-062: KATRIN, the electron-based antineutrino mass
 
@@ -2023,9 +2024,10 @@ Each observation keeps the number it has in the inventory `fixing/OBSERVATIONS_O
 - Source: Pavan et al., PRC 64, 064611 (2001)
 - Quote: "The number it fixes. c/a = 3.05 ± 0.09 (LH2) and 2.95 ± 0.12 (CH2) at 193.15 MeV; c > 0 in all 18 sets." and "fix on the LH2 sets and test on the CH2 sets, which agree within their bands." (OBS:114-116)
 - Read: full text
-- Kind: THROUGH A MODEL: the files differ
+- Kind: THROUGH A MODEL: the paper's Eq. (2), with the effective solid angle and the pion-decay factor from a simulation (GEANT) and the energy loss from a calculation (read at full text on 18 December 2026; the two labels on file, which differ, are quoted under Note)
 - Where on disk: `LEAN\patterns\evidence\UNI-41\del\III-delta\pavan2001_TRIUMF_piplus_p_dsdo.csv`; "Transcribed from: the authors' arXiv copy, Tables III to IX" (`DEL\III-delta\sources.md`:46); cross-checked against HEPData
 - Note: the two labels on file: sources.md: "RAW-MEASURED"; OBS:115: "OBSERVED after the publication's corrections: Bethe–Bloch energy loss and GEANT acceptance (I2, IMPORT)".
+- At the source: read at full text on 18 December 2026 from the authors' TeX source of arXiv:nucl-ex/0103006 (`fixing\readings\READING_pavan_2001.md`; all 972 table entries on disk agree with the TeX). No printed column of Tables III to IX is a reading registered by an instrument: each cross section comes through the paper's Eq. (2) with simulated or calculated factors (the effective solid angle from GEANT, with effects of 2 to 9%; hadronic losses up to 7%; pion decay; energy loss of about 2 MeV), and the paper prints none of the per-point yields. So neither label on file describes the tables: the whole table is THROUGH A MODEL. On the two targets at this energy the paper says: "In general, the agreement between the solid and liquid target results is good, within the ascribed normalization uncertainties, except at 193.2 MeV, where the solid target results were consistently larger than the liquid target results for both π⁺p and π⁻p." and "the source of the discrepancy is unclear". The normalization uncertainty of both sets was raised to 2.5% at this energy to bring them into agreement, and "the linear sum uncertainty (Σ) was arbitrarily set to double the 1σ uncertainty." So "agree within their bands" (the quotation above, from our own files) holds by the authors' choice of those bands. "3.3 to 6.4 %" and "1.0 to 1.6 %" are not printed in the paper; the reader's exact arithmetic on the printed values confirms both.
 
 ### OBS-111: Wen et al. 2026, the single steps and the camera distribution
 
