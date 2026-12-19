@@ -448,7 +448,7 @@ The page takes the coordinate change between moving frames from textbook physics
 
 **E112.** 9.4 line 406, its first sentence. [SITE PAGE]. Prose. "Choosing the nearest passing step cannot create one where none exists."
 
-**E113.** msg_715, 28 November 2026, as MEM-5 line 11 quotes it, with MEM-5's account of the document. [HIS MESSAGE, as MEM-5 quotes it; AN ASSISTANT'S DOCUMENT]. Prose.
+**E113.** msg_715, 28 November 2026, as MEM-5 line 11 quotes it, with MEM-5's summary of the document. [HIS MESSAGE, as MEM-5 quotes it; AN ASSISTANT'S DOCUMENT]. Prose.
 > "I put the minimum step size proof in the downloads folder. Please check it and upload it to Github in the correct place. we can also use it in the work we're doing now"
 MEM-5 line 13: "Result: for a complete packet (action Q = n hbar, n >= 1) compared mode by mode with its previous configuration (overlap A = sum p_j exp(i theta_j)), an accepted candidate with |A| <= eta has r + c|dt| >= (1 - eta_max) hbar c / E_cap, E_cap a finite bound on the positive energy that governs the phases; pure fourth-coordinate step included (its eq. 32)."
 
@@ -709,7 +709,7 @@ Each pair side by side; nothing is decided here.
 
 1. **Where it acts.** E77 (msg_66, 13 Nov 08:35): "I don't think the collapse effects the internal dimensions, just m3,1." | E76 (msg_76, 14:42 the same day): "Collapse has to happen on the internal dimensions as well as just m3,1."; also E79, E80, E69. OC line 586: "No result on file rests on msg_66."
 2. **When.** E39 (RL-617, 8 Nov): "Yes, it's part of my Collapse" to "a collapse happens only at a tick" | E30, E31 (registry 2.3; msg_871, 30 Nov): "it happens in all times as well". OC line 588: "No result uses two of these on one object."
-3. **The wave after.** E151 (RL-224, 28 Oct, his "yes" to "you don't narrow the wave ... by that same small amount, with its shape and velocity unchanged") | E34 (msg_46: "I deliberately didn't move all +.5"), E150 (msg_72: "the wave function collapses because we now know where it is"), E16 (msg_2150: "At every collapse, the wave function is at on place in x,y,z,t."). OC line 589 records the first pair.
+3. **The wave after.** E151 (RL-224, 28 Oct, his "yes" to "you don't narrow the wave ... by that same small amount, with its shape and velocity unchanged") | E34 (msg_46: "I deliberately didn't move all +.5"), E150 (msg_72: "the wave function collapses because we now know where it is"), E16 (msg_2150: "At every collapse, the wave function is at on place in x,y,z,t."). OC line 589 sets out the first pair.
 4. **Per space or per dimension.** E31 (msg_871: "(a) every space, or (b) every dimension") | E76 (msg_76: "(a) each internal space. Or ... (b) each attribute of the quark") | E101 and E100 (msg_917; registry 2.2: "no finer than an internal space") | E82 (msg_968: "acting on each dimension independently (but ... it looks like it acts on internal spaces)"). OC X-4 (E87): FREE BY RESULT.
 5. **The domain.** E70, E71 (OC: COL-3 PROSE ONLY; X-6 NOT FIXED) | E62 (9.4 line 308: "The domain is a premise."). E73: MAP and REF call it FILES DISAGREE.
 6. **At once and conservation.** E51: C1-2D §1.3, "Conservation is enforced by a checked complete balance, not used to assert that it uniquely requires instantaneous global collapse." | A3 item 4 as E51 quotes it ("Changes are at once.") and E44 (msg_721, not quoted for its word). OC: "No equation contradicts another".
